@@ -87,7 +87,6 @@
   .wrap { max-width: 1140px; margin: 0 auto; padding: 8px 12px; width: 100%; }
   @media (max-width: 768px) { .wrap { padding-top: 10px; } }
 
-  /* BARRA DE NAVEGAÇÃO DO ECOSSISTEMA (CAMINHOS RELATIVOS) */
   .eco-nav {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
     margin-bottom: 10px; padding-bottom: 9px; border-bottom: 1px solid var(--border);
@@ -190,6 +189,19 @@
   }
   .btn-del-fast:hover { background: var(--red); color: #ffffff; }
 
+  /* SELETOR DE 3 SONS DE PEDIDO */
+  .sound-tri-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+  @media (max-width: 520px) { .sound-tri-grid { grid-template-columns: 1fr; } }
+  .snd-opt-btn {
+    background: #050506; color: var(--muted); border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 8px 6px; font-size: 11px; font-weight: 900;
+    text-transform: uppercase; min-height: 40px; width: 100%;
+  }
+  .snd-opt-btn.active {
+    background: #1c1009; color: #ffffff; border-color: var(--orange);
+    box-shadow: 0 0 0 1px var(--orange-ring);
+  }
+
   .status-tri-grid { display: grid; grid-template-columns: 1.04fr 0.78fr 1.12fr; gap: 5px; width: 100%; }
   .st-tri-btn {
     width: 100%; background: #050506; color: var(--muted); border: 2px solid var(--border);
@@ -234,10 +246,18 @@
   .sched-time-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; width: 100%; }
   @media (max-width: 360px) { .sched-time-pair { grid-template-columns: 1fr; } }
 
-  /* SISTEMA DE IMAGEM IMGBB + DUPLA PRÉVIA (DESKTOP + CARD MOBILE 90×90 EXATO) */
+  /* SELETOR FOTO SITE / FOTO MOBILE + ENQUADRAMENTO INDEPENDENTE */
   .img-box {
     background: #050506; border: 1.5px dashed #3f3f46; border-radius: 12px;
     padding: 11px; display: flex; flex-direction: column; gap: 9px; width: 100%;
+  }
+  .target-toggle-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+  .tgt-btn {
+    background: #0c0c0f; color: var(--muted); border: 1.5px solid var(--border);
+    padding: 8px 10px; font-size: 11px; text-transform: uppercase; min-height: 38px; width: 100%;
+  }
+  .tgt-btn.active {
+    background: var(--orange); color: #ffffff; border-color: var(--orange);
   }
   .img-prev-grid {
     display: grid; grid-template-columns: 1fr 118px; gap: 9px; align-items: stretch; width: 100%;
@@ -409,7 +429,7 @@
 
       <h2 class="sec-title-outer">FILA DE PEDIDOS EM TEMPO REAL (4S)</h2>
       <div class="card">
-        <div class="grid-3">
+        <div class="grid-2">
           <div class="field">
             <label>Filtrar por Status</label>
             <select id="filtro-status" onchange="renderPedidos()">
@@ -423,16 +443,22 @@
             <label>Sincronizar Planilha</label>
             <button type="button" class="btn-sec" onclick="recarregarTudo(true)">🔄 ATUALIZAR PEDIDOS AGORA</button>
           </div>
-          <div class="field">
-            <label>Alerta Sonoro no Monitor</label>
-            <button type="button" class="btn-orange" onclick="tocarSirenePolicia()">🚨 TESTAR SIRENE DE PEDIDO</button>
+        </div>
+
+        <div class="field">
+          <label>Som de Alerta de Novo Pedido (Toque para selecionar e testar na hora)</label>
+          <div class="sound-tri-grid" id="sound-tri-grid">
+            <button type="button" class="snd-opt-btn active" data-snd="coin" onclick="selectOrderSound('coin')">🪙 1. MOEDA / ALERTA</button>
+            <button type="button" class="snd-opt-btn" data-snd="siren" onclick="selectOrderSound('siren')">🚨 2. SIRENE FORTE</button>
+            <button type="button" class="snd-opt-btn" data-snd="levelup" onclick="selectOrderSound('levelup')">🔔 3. CAMPAINHA / 1UP</button>
           </div>
         </div>
+
         <div class="list-stack" id="pedidos-list"></div>
       </div>
     </section>
 
-    <!-- ================= 2. CARDÁPIO (ITENS & IMGBB AUTO + DUPLA PRÉVIA 90×90) ================= -->
+    <!-- ================= 2. CARDÁPIO (ITENS & IMGBB AUTO + FOTO SITE / FOTO MOBILE) ================= -->
     <section id="tab-cardapio" class="s-panel">
       <h2 class="sec-title-outer">CADASTRAR NOVO ITEM NO GRID</h2>
       <div class="card">
@@ -474,16 +500,20 @@
         <div class="field"><label>Descrição Completa *</label><textarea id="n-desc" placeholder="Ingredientes artesanais, pão brioche, Molho Supremo..."></textarea></div>
 
         <div class="img-box">
-          <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Imagem (Cole o código completo do ImgBB — extração automática)</label>
-          <input type="text" id="raw-n-img" class="input" placeholder="Cole o código completo do ImgBB aqui..." oninput="handleImgBBInput('n-img')">
+          <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Imagem & Enquadramento (Site e Mobile)</label>
+          <div class="target-toggle-2">
+            <button type="button" class="tgt-btn active" id="tgt-site-n-img" onclick="switchImgTarget('n-img','site')">🖥️ FOTO SITE</button>
+            <button type="button" class="tgt-btn" id="tgt-mob-n-img" onclick="switchImgTarget('n-img','mob')">📱 FOTO MOBILE</button>
+          </div>
+          <input type="text" id="raw-n-img" class="input" placeholder="Cole o código ou link direto do ImgBB aqui..." oninput="handleImgBBInput('n-img')">
           <input type="hidden" id="url-n-img">
           <div class="img-prev-grid">
             <div class="img-prev-slot">
-              <span class="img-prev-lbl">Desktop</span>
+              <span class="img-prev-lbl" id="lbl-slot-site-n-img">Site (Ativo)</span>
               <div class="img-prev" id="prev-n-img"><span>Cole o código do ImgBB acima</span></div>
             </div>
             <div class="img-prev-slot">
-              <span class="img-prev-lbl mob">Mobile 90×90</span>
+              <span class="img-prev-lbl mob" id="lbl-slot-mob-n-img">Mobile 90×90</span>
               <div class="img-prev-mob" id="prev-mob-n-img"><span>90×90</span></div>
             </div>
           </div>
@@ -563,8 +593,12 @@
         <div class="field"><label>Link PagBank (Cartão Online — Opcional)</label><input type="text" id="cfg-pagbank" class="input" placeholder="https://..."></div>
 
         <div class="img-box">
-          <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">🏁 Logo GARDO BURGER (Cole o código completo do ImgBB)</label>
-          <input type="text" id="raw-logo" class="input" placeholder="Cole o código completo do ImgBB aqui..." oninput="handleImgBBInput('logo')">
+          <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">🏁 Logo GARDO BURGER (Site e Mobile)</label>
+          <div class="target-toggle-2">
+            <button type="button" class="tgt-btn active" id="tgt-site-logo" onclick="switchImgTarget('logo','site')">🖥️ LOGO SITE</button>
+            <button type="button" class="tgt-btn" id="tgt-mob-logo" onclick="switchImgTarget('logo','mob')">📱 LOGO MOBILE</button>
+          </div>
+          <input type="text" id="raw-logo" class="input" placeholder="Cole o código ou link do ImgBB aqui..." oninput="handleImgBBInput('logo')">
           <input type="hidden" id="url-logo">
           <div class="img-prev" id="prev-logo" style="height:120px;"><span>Pré-visualização da logo</span></div>
           <div class="img-controls">
@@ -591,7 +625,7 @@
       </div>
     </section>
 
-    <!-- ================= 4. CUPONS, DESTAQUES & ENQUETE ================= -->
+    <!-- ================= 4. CUPONS, 2 DESTAQUES MANIPULÁVEIS & ENQUETE ================= -->
     <section id="tab-promos" class="s-panel">
       <h2 class="sec-title-outer">CUPONS DE DESCONTO</h2>
       <div class="card">
@@ -605,7 +639,8 @@
         <div class="list-stack" id="cupons-list"></div>
       </div>
 
-      <h2 class="sec-title-outer">BANNERS DE DESTAQUE (VITRINE)</h2>
+      <h2 class="sec-title-outer">2 CARDS DE DESTAQUE (SITE + MOBILE)</h2>
+      <p style="text-align:center; font-size:12px; color:var(--muted); margin-bottom:8px;">Ative 1 card, os 2 ou nenhum. Escolha entre <strong>Anúncio (Cartão de Visita)</strong>, <strong>Enquete</strong>, <strong>Combo</strong> ou <strong>Cupom</strong> — tudo espelhado no site e no mobile, com opção de ocultar ou excluir.</p>
       <div id="destaques-list" class="list-stack"></div>
 
       <h2 class="sec-title-outer">ENQUETE PREMIADA DO GRID</h2>
@@ -670,7 +705,7 @@
   </div>
 </div>
 
-<!-- MODAL DE EDIÇÃO DE ITEM DO CARDÁPIO -->
+<!-- MODAL DE EDIÇÃO DE ITEM DO CARDÁPIO (FOTO SITE / FOTO MOBILE) -->
 <div class="modal-bg" id="edit-item-modal">
   <div class="modal-box">
     <div class="card-head">
@@ -716,16 +751,20 @@
     <div class="field"><label>Descrição</label><textarea id="ed-desc"></textarea></div>
 
     <div class="img-box">
-      <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Atualizar Imagem (Cole o código completo do ImgBB)</label>
-      <input type="text" id="raw-ed-img" class="input" placeholder="Cole o código completo do ImgBB aqui..." oninput="handleImgBBInput('ed-img')">
+      <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Enquadramento Individual (Foto Site / Foto Mobile)</label>
+      <div class="target-toggle-2">
+        <button type="button" class="tgt-btn active" id="tgt-site-ed-img" onclick="switchImgTarget('ed-img','site')">🖥️ FOTO SITE</button>
+        <button type="button" class="tgt-btn" id="tgt-mob-ed-img" onclick="switchImgTarget('ed-img','mob')">📱 FOTO MOBILE</button>
+      </div>
+      <input type="text" id="raw-ed-img" class="input" placeholder="Cole o código ou link do ImgBB aqui..." oninput="handleImgBBInput('ed-img')">
       <input type="hidden" id="url-ed-img">
       <div class="img-prev-grid">
         <div class="img-prev-slot">
-          <span class="img-prev-lbl">Desktop</span>
+          <span class="img-prev-lbl" id="lbl-slot-site-ed-img">Site</span>
           <div class="img-prev" id="prev-ed-img"><span>Sem imagem</span></div>
         </div>
         <div class="img-prev-slot">
-          <span class="img-prev-lbl mob">Mobile 90×90</span>
+          <span class="img-prev-lbl mob" id="lbl-slot-mob-ed-img">Mobile 90×90</span>
           <div class="img-prev-mob" id="prev-mob-ed-img"><span>90×90</span></div>
         </div>
       </div>
@@ -759,6 +798,7 @@
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const WHATSAPP_NUM = "5562982851065";
   const CACHE_KEY = "gardo_sheet_cache_v1";
+  const SOUND_KEY = "gardo_order_sound_v1";
   const DIAS_SEMANA = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
   const DIAS_CURTO = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
 
@@ -771,8 +811,12 @@
   let knownOrderIds = new Set();
   let firstTeleLoad = true;
   let sirenCtx = null;
+  let selectedSoundMode = (function(){
+    try { return localStorage.getItem(SOUND_KEY) || "siren"; } catch (e) { return "siren"; }
+  })();
 
-  /* SNAPSHOTS PARA EVITAR RE-RENDER DESNECESSÁRIO DURANTE EDIÇÃO */
+  /* ESTADO DO ENQUADRAMENTO POR SLOT (SITE vs MOBILE) */
+  const IMG_SLOTS_STATE = {};
   let LAST_SNAP_MENU = "", LAST_SNAP_CFG = "", LAST_SNAP_PROMOS = "", LAST_SNAP_PEDIDOS = "", LAST_SNAP_ESTOQUE = "";
 
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -788,91 +832,163 @@
     return !!(sec && sec.contains(active));
   }
 
-  /* ================= SIRENE INDUSTRIAL IMPONENTE (~3,2s) ================= */
-  function tocarSirenePolicia() {
+  /* ================= 3 SONS DE ALERTA DE PEDIDO (ATUALIZAÇÃO IMEDIATA AO CLICAR) ================= */
+  function ensureAudioCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!sirenCtx) sirenCtx = new AC();
+    if (sirenCtx.state === "suspended") sirenCtx.resume();
+    return sirenCtx;
+  }
+
+  function playOrderSound(mode) {
+    const m = mode || selectedSoundMode || "siren";
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!sirenCtx) sirenCtx = new AC();
-      if (sirenCtx.state === "suspended") sirenCtx.resume();
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
 
-      const now = sirenCtx.currentTime;
-      const dur = 3.2;
+      if (m === "coin") {
+        // Som 1: alerta duplo ascendente rápido (estilo moeda / confirmação)
+        const notes = [
+          { f: 987.77, t: 0, d: 0.08 },
+          { f: 1318.51, t: 0.08, d: 0.24 }
+        ];
+        notes.forEach(n => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          g.gain.setValueAtTime(0.18, now + n.t);
+          g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+          osc.connect(g).connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.02);
+        });
+      } else if (m === "levelup") {
+        // Som 3: sequência de 4 notas ascendentes (estilo 1UP / campainha de chegada)
+        const seq = [523.25, 659.25, 783.99, 1046.5];
+        seq.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "triangle";
+          const start = now + idx * 0.09;
+          osc.frequency.setValueAtTime(freq, start);
+          g.gain.setValueAtTime(0.28, start);
+          g.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
+          osc.connect(g).connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.18);
+        });
+      } else {
+        // Som 2: sirene industrial imponente (~3,2s)
+        const dur = 3.2;
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.setValueAtTime(-14, now);
+        comp.ratio.setValueAtTime(6, now);
 
-      const comp = sirenCtx.createDynamicsCompressor();
-      comp.threshold.setValueAtTime(-14, now);
-      comp.ratio.setValueAtTime(6, now);
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(900, now);
+        filter.Q.setValueAtTime(1.1, now);
 
-      const filter = sirenCtx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.setValueAtTime(900, now);
-      filter.Q.setValueAtTime(1.1, now);
+        const shaper = ctx.createWaveShaper();
+        const curve = new Float32Array(256);
+        for (let i = 0; i < 256; i++) {
+          const x = (i * 2) / 256 - 1;
+          curve[i] = Math.tanh(x * 2.4);
+        }
+        shaper.curve = curve;
 
-      const shaper = sirenCtx.createWaveShaper();
-      const curve = new Float32Array(256);
-      for (let i = 0; i < 256; i++) {
-        const x = (i * 2) / 256 - 1;
-        curve[i] = Math.tanh(x * 2.4);
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.001, now);
+        masterGain.gain.linearRampToValueAtTime(0.45, now + 0.35);
+        masterGain.gain.setValueAtTime(0.45, now + 2.45);
+        masterGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        filter.connect(shaper);
+        shaper.connect(masterGain);
+        masterGain.connect(comp);
+        comp.connect(ctx.destination);
+
+        const layers = [
+          { type: "sawtooth", fStart: 155, fPeak: 510, fEnd: 210, vol: 0.45 },
+          { type: "sawtooth", fStart: 158, fPeak: 517, fEnd: 213, vol: 0.40 },
+          { type: "square",   fStart: 310, fPeak: 1020, fEnd: 420, vol: 0.18 }
+        ];
+        layers.forEach(l => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = l.type;
+          g.gain.setValueAtTime(l.vol, now);
+          osc.frequency.setValueAtTime(l.fStart, now);
+          osc.frequency.exponentialRampToValueAtTime(l.fPeak, now + 1.35);
+          osc.frequency.setValueAtTime(l.fPeak, now + 1.95);
+          osc.frequency.exponentialRampToValueAtTime(l.fEnd, now + dur);
+          osc.connect(g);
+          g.connect(filter);
+          osc.start(now);
+          osc.stop(now + dur + 0.05);
+        });
       }
-      shaper.curve = curve;
-
-      const masterGain = sirenCtx.createGain();
-      masterGain.gain.setValueAtTime(0.001, now);
-      masterGain.gain.linearRampToValueAtTime(0.45, now + 0.35);
-      masterGain.gain.setValueAtTime(0.45, now + 2.45);
-      masterGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-      filter.connect(shaper);
-      shaper.connect(masterGain);
-      masterGain.connect(comp);
-      comp.connect(sirenCtx.destination);
-
-      const layers = [
-        { type: "sawtooth", fStart: 155, fPeak: 510, fEnd: 210, vol: 0.45 },
-        { type: "sawtooth", fStart: 158, fPeak: 517, fEnd: 213, vol: 0.40 },
-        { type: "square",   fStart: 310, fPeak: 1020, fEnd: 420, vol: 0.18 }
-      ];
-
-      layers.forEach(l => {
-        const osc = sirenCtx.createOscillator();
-        const g = sirenCtx.createGain();
-        osc.type = l.type;
-        g.gain.setValueAtTime(l.vol, now);
-
-        osc.frequency.setValueAtTime(l.fStart, now);
-        osc.frequency.exponentialRampToValueAtTime(l.fPeak, now + 1.35);
-        osc.frequency.setValueAtTime(l.fPeak, now + 1.95);
-        osc.frequency.exponentialRampToValueAtTime(l.fEnd, now + dur);
-
-        osc.connect(g);
-        g.connect(filter);
-        osc.start(now);
-        osc.stop(now + dur + 0.05);
-      });
     } catch (e) {}
   }
 
-  /* ================= MOTOR IMGBB AUTO + DUPLA PRÉVIA (DESKTOP + MOBILE 90×90) ================= */
-  function parseImgMeta(raw) {
-    const s = String(raw || "").trim();
-    if (!s) return { cleanUrl: "", x: 50, y: 50, z: 100 };
-    const m = s.match(/#gpos=(\d+),(\d+),(\d+)$/i);
-    if (m) {
-      return {
-        cleanUrl: s.replace(/#gpos=\d+,\d+,\d+$/i, ""),
-        x: Math.min(100, Math.max(0, Number(m[1]))),
-        y: Math.min(100, Math.max(0, Number(m[2]))),
-        z: Math.min(300, Math.max(40, Number(m[3])))
-      };
-    }
-    return { cleanUrl: s, x: 50, y: 50, z: 100 };
+  function renderSoundButtons() {
+    document.querySelectorAll("#sound-tri-grid .snd-opt-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-snd") === selectedSoundMode);
+    });
   }
 
-  function buildImgUrlWithFrame(cleanUrl, x, y, z) {
-    const u = String(cleanUrl || "").replace(/#gpos=\d+,\d+,\d+$/i, "").trim();
+  async function selectOrderSound(mode) {
+    selectedSoundMode = mode;
+    try { localStorage.setItem(SOUND_KEY, mode); } catch (e) {}
+    renderSoundButtons();
+    playOrderSound(mode);
+    const labels = { coin: "SOM 1 (ALERTA DUPLO)", siren: "SOM 2 (SIRENE FORTE)", levelup: "SOM 3 (CAMPAINHA / 1UP)" };
+    toast(`SOM ATIVO: ${labels[mode] || mode.toUpperCase()}`);
+    if (ADMIN_PIN) {
+      PUBLIC_DATA.config = PUBLIC_DATA.config || {};
+      PUBLIC_DATA.config.somPedido = mode;
+      LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config);
+      broadcastEcossistema();
+      try { await apiPost({ action: "updateConfig", key: "somPedido", value: mode }); } catch (e) {}
+    }
+  }
+
+  /* ================= MOTOR IMGBB + FOTO SITE / FOTO MOBILE INDEPENDENTES ================= */
+  function parseFramePart(str) {
+    const m = String(str || "").match(/(\d+),(\d+),(\d+)/);
+    if (!m) return { x: 50, y: 50, z: 100 };
+    return {
+      x: Math.min(100, Math.max(0, Number(m[1]))),
+      y: Math.min(100, Math.max(0, Number(m[2]))),
+      z: Math.min(300, Math.max(40, Number(m[3])))
+    };
+  }
+
+  function parseImgMeta(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return { cleanUrl: "", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 }, x: 50, y: 50, z: 100 };
+    const mSite = s.match(/#gpos=(\d+,\d+,\d+)/i);
+    const mMob = s.match(/#gmob=(\d+,\d+,\d+)/i);
+    const cleanUrl = s.replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim();
+    const site = mSite ? parseFramePart(mSite[1]) : { x: 50, y: 50, z: 100 };
+    const mob = mMob ? parseFramePart(mMob[1]) : Object.assign({}, site);
+    return { cleanUrl, site, mob, x: site.x, y: site.y, z: site.z };
+  }
+
+  function buildImgUrlDual(cleanUrl, site, mob) {
+    const u = String(cleanUrl || "").replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim();
     if (!u) return "";
-    if (Number(x) === 50 && Number(y) === 50 && Number(z) === 100) return u;
-    return `${u}#gpos=${x},${y},${z}`;
+    let out = u;
+    if (Number(site.x) !== 50 || Number(site.y) !== 50 || Number(site.z) !== 100) {
+      out += `#gpos=${site.x},${site.y},${site.z}`;
+    }
+    if (Number(mob.x) !== 50 || Number(mob.y) !== 50 || Number(mob.z) !== 100) {
+      out += `#gmob=${mob.x},${mob.y},${mob.z}`;
+    }
+    return out;
   }
 
   function imgFrameStyle(x, y, z) {
@@ -905,47 +1021,77 @@
     return mUrl ? mUrl[0].trim() : "";
   }
 
-  function loadImgSlot(slot, fullUrl) {
-    const meta = parseImgMeta(fullUrl);
+  function syncSlotInputsFromState(slot) {
+    const st = IMG_SLOTS_STATE[slot] || { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } };
+    const activeFrm = st.target === "mob" ? st.mob : st.site;
     const urlEl = document.getElementById("url-" + slot);
     const xEl = document.getElementById("pos-x-" + slot);
     const yEl = document.getElementById("pos-y-" + slot);
     const zEl = document.getElementById("pos-z-" + slot);
-    if (urlEl) urlEl.value = buildImgUrlWithFrame(meta.cleanUrl, meta.x, meta.y, meta.z);
-    if (xEl) xEl.value = meta.x;
-    if (yEl) yEl.value = meta.y;
-    if (zEl) zEl.value = meta.z;
-    renderPrevBox(slot, meta.cleanUrl, meta.x, meta.y, meta.z);
+    const bSite = document.getElementById("tgt-site-" + slot);
+    const bMob = document.getElementById("tgt-mob-" + slot);
+    const lSite = document.getElementById("lbl-slot-site-" + slot);
+    const lMob = document.getElementById("lbl-slot-mob-" + slot);
+
+    if (urlEl) urlEl.value = buildImgUrlDual(st.cleanUrl, st.site, st.mob);
+    if (xEl) xEl.value = activeFrm.x;
+    if (yEl) yEl.value = activeFrm.y;
+    if (zEl) zEl.value = activeFrm.z;
+    if (bSite) bSite.classList.toggle("active", st.target !== "mob");
+    if (bMob) bMob.classList.toggle("active", st.target === "mob");
+    if (lSite) lSite.textContent = st.target !== "mob" ? "Site (Editando)" : "Site";
+    if (lMob) lMob.textContent = st.target === "mob" ? "Mobile 90×90 (Editando)" : "Mobile 90×90";
+
+    renderPrevBox(slot, st.cleanUrl, st.site, st.mob, activeFrm);
   }
 
-  function applyTransformToBox(box, cleanUrl, st) {
-    if (!box) return;
-    if (!cleanUrl) return;
+  function loadImgSlot(slot, fullUrl) {
+    const meta = parseImgMeta(fullUrl);
+    IMG_SLOTS_STATE[slot] = {
+      cleanUrl: meta.cleanUrl,
+      target: "site",
+      site: Object.assign({}, meta.site),
+      mob: Object.assign({}, meta.mob)
+    };
+    syncSlotInputsFromState(slot);
+  }
+
+  function switchImgTarget(slot, target) {
+    if (!IMG_SLOTS_STATE[slot]) {
+      const meta = parseImgMeta(document.getElementById("url-" + slot)?.value || "");
+      IMG_SLOTS_STATE[slot] = { cleanUrl: meta.cleanUrl, target: "site", site: meta.site, mob: meta.mob };
+    }
+    IMG_SLOTS_STATE[slot].target = target === "mob" ? "mob" : "site";
+    syncSlotInputsFromState(slot);
+  }
+
+  function applyTransformToBox(box, cleanUrl, stCss) {
+    if (!box || !cleanUrl) return;
     const existing = box.querySelector("img");
     if (existing && existing.getAttribute("data-orig") === cleanUrl) {
-      existing.style.cssText = st;
+      existing.style.cssText = stCss;
       return;
     }
-    box.innerHTML = `<img src="${cdnImg(cleanUrl, 640)}" data-orig="${esc(cleanUrl)}" style="${st}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">`;
+    box.innerHTML = `<img src="${cdnImg(cleanUrl, 640)}" data-orig="${esc(cleanUrl)}" style="${stCss}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">`;
   }
 
-  function renderPrevBox(slot, cleanUrl, x, y, z) {
+  function renderPrevBox(slot, cleanUrl, siteFrm, mobFrm, activeFrm) {
     const box = document.getElementById("prev-" + slot);
     const mobBox = document.getElementById("prev-mob-" + slot);
     const lx = document.getElementById("lbl-x-" + slot);
     const ly = document.getElementById("lbl-y-" + slot);
     const lz = document.getElementById("lbl-z-" + slot);
-    if (lx) lx.textContent = x + "%";
-    if (ly) ly.textContent = y + "%";
-    if (lz) lz.textContent = z + "%";
+    const cur = activeFrm || siteFrm;
+    if (lx) lx.textContent = cur.x + "%";
+    if (ly) ly.textContent = cur.y + "%";
+    if (lz) lz.textContent = cur.z + "%";
     if (!cleanUrl) {
       if (box) box.innerHTML = "<span>Cole o código do ImgBB acima</span>";
       if (mobBox) mobBox.innerHTML = "<span>90×90</span>";
       return;
     }
-    const st = imgFrameStyle(x, y, z);
-    applyTransformToBox(box, cleanUrl, st);
-    applyTransformToBox(mobBox, cleanUrl, st);
+    applyTransformToBox(box, cleanUrl, imgFrameStyle(siteFrm.x, siteFrm.y, siteFrm.z));
+    applyTransformToBox(mobBox, cleanUrl, imgFrameStyle(mobFrm.x, mobFrm.y, mobFrm.z));
   }
 
   function handleImgBBInput(slot) {
@@ -953,33 +1099,38 @@
     if (!rawEl) return;
     const extracted = extractImgBB(rawEl.value);
     if (!extracted) return;
-    const x = Number(document.getElementById("pos-x-" + slot)?.value ?? 50);
-    const y = Number(document.getElementById("pos-y-" + slot)?.value ?? 50);
-    const z = Number(document.getElementById("pos-z-" + slot)?.value ?? 100);
-    document.getElementById("url-" + slot).value = buildImgUrlWithFrame(extracted, x, y, z);
-    renderPrevBox(slot, extracted, x, y, z);
+    if (!IMG_SLOTS_STATE[slot]) {
+      IMG_SLOTS_STATE[slot] = { cleanUrl: extracted, target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } };
+    } else {
+      IMG_SLOTS_STATE[slot].cleanUrl = extracted;
+    }
     rawEl.value = extracted;
+    syncSlotInputsFromState(slot);
     toast("URL DO IMGBB EXTRAÍDA AUTOMATICAMENTE!");
   }
 
   function updateImgFrame(slot) {
-    const urlEl = document.getElementById("url-" + slot);
-    const { cleanUrl } = parseImgMeta(urlEl ? urlEl.value : "");
+    if (!IMG_SLOTS_STATE[slot]) {
+      const meta = parseImgMeta(document.getElementById("url-" + slot)?.value || "");
+      IMG_SLOTS_STATE[slot] = { cleanUrl: meta.cleanUrl, target: "site", site: meta.site, mob: meta.mob };
+    }
+    const st = IMG_SLOTS_STATE[slot];
     const x = Number(document.getElementById("pos-x-" + slot)?.value ?? 50);
     const y = Number(document.getElementById("pos-y-" + slot)?.value ?? 50);
     const z = Number(document.getElementById("pos-z-" + slot)?.value ?? 100);
-    if (urlEl && cleanUrl) urlEl.value = buildImgUrlWithFrame(cleanUrl, x, y, z);
-    renderPrevBox(slot, cleanUrl, x, y, z);
+    if (st.target === "mob") st.mob = { x, y, z };
+    else st.site = { x, y, z };
+    const urlEl = document.getElementById("url-" + slot);
+    if (urlEl && st.cleanUrl) urlEl.value = buildImgUrlDual(st.cleanUrl, st.site, st.mob);
+    renderPrevBox(slot, st.cleanUrl, st.site, st.mob, { x, y, z });
   }
 
   function resetImgFrame(slot) {
-    const xEl = document.getElementById("pos-x-" + slot);
-    const yEl = document.getElementById("pos-y-" + slot);
-    const zEl = document.getElementById("pos-z-" + slot);
-    if (xEl) xEl.value = 50;
-    if (yEl) yEl.value = 50;
-    if (zEl) zEl.value = 100;
-    updateImgFrame(slot);
+    if (!IMG_SLOTS_STATE[slot]) return;
+    const st = IMG_SLOTS_STATE[slot];
+    if (st.target === "mob") st.mob = { x: 50, y: 50, z: 100 };
+    else st.site = { x: 50, y: 50, z: 100 };
+    syncSlotInputsFromState(slot);
   }
 
   function removerImgSlot(slot) {
@@ -987,8 +1138,8 @@
     const urlEl = document.getElementById("url-" + slot);
     if (rawEl) rawEl.value = "";
     if (urlEl) urlEl.value = "";
-    resetImgFrame(slot);
-    renderPrevBox(slot, "", 50, 50, 100);
+    IMG_SLOTS_STATE[slot] = { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } };
+    syncSlotInputsFromState(slot);
     toast("IMAGEM REMOVIDA!");
   }
 
@@ -1030,10 +1181,7 @@
     if (!pin) { toast("DIGITE A SENHA DE ADMINISTRADOR", true); return; }
 
     ADMIN_PIN = pin;
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) { if (!sirenCtx) sirenCtx = new AC(); if (sirenCtx.state === "suspended") sirenCtx.resume(); }
-    } catch (e) {}
+    try { ensureAudioCtx(); } catch (e) {}
 
     try {
       const cachedRaw = localStorage.getItem(CACHE_KEY);
@@ -1045,6 +1193,7 @@
 
     document.getElementById("login-screen").style.display = "none";
     document.getElementById("sup-app").style.display = "block";
+    renderSoundButtons();
     gardoPageView("/suporte", "GARDO BURGER — Painel de Suporte");
     toast("ACESSO LIBERADO, SENHOR ALAN!");
 
@@ -1060,7 +1209,14 @@
         fetch(API_URL + "?t=" + Date.now(), { redirect: "follow", cache: "no-store" }).then(r => r.json()),
         apiPost({ action: "getTelemetria" })
       ]);
-      if (pubRes && pubRes.ok) PUBLIC_DATA = pubRes;
+      if (pubRes && pubRes.ok) {
+        PUBLIC_DATA = pubRes;
+        if (PUBLIC_DATA.config && PUBLIC_DATA.config.somPedido) {
+          selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase();
+          try { localStorage.setItem(SOUND_KEY, selectedSoundMode); } catch (e) {}
+          renderSoundButtons();
+        }
+      }
       if (teleRes && teleRes.ok) {
         TELE_DATA = teleRes;
         if (Array.isArray(teleRes.pedidos)) {
@@ -1071,7 +1227,7 @@
           } else {
             const temNovo = idsAtuais.some(id => !knownOrderIds.has(id));
             if (temNovo) {
-              tocarSirenePolicia();
+              playOrderSound(selectedSoundMode);
               toast("🚨 NOVO PEDIDO NA TELA!");
             }
             idsAtuais.forEach(id => knownOrderIds.add(id));
@@ -1314,12 +1470,12 @@
     const el = document.getElementById("admin-menu-list");
     el.innerHTML = list.map(item => {
       const m = parseImgMeta(item.img);
-      const isCustomFrame = (m.x !== 50 || m.y !== 50 || m.z !== 100);
+      const isCustom = (m.site.x !== 50 || m.site.y !== 50 || m.site.z !== 100 || m.mob.x !== 50 || m.mob.y !== 50 || m.mob.z !== 100);
       const frameBadge = m.cleanUrl
-        ? `<span class="img-frame-badge">🔍 ${m.z}%${isCustomFrame ? ` • ${m.x}/${m.y}` : ''}</span>`
+        ? `<span class="img-frame-badge">S:${m.site.z}% • M:${m.mob.z}%${isCustom ? ' ★' : ''}</span>`
         : "";
       const imgHtml = m.cleanUrl
-        ? `<img src="${cdnImg(m.cleanUrl, 640)}" data-orig="${esc(m.cleanUrl)}" style="${imgFrameStyle(m.x, m.y, m.z)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">${frameBadge}`
+        ? `<img src="${cdnImg(m.cleanUrl, 640)}" data-orig="${esc(m.cleanUrl)}" style="${imgFrameStyle(m.site.x, m.site.y, m.site.z)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">${frameBadge}`
         : `<span>Sem imagem cadastrada</span>`;
       return `<div class="m-item-card">
         <div class="m-item-thumb">${imgHtml}</div>
@@ -1346,6 +1502,9 @@
     const price = parseFloat(document.getElementById("n-price").value);
     if (!name || isNaN(price) || price <= 0) { toast("INFORME NOME E PREÇO VÁLIDO", true); return; }
 
+    const st = IMG_SLOTS_STATE["n-img"];
+    const finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-n-img").value.trim();
+
     const novoObj = {
       id: "temp-" + Date.now(),
       ativo: true,
@@ -1358,7 +1517,7 @@
       flag: document.getElementById("n-flag").value,
       featured: document.getElementById("n-feat").value === "true",
       desc: document.getElementById("n-desc").value.trim(),
-      img: document.getElementById("url-n-img").value.trim()
+      img: finalImg
     };
 
     PUBLIC_DATA.menu.push(novoObj);
@@ -1406,6 +1565,9 @@
 
   async function salvarEdicaoItem() {
     const id = document.getElementById("ed-id").value;
+    const st = IMG_SLOTS_STATE["ed-img"];
+    const finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-ed-img").value.trim();
+
     const updated = {
       id,
       name: document.getElementById("ed-name").value.trim().toUpperCase(),
@@ -1416,7 +1578,7 @@
       flag: document.getElementById("ed-flag").value,
       featured: document.getElementById("ed-feat").value === "true",
       desc: document.getElementById("ed-desc").value.trim(),
-      img: document.getElementById("url-ed-img").value.trim()
+      img: finalImg
     };
 
     const idx = (PUBLIC_DATA.menu || []).findIndex(x => x.id === id);
@@ -1425,7 +1587,7 @@
     broadcastEcossistema();
     renderAdminMenu();
     fecharModalItem();
-    toast("ITEM ATUALIZADO E SINCRONIZADO!");
+    toast("ITEM E ENQUADRAMENTO SALVOS!");
 
     await apiPost(Object.assign({ action: "updateItem" }, updated));
   }
@@ -1568,7 +1730,8 @@
     };
     const pixVal = document.getElementById("cfg-pix").value.trim();
     const pagVal = document.getElementById("cfg-pagbank").value.trim();
-    const logoVal = document.getElementById("url-logo").value.trim();
+    const stLogo = IMG_SLOTS_STATE["logo"];
+    const logoVal = stLogo ? buildImgUrlDual(stLogo.cleanUrl, stLogo.site, stLogo.mob) : document.getElementById("url-logo").value.trim();
 
     PUBLIC_DATA.config.freteConfig = JSON.stringify(freteObj);
     PUBLIC_DATA.config.pixChave = pixVal;
@@ -1602,51 +1765,66 @@
         </div>
       </div>`).join("");
 
-    const dests = PUBLIC_DATA.destaques || [];
+    const dests = (PUBLIC_DATA.destaques || []).slice(0, 2);
     document.getElementById("destaques-list").innerHTML = dests.map((d, idx) => {
       const slot = "dest-" + idx;
       const m = parseImgMeta(d.img || "");
+      IMG_SLOTS_STATE[slot] = { cleanUrl: m.cleanUrl, target: "site", site: m.site, mob: m.mob };
+      const tipoAtual = d.tipoAcao || "anuncio";
       return `<div class="card">
-        <div class="card-head"><h3>⭐ DESTAQUE ${idx + 1} (${d.id})</h3></div>
-        <div class="grid-2">
-          <div class="field"><label>Status</label><select id="d-ativo-${idx}"><option value="true" ${d.ativo ? 'selected' : ''}>Ativo no Topo</option><option value="false" ${!d.ativo ? 'selected' : ''}>Desativado</option></select></div>
-          <div class="field"><label>Tag Dourada</label><input type="text" id="d-tag-${idx}" class="input" value="${esc(d.tag)}"></div>
+        <div class="card-head">
+          <h3>⭐ CARD DESTAQUE ${idx + 1} (${d.id})</h3>
+          <span class="badge-pill">${d.ativo ? 'ATIVO NO SITE & MOBILE' : 'OCULTO / DESATIVADO'}</span>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Visibilidade</label><select id="d-ativo-${idx}"><option value="true" ${d.ativo ? 'selected' : ''}>Ativo (Site + Mobile)</option><option value="false" ${!d.ativo ? 'selected' : ''}>Oculto / Desativado</option></select></div>
+          <div class="field"><label>Formato do Card</label>
+            <select id="d-tipo-${idx}" onchange="toggleDestFields(${idx})">
+              <option value="anuncio" ${tipoAtual === 'anuncio' || tipoAtual === 'link' ? 'selected' : ''}>Anúncio (Cartão de Visita)</option>
+              <option value="enquete" ${tipoAtual === 'enquete' ? 'selected' : ''}>Enquete (Título + Grade 2x2)</option>
+              <option value="item" ${tipoAtual === 'item' ? 'selected' : ''}>Combo / Item do Grid</option>
+              <option value="cupom" ${tipoAtual === 'cupom' ? 'selected' : ''}>Cupom Interativo</option>
+            </select>
+          </div>
+          <div class="field"><label>Tag / Selo</label><input type="text" id="d-tag-${idx}" class="input" value="${esc(d.tag)}"></div>
         </div>
         <div class="grid-2">
-          <div class="field"><label>Título</label><input type="text" id="d-tit-${idx}" class="input" value="${esc(d.titulo)}"></div>
-          <div class="field"><label>Texto do Botão</label><input type="text" id="d-btn-${idx}" class="input" value="${esc(d.btnTexto)}"></div>
+          <div class="field"><label>Título / Nome (ou Pergunta da Enquete)</label><input type="text" id="d-tit-${idx}" class="input" value="${esc(d.titulo)}"></div>
+          <div class="field"><label>Texto do Botão</label><input type="text" id="d-btn-${idx}" class="input" value="${esc(d.btnTexto || (tipoAtual === 'enquete' ? 'CONFIRMAR RESPOSTA' : (tipoAtual === 'cupom' ? 'COPIAR E USAR CUPOM' : 'ACESSAR AGORA')))}"></div>
         </div>
-        <div class="field"><label>Descrição</label><input type="text" id="d-desc-${idx}" class="input" value="${esc(d.desc)}"></div>
-        <div class="grid-2">
-          <div class="field"><label>Tipo de Ação</label><select id="d-tipo-${idx}"><option value="link" ${d.tipoAcao === 'link' ? 'selected' : ''}>Abrir Link Externo</option><option value="item" ${d.tipoAcao === 'item' ? 'selected' : ''}>Adicionar Item ao Pedido</option></select></div>
-          <div class="field"><label>Link ou ID do Item</label><input type="text" id="d-val-${idx}" class="input" value="${esc(d.valorAcao)}"></div>
-        </div>
+        <div class="field"><label>Breve Descrição (ou Código do Cupom / Alternativas A|B|C|D)</label><input type="text" id="d-desc-${idx}" class="input" value="${esc(d.desc)}"></div>
+        <div class="field"><label>Link do Anúncio / ID do Item / Código do Cupom</label><input type="text" id="d-val-${idx}" class="input" value="${esc(d.valorAcao)}"></div>
+
         <div class="img-box">
-          <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Imagem do Destaque (Cole o código completo do ImgBB)</label>
-          <input type="text" id="raw-${slot}" class="input" value="${esc(m.cleanUrl)}" placeholder="Cole o código completo do ImgBB aqui..." oninput="handleImgBBInput('${slot}')">
+          <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Imagem do Destaque (Site e Mobile)</label>
+          <div class="target-toggle-2">
+            <button type="button" class="tgt-btn active" id="tgt-site-${slot}" onclick="switchImgTarget('${slot}','site')">🖥️ FOTO SITE</button>
+            <button type="button" class="tgt-btn" id="tgt-mob-${slot}" onclick="switchImgTarget('${slot}','mob')">📱 FOTO MOBILE</button>
+          </div>
+          <input type="text" id="raw-${slot}" class="input" value="${esc(m.cleanUrl)}" placeholder="Cole o código ou link do ImgBB aqui..." oninput="handleImgBBInput('${slot}')">
           <input type="hidden" id="url-${slot}" value="${esc(d.img || '')}">
           <div class="img-prev-grid">
             <div class="img-prev-slot">
-              <span class="img-prev-lbl">Desktop</span>
-              <div class="img-prev" id="prev-${slot}">${m.cleanUrl ? `<img src="${cdnImg(m.cleanUrl, 640)}" data-orig="${esc(m.cleanUrl)}" style="${imgFrameStyle(m.x, m.y, m.z)}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">` : '<span>Sem imagem definida</span>'}</div>
+              <span class="img-prev-lbl" id="lbl-slot-site-${slot}">Site (Editando)</span>
+              <div class="img-prev" id="prev-${slot}">${m.cleanUrl ? `<img src="${cdnImg(m.cleanUrl, 640)}" data-orig="${esc(m.cleanUrl)}" style="${imgFrameStyle(m.site.x, m.site.y, m.site.z)}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">` : '<span>Sem imagem definida</span>'}</div>
             </div>
             <div class="img-prev-slot">
-              <span class="img-prev-lbl mob">Mobile 90×90</span>
-              <div class="img-prev-mob" id="prev-mob-${slot}">${m.cleanUrl ? `<img src="${cdnImg(m.cleanUrl, 640)}" data-orig="${esc(m.cleanUrl)}" style="${imgFrameStyle(m.x, m.y, m.z)}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">` : '<span>90×90</span>'}</div>
+              <span class="img-prev-lbl mob" id="lbl-slot-mob-${slot}">Mobile 90×90</span>
+              <div class="img-prev-mob" id="prev-mob-${slot}">${m.cleanUrl ? `<img src="${cdnImg(m.cleanUrl, 640)}" data-orig="${esc(m.cleanUrl)}" style="${imgFrameStyle(m.mob.x, m.mob.y, m.mob.z)}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">` : '<span>90×90</span>'}</div>
             </div>
           </div>
           <div class="img-controls">
             <div class="ctrl-row">
-              <div class="ctrl-head"><span>↔ Horizontal</span><span id="lbl-x-${slot}">${m.x}%</span></div>
-              <input type="range" min="0" max="100" value="${m.x}" id="pos-x-${slot}" class="gardo-range" oninput="updateImgFrame('${slot}')">
+              <div class="ctrl-head"><span>↔ Horizontal</span><span id="lbl-x-${slot}">${m.site.x}%</span></div>
+              <input type="range" min="0" max="100" value="${m.site.x}" id="pos-x-${slot}" class="gardo-range" oninput="updateImgFrame('${slot}')">
             </div>
             <div class="ctrl-row">
-              <div class="ctrl-head"><span>↕ Vertical</span><span id="lbl-y-${slot}">${m.y}%</span></div>
-              <input type="range" min="0" max="100" value="${m.y}" id="pos-y-${slot}" class="gardo-range" oninput="updateImgFrame('${slot}')">
+              <div class="ctrl-head"><span>↕ Vertical</span><span id="lbl-y-${slot}">${m.site.y}%</span></div>
+              <input type="range" min="0" max="100" value="${m.site.y}" id="pos-y-${slot}" class="gardo-range" oninput="updateImgFrame('${slot}')">
             </div>
             <div class="ctrl-row">
-              <div class="ctrl-head"><span>🔍 Zoom Progressivo (40% a 300%)</span><span id="lbl-z-${slot}">${m.z}%</span></div>
-              <input type="range" min="40" max="300" value="${m.z}" id="pos-z-${slot}" class="gardo-range" oninput="updateImgFrame('${slot}')">
+              <div class="ctrl-head"><span>🔍 Zoom Progressivo (40% a 300%)</span><span id="lbl-z-${slot}">${m.site.z}%</span></div>
+              <input type="range" min="40" max="300" value="${m.site.z}" id="pos-z-${slot}" class="gardo-range" oninput="updateImgFrame('${slot}')">
             </div>
             <div class="grid-2">
               <button type="button" class="btn-sec" onclick="resetImgFrame('${slot}')">↺ CENTRALIZAR</button>
@@ -1654,7 +1832,11 @@
             </div>
           </div>
         </div>
-        <button type="button" class="btn-orange" onclick="salvarDestaque('${d.id}', ${idx})">💾 SALVAR DESTAQUE ${idx + 1}</button>
+
+        <div class="grid-2">
+          <button type="button" class="btn-orange" onclick="salvarDestaque('${d.id}', ${idx})">💾 SALVAR DESTAQUE ${idx + 1}</button>
+          <button type="button" class="btn-del-fast" onclick="excluirDestaque('${d.id}', ${idx})">🗑️ EXCLUIR DESTAQUE ${idx + 1}</button>
+        </div>
       </div>`;
     }).join("");
 
@@ -1669,6 +1851,31 @@
     document.getElementById("eq-tdesc").value = eq.tipoDesc || "porcentagem";
     document.getElementById("eq-vdesc").value = eq.valorDesc || 10;
     document.getElementById("eq-min").value = eq.minimo || 30;
+  }
+
+  function toggleDestFields(idx) {
+    const tipo = document.getElementById("d-tipo-" + idx)?.value;
+    const descEl = document.getElementById("d-desc-" + idx);
+    const valEl = document.getElementById("d-val-" + idx);
+    const btnEl = document.getElementById("d-btn-" + idx);
+    if (!descEl || !valEl || !btnEl) return;
+    if (tipo === "enquete") {
+      descEl.placeholder = "Ex: Opção A | Opção B | Opção C | Opção D";
+      valEl.placeholder = "Letra correta (A, B, C ou D) ou cupom";
+      if (!btnEl.value.trim()) btnEl.value = "CONFIRMAR RESPOSTA";
+    } else if (tipo === "cupom") {
+      descEl.placeholder = "Ex: 15% OFF em pedidos acima de R$ 40";
+      valEl.placeholder = "Código do cupom (ex: GARDO15)";
+      if (!btnEl.value.trim()) btnEl.value = "COPIAR E APLICAR CUPOM";
+    } else if (tipo === "item") {
+      descEl.placeholder = "Descrição curta do combo ou item";
+      valEl.placeholder = "ID do item no cardápio";
+      if (!btnEl.value.trim()) btnEl.value = "+ ADICIONAR COMBO";
+    } else {
+      descEl.placeholder = "Breve descrição do anúncio / cartão de visita";
+      valEl.placeholder = "https://... (link do botão)";
+      if (!btnEl.value.trim()) btnEl.value = "ACESSAR AGORA";
+    }
   }
 
   async function criarCupom() {
@@ -1713,6 +1920,9 @@
 
   async function salvarDestaque(id, idx) {
     const slot = "dest-" + idx;
+    const st = IMG_SLOTS_STATE[slot];
+    const finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-" + slot).value.trim();
+
     const payload = {
       action: "updateDestaque",
       id,
@@ -1723,15 +1933,32 @@
       desc: document.getElementById("d-desc-" + idx).value.trim(),
       tipoAcao: document.getElementById("d-tipo-" + idx).value,
       valorAcao: document.getElementById("d-val-" + idx).value.trim(),
-      img: document.getElementById("url-" + slot).value.trim(),
-      seloIlustrativa: true
+      img: finalImg,
+      seloIlustrativa: false
     };
 
     if (PUBLIC_DATA.destaques[idx]) Object.assign(PUBLIC_DATA.destaques[idx], payload);
     LAST_SNAP_PROMOS = JSON.stringify({ c: PUBLIC_DATA.cupons, d: PUBLIC_DATA.destaques, e: PUBLIC_DATA.enquete });
     broadcastEcossistema();
-    toast("DESTAQUE SALVO E SINCRONIZADO!");
+    renderPromos();
+    toast(`DESTAQUE ${idx + 1} SALVO E SINCRONIZADO!`);
     await apiPost(payload);
+  }
+
+  async function excluirDestaque(id, idx) {
+    if (!confirm(`Excluir o Destaque ${idx + 1} (${id})?`)) return;
+    isSyncing = true;
+    if (PUBLIC_DATA.destaques[idx]) {
+      PUBLIC_DATA.destaques[idx] = Object.assign({}, PUBLIC_DATA.destaques[idx], {
+        ativo: false, titulo: "", desc: "", tag: "", btnTexto: "", valorAcao: "", img: ""
+      });
+    }
+    LAST_SNAP_PROMOS = JSON.stringify({ c: PUBLIC_DATA.cupons, d: PUBLIC_DATA.destaques, e: PUBLIC_DATA.enquete });
+    broadcastEcossistema();
+    renderPromos();
+    toast("DESTAQUE EXCLUÍDO!");
+    try { await apiPost({ action: "updateDestaque", id, ativo: false, titulo: "", desc: "", tag: "", btnTexto: "", valorAcao: "", img: "" }); } catch (e) {}
+    isSyncing = false;
   }
 
   async function salvarEnquete(resetarTrava) {
