@@ -211,7 +211,6 @@
     padding: 3px 6px; border-radius: 5px; z-index: 5; pointer-events: none; line-height: 1;
   }
 
-  /* BOTÃO GARDO RETANGULAR ESTREITO COM RAIO DISCRETO LARANJA -> BRANCO */
   .hero-gardo-slot {
     width: 100%; max-width: 440px; margin: 6px auto 0;
   }
@@ -366,7 +365,7 @@
     50% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7), 0 0 10px 4px rgba(37, 211, 102, 0.14); transform: scale(1.04); }
   }
 
-  /* POP-UPS PADRONIZADAS (MODELO SEGUNDO ANEXO + X ANIMADO) */
+  /* POP-UPS PADRONIZADAS */
   .item-modal-bg, .quiz-popup-bg, .adm-login-bg {
     position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92);
     z-index: 980; display: none; align-items: center; justify-content: center; padding: 14px 12px;
@@ -440,7 +439,6 @@
   .quiz-feedback.err { color: #fca5a5; }
   .quiz-feedback.lock { color: #fbbf24; font-size: 12px; }
 
-  /* EFEITO CONFETES / BOMBA NA POP-UP PADRONIZADA */
   .fx-confetti-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
   .confetti-piece {
     position: absolute; top: -14px; width: 8px; height: 14px; border-radius: 2px;
@@ -458,7 +456,6 @@
 
   .quiz-code-box { position: relative; z-index: 2; background: #050505; border: 2px dashed var(--gold); color: #fbbf24; font-family: var(--font-title); font-size: 18px; letter-spacing: 2px; padding: 10px; border-radius: 10px; text-align: center; }
 
-  /* DESTAQUES: 2 CARDS NO SITE E NO MOBILE (ANÚNCIO CARTÃO DE VISITA, ENQUETE, COMBO, CUPOM) */
   .destaques-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 8px 0 6px; }
   .destaques-grid.single { grid-template-columns: 1fr; }
   .dest-card { background: var(--surface); border: 1.5px solid var(--gold); border-radius: 15px; overflow: hidden; display: flex; flex-direction: column; }
@@ -517,7 +514,6 @@
   .qty-btn { background: transparent; color: var(--orange); border: none; font-size: 20px; width: 26px; min-height: 32px; padding: 0; }
   .qty-val { font-size: 15.5px; min-width: 16px; text-align: center; font-weight: 900; }
 
-  /* LAYOUT MOBILE DOS CARDS DE ITENS E DESTAQUES ANÚNCIO (CARTÃO DE VISITA) */
   @media (max-width: 680px) {
     .tab-btn {
       flex: 0 0 auto !important;
@@ -640,7 +636,6 @@
     }
     .card-checkout-btn { display: none !important; }
 
-    /* Destaque Anúncio (Cartão de Visita): Nome acima -> Foto à esquerda -> Descrição em cima à direita + Botão link abaixo */
     .dest-card.dest-anuncio {
       display: grid !important;
       grid-template-columns: 90px 1fr !important;
@@ -721,6 +716,7 @@
     }
     .fab-whats-mobile.show { display: inline-flex !important; }
   }
+
 <style>
   .btn-back-priv { background: var(--orange); color: #ffffff; border: 1.5px solid var(--orange); padding: 8px 14px; border-radius: 10px; font-size: 12.5px; text-transform: uppercase; gap: 6px; min-height: 40px; }
   .doc-badge { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 5px 11px; border-radius: 999px; font-size: 11px; text-transform: uppercase; font-weight: 900; }
@@ -2410,7 +2406,6 @@
         return;
       }
 
-      // Modo Anúncio (Cartão de Visita): Nome acima, Foto à esquerda no mobile, Descrição e Botão Link abaixo
       const hasImg = !!finalImg;
       const imgHtml = hasImg ? `<div class="dest-img-wrap">${renderSmartImg(finalImg, d.titulo, 720)}${seloHtml}</div>` : "";
       const hrefUrl = d.valorAcao || PAGE_DATA.whats;
