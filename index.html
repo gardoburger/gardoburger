@@ -8,7 +8,7 @@
 <meta name="keywords" content="gardo burger, hamburgueria goiania, hamburguer artesanal goiania, melhor hamburguer goiania, hamburgueria perto de mim goiania, hamburguer delivery aberto agora goiania, pedir hamburguer online goiania, delivery de lanches goiania, sanduicheria goiania, burger artesanal pao brioche, blend bovino artesanal, hamburguer duplo cheddar e bacon, geleia de bacon artesanal, molho artesanal sem conservantes, molho supremo gardo, batata frita cheddar e bacon goiania, batata suprema, x-suzuka, x-daytona, x-interlagos, x-monza, cardapio digital hamburgueria goiania, hamburgueria zona norte goiania, hamburgueria regiao noroeste goiania, delivery setor urias magalhaes, jardim balneario meia ponte, goiania 2, jardim guanabara, crimeia oeste, crimeia leste, gentil meirelles, candida de morais, morada do sol, vila finsocial, recanto do bosque, jardim curitiba, bairro floresta, bairro da vitoria, conjunto primavera, parque tremenda, brisas da mata, santa genoveva, setor jao, marechal rondon, setor norte ferroviario, campinas goiania">
 
 <!-- GOOGLE ANALYTICS 4 (G-NNYPDQ2C7V) & GTM (GTM-NZ6L95PM) + ESPELHO TELEMETRIA -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NNYPDQ2C7V"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-NNYPDQ2C7V"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){ window.dataLayer.push(arguments); }
@@ -50,8 +50,8 @@
   "name": "GARDO BURGER",
   "alternateName": ["Gardo Burger Goiânia", "Gardo Burger Delivery", "Gardo Hamburgueria Artesanal"],
   "description": "Hamburgueria artesanal 100% delivery em Goiânia. Cozinha cronometrada no Setor Urias Magalhães com blends bovinos frescos, pão brioche selado na manteiga e Molho Supremo artesanal sem conservantes.",
-  "url": "https://gardoburger.com.br/",
-  "hasMenu": "https://gardoburger.com.br/",
+  "url": "https://sites.google.com/view/gardoburger/cardapio",
+  "hasMenu": "https://sites.google.com/view/gardoburger/cardapio",
   "telephone": "+55-62-98285-1065",
   "servesCuisine": ["Hambúrguer Artesanal", "Burger Gourmet", "Delivery Express", "Lanches Artesanais", "Batata Frita com Cheddar e Bacon"],
   "priceRange": "$$",
@@ -176,6 +176,7 @@
   }
   #app-empresa.active-view, #app-privacy.active-view, #app-adm.active-view { display: flex; }
 
+  /* ESPAÇO CONGELADO — ALTURA PRESERVADA CONFORME DEFINIDO */
   .frozen-header {
     flex-shrink: 0; width: 100%; background: #000000;
     border-bottom: 2px solid var(--orange); padding: 7px 12px; z-index: 50;
@@ -211,6 +212,7 @@
     padding: 3px 6px; border-radius: 5px; z-index: 5; pointer-events: none; line-height: 1;
   }
 
+  /* BOTÃO GARDO RETANGULAR ESTREITO COM RAIO DISCRETO LARANJA -> BRANCO */
   .hero-gardo-slot {
     width: 100%; max-width: 440px; margin: 6px auto 0;
   }
@@ -287,6 +289,7 @@
   .mini-hero h2 { font-family: var(--font-title); font-size: clamp(17px, 4vw, 23px); letter-spacing: 1.5px; text-transform: uppercase; color: #fff; }
   .mini-hero h2 span { color: var(--orange); }
 
+  /* BARRA DE CATEGORIAS FIXA NO TOPO — SEM O BOTÃO GARDO */
   .sticky-top {
     position: sticky; top: 0; z-index: 45;
     background: rgba(0, 0, 0, 0.96); backdrop-filter: blur(8px);
@@ -335,6 +338,7 @@
   }
   .section-title::before, .section-title::after { content: ""; flex: 1; max-width: 32px; height: 2px; background: var(--orange); border-radius: 2px; }
 
+  /* RODAPÉ COMPACTO — RENTE AOS BOTÕES GARDO E ⚙️ ADM */
   .cardapio-footer {
     max-width: 1040px; margin: 18px auto 0; padding: 12px 12px calc(14px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--border);
@@ -359,23 +363,23 @@
   }
   .btn-adm-watermark:hover { color: rgba(255, 255, 255, 0.95); border-color: var(--orange); background: rgba(255, 79, 0, 0.12); }
 
+  /* BALÃO DISCRETO ANIMADO DO WHATSAPP (MOBILE — CANTO INFERIOR ESQUERDO) */
   .fab-whats-mobile { display: none; }
   @keyframes whatsSubtlePulse {
     0%, 100% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7), 0 0 0 0 rgba(37, 211, 102, 0.42); transform: scale(1); }
     50% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7), 0 0 10px 4px rgba(37, 211, 102, 0.14); transform: scale(1.04); }
   }
 
-  /* POP-UPS PADRONIZADAS */
-  .item-modal-bg, .quiz-popup-bg, .adm-login-bg {
+  /* MODAL COMPACTO DE INGREDIENTES COM X ANIMADO E CORTE RÍGIDO NA FOTO */
+  .item-modal-bg {
     position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92);
     z-index: 980; display: none; align-items: center; justify-content: center; padding: 14px 12px;
   }
-  .item-modal-bg.open, .quiz-popup-bg.open, .adm-login-bg.open { display: flex; }
-
-  .item-modal-card, .quiz-popup, .adm-login-box {
+  .item-modal-bg.open { display: flex; }
+  .item-modal-card {
     position: relative;
     background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px;
-    max-width: 360px; width: 100%; max-height: 86vh; overflow-y: auto;
+    max-width: 360px; width: 100%; max-height: 84vh; overflow-y: auto;
     display: flex; flex-direction: column;
     box-shadow: 0 18px 42px rgba(0,0,0,0.92);
     animation: modalPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -385,7 +389,7 @@
     to { opacity: 1; transform: scale(1) translateY(0); }
   }
   .item-modal-x {
-    position: absolute; top: 9px; right: 9px; z-index: 15;
+    position: absolute; top: 9px; right: 9px; z-index: 12;
     width: 34px; min-width: 34px; height: 34px; min-height: 34px;
     border-radius: 50%; padding: 0;
     background: rgba(12, 12, 14, 0.88);
@@ -411,7 +415,7 @@
   .item-modal-img img { width: 100%; height: 100%; object-fit: contain; border-radius: 9px; display: block; }
   .item-modal-body {
     position: relative; z-index: 2; background: var(--surface);
-    padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; text-align: left;
+    padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 7px; text-align: left;
   }
   .item-modal-title { font-family: var(--font-title); font-size: 15.5px; color: #fff; text-transform: uppercase; padding-right: 32px; line-height: 1.22; }
   .item-modal-desc { font-size: 13px; color: var(--muted); line-height: 1.42; }
@@ -420,56 +424,69 @@
     background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45);
     color: #fca5a5; border-radius: 9px; padding: 8px 10px; font-size: 11.5px; font-weight: 800; text-align: center; line-height: 1.35;
   }
+  @media (max-height: 660px), (max-width: 390px) {
+    .item-modal-img { height: 140px; }
+    .item-modal-body { padding: 10px 12px 12px; gap: 6px; }
+    .item-modal-title { font-size: 14.5px; }
+    .item-modal-desc { font-size: 12.5px; }
+    .item-modal-price { font-size: 17.5px; }
+  }
 
-  /* CARD DE ENQUETE (GRADE 2X2 + BOTÃO CONFIRMAR) */
   .quiz-card { background: var(--surface); border: 2px solid var(--orange); border-radius: 14px; padding: 13px; margin: 6px 0 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
   .quiz-card.locked { border-color: #3f3f46; }
   .quiz-tag { display: inline-block; background: var(--orange); color: #fff; font-size: 10px; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; font-weight: 900; }
   .quiz-tag.locked { background: #3f3f46; color: #e4e4e7; }
-  .quiz-q { font-size: clamp(13.5px, 2.5vw, 16.5px); color: #fff; text-transform: uppercase; line-height: 1.28; font-weight: 900; }
+  .quiz-q { font-size: clamp(14px, 2.6vw, 17px); color: #fff; text-transform: uppercase; line-height: 1.28; font-weight: 900; }
   .quiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; width: 100%; }
-  .quiz-opt { background: var(--surface-2); color: #fff; border: 1.5px solid var(--border); padding: 8px; border-radius: 10px; font-size: 12px; text-transform: uppercase; width: 100%; min-height: 38px; }
+  @media (max-width: 520px) { .quiz-opts { grid-template-columns: 1fr; } }
+  .quiz-opt { background: var(--surface-2); color: #fff; border: 1.5px solid var(--border); padding: 9px; border-radius: 10px; font-size: 12.5px; text-transform: uppercase; width: 100%; }
   .quiz-opt:hover:not(:disabled) { border-color: var(--orange); }
-  .quiz-opt.picked { border-color: var(--gold); background: rgba(245, 166, 35, 0.16); color: #fde68a; }
-  .quiz-opt:disabled { cursor: not-allowed; opacity: 0.7; }
+  .quiz-opt:disabled { cursor: not-allowed; opacity: 0.65; }
   .quiz-opt.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--green); color: #4ade80; opacity: 1; }
   .quiz-opt.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--red); color: #f87171; opacity: 1; }
-  .quiz-feedback { font-size: 12.5px; line-height: 1.38; width: 100%; }
+  .quiz-feedback { font-size: 13px; line-height: 1.38; }
   .quiz-feedback.ok { color: #4ade80; }
   .quiz-feedback.err { color: #fca5a5; }
   .quiz-feedback.lock { color: #fbbf24; font-size: 12px; }
 
-  .fx-confetti-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
-  .confetti-piece {
-    position: absolute; top: -14px; width: 8px; height: 14px; border-radius: 2px;
-    animation: confettiFall 1.5s linear forwards;
-  }
-  @keyframes confettiFall {
-    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(340px) rotate(540deg); opacity: 0; }
-  }
-  .fx-icon-big { font-size: 56px; line-height: 1; display: inline-block; margin: 2px auto; }
-  .fx-icon-big.win { animation: flagWave 0.45s ease-in-out infinite alternate; }
-  .fx-icon-big.boom { animation: bombPop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3) forwards; }
-  @keyframes flagWave { 0% { transform: rotate(-16deg) scale(1); } 100% { transform: rotate(16deg) scale(1.15); } }
-  @keyframes bombPop { 0% { transform: scale(0.5); opacity: 0.8; } 55% { transform: scale(1.45); opacity: 1; } 100% { transform: scale(1.15); opacity: 1; } }
+  .fx-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.94); display: none; flex-direction: column; justify-content: center; align-items: center; padding: 24px 16px; z-index: 400; text-align: center; overflow: hidden; }
+  .fx-overlay.open { display: flex; }
+  .fx-overlay.boom { animation: fxShake 0.4s ease-in-out 3; }
+  .fx-checkered { position: absolute; top: 0; left: 0; right: 0; height: 20px; background-image: repeating-linear-gradient(90deg, #fff 0 20px, #000 20px 40px); display: none; }
+  .fx-overlay.win .fx-checkered { display: block; }
+  .fx-box { max-width: 400px; width: 100%; padding: 22px 16px; border-radius: 16px; border: 2px solid var(--gold); background: var(--surface); }
+  .fx-overlay.boom .fx-box { border-color: var(--red); }
+  .fx-icon { font-size: 76px; line-height: 1; margin-bottom: 10px; display: inline-block; }
+  .fx-overlay.win .fx-icon { animation: flagWave 0.45s ease-in-out infinite alternate; }
+  .fx-overlay.boom .fx-icon { animation: bombPop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3) forwards; }
+  .fx-title { font-family: var(--font-title); font-size: clamp(18px, 4.8vw, 23px); color: #fff; text-transform: uppercase; letter-spacing: 1.4px; }
+  .fx-overlay.win .fx-title { color: #fbbf24; }
+  .fx-overlay.boom .fx-title { color: #f87171; }
+  .fx-sub { font-size: 14px; color: var(--muted); margin-top: 6px; font-weight: 700; }
+  @keyframes flagWave { 0% { transform: rotate(-18deg) scale(1); } 100% { transform: rotate(18deg) scale(1.18); } }
+  @keyframes bombPop { 0% { transform: scale(0.5); opacity: 0.8; } 50% { transform: scale(1.6); opacity: 1; } 100% { transform: scale(1.25); opacity: 1; } }
+  @keyframes fxShake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-10px, 6px); } 40% { transform: translate(10px, -6px); } 60% { transform: translate(-8px, -4px); } 80% { transform: translate(8px, 4px); } }
 
-  .quiz-code-box { position: relative; z-index: 2; background: #050505; border: 2px dashed var(--gold); color: #fbbf24; font-family: var(--font-title); font-size: 18px; letter-spacing: 2px; padding: 10px; border-radius: 10px; text-align: center; }
+  .quiz-popup-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.94); display: none; justify-content: center; align-items: center; padding: 24px 16px; z-index: 300; overflow-y: auto; }
+  .quiz-popup-bg.open { display: flex; }
+  .quiz-popup { background: var(--surface); border: 2px solid var(--green); border-radius: 16px; max-width: 400px; width: 100%; padding: 18px 15px; text-align: center; display: flex; flex-direction: column; gap: 9px; }
+  .quiz-code-box { background: #050505; border: 2px dashed var(--gold); color: #fbbf24; font-family: var(--font-title); font-size: 19px; letter-spacing: 2px; padding: 11px 10px; border-radius: 10px; }
+  .btn-copy-quiz { width: 100%; background: var(--orange); color: #ffffff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; text-transform: uppercase; }
 
   .destaques-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 8px 0 6px; }
   .destaques-grid.single { grid-template-columns: 1fr; }
   .dest-card { background: var(--surface); border: 1.5px solid var(--gold); border-radius: 15px; overflow: hidden; display: flex; flex-direction: column; }
   .dest-img-wrap {
-    position: relative; width: 100%; height: 170px; padding: 4px;
+    position: relative; width: 100%; height: 174px; padding: 4px;
     background: #050506; border-bottom: 1px solid #1e1e24;
     display: flex; align-items: center; justify-content: center; overflow: hidden;
   }
   .dest-img-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 9px; display: block; }
   .dest-body { padding: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; flex: 1; gap: 6px; }
   .dest-tag { display: inline-block; background: var(--gold); color: #111; font-size: 10px; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; font-weight: 900; }
-  .dest-title { font-size: clamp(15px, 2.6vw, 17.5px); color: #fff; text-transform: uppercase; line-height: 1.22; font-weight: 900; }
-  .dest-desc { font-size: 13px; color: var(--muted); line-height: 1.38; flex: 1; font-weight: 400; }
-  .dest-btn { margin-top: 4px; width: 100%; background: var(--orange); color: #fff; border: none; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; text-transform: uppercase; min-height: 40px; }
+  .dest-title { font-size: clamp(15.5px, 2.7vw, 18px); color: #fff; text-transform: uppercase; line-height: 1.22; font-weight: 900; }
+  .dest-desc { font-size: 13.5px; color: var(--muted); line-height: 1.38; flex: 1; font-weight: 400; }
+  .dest-btn { margin-top: 4px; width: 100%; background: var(--orange); color: #fff; border: none; padding: 10px 12px; border-radius: 10px; font-size: 13px; text-transform: uppercase; }
 
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   @media (max-width: 680px) {
@@ -514,6 +531,7 @@
   .qty-btn { background: transparent; color: var(--orange); border: none; font-size: 20px; width: 26px; min-height: 32px; padding: 0; }
   .qty-val { font-size: 15.5px; min-width: 16px; text-align: center; font-weight: 900; }
 
+  /* LAYOUT MOBILE: NOME + BANDEIRA ACIMA | FOTO À ESQUERDA | INGREDIENTES + PREÇO/BOTÃO LARGO À DIREITA */
   @media (max-width: 680px) {
     .tab-btn {
       flex: 0 0 auto !important;
@@ -636,67 +654,7 @@
     }
     .card-checkout-btn { display: none !important; }
 
-    .dest-card.dest-anuncio {
-      display: grid !important;
-      grid-template-columns: 90px 1fr !important;
-      grid-template-rows: auto 1fr auto !important;
-      grid-template-areas:
-        "title title"
-        "img   desc"
-        "img   cta" !important;
-      column-gap: 10px !important;
-      row-gap: 6px !important;
-      padding: 10px 11px !important;
-      border-radius: 14px !important;
-      align-items: stretch !important;
-    }
-    .dest-card.dest-anuncio.no-img {
-      grid-template-columns: 1fr !important;
-      grid-template-areas:
-        "title"
-        "desc"
-        "cta" !important;
-    }
-    .dest-card.dest-anuncio .dest-img-wrap {
-      grid-area: img;
-      width: 90px !important;
-      min-width: 90px !important;
-      height: 90px !important;
-      border-bottom: none !important;
-      border-radius: 10px !important;
-      padding: 2px !important;
-      align-self: center !important;
-    }
-    .dest-card.dest-anuncio .dest-body { display: contents !important; padding: 0 !important; }
-    .dest-card.dest-anuncio .dest-tag { display: none !important; }
-    .dest-card.dest-anuncio .dest-title {
-      grid-area: title;
-      font-size: 14.5px !important;
-      text-align: left !important;
-      width: 100% !important;
-    }
-    .dest-card.dest-anuncio .dest-desc {
-      grid-area: desc;
-      font-size: 12px !important;
-      line-height: 1.28 !important;
-      text-align: left !important;
-      align-self: start !important;
-      display: -webkit-box !important;
-      -webkit-line-clamp: 3 !important;
-      -webkit-box-orient: vertical !important;
-      overflow: hidden !important;
-      flex: unset !important;
-    }
-    .dest-card.dest-anuncio .dest-btn {
-      grid-area: cta;
-      margin-top: 0 !important;
-      height: 38px !important;
-      min-height: 38px !important;
-      padding: 0 10px !important;
-      font-size: 11px !important;
-      align-self: end !important;
-    }
-
+    /* Balão flutuante discreto WhatsApp (alinhado aos botões GARDO / ADM no rodapé) */
     .fab-whats-mobile {
       position: fixed !important;
       bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
@@ -717,6 +675,468 @@
     .fab-whats-mobile.show { display: inline-flex !important; }
   }
 
+  .checkout-view { display: none; max-width: 580px; margin: 8px auto 60px; padding: 0 12px; width: 100%; }
+  .checkout-view.open { display: block; }
+  .modal { background: var(--surface); width: 100%; border-radius: 15px; border: 1.5px solid var(--orange); display: flex; flex-direction: column; overflow: hidden; }
+  .modal-header { padding: 11px 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
+  .modal-header h2 { font-family: var(--font-title); font-size: 16.5px; text-transform: uppercase; }
+  .close-btn { width: 100%; background: var(--surface-2); color: #fff; border: 1.5px solid var(--border); padding: 8px 12px; border-radius: 10px; font-size: 12.5px; text-transform: uppercase; min-height: 40px; }
+  .close-btn:hover { border-color: var(--orange); }
+  .modal-body { padding: 13px 13px 22px; display: flex; flex-direction: column; gap: 11px; }
+  .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 9px; border-bottom: 1px solid var(--border); font-weight: 900; }
+  .cart-item-name { font-size: 14px; text-transform: uppercase; }
+  .cart-item-price { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .upsell-box { background: #16161a; border: 1.5px dashed var(--orange); border-radius: 11px; padding: 11px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; }
+  .upsell-box h4 { font-size: 11px; color: #ffb088; text-transform: uppercase; font-weight: 900; }
+  .upsell-box p { font-size: 13px; color: #f4f4f5; font-weight: 500; }
+  .upsell-box .btn-add { width: 100%; }
+  .stack-row { display: flex; flex-direction: column; gap: 7px; width: 100%; }
+  .two-col { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+  @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+  .btn-sec { width: 100%; background: var(--surface-2); border: 1.5px solid var(--border); color: #fff; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; text-transform: uppercase; min-height: 40px; }
+  .coupon-msg, .cep-msg { font-size: 12px; margin-top: 2px; font-weight: 700; text-align: center; }
+  .coupon-ok { color: #4ade80; }
+  .coupon-err { color: #f87171; }
+  .toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .toggle-btn { background: var(--surface-2); border: 1.5px solid var(--border); color: var(--muted); padding: 9px; border-radius: 10px; font-size: 12.5px; text-transform: uppercase; width: 100%; min-height: 40px; }
+  .toggle-btn.active { background: #1f140d; border-color: var(--orange); color: #fff; box-shadow: 0 0 0 1px var(--orange-ring); }
+  .field { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+  .field label { font-size: 12px; color: #f4f4f5; font-weight: 700; text-transform: uppercase; }
+  .field input, .field select, .field textarea, .input {
+    width: 100%; background: #050506; border: 1.5px solid var(--border); color: #fff;
+    padding: 10px 12px; border-radius: 10px; font-family: var(--font-body); font-size: 14.5px; font-weight: 600;
+  }
+  textarea.input { resize: none; height: 78px; min-height: 78px; max-height: 78px; line-height: 1.38; }
+  .pickup-info { background: var(--surface-2); border-left: 4px solid var(--orange); padding: 11px; border-radius: 10px; font-size: 13px; color: #f4f4f5; line-height: 1.42; font-weight: 500; text-align: center; }
+  .pay-box { background: #08080a; border: 1.5px solid var(--green); border-radius: 11px; padding: 13px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .pay-box.pagbank { border-color: #38bdf8; }
+  .pay-box h4 { font-size: 12.5px; color: #4ade80; text-transform: uppercase; font-weight: 900; }
+  .pay-box.pagbank h4 { color: #38bdf8; }
+  .pay-box p { font-size: 12.5px; color: var(--muted); line-height: 1.38; font-weight: 500; }
+  .pix-qr { width: 160px; height: 160px; background: #fff; padding: 7px; border-radius: 10px; }
+  .btn-copy-pix { width: 100%; background: #22c55e; color: #052e16; border: none; padding: 10px; border-radius: 10px; font-size: 13px; text-transform: uppercase; min-height: 40px; }
+  .btn-pagbank { width: 100%; background: #0284c7; color: #fff; border: none; padding: 10px; border-radius: 10px; font-size: 13px; text-transform: uppercase; min-height: 40px; }
+  .totals { background: #050506; border: 1px solid var(--border); border-radius: 11px; padding: 11px; display: flex; flex-direction: column; gap: 5px; font-size: 14px; font-weight: 900; }
+  .totals-row { display: flex; justify-content: space-between; gap: 14px; color: var(--muted); }
+  .totals-row.discount { color: #4ade80; }
+  .totals-row.grand { border-top: 1px solid var(--border); padding-top: 7px; margin-top: 2px; font-size: 18px; color: #fff; }
+  .btn-whatsapp { width: 100%; background: #25D366; color: #052e16; border: none; padding: 13px; border-radius: 11px; font-size: 14.5px; text-transform: uppercase; }
+
+  .confirm-view, .done-view { display: none; max-width: 440px; margin: 12px auto 60px; padding: 0 12px; width: 100%; }
+  .confirm-view.open, .done-view.open { display: block; }
+  .confirm-card { background: var(--surface); border: 2px solid var(--gold); border-radius: 15px; width: 100%; padding: 16px 14px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+  .confirm-card.done { border-color: var(--green); }
+  .confirm-badge { display: inline-block; margin: 0 auto; background: rgba(245, 166, 35, 0.2); border: 1.5px solid var(--gold); color: #fbbf24; padding: 4px 11px; border-radius: 999px; font-size: 10.5px; text-transform: uppercase; font-weight: 900; }
+  .confirm-badge.done { background: rgba(34, 197, 94, 0.18); border-color: var(--green); color: #4ade80; }
+  .confirm-card h3 { font-family: var(--font-title); font-size: 14.5px; color: #ffffff; text-transform: uppercase; line-height: 1.28; }
+  .confirm-card p { font-size: 13.5px; color: var(--muted); line-height: 1.42; font-weight: 500; }
+  .btn-confirm-send { width: 100%; background: #25D366; color: #052e16; border: none; padding: 12px; border-radius: 10px; font-size: 13.5px; text-transform: uppercase; }
+  .btn-empresa { width: 100%; background: var(--orange); color: #ffffff; border: none; padding: 12px; border-radius: 10px; font-size: 13.5px; text-transform: uppercase; }
+  .btn-confirm-back { width: 100%; background: var(--surface-2); color: #ffffff; border: 1.5px solid #52525b; padding: 10px; border-radius: 10px; font-size: 12.5px; text-transform: uppercase; min-height: 40px; }
+
+  .hero-title { font-family: var(--font-title); font-size: clamp(20px, 4.4vw, 34px); letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.15; text-align: center; font-weight: 900; }
+  .hero-title span { color: var(--orange); }
+  .sec-title-outer {
+    font-family: var(--font-title); font-size: clamp(15px, 2.7vw, 20px);
+    letter-spacing: 1.1px; text-transform: uppercase; color: #ffffff;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    gap: 8px; margin: 20px 0 10px; font-weight: 900;
+  }
+  .sec-title-outer::before, .sec-title-outer::after { content: ""; flex: 1; max-width: 32px; height: 2px; background: var(--orange); border-radius: 2px; }
+  .top-hero-emp { padding: 2px 0 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .f1-status-pill { display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: var(--surface); border: 1.5px solid var(--orange); color: #ffffff; padding: 5px 12px; border-radius: 999px; font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; font-weight: 900; text-align: center; }
+  .f1-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); animation: pulseDot 1.2s infinite; flex-shrink: 0; }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
+  .hero-slogan-emp { font-size: clamp(13.5px, 2.2vw, 16.5px); color: var(--muted); font-weight: 500; max-width: 720px; text-align: center; line-height: 1.38; }
+
+  .social-hero-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 8px; }
+  @media (max-width: 780px) { .social-hero-grid { grid-template-columns: 1fr; } }
+
+  .insta-bolt-wrap { position: relative; border-radius: 14px; padding: 2px; overflow: hidden; display: block; width: 100%; }
+  .insta-bolt-wrap::before { content: ""; position: absolute; top: -150%; left: -150%; width: 400%; height: 400%; background: conic-gradient(from 0deg, transparent 0deg 260deg, #FF4F00 295deg, #ffffff 335deg, #FF4F00 355deg, transparent 360deg); animation: boltSpin 2.6s linear infinite; z-index: 0; }
+  @keyframes boltSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  .insta-bolt-inner { position: relative; z-index: 1; background: var(--surface); border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; color: #ffffff; height: 100%; width: 100%; text-align: left; }
+  .insta-bolt-inner .soc-icon-box { background: var(--orange); border-color: var(--orange); animation: iconFloat 2.4s ease-in-out infinite; }
+
+  .soc-btn { background: var(--surface); border: 1.5px solid var(--border); border-radius: 13px; padding: 12px 14px; display: flex; align-items: center; justify-content: flex-start; gap: 12px; color: #ffffff; width: 100%; text-align: left; }
+  .soc-btn:hover { transform: translateY(-2px); border-color: var(--orange); box-shadow: 0 0 0 2px var(--orange-ring); }
+  .soc-btn.radar-cta { border-color: var(--orange); background: #140d0a; }
+
+  .pedido-pulse { background: #050506; color: #ffffff; border: 1.5px solid rgba(245, 166, 35, 0.55); animation: pedidoSoftPulse 2.6s ease-in-out infinite; }
+  .soc-btn.pedido-pulse { background: var(--surface); }
+  .radar-pedido-btn { width: 100%; padding: 12px 14px; border-radius: 10px; font-size: 14px; text-transform: uppercase; gap: 8px; }
+  @keyframes pedidoSoftPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.25); } 50% { box-shadow: 0 0 18px 2px rgba(245, 166, 35, 0.28); } }
+  .star-anim-svg { animation: starTwinkle 2.4s ease-in-out infinite; transform-origin: center; flex-shrink: 0; }
+  @keyframes starTwinkle { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.22) rotate(16deg); } }
+
+  .soc-icon-box { width: 40px; height: 40px; border-radius: 10px; background: #050506; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  @keyframes iconFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  .soc-title { font-size: 14.5px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 900; }
+  .soc-sub { font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 1px; }
+  .soc-arrow { margin-left: auto; font-size: 16px; color: var(--orange); flex-shrink: 0; }
+
+  .google-banner { background: var(--surface); border: 1.5px solid var(--border); border-left: 5px solid var(--gold); border-radius: 13px; padding: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  @media (max-width: 680px) {
+    .google-banner { flex-direction: column; text-align: center; }
+    .g-left { flex-direction: column; justify-content: center; text-align: center; }
+    .btn-g-cta { width: 100%; }
+  }
+  .g-left { display: flex; align-items: center; gap: 12px; }
+  .g-score-badge { background: #050506; border: 2px solid var(--gold); border-radius: 11px; padding: 7px 13px; text-align: center; animation: scorePulse 2.2s ease-in-out infinite; }
+  @keyframes scorePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.55); } 50% { box-shadow: 0 0 22px 4px rgba(245, 166, 35, 0.35); } }
+  .g-score { font-family: var(--font-f1); font-size: 34px; color: #ffffff; line-height: 1; font-weight: 900; }
+  .g-stars { color: var(--gold); font-size: 19px; letter-spacing: 2px; display: inline-flex; gap: 2px; }
+  .g-meta { font-size: 13.5px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+  .btn-g-cta { background: var(--orange); color: #ffffff; border: 1.5px solid var(--orange); padding: 10px 15px; border-radius: 10px; font-size: 13px; text-transform: uppercase; min-height: 40px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+  .rev-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 13px; padding: 14px; display: flex; flex-direction: column; gap: 7px; cursor: pointer; }
+  .rev-card.selected { border-color: var(--orange); box-shadow: 0 0 0 2px var(--orange-ring); }
+  .rev-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 900; }
+  .rev-name { font-size: 14.5px; text-transform: uppercase; }
+  .rev-stars { color: var(--gold); font-size: 13.5px; }
+  .rev-txt { font-size: 14px; color: var(--muted); font-weight: 400; font-style: italic; }
+  .rev-foot { font-size: 11.5px; color: #4ade80; text-transform: uppercase; margin-top: auto; font-weight: 900; }
+
+  .geo-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 10px; }
+  @media (max-width: 860px) { .geo-grid { grid-template-columns: 1fr; } }
+  .radar-map-wrap { background: var(--surface); border: 1.5px solid var(--border); border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; }
+  .radar-map-stage { position: relative; flex: 1; min-height: 230px; }
+  .radar-map-stage iframe { width: 100%; height: 100%; min-height: 230px; border: 0; display: block; filter: invert(92%) hue-rotate(180deg) contrast(95%); }
+  .radar-hud-overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .radar-ring { position: absolute; width: 130px; height: 130px; border-radius: 50%; border: 2px solid rgba(255, 79, 0, 0.7); animation: radarExpand 2.8s ease-out infinite; }
+  .radar-ring.r2 { animation-delay: 1.4s; }
+  @keyframes radarExpand { 0% { transform: scale(0.3); opacity: 0.95; } 100% { transform: scale(2.4); opacity: 0; } }
+  .radar-pin { width: 13px; height: 13px; border-radius: 50%; background: var(--orange); border: 3px solid #ffffff; box-shadow: 0 0 16px var(--orange); z-index: 2; }
+  .radar-footer-hud { background: #050506; border-top: 1.5px solid var(--orange); padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 900; }
+  .radar-footer-hud span:first-child { color: #ffffff; }
+  .radar-footer-hud span:last-child { color: var(--orange); }
+
+  .radar-panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: 13px; padding: 14px; display: flex; flex-direction: column; gap: 9px; justify-content: space-between; text-align: center; }
+  .radar-panel h3 { font-size: 16px; text-transform: uppercase; font-weight: 900; }
+  .radar-res { background: #050506; border: 1.5px solid var(--border); border-radius: 10px; padding: 11px; font-size: 13.5px; color: var(--muted); min-height: 62px; display: flex; flex-direction: column; justify-content: center; gap: 4px; font-weight: 500; }
+  .radar-res.ok { border-color: var(--green); color: #4ade80; background: #081c10; }
+  .radar-res.warn { border-color: var(--gold); color: #fbbf24; background: #1f1707; }
+
+  .eng-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; }
+  .eng-card.selected { border-color: var(--orange); box-shadow: 0 0 0 2px var(--orange-ring); }
+  .eng-img-wrap { width: 100%; height: 168px; padding: 4px; background: #050506; overflow: hidden; display: none; border-bottom: 1px solid var(--border); }
+  .eng-img-wrap.show { display: flex; align-items: center; justify-content: center; }
+  .eng-img-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; }
+  .eng-body { padding: 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .eng-num { font-family: var(--font-f1); font-size: 11.5px; color: var(--orange); letter-spacing: 1px; font-weight: 900; }
+  .eng-body h3 { font-size: 16.5px; text-transform: uppercase; font-weight: 900; }
+  .eng-body p { font-size: 14px; color: var(--muted); font-weight: 400; }
+  .eng-extra { display: none; padding-top: 7px; border-top: 1px solid var(--border); font-size: 13.5px; color: #ffffff; font-weight: 500; }
+  .eng-card.selected .eng-extra { display: block; }
+  .eng-hint { font-size: 11px; color: var(--orange); text-transform: uppercase; margin-top: auto; padding-top: 4px; font-weight: 900; }
+
+  .chef-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 13px; padding: 16px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; align-items: center; }
+  @media (max-width: 820px) { .chef-card { grid-template-columns: 1fr; text-align: center; } }
+  .chef-info { display: flex; flex-direction: column; gap: 8px; }
+  .chef-info h3 { font-size: 17px; text-transform: uppercase; font-weight: 900; }
+  .chef-info p { font-size: 14px; color: var(--muted); font-weight: 400; line-height: 1.48; }
+  .chef-photo-box { width: 100%; height: 185px; padding: 4px; border-radius: 11px; overflow: hidden; border: 1.5px solid var(--border); background: #050506; display: none; margin-bottom: 8px; }
+  .chef-photo-box.show { display: flex; align-items: center; justify-content: center; }
+  .chef-photo-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; }
+  .chef-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .chef-kpi { background: #050506; border: 1.5px solid var(--border); border-radius: 9px; padding: 10px; text-align: center; }
+  .chef-kpi-val { font-family: var(--font-body); font-size: 19px; color: var(--orange); font-weight: 900; }
+  .chef-kpi-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; margin-top: 2px; font-weight: 700; }
+
+  .privacy-card { width: 100%; text-align: left; margin-top: 14px; background: var(--surface); border: 1.5px solid var(--border); border-left: 5px solid var(--orange); border-radius: 13px; padding: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; color: #ffffff; }
+  .privacy-card:hover { border-color: var(--orange); transform: translateY(-2px); box-shadow: 0 0 0 2px var(--orange-ring); }
+  .privacy-left { display: flex; align-items: center; gap: 11px; flex: 1 1 300px; }
+  .privacy-icon { width: 42px; height: 42px; border-radius: 10px; background: #050506; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .privacy-title { font-size: 15px; text-transform: uppercase; }
+  .privacy-sub { font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+  .btn-privacy { background: var(--surface-2); color: #ffffff; border: 1.5px solid var(--orange); padding: 9px 14px; border-radius: 9px; font-size: 12.5px; text-transform: uppercase; min-height: 40px; }
+  .privacy-card:hover .btn-privacy { background: var(--orange); }
+
+  @media (max-width: 768px) {
+    .hero { padding: 6px 10px 8px; }
+    .mini-hero { padding: 6px 10px 6px; }
+    .frozen-header { padding: 7px 12px; }
+    .frozen-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 6px; }
+    .emp-cmd-left { text-align: left; }
+    .emp-cmd-btn, .btn-back-priv { width: auto; padding: 7px 11px; font-size: 11.5px; min-height: 38px; }
+    .doc-badge { display: none; }
+    .privacy-card { padding: 12px; gap: 8px; text-align: center; }
+    .privacy-left { flex-direction: column; flex: 1 1 100%; gap: 6px; }
+    .btn-privacy { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div id="live-bar" class="live-bar"></div>
+
+<!-- BALÃO FLUTUANTE DISCRETO WHATSAPP (CANTO INFERIOR ESQUERDO) -->
+<a id="fab-whats-mobile" class="fab-whats-mobile show" href="https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" onclick="gardoTrack('outbound_click',{destination:'whatsapp_direct'})">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.359-5.141-4.563-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .594.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.344-.313.516-.156.188-.328.406-.469.547-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.219.797-.922 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.875.891 2.203 1.047.313.156.531.234.609.375.078.125.078.75-.172 1.453z"/></svg>
+</a>
+
+<!-- MODAL DE INGREDIENTES DO ITEM (COMPACTO + X ANIMADO) -->
+<div class="item-modal-bg" id="item-modal-bg" onclick="if(event.target===this) closeItemModal()">
+  <div class="item-modal-card" id="item-modal-card"></div>
+</div>
+
+<!-- ================= 1. TELA CARDÁPIO (PRINCIPAL) ================= -->
+<div id="app-cardapio">
+  <div class="hero" id="hero-header">
+    <div id="status-badge" class="badge-status loading">CARREGANDO HORÁRIO...</div>
+    <div class="brand-row">
+      <img id="brand-logo" class="brand-logo" src="" alt="Logo GARDO BURGER">
+      <h1>GARDO <span>BURGER</span></h1>
+    </div>
+    <p class="slogan">POTÊNCIA NO SABOR • VELOCIDADE NO DELIVERY</p>
+    <p class="sub-desc">Sanduíches artesanais no pão brioche com Blend bovino suculento e o exclusivo Molho Supremo sem conservantes. Entrega expressa no Setor Urias Magalhães e Região.</p>
+    <div class="info-pills" id="freight-pills">
+      <span class="info-pill">Até 4 km: R$ 5,00</span>
+      <span class="info-pill">4 a 8 km: R$ 7,00</span>
+    </div>
+    <div class="hero-gardo-slot">
+      <button type="button" class="tab-gardo-wrap" onclick="openAppView('empresa')">
+        <span class="tab-gardo-inner">🏁 GARDO</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mini-hero" id="mini-hero"><h2>GARDO <span>BURGER</span></h2></div>
+
+  <div id="grid-view">
+    <div class="sticky-top">
+      <div class="tabs" id="tabs"></div>
+      <button class="cart-bar" id="cart-bar" onclick="openCart()">
+        <span class="cart-bar-left"><span class="cart-count" id="bar-count">0</span><span>VER MEU PEDIDO</span></span>
+        <span class="cart-bar-right" id="bar-total">R$ 0,00</span>
+      </button>
+    </div>
+    <div class="container" id="menu-container"><div class="loading-box">🏁 CARREGANDO GRID GARDO BURGER...</div></div>
+
+    <footer class="cardapio-footer">
+      <span>GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00</span>
+      <div class="footer-bottom-actions">
+        <button type="button" class="btn-footer-gardo" onclick="openAppView('empresa')">🏁 GARDO</button>
+        <button type="button" class="btn-adm-watermark" onclick="openAdmAuth()">⚙️ ADM</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="checkout-view" id="checkout-view">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>SEU PIT STOP</h2>
+        <button type="button" class="close-btn" onclick="closeCart()">← VOLTAR AO GRID</button>
+      </div>
+      <div class="modal-body">
+        <div id="cart-items-list"></div>
+        <div id="upsell-slot" style="display:flex; flex-direction:column; gap:7px;"></div>
+
+        <div class="field">
+          <label>Cupom de Desconto</label>
+          <div class="stack-row">
+            <input type="text" id="coupon-input" enterkeyhint="done" placeholder="Digite o código (ex: GARDO5)" style="text-transform:uppercase;">
+            <button type="button" class="btn-sec" onclick="applyCoupon()">APLICAR CUPOM</button>
+          </div>
+          <div id="coupon-msg" class="coupon-msg"></div>
+        </div>
+
+        <div class="toggle-group">
+          <button type="button" class="toggle-btn active" id="btn-delivery" onclick="setMode('delivery')">ENTREGA</button>
+          <button type="button" class="toggle-btn" id="btn-retirada" onclick="setMode('retirada')">RETIRAR NA LOJA</button>
+        </div>
+
+        <div class="field"><label>Seu Nome *</label><input type="text" id="cust-name" enterkeyhint="next" data-next="cust-phone" placeholder="Ex: João Silva" oninput="saveState()"></div>
+        <div class="field"><label>Seu WhatsApp / Telefone *</label><input type="tel" id="cust-phone" enterkeyhint="next" data-next="cust-cep" maxlength="15" placeholder="Ex: (62) 99999-9999" oninput="formatPhoneAndJump()"></div>
+
+        <div id="delivery-fields" style="display:flex; flex-direction:column; gap:9px;">
+          <div class="field">
+            <label id="freight-select-label">Região de Entrega (Taxa) *</label>
+            <select id="freight-select" onchange="saveState(); renderCart();"></select>
+          </div>
+          <div class="field"><label>CEP (Preenche o endereço automático) *</label><input type="tel" id="cust-cep" enterkeyhint="next" data-next="cust-num" maxlength="9" placeholder="Ex: 74565-000" oninput="buscarCep(); saveState();"><div id="cep-msg" class="cep-msg"></div></div>
+          <div class="field"><label>Rua / Avenida *</label><input type="text" id="cust-rua" enterkeyhint="next" data-next="cust-bairro" placeholder="Preenchido pelo CEP ou digite aqui" oninput="saveState()"></div>
+          <div class="field"><label>Bairro / Setor *</label><input type="text" id="cust-bairro" enterkeyhint="next" data-next="cust-num" placeholder="Preenchido pelo CEP ou digite aqui" oninput="saveState()"></div>
+          <div class="two-col">
+            <div class="field"><label>Número *</label><input type="text" id="cust-num" enterkeyhint="next" data-next="cust-comp" placeholder="Ex: 123 ou S/N" oninput="saveState()"></div>
+            <div class="field"><label>Complemento</label><input type="text" id="cust-comp" enterkeyhint="next" data-next="cust-ref" placeholder="Qd, Lt, Apto" oninput="saveState()"></div>
+          </div>
+          <div class="field"><label>Instruções de Entrega / Referência</label><input type="text" id="cust-ref" enterkeyhint="next" data-next="cust-obs" placeholder="Ex: Deixar na portaria, portão preto..." oninput="saveState()"></div>
+        </div>
+
+        <div id="pickup-fields" style="display:none;">
+          <div class="pickup-info"><strong>Endereço para Retirada:</strong><br>R. Tupi, Qd 27 - Lt 23, Setor Urias Magalhães, Goiânia - GO.<br>Avisaremos no WhatsApp assim que estiver pronto!</div>
+        </div>
+
+        <div class="field">
+          <label>Forma de Pagamento *</label>
+          <select id="pay-method" onchange="saveState(); renderCart();">
+            <option value="Pix">Pix (QR Code / Copia e Cola)</option>
+            <option value="Cartão de Crédito">Cartão de Crédito (PagBank)</option>
+            <option value="Cartão de Débito">Cartão de Débito (PagBank)</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+        </div>
+
+        <div class="field" id="troco-field" style="display:none;"><label>Precisa de troco para quanto?</label><input type="text" id="cust-troco" enterkeyhint="next" data-next="cust-obs" placeholder="Ex: Troco para R$ 50,00 (ou Sem troco)" oninput="saveState()"></div>
+        <div id="payment-details-slot"></div>
+        <div class="field"><label>Observações do Pedido</label><textarea id="cust-obs" class="input" placeholder="Ex: Sem cebola, molho à parte..." oninput="saveState()"></textarea></div>
+        <div class="totals" id="totals-box"></div>
+        <button type="button" class="btn-whatsapp" onclick="preConfirmOrder()">FINALIZAR PEDIDO NO WHATSAPP</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confirm-view" id="confirm-view">
+    <div class="confirm-card">
+      <span class="confirm-badge">⚠️ ATENÇÃO ANTES DE ENVIAR</span>
+      <h3>PAGAMENTO PENDENTE</h3>
+      <p id="confirm-text"></p>
+      <button type="button" class="btn-confirm-send" onclick="confirmAndSendWhatsApp()">CIENTE — ENVIAR NO WHATSAPP</button>
+      <button type="button" class="btn-confirm-back" onclick="closeConfirmPopup()">VOLTAR AO PEDIDO</button>
+    </div>
+  </div>
+
+  <div class="done-view" id="done-view">
+    <div class="confirm-card done">
+      <span class="confirm-badge done">✅ PEDIDO ENVIADO</span>
+      <h3>OBRIGADO PELA PREFERÊNCIA!</h3>
+      <p>Enquanto confirmamos seu pedido no WhatsApp, conheça mais sobre a nossa curadoria e veja o que nossos clientes dizem sobre a GARDO BURGER.</p>
+      <button type="button" class="btn-empresa" onclick="openAppView('empresa')">CONHECER A GARDO BURGER</button>
+      <button type="button" class="btn-confirm-back" onclick="backToGrid()">FAZER NOVO PEDIDO</button>
+    </div>
+  </div>
+
+  <div class="fx-overlay" id="fx-overlay"><div class="fx-checkered"></div><div class="fx-box" id="fx-box"><div class="fx-icon" id="fx-icon">🏁</div><div class="fx-title" id="fx-title"></div><div class="fx-sub" id="fx-sub"></div></div></div>
+
+  <div class="quiz-popup-bg" id="quiz-popup-bg">
+    <div class="quiz-popup" id="quiz-popup-card">
+      <span class="confirm-badge done">🏆 VOCÊ ACERTOU!</span>
+      <h3 style="font-family:var(--font-title); font-size:16px;">CUPOM EXCLUSIVO LIBERADO</h3>
+      <p id="quiz-pop-desc" style="font-size:13.5px; color:var(--muted);"></p>
+      <div class="quiz-code-box" id="quiz-pop-code"></div>
+      <p style="font-size:12px; color:#fbbf24;">⚠️ Válido apenas para 1 pedido no expediente de hoje.</p>
+      <button type="button" class="btn-confirm-send" onclick="aplicarCupomEnquete()">✅ APLICAR CUPOM NO MEU PEDIDO</button>
+      <button type="button" id="btn-copy-quiz" class="btn-copy-quiz" onclick="copiarCupomEnquete()">📋 COPIAR CUPOM</button>
+      <button type="button" class="btn-confirm-back" onclick="closeQuizPopup()">FECHAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 2. SUB-PÁGINA GARDO BURGER ================= -->
+<div id="app-empresa">
+  <div class="frozen-header">
+    <div class="frozen-inner">
+      <div class="emp-cmd-left">
+        <span class="emp-cmd-tag">🏁 PIT STOP GARDO BURGER</span>
+        <span class="emp-cmd-title">QUERO MONTAR MEU GRID</span>
+      </div>
+      <button type="button" class="emp-cmd-btn" onclick="openAppView('cardapio')">🍔 FAZER PEDIDO →</button>
+    </div>
+  </div>
+
+  <div class="scroll-body" id="emp-scroll">
+    <div class="scroll-inner">
+      <header class="top-hero-emp">
+        <span class="f1-status-pill"><span class="f1-dot"></span> COZINHA CRONOMETRADA • SETOR URIAS MAGALHÃES, GOIÂNIA</span>
+        <h1 class="hero-title">GARDO <span>BURGER</span></h1>
+        <p class="hero-slogan-emp" id="v-slogan">Potência no Sabor • Velocidade no Delivery. Hambúrguer artesanal no pão brioche com Molho Supremo sem conservantes.</p>
+      </header>
+
+      <section aria-label="Redes Sociais e Ações Rápidas" id="social-top-slot"></section>
+
+      <h2 class="sec-title-outer">PROVA SOCIAL • AVALIAÇÕES NO GOOGLE</h2>
+      <div class="google-banner">
+        <div class="g-left">
+          <div class="g-score-badge"><div class="g-score" id="v-g-nota">5.0</div></div>
+          <div>
+            <div class="g-stars" aria-label="5 estrelas"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <div class="g-meta" id="v-g-meta">Nota máxima no Google • Clientes reais em Goiânia</div>
+          </div>
+        </div>
+        <a class="btn-g-cta" id="v-g-url" href="https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews" target="_blank" rel="noopener" onclick="gardoTrack('outbound_click',{destination:'google_reviews'})">⭐ VER AVALIAÇÕES NO GOOGLE</a>
+      </div>
+      <div class="grid-3" id="v-reviews-grid"></div>
+
+      <h2 class="sec-title-outer" id="radar-entrega">RADAR DE ENTREGA & GEOLOCALIZAÇÃO</h2>
+      <div class="geo-grid">
+        <div class="radar-map-wrap">
+          <div class="radar-map-stage">
+            <iframe title="Mapa Base Operacional GARDO BURGER" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Tupi,+Setor+Urias+Magalhaes,+Goiania,+GO&output=embed"></iframe>
+            <div class="radar-hud-overlay">
+              <div class="radar-ring"></div><div class="radar-ring r2"></div><div class="radar-pin"></div>
+            </div>
+          </div>
+          <div class="radar-footer-hud">
+            <span>📡 RADAR F1 • RAIO EXPRESSO 7 KM</span>
+            <span>BASE: SETOR URIAS MAGALHÃES</span>
+          </div>
+        </div>
+
+        <div class="radar-panel">
+          <div>
+            <h3>🔍 VERIFIQUE SEU SETOR</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin-top:3px; font-weight:400;">Digite o nome do seu bairro em Goiânia para consultar cobertura da entrega expressa:</p>
+          </div>
+          <input type="text" id="radar-input" list="setores-gardo" class="input" placeholder="Ex: Goiânia 2, Balneário, Finsocial..." oninput="checkSetorRadar()">
+          <datalist id="setores-gardo"></datalist>
+          <div class="radar-res" id="radar-res">
+            <span>📍 Base Operacional: <strong>Rua Tupi, Setor Urias Magalhães</strong> (CEP 74565-650)</span>
+            <span style="font-size:12.5px;">Digite seu setor acima para ativar o radar.</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <button type="button" class="pedido-pulse radar-pedido-btn" onclick="openAppView('cardapio')">
+              <svg class="star-anim-svg" width="19" height="19" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span>FAZER PEDIDO NO CARDÁPIO</span>
+            </button>
+            <a class="btn-sec" href="https://www.google.com/maps/search/?api=1&query=Rua+Tupi,+Qd+27+-+Lt+23,+Setor+Urias+Magalhaes,+Goiania+-+GO" target="_blank" rel="noopener" onclick="gardoTrack('outbound_click',{destination:'google_maps_route'})">📍 TRAÇAR ROTA (RETIRADA NA LOJA)</a>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sec-title-outer">ENGENHARIA GARDO BURGER</h2>
+      <div class="grid-3" id="v-eng-grid"></div>
+
+      <h2 class="sec-title-outer">O CHEF & A CURADORIA</h2>
+      <div class="chef-card">
+        <div class="chef-info">
+          <h3 id="v-chef-title">ALAN LIZARDO — MENTALIDADE DE PISTA NA COZINHA</h3>
+          <p id="v-chef-p1">Aos 39 anos, administrador de empresas, gestor em segurança pública e privada e pai de um casal de filhos, abriu mão da CLT inspirado por uma mulher extraordinária para buscar crescimento pessoal e profissional no empreendedorismo. Fundou a Gardo Burger ao lado de Geisanne Souza com o objetivo de ser a melhor hamburgueria delivery da região. Movido pelo automobilismo — que inspira os nomes das pistas nos hambúrgueres —, aplica na operação a mentalidade das corridas: padrão, disciplina e atenção rigorosa aos detalhes.</p>
+          <p id="v-chef-p2"></p>
+        </div>
+        <div>
+          <div class="chef-photo-box" id="v-chef-photo-box"><img id="v-chef-img" src="" alt="Chef GARDO BURGER"></div>
+          <div class="chef-kpis">
+            <div class="chef-kpi"><div class="chef-kpi-val">100%</div><div class="chef-kpi-lbl">Blend Artesanal</div></div>
+            <div class="chef-kpi"><div class="chef-kpi-val">0%</div><div class="chef-kpi-lbl">Conservantes</div></div>
+            <div class="chef-kpi"><div class="chef-kpi-val">7 KM</div><div class="chef-kpi-lbl">Entrega Expressa</div></div>
+            <div class="chef-kpi"><div class="chef-kpi-val">18H30</div><div class="chef-kpi-lbl">Qua a Domingo</div></div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="privacy-card" onclick="openAppView('privacy')">
+        <div class="privacy-left">
+          <div class="privacy-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FF4F00"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div>
+          <div>
+            <div class="privacy-title">SEGURANÇA & POLÍTICA DE PRIVACIDADE (LGPD)</div>
+            <div class="privacy-sub">Transparência total sobre como protegemos seus dados nos pedidos e no Paddock Gardo.</div>
+          </div>
+        </div>
+        <span class="btn-privacy">🔒 LER POLÍTICA DE PRIVACIDADE →</span>
+      </button>
+
+      <h2 class="sec-title-outer">CONECTE-SE & FAÇA SEU PEDIDO</h2>
+      <section aria-label="Redes Sociais e Pedido Final" id="social-bottom-slot"></section>
+
+      <footer class="footer-bar">
+        <span>GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00</span>
+      </footer>
+    </div>
+  </div>
+</div>
 <style>
   .btn-back-priv { background: var(--orange); color: #ffffff; border: 1.5px solid var(--orange); padding: 8px 14px; border-radius: 10px; font-size: 12.5px; text-transform: uppercase; gap: 6px; min-height: 40px; }
   .doc-badge { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 5px 11px; border-radius: 999px; font-size: 11px; text-transform: uppercase; font-weight: 900; }
@@ -736,8 +1156,11 @@
   .btn-orange { width: 100%; background: var(--orange); color: #ffffff; border: 1.5px solid var(--orange); padding: 11px; border-radius: 10px; font-size: 14px; text-transform: uppercase; }
   .footer-bar { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; justify-content: center; align-items: center; text-align: center; font-size: 12px; color: var(--muted); }
 
-  .adm-login-box h3 { font-family: var(--font-title); font-size: 15.5px; letter-spacing: 1px; text-transform: uppercase; color: #fff; padding: 18px 16px 0; text-align: center; }
-  .adm-login-box p { font-size: 13px; color: var(--muted); font-weight: 400; padding: 6px 16px 0; text-align: center; }
+  .adm-login-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.95); z-index: 9000; display: none; justify-content: center; align-items: center; padding: 16px 12px; }
+  .adm-login-bg.open { display: flex; }
+  .adm-login-box { width: 100%; max-width: 400px; background: var(--surface); border: 2px solid var(--orange); border-radius: 15px; padding: 20px 16px; display: flex; flex-direction: column; gap: 11px; text-align: center; }
+  .adm-login-box h3 { font-family: var(--font-title); font-size: 15.5px; letter-spacing: 1px; text-transform: uppercase; color: #fff; }
+  .adm-login-box p { font-size: 13px; color: var(--muted); font-weight: 400; }
 
   .adm-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 14px; }
   @media (max-width: 720px) { .adm-tabs { grid-template-columns: 1fr; } }
@@ -1075,14 +1498,14 @@
             <span class="cmd-mod-cta"><span>ABRIR EDITOR</span><span>↗</span></span>
           </button>
 
-          <a class="cmd-module-btn" href="./suporte.html" onclick="gardoTrack('admin_open_module',{module:'suporte'})">
+          <a class="cmd-module-btn" href="https://sites.google.com/view/gardoburger/suporte" target="_blank" rel="noopener" onclick="gardoTrack('admin_open_module',{module:'suporte'})">
             <span class="cmd-mod-tag">02 / OPERAÇÃO</span>
             <span class="cmd-mod-title">🛠️ PAINEL DE SUPORTE</span>
             <span class="cmd-mod-desc">Gerencie status da loja, horários, cardápio, preços, pausas, cupons, enquete e frete em tempo real.</span>
             <span class="cmd-mod-cta"><span>ABRIR SUPORTE</span><span>↗</span></span>
           </a>
 
-          <a class="cmd-module-btn" href="./motor.html" onclick="gardoTrack('admin_open_module',{module:'motor_de_tracao'})">
+          <a class="cmd-module-btn" href="https://sites.google.com/view/gardoburger/motor-de-tracao" target="_blank" rel="noopener" onclick="gardoTrack('admin_open_module',{module:'motor_de_tracao'})">
             <span class="cmd-mod-tag">03 / CRESCIMENTO</span>
             <span class="cmd-mod-title">🚀 MOTOR DE TRAÇÃO</span>
             <span class="cmd-mod-desc">Acesse o Radar SEO (ciclo 20 dias), Máquina de Avaliações 5★, Reativação WhatsApp e Indique & Ganhe.</span>
@@ -1338,20 +1761,17 @@
   </div>
 </div>
 
-<!-- ================= MODAL DE LOGIN ADM (PADRONIZADO) ================= -->
-<div class="adm-login-bg" id="adm-login-bg" onclick="if(event.target===this) closeAdmAuth()">
+<!-- ================= MODAL DE LOGIN ADM ================= -->
+<div class="adm-login-bg" id="adm-login-bg">
   <div class="adm-login-box">
-    <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeAdmAuth()">✕</button>
     <h3>🔐 ACESSO RESTRITO — ADM</h3>
     <p>Digite sua senha de administrador para liberar a Central de Comandos GARDO BURGER.</p>
-    <div class="item-modal-body">
-      <div class="field" style="text-align:left;">
-        <label>Senha de Administrador</label>
-        <input type="password" id="adm-pin-input" class="input" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') unlockAdmCentral()">
-      </div>
-      <button type="button" id="btn-adm-unlock" class="btn-orange" onclick="unlockAdmCentral()">🔓 ACESSAR CENTRAL</button>
-      <button type="button" class="btn-confirm-back" onclick="closeAdmAuth()">CANCELAR</button>
+    <div class="field" style="text-align:left;">
+      <label>Senha de Administrador</label>
+      <input type="password" id="adm-pin-input" class="input" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') unlockAdmCentral()">
     </div>
+    <button type="button" id="btn-adm-unlock" class="btn-orange" onclick="unlockAdmCentral()">🔓 ACESSAR CENTRAL</button>
+    <button type="button" class="btn-confirm-back" onclick="closeAdmAuth()">CANCELAR</button>
   </div>
 </div>
 <script>
@@ -1413,7 +1833,6 @@
   let cart = {}, currentCat = "todos", currentScreen = "grid", orderMode = "delivery", activeCoupon = null, lojaAberta = true;
   let currentPixCode = "", pendingWhatsAppUrl = "", pendingOrderPayload = null;
   let admSyncTimer = null, admActiveTab = "geral", isAdmFetching = false;
-  const pickedInlineQuiz = {};
 
   let f1ClockTimer = null, swTimer = null, swMs = 0, swRunning = false;
   let cdTimer = null, cdSec = 600, cdPresetSec = 600, cdRunning = false;
@@ -1422,7 +1841,6 @@
   const fmtNum = v => Number(v || 0).toFixed(2).replace(".", ",");
   const activeMenu = () => MENU.filter(i => i.ativo);
   const escAttr = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-  const isMobileViewport = () => window.matchMedia && window.matchMedia("(max-width: 680px)").matches;
 
   window._gardoMirrorAnalytics = function(eventName, payload) {
     if (!eventName || eventName.indexOf("admin_") === 0) return;
@@ -1464,26 +1882,19 @@
     if (secs > 0 && secs % 30 === 0) gardoTrack("nav_pulse", { value: secs, clicks: gardoSessionClicks });
   }, 1000);
 
-  function parseFramePart(str) {
-    const m = String(str || "").match(/(\d+),(\d+),(\d+)/);
-    if (!m) return { x: 50, y: 50, z: 100 };
-    return {
-      x: Math.min(100, Math.max(0, Number(m[1]))),
-      y: Math.min(100, Math.max(0, Number(m[2]))),
-      z: Math.min(300, Math.max(40, Number(m[3])))
-    };
-  }
-
   function parseImgMeta(raw) {
     const s = String(raw || "").trim();
-    if (!s) return { cleanUrl: "", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 }, x: 50, y: 50, z: 100 };
-    const mSite = s.match(/#gpos=(\d+,\d+,\d+)/i);
-    const mMob = s.match(/#gmob=(\d+,\d+,\d+)/i);
-    const cleanUrl = s.replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim();
-    const site = mSite ? parseFramePart(mSite[1]) : { x: 50, y: 50, z: 100 };
-    const mob = mMob ? parseFramePart(mMob[1]) : Object.assign({}, site);
-    const active = isMobileViewport() ? mob : site;
-    return { cleanUrl, site, mob, x: active.x, y: active.y, z: active.z };
+    if (!s) return { cleanUrl: "", x: 50, y: 50, z: 100 };
+    const m = s.match(/#gpos=(\d+),(\d+),(\d+)$/i);
+    if (m) {
+      return {
+        cleanUrl: s.replace(/#gpos=\d+,\d+,\d+$/i, ""),
+        x: Math.min(100, Math.max(0, Number(m[1]))),
+        y: Math.min(100, Math.max(0, Number(m[2]))),
+        z: Math.min(300, Math.max(40, Number(m[3])))
+      };
+    }
+    return { cleanUrl: s, x: 50, y: 50, z: 100 };
   }
 
   function imgFrameStyle(x, y, z) {
@@ -1977,7 +2388,7 @@
       const m = parseImgMeta(currentUrl), st = imgFrameStyle(m.x, m.y, m.z);
       return `<div class="img-mgr"><label>${label} — Cole o código completo do ImgBB</label><input id="raw-${slotKey}" value="${esc(m.cleanUrl)}" placeholder="Cole o código completo do ImgBB aqui..." oninput="handleImg('${slotKey}')"><input type="hidden" id="url-${slotKey}" value="${esc(currentUrl)}"><div class="prev-box" id="prev-${slotKey}">${m.cleanUrl ? `<img src="https://wsrv.nl/?url=${encodeURIComponent(m.cleanUrl)}&w=640&output=webp&q=85" style="${st}" onerror="this.src='${esc(m.cleanUrl)}'">` : `<span>Nenhuma imagem definida</span>`}</div><div class="ctrl-box"><div class="cr"><div class="ch"><span>↔ Horizontal</span><span id="lx-${slotKey}">${m.x}%</span></div><input type="range" min="0" max="100" value="${m.x}" id="px-${slotKey}" oninput="updFrame('${slotKey}')"></div><div class="cr"><div class="ch"><span>↕ Vertical</span><span id="ly-${slotKey}">${m.y}%</span></div><input type="range" min="0" max="100" value="${m.y}" id="py-${slotKey}" oninput="updFrame('${slotKey}')"></div><div class="cr"><div class="ch"><span>🔍 Zoom (40% a 300%)</span><span id="lz-${slotKey}">${m.z}%</span></div><input type="range" min="40" max="300" value="${m.z}" id="pz-${slotKey}" oninput="updFrame('${slotKey}')"></div></div><div class="btn-stack"><button type="button" class="btn-sec" onclick="resetFrame('${slotKey}')">↺ CENTRALIZAR</button><button type="button" class="btn-del" onclick="removerImg('${slotKey}')">🗑️ REMOVER IMAGEM</button></div></div>`;
     };
-    const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>EDITOR GARDO BURGER</title><link href="https://fonts.googleapis.com/css2?family=Michroma&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;overflow-x:hidden;background:#000;color:#fff;font-family:'Roboto',sans-serif;padding:16px 12px 70px}.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}h1{font-family:'Michroma',sans-serif;font-size:clamp(19px,4vw,24px);text-align:center;letter-spacing:1.5px;text-transform:uppercase}h1 span{color:#FF4F00}.sec{background:#111;border:1.5px solid #26262c;border-radius:15px;padding:16px;display:flex;flex-direction:column;gap:12px}.sec h3{font-size:14.5px;color:#FF4F00;text-transform:uppercase;text-align:center}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.row2{grid-template-columns:1fr}}.f{display:flex;flex-direction:column;gap:5px;min-width:0}label{font-size:12px;color:#d4d4de;font-weight:700;text-transform:uppercase}input:not([type=range]),textarea{width:100%;background:#050506;border:1.5px solid #26262c;color:#fff;padding:11px;border-radius:10px;font-family:'Roboto',sans-serif;font-size:15px;font-weight:600}textarea{min-height:84px;resize:none}.img-mgr{background:#050506;border:1.5px dashed #3f3f46;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px}.prev-box{width:100%;height:176px;background:#050506;border:1px solid #26262c;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px}.prev-box img{width:100%;height:100%;object-fit:contain;border-radius:8px}.ctrl-box{background:#0c0c0f;border:1px solid #26262c;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}.cr{display:flex;flex-direction:column;gap:3px}.ch{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#d4d4de;text-transform:uppercase}.ch span:last-child{color:#FF4F00}input[type=range]{-webkit-appearance:none;width:100%;height:6px;background:#27272a;border-radius:999px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#FF4F00;border:2px solid #fff}.btn-stack{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{width:100%;min-height:42px;border:none;padding:11px;border-radius:10px;font-family:'Roboto',sans-serif;font-weight:900;font-size:13.5px;text-transform:uppercase;cursor:pointer}.btn-sec{background:#18181c;color:#fff;border:1.5px solid #26262c}.btn-del{background:#1f1215;color:#fca5a5;border:1.5px solid #ef4444}.btn-save{background:#FF4F00;color:#fff;font-size:15.5px;padding:15px}#st{text-align:center;font-weight:900;font-size:14px;min-height:22px}</style></head><body><div class="wrap"><h1>EDITOR <span>GARDO BURGER</span></h1><div class="sec"><h3>1. Topo & Redes</h3><div class="f"><label>Slogan</label><input id="e-slogan" value="${esc(d.slogan)}"></div><div class="row2"><div class="f"><label>Instagram</label><input id="e-insta" value="${esc(d.insta)}"></div><div class="f"><label>WhatsApp</label><input id="e-whats" value="${esc(d.whats)}"></div></div><div class="f"><label>Google Reviews</label><input id="e-gurl" value="${esc(d.gUrl || GOOGLE_REVIEWS_URL)}"></div></div><div class="sec"><h3>2. Avaliações Google</h3><div class="row2"><div class="f"><label>Nota</label><input id="e-gnota" value="${esc(d.gNota)}"></div><div class="f"><label>Subtítulo</label><input id="e-gmeta" value="${esc(d.gMeta)}"></div></div><div class="row2"><div class="f"><label>Av 1 Nome</label><input id="e-r1-n" value="${esc(rev(0).nome)}"></div><div class="f"><label>Av 1 Texto</label><input id="e-r1-t" value="${esc(rev(0).texto)}"></div></div><div class="row2"><div class="f"><label>Av 2 Nome</label><input id="e-r2-n" value="${esc(rev(1).nome)}"></div><div class="f"><label>Av 2 Texto</label><input id="e-r2-t" value="${esc(rev(1).texto)}"></div></div><div class="row2"><div class="f"><label>Av 3 Nome</label><input id="e-r3-n" value="${esc(rev(2).nome)}"></div><div class="f"><label>Av 3 Texto</label><input id="e-r3-t" value="${esc(rev(2).texto)}"></div></div></div><div class="sec"><h3>3. Engenharia GARDO</h3><div class="f"><label>Card 1 Título</label><input id="e-p1-t" value="${esc(pil(0).titulo)}"></div><div class="f"><label>Card 1 Texto</label><input id="e-p1-d" value="${esc(pil(0).desc)}"></div>${imgSlotHtml("p1", "Foto Card 1", pil(0).img)}<div class="f"><label>Card 2 Título</label><input id="e-p2-t" value="${esc(pil(1).titulo)}"></div><div class="f"><label>Card 2 Texto</label><input id="e-p2-d" value="${esc(pil(1).desc)}"></div>${imgSlotHtml("p2", "Foto Card 2", pil(1).img)}<div class="f"><label>Card 3 Título</label><input id="e-p3-t" value="${esc(pil(2).titulo)}"></div><div class="f"><label>Card 3 Texto</label><input id="e-p3-d" value="${esc(pil(2).desc)}"></div>${imgSlotHtml("p3", "Foto Card 3", pil(2).img)}</div><div class="sec"><h3>4. O Chef</h3><div class="f"><label>Título</label><input id="e-ctit" value="${esc(d.chefTitle)}"></div>${imgSlotHtml("chef", "Foto do Chef", d.chefImg)}<div class="f"><label>Parágrafo 1</label><textarea id="e-cp1">${esc(d.chefP1)}</textarea></div><div class="f"><label>Parágrafo 2</label><textarea id="e-cp2">${esc(d.chefP2)}</textarea></div></div><div id="st"></div><button id="bs" class="btn-save" onclick="salvar()">💾 SALVAR ALTERAÇÕES</button></div><script>const API=${JSON.stringify(API_URL)},PIN=${JSON.stringify(ADMIN_PIN)},DATA=${JSON.stringify(PAGE_DATA)};function extractImgBB(raw){const s=String(raw||'').trim();if(!s)return '';const mHtml=s.match(/<img[^>]+src=["']([^"']+)["']/i);if(mHtml&&mHtml[1])return mHtml[1].trim();const mIbb=s.match(/https?:\\/\\/i\\.ibb\\.co\\/[^\\s"'<>)\]]+/i);if(mIbb&&mIbb[0])return mIbb[0].trim();const mUrl=s.match(/https?:\\/\\/[^\\s"'<>)\]]+/i);return mUrl?mUrl[0].trim():'';}function buildUrl(u,x,y,z){const c=String(u||'').replace(/#gpos=\\d+,\\d+,\\d+$/i,'').trim();if(!c)return '';return(x==50&&y==50&&z==100)?c:(c+'#gpos='+x+','+y+','+z);}function renderPrev(k,c,x,y,z){document.getElementById('lx-'+k).textContent=x+'%';document.getElementById('ly-'+k).textContent=y+'%';document.getElementById('lz-'+k).textContent=z+'%';const box=document.getElementById('prev-'+k);if(!c){box.innerHTML='<span>Nenhuma imagem</span>';return;}const w='https://wsrv.nl/?url='+encodeURIComponent(c)+'&w=640&output=webp&q=85';const sc=(Number(z||100)/100).toFixed(2),tx=((Number(x)-50)*1.2).toFixed(1),ty=((Number(y)-50)*1.2).toFixed(1);box.innerHTML='<img src="'+w+'" style="object-fit:contain;object-position:center;transform:translate('+tx+'%,'+ty+'%) scale('+sc+');transform-origin:center;" onerror="this.src=\\''+c+'\\'">';}function handleImg(k){const rawEl=document.getElementById('raw-'+k),u=extractImgBB(rawEl.value);if(!u)return;const x=document.getElementById('px-'+k).value,y=document.getElementById('py-'+k).value,z=document.getElementById('pz-'+k).value;document.getElementById('url-'+k).value=buildUrl(u,x,y,z);rawEl.value=u;renderPrev(k,u,x,y,z);}function updFrame(k){const c=String(document.getElementById('url-'+k).value||'').replace(/#gpos=\\d+,\\d+,\\d+$/i,'').trim(),x=document.getElementById('px-'+k).value,y=document.getElementById('py-'+k).value,z=document.getElementById('pz-'+k).value;document.getElementById('url-'+k).value=buildUrl(c,x,y,z);renderPrev(k,c,x,y,z);}function resetFrame(k){document.getElementById('px-'+k).value=50;document.getElementById('py-'+k).value=50;document.getElementById('pz-'+k).value=100;updFrame(k);}function removerImg(k){document.getElementById('raw-'+k).value='';document.getElementById('url-'+k).value='';resetFrame(k);renderPrev(k,'',50,50,100);}async function salvar(){const b=document.getElementById('bs'),s=document.getElementById('st');b.disabled=true;b.textContent='⏳ SALVANDO...';DATA.slogan=document.getElementById('e-slogan').value.trim();DATA.insta=document.getElementById('e-insta').value.trim();DATA.whats=document.getElementById('e-whats').value.trim();DATA.gUrl=document.getElementById('e-gurl').value.trim();DATA.gNota=document.getElementById('e-gnota').value.trim();DATA.gMeta=document.getElementById('e-gmeta').value.trim();[0,1,2].forEach(i=>{DATA.reviews[i]={nome:document.getElementById('e-r'+(i+1)+'-n').value.trim(),texto:document.getElementById('e-r'+(i+1)+'-t').value.trim()};DATA.pillars[i].titulo=document.getElementById('e-p'+(i+1)+'-t').value.trim().toUpperCase();DATA.pillars[i].desc=document.getElementById('e-p'+(i+1)+'-d').value.trim();DATA.pillars[i].img=document.getElementById('url-p'+(i+1)).value.trim();});DATA.chefTitle=document.getElementById('e-ctit').value.trim().toUpperCase();DATA.chefImg=document.getElementById('url-chef').value.trim();DATA.chefP1=document.getElementById('e-cp1').value.trim();DATA.chefP2=document.getElementById('e-cp2').value.trim();try{const r=await fetch(API,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'updateConfig',key:'gardoInstitucional',value:JSON.stringify(DATA),pin:PIN})}).then(x=>x.json());if(r.ok){try{new BroadcastChannel('gardo_sync').postMessage({ts:Date.now()});}catch(e){}s.style.color='#4ade80';s.textContent='✅ SALVO E SINCRONIZADO!';b.textContent='✅ SALVO!';}else throw 1;}catch(e){s.style.color='#f87171';s.textContent='❌ ERRO AO SALVAR';b.textContent='💾 SALVAR ALTERAÇÕES';}b.disabled=false;}<\/script></body></html>`;
+    const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>EDITOR GARDO BURGER</title><link href="https://fonts.googleapis.com/css2?family=Michroma&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;overflow-x:hidden;background:#000;color:#fff;font-family:'Roboto',sans-serif;padding:16px 12px 70px}.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}h1{font-family:'Michroma',sans-serif;font-size:clamp(19px,4vw,24px);text-align:center;letter-spacing:1.5px;text-transform:uppercase}h1 span{color:#FF4F00}.sec{background:#111;border:1.5px solid #26262c;border-radius:15px;padding:16px;display:flex;flex-direction:column;gap:12px}.sec h3{font-size:14.5px;color:#FF4F00;text-transform:uppercase;text-align:center}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.row2{grid-template-columns:1fr}}.f{display:flex;flex-direction:column;gap:5px;min-width:0}label{font-size:12px;color:#d4d4de;font-weight:700;text-transform:uppercase}input:not([type=range]),textarea{width:100%;background:#050506;border:1.5px solid #26262c;color:#fff;padding:11px;border-radius:10px;font-family:'Roboto',sans-serif;font-size:15px;font-weight:600}textarea{min-height:84px;resize:none}.img-mgr{background:#050506;border:1.5px dashed #3f3f46;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px}.prev-box{width:100%;height:176px;background:#050506;border:1px solid #26262c;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px}.prev-box img{width:100%;height:100%;object-fit:contain;border-radius:8px}.ctrl-box{background:#0c0c0f;border:1px solid #26262c;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}.cr{display:flex;flex-direction:column;gap:3px}.ch{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#d4d4de;text-transform:uppercase}.ch span:last-child{color:#FF4F00}input[type=range]{-webkit-appearance:none;width:100%;height:6px;background:#27272a;border-radius:999px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#FF4F00;border:2px solid #fff}.btn-stack{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{width:100%;min-height:42px;border:none;padding:11px;border-radius:10px;font-family:'Roboto',sans-serif;font-weight:900;font-size:13.5px;text-transform:uppercase;cursor:pointer}.btn-sec{background:#18181c;color:#fff;border:1.5px solid #26262c}.btn-del{background:#1f1215;color:#fca5a5;border:1.5px solid #ef4444}.btn-save{background:#FF4F00;color:#fff;font-size:15.5px;padding:15px}#st{text-align:center;font-weight:900;font-size:14px;min-height:22px}</style></head><body><div class="wrap"><h1>EDITOR <span>GARDO BURGER</span></h1><div class="sec"><h3>1. Topo & Redes</h3><div class="f"><label>Slogan</label><input id="e-slogan" value="${esc(d.slogan)}"></div><div class="row2"><div class="f"><label>Instagram</label><input id="e-insta" value="${esc(d.insta)}"></div><div class="f"><label>WhatsApp</label><input id="e-whats" value="${esc(d.whats)}"></div></div><div class="f"><label>Google Reviews</label><input id="e-gurl" value="${esc(d.gUrl || GOOGLE_REVIEWS_URL)}"></div></div><div class="sec"><h3>2. Avaliações Google</h3><div class="row2"><div class="f"><label>Nota</label><input id="e-gnota" value="${esc(d.gNota)}"></div><div class="f"><label>Subtítulo</label><input id="e-gmeta" value="${esc(d.gMeta)}"></div></div><div class="row2"><div class="f"><label>Av 1 Nome</label><input id="e-r1-n" value="${esc(rev(0).nome)}"></div><div class="f"><label>Av 1 Texto</label><input id="e-r1-t" value="${esc(rev(0).texto)}"></div></div><div class="row2"><div class="f"><label>Av 2 Nome</label><input id="e-r2-n" value="${esc(rev(1).nome)}"></div><div class="f"><label>Av 2 Texto</label><input id="e-r2-t" value="${esc(rev(1).texto)}"></div></div><div class="row2"><div class="f"><label>Av 3 Nome</label><input id="e-r3-n" value="${esc(rev(2).nome)}"></div><div class="f"><label>Av 3 Texto</label><input id="e-r3-t" value="${esc(rev(2).texto)}"></div></div></div><div class="sec"><h3>3. Engenharia GARDO</h3><div class="f"><label>Card 1 Título</label><input id="e-p1-t" value="${esc(pil(0).titulo)}"></div><div class="f"><label>Card 1 Texto</label><input id="e-p1-d" value="${esc(pil(0).desc)}"></div>${imgSlotHtml("p1", "Foto Card 1", pil(0).img)}<div class="f"><label>Card 2 Título</label><input id="e-p2-t" value="${esc(pil(1).titulo)}"></div><div class="f"><label>Card 2 Texto</label><input id="e-p2-d" value="${esc(pil(1).desc)}"></div>${imgSlotHtml("p2", "Foto Card 2", pil(1).img)}<div class="f"><label>Card 3 Título</label><input id="e-p3-t" value="${esc(pil(2).titulo)}"></div><div class="f"><label>Card 3 Texto</label><input id="e-p3-d" value="${esc(pil(2).desc)}"></div>${imgSlotHtml("p3", "Foto Card 3", pil(2).img)}</div><div class="sec"><h3>4. O Chef</h3><div class="f"><label>Título</label><input id="e-ctit" value="${esc(d.chefTitle)}"></div>${imgSlotHtml("chef", "Foto do Chef", d.chefImg)}<div class="f"><label>Parágrafo 1</label><textarea id="e-cp1">${esc(d.chefP1)}</textarea></div><div class="f"><label>Parágrafo 2</label><textarea id="e-cp2">${esc(d.chefP2)}</textarea></div></div><div id="st"></div><button id="bs" class="btn-save" onclick="salvar()">💾 SALVAR ALTERAÇÕES</button></div><script>const API=${JSON.stringify(API_URL)},PIN=${JSON.stringify(ADMIN_PIN)},DATA=${JSON.stringify(PAGE_DATA)};function extractImgBB(raw){const s=String(raw||'').trim();if(!s)return '';const mHtml=s.match(/<img[^>]+src=["']([^"']+)["']/i);if(mHtml&&mHtml[1])return mHtml[1].trim();const mIbb=s.match(/https?:\\/\\/i\\.ibb\\.co\\/[^\\s"'<>\\)\\]]+/i);if(mIbb&&mIbb[0])return mIbb[0].trim();const mUrl=s.match(/https?:\\/\\/[^\\s"'<>\\)\\]]+/i);return mUrl?mUrl[0].trim():'';}function buildUrl(u,x,y,z){const c=String(u||'').replace(/#gpos=\\d+,\\d+,\\d+$/i,'').trim();if(!c)return '';return(x==50&&y==50&&z==100)?c:(c+'#gpos='+x+','+y+','+z);}function renderPrev(k,c,x,y,z){document.getElementById('lx-'+k).textContent=x+'%';document.getElementById('ly-'+k).textContent=y+'%';document.getElementById('lz-'+k).textContent=z+'%';const box=document.getElementById('prev-'+k);if(!c){box.innerHTML='<span>Nenhuma imagem</span>';return;}const w='https://wsrv.nl/?url='+encodeURIComponent(c)+'&w=640&output=webp&q=85';const sc=(Number(z||100)/100).toFixed(2),tx=((Number(x)-50)*1.2).toFixed(1),ty=((Number(y)-50)*1.2).toFixed(1);box.innerHTML='<img src="'+w+'" style="object-fit:contain;object-position:center;transform:translate('+tx+'%,'+ty+'%) scale('+sc+');transform-origin:center;" onerror="this.src=\\''+c+'\\'">';}function handleImg(k){const rawEl=document.getElementById('raw-'+k),u=extractImgBB(rawEl.value);if(!u)return;const x=document.getElementById('px-'+k).value,y=document.getElementById('py-'+k).value,z=document.getElementById('pz-'+k).value;document.getElementById('url-'+k).value=buildUrl(u,x,y,z);rawEl.value=u;renderPrev(k,u,x,y,z);}function updFrame(k){const c=String(document.getElementById('url-'+k).value||'').replace(/#gpos=\\d+,\\d+,\\d+$/i,'').trim(),x=document.getElementById('px-'+k).value,y=document.getElementById('py-'+k).value,z=document.getElementById('pz-'+k).value;document.getElementById('url-'+k).value=buildUrl(c,x,y,z);renderPrev(k,c,x,y,z);}function resetFrame(k){document.getElementById('px-'+k).value=50;document.getElementById('py-'+k).value=50;document.getElementById('pz-'+k).value=100;updFrame(k);}function removerImg(k){document.getElementById('raw-'+k).value='';document.getElementById('url-'+k).value='';resetFrame(k);renderPrev(k,'',50,50,100);}async function salvar(){const b=document.getElementById('bs'),s=document.getElementById('st');b.disabled=true;b.textContent='⏳ SALVANDO...';DATA.slogan=document.getElementById('e-slogan').value.trim();DATA.insta=document.getElementById('e-insta').value.trim();DATA.whats=document.getElementById('e-whats').value.trim();DATA.gUrl=document.getElementById('e-gurl').value.trim();DATA.gNota=document.getElementById('e-gnota').value.trim();DATA.gMeta=document.getElementById('e-gmeta').value.trim();[0,1,2].forEach(i=>{DATA.reviews[i]={nome:document.getElementById('e-r'+(i+1)+'-n').value.trim(),texto:document.getElementById('e-r'+(i+1)+'-t').value.trim()};DATA.pillars[i].titulo=document.getElementById('e-p'+(i+1)+'-t').value.trim().toUpperCase();DATA.pillars[i].desc=document.getElementById('e-p'+(i+1)+'-d').value.trim();DATA.pillars[i].img=document.getElementById('url-p'+(i+1)).value.trim();});DATA.chefTitle=document.getElementById('e-ctit').value.trim().toUpperCase();DATA.chefImg=document.getElementById('url-chef').value.trim();DATA.chefP1=document.getElementById('e-cp1').value.trim();DATA.chefP2=document.getElementById('e-cp2').value.trim();try{const r=await fetch(API,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'updateConfig',key:'gardoInstitucional',value:JSON.stringify(DATA),pin:PIN})}).then(x=>x.json());if(r.ok){try{new BroadcastChannel('gardo_sync').postMessage({ts:Date.now()});}catch(e){}s.style.color='#4ade80';s.textContent='✅ SALVO E SINCRONIZADO!';b.textContent='✅ SALVO!';}else throw 1;}catch(e){s.style.color='#f87171';s.textContent='❌ ERRO AO SALVAR';b.textContent='💾 SALVAR ALTERAÇÕES';}b.disabled=false;}<\/script></body></html>`;
     win.document.open(); win.document.write(html); win.document.close();
   }
 
@@ -2085,64 +2496,7 @@
   function unlockAudio() { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; if (!audioCtx) audioCtx = new AC(); if (audioCtx.state === "suspended") audioCtx.resume(); const o = audioCtx.createOscillator(), g = audioCtx.createGain(); g.gain.value = 0.0001; o.connect(g).connect(audioCtx.destination); o.start(0); o.stop(audioCtx.currentTime + 0.02); } catch (e) {} }
   function playApplause() { try { unlockAudio(); if (!audioCtx) return; const now = audioCtx.currentTime; [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => { const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(freq, now + idx * 0.09); g.gain.setValueAtTime(0.28, now + idx * 0.09); g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.35); o.connect(g).connect(audioCtx.destination); o.start(now + idx * 0.09); o.stop(now + idx * 0.09 + 0.36); }); } catch (e) {} }
   function playExplosion() { try { unlockAudio(); if (!audioCtx) return; const now = audioCtx.currentTime, o = audioCtx.createOscillator(), og = audioCtx.createGain(); o.type = "sine"; o.frequency.setValueAtTime(140, now); o.frequency.exponentialRampToValueAtTime(26, now + 0.6); og.gain.setValueAtTime(0.85, now); og.gain.exponentialRampToValueAtTime(0.01, now + 0.6); o.connect(og).connect(audioCtx.destination); o.start(now); o.stop(now + 0.62); } catch (e) {} }
-
-  function spawnConfettiInPopup() {
-    const layer = document.getElementById("quiz-confetti-layer");
-    if (!layer) return;
-    const colors = ["#FF4F00", "#F5A623", "#22c55e", "#38bdf8", "#ffffff"];
-    layer.innerHTML = Array.from({ length: 24 }, (_, i) => {
-      const left = ((i * 19) % 94) + 2;
-      const delay = ((i % 6) * 0.08).toFixed(2);
-      const col = colors[i % colors.length];
-      return `<span class="confetti-piece" style="left:${left}%; background:${col}; animation-delay:${delay}s;"></span>`;
-    }).join("");
-    setTimeout(() => { if (layer) layer.innerHTML = ""; }, 1800);
-  }
-
-  function openResultPopup(opts) {
-    const pop = document.getElementById("quiz-popup-card");
-    const badge = document.getElementById("quiz-pop-badge");
-    const title = document.getElementById("quiz-pop-title");
-    const icon = document.getElementById("quiz-pop-icon");
-    const desc = document.getElementById("quiz-pop-desc");
-    const codeBox = document.getElementById("quiz-pop-code");
-    const warnEl = document.getElementById("quiz-pop-warn");
-    const btnApply = document.getElementById("btn-apply-quiz");
-    const btnCopy = document.getElementById("btn-copy-quiz");
-
-    if (opts.win) {
-      pop.style.borderColor = "var(--green)";
-      badge.className = "confirm-badge done";
-      badge.textContent = "🏆 VOCÊ ACERTOU!";
-      title.textContent = "CUPOM EXCLUSIVO LIBERADO";
-      icon.className = "fx-icon-big win";
-      icon.textContent = "🎉";
-      desc.textContent = opts.desc || "Parabéns! Seu cupom único do dia está pronto.";
-      codeBox.style.display = "block";
-      codeBox.textContent = opts.code || "";
-      warnEl.style.display = "block";
-      btnApply.style.display = "inline-flex";
-      btnCopy.style.display = "inline-flex";
-      playApplause();
-      spawnConfettiInPopup();
-    } else {
-      pop.style.borderColor = "var(--red)";
-      badge.className = "confirm-badge";
-      badge.style.borderColor = "var(--red)";
-      badge.style.color = "#f87171";
-      badge.textContent = "💥 NÃO FOI DESSA VEZ";
-      title.textContent = "RESPOSTA INCORRETA";
-      icon.className = "fx-icon-big boom";
-      icon.textContent = "💣";
-      desc.textContent = opts.desc || "Tente novamente na próxima rodada!";
-      codeBox.style.display = "none";
-      warnEl.style.display = "none";
-      btnApply.style.display = "none";
-      btnCopy.style.display = "none";
-      playExplosion();
-    }
-    document.getElementById("quiz-popup-bg").classList.add("open");
-  }
+  function triggerFx(type, onDone) { const ov = document.getElementById("fx-overlay"), icon = document.getElementById("fx-icon"), title = document.getElementById("fx-title"), sub = document.getElementById("fx-sub"); ov.className = "fx-overlay open " + type; if (type === "win") { icon.textContent = "🏁"; title.textContent = "BANDEIRADA FINAL!"; sub.textContent = "VOCÊ ACERTOU! LIBERANDO SEU CUPOM..."; playApplause(); setTimeout(() => { ov.className = "fx-overlay"; if (onDone) onDone(); }, 1500); } else { icon.textContent = "💣"; title.textContent = "OPS..."; sub.textContent = "RESPOSTA ERRADA!"; setTimeout(() => { icon.textContent = "💥"; title.textContent = "BOOM!"; sub.textContent = "NÃO FOI DESSA VEZ!"; playExplosion(); }, 220); setTimeout(() => { ov.className = "fx-overlay"; if (onDone) onDone(); }, 1500); } }
 
   function applySheetPayload(data, isFirstLoad) {
     if (!data || !data.ok) return;
@@ -2239,7 +2593,6 @@
     setInterval(() => syncSheetRealtime(true), 4000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) syncSheetRealtime(true); });
     window.addEventListener("focus", () => syncSheetRealtime(true));
-    window.addEventListener("resize", () => { if (MENU.length) renderMenu(); });
     try { const bc = new BroadcastChannel("gardo_sync"); bc.onmessage = () => syncSheetRealtime(true); } catch (e) {}
   }
 
@@ -2247,68 +2600,10 @@
   function updateStoreStatusUI() { lojaAberta = checkStoreOpen(); const badge = document.getElementById("status-badge"); badge.classList.remove("loading"); if (lojaAberta) { badge.classList.remove("closed"); badge.innerHTML = `<span class="status-lines"><span class="status-main">GRID ABERTO AGORA</span><span class="status-sub">PISTA LIBERADA ${String(HORARIO.textoHorario || "QUA A DOM 18H30 ÀS 23H00").toUpperCase()}</span></span>`; } else { badge.classList.add("closed"); badge.innerHTML = `<span class="status-lines"><span class="status-main">ESTAMOS NO BOX AJUSTANDO A COZINHA</span><span class="status-sub">${getNextOpenMessage()}</span></span>`; } }
   function getQuizKey() { return "gardo_quiz_" + (ENQUETE ? ENQUETE.id : "1"); }
   function getQuizSaved() { try { const r = localStorage.getItem(getQuizKey()); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
-
-  function renderEnqueteHtml() {
-    if (currentCat !== "todos" || !ENQUETE || !ENQUETE.ativo) return "";
-    const saved = getQuizSaved(), bloqueada = !lojaAberta, letras = ["A", "B", "C", "D"];
-    const picked = pickedInlineQuiz["main"] || "";
-    let optsHtml = letras.map(l => {
-      const txt = ENQUETE.opcoes[l]; if (!txt) return "";
-      let cls = "quiz-opt";
-      if (saved) { if (l === saved.correta) cls += " correct"; else if (l === saved.escolha && !saved.acertou) cls += " wrong"; }
-      else if (picked === l) cls += " picked";
-      return `<button type="button" class="${cls}" ${(saved || bloqueada) ? "disabled" : ""} onclick="pickInlineOption('main','${l}')">${l}) ${txt}</button>`;
-    }).join("");
-    let feedHtml = "";
-    if (bloqueada && !saved) feedHtml = `<div class="quiz-feedback lock">🔒 ENQUETE DISPONÍVEL SOMENTE NO EXPEDIENTE (${HORARIO.textoHorario}).</div>`;
-    else if (saved) feedHtml = saved.acertou ? `<div class="quiz-feedback ok">✅ VOCÊ ACERTOU! Cupom: <strong>${saved.cupomCode}</strong> (${saved.cupomDesc}).</div>` : `<div class="quiz-feedback err">❌ A resposta correta era: <strong>${saved.correta}) ${saved.textoCorreta}</strong>.</div>`;
-    const confirmBtn = (!saved && !bloqueada) ? `<button type="button" class="btn-orange" style="max-width:320px;" onclick="responderEnquete(pickedInlineQuiz['main'])">CONFIRMAR RESPOSTA</button>` : "";
-    return `<div class="quiz-card ${bloqueada ? 'locked' : ''}"><span class="quiz-tag ${bloqueada ? 'locked' : ''}">${bloqueada ? '🔒 ENQUETE PREMIADA' : '🎯 ENQUETE PREMIADA • ACERTE E GANHE DESCONTO'}</span><div class="quiz-q">${ENQUETE.pergunta}</div><div class="quiz-opts">${optsHtml}</div>${confirmBtn}${feedHtml}</div>`;
-  }
-
-  function pickInlineOption(key, letra) {
-    pickedInlineQuiz[key] = letra;
-    renderMenu();
-  }
-
-  async function responderEnquete(letra) {
-    if (!letra) { toast("SELECIONE UMA ALTERNATIVA PRIMEIRO", true); return; }
-    if (!checkStoreOpen()) { alert(`A enquete só aceita respostas durante o expediente (${HORARIO.textoHorario}).`); renderMenu(); return; }
-    if (getQuizSaved()) return;
-    unlockAudio();
-    document.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true);
-    try {
-      const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "responderEnquete", resposta: letra }) });
-      const r = await res.json();
-      if (!r.ok) { alert(r.error || "Erro."); renderMenu(); return; }
-      gardoTrack("quiz_answer", { choice: letra, correct: !!r.acertou });
-      try { localStorage.setItem(getQuizKey(), JSON.stringify({ escolha: letra, acertou: r.acertou, correta: r.correta, textoCorreta: r.textoCorreta, cupomCode: r.cupom ? r.cupom.code : "", cupomDesc: r.cupom ? r.cupom.desc : "" })); } catch (e) {}
-      if (r.acertou && r.cupom) {
-        CUPONS[r.cupom.code] = { ativo: true, tipo: r.cupom.tipo, valor: r.cupom.valor, minimo: r.cupom.minimo, desc: r.cupom.desc, usoUnico: true };
-        lastWonCoupon = r.cupom;
-        renderMenu();
-        openResultPopup({ win: true, code: r.cupom.code, desc: `Você ganhou ${r.cupom.desc}! Válido para uso hoje.` });
-      } else {
-        renderMenu();
-        openResultPopup({ win: false, desc: `Resposta correta: ${r.correta}) ${r.textoCorreta || ""}.` });
-      }
-    } catch (e) { alert("Erro de conexão."); renderMenu(); }
-  }
-
-  function aplicarCupomEnquete() {
-    if (!lastWonCoupon) return;
-    document.getElementById("coupon-input").value = lastWonCoupon.code;
-    activeCoupon = lastWonCoupon.code;
-    saveState();
-    closeQuizPopup();
-    toast(`CUPOM ${lastWonCoupon.code} APLICADO NO PEDIDO!`);
-  }
-  function copiarCupomEnquete() {
-    if (!lastWonCoupon) return;
-    const code = lastWonCoupon.code;
-    if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => toast("CUPOM COPIADO!")).catch(() => prompt("Copie:", code));
-    else prompt("Copie:", code);
-  }
+  function renderEnqueteHtml() { if (currentCat !== "todos" || !ENQUETE || !ENQUETE.ativo) return ""; const saved = getQuizSaved(), bloqueada = !lojaAberta, letras = ["A", "B", "C", "D"]; let optsHtml = letras.map(l => { const txt = ENQUETE.opcoes[l]; if (!txt) return ""; let cls = "quiz-opt"; if (saved) { if (l === saved.correta) cls += " correct"; else if (l === saved.escolha && !saved.acertou) cls += " wrong"; } return `<button type="button" class="${cls}" ${(saved || bloqueada) ? "disabled" : ""} onclick="responderEnquete('${l}')">${l}) ${txt}</button>`; }).join(""); let feedHtml = ""; if (bloqueada && !saved) feedHtml = `<div class="quiz-feedback lock">🔒 ENQUETE DISPONÍVEL SOMENTE NO EXPEDIENTE (${HORARIO.textoHorario}).</div>`; else if (saved) feedHtml = saved.acertou ? `<div class="quiz-feedback ok">✅ VOCÊ ACERTOU! Cupom: <strong>${saved.cupomCode}</strong> (${saved.cupomDesc}).</div>` : `<div class="quiz-feedback err">❌ A resposta correta era: <strong>${saved.correta}) ${saved.textoCorreta}</strong>.</div>`; return `<div class="quiz-card ${bloqueada ? 'locked' : ''}"><span class="quiz-tag ${bloqueada ? 'locked' : ''}">${bloqueada ? '🔒 ENQUETE PREMIADA' : '🎯 ENQUETE PREMIADA • ACERTE E GANHE DESCONTO'}</span><div class="quiz-q">${ENQUETE.pergunta}</div><div class="quiz-opts">${optsHtml}</div>${feedHtml}</div>`; }
+  async function responderEnquete(letra) { if (!checkStoreOpen()) { alert(`A enquete só aceita respostas durante o expediente (${HORARIO.textoHorario}).`); renderMenu(); return; } if (getQuizSaved()) return; unlockAudio(); document.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true); try { const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "responderEnquete", resposta: letra }) }); const r = await res.json(); if (!r.ok) { alert(r.error || "Erro."); renderMenu(); return; } gardoTrack("quiz_answer", { choice: letra, correct: !!r.acertou }); try { localStorage.setItem(getQuizKey(), JSON.stringify({ escolha: letra, acertou: r.acertou, correta: r.correta, textoCorreta: r.textoCorreta, cupomCode: r.cupom ? r.cupom.code : "", cupomDesc: r.cupom ? r.cupom.desc : "" })); } catch (e) {} if (r.acertou && r.cupom) { CUPONS[r.cupom.code] = { ativo: true, tipo: r.cupom.tipo, valor: r.cupom.valor, minimo: r.cupom.minimo, desc: r.cupom.desc, usoUnico: true }; lastWonCoupon = r.cupom; renderMenu(); triggerFx("win", () => { document.getElementById("quiz-pop-code").textContent = r.cupom.code; document.getElementById("quiz-pop-desc").textContent = `Você ganhou ${r.cupom.desc}!`; document.getElementById("quiz-popup-bg").classList.add("open"); }); } else triggerFx("boom", () => { renderMenu(); }); } catch (e) { alert("Erro de conexão."); renderMenu(); } }
+  function aplicarCupomEnquete() { if (!lastWonCoupon) return; document.getElementById("coupon-input").value = lastWonCoupon.code; activeCoupon = lastWonCoupon.code; saveState(); closeQuizPopup(); alert(`Cupom ${lastWonCoupon.code} aplicado!`); }
+  function copiarCupomEnquete() { if (!lastWonCoupon) return; const code = lastWonCoupon.code; if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => prompt("Copie:", code)); else prompt("Copie:", code); }
   function closeQuizPopup() { document.getElementById("quiz-popup-bg").classList.remove("open"); }
 
   function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, currentScreen, orderMode, activeCoupon, name: document.getElementById("cust-name").value, phone: document.getElementById("cust-phone").value, freight: document.getElementById("freight-select").value, cep: document.getElementById("cust-cep").value, rua: document.getElementById("cust-rua").value, bairro: document.getElementById("cust-bairro").value, num: document.getElementById("cust-num").value, comp: document.getElementById("cust-comp").value, ref: document.getElementById("cust-ref").value, pay: document.getElementById("pay-method").value, troco: document.getElementById("cust-troco").value, obs: document.getElementById("cust-obs").value })); } catch (e) {} }
@@ -2338,101 +2633,23 @@
     document.getElementById("tabs").innerHTML = html;
   }
 
-  function ativarCupomDireto(code) {
-    const c = String(code || "").trim().toUpperCase();
-    if (!c) return;
-    activeCoupon = c;
-    const inp = document.getElementById("coupon-input");
-    if (inp) inp.value = c;
-    saveState();
-    toast(`CUPOM ${c} SELECIONADO!`);
-  }
-
-  function copiarCodigoDireto(code) {
-    const c = String(code || "").trim().toUpperCase();
-    if (!c) return;
-    if (navigator.clipboard) navigator.clipboard.writeText(c).then(() => toast(`CUPOM ${c} COPIADO!`)).catch(() => prompt("Copie:", c));
-    else prompt("Copie:", c);
-  }
-
   function renderDestaquesHtml() {
-    if (currentCat !== "todos") return "";
-    const ativos = (DESTAQUES || []).filter(d => d && d.ativo).slice(0, 2);
-    if (!ativos.length) return "";
+    if (currentCat !== "todos") return ""; const ativos = (DESTAQUES || []).filter(d => d.ativo); if (!ativos.length) return "";
     let html = `<div class="destaques-grid ${ativos.length === 1 ? 'single' : ''}">`;
-    ativos.forEach((d, idx) => {
-      const tipo = String(d.tipoAcao || "anuncio").toLowerCase();
-      const linkedItem = (tipo === "item" && d.valorAcao) ? MENU.find(x => x.id === d.valorAcao) : null;
+    ativos.forEach(d => {
+      const linkedItem = (d.tipoAcao === "item" && d.valorAcao) ? MENU.find(x => x.id === d.valorAcao) : null;
       const finalImg = d.img || (linkedItem ? linkedItem.img : "");
       const seloHtml = d.seloIlustrativa ? `<span class="gardo-selo-ilustrativa">IMAGEM ILUSTRATIVA</span>` : "";
-
-      if (tipo === "enquete") {
-        const parts = String(d.desc || "").split("|").map(s => s.trim()).filter(Boolean);
-        const opMap = {
-          A: parts[0] || "Opção A",
-          B: parts[1] || "Opção B",
-          C: parts[2] || "Opção C",
-          D: parts[3] || "Opção D"
-        };
-        const dKey = "dest_q_" + (d.id || idx);
-        let qSaved = null;
-        try { const r = localStorage.getItem(dKey); if (r) qSaved = JSON.parse(r); } catch (e) {}
-        const picked = pickedInlineQuiz[dKey] || "";
-        const optsHtml = ["A", "B", "C", "D"].map(l => {
-          let cls = "quiz-opt";
-          if (qSaved) { if (l === qSaved.correta) cls += " correct"; else if (l === qSaved.escolha && !qSaved.acertou) cls += " wrong"; }
-          else if (picked === l) cls += " picked";
-          return `<button type="button" class="${cls}" ${qSaved ? "disabled" : ""} onclick="pickInlineOption('${dKey}','${l}')">${l}) ${escAttr(opMap[l])}</button>`;
-        }).join("");
-        const resTxt = qSaved ? `<div class="quiz-feedback ${qSaved.acertou ? 'ok' : 'err'}">${qSaved.acertou ? '✅ Acertou! Cupom: <strong>' + escAttr(qSaved.cupomCode) + '</strong>' : '❌ Correta: <strong>' + escAttr(qSaved.correta) + '</strong>'}</div>` : "";
-        const btnHtml = !qSaved ? `<button type="button" class="dest-btn" onclick="responderDestaqueEnquete('${dKey}','${escAttr(d.valorAcao || "B")}','${escAttr(opMap[d.valorAcao || "B"] || "Opção B")}')">${d.btnTexto || 'CONFIRMAR RESPOSTA'}</button>` : "";
-        html += `<div class="dest-card"><div class="dest-body">${d.tag ? `<span class="dest-tag">${d.tag}</span>` : ""}<div class="dest-title">${d.titulo || "ENQUETE DO DIA"}</div><div class="quiz-opts">${optsHtml}</div>${btnHtml}${resTxt}</div></div>`;
-        return;
+      const imgHtml = finalImg ? `<div class="dest-img-wrap">${renderSmartImg(finalImg, d.titulo, 720)}${seloHtml}</div>` : "", tagHtml = d.tag ? `<span class="dest-tag">${d.tag}</span>` : "";
+      let actionHtml = "";
+      if (d.tipoAcao === "link" && d.valorAcao) actionHtml = `<a class="dest-btn" href="${d.valorAcao}" target="_blank" rel="noopener" onclick="gardoTrack('destaque_click',{id:'${d.id}'})">${d.btnTexto || 'ACESSAR AGORA'}</a>`;
+      else if (linkedItem) {
+        if (!linkedItem.pausado && lojaAberta) actionHtml = `<button type="button" class="dest-btn" onclick="gardoTrack('destaque_click',{id:'${d.id}'}); addItem('${linkedItem.id}')">${d.btnTexto || '+ ADICIONAR'} • ${fmt(linkedItem.price)}</button>`;
+        else actionHtml = `<button type="button" class="btn-paused" style="width:100%;" disabled>${!lojaAberta ? 'LOJA FECHADA' : 'ESGOTADO'}</button>`;
       }
-
-      if (tipo === "cupom") {
-        const cupCode = String(d.valorAcao || d.titulo || "GARDO10").trim().toUpperCase();
-        const imgHtml = finalImg ? `<div class="dest-img-wrap">${renderSmartImg(finalImg, d.titulo, 720)}${seloHtml}</div>` : "";
-        html += `<div class="dest-card">${imgHtml}<div class="dest-body">${d.tag ? `<span class="dest-tag">${d.tag}</span>` : ""}<div class="dest-title">${d.titulo || "CUPOM RELÂMPAGO"}</div>${d.desc ? `<div class="dest-desc">${d.desc}</div>` : ""}<div class="quiz-code-box" style="width:100%; font-size:15px;">${escAttr(cupCode)}</div><div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; width:100%;"><button type="button" class="btn-sec" onclick="copiarCodigoDireto('${escAttr(cupCode)}')">📋 COPIAR</button><button type="button" class="dest-btn" style="margin-top:0;" onclick="ativarCupomDireto('${escAttr(cupCode)}')">${d.btnTexto || 'USAR CUPOM'}</button></div></div></div>`;
-        return;
-      }
-
-      if (tipo === "item" && linkedItem) {
-        const imgHtml = finalImg ? `<div class="dest-img-wrap">${renderSmartImg(finalImg, d.titulo, 720)}${seloHtml}</div>` : "";
-        const btnHtml = (!linkedItem.pausado && lojaAberta)
-          ? `<button type="button" class="dest-btn" onclick="gardoTrack('destaque_click',{id:'${d.id}'}); addItem('${linkedItem.id}')">${d.btnTexto || '+ ADICIONAR'} • ${fmt(linkedItem.price)}</button>`
-          : `<button type="button" class="btn-paused" style="width:100%;" disabled>${!lojaAberta ? 'LOJA FECHADA' : 'ESGOTADO'}</button>`;
-        html += `<div class="dest-card">${imgHtml}<div class="dest-body">${d.tag ? `<span class="dest-tag">${d.tag}</span>` : ""}<div class="dest-title">${d.titulo}</div>${d.desc ? `<div class="dest-desc">${d.desc}</div>` : ""}${btnHtml}</div></div>`;
-        return;
-      }
-
-      const hasImg = !!finalImg;
-      const imgHtml = hasImg ? `<div class="dest-img-wrap">${renderSmartImg(finalImg, d.titulo, 720)}${seloHtml}</div>` : "";
-      const hrefUrl = d.valorAcao || PAGE_DATA.whats;
-      const ctaHtml = hrefUrl
-        ? `<a class="dest-btn" href="${escAttr(hrefUrl)}" target="_blank" rel="noopener" onclick="gardoTrack('destaque_click',{id:'${d.id}'})">${d.btnTexto || 'ACESSAR AGORA'}</a>`
-        : "";
-      html += `<div class="dest-card dest-anuncio ${hasImg ? '' : 'no-img'}">${imgHtml}<div class="dest-body">${d.tag ? `<span class="dest-tag">${d.tag}</span>` : ""}<div class="dest-title">${d.titulo || "DESTAQUE"}</div>${d.desc ? `<div class="dest-desc">${d.desc}</div>` : ""}${ctaHtml}</div></div>`;
+      html += `<div class="dest-card">${imgHtml}<div class="dest-body">${tagHtml}<div class="dest-title">${d.titulo}</div>${d.desc ? `<div class="dest-desc">${d.desc}</div>` : ""}${actionHtml}</div></div>`;
     });
     return html + `</div>`;
-  }
-
-  function responderDestaqueEnquete(dKey, corretaLetra, corretaTexto) {
-    const escolha = pickedInlineQuiz[dKey];
-    if (!escolha) { toast("ESCOLHA UMA ALTERNATIVA", true); return; }
-    const acertou = String(escolha).toUpperCase() === String(corretaLetra || "B").trim().toUpperCase();
-    const cupCode = acertou ? "GARDO" + String(new Date().getDate()).padStart(2, "0") : "";
-    const savedObj = { escolha, acertou, correta: String(corretaLetra || "B").toUpperCase(), textoCorreta: corretaTexto, cupomCode, cupomDesc: "10% OFF hoje" };
-    try { localStorage.setItem(dKey, JSON.stringify(savedObj)); } catch (e) {}
-    if (acertou) {
-      CUPONS[cupCode] = { ativo: true, tipo: "porcentagem", valor: 10, minimo: 25, desc: "10% OFF hoje", usoUnico: true };
-      lastWonCoupon = { code: cupCode, desc: "10% OFF hoje" };
-      renderMenu();
-      openResultPopup({ win: true, code: cupCode, desc: "Você ganhou 10% OFF para usar hoje!" });
-    } else {
-      renderMenu();
-      openResultPopup({ win: false, desc: `Resposta correta: ${savedObj.correta}) ${corretaTexto}.` });
-    }
   }
 
   function renderMenu() {
