@@ -212,32 +212,35 @@
     padding: 3px 6px; border-radius: 5px; z-index: 5; pointer-events: none; line-height: 1;
   }
 
-  /* BOTÃO GARDO SIMÉTRICO COM RAIO DISCRETO LARANJA -> BRANCO */
+  /* BOTÃO GARDO RETANGULAR ESTREITO COM RAIO DISCRETO LARANJA -> BRANCO */
+  .hero-gardo-slot {
+    width: 100%; max-width: 440px; margin: 6px auto 0;
+  }
   .tab-gardo-wrap {
     position: relative; display: inline-flex; align-items: center; justify-content: center;
-    border-radius: 10px; padding: 1.5px !important;
+    border-radius: 8px; padding: 1.5px !important;
     overflow: hidden; border: none; background: transparent;
-    height: 40px; min-height: 40px; width: 100%;
+    height: 32px !important; min-height: 32px !important; width: 100%;
   }
   .tab-gardo-wrap::before {
-    content: ""; position: absolute; top: -150%; left: -150%; width: 400%; height: 400%;
+    content: ""; position: absolute; top: -600%; left: -100%; width: 300%; height: 1300%;
     background: conic-gradient(
       from 0deg,
-      transparent 0deg 295deg,
-      rgba(255, 79, 0, 0.9) 322deg,
+      transparent 0deg 298deg,
+      rgba(255, 79, 0, 0.92) 324deg,
       #ffffff 344deg,
-      rgba(255, 79, 0, 0.9) 354deg,
+      rgba(255, 79, 0, 0.92) 354deg,
       transparent 360deg
     );
-    animation: gardoSubtleSpin 3.6s linear infinite; z-index: 0;
+    animation: gardoSubtleSpin 3.8s linear infinite; z-index: 0;
   }
   @keyframes gardoSubtleSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
   .tab-gardo-inner {
     position: relative; z-index: 1; background: var(--surface); color: #ffffff;
-    height: 100%; width: 100%; padding: 0 12px !important; border-radius: 8.5px;
+    height: 100%; width: 100%; padding: 0 12px !important; border-radius: 6.5px;
     font-family: var(--font-body); font-weight: 900;
-    font-size: clamp(11px, 2.2vw, 12.5px); text-transform: uppercase; letter-spacing: 0.4px;
-    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     white-space: nowrap;
   }
 
@@ -286,7 +289,7 @@
   .mini-hero h2 { font-family: var(--font-title); font-size: clamp(17px, 4vw, 23px); letter-spacing: 1.5px; text-transform: uppercase; color: #fff; }
   .mini-hero h2 span { color: var(--orange); }
 
-  /* BARRA DE CATEGORIAS FIXA NO TOPO — VALIDADA */
+  /* BARRA DE CATEGORIAS FIXA NO TOPO — SEM O BOTÃO GARDO */
   .sticky-top {
     position: sticky; top: 0; z-index: 45;
     background: rgba(0, 0, 0, 0.96); backdrop-filter: blur(8px);
@@ -337,7 +340,7 @@
 
   /* RODAPÉ COM BOTÃO GARDO AO LADO DA ENGRENAGEM ⚙️ ADM */
   .cardapio-footer {
-    max-width: 1040px; margin: 28px auto 70px; padding: 14px 12px 18px;
+    max-width: 1040px; margin: 28px auto 76px; padding: 14px 12px 18px;
     border-top: 1px solid var(--border);
     display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
     font-size: 12px; color: var(--muted);
@@ -359,6 +362,13 @@
     font-size: 11px; letter-spacing: 1px; text-transform: uppercase; gap: 6px;
   }
   .btn-adm-watermark:hover { color: rgba(255, 255, 255, 0.95); border-color: var(--orange); background: rgba(255, 79, 0, 0.12); }
+
+  /* BALÃO DISCRETO ANIMADO DO WHATSAPP (MOBILE — CANTO INFERIOR ESQUERDO) */
+  .fab-whats-mobile { display: none; }
+  @keyframes whatsSubtlePulse {
+    0%, 100% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7), 0 0 0 0 rgba(37, 211, 102, 0.42); transform: scale(1); }
+    50% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7), 0 0 10px 4px rgba(37, 211, 102, 0.14); transform: scale(1.04); }
+  }
 
   /* MODAL COMPACTO DE INGREDIENTES COM X ANIMADO E CORTE RÍGIDO NA FOTO */
   .item-modal-bg {
@@ -521,32 +531,48 @@
   .qty-btn { background: transparent; color: var(--orange); border: none; font-size: 20px; width: 26px; min-height: 32px; padding: 0; }
   .qty-val { font-size: 15.5px; min-width: 16px; text-align: center; font-weight: 900; }
 
-  /* LAYOUT MOBILE HORIZONTAL COMPACTO */
+  /* LAYOUT MOBILE: NOME + BANDEIRA ACIMA | FOTO À ESQUERDA | INGREDIENTES + PREÇO/BOTÃO LARGO À DIREITA */
   @media (max-width: 680px) {
-    .tab-btn, .tab-gardo-wrap {
+    .tab-btn {
       flex: 0 0 auto !important;
       width: auto !important;
       min-width: max-content !important;
       height: 40px !important;
       min-height: 40px !important;
+      padding: 0 12px !important;
     }
-    .tab-btn { padding: 0 12px !important; }
 
     .card {
-      flex-direction: row !important;
-      align-items: center !important;
-      padding: 8px 10px !important;
-      gap: 10px !important;
-      border-radius: 13px !important;
+      display: grid !important;
+      grid-template-columns: 90px 1fr !important;
+      grid-template-rows: auto 1fr auto !important;
+      grid-template-areas:
+        "title title"
+        "img   desc"
+        "img   footer" !important;
+      column-gap: 10px !important;
+      row-gap: 6px !important;
+      padding: 10px 11px !important;
+      border-radius: 14px !important;
+      align-items: stretch !important;
+    }
+    .card.no-img {
+      grid-template-columns: 1fr !important;
+      grid-template-areas:
+        "title"
+        "desc"
+        "footer" !important;
     }
     .card-img-wrap {
-      width: 84px !important;
-      min-width: 84px !important;
-      height: 84px !important;
+      grid-area: img;
+      width: 90px !important;
+      min-width: 90px !important;
+      height: 90px !important;
       border-bottom: none !important;
       border-radius: 10px !important;
       padding: 2px !important;
       flex-shrink: 0 !important;
+      align-self: center !important;
     }
     .card-img-wrap .tag {
       top: 3px !important;
@@ -556,62 +582,97 @@
     }
     .gardo-selo-ilustrativa { display: none !important; }
     .card-body {
+      display: contents !important;
       padding: 0 !important;
-      display: grid !important;
-      grid-template-columns: 1fr auto !important;
-      grid-template-areas:
-        "title ctrl"
-        "desc  ctrl"
-        "price ctrl" !important;
-      align-items: center !important;
-      column-gap: 8px !important;
-      row-gap: 2px !important;
-      flex: 1 !important;
-      min-width: 0 !important;
     }
     .card-title {
       grid-area: title;
-      font-size: 14px !important;
+      font-size: 14.5px !important;
       margin-bottom: 0 !important;
       line-height: 1.15 !important;
+      display: flex !important;
+      align-items: center !important;
+      flex-wrap: nowrap !important;
+      gap: 7px !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      text-align: left !important;
     }
+    .card-title .flag-img { flex-shrink: 0 !important; }
     .card-desc {
       grid-area: desc;
-      font-size: 11.5px !important;
+      font-size: 12px !important;
       margin-bottom: 0 !important;
-      line-height: 1.25 !important;
+      line-height: 1.28 !important;
+      align-self: start !important;
       display: -webkit-box !important;
-      -webkit-line-clamp: 2 !important;
+      -webkit-line-clamp: 3 !important;
       -webkit-box-orient: vertical !important;
       overflow: hidden !important;
+      text-align: left !important;
     }
-    .card-footer { display: contents !important; }
+    .card-footer {
+      grid-area: footer;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      margin-top: 0 !important;
+      align-self: end !important;
+      width: 100% !important;
+      min-width: 0 !important;
+    }
     .price-wrap {
-      grid-area: price;
-      flex-direction: row !important;
-      align-items: baseline !important;
-      gap: 6px !important;
-      margin-top: 2px !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      justify-content: center !important;
+      gap: 0 !important;
+      margin-top: 0 !important;
+      flex-shrink: 0 !important;
     }
-    .price { font-size: 15.5px !important; color: var(--orange) !important; }
-    .old-price { font-size: 10.5px !important; }
-    .btn-add, .qty-ctrl, .btn-paused {
-      grid-area: ctrl;
-      align-self: center !important;
+    .price { font-size: 16px !important; color: var(--orange) !important; line-height: 1.1 !important; white-space: nowrap !important; }
+    .old-price { font-size: 10px !important; line-height: 1.1 !important; white-space: nowrap !important; }
+    .btn-add, .btn-paused {
+      flex: 1 !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      padding: 0 8px !important;
+      border-radius: 10px !important;
+      font-size: 11px !important;
+      white-space: nowrap !important;
+      letter-spacing: 0.4px !important;
+      min-width: 0 !important;
     }
-    .btn-add {
-      width: 42px !important;
-      min-width: 42px !important;
-      height: 42px !important;
-      min-height: 42px !important;
-      padding: 0 !important;
-      border-radius: 50% !important;
-      font-size: 16px !important;
-      background: var(--orange) !important;
-      color: #ffffff !important;
-      box-shadow: 0 4px 12px rgba(255, 79, 0, 0.35) !important;
+    .qty-ctrl {
+      flex: 1 !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      justify-content: space-between !important;
+      padding: 0 8px !important;
+      border-radius: 10px !important;
+      min-width: 0 !important;
     }
     .card-checkout-btn { display: none !important; }
+
+    /* Balão flutuante discreto WhatsApp (canto inferior esquerdo) */
+    .fab-whats-mobile {
+      position: fixed !important;
+      bottom: 14px !important;
+      left: 12px !important;
+      width: 40px !important;
+      min-width: 40px !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      border-radius: 50% !important;
+      background: rgba(10, 22, 15, 0.88) !important;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(37, 211, 102, 0.78) !important;
+      z-index: 90 !important;
+      padding: 0 !important;
+      animation: whatsSubtlePulse 2.8s ease-in-out infinite !important;
+    }
+    .fab-whats-mobile.show { display: inline-flex !important; }
   }
 
   .checkout-view { display: none; max-width: 580px; margin: 8px auto 60px; padding: 0 12px; width: 100%; }
@@ -811,6 +872,11 @@
 
 <div id="live-bar" class="live-bar"></div>
 
+<!-- BALÃO FLUTUANTE DISCRETO WHATSAPP (CANTO INFERIOR ESQUERDO) -->
+<a id="fab-whats-mobile" class="fab-whats-mobile show" href="https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" onclick="gardoTrack('outbound_click',{destination:'whatsapp_direct'})">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.359-5.141-4.563-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .594.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.344-.313.516-.156.188-.328.406-.469.547-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.219.797-.922 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.875.891 2.203 1.047.313.156.531.234.609.375.078.125.078.75-.172 1.453z"/></svg>
+</a>
+
 <!-- MODAL DE INGREDIENTES DO ITEM (COMPACTO + X ANIMADO) -->
 <div class="item-modal-bg" id="item-modal-bg" onclick="if(event.target===this) closeItemModal()">
   <div class="item-modal-card" id="item-modal-card"></div>
@@ -829,6 +895,11 @@
     <div class="info-pills" id="freight-pills">
       <span class="info-pill">Até 4 km: R$ 5,00</span>
       <span class="info-pill">4 a 8 km: R$ 7,00</span>
+    </div>
+    <div class="hero-gardo-slot">
+      <button type="button" class="tab-gardo-wrap" onclick="openAppView('empresa')">
+        <span class="tab-gardo-inner">🏁 GARDO</span>
+      </button>
     </div>
   </div>
 
@@ -1770,7 +1841,6 @@
   const fmtNum = v => Number(v || 0).toFixed(2).replace(".", ",");
   const activeMenu = () => MENU.filter(i => i.ativo);
   const escAttr = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-  const isMobileViewport = () => window.matchMedia && window.matchMedia("(max-width: 680px)").matches;
 
   window._gardoMirrorAnalytics = function(eventName, payload) {
     if (!eventName || eventName.indexOf("admin_") === 0) return;
@@ -1904,10 +1974,12 @@
     const eEl = document.getElementById("app-empresa");
     const pEl = document.getElementById("app-privacy");
     const aEl = document.getElementById("app-adm");
+    const fabW = document.getElementById("fab-whats-mobile");
     cEl.style.display = (view === "cardapio") ? "block" : "none";
     eEl.classList.toggle("active-view", view === "empresa");
     pEl.classList.toggle("active-view", view === "privacy");
     aEl.classList.toggle("active-view", view === "adm");
+    if (fabW) fabW.classList.toggle("show", view === "cardapio" && currentScreen === "grid");
     if (view !== "adm") stopAdmSync();
 
     if (view === "cardapio") {
@@ -2380,6 +2452,8 @@
 
   function renderEmpresa() {
     const d = PAGE_DATA;
+    const fabW = document.getElementById("fab-whats-mobile");
+    if (fabW && d.whats) fabW.href = d.whats;
     document.getElementById("v-slogan").textContent = d.slogan;
     const socHTML = buildSocialBlockHTML();
     document.getElementById("social-top-slot").innerHTML = socHTML;
@@ -2519,7 +2593,6 @@
     setInterval(() => syncSheetRealtime(true), 4000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) syncSheetRealtime(true); });
     window.addEventListener("focus", () => syncSheetRealtime(true));
-    window.addEventListener("resize", () => { if (MENU.length) renderMenu(); });
     try { const bc = new BroadcastChannel("gardo_sync"); bc.onmessage = () => syncSheetRealtime(true); } catch (e) {}
   }
 
@@ -2552,11 +2625,10 @@
 
   function renderTabs() {
     const activeCats = ORDEM_CATS.filter(c => activeMenu().some(i => i.cat === c));
-    let html = `<button type="button" class="tab-gardo-wrap" onclick="openAppView('empresa')"><span class="tab-gardo-inner">🏁 GARDO</span></button>`;
-    html += `<button class="tab-btn ${currentCat === 'todos' ? 'active' : ''}" onclick="filterCat('todos')">📋 TODOS</button>`;
+    let html = `<button type="button" class="tab-btn ${currentCat === 'todos' ? 'active' : ''}" onclick="filterCat('todos')">📋 TODOS</button>`;
     activeCats.forEach(c => {
       const icon = CAT_ICONS[c] || "🍔";
-      html += `<button class="tab-btn ${currentCat === c ? 'active' : ''}" onclick="filterCat('${c}')">${icon} ${c}</button>`;
+      html += `<button type="button" class="tab-btn ${currentCat === c ? 'active' : ''}" onclick="filterCat('${c}')">${icon} ${c}</button>`;
     });
     document.getElementById("tabs").innerHTML = html;
   }
@@ -2582,7 +2654,6 @@
 
   function renderMenu() {
     updateStoreStatusUI(); renderTabs();
-    const isMob = isMobileViewport();
     const container = document.getElementById("menu-container"), itemsAtivos = activeMenu();
     const cats = currentCat === "todos" ? ORDEM_CATS.filter(c => itemsAtivos.some(i => i.cat === c)) : [currentCat];
     const totalCount = Object.values(cart).reduce((a, b) => a + b, 0), totalVal = fmt(getSubtotal());
@@ -2594,16 +2665,15 @@
         const qty = cart[item.id] || 0, isPaused = !!item.pausado, tagText = isPaused ? "ESGOTADO NO MOMENTO" : item.tag, tagClass = isPaused ? "tag paused-tag" : (item.featured ? "tag gold" : "tag");
         const imgHtml = item.img ? `<div class="card-img-wrap">${renderSmartImg(item.img, item.name, 720)}${tagText ? `<span class="${tagClass}">${tagText}</span>` : ""}<span class="gardo-selo-ilustrativa">IMAGEM ILUSTRATIVA</span></div>` : (tagText ? `<div style="padding:10px 12px 0;"><span class="${tagClass}" style="position:static; display:inline-block;">${tagText}</span></div>` : "");
         const priceHtml = item.precoAntigo ? `<div class="price-wrap"><span class="old-price">${fmt(item.precoAntigo)}</span><span class="price">${fmt(item.price)}</span></div>` : `<div class="price-wrap"><span class="price">${fmt(item.price)}</span></div>`;
-        const addBtnTxt = isMob ? "🛒" : "+ ADICIONAR";
         let ctrlHtml = !lojaAberta
           ? `<button type="button" class="btn-paused" disabled>FECHADO</button>`
           : (isPaused
               ? `<button type="button" class="btn-paused" disabled>ESGOTADO</button>`
               : (qty === 0
-                  ? `<button type="button" class="btn-add" aria-label="Adicionar ${escAttr(item.name)}" onclick="event.stopPropagation(); addItem('${item.id}')">${addBtnTxt}</button>`
+                  ? `<button type="button" class="btn-add" aria-label="Adicionar ${escAttr(item.name)}" onclick="event.stopPropagation(); addItem('${item.id}')">+ ADICIONAR</button>`
                   : `<div class="qty-ctrl" onclick="event.stopPropagation()"><button type="button" class="qty-btn" onclick="event.stopPropagation(); remItem('${item.id}')">−</button><span class="qty-val">${qty}</span><button type="button" class="qty-btn" onclick="event.stopPropagation(); addItem('${item.id}')">+</button></div>`));
         const quickCheckout = (qty > 0 && lojaAberta) ? `<button type="button" class="card-checkout-btn" onclick="event.stopPropagation(); openCart()"><span>VER MEU PEDIDO (${totalCount})</span><span>${totalVal}</span></button>` : "";
-        html += `<div class="card ${item.featured && !isPaused ? 'featured' : ''} ${isPaused ? 'paused' : ''}" onclick="openItemModal('${item.id}')">${imgHtml}<div class="card-body"><div class="card-title">${renderFlag(item.flag)}<span>${item.name}</span></div><div class="card-desc">${item.desc}</div><div class="card-footer">${priceHtml}${ctrlHtml}</div>${quickCheckout}</div></div>`;
+        html += `<div class="card ${item.img ? '' : 'no-img'} ${item.featured && !isPaused ? 'featured' : ''} ${isPaused ? 'paused' : ''}" onclick="openItemModal('${item.id}')">${imgHtml}<div class="card-body"><div class="card-title">${renderFlag(item.flag)}<span>${item.name}</span></div><div class="card-desc">${item.desc}</div><div class="card-footer">${priceHtml}${ctrlHtml}</div>${quickCheckout}</div></div>`;
       });
       html += `</div>`;
     });
@@ -2662,7 +2732,20 @@
     document.getElementById("item-modal-bg").classList.remove("open");
   }
 
-  function showScreen(screen, skipSave) { currentScreen = (screen === "checkout") ? "checkout" : "grid"; if (!skipSave) saveState(); document.getElementById("hero-header").style.display = (screen === "grid") ? "block" : "none"; document.getElementById("mini-hero").classList.toggle("show", screen !== "grid"); document.getElementById("grid-view").style.display = (screen === "grid") ? "block" : "none"; document.getElementById("checkout-view").classList.toggle("open", screen === "checkout"); document.getElementById("confirm-view").classList.toggle("open", screen === "confirm"); document.getElementById("done-view").classList.toggle("open", screen === "done"); const cEl = document.getElementById("app-cardapio"); if (cEl) cEl.scrollTop = 0; }
+  function showScreen(screen, skipSave) {
+    currentScreen = (screen === "checkout") ? "checkout" : "grid";
+    if (!skipSave) saveState();
+    document.getElementById("hero-header").style.display = (screen === "grid") ? "block" : "none";
+    document.getElementById("mini-hero").classList.toggle("show", screen !== "grid");
+    document.getElementById("grid-view").style.display = (screen === "grid") ? "block" : "none";
+    document.getElementById("checkout-view").classList.toggle("open", screen === "checkout");
+    document.getElementById("confirm-view").classList.toggle("open", screen === "confirm");
+    document.getElementById("done-view").classList.toggle("open", screen === "done");
+    const cEl = document.getElementById("app-cardapio");
+    if (cEl) cEl.scrollTop = 0;
+    const fabW = document.getElementById("fab-whats-mobile");
+    if (fabW) fabW.classList.toggle("show", screen === "grid" && (!cEl || cEl.style.display !== "none"));
+  }
   function openCart() {
     if (!lojaAberta) { alert(`Estamos no box ajustando a cozinha! ${getNextOpenMessage()}.`); return; }
     if (Object.keys(cart).length === 0) return;
