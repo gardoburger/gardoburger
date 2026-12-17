@@ -68,7 +68,8 @@
     transition: transform 0.08s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, filter 0.12s ease;
     user-select: none; -webkit-tap-highlight-color: transparent;
   }
-  button:active, a:active { transform: scale(0.96); }
+  button:active:not(:disabled), a:active { transform: scale(0.96); }
+  button:disabled { opacity: 0.6; cursor: not-allowed; }
   button:focus-visible, a:focus-visible, input:focus, select:focus, textarea:focus {
     outline: none !important; border-color: var(--orange) !important; box-shadow: 0 0 0 2px var(--orange-ring) !important;
   }
@@ -188,6 +189,26 @@
     padding: 9px 11px; font-size: 12.5px; text-transform: uppercase; width: 100%; min-height: 40px;
   }
   .btn-del-fast:hover { background: var(--red); color: #ffffff; }
+
+  /* LISTA DE ITENS DO PEDIDO MANUAL */
+  .m-cart-box {
+    background: #08080a; border: 1.5px dashed rgba(255, 79, 0, 0.55); border-radius: 10px;
+    padding: 9px 10px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .m-cart-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12.5px; color: #f4f4f5; padding-bottom: 5px; border-bottom: 1px solid #1e1e24;
+  }
+  .m-cart-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .m-cart-del {
+    background: #1f1215; color: #fca5a5; border: 1px solid var(--red);
+    min-height: 28px; padding: 2px 8px; font-size: 11px; border-radius: 7px; flex-shrink: 0;
+  }
+  .m-total-bar {
+    background: #050506; border: 1.5px solid var(--border); border-left: 4px solid var(--green);
+    border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between;
+    align-items: center; font-size: 14px; font-weight: 900;
+  }
 
   /* SELETOR DE 3 SONS DE PEDIDO */
   .sound-tri-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
@@ -342,14 +363,41 @@
   }
   .m-item-body { padding: 12px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
 
+  /* POP-UPS PADRONIZADAS (BORDA LARANJA + X ANIMADO) */
   .modal-bg {
-    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.94); z-index: 9000;
-    display: none; justify-content: center; align-items: flex-start; padding: 12px 10px 60px; overflow-y: auto;
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9000;
+    display: none; justify-content: center; align-items: center; padding: 14px 12px; overflow-y: auto;
   }
   .modal-bg.open { display: flex; }
   .modal-box {
-    width: 100%; max-width: 580px; background: var(--surface); border: 2px solid var(--orange);
-    border-radius: 15px; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px;
+    position: relative;
+    width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto;
+    background: var(--surface); border: 1.5px solid var(--orange);
+    border-radius: 15px; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.92);
+    animation: modalPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes modalPopIn {
+    from { opacity: 0; transform: scale(0.94) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-x {
+    position: absolute; top: 9px; right: 9px; z-index: 15;
+    width: 34px; min-width: 34px; height: 34px; min-height: 34px;
+    border-radius: 50%; padding: 0;
+    background: rgba(12, 12, 14, 0.88);
+    border: 1.5px solid var(--orange);
+    color: #ffffff; font-size: 16px; line-height: 1;
+    animation: xPulseGlow 2.2s ease-in-out infinite;
+    transition: transform 0.25s ease, background 0.18s ease;
+  }
+  .modal-x:hover, .modal-x:active {
+    background: var(--orange);
+    transform: rotate(90deg) scale(1.06);
+  }
+  @keyframes xPulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 79, 0, 0.55); }
+    50% { box-shadow: 0 0 12px 3px rgba(255, 79, 0, 0.45); }
   }
   .comanda-pre {
     width: 100%; background: #050506; color: #f4f4f5; border: 1.5px solid var(--border);
@@ -363,7 +411,6 @@
 <div id="live-bar" class="live-bar"></div>
 
 <div class="wrap">
-  <!-- NAVEGAÇÃO RÁPIDA DO ECOSSISTEMA (FUNCIONA NO GITHUB PAGES E NO .COM.BR) -->
   <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
     <a class="eco-btn" href="./">← CARDÁPIO</a>
     <span class="eco-btn accent" aria-current="page">🛠️ SUPORTE</span>
@@ -375,7 +422,7 @@
     <p>Painel de controle operacional, pedidos, cardápio, horários, estoque e financeiro — exclusivo para o <strong>Senhor Alan</strong>.</p>
     <div class="field" style="text-align:left;">
       <label>Senha de Administrador</label>
-      <input type="password" id="pin-input" class="input" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') doLogin()">
+      <input type="password" id="pin-input" class="input" autocomplete="current-password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') doLogin()">
     </div>
     <button type="button" id="btn-login" class="btn-orange" onclick="doLogin()">🔓 ACESSAR PAINEL OPERACIONAL</button>
   </div>
@@ -415,16 +462,29 @@
           <div class="field"><label>WhatsApp</label><input type="tel" id="m-tel" class="input" placeholder="Ex: 62999998888"></div>
         </div>
         <div class="grid-3">
-          <div class="field"><label>Item do Cardápio *</label><select id="m-item"></select></div>
-          <div class="field"><label>Quantidade</label><input type="number" id="m-qty" class="input" value="1" min="1"></div>
-          <div class="field"><label>Bairro / Serviço</label><input type="text" id="m-bairro" class="input" placeholder="Ex: Urias Magalhães ou Retirada"></div>
+          <div class="field"><label>Item do Cardápio *</label><select id="m-item" onchange="atualizarTotalManual()"></select></div>
+          <div class="field"><label>Quantidade</label><input type="number" id="m-qty" class="input" value="1" min="1" oninput="atualizarTotalManual()"></div>
+          <div class="field"><label>Adicionar Mais Itens</label><button type="button" class="btn-sec" onclick="addManualItem()">➕ INCLUIR NA COMANDA</button></div>
         </div>
-        <div class="grid-3">
-          <div class="field"><label>Frete (R$)</label><input type="number" step="0.01" id="m-frete" class="input" value="5.00"></div>
-          <div class="field"><label>Desconto (R$)</label><input type="number" step="0.01" id="m-desc" class="input" value="0"></div>
+
+        <div id="m-cart-box" class="m-cart-box" style="display:none;"></div>
+
+        <div class="grid-4">
+          <div class="field"><label>Bairro / Serviço</label><input type="text" id="m-bairro" class="input" placeholder="Ex: Urias Magalhães ou Retirada"></div>
+          <div class="field"><label>Frete (R$)</label><input type="text" inputmode="decimal" id="m-frete" class="input" value="5,00" oninput="atualizarTotalManual()"></div>
+          <div class="field"><label>Desconto (R$)</label><input type="text" inputmode="decimal" id="m-desc" class="input" value="0" oninput="atualizarTotalManual()"></div>
           <div class="field"><label>Pagamento</label><select id="m-pag"><option value="PIX">Pix</option><option value="CARTAO">Cartão</option><option value="DINHEIRO">Dinheiro</option></select></div>
         </div>
-        <button type="button" id="btn-add-manual" class="btn-green" onclick="lancarPedidoManual()">✅ REGISTRAR PEDIDO PAGO</button>
+
+        <div class="m-total-bar">
+          <span>TOTAL DO PEDIDO:</span>
+          <span id="m-total-prev" style="color:#4ade80; font-size:17px;">R$ 5,00</span>
+        </div>
+
+        <div class="grid-2">
+          <button type="button" id="btn-add-manual" class="btn-green" onclick="lancarPedidoManual('PAGO')">✅ REGISTRAR PEDIDO PAGO</button>
+          <button type="button" id="btn-add-manual-pend" class="btn-gold" onclick="lancarPedidoManual('PENDENTE')">⏳ REGISTRAR COMO PENDENTE</button>
+        </div>
       </div>
 
       <h2 class="sec-title-outer">FILA DE PEDIDOS EM TEMPO REAL (4S)</h2>
@@ -432,7 +492,7 @@
         <div class="grid-2">
           <div class="field">
             <label>Filtrar por Status</label>
-            <select id="filtro-status" onchange="renderPedidos()">
+            <select id="filtro-status" onchange="renderPedidos(true)">
               <option value="TODOS">Todos os Pedidos</option>
               <option value="PENDENTE">Apenas Pendentes</option>
               <option value="PAGO">Apenas Pagos</option>
@@ -446,7 +506,7 @@
         </div>
 
         <div class="field">
-          <label>Som de Alerta de Novo Pedido (Toque para selecionar e testar na hora)</label>
+          <label>Som de Alerta de Novo Pedido (Clique toca e já salva a escolha na hora)</label>
           <div class="sound-tri-grid" id="sound-tri-grid">
             <button type="button" class="snd-opt-btn active" data-snd="coin" onclick="selectOrderSound('coin')">🪙 1. MOEDA / ALERTA</button>
             <button type="button" class="snd-opt-btn" data-snd="siren" onclick="selectOrderSound('siren')">🚨 2. SIRENE FORTE</button>
@@ -476,8 +536,8 @@
           </div>
         </div>
         <div class="grid-3">
-          <div class="field"><label>Preço Atual (R$) *</label><input type="number" step="0.01" id="n-price" class="input" placeholder="29.90"></div>
-          <div class="field"><label>Preço Antigo (Riscado)</label><input type="number" step="0.01" id="n-old" class="input" placeholder="Opcional"></div>
+          <div class="field"><label>Preço Atual (R$) *</label><input type="text" inputmode="decimal" id="n-price" class="input" placeholder="29,90"></div>
+          <div class="field"><label>Preço Antigo (Riscado)</label><input type="text" inputmode="decimal" id="n-old" class="input" placeholder="Opcional"></div>
           <div class="field"><label>Tag / Selo</label><input type="text" id="n-tag" class="input" placeholder="Ex: MAIS PEDIDO"></div>
         </div>
         <div class="grid-2">
@@ -500,7 +560,7 @@
         <div class="field"><label>Descrição Completa *</label><textarea id="n-desc" placeholder="Ingredientes artesanais, pão brioche, Molho Supremo..."></textarea></div>
 
         <div class="img-box">
-          <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Imagem & Enquadramento (Site e Mobile)</label>
+          <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Imagem & Enquadramento (Foto Site / Foto Mobile)</label>
           <div class="target-toggle-2">
             <button type="button" class="tgt-btn active" id="tgt-site-n-img" onclick="switchImgTarget('n-img','site')">🖥️ FOTO SITE</button>
             <button type="button" class="tgt-btn" id="tgt-mob-n-img" onclick="switchImgTarget('n-img','mob')">📱 FOTO MOBILE</button>
@@ -509,11 +569,11 @@
           <input type="hidden" id="url-n-img">
           <div class="img-prev-grid">
             <div class="img-prev-slot">
-              <span class="img-prev-lbl" id="lbl-slot-site-n-img">Site (Ativo)</span>
+              <span class="img-prev-lbl" id="lbl-slot-site-n-img">Foto Site (Editando)</span>
               <div class="img-prev" id="prev-n-img"><span>Cole o código do ImgBB acima</span></div>
             </div>
             <div class="img-prev-slot">
-              <span class="img-prev-lbl mob" id="lbl-slot-mob-n-img">Mobile 90×90</span>
+              <span class="img-prev-lbl mob" id="lbl-slot-mob-n-img">Foto Mobile 90×90</span>
               <div class="img-prev-mob" id="prev-mob-n-img"><span>90×90</span></div>
             </div>
           </div>
@@ -583,17 +643,17 @@
         <div class="grid-3">
           <div class="field"><label>Modo de Frete</label><select id="fr-modo"><option value="FIXO">Faixas Fixas (KM)</option><option value="KM">Cálculo por KM</option></select></div>
           <div class="field"><label>Faixa 1 — Rótulo</label><input type="text" id="fr-f1l" class="input" value="Até 4 km"></div>
-          <div class="field"><label>Faixa 1 — Valor (R$)</label><input type="number" step="0.01" id="fr-f1v" class="input" value="5.00"></div>
+          <div class="field"><label>Faixa 1 — Valor (R$)</label><input type="text" inputmode="decimal" id="fr-f1v" class="input" value="5,00"></div>
         </div>
         <div class="grid-3">
           <div class="field"><label>Faixa 2 — Rótulo</label><input type="text" id="fr-f2l" class="input" value="4 a 8 km"></div>
-          <div class="field"><label>Faixa 2 — Valor (R$)</label><input type="number" step="0.01" id="fr-f2v" class="input" value="7.00"></div>
+          <div class="field"><label>Faixa 2 — Valor (R$)</label><input type="text" inputmode="decimal" id="fr-f2v" class="input" value="7,00"></div>
           <div class="field"><label>Chave Pix Oficial</label><input type="text" id="cfg-pix" class="input"></div>
         </div>
         <div class="field"><label>Link PagBank (Cartão Online — Opcional)</label><input type="text" id="cfg-pagbank" class="input" placeholder="https://..."></div>
 
         <div class="img-box">
-          <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">🏁 Logo GARDO BURGER (Site e Mobile)</label>
+          <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">🏁 Logo GARDO BURGER (Foto Site / Foto Mobile)</label>
           <div class="target-toggle-2">
             <button type="button" class="tgt-btn active" id="tgt-site-logo" onclick="switchImgTarget('logo','site')">🖥️ LOGO SITE</button>
             <button type="button" class="tgt-btn" id="tgt-mob-logo" onclick="switchImgTarget('logo','mob')">📱 LOGO MOBILE</button>
@@ -632,15 +692,15 @@
         <div class="grid-4">
           <div class="field"><label>Código *</label><input type="text" id="c-code" class="input" placeholder="EX: GARDO10" style="text-transform:uppercase;"></div>
           <div class="field"><label>Tipo</label><select id="c-tipo"><option value="fixo">Valor Fixo (R$)</option><option value="porcentagem">Porcentagem (%)</option></select></div>
-          <div class="field"><label>Valor *</label><input type="number" step="0.01" id="c-val" class="input" placeholder="10"></div>
-          <div class="field"><label>Pedido Mínimo (R$)</label><input type="number" step="0.01" id="c-min" class="input" placeholder="35"></div>
+          <div class="field"><label>Valor *</label><input type="text" inputmode="decimal" id="c-val" class="input" placeholder="10"></div>
+          <div class="field"><label>Pedido Mínimo (R$)</label><input type="text" inputmode="decimal" id="c-min" class="input" placeholder="35"></div>
         </div>
         <button type="button" class="btn-orange" onclick="criarCupom()">🎟️ CRIAR NOVO CUPOM</button>
         <div class="list-stack" id="cupons-list"></div>
       </div>
 
       <h2 class="sec-title-outer">2 CARDS DE DESTAQUE (SITE + MOBILE)</h2>
-      <p style="text-align:center; font-size:12px; color:var(--muted); margin-bottom:8px;">Ative 1 card, os 2 ou nenhum. Escolha entre <strong>Anúncio (Cartão de Visita)</strong>, <strong>Enquete</strong>, <strong>Combo</strong> ou <strong>Cupom</strong> — tudo espelhado no site e no mobile, com opção de ocultar ou excluir.</p>
+      <p style="text-align:center; font-size:12px; color:var(--muted); margin-bottom:8px;">Ative 1 card, os 2 ou nenhum. Escolha entre <strong>Anúncio (Cartão de Visita)</strong>, <strong>Enquete (Grade 2x2)</strong>, <strong>Combo</strong> ou <strong>Cupom</strong> — tudo espelhado no site e no mobile, com opção de ocultar ou excluir.</p>
       <div id="destaques-list" class="list-stack"></div>
 
       <h2 class="sec-title-outer">ENQUETE PREMIADA DO GRID</h2>
@@ -658,8 +718,8 @@
         </div>
         <div class="grid-3">
           <div class="field"><label>Tipo Prêmio</label><select id="eq-tdesc"><option value="porcentagem">Porcentagem (%)</option><option value="fixo">Valor Fixo (R$)</option></select></div>
-          <div class="field"><label>Valor Prêmio</label><input type="number" step="0.01" id="eq-vdesc" class="input"></div>
-          <div class="field"><label>Pedido Mínimo (R$)</label><input type="number" step="0.01" id="eq-min" class="input"></div>
+          <div class="field"><label>Valor Prêmio</label><input type="text" inputmode="decimal" id="eq-vdesc" class="input"></div>
+          <div class="field"><label>Pedido Mínimo (R$)</label><input type="text" inputmode="decimal" id="eq-min" class="input"></div>
         </div>
         <div class="grid-2">
           <button type="button" class="btn-orange" onclick="salvarEnquete(false)">💾 SALVAR ENQUETE</button>
@@ -675,7 +735,7 @@
         <div class="grid-3">
           <div class="field"><label>Categoria</label><select id="s-cat"><option value="INSUMOS / CARNE">Insumos / Carne</option><option value="EMBALAGENS">Embalagens</option><option value="MOTOBOY / ENTREGA">Motoboy / Entrega</option><option value="CUSTO FIXO">Custo Fixo</option><option value="OUTROS">Outros</option></select></div>
           <div class="field"><label>Descrição *</label><input type="text" id="s-desc" class="input" placeholder="Ex: Compra pão brioche"></div>
-          <div class="field"><label>Valor (R$) *</label><input type="number" step="0.01" id="s-val" class="input" placeholder="120.00"></div>
+          <div class="field"><label>Valor (R$) *</label><input type="text" inputmode="decimal" id="s-val" class="input" placeholder="120,00"></div>
         </div>
         <button type="button" class="btn-orange" onclick="registrarSaida()">💸 REGISTRAR SAÍDA NO CAIXA</button>
       </div>
@@ -689,9 +749,10 @@
   </div>
 </div>
 
-<!-- MODAL DE COMANDA PADRÃO GARDO BURGER -->
-<div class="modal-bg" id="comanda-modal">
+<!-- MODAL DE COMANDA PADRÃO GARDO BURGER (PADRONIZADO) -->
+<div class="modal-bg" id="comanda-modal" onclick="if(event.target===this) fecharModalComanda()">
   <div class="modal-box">
+    <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalComanda()">✕</button>
     <div class="card-head">
       <h3>🧾 COMANDA OFICIAL GARDO BURGER</h3>
       <span class="badge-pill" id="cmd-modal-id">PEDIDO</span>
@@ -706,8 +767,9 @@
 </div>
 
 <!-- MODAL DE EDIÇÃO DE ITEM DO CARDÁPIO (FOTO SITE / FOTO MOBILE) -->
-<div class="modal-bg" id="edit-item-modal">
+<div class="modal-bg" id="edit-item-modal" onclick="if(event.target===this) fecharModalItem()">
   <div class="modal-box">
+    <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalItem()">✕</button>
     <div class="card-head">
       <h3>✏️ EDITAR ITEM DO CARDÁPIO</h3>
       <span class="badge-pill" id="ed-item-id-lbl">ID</span>
@@ -727,8 +789,8 @@
       </div>
     </div>
     <div class="grid-3">
-      <div class="field"><label>Preço (R$)</label><input type="number" step="0.01" id="ed-price" class="input"></div>
-      <div class="field"><label>Preço Antigo</label><input type="number" step="0.01" id="ed-old" class="input"></div>
+      <div class="field"><label>Preço (R$)</label><input type="text" inputmode="decimal" id="ed-price" class="input"></div>
+      <div class="field"><label>Preço Antigo</label><input type="text" inputmode="decimal" id="ed-old" class="input"></div>
       <div class="field"><label>Tag</label><input type="text" id="ed-tag" class="input"></div>
     </div>
     <div class="grid-2">
@@ -760,11 +822,11 @@
       <input type="hidden" id="url-ed-img">
       <div class="img-prev-grid">
         <div class="img-prev-slot">
-          <span class="img-prev-lbl" id="lbl-slot-site-ed-img">Site</span>
+          <span class="img-prev-lbl" id="lbl-slot-site-ed-img">Foto Site (Editando)</span>
           <div class="img-prev" id="prev-ed-img"><span>Sem imagem</span></div>
         </div>
         <div class="img-prev-slot">
-          <span class="img-prev-lbl mob" id="lbl-slot-mob-ed-img">Mobile 90×90</span>
+          <span class="img-prev-lbl mob" id="lbl-slot-mob-ed-img">Foto Mobile 90×90</span>
           <div class="img-prev-mob" id="prev-mob-ed-img"><span>90×90</span></div>
         </div>
       </div>
@@ -811,14 +873,21 @@
   let knownOrderIds = new Set();
   let firstTeleLoad = true;
   let sirenCtx = null;
+  let manualCart = [];
   let selectedSoundMode = (function(){
     try { return localStorage.getItem(SOUND_KEY) || "siren"; } catch (e) { return "siren"; }
   })();
 
-  /* ESTADO DO ENQUADRAMENTO POR SLOT (SITE vs MOBILE) */
   const IMG_SLOTS_STATE = {};
+  const recentMenuEdits = {};
+  let recentCfgUntil = 0;
+  let recentPromosUntil = 0;
   let LAST_SNAP_MENU = "", LAST_SNAP_CFG = "", LAST_SNAP_PROMOS = "", LAST_SNAP_PEDIDOS = "", LAST_SNAP_ESTOQUE = "";
 
+  const parseDec = v => {
+    const n = parseFloat(String(v ?? "").trim().replace(/\./g, (m, off, str) => str.includes(",") ? "" : ".").replace(",", "."));
+    return isNaN(n) ? 0 : n;
+  };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fmtNum = v => Number(v || 0).toFixed(2).replace(".", ",");
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -832,7 +901,7 @@
     return !!(sec && sec.contains(active));
   }
 
-  /* ================= 3 SONS DE ALERTA DE PEDIDO (ATUALIZAÇÃO IMEDIATA AO CLICAR) ================= */
+  /* ================= 3 SONS DE ALERTA DE PEDIDO (SELEÇÃO IMEDIATA) ================= */
   function ensureAudioCtx() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
@@ -849,7 +918,6 @@
       const now = ctx.currentTime;
 
       if (m === "coin") {
-        // Som 1: alerta duplo ascendente rápido (estilo moeda / confirmação)
         const notes = [
           { f: 987.77, t: 0, d: 0.08 },
           { f: 1318.51, t: 0.08, d: 0.24 }
@@ -866,7 +934,6 @@
           osc.stop(now + n.t + n.d + 0.02);
         });
       } else if (m === "levelup") {
-        // Som 3: sequência de 4 notas ascendentes (estilo 1UP / campainha de chegada)
         const seq = [523.25, 659.25, 783.99, 1046.5];
         seq.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
@@ -881,7 +948,6 @@
           osc.stop(start + 0.18);
         });
       } else {
-        // Som 2: sirene industrial imponente (~3,2s)
         const dur = 3.2;
         const comp = ctx.createDynamicsCompressor();
         comp.threshold.setValueAtTime(-14, now);
@@ -934,6 +1000,8 @@
     } catch (e) {}
   }
 
+  function tocarSirenePolicia() { playOrderSound(selectedSoundMode); }
+
   function renderSoundButtons() {
     document.querySelectorAll("#sound-tri-grid .snd-opt-btn").forEach(btn => {
       btn.classList.toggle("active", btn.getAttribute("data-snd") === selectedSoundMode);
@@ -945,14 +1013,21 @@
     try { localStorage.setItem(SOUND_KEY, mode); } catch (e) {}
     renderSoundButtons();
     playOrderSound(mode);
-    const labels = { coin: "SOM 1 (ALERTA DUPLO)", siren: "SOM 2 (SIRENE FORTE)", levelup: "SOM 3 (CAMPAINHA / 1UP)" };
-    toast(`SOM ATIVO: ${labels[mode] || mode.toUpperCase()}`);
+    const labels = { coin: "SOM 1 (MOEDA / ALERTA)", siren: "SOM 2 (SIRENE FORTE)", levelup: "SOM 3 (CAMPAINHA / 1UP)" };
     if (ADMIN_PIN) {
       PUBLIC_DATA.config = PUBLIC_DATA.config || {};
       PUBLIC_DATA.config.somPedido = mode;
-      LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config);
-      broadcastEcossistema();
-      try { await apiPost({ action: "updateConfig", key: "somPedido", value: mode }); } catch (e) {}
+      recentCfgUntil = Date.now() + 15000;
+      const r = await apiPost({ action: "updateConfig", key: "somPedido", value: mode });
+      if (r && r.ok) {
+        LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config);
+        broadcastEcossistema();
+        toast(`SOM ATIVO SALVO: ${labels[mode] || mode.toUpperCase()}`);
+      } else {
+        toast(`SOM LOCAL ATIVADO (AVISO API: ${r && r.error ? r.error : "SEM RETORNO"})`, true);
+      }
+    } else {
+      toast(`SOM ATIVO: ${labels[mode] || mode.toUpperCase()}`);
     }
   }
 
@@ -1039,8 +1114,8 @@
     if (zEl) zEl.value = activeFrm.z;
     if (bSite) bSite.classList.toggle("active", st.target !== "mob");
     if (bMob) bMob.classList.toggle("active", st.target === "mob");
-    if (lSite) lSite.textContent = st.target !== "mob" ? "Site (Editando)" : "Site";
-    if (lMob) lMob.textContent = st.target === "mob" ? "Mobile 90×90 (Editando)" : "Mobile 90×90";
+    if (lSite) lSite.textContent = st.target !== "mob" ? "Foto Site (Editando)" : "Foto Site";
+    if (lMob) lMob.textContent = st.target === "mob" ? "Foto Mobile 90×90 (Editando)" : "Foto Mobile 90×90";
 
     renderPrevBox(slot, st.cleanUrl, st.site, st.mob, activeFrm);
   }
@@ -1143,6 +1218,24 @@
     toast("IMAGEM REMOVIDA!");
   }
 
+  /* ================= SINCRONIZAÇÃO, CACHE & AUTENTICAÇÃO REAL ================= */
+  function mergeRecentEditsIntoPublicData(incoming) {
+    if (!incoming) return;
+    const now = Date.now();
+    if (Array.isArray(incoming.menu)) {
+      incoming.menu.forEach(item => {
+        const rec = recentMenuEdits[item.id];
+        if (rec && now < rec.until) Object.assign(item, rec.data);
+      });
+    }
+    if (now < recentCfgUntil && PUBLIC_DATA.config) {
+      incoming.config = Object.assign({}, incoming.config, PUBLIC_DATA.config);
+    }
+    if (now < recentPromosUntil && Array.isArray(PUBLIC_DATA.destaques)) {
+      incoming.destaques = PUBLIC_DATA.destaques.slice();
+    }
+  }
+
   function broadcastEcossistema() {
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(PUBLIC_DATA)); } catch (e) {}
     try { new BroadcastChannel("gardo_sync").postMessage({ ts: Date.now() }); } catch (e) {}
@@ -1159,7 +1252,7 @@
     bar.textContent = (isErr ? "❌ " : "✅ ") + msg;
     bar.className = "live-bar show " + (isErr ? "err" : "ok");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => bar.classList.remove("show"), 2000);
+    toastTimer = setTimeout(() => bar.classList.remove("show"), isErr ? 3500 : 2200);
   }
 
   document.addEventListener("click", function(ev) {
@@ -1168,36 +1261,68 @@
   }, true);
 
   async function apiPost(payload) {
-    const res = await fetch(API_URL, {
-      method: "POST", redirect: "follow",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(Object.assign({ pin: ADMIN_PIN }, payload))
-    });
-    return await res.json();
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(Object.assign({ pin: ADMIN_PIN }, payload))
+      });
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        return { ok: false, error: "Resposta inválida do Apps Script." };
+      }
+    } catch (e) {
+      return { ok: false, error: "Falha de conexão com a planilha." };
+    }
   }
 
-  function doLogin() {
+  async function doLogin() {
     const pin = document.getElementById("pin-input").value.trim();
     if (!pin) { toast("DIGITE A SENHA DE ADMINISTRADOR", true); return; }
 
+    const btn = document.getElementById("btn-login");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ VALIDANDO SENHA..."; }
+
     ADMIN_PIN = pin;
+    const [pubRes, teleRes] = await Promise.all([
+      fetch(API_URL + "?t=" + Date.now(), { redirect: "follow", cache: "no-store" }).then(r => r.json()).catch(() => null),
+      apiPost({ action: "getTelemetria" })
+    ]);
+
+    if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR PAINEL OPERACIONAL"; }
+
+    if (!teleRes || !teleRes.ok) {
+      ADMIN_PIN = "";
+      toast(teleRes && teleRes.error ? teleRes.error : "SENHA INCORRETA — ACESSO NEGADO", true);
+      return;
+    }
+
     try { ensureAudioCtx(); } catch (e) {}
 
-    try {
-      const cachedRaw = localStorage.getItem(CACHE_KEY);
-      if (cachedRaw) {
-        const cData = JSON.parse(cachedRaw);
-        if (cData && cData.ok) { PUBLIC_DATA = cData; renderAll(true); }
+    if (pubRes && pubRes.ok) {
+      PUBLIC_DATA = pubRes;
+      if (PUBLIC_DATA.config && PUBLIC_DATA.config.somPedido) {
+        selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase();
+        try { localStorage.setItem(SOUND_KEY, selectedSoundMode); } catch (e) {}
       }
-    } catch (e) {}
+    }
+    TELE_DATA = teleRes;
+    if (Array.isArray(teleRes.pedidos)) {
+      knownOrderIds = new Set(teleRes.pedidos.map(p => String(p.id || "").trim()).filter(Boolean));
+      firstTeleLoad = false;
+    }
 
     document.getElementById("login-screen").style.display = "none";
     document.getElementById("sup-app").style.display = "block";
     renderSoundButtons();
+    broadcastEcossistema();
+    renderAll(true);
     gardoPageView("/suporte", "GARDO BURGER — Painel de Suporte");
-    toast("ACESSO LIBERADO, SENHOR ALAN!");
+    toast("ACESSO VALIDADO, SENHOR ALAN!");
 
-    recarregarTudo(false);
     if (!syncInterval) syncInterval = setInterval(() => { if (!isSyncing) recarregarTudo(false); }, 4000);
   }
 
@@ -1210,8 +1335,9 @@
         apiPost({ action: "getTelemetria" })
       ]);
       if (pubRes && pubRes.ok) {
+        mergeRecentEditsIntoPublicData(pubRes);
         PUBLIC_DATA = pubRes;
-        if (PUBLIC_DATA.config && PUBLIC_DATA.config.somPedido) {
+        if (PUBLIC_DATA.config && PUBLIC_DATA.config.somPedido && Date.now() >= recentCfgUntil) {
           selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase();
           try { localStorage.setItem(SOUND_KEY, selectedSoundMode); } catch (e) {}
           renderSoundButtons();
@@ -1233,10 +1359,12 @@
             idsAtuais.forEach(id => knownOrderIds.add(id));
           }
         }
+      } else if (showToast) {
+        toast("ERRO NA TELEMETRIA: " + (teleRes && teleRes.error ? teleRes.error : "VERIFIQUE O PIN"), true);
       }
       broadcastEcossistema();
       renderAll(showToast);
-      if (showToast) toast("ECOSSISTEMA SINCRONIZADO!");
+      if (showToast && teleRes && teleRes.ok) toast("ECOSSISTEMA SINCRONIZADO!");
     } catch (e) {
       if (showToast) toast("ERRO AO SINCRONIZAR", true);
     } finally {
@@ -1255,10 +1383,8 @@
   function renderAll(force) {
     const snapPed = JSON.stringify({ p: TELE_DATA.pedidos, l: TELE_DATA.leads, m: (PUBLIC_DATA.menu || []).map(x => [x.id, x.name, x.price]) });
     if (force || snapPed !== LAST_SNAP_PEDIDOS) {
-      if (force || !isEditingSection("tab-pedidos")) {
-        LAST_SNAP_PEDIDOS = snapPed;
-        renderPedidos();
-      }
+      LAST_SNAP_PEDIDOS = snapPed;
+      renderPedidos(force);
     }
 
     const snapMenu = JSON.stringify(PUBLIC_DATA.menu || []);
@@ -1298,9 +1424,75 @@
       prewarmImages(warmUrls);
     }
   }
+  /* ================= PEDIDOS, COMANDA & LANÇAMENTO MANUAL MULTI-ITENS ================= */
+  function renderManualCart() {
+    const box = document.getElementById("m-cart-box");
+    if (!box) return;
+    if (!manualCart.length) {
+      box.style.display = "none";
+      box.innerHTML = "";
+    } else {
+      box.style.display = "flex";
+      box.innerHTML = manualCart.map((it, idx) => `
+        <div class="m-cart-row">
+          <span><strong>${it.qty}x</strong> ${esc(it.name)} — ${fmt(it.price * it.qty)}</span>
+          <button type="button" class="m-cart-del" onclick="removerManualItem(${idx})">✕</button>
+        </div>`).join("");
+    }
+    atualizarTotalManual();
+  }
+
+  function addManualItem() {
+    const sel = document.getElementById("m-item");
+    const opt = sel && sel.options[sel.selectedIndex];
+    if (!opt) { toast("SELECIONE UM ITEM DO CARDÁPIO", true); return; }
+    const qty = Math.max(1, parseInt(document.getElementById("m-qty").value, 10) || 1);
+    const price = parseDec(opt.getAttribute("data-price"));
+    const id = opt.value;
+    const name = opt.getAttribute("data-name") || opt.textContent;
+    const cat = opt.getAttribute("data-cat") || "";
+    const existing = manualCart.find(x => x.id === id);
+    if (existing) existing.qty += qty;
+    else manualCart.push({ id, name, cat, price, qty });
+    document.getElementById("m-qty").value = "1";
+    renderManualCart();
+    toast(`+${qty}x ${name} NA COMANDA`);
+  }
+
+  function removerManualItem(idx) {
+    manualCart.splice(idx, 1);
+    renderManualCart();
+  }
+
+  function getManualOrderItems() {
+    if (manualCart.length) return manualCart.map(x => Object.assign({}, x));
+    const sel = document.getElementById("m-item");
+    const opt = sel && sel.options[sel.selectedIndex];
+    if (!opt) return [];
+    const qty = Math.max(1, parseInt(document.getElementById("m-qty").value, 10) || 1);
+    const price = parseDec(opt.getAttribute("data-price"));
+    return [{
+      id: opt.value,
+      name: opt.getAttribute("data-name") || opt.textContent,
+      cat: opt.getAttribute("data-cat") || "",
+      price,
+      qty
+    }];
+  }
+
+  function atualizarTotalManual() {
+    const el = document.getElementById("m-total-prev");
+    if (!el) return;
+    const itens = getManualOrderItems();
+    const subtotal = itens.reduce((acc, it) => acc + (Number(it.price || 0) * Number(it.qty || 1)), 0);
+    const frete = parseDec(document.getElementById("m-frete")?.value);
+    const desconto = parseDec(document.getElementById("m-desc")?.value);
+    const total = Math.max(0, subtotal - desconto) + frete;
+    el.textContent = fmt(total);
+  }
 
   function montarComandaPadrao(p) {
-    const dataBr = p.data && p.data.includes("-") ? p.data.split("-").reverse().join("/") : (p.data || "");
+    const dataBr = p.data && String(p.data).includes("-") ? String(p.data).split("-").reverse().join("/") : (p.data || "");
     const horaBr = p.hora || "";
     const servico = p.servico || "Entrega";
     const isRetirada = String(servico).toUpperCase().includes("RETIRAR");
@@ -1321,7 +1513,7 @@
     const descVal = Number(p.desconto || 0);
     const freteVal = Number(p.frete || 0);
     const totVal = Number(p.total || 0);
-    const stPag = String(p.status || "").toUpperCase() === "PAGO"
+    const stPag = String(p.status || "").trim().toUpperCase() === "PAGO"
       ? "PAGAMENTO CONFIRMADO — Liberado para produção"
       : "PAGAMENTO PENDENTE — Aguardando confirmação para entrar em produção";
 
@@ -1346,14 +1538,15 @@
     navigator.clipboard.writeText(currentComandaText).then(() => toast("COMANDA COPIADA!")).catch(() => prompt("Copie a comanda:", currentComandaText));
   }
 
-  function renderPedidos() {
+  function renderPedidos(force) {
     const peds = TELE_DATA.pedidos || [];
     const leads = TELE_DATA.leads || [];
     const hojeIso = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
 
-    const validosHoje = peds.filter(p => p.data === hojeIso && p.status !== "CANCELADO");
+    const normSt = s => String(s || "").trim().toUpperCase();
+    const validosHoje = peds.filter(p => String(p.data || "").trim() === hojeIso && normSt(p.status) !== "CANCELADO");
     const fatHoje = validosHoje.reduce((acc, p) => acc + Number(p.total || 0), 0);
-    const pendCount = peds.filter(p => p.status === "PENDENTE").length;
+    const pendCount = peds.filter(p => normSt(p.status) === "PENDENTE").length;
 
     document.getElementById("k-ped-hoje").textContent = validosHoje.length;
     document.getElementById("k-fat-hoje").textContent = fmt(fatHoje);
@@ -1361,60 +1554,67 @@
     document.getElementById("k-leads").textContent = leads.length;
 
     const selItem = document.getElementById("m-item");
-    if (selItem) {
+    if (selItem && (force || document.activeElement !== selItem)) {
       const prevVal = selItem.value;
-      selItem.innerHTML = (PUBLIC_DATA.menu || []).map(m => `<option value="${m.id}" data-price="${m.price}" data-cat="${esc(m.cat)}" data-name="${esc(m.name)}">${m.name} (${fmt(m.price)})</option>`).join("");
-      if (prevVal && Array.from(selItem.options).some(o => o.value === prevVal)) selItem.value = prevVal;
+      const newOpts = (PUBLIC_DATA.menu || []).map(m => `<option value="${esc(m.id)}" data-price="${m.price}" data-cat="${esc(m.cat)}" data-name="${esc(m.name)}">${esc(m.name)} (${fmt(m.price)})</option>`).join("");
+      if (selItem.innerHTML !== newOpts) {
+        selItem.innerHTML = newOpts;
+        if (prevVal && Array.from(selItem.options).some(o => o.value === prevVal)) selItem.value = prevVal;
+      }
+      atualizarTotalManual();
     }
 
-    const filtro = document.getElementById("filtro-status").value;
-    const filtrados = peds.slice().reverse().filter(p => filtro === "TODOS" || p.status === filtro);
+    const filtro = normSt(document.getElementById("filtro-status").value || "TODOS");
+    const filtrados = peds.slice().reverse().filter(p => {
+      if (filtro === "TODOS") return true;
+      return normSt(p.status) === filtro;
+    });
     const listEl = document.getElementById("pedidos-list");
 
     if (!filtrados.length) {
-      listEl.innerHTML = `<div class="op-card" style="text-align:center; color:var(--muted);">Nenhum pedido encontrado neste filtro.</div>`;
+      listEl.innerHTML = `<div class="op-card" style="text-align:center; color:var(--muted);">Nenhum pedido encontrado neste filtro (${peds.length} no histórico).</div>`;
       return;
     }
 
     listEl.innerHTML = filtrados.slice(0, 60).map(p => {
-      const stCls = p.status === "PAGO" ? "pago" : (p.status === "CANCELADO" ? "cancelado" : "pendente");
-      const whatsUrl = p.whatsapp ? `https://wa.me/${p.whatsapp}?text=${encodeURIComponent("Olá " + p.cliente + ", sobre seu pedido " + p.id + " na GARDO BURGER:")}` : "";
+      const stUpper = normSt(p.status) || "PENDENTE";
+      const stCls = stUpper === "PAGO" ? "pago" : (stUpper === "CANCELADO" ? "cancelado" : "pendente");
+      const phoneClean = String(p.whatsapp || "").replace(/\D/g, "");
+      const whatsUrl = phoneClean ? `https://wa.me/${phoneClean.startsWith("55") ? phoneClean : "55" + phoneClean}?text=${encodeURIComponent("Olá " + (p.cliente || "") + ", sobre seu pedido " + p.id + " na GARDO BURGER:")}` : "";
       return `<div class="op-card st-${stCls}">
         <div class="op-top">
-          <span class="op-id">${p.id} • ${p.cliente}</span>
-          <span class="op-tag ${stCls}">${p.status}</span>
+          <span class="op-id">${esc(p.id)} • ${esc(p.cliente)}</span>
+          <span class="op-tag ${stCls}">${stUpper}</span>
         </div>
         <div style="font-size:13px; color:var(--muted);">
-          📅 ${p.data} às ${p.hora} • Canal: <strong>${p.canal}</strong> • ${p.servico} (${p.bairro})<br>
-          🍔 <strong>${p.resumo}</strong><br>
-          💳 ${p.pagamento} • Total: <strong style="color:#fff; font-size:15px;">${fmt(p.total)}</strong>
+          📅 ${esc(p.data)} às ${esc(p.hora)} • Canal: <strong>${esc(p.canal || "SITE")}</strong> • ${esc(p.servico || "ENTREGA")} (${esc(p.bairro || "—")})<br>
+          🍔 <strong>${esc(p.resumo)}</strong><br>
+          💳 ${esc(p.pagamento)} • Total: <strong style="color:#fff; font-size:15px;">${fmt(p.total)}</strong>
         </div>
         <div class="grid-3">
-          ${p.status !== "PAGO" ? `<button type="button" class="btn-green" onclick="mudarStatusPedido('${p.id}','PAGO')">✅ MARCAR PAGO</button>` : `<button type="button" class="btn-gold" onclick="mudarStatusPedido('${p.id}','PENDENTE')">⏳ VOLTAR PENDENTE</button>`}
-          <button type="button" class="btn-orange" onclick="gerarComandaPedido('${p.id}')">🧾 GERAR COMANDA</button>
+          ${stUpper !== "PAGO" ? `<button type="button" class="btn-green" onclick="mudarStatusPedido('${esc(p.id)}','PAGO')">✅ MARCAR PAGO</button>` : `<button type="button" class="btn-gold" onclick="mudarStatusPedido('${esc(p.id)}','PENDENTE')">⏳ VOLTAR PENDENTE</button>`}
+          <button type="button" class="btn-orange" onclick="gerarComandaPedido('${esc(p.id)}')">🧾 GERAR COMANDA</button>
           ${whatsUrl ? `<a class="btn-sec" href="${whatsUrl}" target="_blank" rel="noopener">💬 WHATSAPP</a>` : `<button type="button" class="btn-sec" disabled>SEM WHATSAPP</button>`}
         </div>
         <div class="grid-2">
-          ${p.status !== "CANCELADO" ? `<button type="button" class="btn-del-fast" onclick="cancelarPedido('${p.id}')">🚫 CANCELAR PEDIDO</button>` : `<div></div>`}
-          <button type="button" class="btn-del-fast" onclick="excluirPedido('${p.id}')">🗑️ EXCLUIR PEDIDO</button>
+          ${stUpper !== "CANCELADO" ? `<button type="button" class="btn-del-fast" onclick="cancelarPedido('${esc(p.id)}')">🚫 CANCELAR PEDIDO</button>` : `<div></div>`}
+          <button type="button" class="btn-del-fast" onclick="excluirPedido('${esc(p.id)}')">🗑️ EXCLUIR PEDIDO</button>
         </div>
       </div>`;
     }).join("");
   }
 
-  async function lancarPedidoManual() {
+  async function lancarPedidoManual(statusInicial) {
     const cli = document.getElementById("m-cli").value.trim();
-    const sel = document.getElementById("m-item");
-    const opt = sel.options[sel.selectedIndex];
-    if (!cli || !opt) { toast("INFORME O CLIENTE E O ITEM", true); return; }
+    const itens = getManualOrderItems();
+    if (!cli || !itens.length) { toast("INFORME O CLIENTE E PELO MENOS 1 ITEM", true); return; }
 
-    const qty = Math.max(1, parseInt(document.getElementById("m-qty").value, 10) || 1);
-    const price = parseFloat(opt.getAttribute("data-price")) || 0;
-    const subtotal = price * qty;
-    const frete = parseFloat(document.getElementById("m-frete").value) || 0;
-    const desconto = parseFloat(document.getElementById("m-desc").value) || 0;
+    const subtotal = itens.reduce((acc, it) => acc + (Number(it.price || 0) * Number(it.qty || 1)), 0);
+    const frete = parseDec(document.getElementById("m-frete").value);
+    const desconto = parseDec(document.getElementById("m-desc").value);
     const total = Math.max(0, subtotal - desconto) + frete;
     const bairro = document.getElementById("m-bairro").value.trim();
+    const stFinal = statusInicial === "PENDENTE" ? "PENDENTE" : "PAGO";
 
     const payload = {
       action: "addPedidoManual",
@@ -1423,48 +1623,92 @@
       whatsapp: document.getElementById("m-tel").value.trim(),
       servico: bairro.toUpperCase().includes("RETIRAD") ? "RETIRAR NA LOJA" : "ENTREGA",
       bairro: (bairro || "URIAS MAGALHÃES").toUpperCase(),
-      itens: [{ id: opt.value, name: opt.getAttribute("data-name"), cat: opt.getAttribute("data-cat"), price, qty }],
-      subtotal, desconto, frete, total,
+      itens,
+      subtotal: Number(subtotal.toFixed(2)),
+      desconto: Number(desconto.toFixed(2)),
+      frete: Number(frete.toFixed(2)),
+      total: Number(total.toFixed(2)),
       pagamento: document.getElementById("m-pag").value,
-      status: "PAGO"
+      status: stFinal
     };
 
+    const b1 = document.getElementById("btn-add-manual");
+    const b2 = document.getElementById("btn-add-manual-pend");
+    if (b1) b1.disabled = true;
+    if (b2) b2.disabled = true;
+
+    const r = await apiPost(payload);
+
+    if (b1) b1.disabled = false;
+    if (b2) b2.disabled = false;
+
+    if (!r || !r.ok) {
+      toast("NÃO REGISTROU PEDIDO: " + (r && r.error ? r.error : "ERRO NO APPS SCRIPT"), true);
+      return;
+    }
+
+    manualCart = [];
+    renderManualCart();
     document.getElementById("m-cli").value = "";
     document.getElementById("m-tel").value = "";
+    document.getElementById("m-qty").value = "1";
+    document.getElementById("m-desc").value = "0";
     gardoTrack("manual_order_created", { value: total });
-    toast("PEDIDO REGISTRADO!");
-
-    await apiPost(payload);
-    recarregarTudo(false);
+    toast(`PEDIDO ${stFinal} CONFIRMADO NA PLANILHA!`);
+    await recarregarTudo(false);
   }
 
   async function mudarStatusPedido(pedidoId, status) {
     const ped = (TELE_DATA.pedidos || []).find(p => String(p.id).trim() === String(pedidoId).trim());
-    if (ped) { ped.status = status; renderPedidos(); }
-    toast(`PEDIDO ${status}!`);
-    await apiPost({ action: "updateOrderStatus", pedidoId, status });
+    const prevStatus = ped ? ped.status : "PENDENTE";
+    if (ped) { ped.status = status; renderPedidos(true); }
+
+    const r = await apiPost({ action: "updateOrderStatus", pedidoId, status });
+    if (!r || !r.ok) {
+      if (ped) { ped.status = prevStatus; renderPedidos(true); }
+      toast("ERRO AO ALTERAR STATUS: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+      return;
+    }
+    toast(`PEDIDO ${status} CONFIRMADO!`);
   }
 
   async function cancelarPedido(pedidoId) {
     const motivo = prompt("Motivo do cancelamento:", "CLIENTE DESISTIU");
     if (motivo === null) return;
     const ped = (TELE_DATA.pedidos || []).find(p => String(p.id).trim() === String(pedidoId).trim());
-    if (ped) { ped.status = "CANCELADO"; renderPedidos(); }
-    toast("PEDIDO CANCELADO!");
-    await apiPost({ action: "updateOrderStatus", pedidoId, status: "CANCELADO", motivo });
+    const prevStatus = ped ? ped.status : "PENDENTE";
+    if (ped) { ped.status = "CANCELADO"; renderPedidos(true); }
+
+    const r = await apiPost({ action: "updateOrderStatus", pedidoId, status: "CANCELADO", motivo });
+    if (!r || !r.ok) {
+      if (ped) { ped.status = prevStatus; renderPedidos(true); }
+      toast("ERRO AO CANCELAR: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+      return;
+    }
+    toast("PEDIDO CANCELADO NA PLANILHA!");
   }
 
   async function excluirPedido(pedidoId) {
     const cleanId = String(pedidoId || "").trim();
     if (!cleanId) return;
+    if (!confirm(`Excluir permanentemente o pedido ${cleanId}?`)) return;
     isSyncing = true;
-    TELE_DATA.pedidos = (TELE_DATA.pedidos || []).filter(p => String(p.id || "").trim() !== cleanId);
-    renderPedidos();
-    toast("PEDIDO EXCLUÍDO!");
-    try { await apiPost({ action: "deleteOrder", pedidoId: cleanId }); } catch (e) {}
+    const backup = (TELE_DATA.pedidos || []).slice();
+    TELE_DATA.pedidos = backup.filter(p => String(p.id || "").trim() !== cleanId);
+    renderPedidos(true);
+
+    const r = await apiPost({ action: "deleteOrder", pedidoId: cleanId });
     isSyncing = false;
+    if (!r || !r.ok) {
+      TELE_DATA.pedidos = backup;
+      renderPedidos(true);
+      toast("ERRO AO EXCLUIR PEDIDO: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+      return;
+    }
+    toast("PEDIDO EXCLUÍDO DA PLANILHA!");
   }
 
+  /* ================= CARDÁPIO (CADASTRO, EDIÇÃO, PAUSA, EXCLUSÃO) ================= */
   function renderAdminMenu() {
     const list = PUBLIC_DATA.menu || [];
     const el = document.getElementById("admin-menu-list");
@@ -1472,7 +1716,7 @@
       const m = parseImgMeta(item.img);
       const isCustom = (m.site.x !== 50 || m.site.y !== 50 || m.site.z !== 100 || m.mob.x !== 50 || m.mob.y !== 50 || m.mob.z !== 100);
       const frameBadge = m.cleanUrl
-        ? `<span class="img-frame-badge">S:${m.site.z}% • M:${m.mob.z}%${isCustom ? ' ★' : ''}</span>`
+        ? `<span class="img-frame-badge">Site:${m.site.z}% • Mob:${m.mob.z}%${isCustom ? ' ★' : ''}</span>`
         : "";
       const imgHtml = m.cleanUrl
         ? `<img src="${cdnImg(m.cleanUrl, 640)}" data-orig="${esc(m.cleanUrl)}" style="${imgFrameStyle(m.site.x, m.site.y, m.site.z)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">${frameBadge}`
@@ -1480,17 +1724,17 @@
       return `<div class="m-item-card">
         <div class="m-item-thumb">${imgHtml}</div>
         <div class="m-item-body">
-          <div style="font-size:11px; color:var(--orange); font-weight:900; text-transform:uppercase;">${item.cat} • ${item.ativo ? 'ATIVO' : 'OCULTO'} ${item.pausado ? '• PAUSADO' : ''}</div>
-          <div style="font-size:16.5px; font-weight:900; color:#fff;">${item.name}</div>
-          <div style="font-size:13px; color:var(--muted);">${item.desc}</div>
+          <div style="font-size:11px; color:var(--orange); font-weight:900; text-transform:uppercase;">${esc(item.cat)} • ${item.ativo ? 'ATIVO' : 'OCULTO'} ${item.pausado ? '• PAUSADO' : ''}</div>
+          <div style="font-size:16.5px; font-weight:900; color:#fff;">${esc(item.name)}</div>
+          <div style="font-size:13px; color:var(--muted);">${esc(item.desc)}</div>
           <div style="font-size:18px; font-weight:900; color:#4ade80;">${fmt(item.price)}</div>
           <div class="grid-2" style="margin-top:auto;">
-            <button type="button" class="btn-orange" onclick="abrirModalItem('${item.id}')">✏️ EDITAR / FOTO</button>
-            <button type="button" class="${item.pausado ? 'btn-green' : 'btn-gold'}" onclick="togglePausaItem('${item.id}', ${!item.pausado})">${item.pausado ? '▶ REATIVAR' : '⏸ PAUSAR'}</button>
+            <button type="button" class="btn-orange" onclick="abrirModalItem('${esc(item.id)}')">✏️ EDITAR / FOTO</button>
+            <button type="button" class="${item.pausado ? 'btn-green' : 'btn-gold'}" onclick="togglePausaItem('${esc(item.id)}', ${!item.pausado})">${item.pausado ? '▶ REATIVAR' : '⏸ PAUSAR'}</button>
           </div>
           <div class="grid-2">
-            <button type="button" class="btn-sec" onclick="toggleAtivoItem('${item.id}', ${!item.ativo})">${item.ativo ? '👁️ OCULTAR' : '👁️ EXIBIR'}</button>
-            <button type="button" class="btn-del-fast" onclick="excluirItem('${item.id}', '${esc(item.name)}')">🗑️ EXCLUIR</button>
+            <button type="button" class="btn-sec" onclick="toggleAtivoItem('${esc(item.id)}', ${!item.ativo})">${item.ativo ? '👁️ OCULTAR' : '👁️ EXIBIR'}</button>
+            <button type="button" class="btn-del-fast" onclick="excluirItem('${esc(item.id)}', '${esc(item.name)}')">🗑️ EXCLUIR</button>
           </div>
         </div>
       </div>`;
@@ -1499,20 +1743,20 @@
 
   async function criarNovoItem() {
     const name = document.getElementById("n-name").value.trim().toUpperCase();
-    const price = parseFloat(document.getElementById("n-price").value);
-    if (!name || isNaN(price) || price <= 0) { toast("INFORME NOME E PREÇO VÁLIDO", true); return; }
+    const price = parseDec(document.getElementById("n-price").value);
+    if (!name || price <= 0) { toast("INFORME NOME E PREÇO VÁLIDO", true); return; }
 
     const st = IMG_SLOTS_STATE["n-img"];
     const finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-n-img").value.trim();
+    const oldVal = document.getElementById("n-old").value.trim();
 
     const novoObj = {
-      id: "temp-" + Date.now(),
       ativo: true,
       pausado: false,
       name,
       cat: document.getElementById("n-cat").value,
       price,
-      precoAntigo: document.getElementById("n-old").value ? parseFloat(document.getElementById("n-old").value) : null,
+      precoAntigo: oldVal ? parseDec(oldVal) : null,
       tag: document.getElementById("n-tag").value.trim().toUpperCase(),
       flag: document.getElementById("n-flag").value,
       featured: document.getElementById("n-feat").value === "true",
@@ -1520,11 +1764,26 @@
       img: finalImg
     };
 
+    const btn = document.getElementById("btn-save-new-item");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO NA PLANILHA..."; }
+
+    const r = await apiPost(Object.assign({ action: "addItem" }, novoObj));
+
+    if (btn) { btn.disabled = false; btn.textContent = "🍔 SALVAR E PUBLICAR NO CARDÁPIO"; }
+
+    if (!r || !r.ok) {
+      toast("ERRO AO CRIAR ITEM: " + (r && r.error ? r.error : "FALHA NO APPS SCRIPT"), true);
+      return;
+    }
+
+    novoObj.id = r.id || ("item-" + Date.now());
     PUBLIC_DATA.menu.push(novoObj);
+    recentMenuEdits[novoObj.id] = { data: Object.assign({}, novoObj), until: Date.now() + 15000 };
     LAST_SNAP_MENU = JSON.stringify(PUBLIC_DATA.menu);
     broadcastEcossistema();
     renderAdminMenu();
-    toast("ITEM PUBLICADO NO CARDÁPIO!");
+    renderPedidos(true);
+    toast("ITEM PUBLICADO E CONFIRMADO NA PLANILHA!");
 
     document.getElementById("n-name").value = "";
     document.getElementById("n-price").value = "";
@@ -1532,14 +1791,6 @@
     document.getElementById("n-tag").value = "";
     document.getElementById("n-desc").value = "";
     removerImgSlot("n-img");
-
-    const r = await apiPost(Object.assign({ action: "addItem" }, novoObj));
-    if (r.ok && r.id) {
-      novoObj.id = r.id;
-      LAST_SNAP_MENU = JSON.stringify(PUBLIC_DATA.menu);
-      broadcastEcossistema();
-      renderAdminMenu();
-    }
   }
 
   function abrirModalItem(id) {
@@ -1567,13 +1818,14 @@
     const id = document.getElementById("ed-id").value;
     const st = IMG_SLOTS_STATE["ed-img"];
     const finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-ed-img").value.trim();
+    const oldVal = document.getElementById("ed-old").value.trim();
 
     const updated = {
       id,
       name: document.getElementById("ed-name").value.trim().toUpperCase(),
       cat: document.getElementById("ed-cat").value,
-      price: parseFloat(document.getElementById("ed-price").value),
-      precoAntigo: document.getElementById("ed-old").value ? parseFloat(document.getElementById("ed-old").value) : null,
+      price: parseDec(document.getElementById("ed-price").value),
+      precoAntigo: oldVal ? parseDec(oldVal) : null,
       tag: document.getElementById("ed-tag").value.trim().toUpperCase(),
       flag: document.getElementById("ed-flag").value,
       featured: document.getElementById("ed-feat").value === "true",
@@ -1581,43 +1833,84 @@
       img: finalImg
     };
 
+    const btn = document.getElementById("btn-save-edit-item");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO NA PLANILHA..."; }
+
+    const r = await apiPost(Object.assign({ action: "updateItem" }, updated));
+
+    if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR ALTERAÇÕES DO ITEM"; }
+
+    if (!r || !r.ok) {
+      toast("NÃO SALVOU O ITEM: " + (r && r.error ? r.error : "ERRO NO APPS SCRIPT"), true);
+      return;
+    }
+
     const idx = (PUBLIC_DATA.menu || []).findIndex(x => x.id === id);
     if (idx !== -1) PUBLIC_DATA.menu[idx] = Object.assign({}, PUBLIC_DATA.menu[idx], updated);
+    recentMenuEdits[id] = { data: Object.assign({}, updated), until: Date.now() + 15000 };
     LAST_SNAP_MENU = JSON.stringify(PUBLIC_DATA.menu);
     broadcastEcossistema();
     renderAdminMenu();
     fecharModalItem();
-    toast("ITEM E ENQUADRAMENTO SALVOS!");
-
-    await apiPost(Object.assign({ action: "updateItem" }, updated));
+    toast("ITEM E ENQUADRAMENTO CONFIRMADOS NA PLANILHA!");
   }
 
   async function togglePausaItem(id, pausado) {
     const it = (PUBLIC_DATA.menu || []).find(x => x.id === id);
-    if (it) { it.pausado = pausado; LAST_SNAP_MENU = JSON.stringify(PUBLIC_DATA.menu); broadcastEcossistema(); renderAdminMenu(); }
+    const prev = it ? it.pausado : false;
+    if (it) { it.pausado = pausado; renderAdminMenu(); }
+
+    const r = await apiPost({ action: "updateItem", id, pausado });
+    if (!r || !r.ok) {
+      if (it) { it.pausado = prev; renderAdminMenu(); }
+      toast("ERRO AO ALTERAR PAUSA: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+      return;
+    }
+    if (it) recentMenuEdits[id] = { data: Object.assign({}, it), until: Date.now() + 15000 };
+    LAST_SNAP_MENU = JSON.stringify(PUBLIC_DATA.menu);
+    broadcastEcossistema();
     toast(pausado ? "ITEM PAUSADO NO CARDÁPIO!" : "ITEM REATIVADO NO CARDÁPIO!");
-    await apiPost({ action: "updateItem", id, pausado });
   }
 
   async function toggleAtivoItem(id, ativo) {
     const it = (PUBLIC_DATA.menu || []).find(x => x.id === id);
-    if (it) { it.ativo = ativo; LAST_SNAP_MENU = JSON.stringify(PUBLIC_DATA.menu); broadcastEcossistema(); renderAdminMenu(); }
+    const prev = it ? it.ativo : true;
+    if (it) { it.ativo = ativo; renderAdminMenu(); }
+
+    const r = await apiPost({ action: "updateItem", id, ativo });
+    if (!r || !r.ok) {
+      if (it) { it.ativo = prev; renderAdminMenu(); }
+      toast("ERRO AO ALTERAR VISIBILIDADE: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+      return;
+    }
+    if (it) recentMenuEdits[id] = { data: Object.assign({}, it), until: Date.now() + 15000 };
+    LAST_SNAP_MENU = JSON.stringify(PUBLIC_DATA.menu);
+    broadcastEcossistema();
     toast(ativo ? "ITEM VISÍVEL!" : "ITEM OCULTO!");
-    await apiPost({ action: "updateItem", id, ativo });
   }
 
   async function excluirItem(id, nome) {
     if (!confirm(`Excluir "${nome}" do cardápio?`)) return;
     isSyncing = true;
-    PUBLIC_DATA.menu = (PUBLIC_DATA.menu || []).filter(x => x.id !== id);
+    const backup = (PUBLIC_DATA.menu || []).slice();
+    PUBLIC_DATA.menu = backup.filter(x => x.id !== id);
+    renderAdminMenu();
+
+    const r = await apiPost({ action: "deleteItem", id });
+    isSyncing = false;
+    if (!r || !r.ok) {
+      PUBLIC_DATA.menu = backup;
+      renderAdminMenu();
+      toast("ERRO AO EXCLUIR ITEM: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+      return;
+    }
+    delete recentMenuEdits[id];
     LAST_SNAP_MENU = JSON.stringify(PUBLIC_DATA.menu);
     broadcastEcossistema();
-    renderAdminMenu();
-    toast("ITEM EXCLUÍDO!");
-    try { await apiPost({ action: "deleteItem", id }); } catch (e) {}
-    isSyncing = false;
+    toast("ITEM EXCLUÍDO DA PLANILHA!");
   }
 
+  /* ================= HORÁRIOS, STATUS DA LOJA, FRETE, PIX & LOGO ================= */
   function renderStatusTriButtons(modoAtual) {
     const modo = String(modoAtual || "AUTO").trim().toUpperCase();
     document.querySelectorAll("#status-tri-grid .st-tri-btn").forEach(btn => {
@@ -1626,13 +1919,24 @@
   }
 
   async function setModoManualInstantaneo(novoModo) {
+    const modoAnterior = PUBLIC_DATA.config.modoManual || "AUTO";
     PUBLIC_DATA.config.modoManual = novoModo;
-    LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config);
+    recentCfgUntil = Date.now() + 15000;
     renderStatusTriButtons(novoModo);
+
+    const r = await apiPost({ action: "updateConfig", key: "modoManual", value: novoModo });
+    if (!r || !r.ok) {
+      PUBLIC_DATA.config.modoManual = modoAnterior;
+      recentCfgUntil = 0;
+      renderStatusTriButtons(modoAnterior);
+      toast("NÃO SALVOU STATUS: " + (r && r.error ? r.error : "ERRO NO APPS SCRIPT"), true);
+      return;
+    }
+
+    LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config);
     broadcastEcossistema();
-    toast(`STATUS DA LOJA: ${novoModo} (SINCRONIZADO!)`);
     gardoTrack("store_status_change", { mode: novoModo });
-    await apiPost({ action: "updateConfig", key: "modoManual", value: novoModo });
+    toast(`STATUS DA LOJA: ${novoModo} (CONFIRMADO NA PLANILHA!)`);
   }
 
   function renderHorariosFrete() {
@@ -1670,9 +1974,9 @@
     try { if (c.freteConfig) fr = Object.assign(fr, JSON.parse(c.freteConfig)); } catch (e) {}
     document.getElementById("fr-modo").value = fr.modo || "FIXO";
     document.getElementById("fr-f1l").value = fr.f1Label || "Até 4 km";
-    document.getElementById("fr-f1v").value = fr.f1Val ?? 5;
+    document.getElementById("fr-f1v").value = fmtNum(fr.f1Val ?? 5);
     document.getElementById("fr-f2l").value = fr.f2Label || "4 a 8 km";
-    document.getElementById("fr-f2v").value = fr.f2Val ?? 7;
+    document.getElementById("fr-f2v").value = fmtNum(fr.f2Val ?? 7);
     document.getElementById("cfg-pix").value = c.pixChave || "+5562982851065";
     document.getElementById("cfg-pagbank").value = c.pagbankLink || "";
 
@@ -1700,31 +2004,43 @@
     const feGeral = (firstIdx !== undefined && novoMapa[firstIdx]) ? novoMapa[firstIdx].fechamento : "23:00";
     const textoHor = document.getElementById("cfg-texto-hor").value.trim().toUpperCase();
 
-    PUBLIC_DATA.config.textoHorario = textoHor;
-    PUBLIC_DATA.config.diasAbertos = diasAbertosArr.join(",");
-    PUBLIC_DATA.config.abertura = abGeral;
-    PUBLIC_DATA.config.fechamento = feGeral;
-    PUBLIC_DATA.config.horariosPorDia = JSON.stringify(novoMapa);
-    LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config);
-    broadcastEcossistema();
-    toast("HORÁRIOS SALVOS E PUBLICADOS!");
+    const btn = document.getElementById("btn-save-hor");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO HORÁRIOS..."; }
 
-    await Promise.all([
+    const results = await Promise.all([
       apiPost({ action: "updateConfig", key: "textoHorario", value: textoHor }),
       apiPost({ action: "updateConfig", key: "diasAbertos", value: diasAbertosArr.join(",") }),
       apiPost({ action: "updateConfig", key: "abertura", value: abGeral }),
       apiPost({ action: "updateConfig", key: "fechamento", value: feGeral }),
       apiPost({ action: "updateConfig", key: "horariosPorDia", value: JSON.stringify(novoMapa) })
     ]);
+
+    if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR HORÁRIOS DE FUNCIONAMENTO"; }
+
+    const failed = results.find(r => !r || !r.ok);
+    if (failed) {
+      toast("ERRO AO SALVAR HORÁRIOS: " + (failed.error || "FALHA NA PLANILHA"), true);
+      return;
+    }
+
+    PUBLIC_DATA.config.textoHorario = textoHor;
+    PUBLIC_DATA.config.diasAbertos = diasAbertosArr.join(",");
+    PUBLIC_DATA.config.abertura = abGeral;
+    PUBLIC_DATA.config.fechamento = feGeral;
+    PUBLIC_DATA.config.horariosPorDia = JSON.stringify(novoMapa);
+    recentCfgUntil = Date.now() + 15000;
+    LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config);
+    broadcastEcossistema();
+    toast("HORÁRIOS CONFIRMADOS NA PLANILHA!");
   }
 
   async function salvarOperacaoGeral() {
     const freteObj = {
       modo: document.getElementById("fr-modo").value,
       f1Label: document.getElementById("fr-f1l").value.trim(),
-      f1Val: parseFloat(document.getElementById("fr-f1v").value) || 0,
+      f1Val: parseDec(document.getElementById("fr-f1v").value),
       f2Label: document.getElementById("fr-f2l").value.trim(),
-      f2Val: parseFloat(document.getElementById("fr-f2v").value) || 0,
+      f2Val: parseDec(document.getElementById("fr-f2v").value),
       f3Label: "Acima de 8 km (Consultar Uber Envios)",
       kmBase: 3, kmValor: 1.5
     };
@@ -1733,35 +2049,48 @@
     const stLogo = IMG_SLOTS_STATE["logo"];
     const logoVal = stLogo ? buildImgUrlDual(stLogo.cleanUrl, stLogo.site, stLogo.mob) : document.getElementById("url-logo").value.trim();
 
-    PUBLIC_DATA.config.freteConfig = JSON.stringify(freteObj);
-    PUBLIC_DATA.config.pixChave = pixVal;
-    PUBLIC_DATA.config.pagbankLink = pagVal;
-    PUBLIC_DATA.config.logoUrl = logoVal;
-    LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config);
-    broadcastEcossistema();
-    toast("FRETE, PIX E LOGO SALVOS!");
+    const btn = document.getElementById("btn-save-ops");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO OPERAÇÃO..."; }
 
-    await Promise.all([
+    const results = await Promise.all([
       apiPost({ action: "updateConfig", key: "freteConfig", value: JSON.stringify(freteObj) }),
       apiPost({ action: "updateConfig", key: "pixChave", value: pixVal }),
       apiPost({ action: "updateConfig", key: "pagbankLink", value: pagVal }),
       apiPost({ action: "updateConfig", key: "logoUrl", value: logoVal })
     ]);
+
+    if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR FRETE, PIX E LOGO"; }
+
+    const failed = results.find(r => !r || !r.ok);
+    if (failed) {
+      toast("ERRO AO SALVAR FRETE/LOGO: " + (failed.error || "FALHA NA PLANILHA"), true);
+      return;
+    }
+
+    PUBLIC_DATA.config.freteConfig = JSON.stringify(freteObj);
+    PUBLIC_DATA.config.pixChave = pixVal;
+    PUBLIC_DATA.config.pagbankLink = pagVal;
+    PUBLIC_DATA.config.logoUrl = logoVal;
+    recentCfgUntil = Date.now() + 15000;
+    LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config);
+    broadcastEcossistema();
+    toast("FRETE, PIX E LOGO CONFIRMADOS NA PLANILHA!");
   }
 
+  /* ================= CUPONS, 2 CARDS DE DESTAQUE & ENQUETE ================= */
   function renderPromos() {
     const cups = PUBLIC_DATA.cupons || {};
     const cList = document.getElementById("cupons-list");
     cList.innerHTML = Object.entries(cups).map(([code, c]) => `
       <div class="op-card">
         <div class="op-top">
-          <span class="op-id">🎟️ ${code} (${c.desc})</span>
+          <span class="op-id">🎟️ ${esc(code)} (${esc(c.desc)})</span>
           <span class="op-tag ${c.ativo ? 'pago' : 'cancelado'}">${c.ativo ? 'ATIVO' : 'INATIVO'}</span>
         </div>
         <div style="font-size:12.5px; color:var(--muted);">Pedido mínimo: ${fmt(c.minimo)} ${c.usoUnico ? '• Uso único' : ''}</div>
         <div class="grid-2">
-          <button type="button" class="${c.ativo ? 'btn-gold' : 'btn-green'}" onclick="toggleCupom('${code}', ${!c.ativo})">${c.ativo ? '⏸ DESATIVAR' : '▶ ATIVAR'}</button>
-          <button type="button" class="btn-del-fast" onclick="excluirCupom('${code}')">🗑️ EXCLUIR</button>
+          <button type="button" class="${c.ativo ? 'btn-gold' : 'btn-green'}" onclick="toggleCupom('${esc(code)}', ${!c.ativo})">${c.ativo ? '⏸ DESATIVAR' : '▶ ATIVAR'}</button>
+          <button type="button" class="btn-del-fast" onclick="excluirCupom('${esc(code)}')">🗑️ EXCLUIR</button>
         </div>
       </div>`).join("");
 
@@ -1773,7 +2102,7 @@
       const tipoAtual = d.tipoAcao || "anuncio";
       return `<div class="card">
         <div class="card-head">
-          <h3>⭐ CARD DESTAQUE ${idx + 1} (${d.id})</h3>
+          <h3>⭐ CARD DESTAQUE ${idx + 1} (${esc(d.id)})</h3>
           <span class="badge-pill">${d.ativo ? 'ATIVO NO SITE & MOBILE' : 'OCULTO / DESATIVADO'}</span>
         </div>
         <div class="grid-3">
@@ -1792,11 +2121,11 @@
           <div class="field"><label>Título / Nome (ou Pergunta da Enquete)</label><input type="text" id="d-tit-${idx}" class="input" value="${esc(d.titulo)}"></div>
           <div class="field"><label>Texto do Botão</label><input type="text" id="d-btn-${idx}" class="input" value="${esc(d.btnTexto || (tipoAtual === 'enquete' ? 'CONFIRMAR RESPOSTA' : (tipoAtual === 'cupom' ? 'COPIAR E USAR CUPOM' : 'ACESSAR AGORA')))}"></div>
         </div>
-        <div class="field"><label>Breve Descrição (ou Código do Cupom / Alternativas A|B|C|D)</label><input type="text" id="d-desc-${idx}" class="input" value="${esc(d.desc)}"></div>
-        <div class="field"><label>Link do Anúncio / ID do Item / Código do Cupom</label><input type="text" id="d-val-${idx}" class="input" value="${esc(d.valorAcao)}"></div>
+        <div class="field"><label>Breve Descrição (ou Alternativas A|B|C|D)</label><input type="text" id="d-desc-${idx}" class="input" value="${esc(d.desc)}"></div>
+        <div class="field"><label>Link do Anúncio / ID do Item / Código do Cupom / Letra Correta</label><input type="text" id="d-val-${idx}" class="input" value="${esc(d.valorAcao)}"></div>
 
         <div class="img-box">
-          <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Imagem do Destaque (Site e Mobile)</label>
+          <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Imagem do Destaque (Foto Site / Foto Mobile)</label>
           <div class="target-toggle-2">
             <button type="button" class="tgt-btn active" id="tgt-site-${slot}" onclick="switchImgTarget('${slot}','site')">🖥️ FOTO SITE</button>
             <button type="button" class="tgt-btn" id="tgt-mob-${slot}" onclick="switchImgTarget('${slot}','mob')">📱 FOTO MOBILE</button>
@@ -1805,11 +2134,11 @@
           <input type="hidden" id="url-${slot}" value="${esc(d.img || '')}">
           <div class="img-prev-grid">
             <div class="img-prev-slot">
-              <span class="img-prev-lbl" id="lbl-slot-site-${slot}">Site (Editando)</span>
+              <span class="img-prev-lbl" id="lbl-slot-site-${slot}">Foto Site (Editando)</span>
               <div class="img-prev" id="prev-${slot}">${m.cleanUrl ? `<img src="${cdnImg(m.cleanUrl, 640)}" data-orig="${esc(m.cleanUrl)}" style="${imgFrameStyle(m.site.x, m.site.y, m.site.z)}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">` : '<span>Sem imagem definida</span>'}</div>
             </div>
             <div class="img-prev-slot">
-              <span class="img-prev-lbl mob" id="lbl-slot-mob-${slot}">Mobile 90×90</span>
+              <span class="img-prev-lbl mob" id="lbl-slot-mob-${slot}">Foto Mobile 90×90</span>
               <div class="img-prev-mob" id="prev-mob-${slot}">${m.cleanUrl ? `<img src="${cdnImg(m.cleanUrl, 640)}" data-orig="${esc(m.cleanUrl)}" style="${imgFrameStyle(m.mob.x, m.mob.y, m.mob.z)}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">` : '<span>90×90</span>'}</div>
             </div>
           </div>
@@ -1834,8 +2163,8 @@
         </div>
 
         <div class="grid-2">
-          <button type="button" class="btn-orange" onclick="salvarDestaque('${d.id}', ${idx})">💾 SALVAR DESTAQUE ${idx + 1}</button>
-          <button type="button" class="btn-del-fast" onclick="excluirDestaque('${d.id}', ${idx})">🗑️ EXCLUIR DESTAQUE ${idx + 1}</button>
+          <button type="button" id="btn-save-dest-${idx}" class="btn-orange" onclick="salvarDestaque('${esc(d.id)}', ${idx})">💾 SALVAR DESTAQUE ${idx + 1}</button>
+          <button type="button" class="btn-del-fast" onclick="excluirDestaque('${esc(d.id)}', ${idx})">🗑️ EXCLUIR DESTAQUE ${idx + 1}</button>
         </div>
       </div>`;
     }).join("");
@@ -1861,7 +2190,7 @@
     if (!descEl || !valEl || !btnEl) return;
     if (tipo === "enquete") {
       descEl.placeholder = "Ex: Opção A | Opção B | Opção C | Opção D";
-      valEl.placeholder = "Letra correta (A, B, C ou D) ou cupom";
+      valEl.placeholder = "Letra correta (A, B, C ou D)";
       if (!btnEl.value.trim()) btnEl.value = "CONFIRMAR RESPOSTA";
     } else if (tipo === "cupom") {
       descEl.placeholder = "Ex: 15% OFF em pedidos acima de R$ 40";
@@ -1881,41 +2210,57 @@
   async function criarCupom() {
     const code = document.getElementById("c-code").value.trim().toUpperCase();
     const tipo = document.getElementById("c-tipo").value;
-    const valor = parseFloat(document.getElementById("c-val").value);
-    const minimo = parseFloat(document.getElementById("c-min").value) || 0;
-    if (!code || isNaN(valor) || valor <= 0) { toast("INFORME CÓDIGO E VALOR", true); return; }
+    const valor = parseDec(document.getElementById("c-val").value);
+    const minimo = parseDec(document.getElementById("c-min").value);
+    if (!code || valor <= 0) { toast("INFORME CÓDIGO E VALOR", true); return; }
+
+    const r = await apiPost({ action: "addCoupon", code, tipo, valor, minimo });
+    if (!r || !r.ok) {
+      toast("ERRO AO CRIAR CUPOM: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+      return;
+    }
 
     PUBLIC_DATA.cupons[code] = { ativo: true, tipo, valor, minimo, desc: tipo === "porcentagem" ? `${valor}% OFF` : `${fmt(valor)} OFF`, usoUnico: false };
+    recentPromosUntil = Date.now() + 15000;
     LAST_SNAP_PROMOS = JSON.stringify({ c: PUBLIC_DATA.cupons, d: PUBLIC_DATA.destaques, e: PUBLIC_DATA.enquete });
     broadcastEcossistema();
     renderPromos();
-    document.getElementById("c-code").value = ""; document.getElementById("c-val").value = "";
-    toast("CUPOM CRIADO!");
-
-    await apiPost({ action: "addCoupon", code, tipo, valor, minimo });
+    document.getElementById("c-code").value = "";
+    document.getElementById("c-val").value = "";
+    toast("CUPOM CRIADO NA PLANILHA!");
   }
 
   async function toggleCupom(code, ativo) {
+    const r = await apiPost({ action: "updateCoupon", code, ativo });
+    if (!r || !r.ok) {
+      toast("ERRO AO ATUALIZAR CUPOM: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+      return;
+    }
     if (PUBLIC_DATA.cupons[code]) {
       PUBLIC_DATA.cupons[code].ativo = ativo;
+      recentPromosUntil = Date.now() + 15000;
       LAST_SNAP_PROMOS = JSON.stringify({ c: PUBLIC_DATA.cupons, d: PUBLIC_DATA.destaques, e: PUBLIC_DATA.enquete });
       broadcastEcossistema();
       renderPromos();
     }
-    toast("CUPOM ATUALIZADO!");
-    await apiPost({ action: "updateCoupon", code, ativo });
+    toast("CUPOM ATUALIZADO NA PLANILHA!");
   }
 
   async function excluirCupom(code) {
     if (!confirm(`Excluir cupom ${code}?`)) return;
     isSyncing = true;
+    const r = await apiPost({ action: "deleteCoupon", code });
+    isSyncing = false;
+    if (!r || !r.ok) {
+      toast("ERRO AO EXCLUIR CUPOM: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+      return;
+    }
     delete PUBLIC_DATA.cupons[code];
+    recentPromosUntil = Date.now() + 15000;
     LAST_SNAP_PROMOS = JSON.stringify({ c: PUBLIC_DATA.cupons, d: PUBLIC_DATA.destaques, e: PUBLIC_DATA.enquete });
     broadcastEcossistema();
     renderPromos();
-    toast("CUPOM EXCLUÍDO!");
-    try { await apiPost({ action: "deleteCoupon", code }); } catch (e) {}
-    isSyncing = false;
+    toast("CUPOM EXCLUÍDO DA PLANILHA!");
   }
 
   async function salvarDestaque(id, idx) {
@@ -1937,28 +2282,45 @@
       seloIlustrativa: false
     };
 
+    const btn = document.getElementById("btn-save-dest-" + idx);
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO DESTAQUE..."; }
+
+    const r = await apiPost(payload);
+
+    if (btn) { btn.disabled = false; btn.textContent = `💾 SALVAR DESTAQUE ${idx + 1}`; }
+
+    if (!r || !r.ok) {
+      toast("ERRO AO SALVAR DESTAQUE: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+      return;
+    }
+
     if (PUBLIC_DATA.destaques[idx]) Object.assign(PUBLIC_DATA.destaques[idx], payload);
+    recentPromosUntil = Date.now() + 15000;
     LAST_SNAP_PROMOS = JSON.stringify({ c: PUBLIC_DATA.cupons, d: PUBLIC_DATA.destaques, e: PUBLIC_DATA.enquete });
     broadcastEcossistema();
     renderPromos();
-    toast(`DESTAQUE ${idx + 1} SALVO E SINCRONIZADO!`);
-    await apiPost(payload);
+    toast(`DESTAQUE ${idx + 1} CONFIRMADO NA PLANILHA!`);
   }
 
   async function excluirDestaque(id, idx) {
     if (!confirm(`Excluir o Destaque ${idx + 1} (${id})?`)) return;
     isSyncing = true;
+    const r = await apiPost({ action: "updateDestaque", id, ativo: false, titulo: "", desc: "", tag: "", btnTexto: "", valorAcao: "", img: "" });
+    isSyncing = false;
+    if (!r || !r.ok) {
+      toast("ERRO AO EXCLUIR DESTAQUE: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+      return;
+    }
     if (PUBLIC_DATA.destaques[idx]) {
       PUBLIC_DATA.destaques[idx] = Object.assign({}, PUBLIC_DATA.destaques[idx], {
         ativo: false, titulo: "", desc: "", tag: "", btnTexto: "", valorAcao: "", img: ""
       });
     }
+    recentPromosUntil = Date.now() + 15000;
     LAST_SNAP_PROMOS = JSON.stringify({ c: PUBLIC_DATA.cupons, d: PUBLIC_DATA.destaques, e: PUBLIC_DATA.enquete });
     broadcastEcossistema();
     renderPromos();
-    toast("DESTAQUE EXCLUÍDO!");
-    try { await apiPost({ action: "updateDestaque", id, ativo: false, titulo: "", desc: "", tag: "", btnTexto: "", valorAcao: "", img: "" }); } catch (e) {}
-    isSyncing = false;
+    toast("DESTAQUE EXCLUÍDO DA PLANILHA!");
   }
 
   async function salvarEnquete(resetarTrava) {
@@ -1972,10 +2334,17 @@
       opC: document.getElementById("eq-c").value.trim().toUpperCase(),
       opD: document.getElementById("eq-d").value.trim().toUpperCase(),
       tipoDesc: document.getElementById("eq-tdesc").value,
-      valorDesc: parseFloat(document.getElementById("eq-vdesc").value) || 5,
-      minimo: parseFloat(document.getElementById("eq-min").value) || 0,
+      valorDesc: parseDec(document.getElementById("eq-vdesc").value) || 5,
+      minimo: parseDec(document.getElementById("eq-min").value),
       resetarTrava
     };
+
+    const r = await apiPost(payload);
+    if (!r || !r.ok) {
+      toast("ERRO AO SALVAR ENQUETE: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+      return;
+    }
+
     PUBLIC_DATA.enquete = {
       id: resetarTrava ? ("quiz-" + Date.now()) : (PUBLIC_DATA.enquete?.id || "quiz-1"),
       ativo: payload.ativo,
@@ -1986,19 +2355,26 @@
       valorDesc: payload.valorDesc,
       minimo: payload.minimo
     };
+    recentPromosUntil = Date.now() + 15000;
     LAST_SNAP_PROMOS = JSON.stringify({ c: PUBLIC_DATA.cupons, d: PUBLIC_DATA.destaques, e: PUBLIC_DATA.enquete });
     broadcastEcossistema();
-    toast(resetarTrava ? "NOVA RODADA DA ENQUETE LIBERADA!" : "ENQUETE SALVA!");
-    await apiPost(payload);
+    toast(resetarTrava ? "NOVA RODADA DA ENQUETE LIBERADA!" : "ENQUETE CONFIRMADA NA PLANILHA!");
   }
 
+  /* ================= SAÍDAS, ESTOQUE & PRECIFICAÇÃO ================= */
   async function registrarSaida() {
     const desc = document.getElementById("s-desc").value.trim();
-    const valor = parseFloat(document.getElementById("s-val").value);
-    if (!desc || isNaN(valor) || valor <= 0) { toast("INFORME DESCRIÇÃO E VALOR", true); return; }
-    document.getElementById("s-desc").value = ""; document.getElementById("s-val").value = "";
-    toast("SAÍDA REGISTRADA!");
-    await apiPost({ action: "addSaida", categoria: document.getElementById("s-cat").value, descricao: desc, valor });
+    const valor = parseDec(document.getElementById("s-val").value);
+    if (!desc || valor <= 0) { toast("INFORME DESCRIÇÃO E VALOR", true); return; }
+
+    const r = await apiPost({ action: "addSaida", categoria: document.getElementById("s-cat").value, descricao: desc, valor });
+    if (!r || !r.ok) {
+      toast("ERRO AO REGISTRAR SAÍDA: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+      return;
+    }
+    document.getElementById("s-desc").value = "";
+    document.getElementById("s-val").value = "";
+    toast("SAÍDA CONFIRMADA NO CAIXA!");
   }
 
   function renderEstoquePrecif() {
@@ -2006,11 +2382,11 @@
     document.getElementById("insumos-list").innerHTML = ins.length ? ins.map(i => `
       <div class="op-card">
         <div class="op-top">
-          <span class="op-id">${i.nome}</span>
-          <span class="op-tag ${i.statusEstoque.includes('CRÍTICO') || i.statusEstoque.includes('ALERTA') ? 'cancelado' : 'pago'}">${i.statusEstoque}</span>
+          <span class="op-id">${esc(i.nome)}</span>
+          <span class="op-tag ${String(i.statusEstoque || '').includes('CRÍTICO') || String(i.statusEstoque || '').includes('ALERTA') ? 'cancelado' : 'pago'}">${esc(i.statusEstoque)}</span>
         </div>
         <div style="font-size:13px; color:var(--muted);">
-          Saldo Atual: <strong style="color:#fff;">${i.estAtual} ${i.unid}</strong> • Ideal: ${i.estIdeal} ${i.unid} • Custo Médio: ${fmt(i.custoMedio)}
+          Saldo Atual: <strong style="color:#fff;">${i.estAtual} ${esc(i.unid)}</strong> • Ideal: ${i.estIdeal} ${esc(i.unid)} • Custo Médio: ${fmt(i.custoMedio)}
         </div>
         <button type="button" class="btn-green" onclick="reporInsumoPrompt(${i.row}, '${esc(i.nome)}', '${esc(i.unid)}')">➕ REPOR ESTOQUE</button>
       </div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted);">Nenhum insumo cadastrado na aba BD_INSUMOS.</div>`;
@@ -2019,7 +2395,7 @@
     document.getElementById("precif-list").innerHTML = prec.length ? prec.map(p => `
       <div class="op-card">
         <div class="op-top">
-          <span class="op-id">${p.produto}</span>
+          <span class="op-id">${esc(p.produto)}</span>
           <span class="op-tag ${p.statusCmv === 'SAUDÁVEL' ? 'pago' : 'pendente'}">CMV ${(p.cmvPct * 100).toFixed(1)}%</span>
         </div>
         <div style="font-size:13px; color:var(--muted);">
@@ -2029,12 +2405,17 @@
   }
 
   async function reporInsumoPrompt(row, nome, unid) {
-    const qtd = parseFloat(prompt(`Quantidade de entrada para ${nome} (${unid}):`, "1000"));
-    if (isNaN(qtd) || qtd <= 0) return;
-    const val = parseFloat(prompt(`Valor total pago na compra (R$):`, "50"));
-    if (isNaN(val) || val < 0) return;
+    const qtd = parseDec(prompt(`Quantidade de entrada para ${nome} (${unid}):`, "1000"));
+    if (qtd <= 0) return;
+    const val = parseDec(prompt(`Valor total pago na compra (R$):`, "50"));
+    if (val < 0) return;
     const r = await apiPost({ action: "reporEstoque", row, qtdEntrada: qtd, valorPago: val, lancarSaida: true });
-    if (r.ok) { toast("ESTOQUE REPOSTO E CAIXA ATUALIZADO!"); await recarregarTudo(false); }
+    if (r && r.ok) {
+      toast("ESTOQUE REPOSTO E CAIXA ATUALIZADO!");
+      await recarregarTudo(false);
+    } else {
+      toast("ERRO AO REPOR ESTOQUE: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+    }
   }
 </script>
 </body>
