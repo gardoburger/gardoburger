@@ -1,544 +1,478 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
+<!-- =========================================================================
+     MÓDULO 01: CABEÇALHO, ANALYTICS (GA4/GTM) & DESIGN SYSTEM (CSS)
+     ========================================================================= -->
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>MOTOR DE TRAÇÃO — GARDO BURGER</title>
+  <!-- [BLOCO 1.1] METADADOS & VIEWPORT -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>MOTOR DE TRAÇÃO — GARDO BURGER</title>
 
-<!-- GOOGLE ANALYTICS 4 (G-NNYPDQ2C7V) & GTM (GTM-NZ6L95PM) RESILIENTE -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=G-NNYPDQ2C7V"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){ window.dataLayer.push(arguments); }
-  gtag('js', new Date());
-  gtag('config', 'G-NNYPDQ2C7V', { send_page_view: false });
-  window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js', gtm_id: 'GTM-NZ6L95PM' });
+  <!-- [BLOCO 1.2] GOOGLE ANALYTICS 4 (G-NNYPDQ2C7V) & GTM (GTM-NZ6L95PM) -->
+  <!-- [SUB-BLOCO 1.2.1] Carregamento corrigido para gtag/js -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNYPDQ2C7V"></script>
+  <script>
+    /* [SUB-BLOCO 1.2.2] Inicialização do dataLayer e gtag */
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-NNYPDQ2C7V', { send_page_view: false });
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js', gtm_id: 'GTM-NZ6L95PM' });
 
-  function gardoTrack(eventName, params) {
-    try {
-      const payload = Object.assign({ gtm_container: 'GTM-NZ6L95PM' }, params || {});
-      if (typeof gtag === 'function') gtag('event', eventName, payload);
-      if (Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({ event: eventName }, payload));
-    } catch (e) {}
-  }
+    /* [SUB-BLOCO 1.2.3] Helpers de rastreamento do Motor */
+    function gardoTrack(eventName, params) {
+      try {
+        const payload = Object.assign({ gtm_container: 'GTM-NZ6L95PM' }, params || {});
+        if (typeof gtag === 'function') gtag('event', eventName, payload);
+        if (Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({ event: eventName }, payload));
+      } catch (e) {}
+    }
 
-  function gardoPageView(viewPath, viewTitle) {
-    gardoTrack('page_view', {
-      page_path: viewPath,
-      page_title: viewTitle,
-      page_location: window.location.href
-    });
-  }
-</script>
+    function gardoPageView(viewPath, viewTitle) {
+      gardoTrack('page_view', {
+        page_path: viewPath,
+        page_title: viewTitle,
+        page_location: window.location.href
+      });
+    }
+  </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@600;700;800;900&family=Orbitron:wght@700;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #000000;
-    --surface: #121215;
-    --surface-2: #1c1c21;
-    --border: #2a2a32;
-    --orange: #FF4F00;
-    --orange-hover: #FF6B00;
-    --orange-ring: rgba(255, 79, 0, 0.55);
-    --gold: #F5A623;
-    --green: #22c55e;
-    --red: #ef4444;
-    --blue: #38bdf8;
-    --text: #ffffff;
-    --muted: #d4d4de;
-    --font-title: 'Eurostile Extended', 'Eurostile', 'Michroma', sans-serif;
-    --font-f1: 'Roboto', sans-serif;
-    --font-body: 'Roboto', sans-serif;
-    --font-accent: 'Montserrat', 'Roboto', sans-serif;
-  }
+  <!-- [BLOCO 1.3] FONTES & PRECONNECT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@600;700;800;900&family=Orbitron:wght@700;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 100%; max-width: 100vw; height: 100%;
-    overflow: hidden; overscroll-behavior: none;
-    background: #000000; color: var(--text);
-    font-family: var(--font-body); font-size: 15.5px; line-height: 1.45;
-    -webkit-font-smoothing: antialiased;
-  }
+  <!-- [BLOCO 1.4] FOLHA DE ESTILOS (CSS) -->
+  <style>
+    /* [SUB-BLOCO 1.4.1] VARIÁVEIS DE COR, TIPOGRAFIA & RESET GLOBAL */
+    :root {
+      --bg: #000000;
+      --surface: #121215;
+      --surface-2: #1c1c21;
+      --border: #2a2a32;
+      --orange: #FF4F00;
+      --orange-hover: #FF6B00;
+      --orange-ring: rgba(255, 79, 0, 0.55);
+      --gold: #F5A623;
+      --green: #22c55e;
+      --red: #ef4444;
+      --blue: #38bdf8;
+      --text: #ffffff;
+      --muted: #d4d4de;
+      --font-title: 'Eurostile Extended', 'Eurostile', 'Michroma', sans-serif;
+      --font-f1: 'Roboto', sans-serif;
+      --font-body: 'Roboto', sans-serif;
+      --font-accent: 'Montserrat', 'Roboto', sans-serif;
+    }
 
-  img, svg, iframe { max-width: 100%; }
-  input, select, textarea, button, a { min-width: 0; max-width: 100%; }
+    /* [MICRO-BLOCO 1.4.1.1] Contenção de viewport e reset */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; max-width: 100vw; height: 100%;
+      overflow: hidden; overscroll-behavior: none;
+      background: #000000; color: var(--text);
+      font-family: var(--font-body); font-size: 15.5px; line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg, iframe { max-width: 100%; }
+    input, select, textarea, button, a { min-width: 0; max-width: 100%; }
 
-  a, button {
-    font-family: var(--font-body); font-weight: 900; text-decoration: none; cursor: pointer;
-    min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
-    text-align: center; white-space: normal; overflow-wrap: break-word; word-break: break-word;
-    line-height: 1.22; border-radius: 12px;
-    transition: transform 0.1s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, filter 0.14s ease;
-    user-select: none; -webkit-tap-highlight-color: transparent;
-  }
-  a:hover, button:hover:not(:disabled) { filter: brightness(1.08); }
-  a:active, button:active:not(:disabled) { transform: scale(0.97); }
-  button:disabled { cursor: not-allowed; opacity: 0.65; }
-  a:focus-visible, button:focus-visible, input:focus, textarea:focus, select:focus, .sel-card:focus-visible {
-    outline: none !important; border-color: var(--orange) !important; box-shadow: 0 0 0 2px var(--orange-ring) !important;
-  }
+    /* [MICRO-BLOCO 1.4.1.2] Padrão global de botões, links e estados */
+    a, button {
+      font-family: var(--font-body); font-weight: 900; text-decoration: none; cursor: pointer;
+      min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      text-align: center; white-space: normal; overflow-wrap: break-word; word-break: break-word;
+      line-height: 1.22; border-radius: 12px;
+      transition: transform 0.1s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, filter 0.14s ease;
+      user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    a:hover, button:hover:not(:disabled) { filter: brightness(1.08); }
+    a:active, button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { cursor: not-allowed; opacity: 0.65; }
+    a:focus-visible, button:focus-visible, input:focus, textarea:focus, select:focus, .sel-card:focus-visible {
+      outline: none !important; border-color: var(--orange) !important; box-shadow: 0 0 0 2px var(--orange-ring) !important;
+    }
+    .btn-tap { box-shadow: 0 0 0 2px var(--orange-ring) !important; }
+    .btn-busy { background: var(--gold) !important; color: #111111 !important; border-color: var(--gold) !important; }
+    .btn-ok { background: var(--green) !important; color: #052e16 !important; border-color: var(--green) !important; }
+    .btn-locked { background: #1c1c21 !important; color: #a1a1aa !important; border-color: #3f3f46 !important; }
 
-  .btn-tap { box-shadow: 0 0 0 2px var(--orange-ring) !important; }
-  .btn-busy { background: var(--gold) !important; color: #111111 !important; border-color: var(--gold) !important; }
-  .btn-ok { background: var(--green) !important; color: #052e16 !important; border-color: var(--green) !important; }
-  .btn-locked { background: #1c1c21 !important; color: #a1a1aa !important; border-color: #3f3f46 !important; }
+    /* [SUB-BLOCO 1.4.2] TOAST GLOBAL & SHELL CONGELADO */
+    .live-bar {
+      position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 9999;
+      width: min(92%, 640px); padding: 12px 16px; border-radius: 12px;
+      font-size: 14px; text-transform: uppercase; text-align: center;
+      display: none; font-weight: 900; box-shadow: 0 12px 32px rgba(0,0,0,0.9);
+    }
+    .live-bar.show { display: block; }
+    .live-bar.ok { background: #22c55e; color: #052e16; border: 2px solid #86efac; }
+    .live-bar.err { background: #ef4444; color: #fff; border: 2px solid #fca5a5; }
 
-  .live-bar {
-    position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 9999;
-    width: min(92%, 640px); padding: 12px 16px; border-radius: 12px;
-    font-size: 14px; text-transform: uppercase; text-align: center;
-    display: none; font-weight: 900; box-shadow: 0 12px 32px rgba(0,0,0,0.9);
-  }
-  .live-bar.show { display: block; }
-  .live-bar.ok { background: #22c55e; color: #052e16; border: 2px solid #86efac; }
-  .live-bar.err { background: #ef4444; color: #fff; border: 2px solid #fca5a5; }
+    #motor-shell {
+      position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%;
+      display: flex; flex-direction: column; overflow: hidden; background: #000000;
+    }
+    /* [MICRO-BLOCO 1.4.2.1] Barra superior do ecossistema ajustada para 4 módulos */
+    .frozen-eco-top {
+      flex-shrink: 0; width: 100%; background: #000000;
+      border-bottom: 1.5px solid var(--border); padding: 7px 12px; z-index: 60;
+    }
+    .eco-nav {
+      max-width: 1140px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    }
+    .eco-btn {
+      background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
+      padding: 7px 6px; font-size: 11px; text-transform: uppercase; min-height: 36px; border-radius: 9px; gap: 4px;
+    }
+    .eco-btn:hover { color: #ffffff; border-color: var(--orange); }
+    .eco-btn.accent { color: #ffffff; border-color: rgba(255, 79, 0, 0.55); background: #140d0a; }
+    @media (max-width: 520px) { .eco-btn { font-size: 9.8px; padding: 6px 4px; } }
 
-  /* SHELL CONGELADO — PADRÃO CARDÁPIO, SUPORTE & CENTRAL DE COMANDOS */
-  #motor-shell {
-    position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%;
-    display: flex; flex-direction: column; overflow: hidden; background: #000000;
-  }
-  .frozen-eco-top {
-    flex-shrink: 0; width: 100%; background: #000000;
-    border-bottom: 1.5px solid var(--border); padding: 7px 12px; z-index: 60;
-  }
-  .eco-nav {
-    max-width: 1140px; margin: 0 auto;
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-  }
-  .eco-btn {
-    background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
-    padding: 7px 8px; font-size: 11px; text-transform: uppercase; min-height: 36px; border-radius: 9px; gap: 5px;
-  }
-  .eco-btn:hover { color: #ffffff; border-color: var(--orange); }
-  .eco-btn.accent { color: #ffffff; border-color: rgba(255, 79, 0, 0.55); background: #140d0a; }
-  @media (max-width: 480px) { .eco-btn { font-size: 10.5px; padding: 6px 5px; } }
+    .motor-scroll-body {
+      flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden;
+      overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth; padding: 0 12px 96px; background: #000000;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; width: 100%; }
+    .motor-header-area { padding: 14px 0 6px; text-align: center; }
 
-  .motor-scroll-body {
-    flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden;
-    overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-    scroll-behavior: smooth; padding: 0 12px 96px; background: #000000;
-  }
-  .wrap { max-width: 1140px; margin: 0 auto; width: 100%; }
-  .motor-header-area { padding: 14px 0 6px; text-align: center; }
+    /* [SUB-BLOCO 1.4.3] SYNC PILL & ABAS STICKY DO MOTOR */
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+      background: #0c0c10; border: 1px solid var(--border); border-radius: 999px;
+      padding: 3px 10px; font-size: 10.5px; font-weight: 900; color: var(--muted); text-transform: uppercase;
+    }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 7px var(--green); flex-shrink: 0; }
+    .sync-pill.syncing .sync-dot { background: var(--gold); box-shadow: 0 0 7px var(--gold); }
+    .sync-pill.err .sync-dot { background: var(--red); box-shadow: 0 0 7px var(--red); }
 
-  .sync-pill {
-    display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
-    background: #0c0c10; border: 1px solid var(--border); border-radius: 999px;
-    padding: 3px 10px; font-size: 10.5px; font-weight: 900; color: var(--muted); text-transform: uppercase;
-  }
-  .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 7px var(--green); flex-shrink: 0; }
-  .sync-pill.syncing .sync-dot { background: var(--gold); box-shadow: 0 0 7px var(--gold); }
-  .sync-pill.err .sync-dot { background: var(--red); box-shadow: 0 0 7px var(--red); }
+    .sticky-motor-nav {
+      position: sticky; top: 0; z-index: 55; background: #000000;
+      margin: 0 -12px 14px; padding: 8px 12px 10px;
+      border-bottom: 2px solid var(--border); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.92);
+    }
+    .motor-nav { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
+    @media (max-width: 820px) {
+      .motor-nav { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 7px !important; }
+      .motor-nav::-webkit-scrollbar { display: none; }
+      .m-tab { flex: 0 0 auto !important; width: auto !important; min-width: max-content !important; padding: 0 14px !important; height: 40px !important; min-height: 40px !important; white-space: nowrap !important; }
+    }
+    .m-tab { background: var(--surface); color: var(--muted); border: 1.5px solid var(--border); padding: 10px; font-size: 12.5px; text-transform: uppercase; width: 100%; min-height: 40px; }
+    .m-tab.active { background: var(--orange); color: #ffffff; border-color: var(--orange); box-shadow: 0 4px 16px rgba(255, 79, 0, 0.35); }
+    .m-panel { display: none; }
+    .m-panel.active { display: block; }
 
-  .sticky-motor-nav {
-    position: sticky; top: 0; z-index: 55;
-    background: #000000;
-    margin: 0 -12px 14px; padding: 8px 12px 10px;
-    border-bottom: 2px solid var(--border);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.92);
-  }
-  .motor-nav {
-    max-width: 1140px; margin: 0 auto;
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%;
-  }
-  @media (max-width: 820px) {
-    .motor-nav { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 7px !important; }
-    .motor-nav::-webkit-scrollbar { display: none; }
-    .m-tab { flex: 0 0 auto !important; width: auto !important; min-width: max-content !important; padding: 0 14px !important; height: 40px !important; min-height: 40px !important; white-space: nowrap !important; }
-  }
-  .m-tab { background: var(--surface); color: var(--muted); border: 1.5px solid var(--border); padding: 10px; font-size: 12.5px; text-transform: uppercase; width: 100%; min-height: 40px; }
-  .m-tab.active { background: var(--orange); color: #ffffff; border-color: var(--orange); box-shadow: 0 4px 16px rgba(255, 79, 0, 0.35); }
-  .m-panel { display: none; }
-  .m-panel.active { display: block; }
+    /* [SUB-BLOCO 1.4.4] TÍTULOS, LOGIN, EXPORTAÇÃO & SEMÁFORO DE 20 DIAS */
+    .hero-title { font-family: var(--font-title); font-size: clamp(20px, 4.4vw, 34px); letter-spacing: 1.8px; text-transform: uppercase; text-align: center; line-height: 1.18; font-weight: 900; }
+    .hero-title span { color: var(--orange); }
+    .hero-sub { text-align: center; color: var(--muted); font-size: 14px; margin-top: 5px; font-weight: 500; }
+    .sec-title-outer { font-family: var(--font-title); font-size: clamp(15.5px, 2.9vw, 21px); letter-spacing: 1.2px; text-transform: uppercase; color: #ffffff; display: flex; align-items: center; justify-content: center; text-align: center; gap: 10px; margin: 24px 0 14px; font-weight: 900; }
+    .sec-title-outer::before, .sec-title-outer::after { content: ""; flex: 1; max-width: 36px; height: 2px; background: var(--orange); border-radius: 2px; }
 
-  .hero-title { font-family: var(--font-title); font-size: clamp(20px, 4.4vw, 34px); letter-spacing: 1.8px; text-transform: uppercase; text-align: center; line-height: 1.18; font-weight: 900; }
-  .hero-title span { color: var(--orange); }
-  .hero-sub { text-align: center; color: var(--muted); font-size: 14px; margin-top: 5px; font-weight: 500; }
+    .login-box { max-width: 440px; margin: 40px auto; background: var(--surface); border: 2px solid var(--orange); border-radius: 18px; padding: 26px 20px; display: flex; flex-direction: column; gap: 15px; text-align: center; }
+    .login-box p { color: var(--muted); font-size: 14px; font-weight: 400; }
+    .pass-wrap { position: relative; width: 100%; display: flex; align-items: center; }
+    .pass-wrap .input { padding-right: 46px; }
+    .pass-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 36px; min-width: 36px; height: 34px; min-height: 34px; background: transparent; border: none; color: var(--muted); font-size: 17px; padding: 0; border-radius: 8px; }
+    .pass-eye:hover { color: var(--orange); }
 
-  .sec-title-outer { font-family: var(--font-title); font-size: clamp(15.5px, 2.9vw, 21px); letter-spacing: 1.2px; text-transform: uppercase; color: #ffffff; display: flex; align-items: center; justify-content: center; text-align: center; gap: 10px; margin: 24px 0 14px; font-weight: 900; }
-  .sec-title-outer::before, .sec-title-outer::after { content: ""; flex: 1; max-width: 36px; height: 2px; background: var(--orange); border-radius: 2px; }
+    .xp-export-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; }
+    @media (max-width: 600px) { .xp-export-bar { grid-template-columns: 1fr; } }
+    .xp-exp-btn { background: #0a0a0e; color: #fff; border: 1.5px solid #2d2d38; padding: 9px 10px; border-radius: 10px; font-size: 11.5px; min-height: 40px; text-transform: uppercase; gap: 5px; }
+    .xp-exp-btn.pdf { border-color: rgba(239,68,68,0.65); color: #fca5a5; }
+    .xp-exp-btn.pdf:hover { background: #7f1d1d; color: #fff; }
+    .xp-exp-btn.xls { border-color: rgba(34,197,94,0.65); color: #86efac; }
+    .xp-exp-btn.xls:hover { background: #14532d; color: #fff; }
+    .xp-exp-btn.wpp { border-color: rgba(37,211,102,0.75); color: #4ade80; }
+    .xp-exp-btn.wpp:hover { background: #052e16; color: #fff; }
 
-  .login-box { max-width: 440px; margin: 40px auto; background: var(--surface); border: 2px solid var(--orange); border-radius: 18px; padding: 26px 20px; display: flex; flex-direction: column; gap: 15px; text-align: center; }
-  .login-box p { color: var(--muted); font-size: 14px; font-weight: 400; }
+    .semaforo-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; width: 100%; }
+    .semaforo-box.st-red { border-color: var(--red); background: #170a0b; }
+    .semaforo-box.st-yellow { border-color: var(--gold); background: #1a1408; }
+    .semaforo-box.st-green { border-color: var(--green); background: #08170e; }
+    .semaforo-left { display: flex; align-items: center; gap: 14px; flex: 1 1 300px; min-width: 0; }
+    .semaforo-lights { background: #08080a; border: 1.5px solid var(--border); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; flex-shrink: 0; }
+    .s-dot { width: 14px; height: 14px; border-radius: 50%; background: #27272a; transition: all 0.25s ease; }
+    .s-dot.on-red { background: var(--red); box-shadow: 0 0 12px var(--red); }
+    .s-dot.on-yellow { background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+    .s-dot.on-green { background: var(--green); box-shadow: 0 0 12px var(--green); }
+    .semaforo-title { font-size: 15.5px; text-transform: uppercase; font-weight: 900; letter-spacing: 0.4px; }
+    .st-red .semaforo-title { color: #f87171; } .st-yellow .semaforo-title { color: #fbbf24; } .st-green .semaforo-title { color: #4ade80; }
+    .semaforo-desc { font-size: 13.5px; color: var(--muted); margin-top: 3px; font-weight: 400; }
+    .semaforo-date-pill { background: #08080a; border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px; text-align: center; min-width: 170px; flex-shrink: 0; }
+    .semaforo-date-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .semaforo-date-val { font-family: var(--font-body); font-weight: 900; font-size: 18px; color: #ffffff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    @media (max-width: 680px) { .semaforo-box { flex-direction: column; text-align: center; } .semaforo-left { flex-direction: column; flex: 1 1 100%; } .semaforo-lights { flex-direction: row; } .semaforo-date-pill { width: 100%; } }
 
-  .pass-wrap { position: relative; width: 100%; display: flex; align-items: center; }
-  .pass-wrap .input { padding-right: 46px; }
-  .pass-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 36px; min-width: 36px; height: 34px; min-height: 34px; background: transparent; border: none; color: var(--muted); font-size: 17px; padding: 0; border-radius: 8px; }
-  .pass-eye:hover { color: var(--orange); }
+    /* [SUB-BLOCO 1.4.5] CARDS, FORMULÁRIOS, CHIPS, RANKING & MODAL */
+    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 18px 15px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; width: 100%; }
+    .card-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding-bottom: 11px; border-bottom: 1px solid var(--border); }
+    .card-head h3 { font-family: var(--font-body); font-size: 17px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
+    .badge-pill { font-family: var(--font-body); font-size: 11px; font-weight: 900; background: #08080a; border: 1px solid var(--orange); color: var(--orange); padding: 3px 12px; border-radius: 999px; text-transform: uppercase; }
 
-  .xp-export-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; }
-  @media (max-width: 600px) { .xp-export-bar { grid-template-columns: 1fr; } }
-  .xp-exp-btn { background: #0a0a0e; color: #fff; border: 1.5px solid #2d2d38; padding: 9px 10px; border-radius: 10px; font-size: 11.5px; min-height: 40px; text-transform: uppercase; gap: 5px; }
-  .xp-exp-btn.pdf { border-color: rgba(239,68,68,0.65); color: #fca5a5; }
-  .xp-exp-btn.pdf:hover { background: #7f1d1d; color: #fff; }
-  .xp-exp-btn.xls { border-color: rgba(34,197,94,0.65); color: #86efac; }
-  .xp-exp-btn.xls:hover { background: #14532d; color: #fff; }
-  .xp-exp-btn.wpp { border-color: rgba(37,211,102,0.75); color: #4ade80; }
-  .xp-exp-btn.wpp:hover { background: #052e16; color: #fff; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
-  .semaforo-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; width: 100%; }
-  .semaforo-box.st-red { border-color: var(--red); background: #170a0b; }
-  .semaforo-box.st-yellow { border-color: var(--gold); background: #1a1408; }
-  .semaforo-box.st-green { border-color: var(--green); background: #08170e; }
-  .semaforo-left { display: flex; align-items: center; gap: 14px; flex: 1 1 300px; min-width: 0; }
-  .semaforo-lights { background: #08080a; border: 1.5px solid var(--border); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; flex-shrink: 0; }
-  .s-dot { width: 14px; height: 14px; border-radius: 50%; background: #27272a; transition: all 0.25s ease; }
-  .s-dot.on-red { background: var(--red); box-shadow: 0 0 12px var(--red); }
-  .s-dot.on-yellow { background: var(--gold); box-shadow: 0 0 12px var(--gold); }
-  .s-dot.on-green { background: var(--green); box-shadow: 0 0 12px var(--green); }
-  .semaforo-title { font-size: 15.5px; text-transform: uppercase; font-weight: 900; letter-spacing: 0.4px; }
-  .st-red .semaforo-title { color: #f87171; } .st-yellow .semaforo-title { color: #fbbf24; } .st-green .semaforo-title { color: #4ade80; }
-  .semaforo-desc { font-size: 13.5px; color: var(--muted); margin-top: 3px; font-weight: 400; }
-  .semaforo-date-pill { background: #08080a; border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px; text-align: center; min-width: 170px; flex-shrink: 0; }
-  .semaforo-date-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-  .semaforo-date-val { font-family: var(--font-body); font-weight: 900; font-size: 18px; color: #ffffff; margin-top: 2px; font-variant-numeric: tabular-nums; }
-  @media (max-width: 680px) { .semaforo-box { flex-direction: column; text-align: center; } .semaforo-left { flex-direction: column; flex: 1 1 100%; } .semaforo-lights { flex-direction: row; } .semaforo-date-pill { width: 100%; } }
+    .field { display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; }
+    .field label { font-size: 12px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .input, textarea, select { width: 100%; min-width: 0; max-width: 100%; background: #08080a; border: 1.5px solid var(--border); color: #ffffff; padding: 11px 13px; border-radius: 12px; font-family: var(--font-body); font-size: 15px; font-weight: 600; min-height: 44px; }
+    textarea { resize: vertical; min-height: 112px; line-height: 1.45; }
 
-  .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 18px 15px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; width: 100%; }
-  .card-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding-bottom: 11px; border-bottom: 1px solid var(--border); }
-  .card-head h3 { font-family: var(--font-body); font-size: 17px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
-  .badge-pill { font-family: var(--font-body); font-size: 11px; font-weight: 900; background: #08080a; border: 1px solid var(--orange); color: var(--orange); padding: 3px 12px; border-radius: 999px; text-transform: uppercase; }
+    .btn-orange { background: var(--orange); color: #ffffff; border: 1.5px solid var(--orange); padding: 12px 16px; font-size: 13.5px; text-transform: uppercase; width: 100%; gap: 8px; }
+    .btn-sec { background: var(--surface-2); color: #ffffff; border: 1.5px solid var(--border); padding: 11px 14px; font-size: 13px; text-transform: uppercase; width: 100%; gap: 8px; }
+    .btn-sec:hover { border-color: var(--orange); }
+    .btn-whats { background: #25D366; color: #052e16; border: 1.5px solid #25D366; padding: 13px 16px; font-size: 14px; text-transform: uppercase; width: 100%; gap: 8px; }
 
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
-  @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .period-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
+    @media (max-width: 720px) { .period-row { grid-template-columns: repeat(2, 1fr); } }
+    .period-btn { background: #08080a; color: var(--muted); border: 1.5px solid var(--border); padding: 10px; font-size: 12px; text-transform: uppercase; width: 100%; }
+    .period-btn.selected { color: #ffffff; border-color: var(--orange); background: #1a0f0a; box-shadow: 0 0 0 1px var(--orange-ring); }
 
-  .field { display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; }
-  .field label { font-size: 12px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-  .input, textarea, select { width: 100%; min-width: 0; max-width: 100%; background: #08080a; border: 1.5px solid var(--border); color: #ffffff; padding: 11px 13px; border-radius: 12px; font-family: var(--font-body); font-size: 15px; font-weight: 600; min-height: 44px; }
-  textarea { resize: vertical; min-height: 112px; line-height: 1.45; }
+    .combo-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; width: 100%; }
+    .combo-chip { background: #08080a; color: var(--muted); border: 1.5px solid var(--border); padding: 9px 13px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; gap: 7px; min-height: 42px; }
+    .combo-chip.selected { color: #ffffff; border-color: var(--orange); background: #180d08; box-shadow: 0 0 0 1px var(--orange-ring); }
 
-  .btn-orange { background: var(--orange); color: #ffffff; border: 1.5px solid var(--orange); padding: 12px 16px; font-size: 13.5px; text-transform: uppercase; width: 100%; gap: 8px; }
-  .btn-sec { background: var(--surface-2); color: #ffffff; border: 1.5px solid var(--border); padding: 11px 14px; font-size: 13px; text-transform: uppercase; width: 100%; gap: 8px; }
-  .btn-sec:hover { border-color: var(--orange); }
-  .btn-whats { background: #25D366; color: #052e16; border: 1.5px solid #25D366; padding: 13px 16px; font-size: 14px; text-transform: uppercase; width: 100%; gap: 8px; }
+    .rank-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding-right: 2px; width: 100%; }
+    .rank-row { background: #08080a; border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .rank-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .rank-pos { font-family: var(--font-body); font-weight: 900; font-size: 14px; color: var(--orange); min-width: 30px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .rank-kw { font-size: 14px; color: #ffffff; font-weight: 700; overflow-wrap: break-word; }
+    .rank-tag { font-size: 11px; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; font-weight: 900; flex-shrink: 0; }
+    .rank-tag.max { background: rgba(255, 79, 0, 0.2); color: #ff8c52; border: 1px solid var(--orange); }
+    .rank-tag.high { background: rgba(245, 166, 35, 0.18); color: #fbbf24; border: 1px solid var(--gold); }
+    .rank-tag.med { background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid var(--green); }
 
-  .period-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
-  @media (max-width: 720px) { .period-row { grid-template-columns: repeat(2, 1fr); } }
-  .period-btn { background: #08080a; color: var(--muted); border: 1.5px solid var(--border); padding: 10px; font-size: 12px; text-transform: uppercase; width: 100%; }
-  .period-btn.selected { color: #ffffff; border-color: var(--orange); background: #1a0f0a; box-shadow: 0 0 0 1px var(--orange-ring); }
+    .sel-card { background: #08080a; border: 1.5px solid var(--border); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; cursor: pointer; width: 100%; }
+    .sel-card.selected { border-color: var(--orange); background: #160e0a; box-shadow: 0 0 0 2px var(--orange-ring); }
+    .sel-card h4 { font-size: 15px; text-transform: uppercase; color: var(--orange); font-weight: 900; }
+    .sel-card p { font-size: 13.5px; color: var(--muted); font-weight: 400; }
 
-  .combo-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; width: 100%; }
-  .combo-chip { background: #08080a; color: var(--muted); border: 1.5px solid var(--border); padding: 9px 13px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; gap: 7px; min-height: 42px; }
-  .combo-chip.selected { color: #ffffff; border-color: var(--orange); background: #180d08; box-shadow: 0 0 0 1px var(--orange-ring); }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+    @media (max-width: 680px) { .kpi-row { grid-template-columns: 1fr; } }
+    .kpi-box { background: #08080a; border: 1.5px solid var(--border); border-bottom: 3px solid var(--orange); border-radius: 14px; padding: 14px; text-align: center; }
+    .kpi-val { font-family: var(--font-body); font-size: 24px; font-weight: 900; color: var(--orange); font-variant-numeric: tabular-nums; }
+    .kpi-lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; margin-top: 4px; font-weight: 700; }
 
-  .rank-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding-right: 2px; width: 100%; }
-  .rank-row { background: #08080a; border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .rank-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-  .rank-pos { font-family: var(--font-body); font-weight: 900; font-size: 14px; color: var(--orange); min-width: 30px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
-  .rank-kw { font-size: 14px; color: #ffffff; font-weight: 700; overflow-wrap: break-word; }
-  .rank-tag { font-size: 11px; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; font-weight: 900; flex-shrink: 0; }
-  .rank-tag.max { background: rgba(255, 79, 0, 0.2); color: #ff8c52; border: 1px solid var(--orange); }
-  .rank-tag.high { background: rgba(245, 166, 35, 0.18); color: #fbbf24; border: 1px solid var(--gold); }
-  .rank-tag.med { background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid var(--green); }
-
-  .sel-card { background: #08080a; border: 1.5px solid var(--border); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; cursor: pointer; width: 100%; }
-  .sel-card.selected { border-color: var(--orange); background: #160e0a; box-shadow: 0 0 0 2px var(--orange-ring); }
-  .sel-card h4 { font-size: 15px; text-transform: uppercase; color: var(--orange); font-weight: 900; }
-  .sel-card p { font-size: 13.5px; color: var(--muted); font-weight: 400; }
-
-  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
-  @media (max-width: 680px) { .kpi-row { grid-template-columns: 1fr; } }
-  .kpi-box { background: #08080a; border: 1.5px solid var(--border); border-bottom: 3px solid var(--orange); border-radius: 14px; padding: 14px; text-align: center; }
-  .kpi-val { font-family: var(--font-body); font-size: 24px; font-weight: 900; color: var(--orange); font-variant-numeric: tabular-nums; }
-  .kpi-lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; margin-top: 4px; font-weight: 700; }
-
-  .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9000; display: none; justify-content: center; align-items: center; padding: 14px 12px; overflow-y: auto; }
-  .modal-bg.open { display: flex; }
-  .modal-box { position: relative; width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; padding: 18px 15px; display: flex; flex-direction: column; gap: 11px; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
-  .modal-x { position: absolute; top: 9px; right: 9px; z-index: 15; width: 34px; min-width: 34px; height: 34px; min-height: 34px; border-radius: 50%; padding: 0; background: rgba(12, 12, 14, 0.88); border: 1.5px solid var(--orange); color: #ffffff; font-size: 16px; }
-  .comanda-pre { width: 100%; background: #050506; color: #f4f4f5; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; font-family: 'Roboto Mono', monospace, sans-serif; font-size: 12px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; max-height: 280px; overflow-y: auto; }
-</style>
+    .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9000; display: none; justify-content: center; align-items: center; padding: 14px 12px; overflow-y: auto; }
+    .modal-bg.open { display: flex; }
+    .modal-box { position: relative; width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; padding: 18px 15px; display: flex; flex-direction: column; gap: 11px; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
+    .modal-x { position: absolute; top: 9px; right: 9px; z-index: 15; width: 34px; min-width: 34px; height: 34px; min-height: 34px; border-radius: 50%; padding: 0; background: rgba(12, 12, 14, 0.88); border: 1.5px solid var(--orange); color: #ffffff; font-size: 16px; }
+    .comanda-pre { width: 100%; background: #050506; color: #f4f4f5; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; font-family: 'Roboto Mono', monospace, sans-serif; font-size: 12px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; max-height: 280px; overflow-y: auto; }
+  </style>
 </head>
+<!-- =========================================================================
+     MÓDULO 02: CORPO DO MOTOR DE TRAÇÃO (4 ENGRENAGENS & MODAL WHATSAPP)
+     ========================================================================= -->
 <body>
+  <!-- [BLOCO 2.1] TOAST GLOBAL & SHELL PRINCIPAL -->
+  <div id="live-bar" class="live-bar"></div>
 
-<div id="live-bar" class="live-bar"></div>
+  <div id="motor-shell">
+    <!-- [SUB-BLOCO 2.1.1] Barra superior do ecossistema (4 módulos) -->
+    <header class="frozen-eco-top">
+      <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
+        <a class="eco-btn" href="./">← VOLTAR AO CARDÁPIO</a>
+        <a class="eco-btn" href="./suporte.html">🛠️ SUPORTE</a>
+        <span class="eco-btn accent" aria-current="page">🚀 MOTOR</span>
+        <a class="eco-btn" href="./paddock.html">🏆 PADDOCK</a>
+      </nav>
+    </header>
 
-<div id="motor-shell">
-  <!-- BARRA SUPERIOR DO ECOSSISTEMA CONGELADA -->
-  <header class="frozen-eco-top">
-    <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
-      <a class="eco-btn" href="./">← CARDÁPIO</a>
-      <a class="eco-btn" href="./suporte.html">🛠️ SUPORTE</a>
-      <span class="eco-btn accent" aria-current="page">🚀 MOTOR</span>
-    </nav>
-  </header>
-
-  <!-- CORPO ROLÁVEL INDEPENDENTE -->
-  <main class="motor-scroll-body" id="motor-scroll-body">
-    <div class="wrap">
-      <!-- LOGIN ADMINISTRATIVO -->
-      <div id="login-screen" class="login-box">
-        <h1 class="hero-title" style="font-size:22px;">MOTOR DE <span>TRAÇÃO</span></h1>
-        <p>Painel exclusivo de crescimento, SEO dinâmico e recorrência da <strong>GARDO BURGER</strong> — acesso restrito ao <strong>Senhor Alan</strong>.</p>
-        <div class="field" style="text-align:left;">
-          <label>Senha de Administrador</label>
-          <div class="pass-wrap">
-            <input type="password" id="pin-input" class="input" autocomplete="current-password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') doLogin()">
-            <button type="button" class="pass-eye" aria-label="Mostrar ou ocultar senha" onclick="togglePassEye('pin-input', this)">👁️</button>
+    <!-- [SUB-BLOCO 2.1.2] Área rolável do cockpit -->
+    <main class="motor-scroll-body" id="motor-scroll-body">
+      <div class="wrap">
+        <!-- [MICRO-BLOCO 2.1.2.1] Tela de login administrativo -->
+        <div id="login-screen" class="login-box">
+          <h1 class="hero-title" style="font-size:22px;">MOTOR DE <span>TRAÇÃO</span></h1>
+          <p>Painel exclusivo de crescimento, SEO dinâmico e recorrência da <strong>GARDO BURGER</strong> — acesso restrito ao <strong>Senhor Alan</strong>.</p>
+          <div class="field" style="text-align:left;">
+            <label>Senha de Administrador</label>
+            <div class="pass-wrap">
+              <input type="password" id="pin-input" class="input" autocomplete="current-password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') doLogin()">
+              <button type="button" class="pass-eye" aria-label="Mostrar ou ocultar senha" onclick="togglePassEye('pin-input', this)">👁️</button>
+            </div>
           </div>
+          <button type="button" id="btn-login" class="btn-orange" onclick="doLogin()">🔓 ACIONAR MOTOR DE TRAÇÃO</button>
         </div>
-        <button type="button" id="btn-login" class="btn-orange" onclick="doLogin()">🔓 ACIONAR MOTOR DE TRAÇÃO</button>
+
+        <!-- [MICRO-BLOCO 2.1.2.2] Conteúdo autenticado do motor -->
+        <div id="motor-app" style="display:none;">
+          <div class="motor-header-area">
+            <h1 class="hero-title">MOTOR DE <span>TRAÇÃO</span> GARDO</h1>
+            <p class="hero-sub">Central de SEO Dinâmico (Base Fixa + Complemento Rotativo), Avaliações 5★, Reativação e Tração Viral</p>
+            <div class="sync-pill" id="sync-pill"><span class="sync-dot"></span><span id="sync-label">SYNC AO VIVO</span></div>
+          </div>
+
+          <div class="sticky-motor-nav">
+            <nav class="motor-nav" aria-label="Engrenagens do Motor">
+              <button type="button" class="m-tab active" data-tab="seo" onclick="openTab('seo', this)">🚀 1. SEO & PALAVRAS</button>
+              <button type="button" class="m-tab" data-tab="google" onclick="openTab('google', this)">⭐ 2. MÁQUINA 5★</button>
+              <button type="button" class="m-tab" data-tab="reativar" onclick="openTab('reativar', this)">🔥 3. REATIVAÇÃO</button>
+              <button type="button" class="m-tab" data-tab="viral" onclick="openTab('viral', this)">🏁 4. INDIQUE & GANHE</button>
+            </nav>
+          </div>
+
+          <div class="xp-export-bar" aria-label="Exportar relatório do Motor de Tração">
+            <button type="button" class="xp-exp-btn pdf" onclick="exportarMotorPDF()">📕 EXPORTAR PDF</button>
+            <button type="button" class="xp-exp-btn xls" onclick="exportarMotorXLS()">📗 EXPORTAR XLS</button>
+            <button type="button" class="xp-exp-btn wpp" onclick="abrirModalExportWhats()">💬 ENVIAR WHATSAPP</button>
+          </div>
+
+          <!-- [BLOCO 2.2] MÓDULO 1 — SEO & PALAVRAS-CHAVE -->
+          <section id="tab-seo" class="m-panel active">
+            <h2 class="sec-title-outer">RADAR DE BUSCAS & COMBINADOR SEO</h2>
+            <div class="semaforo-box st-red" id="semaforo-box">
+              <div class="semaforo-left">
+                <div class="semaforo-lights" aria-label="Semáforo de ciclo SEO">
+                  <span class="s-dot on-red" id="dot-red"></span><span class="s-dot" id="dot-yellow"></span><span class="s-dot" id="dot-green"></span>
+                </div>
+                <div>
+                  <div class="semaforo-title" id="sem-title">🔴 CICLO EM CONSOLIDAÇÃO — ENVIO TRAVADO</div>
+                  <div class="semaforo-desc" id="sem-desc">Trava de 20 dias ativa para proteger sua base fixa no Google. Pesquisas e testes continuam liberados.</div>
+                </div>
+              </div>
+              <div class="semaforo-date-pill"><div class="semaforo-date-lbl" id="sem-date-lbl">LIBERAÇÃO EM</div><div class="semaforo-date-val" id="sem-date-val">03/01/2027</div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3>🔍 1. PESQUISAR TENDÊNCIAS POR PERÍODO (GOIÂNIA / GO)</h3><span class="badge-pill">GOOGLE TRENDS LIVE</span></div>
+              <p style="color:var(--muted); font-size:14px; text-align:center;">Pesquise no Google Trends e envie até <strong>3 termos novos</strong> direto para a Caixa A. Sua base fixa no <code>/cardapio</code> nunca é apagada — o Motor atualiza apenas o complemento rotativo:</p>
+              <div class="period-row" id="period-row">
+                <button type="button" class="period-btn selected" data-p="now 1-d" onclick="selectPeriod(this)">📅 HOJE (24H)</button>
+                <button type="button" class="period-btn" data-p="now 7-d" onclick="selectPeriod(this)">📆 SEMANA (7D)</button>
+                <button type="button" class="period-btn" data-p="today 1-m" onclick="selectPeriod(this)">🗓️ QUINZENA / MÊS</button>
+                <button type="button" class="period-btn" data-p="today 3-m" onclick="selectPeriod(this)">📊 TRIMESTRE (90D)</button>
+              </div>
+              <div class="field"><label>Termos de Pesquisa (separe por vírgula — até 3 termos para enviar à Caixa A)</label><input type="text" id="trend-query" class="input" value="hamburguer artesanal, delivery hamburguer, hamburgueria"></div>
+              <div class="grid-3">
+                <button type="button" class="btn-orange" onclick="openGoogleTrends()">📈 ABRIR GOOGLE TRENDS (GO)</button>
+                <button type="button" class="btn-sec" onclick="openGoogleLive()">🔎 VER BUSCAS GOIÂNIA</button>
+                <button type="button" class="btn-sec" style="border-color:var(--orange);" onclick="enviarTermosParaCaixaA()">⬇️ ENVIAR P/ CAIXA A (MÁX. 3)</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3>⚙️ 2. MATRIZ EDITÁVEL & GERADOR DE COMPLEMENTO SEO</h3><span class="badge-pill">BASE FIXA BLINDADA</span></div>
+              <div class="grid-3">
+                <div class="field"><label>A) Produtos & Termos (Rotação 30%)</label><textarea id="seo-produtos"></textarea></div>
+                <div class="field"><label>B) Diferenciais GARDO (Fixo 70%)</label><textarea id="seo-diferenciais"></textarea></div>
+                <div class="field"><label>C) Bairros & Setores (Fixo 70%)</label><textarea id="seo-bairros"></textarea></div>
+              </div>
+              <div class="grid-3" style="align-items:end;">
+                <div class="field"><label>Limite do Complemento</label><select id="seo-limit"><option value="18">18 combinações (Conservador)</option><option value="22" selected>22 combinações (Ideal Google)</option><option value="25">25 combinações (Máximo seguro)</option></select></div>
+                <button type="button" id="btn-save-matriz" class="btn-sec" onclick="salvarMatrizABC()">💾 SALVAR MATRIZ (A, B e C)</button>
+                <button type="button" class="btn-orange" onclick="gerarCombinacoesSEO()">⚡ GERAR COMBINAÇÕES</button>
+              </div>
+              <div id="combo-area" style="display:none; flex-direction:column; gap:14px; padding-top:14px; border-top:1px solid var(--border);">
+                <div class="kpi-row">
+                  <div class="kpi-box"><div class="kpi-val" id="kpi-geradas">0</div><div class="kpi-lbl">Combinações Geradas</div></div>
+                  <div class="kpi-box"><div class="kpi-val" id="kpi-ativas">0</div><div class="kpi-lbl">Selecionadas p/ Complemento</div></div>
+                  <div class="kpi-box"><div class="kpi-val" style="color:var(--green);">BLINDADO</div><div class="kpi-lbl">Base Fixa Preservada</div></div>
+                </div>
+                <p style="font-size:14px; color:var(--muted); text-align:center;">Toque em qualquer combinação abaixo para ativar ou desativar:</p>
+                <div class="combo-grid" id="combo-chips"></div>
+                <div class="grid-2" style="margin-top:6px;">
+                  <button type="button" id="btn-sync-seo" class="btn-orange" onclick="sincronizarSEOSite()">🚀 SUBIR COMPLEMENTO PARA O SITE</button>
+                  <button type="button" class="btn-sec" onclick="copiarMetaSEO()">📋 COPIAR META KEYWORDS</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="border-left:5px solid var(--orange);">
+              <div class="card-head">
+                <h3>🏆 3. COMPLEMENTO ATIVO NO SITE (RANKING POR PESO)</h3>
+                <p id="active-seo-meta" style="font-size:13.5px; color:var(--muted);">Carregando termos publicados no /cardapio...</p>
+                <button type="button" id="btn-refresh-rank" class="btn-sec" style="max-width:340px; margin-top:4px;" onclick="atualizarRankingAtivo()">🔄 ATUALIZAR RANKING ATIVO</button>
+              </div>
+              <div class="rank-list" id="active-rank-list"></div>
+            </div>
+          </section>
+
+          <!-- [BLOCO 2.3] MÓDULO 2 — MÁQUINA 5★ GOOGLE -->
+          <section id="tab-google" class="m-panel">
+            <h2 class="sec-title-outer">MÁQUINA DE AVALIAÇÕES 5★ NO GOOGLE</h2>
+            <div class="card">
+              <div class="card-head"><h3>⭐ DISPARO PÓS-ENTREGA (IMPULSIONA O MAPA DO GOOGLE)</h3><span class="badge-pill">SEO LOCAL GOIÂNIA</span></div>
+              <div class="grid-2">
+                <div class="field"><label>Nome do Cliente</label><input type="text" id="g-cli-nome" class="input" placeholder="Ex: Carlos"></div>
+                <div class="field"><label>WhatsApp do Cliente (com DDD)</label><input type="tel" id="g-cli-tel" class="input" maxlength="15" placeholder="Ex: (62) 99999-8888" oninput="formatWhatsInputEl(this)" onpaste="setTimeout(()=>formatWhatsInputEl(this),0)"></div>
+              </div>
+              <div class="field"><label>Mensagem Editável (use {NOME} e {LINK})</label><textarea id="g-msg-tpl"></textarea></div>
+              <div class="field"><label>Link Oficial de Avaliações Google</label><input type="text" id="g-link-rev" class="input"></div>
+              <div class="grid-2">
+                <button type="button" class="btn-whats" onclick="dispararAvaliacao()">💬 ENVIAR PEDIDO DE AVALIAÇÃO NO WHATSAPP</button>
+                <button type="button" id="btn-save-m2" class="btn-sec" onclick="salvarMotorCompleto(this)">💾 SALVAR MODELO</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- [BLOCO 2.4] MÓDULO 3 — REATIVAÇÃO WHATSAPP -->
+          <section id="tab-reativar" class="m-panel">
+            <h2 class="sec-title-outer">RADAR DE REATIVAÇÃO & RECORRÊNCIA</h2>
+            <div class="card">
+              <div class="card-head"><h3>🔥 SELECIONE A CAMPANHA (TOQUE NO CARD)</h3><span class="badge-pill">RECOMPRA RÁPIDA</span></div>
+              <div class="grid-3">
+                <div class="sel-card selected" tabindex="0" onclick="selectReat(0, this)"><h4>01 / INATIVO 15 DIAS</h4><p>Resgata clientes que compraram há 2 semanas com gatilho de saudade.</p></div>
+                <div class="sel-card" tabindex="0" onclick="selectReat(1, this)"><h4>02 / PADDOCK EXPIRANDO</h4><p>Avisa que os pontos de fidelidade vão vencer em breve (urgência real).</p></div>
+                <div class="sel-card" tabindex="0" onclick="selectReat(2, this)"><h4>03 / CHUVA OU QUARTA-FEIRA</h4><p>Disparo estratégico para dias de movimento mais leve ou chuva em Goiânia.</p></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Nome do Cliente</label><input type="text" id="r-cli-nome" class="input" placeholder="Ex: Mariana"></div>
+                <div class="field"><label>WhatsApp do Cliente (com DDD)</label><input type="tel" id="r-cli-tel" class="input" maxlength="15" placeholder="Ex: (62) 99999-8888" oninput="formatWhatsInputEl(this)" onpaste="setTimeout(()=>formatWhatsInputEl(this),0)"></div>
+              </div>
+              <div class="field"><label>Texto da Campanha Selecionada (Editável — use {NOME})</label><textarea id="r-msg-tpl" oninput="updateCurrentReatTpl()"></textarea></div>
+              <div class="grid-2">
+                <button type="button" class="btn-whats" onclick="dispararReativacao()">💬 DISPARAR REATIVAÇÃO NO WHATSAPP</button>
+                <button type="button" id="btn-save-m3" class="btn-sec" onclick="salvarMotorCompleto(this)">💾 SALVAR CAMPANHAS</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- [BLOCO 2.5] MÓDULO 4 — INDIQUE & GANHE -->
+          <section id="tab-viral" class="m-panel">
+            <h2 class="sec-title-outer">TRAÇÃO VIRAL • INDIQUE & GANHE</h2>
+            <div class="card">
+              <div class="card-head"><h3>🏁 GERADOR DE CONVITE PESSOAL DO CLIENTE</h3><span class="badge-pill">CRESCIMENTO ORGÂNICO</span></div>
+              <div class="grid-2">
+                <div class="field"><label>Nome do Cliente Indicador</label><input type="text" id="v-cli-nome" class="input" placeholder="Ex: Lucas" oninput="atualizarPreviewViral()"></div>
+                <div class="field"><label>WhatsApp do Cliente (com DDD)</label><input type="tel" id="v-cli-tel" class="input" maxlength="15" placeholder="Ex: (62) 99999-8888" oninput="formatWhatsInputEl(this)" onpaste="setTimeout(()=>formatWhatsInputEl(this),0)"></div>
+              </div>
+              <div class="field"><label>Mensagem do Convite (Editável — use {NOME} e {CODIGO})</label><textarea id="v-msg-tpl" oninput="atualizarPreviewViral()"></textarea></div>
+              <div class="kpi-box" style="border-color:var(--orange);"><div style="font-size:12px; color:var(--orange); text-transform:uppercase; font-weight:900;">CÓDIGO GERADO AUTOMATICAMENTE:</div><div id="v-code-preview" style="font-family:var(--font-f1); font-size:22px; color:#fff; margin-top:4px;">GARDO-VIP</div></div>
+              <div class="grid-2">
+                <button type="button" class="btn-whats" onclick="dispararViral()">💬 ENVIAR CÓDIGO DE INDICAÇÃO NO WHATSAPP</button>
+                <button type="button" id="btn-save-m4" class="btn-sec" onclick="salvarMotorCompleto(this)">💾 SALVAR MODELO VIRAL</button>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
-
-      <!-- COCKPIT PRINCIPAL DO MOTOR -->
-      <div id="motor-app" style="display:none;">
-        <div class="motor-header-area">
-          <h1 class="hero-title">MOTOR DE <span>TRAÇÃO</span> GARDO</h1>
-          <p class="hero-sub">Central de SEO Dinâmico (Base Fixa + Complemento Rotativo), Avaliações 5★, Reativação e Tração Viral</p>
-          <div class="sync-pill" id="sync-pill"><span class="sync-dot"></span><span id="sync-label">SYNC AO VIVO</span></div>
-        </div>
-
-        <!-- NAVEGAÇÃO CONGELADA EM TOP:0 -->
-        <div class="sticky-motor-nav">
-          <nav class="motor-nav" aria-label="Engrenagens do Motor">
-            <button type="button" class="m-tab active" data-tab="seo" onclick="openTab('seo', this)">🚀 1. SEO & PALAVRAS</button>
-            <button type="button" class="m-tab" data-tab="google" onclick="openTab('google', this)">⭐ 2. MÁQUINA 5★</button>
-            <button type="button" class="m-tab" data-tab="reativar" onclick="openTab('reativar', this)">🔥 3. REATIVAÇÃO</button>
-            <button type="button" class="m-tab" data-tab="viral" onclick="openTab('viral', this)">🏁 4. INDIQUE & GANHE</button>
-          </nav>
-        </div>
-
-        <!-- BARRA PADRÃO DE EXPORTAÇÃO (PDF / XLS / WHATSAPP) -->
-        <div class="xp-export-bar" aria-label="Exportar relatório do Motor de Tração">
-          <button type="button" class="xp-exp-btn pdf" onclick="exportarMotorPDF()">📕 EXPORTAR PDF</button>
-          <button type="button" class="xp-exp-btn xls" onclick="exportarMotorXLS()">📗 EXPORTAR XLS</button>
-          <button type="button" class="xp-exp-btn wpp" onclick="abrirModalExportWhats()">💬 ENVIAR WHATSAPP</button>
-        </div>
-
-        <!-- ================= MÓDULO 1: SEO & PALAVRAS-CHAVE ================= -->
-        <section id="tab-seo" class="m-panel active">
-          <h2 class="sec-title-outer">RADAR DE BUSCAS & COMBINADOR SEO</h2>
-
-          <!-- SEMÁFORO DE CICLO (TRAVA DE 20 DIAS) -->
-          <div class="semaforo-box st-red" id="semaforo-box">
-            <div class="semaforo-left">
-              <div class="semaforo-lights" aria-label="Semáforo de ciclo SEO">
-                <span class="s-dot on-red" id="dot-red"></span>
-                <span class="s-dot" id="dot-yellow"></span>
-                <span class="s-dot" id="dot-green"></span>
-              </div>
-              <div>
-                <div class="semaforo-title" id="sem-title">🔴 CICLO EM CONSOLIDAÇÃO — ENVIO TRAVADO</div>
-                <div class="semaforo-desc" id="sem-desc">Trava de 20 dias ativa para proteger sua base fixa no Google. Pesquisas e testes continuam liberados.</div>
-              </div>
-            </div>
-            <div class="semaforo-date-pill">
-              <div class="semaforo-date-lbl" id="sem-date-lbl">LIBERAÇÃO EM</div>
-              <div class="semaforo-date-val" id="sem-date-val">03/01/2027</div>
-            </div>
-          </div>
-
-          <!-- 1.1 RADAR DE TENDÊNCIAS -->
-          <div class="card">
-            <div class="card-head">
-              <h3>🔍 1. PESQUISAR TENDÊNCIAS POR PERÍODO (GOIÂNIA / GO)</h3>
-              <span class="badge-pill">GOOGLE TRENDS LIVE</span>
-            </div>
-            <p style="color:var(--muted); font-size:14px; text-align:center;">Pesquise no Google Trends e envie até <strong>3 termos novos</strong> direto para a Caixa A. Sua base fixa no <code>/cardapio</code> nunca é apagada — o Motor atualiza apenas o complemento rotativo:</p>
-
-            <div class="period-row" id="period-row">
-              <button type="button" class="period-btn selected" data-p="now 1-d" onclick="selectPeriod(this)">📅 HOJE (24H)</button>
-              <button type="button" class="period-btn" data-p="now 7-d" onclick="selectPeriod(this)">📆 SEMANA (7D)</button>
-              <button type="button" class="period-btn" data-p="today 1-m" onclick="selectPeriod(this)">🗓️ QUINZENA / MÊS</button>
-              <button type="button" class="period-btn" data-p="today 3-m" onclick="selectPeriod(this)">📊 TRIMESTRE (90D)</button>
-            </div>
-
-            <div class="field">
-              <label>Termos de Pesquisa (separe por vírgula — até 3 termos para enviar à Caixa A)</label>
-              <input type="text" id="trend-query" class="input" value="hamburguer artesanal, delivery hamburguer, hamburgueria">
-            </div>
-
-            <div class="grid-3">
-              <button type="button" class="btn-orange" onclick="openGoogleTrends()">📈 ABRIR GOOGLE TRENDS (GO)</button>
-              <button type="button" class="btn-sec" onclick="openGoogleLive()">🔎 VER BUSCAS GOIÂNIA</button>
-              <button type="button" class="btn-sec" style="border-color:var(--orange);" onclick="enviarTermosParaCaixaA()">⬇️ ENVIAR P/ CAIXA A (MÁX. 3)</button>
-            </div>
-          </div>
-
-          <!-- 1.2 MATRIZ EDITÁVEL A, B, C -->
-          <div class="card">
-            <div class="card-head">
-              <h3>⚙️ 2. MATRIZ EDITÁVEL & GERADOR DE COMPLEMENTO SEO</h3>
-              <span class="badge-pill">BASE FIXA BLINDADA</span>
-            </div>
-            <div class="grid-3">
-              <div class="field">
-                <label>A) Produtos & Termos (Rotação 30%)</label>
-                <textarea id="seo-produtos"></textarea>
-              </div>
-              <div class="field">
-                <label>B) Diferenciais GARDO (Fixo 70%)</label>
-                <textarea id="seo-diferenciais"></textarea>
-              </div>
-              <div class="field">
-                <label>C) Bairros & Setores (Fixo 70%)</label>
-                <textarea id="seo-bairros"></textarea>
-              </div>
-            </div>
-
-            <div class="grid-3" style="align-items:end;">
-              <div class="field">
-                <label>Limite do Complemento</label>
-                <select id="seo-limit">
-                  <option value="18">18 combinações (Conservador)</option>
-                  <option value="22" selected>22 combinações (Ideal Google)</option>
-                  <option value="25">25 combinações (Máximo seguro)</option>
-                </select>
-              </div>
-              <button type="button" id="btn-save-matriz" class="btn-sec" onclick="salvarMatrizABC()">💾 SALVAR MATRIZ (A, B e C)</button>
-              <button type="button" class="btn-orange" onclick="gerarCombinacoesSEO()">⚡ GERAR COMBINAÇÕES</button>
-            </div>
-
-            <div id="combo-area" style="display:none; flex-direction:column; gap:14px; padding-top:14px; border-top:1px solid var(--border);">
-              <div class="kpi-row">
-                <div class="kpi-box"><div class="kpi-val" id="kpi-geradas">0</div><div class="kpi-lbl">Combinações Geradas</div></div>
-                <div class="kpi-box"><div class="kpi-val" id="kpi-ativas">0</div><div class="kpi-lbl">Selecionadas p/ Complemento</div></div>
-                <div class="kpi-box"><div class="kpi-val" style="color:var(--green);">BLINDADO</div><div class="kpi-lbl">Base Fixa Preservada</div></div>
-              </div>
-
-              <p style="font-size:14px; color:var(--muted); text-align:center;">Toque em qualquer combinação abaixo para ativar ou desativar:</p>
-              <div class="combo-grid" id="combo-chips"></div>
-
-              <div class="grid-2" style="margin-top:6px;">
-                <button type="button" id="btn-sync-seo" class="btn-orange" onclick="sincronizarSEOSite()">🚀 SUBIR COMPLEMENTO PARA O SITE</button>
-                <button type="button" class="btn-sec" onclick="copiarMetaSEO()">📋 COPIAR META KEYWORDS</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 1.3 PAINEL DE PALAVRAS-CHAVE ATIVAS NO SITE -->
-          <div class="card" style="border-left:5px solid var(--orange);">
-            <div class="card-head">
-              <h3>🏆 3. COMPLEMENTO ATIVO NO SITE (RANKING POR PESO)</h3>
-              <p id="active-seo-meta" style="font-size:13.5px; color:var(--muted);">Carregando termos publicados no /cardapio...</p>
-              <button type="button" id="btn-refresh-rank" class="btn-sec" style="max-width:340px; margin-top:4px;" onclick="atualizarRankingAtivo()">🔄 ATUALIZAR RANKING ATIVO</button>
-            </div>
-            <div class="rank-list" id="active-rank-list"></div>
-          </div>
-        </section>
-
-        <!-- ================= MÓDULO 2: MÁQUINA 5★ GOOGLE ================= -->
-        <section id="tab-google" class="m-panel">
-          <h2 class="sec-title-outer">MÁQUINA DE AVALIAÇÕES 5★ NO GOOGLE</h2>
-          <div class="card">
-            <div class="card-head">
-              <h3>⭐ DISPARO PÓS-ENTREGA (IMPULSIONA O MAPA DO GOOGLE)</h3>
-              <span class="badge-pill">SEO LOCAL GOIÂNIA</span>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>Nome do Cliente</label><input type="text" id="g-cli-nome" class="input" placeholder="Ex: Carlos"></div>
-              <div class="field"><label>WhatsApp do Cliente (com DDD)</label><input type="tel" id="g-cli-tel" class="input" maxlength="15" placeholder="Ex: (62) 99999-8888" oninput="formatWhatsInputEl(this)" onpaste="setTimeout(()=>formatWhatsInputEl(this),0)"></div>
-            </div>
-            <div class="field">
-              <label>Mensagem Editável (use {NOME} e {LINK})</label>
-              <textarea id="g-msg-tpl"></textarea>
-            </div>
-            <div class="field">
-              <label>Link Oficial de Avaliações Google</label>
-              <input type="text" id="g-link-rev" class="input">
-            </div>
-            <div class="grid-2">
-              <button type="button" class="btn-whats" onclick="dispararAvaliacao()">💬 ENVIAR PEDIDO DE AVALIAÇÃO NO WHATSAPP</button>
-              <button type="button" id="btn-save-m2" class="btn-sec" onclick="salvarMotorCompleto(this)">💾 SALVAR MODELO</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================= MÓDULO 3: REATIVAÇÃO WHATSAPP ================= -->
-        <section id="tab-reativar" class="m-panel">
-          <h2 class="sec-title-outer">RADAR DE REATIVAÇÃO & RECORRÊNCIA</h2>
-          <div class="card">
-            <div class="card-head">
-              <h3>🔥 SELECIONE A CAMPANHA (TOQUE NO CARD)</h3>
-              <span class="badge-pill">RECOMPRA RÁPIDA</span>
-            </div>
-            <div class="grid-3">
-              <div class="sel-card selected" tabindex="0" onclick="selectReat(0, this)">
-                <h4>01 / INATIVO 15 DIAS</h4>
-                <p>Resgata clientes que compraram há 2 semanas com gatilho de saudade.</p>
-              </div>
-              <div class="sel-card" tabindex="0" onclick="selectReat(1, this)">
-                <h4>02 / PADDOCK EXPIRANDO</h4>
-                <p>Avisa que os pontos de fidelidade vão vencer em breve (urgência real).</p>
-              </div>
-              <div class="sel-card" tabindex="0" onclick="selectReat(2, this)">
-                <h4>03 / CHUVA OU QUARTA-FEIRA</h4>
-                <p>Disparo estratégico para dias de movimento mais leve ou chuva em Goiânia.</p>
-              </div>
-            </div>
-
-            <div class="grid-2">
-              <div class="field"><label>Nome do Cliente</label><input type="text" id="r-cli-nome" class="input" placeholder="Ex: Mariana"></div>
-              <div class="field"><label>WhatsApp do Cliente (com DDD)</label><input type="tel" id="r-cli-tel" class="input" maxlength="15" placeholder="Ex: (62) 99999-8888" oninput="formatWhatsInputEl(this)" onpaste="setTimeout(()=>formatWhatsInputEl(this),0)"></div>
-            </div>
-            <div class="field">
-              <label>Texto da Campanha Selecionada (Editável — use {NOME})</label>
-              <textarea id="r-msg-tpl" oninput="updateCurrentReatTpl()"></textarea>
-            </div>
-            <div class="grid-2">
-              <button type="button" class="btn-whats" onclick="dispararReativacao()">💬 DISPARAR REATIVAÇÃO NO WHATSAPP</button>
-              <button type="button" id="btn-save-m3" class="btn-sec" onclick="salvarMotorCompleto(this)">💾 SALVAR CAMPANHAS</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================= MÓDULO 4: INDIQUE & GANHE ================= -->
-        <section id="tab-viral" class="m-panel">
-          <h2 class="sec-title-outer">TRAÇÃO VIRAL • INDIQUE & GANHE</h2>
-          <div class="card">
-            <div class="card-head">
-              <h3>🏁 GERADOR DE CONVITE PESSOAL DO CLIENTE</h3>
-              <span class="badge-pill">CRESCIMENTO ORGÂNICO</span>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>Nome do Cliente Indicador</label><input type="text" id="v-cli-nome" class="input" placeholder="Ex: Lucas" oninput="atualizarPreviewViral()"></div>
-              <div class="field"><label>WhatsApp do Cliente (com DDD)</label><input type="tel" id="v-cli-tel" class="input" maxlength="15" placeholder="Ex: (62) 99999-8888" oninput="formatWhatsInputEl(this)" onpaste="setTimeout(()=>formatWhatsInputEl(this),0)"></div>
-            </div>
-            <div class="field">
-              <label>Mensagem do Convite (Editável — use {NOME} e {CODIGO})</label>
-              <textarea id="v-msg-tpl" oninput="atualizarPreviewViral()"></textarea>
-            </div>
-            <div class="kpi-box" style="border-color:var(--orange);">
-              <div style="font-size:12px; color:var(--orange); text-transform:uppercase; font-weight:900;">CÓDIGO GERADO AUTOMATICAMENTE:</div>
-              <div id="v-code-preview" style="font-family:var(--font-f1); font-size:22px; color:#fff; margin-top:4px;">GARDO-VIP</div>
-            </div>
-            <div class="grid-2">
-              <button type="button" class="btn-whats" onclick="dispararViral()">💬 ENVIAR CÓDIGO DE INDICAÇÃO NO WHATSAPP</button>
-              <button type="button" id="btn-save-m4" class="btn-sec" onclick="salvarMotorCompleto(this)">💾 SALVAR MODELO VIRAL</button>
-            </div>
-          </div>
-        </section>
-      </div><!-- /motor-app -->
-    </div><!-- /wrap -->
-  </main><!-- /motor-scroll-body -->
-</div><!-- /motor-shell -->
-
-<!-- MODAL DE EXPORTAÇÃO WHATSAPP -->
-<div class="modal-bg" id="export-whats-modal" onclick="if(event.target===this) fecharModalExportWhats()">
-  <div class="modal-box">
-    <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExportWhats()">✕</button>
-    <div class="card-head">
-      <h3>💬 ENVIAR RELATÓRIO NO WHATSAPP</h3>
-      <span class="badge-pill" id="exp-wpp-lbl">MOTOR DE TRAÇÃO</span>
-    </div>
-    <div class="field">
-      <label>Número de Destino (Aceita +55 62...)</label>
-      <input type="tel" id="exp-wpp-num" class="input" maxlength="15" value="(62) 98285-1065" oninput="formatWhatsInputEl(this)" onpaste="setTimeout(()=>formatWhatsInputEl(this),0)">
-    </div>
-    <div class="comanda-pre" id="exp-wpp-preview"></div>
-    <div class="grid-2">
-      <button type="button" class="btn-sec" onclick="copiarTextoExportWhats()">📋 COPIAR TEXTO</button>
-      <button type="button" class="btn-whats" onclick="enviarExportWhats()">🚀 ABRIR NO WHATSAPP</button>
-    </div>
-    <button type="button" class="btn-sec" onclick="fecharModalExportWhats()">FECHAR</button>
+    </main>
   </div>
-</div>
+
+  <!-- [BLOCO 2.6] MODAL DE EXPORTAÇÃO WHATSAPP -->
+  <div class="modal-bg" id="export-whats-modal" onclick="if(event.target===this) fecharModalExportWhats()">
+    <div class="modal-box">
+      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExportWhats()">✕</button>
+      <div class="card-head"><h3>💬 ENVIAR RELATÓRIO NO WHATSAPP</h3><span class="badge-pill" id="exp-wpp-lbl">MOTOR DE TRAÇÃO</span></div>
+      <div class="field"><label>Número de Destino (Aceita +55 62...)</label><input type="tel" id="exp-wpp-num" class="input" maxlength="15" value="(62) 98285-1065" oninput="formatWhatsInputEl(this)" onpaste="setTimeout(()=>formatWhatsInputEl(this),0)"></div>
+      <div class="comanda-pre" id="exp-wpp-preview"></div>
+      <div class="grid-2">
+        <button type="button" class="btn-sec" onclick="copiarTextoExportWhats()">📋 COPIAR TEXTO</button>
+        <button type="button" class="btn-whats" onclick="enviarExportWhats()">🚀 ABRIR NO WHATSAPP</button>
+      </div>
+      <button type="button" class="btn-sec" onclick="fecharModalExportWhats()">FECHAR</button>
+    </div>
+  </div>
+<!-- =========================================================================
+     MÓDULO 03: SCRIPT PRINCIPAL (AUTH, SYNC, SEMÁFORO 20D, SEO & EXPORTADOR)
+     ========================================================================= -->
 <script>
+  /* [BLOCO 3.1] CONSTANTES, TRAVA DE 20 DIAS & ESTADO GLOBAL */
+  /* [SUB-BLOCO 3.1.1] Endpoints, chaves de cache & janela de consolidação */
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const WHATSAPP_NUM = "5562982851065";
   const CACHE_KEY = "gardo_sheet_cache_v1";
@@ -547,6 +481,7 @@
   /* TRAVA ATIVADA EM 14/12/2026 — LIBERA EM 03/01/2027 */
   const DEFAULT_LOCK_START = "2026-12-14T09:15:00-03:00";
 
+  /* [SUB-BLOCO 3.1.2] Variáveis de estado em memória */
   let ADMIN_PIN = "", toastTimer = null, selectedPeriod = "now 1-d", activeReatIdx = 0;
   let generatedCombos = [], activeSiteKeywords = [], activeSeoUpdatedAt = DEFAULT_LOCK_START;
   let seoCicloLiberado = false, seoProximaDataStr = "", lastExportWhatsText = "";
@@ -566,462 +501,189 @@
     viralTpl: "Fala, {NOME}! 🏁 Quer ganhar pontos extras no Paddock Gardo?\n\nIndique a GARDO BURGER para seus amigos com o seu código pessoal *{CODIGO}*.\n\nÉ só eles informarem seu código no pedido pelo nosso cardápio: https://gardoburger.github.io/gardoburger/ 🍔🔥"
   };
 
+  /* [BLOCO 3.2] HELPERS, FORMATAÇÃO, SYNC & TOAST */
   const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const escXml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
   const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   function isoTodaySp() { return new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); }
 
-  function togglePassEye(inputId, btn) {
-    const inp = document.getElementById(inputId);
-    if (!inp) return;
-    const isPass = inp.type === "password";
-    inp.type = isPass ? "text" : "password";
-    if (btn) btn.textContent = isPass ? "🙈" : "👁️";
-  }
-
-  function cleanWhatsDigits(raw) {
-    let d = String(raw || "").replace(/\D/g, "");
-    if (d.startsWith("55") && d.length >= 12) d = d.slice(2);
-    return d.slice(0, 11);
-  }
-
-  function formatWhatsInputEl(el) {
-    if (!el) return;
-    let digits = cleanWhatsDigits(el.value);
-    let f = digits;
-    if (digits.length > 2) {
-      const ddd = digits.slice(0, 2), rest = digits.slice(2);
-      if (rest.length > 5) {
-        const splitIdx = rest.length === 9 ? 5 : 4;
-        f = `(${ddd}) ${rest.slice(0, splitIdx)}-${rest.slice(splitIdx)}`;
-      } else f = `(${ddd}) ${rest}`;
-    }
-    el.value = f;
-  }
-
+  function togglePassEye(inputId, btn) { const inp = document.getElementById(inputId); if (!inp) return; const isPass = inp.type === "password"; inp.type = isPass ? "text" : "password"; if (btn) btn.textContent = isPass ? "🙈" : "👁️"; }
+  function cleanWhatsDigits(raw) { let d = String(raw || "").replace(/\D/g, ""); if (d.startsWith("55") && d.length >= 12) d = d.slice(2); return d.slice(0, 11); }
+  function formatWhatsInputEl(el) { if (!el) return; let digits = cleanWhatsDigits(el.value), f = digits; if (digits.length > 2) { const ddd = digits.slice(0, 2), rest = digits.slice(2); if (rest.length > 5) { const s = rest.length === 9 ? 5 : 4; f = `(${ddd}) ${rest.slice(0, s)}-${rest.slice(s)}`; } else f = `(${ddd}) ${rest}`; } el.value = f; }
   function setSyncStatus(mode, label) {
     const pill = document.getElementById("sync-pill"), lbl = document.getElementById("sync-label");
     if (!pill || !lbl) return;
     pill.className = "sync-pill" + (mode === "syncing" ? " syncing" : (mode === "err" ? " err" : ""));
     if (label) { lbl.textContent = label; return; }
-    if (mode === "ok") {
-      const n = new Date();
-      lbl.textContent = `SYNC AO VIVO • ${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}:${String(n.getSeconds()).padStart(2, "0")}`;
-    } else if (mode === "syncing") lbl.textContent = "SINCRONIZANDO...";
-    else lbl.textContent = "FALHA DE SYNC";
+    if (mode === "ok") { const n = new Date(); lbl.textContent = `SYNC AO VIVO • ${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`; }
+    else lbl.textContent = mode === "syncing" ? "SINCRONIZANDO..." : "FALHA DE SYNC";
   }
+  function broadcastEcossistema() { const ts = String(Date.now()); try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {} try { new BroadcastChannel("gardo_sync").postMessage({ ts, source: "motor" }); } catch (e) {} }
+  function toast(msg, isErr) { const bar = document.getElementById("live-bar"); bar.textContent = (isErr ? "❌ " : "✅ ") + msg; bar.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => bar.classList.remove("show"), 3200); }
+  document.addEventListener("click", ev => { const el = ev.target?.closest?.("button, a"); if (el && !el.disabled) { el.classList.add("btn-tap"); setTimeout(() => el.classList.remove("btn-tap"), 180); } }, true);
 
-  function broadcastEcossistema() {
-    const ts = String(Date.now());
-    try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {}
-    try { new BroadcastChannel("gardo_sync").postMessage({ ts, source: "motor" }); } catch (e) {}
-  }
-
-  function toast(msg, isErr) {
-    const bar = document.getElementById("live-bar");
-    bar.textContent = (isErr ? "❌ " : "✅ ") + msg;
-    bar.className = "live-bar show " + (isErr ? "err" : "ok");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => bar.classList.remove("show"), 3200);
-  }
-
-  document.addEventListener("click", function(ev) {
-    const el = ev.target && ev.target.closest ? ev.target.closest("button, a") : null;
-    if (el && !el.disabled) { el.classList.add("btn-tap"); setTimeout(() => el.classList.remove("btn-tap"), 180); }
-  }, true);
-
+  /* [BLOCO 3.3] AUTENTICAÇÃO, CARREGAMENTO & NAVEGAÇÃO ENTRE ABAS */
   async function doLogin() {
-    const pin = document.getElementById("pin-input").value.trim();
-    const btn = document.getElementById("btn-login");
+    const pin = document.getElementById("pin-input").value.trim(), btn = document.getElementById("btn-login");
     if (!pin) { toast("DIGITE A SENHA DE ADMINISTRADOR", true); return; }
     btn.disabled = true; btn.classList.add("btn-busy"); btn.textContent = "⏳ VALIDANDO...";
     try {
-      const res = await fetch(API_URL, {
-        method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "login", pin })
-      });
+      const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "login", pin }) });
       const r = await res.json();
-      if (!r.ok) {
-        btn.disabled = false; btn.classList.remove("btn-busy"); btn.textContent = "🔓 ACIONAR MOTOR DE TRAÇÃO";
-        toast(r.error || "SENHA INCORRETA", true); return;
-      }
-      ADMIN_PIN = pin;
-      gardoPageView("/motor-de-tracao", "GARDO BURGER — Motor de Tração");
-      gardoTrack("motor_login_success", { role: "Senhor Alan" });
+      if (!r.ok) { btn.disabled = false; btn.classList.remove("btn-busy"); btn.textContent = "🔓 ACIONAR MOTOR DE TRAÇÃO"; toast(r.error || "SENHA INCORRETA", true); return; }
+      ADMIN_PIN = pin; gardoPageView("/motor-de-tracao", "GARDO BURGER — Motor de Tração"); gardoTrack("motor_login_success", { role: "Senhor Alan" });
       await carregarDadosSalvos();
-      document.getElementById("login-screen").style.display = "none";
-      document.getElementById("motor-app").style.display = "block";
-      setSyncStatus("ok");
-      toast("MOTOR DE TRAÇÃO ACIONADO, SENHOR ALAN!");
-    } catch (e) {
-      btn.disabled = false; btn.classList.remove("btn-busy"); btn.textContent = "🔓 ACIONAR MOTOR DE TRAÇÃO";
-      toast("ERRO DE CONEXÃO", true);
-    }
+      document.getElementById("login-screen").style.display = "none"; document.getElementById("motor-app").style.display = "block";
+      setSyncStatus("ok"); toast("MOTOR DE TRAÇÃO ACIONADO, SENHOR ALAN!");
+    } catch (e) { btn.disabled = false; btn.classList.remove("btn-busy"); btn.textContent = "🔓 ACIONAR MOTOR DE TRAÇÃO"; toast("ERRO DE CONEXÃO", true); }
   }
-
   async function carregarDadosSalvos() {
     setSyncStatus("syncing");
     try {
-      const res = await fetch(API_URL + "?t=" + Date.now(), { redirect: "follow", cache: "no-store" });
-      const data = await res.json();
-      if (data && data.ok && data.config) {
+      const res = await fetch(API_URL + "?t=" + Date.now(), { redirect: "follow", cache: "no-store" }), data = await res.json();
+      if (data?.ok && data.config) {
         try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
-        if (data.config.gardoMotorTracao) {
-          MOTOR_DATA = Object.assign(MOTOR_DATA, JSON.parse(data.config.gardoMotorTracao));
-        }
-        if (data.config.gardoSeoDinamico) {
-          const seo = JSON.parse(data.config.gardoSeoDinamico);
-          activeSiteKeywords = String(seo.keywords || "").split(",").map(s => s.trim()).filter(Boolean);
-          activeSeoUpdatedAt = seo.updatedAt || DEFAULT_LOCK_START;
-        }
+        if (data.config.gardoMotorTracao) MOTOR_DATA = Object.assign(MOTOR_DATA, JSON.parse(data.config.gardoMotorTracao));
+        if (data.config.gardoSeoDinamico) { const seo = JSON.parse(data.config.gardoSeoDinamico); activeSiteKeywords = String(seo.keywords || "").split(",").map(s => s.trim()).filter(Boolean); activeSeoUpdatedAt = seo.updatedAt || DEFAULT_LOCK_START; }
       }
       setSyncStatus("ok");
-    } catch (e) {
-      setSyncStatus("err");
-    }
-    preencherCampos();
-    renderRankingAtivo();
-    atualizarSemaforoSEO();
+    } catch (e) { setSyncStatus("err"); }
+    preencherCampos(); renderRankingAtivo(); atualizarSemaforoSEO();
   }
-
-  try {
-    const bc = new BroadcastChannel("gardo_sync");
-    bc.onmessage = ev => { if (ADMIN_PIN && (!ev.data || ev.data.source !== "motor")) carregarDadosSalvos(); };
-  } catch (e) {}
+  try { const bc = new BroadcastChannel("gardo_sync"); bc.onmessage = ev => { if (ADMIN_PIN && (!ev.data || ev.data.source !== "motor")) carregarDadosSalvos(); }; } catch (e) {}
   window.addEventListener("storage", ev => { if (ADMIN_PIN && ev.key === SYNC_PULSE_KEY) carregarDadosSalvos(); });
   window.addEventListener("focus", () => { if (ADMIN_PIN) carregarDadosSalvos(); });
   function preencherCampos() {
-    document.getElementById("seo-produtos").value = MOTOR_DATA.produtos;
-    document.getElementById("seo-diferenciais").value = MOTOR_DATA.diferenciais;
-    document.getElementById("seo-bairros").value = MOTOR_DATA.bairros;
-    document.getElementById("g-link-rev").value = MOTOR_DATA.googleLink;
-    document.getElementById("g-msg-tpl").value = MOTOR_DATA.googleTpl;
-    document.getElementById("r-msg-tpl").value = MOTOR_DATA.reatTpls[activeReatIdx] || "";
-    document.getElementById("v-msg-tpl").value = MOTOR_DATA.viralTpl;
-    if (MOTOR_DATA.combosAtivos && MOTOR_DATA.combosAtivos.length) {
-      generatedCombos = MOTOR_DATA.combosAtivos.map(t => ({ text: t, active: true }));
-      renderCombosUI();
-    }
+    document.getElementById("seo-produtos").value = MOTOR_DATA.produtos; document.getElementById("seo-diferenciais").value = MOTOR_DATA.diferenciais; document.getElementById("seo-bairros").value = MOTOR_DATA.bairros;
+    document.getElementById("g-link-rev").value = MOTOR_DATA.googleLink; document.getElementById("g-msg-tpl").value = MOTOR_DATA.googleTpl;
+    document.getElementById("r-msg-tpl").value = MOTOR_DATA.reatTpls[activeReatIdx] || ""; document.getElementById("v-msg-tpl").value = MOTOR_DATA.viralTpl;
+    if (MOTOR_DATA.combosAtivos?.length) { generatedCombos = MOTOR_DATA.combosAtivos.map(t => ({ text: t, active: true })); renderCombosUI(); }
     atualizarPreviewViral();
   }
-
   function openTab(id, btn) {
-    document.querySelectorAll(".m-panel").forEach(p => p.classList.remove("active"));
-    document.querySelectorAll(".m-tab").forEach(b => b.classList.remove("active"));
-    document.getElementById("tab-" + id).classList.add("active");
-    if (btn) btn.classList.add("active");
-    const sb = document.getElementById("motor-scroll-body");
-    if (sb) {
-      const hdrH = document.querySelector(".motor-header-area")?.offsetHeight || 0;
-      if (sb.scrollTop > hdrH) sb.scrollTop = hdrH;
-    }
+    document.querySelectorAll(".m-panel").forEach(p => p.classList.remove("active")); document.querySelectorAll(".m-tab").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-" + id).classList.add("active"); btn?.classList.add("active");
+    const sb = document.getElementById("motor-scroll-body"), hdrH = document.querySelector(".motor-header-area")?.offsetHeight || 0;
+    if (sb && sb.scrollTop > hdrH) sb.scrollTop = hdrH;
     gardoTrack("motor_tab_view", { tab: id });
   }
 
-  /* ================= SEMÁFORO DE CICLO (TRAVA DE 20 DIAS) ================= */
+  /* [BLOCO 3.4] SEMÁFORO DE 20 DIAS, MATRIZ A/B/C & RANKING SEO */
   function atualizarSemaforoSEO() {
-    const box = document.getElementById("semaforo-box");
-    const dRed = document.getElementById("dot-red"), dYel = document.getElementById("dot-yellow"), dGrn = document.getElementById("dot-green");
-    const titleEl = document.getElementById("sem-title"), descEl = document.getElementById("sem-desc");
-    const dateLbl = document.getElementById("sem-date-lbl"), dateVal = document.getElementById("sem-date-val");
-    const syncBtn = document.getElementById("btn-sync-seo");
-
+    const box = document.getElementById("semaforo-box"), dRed = document.getElementById("dot-red"), dYel = document.getElementById("dot-yellow"), dGrn = document.getElementById("dot-green"), titleEl = document.getElementById("sem-title"), descEl = document.getElementById("sem-desc"), dateLbl = document.getElementById("sem-date-lbl"), dateVal = document.getElementById("sem-date-val"), syncBtn = document.getElementById("btn-sync-seo");
     dRed.className = "s-dot"; dYel.className = "s-dot"; dGrn.className = "s-dot";
-    const lastDate = new Date(activeSeoUpdatedAt || DEFAULT_LOCK_START);
-    const nextDate = new Date(lastDate.getTime() + SEO_CYCLE_DAYS * 24 * 60 * 60 * 1000);
-    const diffMs = nextDate.getTime() - Date.now();
-    const nextDateOnly = nextDate.toLocaleDateString("pt-BR");
-    const nextTimeOnly = nextDate.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-    seoProximaDataStr = `${nextDateOnly} às ${nextTimeOnly}`;
-
+    const nextDate = new Date(new Date(activeSeoUpdatedAt || DEFAULT_LOCK_START).getTime() + SEO_CYCLE_DAYS * 86400000), diffMs = nextDate.getTime() - Date.now(), nextDateOnly = nextDate.toLocaleDateString("pt-BR");
+    seoProximaDataStr = `${nextDateOnly} às ${nextDate.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
     if (diffMs <= 0) {
-      seoCicloLiberado = true;
-      box.className = "semaforo-box st-green"; dGrn.classList.add("on-green");
-      titleEl.textContent = "🟢 CICLO DE 20 DIAS CONCLUÍDO — ENVIO LIBERADO";
-      descEl.textContent = "O Google já consolidou o lote anterior. Você já pode subir o novo complemento rotativo para o site.";
-      dateLbl.textContent = "STATUS DO ENVIO"; dateVal.textContent = "LIBERADO";
+      seoCicloLiberado = true; box.className = "semaforo-box st-green"; dGrn.classList.add("on-green");
+      titleEl.textContent = "🟢 CICLO DE 20 DIAS CONCLUÍDO — ENVIO LIBERADO"; descEl.textContent = "O Google já consolidou o lote anterior. Você já pode subir o novo complemento rotativo para o site."; dateLbl.textContent = "STATUS DO ENVIO"; dateVal.textContent = "LIBERADO";
       if (syncBtn) { syncBtn.disabled = false; syncBtn.classList.remove("btn-locked"); syncBtn.textContent = "🚀 SUBIR COMPLEMENTO PARA O SITE"; }
     } else {
-      seoCicloLiberado = false;
-      const daysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-      if (daysLeft <= 3) {
-        box.className = "semaforo-box st-yellow"; dYel.classList.add("on-yellow");
-        titleEl.textContent = `🟡 RETA FINAL — FALTAM ${daysLeft} DIA(S) PARA LIBERAR`;
-        descEl.textContent = "Envio ainda travado. Você já pode pesquisar no Trends e gerar combinações para deixar tudo pronto.";
-      } else {
-        box.className = "semaforo-box st-red"; dRed.classList.add("on-red");
-        titleEl.textContent = `🔴 CICLO EM CONSOLIDAÇÃO — ENVIO TRAVADO (${daysLeft} DIAS)`;
-        descEl.textContent = "Trava de 20 dias ativa para proteger sua base fixa no Google. Pesquisas, edição da matriz e testes continuam liberados.";
-      }
+      seoCicloLiberado = false; const daysLeft = Math.ceil(diffMs / 86400000);
+      if (daysLeft <= 3) { box.className = "semaforo-box st-yellow"; dYel.classList.add("on-yellow"); titleEl.textContent = `🟡 RETA FINAL — FALTAM ${daysLeft} DIA(S) PARA LIBERAR`; descEl.textContent = "Envio ainda travado. Você já pode pesquisar no Trends e gerar combinações para deixar tudo pronto."; }
+      else { box.className = "semaforo-box st-red"; dRed.classList.add("on-red"); titleEl.textContent = `🔴 CICLO EM CONSOLIDAÇÃO — ENVIO TRAVADO (${daysLeft} DIAS)`; descEl.textContent = "Trava de 20 dias ativa para proteger sua base fixa no Google. Pesquisas, edição da matriz e testes continuam liberados."; }
       dateLbl.textContent = "LIBERAÇÃO EM"; dateVal.textContent = nextDateOnly;
       if (syncBtn) { syncBtn.disabled = true; syncBtn.classList.add("btn-locked"); syncBtn.textContent = `🔒 ENVIO TRAVADO ATÉ ${nextDateOnly}`; }
     }
   }
-
-  /* ================= MÓDULO 1: RADAR, MATRIZ & RANKING ================= */
-  function selectPeriod(btn) {
-    document.querySelectorAll(".period-btn").forEach(b => b.classList.remove("selected"));
-    btn.classList.add("selected");
-    selectedPeriod = btn.getAttribute("data-p");
-  }
-  function openGoogleTrends() {
-    const q = encodeURIComponent(document.getElementById("trend-query").value.trim() || "hamburguer artesanal");
-    gardoTrack("trends_search", { period: selectedPeriod, query: q });
-    window.open(`https://trends.google.com.br/trends/explore?date=${encodeURIComponent(selectedPeriod)}&geo=BR-GO&q=${q}`, "_blank", "noopener");
-  }
-  function openGoogleLive() {
-    const first = (document.getElementById("trend-query").value || "hamburguer artesanal").split(",")[0].trim();
-    window.open(`https://www.google.com/search?q=${encodeURIComponent(first + " Goiania")}`, "_blank", "noopener");
-  }
+  function selectPeriod(btn) { document.querySelectorAll(".period-btn").forEach(b => b.classList.remove("selected")); btn.classList.add("selected"); selectedPeriod = btn.getAttribute("data-p"); }
+  function openGoogleTrends() { const q = encodeURIComponent(document.getElementById("trend-query").value.trim() || "hamburguer artesanal"); gardoTrack("trends_search", { period: selectedPeriod, query: q }); window.open(`https://trends.google.com.br/trends/explore?date=${encodeURIComponent(selectedPeriod)}&geo=BR-GO&q=${q}`, "_blank", "noopener"); }
+  function openGoogleLive() { const first = (document.getElementById("trend-query").value || "hamburguer artesanal").split(",")[0].trim(); window.open(`https://www.google.com/search?q=${encodeURIComponent(first + " Goiania")}`, "_blank", "noopener"); }
   function enviarTermosParaCaixaA() {
     const novos = document.getElementById("trend-query").value.split(",").map(s => s.trim()).filter(Boolean).slice(0, 3);
     if (!novos.length) { toast("DIGITE AO MENOS 1 TERMO NA BUSCA", true); return; }
-    const boxA = document.getElementById("seo-produtos");
-    const atuais = boxA.value.split("\n").map(s => s.trim()).filter(Boolean);
-    const normAtuais = new Set(atuais.map(norm));
-    let adicionados = 0;
-    novos.forEach(t => { if (!normAtuais.has(norm(t))) { atuais.push(t); normAtuais.add(norm(t)); adicionados++; } });
-    boxA.value = atuais.join("\n"); boxA.focus();
-    toast(adicionados > 0 ? `${adicionados} TERMO(S) ENVIADO(S) PARA A CAIXA A!` : "ESSES TERMOS JÁ ESTÃO NA CAIXA A!");
+    const boxA = document.getElementById("seo-produtos"), atuais = boxA.value.split("\n").map(s => s.trim()).filter(Boolean), set = new Set(atuais.map(norm));
+    let add = 0; novos.forEach(t => { if (!set.has(norm(t))) { atuais.push(t); set.add(norm(t)); add++; } });
+    boxA.value = atuais.join("\n"); boxA.focus(); toast(add > 0 ? `${add} TERMO(S) ENVIADO(S) PARA A CAIXA A!` : "ESSES TERMOS JÁ ESTÃO NA CAIXA A!");
   }
   async function salvarMatrizABC() {
-    const btn = document.getElementById("btn-save-matriz");
-    btn.disabled = true; btn.classList.add("btn-busy"); btn.textContent = "⏳ SALVANDO MATRIZ...";
-    MOTOR_DATA.produtos = document.getElementById("seo-produtos").value.trim();
-    MOTOR_DATA.diferenciais = document.getElementById("seo-diferenciais").value.trim();
-    MOTOR_DATA.bairros = document.getElementById("seo-bairros").value.trim();
+    const btn = document.getElementById("btn-save-matriz"); btn.disabled = true; btn.classList.add("btn-busy"); btn.textContent = "⏳ SALVANDO MATRIZ...";
+    MOTOR_DATA.produtos = document.getElementById("seo-produtos").value.trim(); MOTOR_DATA.diferenciais = document.getElementById("seo-diferenciais").value.trim(); MOTOR_DATA.bairros = document.getElementById("seo-bairros").value.trim();
     try {
-      const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateConfig", key: "gardoMotorTracao", value: JSON.stringify(MOTOR_DATA), pin: ADMIN_PIN }) });
-      const r = await res.json();
+      const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateConfig", key: "gardoMotorTracao", value: JSON.stringify(MOTOR_DATA), pin: ADMIN_PIN }) })).json();
       if (!r.ok) throw new Error();
-      broadcastEcossistema();
-      btn.classList.remove("btn-busy"); btn.classList.add("btn-ok"); btn.textContent = "✅ MATRIZ SALVA!";
-      toast("CAIXAS A, B E C SALVAS PARA USO FUTURO!");
+      broadcastEcossistema(); btn.classList.remove("btn-busy"); btn.classList.add("btn-ok"); btn.textContent = "✅ MATRIZ SALVA!"; toast("CAIXAS A, B E C SALVAS PARA USO FUTURO!");
       setTimeout(() => { btn.classList.remove("btn-ok"); btn.textContent = "💾 SALVAR MATRIZ (A, B e C)"; btn.disabled = false; }, 1500);
     } catch (e) { btn.classList.remove("btn-busy"); btn.textContent = "💾 SALVAR MATRIZ (A, B e C)"; btn.disabled = false; toast("ERRO AO SALVAR MATRIZ", true); }
   }
-  function calcularPesoSEO(kw) {
-    const t = norm(kw);
-    let score = 40;
-    if (t.includes("urias magalhaes") || t.includes("goiania")) score += 25;
-    if (t.includes("delivery") || t.includes("aberto") || t.includes("pedir") || t.includes("melhor")) score += 20;
-    if (t.includes("artesanal") || t.includes("hamburguer") || t.includes("burger")) score += 15;
-    if (t.includes("molho") || t.includes("brioche") || t.includes("suzuka") || t.includes("daytona") || t.includes("batata")) score += 12;
-    if (t.split(" ").length >= 3 && t.split(" ").length <= 6) score += 8;
-    return Math.min(100, score);
-  }
+  function calcularPesoSEO(kw) { const t = norm(kw); let s = 40; if (t.includes("urias magalhaes") || t.includes("goiania")) s += 25; if (t.includes("delivery") || t.includes("aberto") || t.includes("pedir") || t.includes("melhor")) s += 20; if (t.includes("artesanal") || t.includes("hamburguer") || t.includes("burger")) s += 15; if (t.includes("molho") || t.includes("brioche") || t.includes("suzuka") || t.includes("daytona") || t.includes("batata")) s += 12; if (t.split(" ").length >= 3 && t.split(" ").length <= 6) s += 8; return Math.min(100, s); }
   function gerarCombinacoesSEO() {
-    const prods = document.getElementById("seo-produtos").value.split("\n").map(s => s.trim()).filter(Boolean);
-    const difs = document.getElementById("seo-diferenciais").value.split("\n").map(s => s.trim()).filter(Boolean);
-    const bairs = document.getElementById("seo-bairros").value.split("\n").map(s => s.trim()).filter(Boolean);
-    const limit = parseInt(document.getElementById("seo-limit").value, 10) || 22;
+    const prods = document.getElementById("seo-produtos").value.split("\n").map(s => s.trim()).filter(Boolean), difs = document.getElementById("seo-diferenciais").value.split("\n").map(s => s.trim()).filter(Boolean), bairs = document.getElementById("seo-bairros").value.split("\n").map(s => s.trim()).filter(Boolean), limit = parseInt(document.getElementById("seo-limit").value, 10) || 22;
     if (!prods.length || !bairs.length) { toast("PREENCHA PRODUTOS E BAIRROS", true); return; }
-    const pool = [];
-    prods.forEach((p, pi) => pool.push(`${p} ${bairs[pi % bairs.length]}`));
-    prods.forEach((p, pi) => { const d = difs[pi % (difs.length || 1)] || ""; const b = bairs[(pi + 2) % bairs.length]; if (d) pool.push(`${p} ${d} ${b}`); });
-    bairs.forEach((b, bi) => pool.push(`${prods[bi % prods.length]} ${b}`));
-    const unique = [...new Set(pool.map(s => s.replace(/\s+/g, " ").trim()))].sort((a, b) => calcularPesoSEO(b) - calcularPesoSEO(a)).slice(0, limit);
-    generatedCombos = unique.map(t => ({ text: t, active: true }));
-    renderCombosUI(); atualizarSemaforoSEO();
-    gardoTrack("seo_generate", { count: generatedCombos.length });
-    toast(`${generatedCombos.length} COMBINAÇÕES ORDENADAS POR PESO!`);
+    const pool = []; prods.forEach((p, i) => pool.push(`${p} ${bairs[i % bairs.length]}`)); prods.forEach((p, i) => { const d = difs[i % (difs.length || 1)] || "", b = bairs[(i + 2) % bairs.length]; if (d) pool.push(`${p} ${d} ${b}`); }); bairs.forEach((b, i) => pool.push(`${prods[i % prods.length]} ${b}`));
+    generatedCombos = [...new Set(pool.map(s => s.replace(/\s+/g, " ").trim()))].sort((a, b) => calcularPesoSEO(b) - calcularPesoSEO(a)).slice(0, limit).map(text => ({ text, active: true }));
+    renderCombosUI(); atualizarSemaforoSEO(); gardoTrack("seo_generate", { count: generatedCombos.length }); toast(`${generatedCombos.length} COMBINAÇÕES ORDENADAS POR PESO!`);
   }
-  function renderCombosUI() {
-    document.getElementById("combo-area").style.display = "flex";
-    document.getElementById("combo-chips").innerHTML = generatedCombos.map((c, i) => `<button type="button" class="combo-chip ${c.active ? 'selected' : ''}" onclick="toggleCombo(${i})"><span>${c.active ? '✓' : '+'}</span><span>${esc(c.text)}</span></button>`).join("");
-    document.getElementById("kpi-geradas").textContent = generatedCombos.length;
-    document.getElementById("kpi-ativas").textContent = generatedCombos.filter(c => c.active).length;
-  }
+  function renderCombosUI() { document.getElementById("combo-area").style.display = "flex"; document.getElementById("combo-chips").innerHTML = generatedCombos.map((c, i) => `<button type="button" class="combo-chip ${c.active ? 'selected' : ''}" onclick="toggleCombo(${i})"><span>${c.active ? '✓' : '+'}</span><span>${esc(c.text)}</span></button>`).join(""); document.getElementById("kpi-geradas").textContent = generatedCombos.length; document.getElementById("kpi-ativas").textContent = generatedCombos.filter(c => c.active).length; }
   function toggleCombo(i) { generatedCombos[i].active = !generatedCombos[i].active; renderCombosUI(); }
-  function copiarMetaSEO() {
-    const ativas = generatedCombos.filter(c => c.active).map(c => c.text).join(", ");
-    if (!ativas) { toast("SELECIONE AO MENOS 1 COMBINAÇÃO", true); return; }
-    navigator.clipboard.writeText(ativas).then(() => toast("PALAVRAS-CHAVE COPIADAS!")).catch(() => prompt("Copie:", ativas));
-  }
+  function copiarMetaSEO() { const ativas = generatedCombos.filter(c => c.active).map(c => c.text).join(", "); if (!ativas) { toast("SELECIONE AO MENOS 1 COMBINAÇÃO", true); return; } navigator.clipboard.writeText(ativas).then(() => toast("PALAVRAS-CHAVE COPIADAS!")).catch(() => prompt("Copie:", ativas)); }
   async function sincronizarSEOSite() {
-    atualizarSemaforoSEO();
-    if (!seoCicloLiberado) { toast(`ENVIO TRAVADO ATÉ ${seoProximaDataStr}`, true); return; }
-    const ativas = generatedCombos.filter(c => c.active).map(c => c.text);
-    if (!ativas.length) { toast("GERE E SELECIONE COMBINAÇÕES PRIMEIRO", true); return; }
-    const btn = document.getElementById("btn-sync-seo");
-    btn.disabled = true; btn.classList.add("btn-busy"); btn.textContent = "⏳ SINCRONIZANDO SEO...";
-    MOTOR_DATA.produtos = document.getElementById("seo-produtos").value.trim();
-    MOTOR_DATA.diferenciais = document.getElementById("seo-diferenciais").value.trim();
-    MOTOR_DATA.bairros = document.getElementById("seo-bairros").value.trim();
-    MOTOR_DATA.combosAtivos = ativas;
+    atualizarSemaforoSEO(); if (!seoCicloLiberado) { toast(`ENVIO TRAVADO ATÉ ${seoProximaDataStr}`, true); return; }
+    const ativas = generatedCombos.filter(c => c.active).map(c => c.text); if (!ativas.length) { toast("GERE E SELECIONE COMBINAÇÕES PRIMEIRO", true); return; }
+    const btn = document.getElementById("btn-sync-seo"); btn.disabled = true; btn.classList.add("btn-busy"); btn.textContent = "⏳ SINCRONIZANDO SEO...";
+    MOTOR_DATA.produtos = document.getElementById("seo-produtos").value.trim(); MOTOR_DATA.diferenciais = document.getElementById("seo-diferenciais").value.trim(); MOTOR_DATA.bairros = document.getElementById("seo-bairros").value.trim(); MOTOR_DATA.combosAtivos = ativas;
     const nowIso = new Date().toISOString();
     try {
       await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateConfig", key: "gardoSeoDinamico", value: JSON.stringify({ keywords: ativas.join(", "), updatedAt: nowIso }), pin: ADMIN_PIN }) });
       await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateConfig", key: "gardoMotorTracao", value: JSON.stringify(MOTOR_DATA), pin: ADMIN_PIN }) });
-      activeSiteKeywords = ativas; activeSeoUpdatedAt = nowIso;
-      broadcastEcossistema(); renderRankingAtivo();
-      gardoTrack("seo_sync", { count: ativas.length });
-      btn.classList.remove("btn-busy"); btn.classList.add("btn-ok"); btn.textContent = "✅ COMPLEMENTO SINCRONIZADO! NOVO CICLO DE 20 DIAS";
-      toast("COMPLEMENTO SUBIDO! TRAVA DE 20 DIAS ATIVADA.");
+      activeSiteKeywords = ativas; activeSeoUpdatedAt = nowIso; broadcastEcossistema(); renderRankingAtivo(); gardoTrack("seo_sync", { count: ativas.length });
+      btn.classList.remove("btn-busy"); btn.classList.add("btn-ok"); btn.textContent = "✅ COMPLEMENTO SINCRONIZADO! NOVO CICLO DE 20 DIAS"; toast("COMPLEMENTO SUBIDO! TRAVA DE 20 DIAS ATIVADA.");
       setTimeout(() => { btn.classList.remove("btn-ok"); atualizarSemaforoSEO(); }, 2000);
     } catch (e) { btn.classList.remove("btn-busy"); btn.textContent = "🚀 SUBIR COMPLEMENTO PARA O SITE"; btn.disabled = false; toast("ERRO AO SINCRONIZAR", true); }
   }
   function renderRankingAtivo() {
     const listEl = document.getElementById("active-rank-list"), metaEl = document.getElementById("active-seo-meta");
-    if (!activeSiteKeywords.length) {
-      metaEl.textContent = "Base Fixa ativa no /cardapio • Primeiro complemento rotativo liberado em 03/01/2027.";
-      listEl.innerHTML = `<div class="rank-row"><span class="rank-kw" style="color:var(--muted);">Base Fixa principal consolidando no Google (24 setores + catálogo).</span></div>`;
-      return;
-    }
-    const dt = activeSeoUpdatedAt ? new Date(activeSeoUpdatedAt).toLocaleString("pt-BR") : "Agora";
-    metaEl.textContent = `${activeSiteKeywords.length} termos no complemento ativo • Última sincronização: ${dt}`;
+    if (!activeSiteKeywords.length) { metaEl.textContent = "Base Fixa ativa no /cardapio • Primeiro complemento rotativo liberado em 03/01/2027."; listEl.innerHTML = `<div class="rank-row"><span class="rank-kw" style="color:var(--muted);">Base Fixa principal consolidando no Google (24 setores + catálogo).</span></div>`; return; }
+    metaEl.textContent = `${activeSiteKeywords.length} termos no complemento ativo • Última sincronização: ${activeSeoUpdatedAt ? new Date(activeSeoUpdatedAt).toLocaleString("pt-BR") : "Agora"}`;
     const ranked = activeSiteKeywords.map(kw => ({ kw, score: calcularPesoSEO(kw) })).sort((a, b) => b.score - a.score);
-    listEl.innerHTML = ranked.map((item, idx) => {
-      const cls = item.score >= 85 ? "max" : (item.score >= 70 ? "high" : "med");
-      const lbl = item.score >= 85 ? `PESO MÁXIMO (${item.score})` : (item.score >= 70 ? `ALTO (${item.score})` : `MÉDIO (${item.score})`);
-      return `<div class="rank-row"><div class="rank-left"><span class="rank-pos">#${idx + 1}</span><span class="rank-kw">${esc(item.kw)}</span></div><span class="rank-tag ${cls}">${lbl}</span></div>`;
-    }).join("");
+    listEl.innerHTML = ranked.map((it, idx) => { const cls = it.score >= 85 ? "max" : (it.score >= 70 ? "high" : "med"), lbl = it.score >= 85 ? `PESO MÁXIMO (${it.score})` : (it.score >= 70 ? `ALTO (${it.score})` : `MÉDIO (${it.score})`); return `<div class="rank-row"><div class="rank-left"><span class="rank-pos">#${idx+1}</span><span class="rank-kw">${esc(it.kw)}</span></div><span class="rank-tag ${cls}">${lbl}</span></div>`; }).join("");
   }
-  async function atualizarRankingAtivo() {
-    const btn = document.getElementById("btn-refresh-rank");
-    btn.disabled = true; btn.classList.add("btn-busy"); btn.textContent = "⏳ LENDO SITE...";
-    await carregarDadosSalvos();
-    btn.classList.remove("btn-busy"); btn.classList.add("btn-ok"); btn.textContent = "✅ ATUALIZADO!";
-    toast("RANKING E SEMÁFORO ATUALIZADOS!");
-    setTimeout(() => { btn.classList.remove("btn-ok"); btn.textContent = "🔄 ATUALIZAR RANKING ATIVO"; btn.disabled = false; }, 1200);
-  }
+  async function atualizarRankingAtivo() { const btn = document.getElementById("btn-refresh-rank"); btn.disabled = true; btn.classList.add("btn-busy"); btn.textContent = "⏳ LENDO SITE..."; await carregarDadosSalvos(); btn.classList.remove("btn-busy"); btn.classList.add("btn-ok"); btn.textContent = "✅ ATUALIZADO!"; toast("RANKING E SEMÁFORO ATUALIZADOS!"); setTimeout(() => { btn.classList.remove("btn-ok"); btn.textContent = "🔄 ATUALIZAR RANKING ATIVO"; btn.disabled = false; }, 1200); }
 
-  /* ================= MÓDULOS 2, 3 E 4 ================= */
+  /* [BLOCO 3.5] DISPAROS WHATSAPP (5★, REATIVAÇÃO, VIRAL) & PERSISTÊNCIA */
   function cleanPhone(raw) { const d = cleanWhatsDigits(raw); return d ? (d.startsWith("55") ? d : "55" + d) : ""; }
-  function dispararAvaliacao() {
-    const nome = document.getElementById("g-cli-nome").value.trim() || "piloto", tel = cleanPhone(document.getElementById("g-cli-tel").value);
-    if (!tel) { toast("INFORME O WHATSAPP DO CLIENTE", true); return; }
-    const txt = document.getElementById("g-msg-tpl").value.replace(/\{NOME\}/g, nome).replace(/\{LINK\}/g, document.getElementById("g-link-rev").value.trim());
-    gardoTrack("whatsapp_campaign_send", { type: "google_review_5star" });
-    window.open(`https://wa.me/${tel}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
-  }
-  function selectReat(idx, card) {
-    activeReatIdx = idx;
-    document.querySelectorAll("#tab-reativar .sel-card").forEach(c => c.classList.remove("selected"));
-    card.classList.add("selected");
-    document.getElementById("r-msg-tpl").value = MOTOR_DATA.reatTpls[idx] || "";
-  }
+  function dispararAvaliacao() { const nome = document.getElementById("g-cli-nome").value.trim() || "piloto", tel = cleanPhone(document.getElementById("g-cli-tel").value); if (!tel) { toast("INFORME O WHATSAPP DO CLIENTE", true); return; } gardoTrack("whatsapp_campaign_send", { type: "google_review_5star" }); window.open(`https://wa.me/${tel}?text=${encodeURIComponent(document.getElementById("g-msg-tpl").value.replace(/\{NOME\}/g, nome).replace(/\{LINK\}/g, document.getElementById("g-link-rev").value.trim()))}`, "_blank", "noopener"); }
+  function selectReat(idx, card) { activeReatIdx = idx; document.querySelectorAll("#tab-reativar .sel-card").forEach(c => c.classList.remove("selected")); card.classList.add("selected"); document.getElementById("r-msg-tpl").value = MOTOR_DATA.reatTpls[idx] || ""; }
   function updateCurrentReatTpl() { MOTOR_DATA.reatTpls[activeReatIdx] = document.getElementById("r-msg-tpl").value; }
-  function dispararReativacao() {
-    const nome = document.getElementById("r-cli-nome").value.trim() || "piloto", tel = cleanPhone(document.getElementById("r-cli-tel").value);
-    if (!tel) { toast("INFORME O WHATSAPP DO CLIENTE", true); return; }
-    const txt = document.getElementById("r-msg-tpl").value.replace(/\{NOME\}/g, nome);
-    gardoTrack("whatsapp_campaign_send", { type: "reactivation", campaign_index: activeReatIdx });
-    window.open(`https://wa.me/${tel}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
-  }
-  function gerarCodigoViral(nome) {
-    const limpo = String(nome || "VIP").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 7) || "VIP";
-    return "GARDO-" + limpo;
-  }
+  function dispararReativacao() { const nome = document.getElementById("r-cli-nome").value.trim() || "piloto", tel = cleanPhone(document.getElementById("r-cli-tel").value); if (!tel) { toast("INFORME O WHATSAPP DO CLIENTE", true); return; } gardoTrack("whatsapp_campaign_send", { type: "reactivation", campaign_index: activeReatIdx }); window.open(`https://wa.me/${tel}?text=${encodeURIComponent(document.getElementById("r-msg-tpl").value.replace(/\{NOME\}/g, nome))}`, "_blank", "noopener"); }
+  function gerarCodigoViral(nome) { return "GARDO-" + (String(nome || "VIP").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 7) || "VIP"); }
   function atualizarPreviewViral() { document.getElementById("v-code-preview").textContent = gerarCodigoViral(document.getElementById("v-cli-nome").value.trim()); }
-  function dispararViral() {
-    const nome = document.getElementById("v-cli-nome").value.trim() || "piloto", tel = cleanPhone(document.getElementById("v-cli-tel").value);
-    if (!tel) { toast("INFORME O WHATSAPP DO CLIENTE", true); return; }
-    const cod = gerarCodigoViral(nome);
-    const txt = document.getElementById("v-msg-tpl").value.replace(/\{NOME\}/g, nome).replace(/\{CODIGO\}/g, cod);
-    gardoTrack("whatsapp_campaign_send", { type: "viral_referral", code: cod });
-    window.open(`https://wa.me/${tel}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
-  }
+  function dispararViral() { const nome = document.getElementById("v-cli-nome").value.trim() || "piloto", tel = cleanPhone(document.getElementById("v-cli-tel").value); if (!tel) { toast("INFORME O WHATSAPP DO CLIENTE", true); return; } const cod = gerarCodigoViral(nome); gardoTrack("whatsapp_campaign_send", { type: "viral_referral", code: cod }); window.open(`https://wa.me/${tel}?text=${encodeURIComponent(document.getElementById("v-msg-tpl").value.replace(/\{NOME\}/g, nome).replace(/\{CODIGO\}/g, cod))}`, "_blank", "noopener"); }
   async function salvarMotorCompleto(btn) {
-    const orig = btn.textContent;
-    btn.disabled = true; btn.classList.add("btn-busy"); btn.textContent = "⏳ SALVANDO...";
-    MOTOR_DATA.googleLink = document.getElementById("g-link-rev").value.trim();
-    MOTOR_DATA.googleTpl = document.getElementById("g-msg-tpl").value;
-    MOTOR_DATA.viralTpl = document.getElementById("v-msg-tpl").value;
-    try {
-      const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateConfig", key: "gardoMotorTracao", value: JSON.stringify(MOTOR_DATA), pin: ADMIN_PIN }) });
-      const r = await res.json();
-      if (!r.ok) throw new Error();
-      broadcastEcossistema();
-      btn.classList.remove("btn-busy"); btn.classList.add("btn-ok"); btn.textContent = "✅ SALVO!";
-      toast("CONFIGURAÇÕES DO MOTOR SALVAS!");
-      setTimeout(() => { btn.classList.remove("btn-ok"); btn.textContent = orig; btn.disabled = false; }, 1400);
-    } catch (e) { btn.classList.remove("btn-busy"); btn.textContent = orig; btn.disabled = false; toast("ERRO AO SALVAR", true); }
+    const orig = btn.textContent; btn.disabled = true; btn.classList.add("btn-busy"); btn.textContent = "⏳ SALVANDO...";
+    MOTOR_DATA.googleLink = document.getElementById("g-link-rev").value.trim(); MOTOR_DATA.googleTpl = document.getElementById("g-msg-tpl").value; MOTOR_DATA.viralTpl = document.getElementById("v-msg-tpl").value;
+    try { const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateConfig", key: "gardoMotorTracao", value: JSON.stringify(MOTOR_DATA), pin: ADMIN_PIN }) })).json(); if (!r.ok) throw new Error(); broadcastEcossistema(); btn.classList.remove("btn-busy"); btn.classList.add("btn-ok"); btn.textContent = "✅ SALVO!"; toast("CONFIGURAÇÕES DO MOTOR SALVAS!"); setTimeout(() => { btn.classList.remove("btn-ok"); btn.textContent = orig; btn.disabled = false; }, 1400); } catch (e) { btn.classList.remove("btn-busy"); btn.textContent = orig; btn.disabled = false; toast("ERRO AO SALVAR", true); }
   }
 
-  /* ================= EXPORTAÇÃO GARDO_EXPORTER (PDF / XLS / WHATSAPP) ================= */
+  /* [BLOCO 3.6] EXPORTAÇÃO EXECUTIVA GARDO_EXPORTER (PDF / XLS / WHATSAPP) */
   const GARDO_EXPORTER = {
     stamp() { const n = new Date(); return n.toLocaleDateString("pt-BR") + " às " + n.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); },
     fileSlug(prefix) { return `${prefix}-${isoTodaySp()}`; },
     openPDF(report) {
-      const win = window.open("", "_blank");
-      if (!win) { toast("PERMITA POP-UPS PARA GERAR O PDF", true); return; }
-      const kpiHtml = (report.kpis || []).map(k => `<div class="kpi"><div class="kl">${esc(k.label)}</div><div class="kv">${esc(k.value)}</div>${k.sub ? `<div class="ks">${esc(k.sub)}</div>` : ""}</div>`).join("");
-      const secHtml = (report.sections || []).map(s => `<section class="sec"><h2>${esc(s.title)}</h2><table><thead><tr>${s.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${(s.rows || []).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></section>`).join("");
-      const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${esc(report.title)}</title><style>*{box-sizing:border-box;margin:0;padding:0}@page{size:A4;margin:12mm}body{font-family:'Roboto',Arial,sans-serif;background:#fff;color:#111;font-size:11.5px;padding:18px}.noprint{margin-bottom:14px;display:flex;gap:8px;justify-content:flex-end}.noprint button{background:#FF4F00;color:#fff;border:none;padding:9px 16px;border-radius:7px;font-weight:900;cursor:pointer}.hdr{background:#111;color:#fff;padding:16px;border-radius:10px;border-bottom:4px solid #FF4F00;display:flex;justify-content:space-between;margin-bottom:14px}.hdr h1 span{color:#FF4F00}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.kpi{border:1px solid #d4d4d8;border-top:3px solid #FF4F00;border-radius:8px;padding:10px}.kl{font-size:9px;font-weight:900;color:#52525b;text-transform:uppercase}.kv{font-size:16px;font-weight:900;margin:3px 0}.ks{font-size:9.5px;color:#71717a}.sec{margin-bottom:14px}.sec h2{font-size:12px;border-left:4px solid #FF4F00;padding-left:8px;margin-bottom:7px;text-transform:uppercase}table{width:100%;border-collapse:collapse;font-size:10.5px}th{background:#18181b;color:#fff;text-align:left;padding:6px 8px}td{padding:6px 8px;border-bottom:1px solid #e4e4e7}@media print{.noprint{display:none!important}}</style></head><body><div class="noprint"><button onclick="window.print()">🖨️ IMPRIMIR / SALVAR PDF</button></div><div class="hdr"><div><h1>GARDO <span>BURGER</span></h1><div>${esc(report.title)}</div></div><div style="text-align:right;font-size:10.5px;"><strong>${esc(report.periodLabel)}</strong><br>${esc(this.stamp())}</div></div><div class="kpis">${kpiHtml}</div>${secHtml}</body></html>`;
-      win.document.open(); win.document.write(html); win.document.close();
-      setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 400);
-      toast("RELATÓRIO PDF DO MOTOR PRONTO!");
+      const win = window.open("", "_blank"); if (!win) { toast("PERMITA POP-UPS PARA GERAR O PDF", true); return; }
+      const kpiHtml = (report.kpis || []).map(k => `<div class="kpi"><div class="kl">${esc(k.label)}</div><div class="kv">${esc(k.value)}</div>${k.sub?`<div class="ks">${esc(k.sub)}</div>`:""}</div>`).join("");
+      const secHtml = (report.sections || []).map(s => `<section class="sec"><h2>${esc(s.title)}</h2><table><thead><tr>${s.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${(s.rows||[]).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></section>`).join("");
+      win.document.open(); win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${esc(report.title)}</title><style>*{box-sizing:border-box;margin:0;padding:0}@page{size:A4;margin:12mm}body{font-family:'Roboto',Arial,sans-serif;background:#fff;color:#111;font-size:11.5px;padding:18px}.noprint{margin-bottom:14px;display:flex;gap:8px;justify-content:flex-end}.noprint button{background:#FF4F00;color:#fff;border:none;padding:9px 16px;border-radius:7px;font-weight:900;cursor:pointer}.hdr{background:#111;color:#fff;padding:16px;border-radius:10px;border-bottom:4px solid #FF4F00;display:flex;justify-content:space-between;margin-bottom:14px}.hdr h1 span{color:#FF4F00}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.kpi{border:1px solid #d4d4d8;border-top:3px solid #FF4F00;border-radius:8px;padding:10px}.kl{font-size:9px;font-weight:900;color:#52525b;text-transform:uppercase}.kv{font-size:16px;font-weight:900;margin:3px 0}.ks{font-size:9.5px;color:#71717a}.sec{margin-bottom:14px}.sec h2{font-size:12px;border-left:4px solid #FF4F00;padding-left:8px;margin-bottom:7px;text-transform:uppercase}table{width:100%;border-collapse:collapse;font-size:10.5px}th{background:#18181b;color:#fff;text-align:left;padding:6px 8px}td{padding:6px 8px;border-bottom:1px solid #e4e4e7}@media print{.noprint{display:none!important}}</style></head><body><div class="noprint"><button onclick="window.print()">🖨️ IMPRIMIR / SALVAR PDF</button></div><div class="hdr"><div><h1>GARDO <span>BURGER</span></h1><div>${esc(report.title)}</div></div><div style="text-align:right;font-size:10.5px;"><strong>${esc(report.periodLabel)}</strong><br>${esc(this.stamp())}</div></div><div class="kpis">${kpiHtml}</div>${secHtml}</body></html>`);
+      win.document.close(); setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 400); toast("RELATÓRIO PDF DO MOTOR PRONTO!");
     },
     downloadXLS(filenameBase, sheets) {
-      const sheetsXml = sheets.map(sh => {
-        const hdr = `<Row ss:StyleID="hdr">${sh.headers.map(h => `<Cell><Data ss:Type="String">${escXml(h)}</Data></Cell>`).join("")}</Row>`;
-        const rows = (sh.rows || []).map(r => `<Row>${r.map(c => `<Cell ss:StyleID="txt"><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join("")}</Row>`).join("");
-        return `<Worksheet ss:Name="${escXml(sh.name.slice(0, 31))}"><Table>${hdr}${rows}</Table></Worksheet>`;
-      }).join("");
+      const sheetsXml = sheets.map(sh => `<Worksheet ss:Name="${escXml(sh.name.slice(0,31))}"><Table><Row ss:StyleID="hdr">${sh.headers.map(h=>`<Cell><Data ss:Type="String">${escXml(h)}</Data></Cell>`).join("")}</Row>${(sh.rows||[]).map(r=>`<Row>${r.map(c=>`<Cell ss:StyleID="txt"><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join("")}</Row>`).join("")}</Table></Worksheet>`).join("");
       const xml = `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="hdr"><Font ss:FontName="Arial" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#111111" ss:Pattern="Solid"/></Style><Style ss:ID="txt"><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E4E4E7"/></Borders></Style></Styles>${sheetsXml}</Workbook>`;
-      const blob = new Blob([xml], { type: "application/vnd.ms-excel;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = filenameBase + ".xls";
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      toast(`ARQUIVO ${filenameBase}.xls GERADO!`);
+      const blob = new Blob([xml], { type: "application/vnd.ms-excel;charset=utf-8;" }), url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = filenameBase + ".xls"; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1500); toast(`ARQUIVO ${filenameBase}.xls GERADO!`);
     },
     buildWhatsText(report) {
       const lines = ["==============================", `GARDO BURGER — ${report.title.toUpperCase()}`, `Ciclo: ${report.periodLabel} • ${this.stamp()}`, "=============================="];
-      (report.kpis || []).forEach(k => lines.push(`• ${k.label}: ${k.value}${k.sub ? " (" + k.sub + ")" : ""}`));
+      (report.kpis || []).forEach(k => lines.push(`• ${k.label}: ${k.value}${k.sub?" ("+k.sub+")":""}`));
       (report.blocks || []).forEach(b => { lines.push("", `*${b.title}*`); (b.items || []).forEach(it => lines.push(it)); });
       return lines.join("\n");
     }
   };
-
-  function exportarMotorPDF() {
-    const ranked = activeSiteKeywords.map(kw => ({ kw, score: calcularPesoSEO(kw) })).sort((a, b) => b.score - a.score);
-    GARDO_EXPORTER.openPDF({
-      title: "Motor de Tração — SEO & Campanhas",
-      periodLabel: seoCicloLiberado ? "CICLO LIBERADO" : `TRAVADO ATÉ ${seoProximaDataStr}`,
-      kpis: [
-        { label: "Combinações Geradas", value: String(generatedCombos.length), sub: "Matriz A/B/C" },
-        { label: "Termos Ativos no Site", value: String(activeSiteKeywords.length), sub: "Complemento SEO" },
-        { label: "Campanhas Prontas", value: "3 + 1", sub: "5★, Reativação e Viral" }
-      ],
-      sections: [
-        { title: "Ranking de Palavras-Chave Ativas", headers: ["#", "Palavra-Chave", "Peso"], rows: ranked.map((r, i) => [String(i + 1), r.kw, String(r.score)]) },
-        { title: "Caixa A — Produtos / Termos", headers: ["Termo"], rows: document.getElementById("seo-produtos").value.split("\n").filter(Boolean).map(t => [t.trim()]) },
-        { title: "Caixa C — Bairros / Setores", headers: ["Setor"], rows: document.getElementById("seo-bairros").value.split("\n").filter(Boolean).map(t => [t.trim()]) }
-      ]
-    });
-  }
-
-  function exportarMotorXLS() {
-    const ranked = activeSiteKeywords.map(kw => ({ kw, score: calcularPesoSEO(kw) })).sort((a, b) => b.score - a.score);
-    GARDO_EXPORTER.downloadXLS(GARDO_EXPORTER.fileSlug("gardo-motor-seo"), [
-      { name: "Ranking SEO", headers: ["Pos", "Palavra-Chave", "Peso"], rows: ranked.map((r, i) => [String(i + 1), r.kw, String(r.score)]) },
-      { name: "Matriz ABC", headers: ["Caixa A (Produtos)", "Caixa B (Diferenciais)", "Caixa C (Bairros)"], rows: document.getElementById("seo-produtos").value.split("\n").filter(Boolean).map((p, i) => [p.trim(), (document.getElementById("seo-diferenciais").value.split("\n")[i] || "").trim(), (document.getElementById("seo-bairros").value.split("\n")[i] || "").trim()]) }
-    ]);
-  }
-
-  function abrirModalExportWhats() {
-    const ranked = activeSiteKeywords.map(kw => ({ kw, score: calcularPesoSEO(kw) })).sort((a, b) => b.score - a.score);
-    lastExportWhatsText = GARDO_EXPORTER.buildWhatsText({
-      title: "Motor de Tração SEO",
-      periodLabel: seoCicloLiberado ? "LIBERADO" : `TRAVADO ATÉ ${seoProximaDataStr}`,
-      kpis: [
-        { label: "Termos Ativos", value: String(activeSiteKeywords.length) },
-        { label: "Geradas na Sessão", value: String(generatedCombos.length) }
-      ],
-      blocks: [{ title: "🏆 TOP 5 KEYWORDS", items: ranked.slice(0, 5).map((r, i) => `${i + 1}º ${r.kw} (${r.score})`) }]
-    });
-    document.getElementById("exp-wpp-preview").textContent = lastExportWhatsText;
-    document.getElementById("export-whats-modal").classList.add("open");
-  }
+  function exportarMotorPDF() { const ranked = activeSiteKeywords.map(kw => ({ kw, score: calcularPesoSEO(kw) })).sort((a,b) => b.score - a.score); GARDO_EXPORTER.openPDF({ title: "Motor de Tração — SEO & Campanhas", periodLabel: seoCicloLiberado ? "CICLO LIBERADO" : `TRAVADO ATÉ ${seoProximaDataStr}`, kpis: [{ label: "Combinações Geradas", value: String(generatedCombos.length), sub: "Matriz A/B/C" }, { label: "Termos Ativos no Site", value: String(activeSiteKeywords.length), sub: "Complemento SEO" }, { label: "Campanhas Prontas", value: "3 + 1", sub: "5★, Reativação e Viral" }], sections: [{ title: "Ranking de Palavras-Chave Ativas", headers: ["#", "Palavra-Chave", "Peso"], rows: ranked.map((r,i)=>[String(i+1),r.kw,String(r.score)]) }, { title: "Caixa A — Produtos / Termos", headers: ["Termo"], rows: document.getElementById("seo-produtos").value.split("\n").filter(Boolean).map(t=>[t.trim()]) }, { title: "Caixa C — Bairros / Setores", headers: ["Setor"], rows: document.getElementById("seo-bairros").value.split("\n").filter(Boolean).map(t=>[t.trim()]) }] }); }
+  function exportarMotorXLS() { const ranked = activeSiteKeywords.map(kw => ({ kw, score: calcularPesoSEO(kw) })).sort((a,b) => b.score - a.score); GARDO_EXPORTER.downloadXLS(GARDO_EXPORTER.fileSlug("gardo-motor-seo"), [{ name: "Ranking SEO", headers: ["Pos", "Palavra-Chave", "Peso"], rows: ranked.map((r,i)=>[String(i+1),r.kw,String(r.score)]) }, { name: "Matriz ABC", headers: ["Caixa A (Produtos)", "Caixa B (Diferenciais)", "Caixa C (Bairros)"], rows: document.getElementById("seo-produtos").value.split("\n").filter(Boolean).map((p,i)=>[p.trim(),(document.getElementById("seo-diferenciais").value.split("\n")[i]||"").trim(),(document.getElementById("seo-bairros").value.split("\n")[i]||"").trim()]) }]); }
+  function abrirModalExportWhats() { const ranked = activeSiteKeywords.map(kw => ({ kw, score: calcularPesoSEO(kw) })).sort((a,b) => b.score - a.score); lastExportWhatsText = GARDO_EXPORTER.buildWhatsText({ title: "Motor de Tração SEO", periodLabel: seoCicloLiberado ? "LIBERADO" : `TRAVADO ATÉ ${seoProximaDataStr}`, kpis: [{ label: "Termos Ativos", value: String(activeSiteKeywords.length) }, { label: "Geradas na Sessão", value: String(generatedCombos.length) }], blocks: [{ title: "🏆 TOP 5 KEYWORDS", items: ranked.slice(0,5).map((r,i)=>`${i+1}º ${r.kw} (${r.score})`) }] }); document.getElementById("exp-wpp-preview").textContent = lastExportWhatsText; document.getElementById("export-whats-modal").classList.add("open"); }
   function fecharModalExportWhats() { document.getElementById("export-whats-modal").classList.remove("open"); }
   function copiarTextoExportWhats() { navigator.clipboard.writeText(lastExportWhatsText).then(() => toast("RELATÓRIO COPIADO!")); }
-  function enviarExportWhats() {
-    const digits = cleanWhatsDigits(document.getElementById("exp-wpp-num")?.value || "") || cleanWhatsDigits(WHATSAPP_NUM);
-    const target = digits.startsWith("55") ? digits : ("55" + digits);
-    window.open(`https://wa.me/${target}?text=${encodeURIComponent(lastExportWhatsText)}`, "_blank", "noopener");
-  }
+  function enviarExportWhats() { const d = cleanWhatsDigits(document.getElementById("exp-wpp-num")?.value || "") || cleanWhatsDigits(WHATSAPP_NUM); window.open(`https://wa.me/${d.startsWith("55")?d:"55"+d}?text=${encodeURIComponent(lastExportWhatsText)}`, "_blank", "noopener"); }
 </script>
 </body>
 </html>
