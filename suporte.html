@@ -86,11 +86,17 @@
   .live-bar.err { background: #ef4444; color: #fff; border: 2px solid #fca5a5; }
 
   .wrap { max-width: 1140px; margin: 0 auto; padding: 8px 12px; width: 100%; }
-  @media (max-width: 768px) { .wrap { padding-top: 10px; } }
+  @media (max-width: 768px) { .wrap { padding-top: 8px; } }
 
+  /* CONGELAMENTO DOS COMANDOS NO TOPO (PRESERVANDO A LINHA ABAIXO) */
+  .sticky-eco-wrap {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(0, 0, 0, 0.96); backdrop-filter: blur(8px);
+    padding: 6px 0 8px; margin-bottom: 10px;
+    border-bottom: 1.5px solid var(--border);
+  }
   .eco-nav {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-    margin-bottom: 10px; padding-bottom: 9px; border-bottom: 1px solid var(--border);
   }
   .eco-btn {
     background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
@@ -100,6 +106,32 @@
   .eco-btn:hover { color: #ffffff; border-color: var(--orange); }
   .eco-btn.accent { color: #ffffff; border-color: rgba(255, 79, 0, 0.55); background: #140d0a; }
   @media (max-width: 480px) { .eco-btn { font-size: 10.5px; padding: 6px 5px; } }
+
+  .sticky-sup-nav {
+    position: sticky; top: 51px; z-index: 55;
+    background: rgba(0, 0, 0, 0.96); backdrop-filter: blur(8px);
+    padding: 8px 0 10px; margin: 6px 0 12px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .sup-nav {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%;
+  }
+  @media (max-width: 760px) {
+    .sup-nav {
+      display: flex; flex-wrap: nowrap; overflow-x: auto;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px;
+    }
+    .sup-nav::-webkit-scrollbar { display: none; }
+    .s-tab { flex: 0 0 auto; width: auto !important; min-width: max-content; padding: 8px 12px !important; white-space: nowrap !important; }
+  }
+
+  .s-tab {
+    background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
+    padding: 9px 7px; font-size: 11.5px; text-transform: uppercase; width: 100%; min-height: 40px;
+  }
+  .s-tab.active { background: var(--orange); color: #ffffff; border-color: var(--orange); }
+  .s-panel { display: none; }
+  .s-panel.active { display: block; }
 
   .hero-title {
     font-family: var(--font-title); font-size: clamp(19px, 4.2vw, 31px);
@@ -123,20 +155,16 @@
   }
   .login-box p { color: var(--muted); font-size: 13.5px; }
 
-  .sup-nav {
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
-    margin: 10px 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  /* OLHO NA CAIXA DE SENHA */
+  .pass-wrap { position: relative; width: 100%; display: flex; align-items: center; }
+  .pass-wrap .input { padding-right: 46px; }
+  .pass-eye {
+    position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    width: 36px; min-width: 36px; height: 34px; min-height: 34px;
+    background: transparent; border: none; color: var(--muted);
+    font-size: 17px; padding: 0; border-radius: 8px;
   }
-  @media (max-width: 860px) { .sup-nav { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 400px) { .sup-nav { grid-template-columns: 1fr; } }
-
-  .s-tab {
-    background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
-    padding: 9px 7px; font-size: 11.5px; text-transform: uppercase; width: 100%; min-height: 40px;
-  }
-  .s-tab.active { background: var(--orange); color: #ffffff; border-color: var(--orange); }
-  .s-panel { display: none; }
-  .s-panel.active { display: block; }
+  .pass-eye:hover { color: var(--orange); }
 
   .card {
     background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
@@ -173,6 +201,7 @@
     padding: 9px 11px; border-radius: 10px; font-family: var(--font-body);
     font-size: 14.5px; font-weight: 600; min-height: 40px;
   }
+  .upper-input { text-transform: uppercase; }
   input[type="time"], input[type="date"] {
     appearance: none; -webkit-appearance: none;
     padding: 9px 7px; font-size: 14px; text-align: center;
@@ -190,7 +219,6 @@
   }
   .btn-del-fast:hover { background: var(--red); color: #ffffff; }
 
-  /* LISTA DE ITENS DO PEDIDO MANUAL */
   .m-cart-box {
     background: #08080a; border: 1.5px dashed rgba(255, 79, 0, 0.55); border-radius: 10px;
     padding: 9px 10px; display: flex; flex-direction: column; gap: 6px;
@@ -210,7 +238,6 @@
     align-items: center; font-size: 14px; font-weight: 900;
   }
 
-  /* SELETOR DE 3 SONS DE PEDIDO */
   .sound-tri-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
   @media (max-width: 520px) { .sound-tri-grid { grid-template-columns: 1fr; } }
   .snd-opt-btn {
@@ -267,7 +294,6 @@
   .sched-time-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; width: 100%; }
   @media (max-width: 360px) { .sched-time-pair { grid-template-columns: 1fr; } }
 
-  /* SELETOR FOTO SITE / FOTO MOBILE + ENQUADRAMENTO INDEPENDENTE */
   .img-box {
     background: #050506; border: 1.5px dashed #3f3f46; border-radius: 12px;
     padding: 11px; display: flex; flex-direction: column; gap: 9px; width: 100%;
@@ -277,15 +303,11 @@
     background: #0c0c0f; color: var(--muted); border: 1.5px solid var(--border);
     padding: 8px 10px; font-size: 11px; text-transform: uppercase; min-height: 38px; width: 100%;
   }
-  .tgt-btn.active {
-    background: var(--orange); color: #ffffff; border-color: var(--orange);
-  }
+  .tgt-btn.active { background: var(--orange); color: #ffffff; border-color: var(--orange); }
   .img-prev-grid {
     display: grid; grid-template-columns: 1fr 118px; gap: 9px; align-items: stretch; width: 100%;
   }
-  @media (max-width: 420px) {
-    .img-prev-grid { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 420px) { .img-prev-grid { grid-template-columns: 1fr; } }
   .img-prev-slot {
     display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center;
     background: #0a0a0d; border: 1px solid var(--border); border-radius: 10px; padding: 7px;
@@ -335,9 +357,10 @@
   .op-card.st-pendente { border-left: 5px solid var(--gold); }
   .op-card.st-cancelado { border-left: 5px solid var(--red); opacity: 0.7; }
 
-  .op-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
-  .op-id { font-size: 14.5px; font-weight: 900; color: #ffffff; }
-  .op-tag { font-size: 10.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+  /* TAGS SEMPRE NA LINHA ABAIXO DO TÍTULO, ALINHADAS À ESQUERDA */
+  .op-top { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+  .op-id { font-size: 14.5px; font-weight: 900; color: #ffffff; line-height: 1.25; }
+  .op-tag { font-size: 10.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; display: inline-block; }
   .op-tag.pago { background: rgba(34,197,94,0.18); color: #4ade80; border: 1px solid var(--green); }
   .op-tag.pendente { background: rgba(245,166,35,0.18); color: #fbbf24; border: 1px solid var(--gold); }
   .op-tag.cancelado { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid var(--red); }
@@ -363,7 +386,6 @@
   }
   .m-item-body { padding: 12px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
 
-  /* POP-UPS PADRONIZADAS (BORDA LARANJA + X ANIMADO) */
   .modal-bg {
     position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9000;
     display: none; justify-content: center; align-items: center; padding: 14px 12px; overflow-y: auto;
@@ -411,18 +433,23 @@
 <div id="live-bar" class="live-bar"></div>
 
 <div class="wrap">
-  <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
-    <a class="eco-btn" href="./">← CARDÁPIO</a>
-    <span class="eco-btn accent" aria-current="page">🛠️ SUPORTE</span>
-    <a class="eco-btn" href="./motor.html">🚀 MOTOR →</a>
-  </nav>
+  <div class="sticky-eco-wrap">
+    <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
+      <a class="eco-btn" href="./">← CARDÁPIO</a>
+      <span class="eco-btn accent" aria-current="page">🛠️ SUPORTE</span>
+      <a class="eco-btn" href="./motor.html">🚀 MOTOR →</a>
+    </nav>
+  </div>
 
   <div id="login-screen" class="login-box">
     <h1 class="hero-title" style="font-size:20px;">SUPORTE <span>GARDO BURGER</span></h1>
     <p>Painel de controle operacional, pedidos, cardápio, horários, estoque e financeiro — exclusivo para o <strong>Senhor Alan</strong>.</p>
     <div class="field" style="text-align:left;">
       <label>Senha de Administrador</label>
-      <input type="password" id="pin-input" class="input" autocomplete="current-password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') doLogin()">
+      <div class="pass-wrap">
+        <input type="password" id="pin-input" class="input" autocomplete="current-password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') doLogin()">
+        <button type="button" class="pass-eye" aria-label="Mostrar ou ocultar senha" onclick="togglePassEye('pin-input', this)">👁️</button>
+      </div>
     </div>
     <button type="button" id="btn-login" class="btn-orange" onclick="doLogin()">🔓 ACESSAR PAINEL OPERACIONAL</button>
   </div>
@@ -433,13 +460,15 @@
       <p class="hero-sub">Controle em tempo real da GARDO BURGER • Setor Urias Magalhães, Goiânia</p>
     </header>
 
-    <nav class="sup-nav" aria-label="Módulos de Suporte">
-      <button type="button" class="s-tab active" onclick="openTab('pedidos', this)">📋 1. PEDIDOS & CAIXA</button>
-      <button type="button" class="s-tab" onclick="openTab('cardapio', this)">🍔 2. CARDÁPIO</button>
-      <button type="button" class="s-tab" onclick="openTab('horarios', this)">🕒 3. HORÁRIOS & FRETE</button>
-      <button type="button" class="s-tab" onclick="openTab('promos', this)">🎟️ 4. CUPONS & DESTAQUES</button>
-      <button type="button" class="s-tab" onclick="openTab('estoque', this)">📦 5. ESTOQUE & CUSTOS</button>
-    </nav>
+    <div class="sticky-sup-nav">
+      <nav class="sup-nav" aria-label="Módulos de Suporte">
+        <button type="button" class="s-tab active" onclick="openTab('pedidos', this)">📋 1. PEDIDOS & CAIXA</button>
+        <button type="button" class="s-tab" onclick="openTab('cardapio', this)">🍔 2. CARDÁPIO</button>
+        <button type="button" class="s-tab" onclick="openTab('horarios', this)">🕒 3. HORÁRIOS & FRETE</button>
+        <button type="button" class="s-tab" onclick="openTab('promos', this)">🎟️ 4. CUPONS & DESTAQUES</button>
+        <button type="button" class="s-tab" onclick="openTab('estoque', this)">📦 5. ESTOQUE & CUSTOS</button>
+      </nav>
+    </div>
 
     <!-- ================= 1. PEDIDOS & LANÇAMENTO MANUAL ================= -->
     <section id="tab-pedidos" class="s-panel active">
@@ -458,11 +487,11 @@
         </div>
         <div class="grid-3">
           <div class="field"><label>Canal</label><select id="m-canal"><option value="WHATSAPP">WhatsApp Direto</option><option value="BALCAO">Balcão / Retirada</option><option value="IFOOD">iFood</option></select></div>
-          <div class="field"><label>Cliente *</label><input type="text" id="m-cli" class="input" placeholder="Ex: Carlos Silva"></div>
-          <div class="field"><label>WhatsApp</label><input type="tel" id="m-tel" class="input" placeholder="Ex: 62999998888"></div>
+          <div class="field"><label>Cliente *</label><input type="text" id="m-cli" class="input upper-input" placeholder="EX: CARLOS SILVA"></div>
+          <div class="field"><label>WhatsApp</label><input type="tel" id="m-tel" class="input" maxlength="15" placeholder="(62) 99999-8888" oninput="formatWhatsInput(this)" onpaste="setTimeout(()=>formatWhatsInput(this),0)"></div>
         </div>
         <div class="grid-3">
-          <div class="field"><label>Item do Cardápio *</label><select id="m-item" onchange="atualizarTotalManual()"></select></div>
+          <div class="field"><label>Item do Cardápio (Somente Ativos) *</label><select id="m-item" onchange="atualizarTotalManual()"></select></div>
           <div class="field"><label>Quantidade</label><input type="number" id="m-qty" class="input" value="1" min="1" oninput="atualizarTotalManual()"></div>
           <div class="field"><label>Adicionar Mais Itens</label><button type="button" class="btn-sec" onclick="addManualItem()">➕ INCLUIR NA COMANDA</button></div>
         </div>
@@ -470,7 +499,7 @@
         <div id="m-cart-box" class="m-cart-box" style="display:none;"></div>
 
         <div class="grid-4">
-          <div class="field"><label>Bairro / Serviço</label><input type="text" id="m-bairro" class="input" placeholder="Ex: Urias Magalhães ou Retirada"></div>
+          <div class="field"><label>Bairro / Serviço</label><input type="text" id="m-bairro" class="input upper-input" placeholder="EX: URIAS MAGALHÃES OU RETIRADA"></div>
           <div class="field"><label>Frete (R$)</label><input type="text" inputmode="decimal" id="m-frete" class="input" value="5,00" oninput="atualizarTotalManual()"></div>
           <div class="field"><label>Desconto (R$)</label><input type="text" inputmode="decimal" id="m-desc" class="input" value="0" oninput="atualizarTotalManual()"></div>
           <div class="field"><label>Pagamento</label><select id="m-pag"><option value="PIX">Pix</option><option value="CARTAO">Cartão</option><option value="DINHEIRO">Dinheiro</option></select></div>
@@ -523,7 +552,7 @@
       <h2 class="sec-title-outer">CADASTRAR NOVO ITEM NO GRID</h2>
       <div class="card">
         <div class="grid-2">
-          <div class="field"><label>Nome do Produto *</label><input type="text" id="n-name" class="input" placeholder="Ex: X-INTERLAGOS DUPLO"></div>
+          <div class="field"><label>Nome do Produto *</label><input type="text" id="n-name" class="input upper-input" placeholder="EX: X-INTERLAGOS DUPLO"></div>
           <div class="field"><label>Categoria *</label>
             <select id="n-cat">
               <option value="Ofertas">Ofertas</option>
@@ -538,7 +567,7 @@
         <div class="grid-3">
           <div class="field"><label>Preço Atual (R$) *</label><input type="text" inputmode="decimal" id="n-price" class="input" placeholder="29,90"></div>
           <div class="field"><label>Preço Antigo (Riscado)</label><input type="text" inputmode="decimal" id="n-old" class="input" placeholder="Opcional"></div>
-          <div class="field"><label>Tag / Selo</label><input type="text" id="n-tag" class="input" placeholder="Ex: MAIS PEDIDO"></div>
+          <div class="field"><label>Tag / Selo</label><input type="text" id="n-tag" class="input upper-input" placeholder="EX: MAIS PEDIDO"></div>
         </div>
         <div class="grid-2">
           <div class="field"><label>Bandeira / Ícone</label>
@@ -557,7 +586,7 @@
             <select id="n-feat"><option value="false">Não (Padrão)</option><option value="true">Sim (Borda Dourada)</option></select>
           </div>
         </div>
-        <div class="field"><label>Descrição Completa *</label><textarea id="n-desc" placeholder="Ingredientes artesanais, pão brioche, Molho Supremo..."></textarea></div>
+        <div class="field"><label>Descrição Completa *</label><textarea id="n-desc" class="upper-input" placeholder="INGREDIENTES ARTESANAIS, PÃO BRIOCHE, MOLHO SUPREMO..."></textarea></div>
 
         <div class="img-box">
           <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Imagem & Enquadramento (Foto Site / Foto Mobile)</label>
@@ -625,7 +654,7 @@
 
         <div class="field">
           <label>Texto Exibido no Selo do Site</label>
-          <input type="text" id="cfg-texto-hor" class="input" placeholder="QUA A DOM 18H30 ÀS 23H00">
+          <input type="text" id="cfg-texto-hor" class="input upper-input" placeholder="QUA A DOM 18H30 ÀS 23H00">
         </div>
 
         <div class="field">
@@ -642,11 +671,11 @@
       <div class="card">
         <div class="grid-3">
           <div class="field"><label>Modo de Frete</label><select id="fr-modo"><option value="FIXO">Faixas Fixas (KM)</option><option value="KM">Cálculo por KM</option></select></div>
-          <div class="field"><label>Faixa 1 — Rótulo</label><input type="text" id="fr-f1l" class="input" value="Até 4 km"></div>
+          <div class="field"><label>Faixa 1 — Rótulo</label><input type="text" id="fr-f1l" class="input upper-input" value="ATÉ 4 KM"></div>
           <div class="field"><label>Faixa 1 — Valor (R$)</label><input type="text" inputmode="decimal" id="fr-f1v" class="input" value="5,00"></div>
         </div>
         <div class="grid-3">
-          <div class="field"><label>Faixa 2 — Rótulo</label><input type="text" id="fr-f2l" class="input" value="4 a 8 km"></div>
+          <div class="field"><label>Faixa 2 — Rótulo</label><input type="text" id="fr-f2l" class="input upper-input" value="4 A 8 KM"></div>
           <div class="field"><label>Faixa 2 — Valor (R$)</label><input type="text" inputmode="decimal" id="fr-f2v" class="input" value="7,00"></div>
           <div class="field"><label>Chave Pix Oficial</label><input type="text" id="cfg-pix" class="input"></div>
         </div>
@@ -690,7 +719,7 @@
       <h2 class="sec-title-outer">CUPONS DE DESCONTO</h2>
       <div class="card">
         <div class="grid-4">
-          <div class="field"><label>Código *</label><input type="text" id="c-code" class="input" placeholder="EX: GARDO10" style="text-transform:uppercase;"></div>
+          <div class="field"><label>Código *</label><input type="text" id="c-code" class="input upper-input" placeholder="EX: GARDO10"></div>
           <div class="field"><label>Tipo</label><select id="c-tipo"><option value="fixo">Valor Fixo (R$)</option><option value="porcentagem">Porcentagem (%)</option></select></div>
           <div class="field"><label>Valor *</label><input type="text" inputmode="decimal" id="c-val" class="input" placeholder="10"></div>
           <div class="field"><label>Pedido Mínimo (R$)</label><input type="text" inputmode="decimal" id="c-min" class="input" placeholder="35"></div>
@@ -709,12 +738,12 @@
           <div class="field"><label>Status da Enquete</label><select id="eq-ativo"><option value="true">Ativa no Cardápio</option><option value="false">Desativada</option></select></div>
           <div class="field"><label>Alternativa Correta</label><select id="eq-correta"><option value="A">Opção A</option><option value="B">Opção B</option><option value="C">Opção C</option><option value="D">Opção D</option></select></div>
         </div>
-        <div class="field"><label>Pergunta</label><input type="text" id="eq-perg" class="input"></div>
+        <div class="field"><label>Pergunta</label><input type="text" id="eq-perg" class="input upper-input"></div>
         <div class="grid-2">
-          <div class="field"><label>Opção A</label><input type="text" id="eq-a" class="input"></div>
-          <div class="field"><label>Opção B</label><input type="text" id="eq-b" class="input"></div>
-          <div class="field"><label>Opção C</label><input type="text" id="eq-c" class="input"></div>
-          <div class="field"><label>Opção D</label><input type="text" id="eq-d" class="input"></div>
+          <div class="field"><label>Opção A</label><input type="text" id="eq-a" class="input upper-input"></div>
+          <div class="field"><label>Opção B</label><input type="text" id="eq-b" class="input upper-input"></div>
+          <div class="field"><label>Opção C</label><input type="text" id="eq-c" class="input upper-input"></div>
+          <div class="field"><label>Opção D</label><input type="text" id="eq-d" class="input upper-input"></div>
         </div>
         <div class="grid-3">
           <div class="field"><label>Tipo Prêmio</label><select id="eq-tdesc"><option value="porcentagem">Porcentagem (%)</option><option value="fixo">Valor Fixo (R$)</option></select></div>
@@ -728,28 +757,28 @@
       </div>
     </section>
 
-    <!-- ================= 5. ESTOQUE, SAÍDAS & PRECIFICAÇÃO ================= -->
+    <!-- ================= 5. PRECIFICAÇÃO (TOPO), ESTOQUE & SAÍDAS ================= -->
     <section id="tab-estoque" class="s-panel">
-      <h2 class="sec-title-outer">LANÇAR SAÍDA / DESPESA DE CAIXA</h2>
-      <div class="card">
-        <div class="grid-3">
-          <div class="field"><label>Categoria</label><select id="s-cat"><option value="INSUMOS / CARNE">Insumos / Carne</option><option value="EMBALAGENS">Embalagens</option><option value="MOTOBOY / ENTREGA">Motoboy / Entrega</option><option value="CUSTO FIXO">Custo Fixo</option><option value="OUTROS">Outros</option></select></div>
-          <div class="field"><label>Descrição *</label><input type="text" id="s-desc" class="input" placeholder="Ex: Compra pão brioche"></div>
-          <div class="field"><label>Valor (R$) *</label><input type="text" inputmode="decimal" id="s-val" class="input" placeholder="120,00"></div>
-        </div>
-        <button type="button" class="btn-orange" onclick="registrarSaida()">💸 REGISTRAR SAÍDA NO CAIXA</button>
-      </div>
+      <h2 class="sec-title-outer">PRECIFICAÇÃO & MARGEM SOBRE CMV</h2>
+      <div class="list-stack" id="precif-list"></div>
 
       <h2 class="sec-title-outer">CONTROLE DE ESTOQUE & REPOSIÇÃO</h2>
       <div class="list-stack" id="insumos-list"></div>
 
-      <h2 class="sec-title-outer">PRECIFICAÇÃO & MARGEM SOBRE CMV</h2>
-      <div class="list-stack" id="precif-list"></div>
+      <h2 class="sec-title-outer">LANÇAR SAÍDA / DESPESA DE CAIXA</h2>
+      <div class="card">
+        <div class="grid-3">
+          <div class="field"><label>Categoria</label><select id="s-cat"><option value="INSUMOS / CARNE">Insumos / Carne</option><option value="EMBALAGENS">Embalagens</option><option value="MOTOBOY / ENTREGA">Motoboy / Entrega</option><option value="CUSTO FIXO">Custo Fixo</option><option value="OUTROS">Outros</option></select></div>
+          <div class="field"><label>Descrição *</label><input type="text" id="s-desc" class="input upper-input" placeholder="EX: COMPRA PÃO BRIOCHE"></div>
+          <div class="field"><label>Valor (R$) *</label><input type="text" inputmode="decimal" id="s-val" class="input" placeholder="120,00"></div>
+        </div>
+        <button type="button" class="btn-orange" onclick="registrarSaida()">💸 REGISTRAR SAÍDA NO CAIXA</button>
+      </div>
     </section>
   </div>
 </div>
 
-<!-- MODAL DE COMANDA PADRÃO GARDO BURGER (PADRONIZADO) -->
+<!-- MODAL DE COMANDA PADRÃO GARDO BURGER -->
 <div class="modal-bg" id="comanda-modal" onclick="if(event.target===this) fecharModalComanda()">
   <div class="modal-box">
     <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalComanda()">✕</button>
@@ -766,6 +795,25 @@
   </div>
 </div>
 
+<!-- MODAL DE EDIÇÃO DE CUPOM -->
+<div class="modal-bg" id="edit-cupom-modal" onclick="if(event.target===this) fecharModalCupom()">
+  <div class="modal-box">
+    <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalCupom()">✕</button>
+    <div class="card-head">
+      <h3>✏️ EDITAR CUPOM DE DESCONTO</h3>
+      <span class="badge-pill" id="ed-cup-code-lbl">CUPOM</span>
+    </div>
+    <input type="hidden" id="ed-cup-code">
+    <div class="grid-3">
+      <div class="field"><label>Tipo</label><select id="ed-cup-tipo"><option value="fixo">Valor Fixo (R$)</option><option value="porcentagem">Porcentagem (%)</option></select></div>
+      <div class="field"><label>Valor *</label><input type="text" inputmode="decimal" id="ed-cup-val" class="input"></div>
+      <div class="field"><label>Pedido Mínimo (R$)</label><input type="text" inputmode="decimal" id="ed-cup-min" class="input"></div>
+    </div>
+    <button type="button" id="btn-save-edit-cup" class="btn-orange" onclick="salvarEdicaoCupom()">💾 SALVAR ALTERAÇÕES DO CUPOM</button>
+    <button type="button" class="btn-sec" onclick="fecharModalCupom()">CANCELAR</button>
+  </div>
+</div>
+
 <!-- MODAL DE EDIÇÃO DE ITEM DO CARDÁPIO (FOTO SITE / FOTO MOBILE) -->
 <div class="modal-bg" id="edit-item-modal" onclick="if(event.target===this) fecharModalItem()">
   <div class="modal-box">
@@ -776,7 +824,7 @@
     </div>
     <input type="hidden" id="ed-id">
     <div class="grid-2">
-      <div class="field"><label>Nome</label><input type="text" id="ed-name" class="input"></div>
+      <div class="field"><label>Nome</label><input type="text" id="ed-name" class="input upper-input"></div>
       <div class="field"><label>Categoria</label>
         <select id="ed-cat">
           <option value="Ofertas">Ofertas</option>
@@ -791,7 +839,7 @@
     <div class="grid-3">
       <div class="field"><label>Preço (R$)</label><input type="text" inputmode="decimal" id="ed-price" class="input"></div>
       <div class="field"><label>Preço Antigo</label><input type="text" inputmode="decimal" id="ed-old" class="input"></div>
-      <div class="field"><label>Tag</label><input type="text" id="ed-tag" class="input"></div>
+      <div class="field"><label>Tag</label><input type="text" id="ed-tag" class="input upper-input"></div>
     </div>
     <div class="grid-2">
       <div class="field"><label>Bandeira</label>
@@ -810,7 +858,7 @@
         <select id="ed-feat"><option value="false">Não</option><option value="true">Sim</option></select>
       </div>
     </div>
-    <div class="field"><label>Descrição</label><textarea id="ed-desc"></textarea></div>
+    <div class="field"><label>Descrição</label><textarea id="ed-desc" class="upper-input"></textarea></div>
 
     <div class="img-box">
       <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Enquadramento Individual (Foto Site / Foto Mobile)</label>
@@ -861,6 +909,7 @@
   const WHATSAPP_NUM = "5562982851065";
   const CACHE_KEY = "gardo_sheet_cache_v1";
   const SOUND_KEY = "gardo_order_sound_v1";
+  const ORDEM_CATS = ["Ofertas", "Os Lendários", "Pole Position", "Pit Stop", "Fritas & Adicionais", "Bebidas"];
   const DIAS_SEMANA = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
   const DIAS_CURTO = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
 
@@ -891,6 +940,54 @@
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fmtNum = v => Number(v || 0).toFixed(2).replace(".", ",");
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+  /* ================= OLHO NA SENHA, CAIXA ALTA & TRATAMENTO WHATSAPP ================= */
+  function togglePassEye(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+    const isPass = inp.type === "password";
+    inp.type = isPass ? "text" : "password";
+    if (btn) btn.textContent = isPass ? "🙈" : "👁️";
+  }
+
+  function formatWhatsInput(el) {
+    if (!el) return;
+    let digits = String(el.value || "").replace(/\D/g, "");
+    if (digits.startsWith("55") && digits.length >= 12) {
+      digits = digits.slice(2);
+    }
+    digits = digits.slice(0, 11);
+    let formatted = digits;
+    if (digits.length > 2) {
+      const ddd = digits.slice(0, 2);
+      const rest = digits.slice(2);
+      if (rest.length > 5) {
+        const splitIdx = rest.length === 9 ? 5 : 4;
+        formatted = `(${ddd}) ${rest.slice(0, splitIdx)}-${rest.slice(splitIdx)}`;
+      } else {
+        formatted = `(${ddd}) ${rest}`;
+      }
+    }
+    el.value = formatted;
+  }
+
+  function cleanWhatsDigits(raw) {
+    let d = String(raw || "").replace(/\D/g, "");
+    if (d.startsWith("55") && d.length >= 12) d = d.slice(2);
+    return d.slice(0, 11);
+  }
+
+  document.addEventListener("input", function(ev) {
+    const t = ev.target;
+    if (t && t.classList && t.classList.contains("upper-input")) {
+      const start = t.selectionStart, end = t.selectionEnd;
+      const up = t.value.toUpperCase();
+      if (t.value !== up) {
+        t.value = up;
+        try { t.setSelectionRange(start, end); } catch (e) {}
+      }
+    }
+  });
 
   function isEditingSection(sectionId) {
     const active = document.activeElement;
@@ -1381,7 +1478,7 @@
   }
 
   function renderAll(force) {
-    const snapPed = JSON.stringify({ p: TELE_DATA.pedidos, l: TELE_DATA.leads, m: (PUBLIC_DATA.menu || []).map(x => [x.id, x.name, x.price]) });
+    const snapPed = JSON.stringify({ p: TELE_DATA.pedidos, l: TELE_DATA.leads, m: (PUBLIC_DATA.menu || []).map(x => [x.id, x.name, x.price, x.ativo, x.cat]) });
     if (force || snapPed !== LAST_SNAP_PEDIDOS) {
       LAST_SNAP_PEDIDOS = snapPed;
       renderPedidos(force);
@@ -1425,6 +1522,18 @@
     }
   }
   /* ================= PEDIDOS, COMANDA & LANÇAMENTO MANUAL MULTI-ITENS ================= */
+  function getActiveMenuOrdered() {
+    const ativos = (PUBLIC_DATA.menu || []).filter(m => m && m.ativo);
+    const ordered = [];
+    ORDEM_CATS.forEach(cat => {
+      ativos.filter(m => m.cat === cat).forEach(m => ordered.push(m));
+    });
+    ativos.forEach(m => {
+      if (!ordered.some(x => x.id === m.id)) ordered.push(m);
+    });
+    return ordered;
+  }
+
   function renderManualCart() {
     const box = document.getElementById("m-cart-box");
     if (!box) return;
@@ -1445,7 +1554,7 @@
   function addManualItem() {
     const sel = document.getElementById("m-item");
     const opt = sel && sel.options[sel.selectedIndex];
-    if (!opt) { toast("SELECIONE UM ITEM DO CARDÁPIO", true); return; }
+    if (!opt || !opt.value) { toast("SELECIONE UM ITEM DO CARDÁPIO", true); return; }
     const qty = Math.max(1, parseInt(document.getElementById("m-qty").value, 10) || 1);
     const price = parseDec(opt.getAttribute("data-price"));
     const id = opt.value;
@@ -1468,7 +1577,7 @@
     if (manualCart.length) return manualCart.map(x => Object.assign({}, x));
     const sel = document.getElementById("m-item");
     const opt = sel && sel.options[sel.selectedIndex];
-    if (!opt) return [];
+    if (!opt || !opt.value) return [];
     const qty = Math.max(1, parseInt(document.getElementById("m-qty").value, 10) || 1);
     const price = parseDec(opt.getAttribute("data-price"));
     return [{
@@ -1526,7 +1635,7 @@
     currentComandaText = montarComandaPadrao(p);
     document.getElementById("cmd-modal-id").textContent = p.id;
     document.getElementById("cmd-texto-box").textContent = currentComandaText;
-    const phoneDigits = String(p.whatsapp || "").replace(/\D/g, "") || WHATSAPP_NUM;
+    const phoneDigits = cleanWhatsDigits(p.whatsapp) || WHATSAPP_NUM;
     const targetNum = phoneDigits.startsWith("55") ? phoneDigits : ("55" + phoneDigits);
     document.getElementById("cmd-whats-link").href = `https://wa.me/${targetNum}?text=${encodeURIComponent(currentComandaText)}`;
     document.getElementById("comanda-modal").classList.add("open");
@@ -1556,7 +1665,21 @@
     const selItem = document.getElementById("m-item");
     if (selItem && (force || document.activeElement !== selItem)) {
       const prevVal = selItem.value;
-      const newOpts = (PUBLIC_DATA.menu || []).map(m => `<option value="${esc(m.id)}" data-price="${m.price}" data-cat="${esc(m.cat)}" data-name="${esc(m.name)}">${esc(m.name)} (${fmt(m.price)})</option>`).join("");
+      const ativosOrd = getActiveMenuOrdered();
+      let newOpts = "";
+      if (!ativosOrd.length) {
+        newOpts = `<option value="">Nenhum item ativo no cardápio</option>`;
+      } else {
+        const cats = [...new Set(ativosOrd.map(m => m.cat))];
+        cats.forEach(cat => {
+          const itemsCat = ativosOrd.filter(m => m.cat === cat);
+          newOpts += `<optgroup label="${esc(cat.toUpperCase())}">`;
+          itemsCat.forEach(m => {
+            newOpts += `<option value="${esc(m.id)}" data-price="${m.price}" data-cat="${esc(m.cat)}" data-name="${esc(m.name)}">${esc(m.name)} (${fmt(m.price)})</option>`;
+          });
+          newOpts += `</optgroup>`;
+        });
+      }
       if (selItem.innerHTML !== newOpts) {
         selItem.innerHTML = newOpts;
         if (prevVal && Array.from(selItem.options).some(o => o.value === prevVal)) selItem.value = prevVal;
@@ -1579,8 +1702,8 @@
     listEl.innerHTML = filtrados.slice(0, 60).map(p => {
       const stUpper = normSt(p.status) || "PENDENTE";
       const stCls = stUpper === "PAGO" ? "pago" : (stUpper === "CANCELADO" ? "cancelado" : "pendente");
-      const phoneClean = String(p.whatsapp || "").replace(/\D/g, "");
-      const whatsUrl = phoneClean ? `https://wa.me/${phoneClean.startsWith("55") ? phoneClean : "55" + phoneClean}?text=${encodeURIComponent("Olá " + (p.cliente || "") + ", sobre seu pedido " + p.id + " na GARDO BURGER:")}` : "";
+      const phoneClean = cleanWhatsDigits(p.whatsapp);
+      const whatsUrl = phoneClean ? `https://wa.me/55${phoneClean}?text=${encodeURIComponent("Olá " + (p.cliente || "") + ", sobre seu pedido " + p.id + " na GARDO BURGER:")}` : "";
       return `<div class="op-card st-${stCls}">
         <div class="op-top">
           <span class="op-id">${esc(p.id)} • ${esc(p.cliente)}</span>
@@ -1605,24 +1728,25 @@
   }
 
   async function lancarPedidoManual(statusInicial) {
-    const cli = document.getElementById("m-cli").value.trim();
+    const cli = document.getElementById("m-cli").value.trim().toUpperCase();
     const itens = getManualOrderItems();
     if (!cli || !itens.length) { toast("INFORME O CLIENTE E PELO MENOS 1 ITEM", true); return; }
 
+    const telClean = cleanWhatsDigits(document.getElementById("m-tel").value);
     const subtotal = itens.reduce((acc, it) => acc + (Number(it.price || 0) * Number(it.qty || 1)), 0);
     const frete = parseDec(document.getElementById("m-frete").value);
     const desconto = parseDec(document.getElementById("m-desc").value);
     const total = Math.max(0, subtotal - desconto) + frete;
-    const bairro = document.getElementById("m-bairro").value.trim();
+    const bairro = document.getElementById("m-bairro").value.trim().toUpperCase();
     const stFinal = statusInicial === "PENDENTE" ? "PENDENTE" : "PAGO";
 
     const payload = {
       action: "addPedidoManual",
       canal: document.getElementById("m-canal").value,
-      cliente: cli.toUpperCase(),
-      whatsapp: document.getElementById("m-tel").value.trim(),
-      servico: bairro.toUpperCase().includes("RETIRAD") ? "RETIRAR NA LOJA" : "ENTREGA",
-      bairro: (bairro || "URIAS MAGALHÃES").toUpperCase(),
+      cliente: cli,
+      whatsapp: telClean,
+      servico: bairro.includes("RETIRAD") ? "RETIRAR NA LOJA" : "ENTREGA",
+      bairro: bairro || "URIAS MAGALHÃES",
       itens,
       subtotal: Number(subtotal.toFixed(2)),
       desconto: Number(desconto.toFixed(2)),
@@ -1760,7 +1884,7 @@
       tag: document.getElementById("n-tag").value.trim().toUpperCase(),
       flag: document.getElementById("n-flag").value,
       featured: document.getElementById("n-feat").value === "true",
-      desc: document.getElementById("n-desc").value.trim(),
+      desc: document.getElementById("n-desc").value.trim().toUpperCase(),
       img: finalImg
     };
 
@@ -1829,7 +1953,7 @@
       tag: document.getElementById("ed-tag").value.trim().toUpperCase(),
       flag: document.getElementById("ed-flag").value,
       featured: document.getElementById("ed-feat").value === "true",
-      desc: document.getElementById("ed-desc").value.trim(),
+      desc: document.getElementById("ed-desc").value.trim().toUpperCase(),
       img: finalImg
     };
 
@@ -1851,6 +1975,7 @@
     LAST_SNAP_MENU = JSON.stringify(PUBLIC_DATA.menu);
     broadcastEcossistema();
     renderAdminMenu();
+    renderPedidos(true);
     fecharModalItem();
     toast("ITEM E ENQUADRAMENTO CONFIRMADOS NA PLANILHA!");
   }
@@ -1886,6 +2011,7 @@
     if (it) recentMenuEdits[id] = { data: Object.assign({}, it), until: Date.now() + 15000 };
     LAST_SNAP_MENU = JSON.stringify(PUBLIC_DATA.menu);
     broadcastEcossistema();
+    renderPedidos(true);
     toast(ativo ? "ITEM VISÍVEL!" : "ITEM OCULTO!");
   }
 
@@ -1907,6 +2033,7 @@
     delete recentMenuEdits[id];
     LAST_SNAP_MENU = JSON.stringify(PUBLIC_DATA.menu);
     broadcastEcossistema();
+    renderPedidos(true);
     toast("ITEM EXCLUÍDO DA PLANILHA!");
   }
 
@@ -1970,12 +2097,12 @@
       </div>`;
     }).join("");
 
-    let fr = { modo: "FIXO", f1Label: "Até 4 km", f1Val: 5, f2Label: "4 a 8 km", f2Val: 7 };
+    let fr = { modo: "FIXO", f1Label: "ATÉ 4 KM", f1Val: 5, f2Label: "4 A 8 KM", f2Val: 7 };
     try { if (c.freteConfig) fr = Object.assign(fr, JSON.parse(c.freteConfig)); } catch (e) {}
     document.getElementById("fr-modo").value = fr.modo || "FIXO";
-    document.getElementById("fr-f1l").value = fr.f1Label || "Até 4 km";
+    document.getElementById("fr-f1l").value = fr.f1Label || "ATÉ 4 KM";
     document.getElementById("fr-f1v").value = fmtNum(fr.f1Val ?? 5);
-    document.getElementById("fr-f2l").value = fr.f2Label || "4 a 8 km";
+    document.getElementById("fr-f2l").value = fr.f2Label || "4 A 8 KM";
     document.getElementById("fr-f2v").value = fmtNum(fr.f2Val ?? 7);
     document.getElementById("cfg-pix").value = c.pixChave || "+5562982851065";
     document.getElementById("cfg-pagbank").value = c.pagbankLink || "";
@@ -2037,9 +2164,9 @@
   async function salvarOperacaoGeral() {
     const freteObj = {
       modo: document.getElementById("fr-modo").value,
-      f1Label: document.getElementById("fr-f1l").value.trim(),
+      f1Label: document.getElementById("fr-f1l").value.trim().toUpperCase(),
       f1Val: parseDec(document.getElementById("fr-f1v").value),
-      f2Label: document.getElementById("fr-f2l").value.trim(),
+      f2Label: document.getElementById("fr-f2l").value.trim().toUpperCase(),
       f2Val: parseDec(document.getElementById("fr-f2v").value),
       f3Label: "Acima de 8 km (Consultar Uber Envios)",
       kmBase: 3, kmValor: 1.5
@@ -2077,7 +2204,7 @@
     toast("FRETE, PIX E LOGO CONFIRMADOS NA PLANILHA!");
   }
 
-  /* ================= CUPONS, 2 CARDS DE DESTAQUE & ENQUETE ================= */
+  /* ================= CUPONS (CRIAR, EDITAR, ATIVAR, EXCLUIR), DESTAQUES & ENQUETE ================= */
   function renderPromos() {
     const cups = PUBLIC_DATA.cupons || {};
     const cList = document.getElementById("cupons-list");
@@ -2088,8 +2215,9 @@
           <span class="op-tag ${c.ativo ? 'pago' : 'cancelado'}">${c.ativo ? 'ATIVO' : 'INATIVO'}</span>
         </div>
         <div style="font-size:12.5px; color:var(--muted);">Pedido mínimo: ${fmt(c.minimo)} ${c.usoUnico ? '• Uso único' : ''}</div>
-        <div class="grid-2">
+        <div class="grid-3">
           <button type="button" class="${c.ativo ? 'btn-gold' : 'btn-green'}" onclick="toggleCupom('${esc(code)}', ${!c.ativo})">${c.ativo ? '⏸ DESATIVAR' : '▶ ATIVAR'}</button>
+          <button type="button" class="btn-orange" onclick="abrirModalCupom('${esc(code)}')">✏️ EDITAR</button>
           <button type="button" class="btn-del-fast" onclick="excluirCupom('${esc(code)}')">🗑️ EXCLUIR</button>
         </div>
       </div>`).join("");
@@ -2115,13 +2243,13 @@
               <option value="cupom" ${tipoAtual === 'cupom' ? 'selected' : ''}>Cupom Interativo</option>
             </select>
           </div>
-          <div class="field"><label>Tag / Selo</label><input type="text" id="d-tag-${idx}" class="input" value="${esc(d.tag)}"></div>
+          <div class="field"><label>Tag / Selo</label><input type="text" id="d-tag-${idx}" class="input upper-input" value="${esc(d.tag)}"></div>
         </div>
         <div class="grid-2">
-          <div class="field"><label>Título / Nome (ou Pergunta da Enquete)</label><input type="text" id="d-tit-${idx}" class="input" value="${esc(d.titulo)}"></div>
-          <div class="field"><label>Texto do Botão</label><input type="text" id="d-btn-${idx}" class="input" value="${esc(d.btnTexto || (tipoAtual === 'enquete' ? 'CONFIRMAR RESPOSTA' : (tipoAtual === 'cupom' ? 'COPIAR E USAR CUPOM' : 'ACESSAR AGORA')))}"></div>
+          <div class="field"><label>Título / Nome (ou Pergunta da Enquete)</label><input type="text" id="d-tit-${idx}" class="input upper-input" value="${esc(d.titulo)}"></div>
+          <div class="field"><label>Texto do Botão</label><input type="text" id="d-btn-${idx}" class="input upper-input" value="${esc(d.btnTexto || (tipoAtual === 'enquete' ? 'CONFIRMAR RESPOSTA' : (tipoAtual === 'cupom' ? 'COPIAR E USAR CUPOM' : 'ACESSAR AGORA')))}"></div>
         </div>
-        <div class="field"><label>Breve Descrição (ou Alternativas A|B|C|D)</label><input type="text" id="d-desc-${idx}" class="input" value="${esc(d.desc)}"></div>
+        <div class="field"><label>Breve Descrição (ou Alternativas A|B|C|D)</label><input type="text" id="d-desc-${idx}" class="input upper-input" value="${esc(d.desc)}"></div>
         <div class="field"><label>Link do Anúncio / ID do Item / Código do Cupom / Letra Correta</label><input type="text" id="d-val-${idx}" class="input" value="${esc(d.valorAcao)}"></div>
 
         <div class="img-box">
@@ -2182,6 +2310,52 @@
     document.getElementById("eq-min").value = eq.minimo || 30;
   }
 
+  function abrirModalCupom(code) {
+    const c = (PUBLIC_DATA.cupons || {})[code];
+    if (!c) return;
+    document.getElementById("ed-cup-code").value = code;
+    document.getElementById("ed-cup-code-lbl").textContent = code;
+    document.getElementById("ed-cup-tipo").value = c.tipo || "fixo";
+    document.getElementById("ed-cup-val").value = fmtNum(c.valor || 0);
+    document.getElementById("ed-cup-min").value = fmtNum(c.minimo || 0);
+    document.getElementById("edit-cupom-modal").classList.add("open");
+  }
+
+  function fecharModalCupom() { document.getElementById("edit-cupom-modal").classList.remove("open"); }
+
+  async function salvarEdicaoCupom() {
+    const code = document.getElementById("ed-cup-code").value.trim().toUpperCase();
+    const tipo = document.getElementById("ed-cup-tipo").value;
+    const valor = parseDec(document.getElementById("ed-cup-val").value);
+    const minimo = parseDec(document.getElementById("ed-cup-min").value);
+    if (!code || valor <= 0) { toast("INFORME UM VALOR VÁLIDO", true); return; }
+
+    const btn = document.getElementById("btn-save-edit-cup");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO CUPOM..."; }
+
+    const r = await apiPost({ action: "updateCoupon", code, tipo, valor, minimo });
+
+    if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR ALTERAÇÕES DO CUPOM"; }
+
+    if (!r || !r.ok) {
+      toast("ERRO AO EDITAR CUPOM: " + (r && r.error ? r.error : "FALHA NA PLANILHA"), true);
+      return;
+    }
+
+    if (PUBLIC_DATA.cupons[code]) {
+      PUBLIC_DATA.cupons[code].tipo = tipo;
+      PUBLIC_DATA.cupons[code].valor = valor;
+      PUBLIC_DATA.cupons[code].minimo = minimo;
+      PUBLIC_DATA.cupons[code].desc = tipo === "porcentagem" ? `${valor}% OFF` : `${fmt(valor)} OFF`;
+    }
+    recentPromosUntil = Date.now() + 15000;
+    LAST_SNAP_PROMOS = JSON.stringify({ c: PUBLIC_DATA.cupons, d: PUBLIC_DATA.destaques, e: PUBLIC_DATA.enquete });
+    broadcastEcossistema();
+    renderPromos();
+    fecharModalCupom();
+    toast("CUPOM EDITADO E CONFIRMADO NA PLANILHA!");
+  }
+
   function toggleDestFields(idx) {
     const tipo = document.getElementById("d-tipo-" + idx)?.value;
     const descEl = document.getElementById("d-desc-" + idx);
@@ -2189,19 +2363,19 @@
     const btnEl = document.getElementById("d-btn-" + idx);
     if (!descEl || !valEl || !btnEl) return;
     if (tipo === "enquete") {
-      descEl.placeholder = "Ex: Opção A | Opção B | Opção C | Opção D";
+      descEl.placeholder = "EX: OPÇÃO A | OPÇÃO B | OPÇÃO C | OPÇÃO D";
       valEl.placeholder = "Letra correta (A, B, C ou D)";
       if (!btnEl.value.trim()) btnEl.value = "CONFIRMAR RESPOSTA";
     } else if (tipo === "cupom") {
-      descEl.placeholder = "Ex: 15% OFF em pedidos acima de R$ 40";
+      descEl.placeholder = "EX: 15% OFF EM PEDIDOS ACIMA DE R$ 40";
       valEl.placeholder = "Código do cupom (ex: GARDO15)";
       if (!btnEl.value.trim()) btnEl.value = "COPIAR E APLICAR CUPOM";
     } else if (tipo === "item") {
-      descEl.placeholder = "Descrição curta do combo ou item";
+      descEl.placeholder = "DESCRIÇÃO CURTA DO COMBO OU ITEM";
       valEl.placeholder = "ID do item no cardápio";
       if (!btnEl.value.trim()) btnEl.value = "+ ADICIONAR COMBO";
     } else {
-      descEl.placeholder = "Breve descrição do anúncio / cartão de visita";
+      descEl.placeholder = "BREVE DESCRIÇÃO DO ANÚNCIO / CARTÃO DE VISITA";
       valEl.placeholder = "https://... (link do botão)";
       if (!btnEl.value.trim()) btnEl.value = "ACESSAR AGORA";
     }
@@ -2275,7 +2449,7 @@
       tag: document.getElementById("d-tag-" + idx).value.trim().toUpperCase(),
       titulo: document.getElementById("d-tit-" + idx).value.trim().toUpperCase(),
       btnTexto: document.getElementById("d-btn-" + idx).value.trim().toUpperCase(),
-      desc: document.getElementById("d-desc-" + idx).value.trim(),
+      desc: document.getElementById("d-desc-" + idx).value.trim().toUpperCase(),
       tipoAcao: document.getElementById("d-tipo-" + idx).value,
       valorAcao: document.getElementById("d-val-" + idx).value.trim(),
       img: finalImg,
@@ -2363,7 +2537,7 @@
 
   /* ================= SAÍDAS, ESTOQUE & PRECIFICAÇÃO ================= */
   async function registrarSaida() {
-    const desc = document.getElementById("s-desc").value.trim();
+    const desc = document.getElementById("s-desc").value.trim().toUpperCase();
     const valor = parseDec(document.getElementById("s-val").value);
     if (!desc || valor <= 0) { toast("INFORME DESCRIÇÃO E VALOR", true); return; }
 
