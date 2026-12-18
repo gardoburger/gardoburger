@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>PADDOCK GARDO & PODIUM — GARDO BURGER</title>
+
+<!-- GOOGLE ANALYTICS 4 (G-NNYPDQ2C7V) & DATA LAYER GTM (GTM-NZ6L95PM) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NNYPDQ2C7V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-NNYPDQ2C7V', { send_page_view: false });
+  window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js', gtm_id: 'GTM-NZ6L95PM' });
+
+  function gardoTrack(eventName, params) {
+    try {
+      const payload = Object.assign({ gtm_container: 'GTM-NZ6L95PM' }, params || {});
+      if (typeof gtag === 'function') gtag('event', eventName, payload);
+      if (Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({ event: eventName }, payload));
+    } catch (e) {}
+  }
+  function gardoPageView(viewPath, viewTitle) {
+    gardoTrack('page_view', { page_path: viewPath, page_title: viewTitle, page_location: window.location.href });
+  }
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #121215;
+    --surface-2: #18181d;
+    --border: #272730;
+    --orange: #FF4F00;
+    --orange-hover: #FF6B00;
+    --orange-ring: rgba(255, 79, 0, 0.55);
+    --gold: #F5A623;
+    --green: #22c55e;
+    --red: #ef4444;
+    --blue: #38bdf8;
+    --text: #ffffff;
+    --muted: #d4d4de;
+    --font-title: 'Eurostile Extended', 'Eurostile', 'Michroma', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+    --font-accent: 'Montserrat', 'Roboto', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; max-width: 100vw; height: 100%;
+    overflow: hidden; overscroll-behavior: none;
+    background: #000000; color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input, select, textarea, button, a { min-width: 0; max-width: 100%; }
+  button, a {
+    font-family: var(--font-body); font-weight: 900; text-decoration: none; cursor: pointer;
+    min-height: 42px; display: inline-flex; align-items: center; justify-content: center;
+    text-align: center; white-space: normal; overflow-wrap: break-word; line-height: 1.2;
+    border-radius: 10px;
+    transition: transform 0.08s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  button:active:not(:disabled), a:active { transform: scale(0.96); }
+  button:disabled { opacity: 0.6; cursor: not-allowed; }
+  button:focus-visible, a:focus-visible, input:focus, select:focus, textarea:focus {
+    outline: none !important; border-color: var(--orange) !important; box-shadow: 0 0 0 2px var(--orange-ring) !important;
+  }
+
+  .live-bar {
+    position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 9999;
+    width: min(94%, 640px); padding: 11px 15px; border-radius: 11px;
+    font-size: 13.5px; text-transform: uppercase; text-align: center;
+    display: none; font-weight: 900; box-shadow: 0 10px 28px rgba(0,0,0,0.9);
+  }
+  .live-bar.show { display: block; }
+  .live-bar.ok { background: #22c55e; color: #052e16; border: 2px solid #86efac; }
+  .live-bar.err { background: #ef4444; color: #fff; border: 2px solid #fca5a5; }
+
+  #pd-shell {
+    position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%;
+    display: flex; flex-direction: column; overflow: hidden; background: #000000;
+  }
+  .frozen-eco-top {
+    flex-shrink: 0; width: 100%; background: #000000;
+    border-bottom: 1.5px solid var(--border); padding: 7px 12px; z-index: 60;
+  }
+  .eco-nav {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  }
+  .eco-btn {
+    background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
+    padding: 7px 6px; font-size: 11px; text-transform: uppercase; min-height: 36px; border-radius: 9px; gap: 4px;
+  }
+  .eco-btn:hover { color: #ffffff; border-color: var(--orange); }
+  .eco-btn.accent { color: #ffffff; border-color: rgba(255, 79, 0, 0.55); background: #140d0a; }
+  @media (max-width: 520px) { .eco-btn { font-size: 9.8px; padding: 6px 4px; } }
+
+  .pd-scroll-body {
+    flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden;
+    overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth; padding: 0 12px 76px; background: #000000;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
+
+  .pd-header-area { padding: 12px 0 6px; text-align: center; }
+  .hero-title {
+    font-family: var(--font-title); font-size: clamp(19px, 4.2vw, 31px);
+    letter-spacing: 1.5px; text-transform: uppercase; text-align: center; line-height: 1.15; font-weight: 900;
+  }
+  .hero-title span { color: var(--orange); }
+  .hero-sub { text-align: center; color: var(--muted); font-size: 13px; margin-top: 3px; font-weight: 500; }
+
+  .sync-pill {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+    background: #0c0c10; border: 1px solid var(--border); border-radius: 999px;
+    padding: 3px 10px; font-size: 10.5px; font-weight: 900; color: var(--muted); text-transform: uppercase;
+  }
+  .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 7px var(--green); }
+  .sync-pill.syncing .sync-dot { background: var(--gold); box-shadow: 0 0 7px var(--gold); }
+  .sync-pill.err .sync-dot { background: var(--red); box-shadow: 0 0 7px var(--red); }
+
+  .sticky-pd-nav {
+    position: sticky; top: 0; z-index: 55;
+    background: #000000;
+    margin: 0 -12px 12px; padding: 8px 12px 10px;
+    border-bottom: 2px solid var(--border);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.92);
+  }
+  .pd-nav {
+    max-width: 1180px; margin: 0 auto;
+    display: flex; flex-wrap: nowrap; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 7px; width: 100%;
+  }
+  .pd-nav::-webkit-scrollbar { display: none; }
+  .p-tab {
+    flex: 0 0 auto; width: auto; min-width: max-content;
+    background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
+    padding: 0 14px; height: 40px; min-height: 40px;
+    font-size: 12px; text-transform: uppercase; white-space: nowrap;
+  }
+  .p-tab.active { background: var(--orange); color: #ffffff; border-color: var(--orange); box-shadow: 0 0 14px rgba(255,79,0,0.35); }
+  .p-panel { display: none; }
+  .p-panel.active { display: block; }
+
+  .xp-export-bar {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 560px) { .xp-export-bar { grid-template-columns: 1fr; } }
+  .xp-exp-btn {
+    background: #0a0a0e; color: #fff; border: 1.5px solid #2d2d38;
+    padding: 8px 10px; border-radius: 9px; font-size: 11.5px; min-height: 38px;
+    text-transform: uppercase; gap: 5px;
+  }
+  .xp-exp-btn.pdf { border-color: rgba(239,68,68,0.65); color: #fca5a5; }
+  .xp-exp-btn.pdf:hover { background: #7f1d1d; color: #fff; }
+  .xp-exp-btn.xls { border-color: rgba(34,197,94,0.65); color: #86efac; }
+  .xp-exp-btn.xls:hover { background: #14532d; color: #fff; }
+  .xp-exp-btn.wpp { border-color: rgba(37,211,102,0.75); color: #4ade80; }
+  .xp-exp-btn.wpp:hover { background: #052e16; color: #fff; }
+
+  .login-box {
+    max-width: 440px; margin: 28px auto 20px; background: var(--surface);
+    border: 2px solid var(--orange); border-radius: 15px; padding: 18px 15px;
+    display: flex; flex-direction: column; gap: 12px; text-align: center;
+  }
+  .login-box p { color: var(--muted); font-size: 13.5px; }
+  .pass-wrap { position: relative; width: 100%; display: flex; align-items: center; }
+  .pass-wrap .input { padding-right: 46px; }
+  .pass-eye {
+    position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    width: 36px; min-width: 36px; height: 34px; min-height: 34px;
+    background: transparent; border: none; color: var(--muted);
+    font-size: 17px; padding: 0; border-radius: 8px;
+  }
+  .pass-eye:hover { color: var(--orange); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 400px) { .kpi-grid { grid-template-columns: 1fr; } }
+  .kpi-card {
+    background: var(--surface); border: 1.5px solid var(--border); border-bottom: 3px solid var(--orange);
+    border-radius: 11px; padding: 12px 9px; text-align: center;
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  }
+  .kpi-val { font-family: var(--font-body); font-size: clamp(20px, 2.8vw, 26px); font-weight: 900; color: #ffffff; font-variant-numeric: tabular-nums; }
+  .kpi-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+
+  .sec-title-outer {
+    font-family: var(--font-title); font-size: clamp(14.5px, 2.7vw, 19px);
+    letter-spacing: 1.1px; text-transform: uppercase; color: #ffffff;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    gap: 8px; margin: 18px 0 10px; font-weight: 900;
+  }
+  .sec-title-outer::before, .sec-title-outer::after { content: ""; flex: 1; max-width: 32px; height: 2px; background: var(--orange); border-radius: 2px; }
+
+  .card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 13px 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; width: 100%;
+  }
+  .card-head {
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+    padding-bottom: 7px; border-bottom: 1px solid var(--border);
+  }
+  .card-head h3 { font-family: var(--font-body); font-size: 15.5px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
+  .badge-pill {
+    font-family: var(--font-body); font-size: 10px; font-weight: 900;
+    background: #050506; border: 1px solid var(--orange); color: var(--orange);
+    padding: 2px 9px; border-radius: 999px; text-transform: uppercase;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; width: 100%; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; width: 100%; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
+  @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 420px) { .grid-4 { grid-template-columns: 1fr; } }
+
+  .field { display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 0; }
+  .field label { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+  .input, textarea, select {
+    width: 100%; min-width: 0; max-width: 100%;
+    background: #050506; border: 1.5px solid var(--border); color: #ffffff;
+    padding: 9px 11px; border-radius: 10px; font-family: var(--font-body);
+    font-size: 14.5px; font-weight: 600; min-height: 40px;
+  }
+  .upper-input { text-transform: uppercase; }
+  textarea { resize: none; height: 76px; line-height: 1.38; }
+
+  .btn-orange { background: var(--orange); color: #ffffff; border: 1.5px solid var(--orange); padding: 10px 12px; font-size: 13px; text-transform: uppercase; width: 100%; }
+  .btn-green { background: var(--green); color: #052e16; border: 1.5px solid var(--green); padding: 10px 12px; font-size: 12.5px; text-transform: uppercase; width: 100%; }
+  .btn-gold { background: var(--gold); color: #111111; border: 1.5px solid var(--gold); padding: 10px 12px; font-size: 12.5px; text-transform: uppercase; width: 100%; }
+  .btn-sec { background: var(--surface-2); color: #ffffff; border: 1.5px solid var(--border); padding: 9px 11px; font-size: 12.5px; text-transform: uppercase; width: 100%; }
+  .btn-sec:hover { border-color: var(--orange); }
+  .btn-del-fast { background: #1f1215; color: #fca5a5; border: 1.5px solid var(--red); padding: 9px 11px; font-size: 12.5px; text-transform: uppercase; width: 100%; }
+  .btn-del-fast:hover { background: var(--red); color: #ffffff; }
+
+  .list-stack { display: flex; flex-direction: column; gap: 9px; width: 100%; }
+  .op-card {
+    background: #050506; border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 12px; display: flex; flex-direction: column; gap: 8px; width: 100%;
+  }
+  .op-card.st-pago { border-left: 5px solid var(--green); }
+  .op-card.st-pendente { border-left: 5px solid var(--gold); }
+  .op-card.st-cancelado { border-left: 5px solid var(--red); }
+  .op-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .op-id { font-size: 14.5px; font-weight: 900; color: #ffffff; }
+  .op-tag { font-size: 10.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+  .op-tag.pago { background: rgba(34,197,94,0.18); color: #4ade80; border: 1px solid var(--green); }
+  .op-tag.pendente { background: rgba(245,166,35,0.18); color: #fbbf24; border: 1px solid var(--gold); }
+  .op-tag.cancelado { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid var(--red); }
+  .op-tag.info { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid var(--blue); }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9000; display: none; justify-content: center; align-items: center; padding: 14px 12px; overflow-y: auto; }
+  .modal-bg.open { display: flex; }
+  .modal-box { position: relative; width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
+  .modal-x { position: absolute; top: 9px; right: 9px; z-index: 15; width: 34px; min-width: 34px; height: 34px; min-height: 34px; border-radius: 50%; padding: 0; background: rgba(12, 12, 14, 0.88); border: 1.5px solid var(--orange); color: #ffffff; font-size: 16px; }
+  .comanda-pre { width: 100%; background: #050506; color: #f4f4f5; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; font-family: 'Roboto Mono', monospace, sans-serif; font-size: 12px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+</style>
+</head>
+<body>
+
+<div id="live-bar" class="live-bar"></div>
+
+<div id="pd-shell">
+  <!-- BARRA SUPERIOR DO ECOSSISTEMA CONGELADA -->
+  <header class="frozen-eco-top">
+    <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
+      <a class="eco-btn" href="./">← CARDÁPIO</a>
+      <a class="eco-btn" href="./suporte.html">🛠️ SUPORTE</a>
+      <a class="eco-btn" href="./motor.html">🚀 MOTOR</a>
+      <span class="eco-btn accent" aria-current="page">🏆 PADDOCK</span>
+    </nav>
+  </header>
+
+  <main class="pd-scroll-body" id="pd-scroll-body">
+    <div class="wrap">
+      <!-- LOGIN ADMINISTRATIVO -->
+      <div id="login-screen" class="login-box">
+        <h1 class="hero-title" style="font-size:21px;">PADDOCK <span>GARDO</span></h1>
+        <p>Acesso restrito ao <strong>Senhor Alan</strong> — ranking de pilotos, FIFO de validade, missões, recompensas, regras e extrato em tempo real.</p>
+        <div class="field" style="text-align:left;">
+          <label>Senha de Administrador</label>
+          <div class="pass-wrap">
+            <input type="password" id="pin-input" class="input" autocomplete="current-password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') doLogin()">
+            <button type="button" class="pass-eye" aria-label="Mostrar ou ocultar senha" onclick="togglePassEye('pin-input', this)">👁️</button>
+          </div>
+        </div>
+        <button type="button" id="btn-login" class="btn-orange" onclick="doLogin()">🔓 ACESSAR PADDOCK GARDO</button>
+      </div>
+
+      <!-- APP PADDOCK -->
+      <div id="pd-app" style="display:none;">
+        <div class="pd-header-area">
+          <h1 class="hero-title">PADDOCK <span>GARDO & PODIUM</span></h1>
+          <p class="hero-sub">Fidelidade direta (exclui iFood) • Baixa FIFO por lote • Alertas de vencimento em 5 dias</p>
+          <div class="sync-pill" id="sync-pill"><span class="sync-dot"></span><span id="sync-label">SYNC AO VIVO</span></div>
+        </div>
+
+        <div class="sticky-pd-nav">
+          <nav class="pd-nav" aria-label="Abas do Paddock">
+            <button type="button" class="p-tab active" onclick="openTab('pilotos', this)">🏁 1. Pilotos & Saldos</button>
+            <button type="button" class="p-tab" onclick="openTab('catalogo', this)">🎁 2. Missões & Prêmios</button>
+            <button type="button" class="p-tab" onclick="openTab('regras', this)">⚙️ 3. Regras & Destaque</button>
+            <button type="button" class="p-tab" onclick="openTab('extrato', this)">🧾 4. Extrato FIFO</button>
+          </nav>
+        </div>
+
+        <div class="xp-export-bar" aria-label="Exportar relatório do Paddock">
+          <button type="button" class="xp-exp-btn pdf" onclick="exportarPaddockPDF()">📕 EXPORTAR PDF</button>
+          <button type="button" class="xp-exp-btn xls" onclick="exportarPaddockXLS()">📗 EXPORTAR XLS</button>
+          <button type="button" class="xp-exp-btn wpp" onclick="abrirModalExportWhats()">💬 ENVIAR WHATSAPP</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-val" id="k-pilotos">0</div><div class="kpi-lbl">Pilotos Ativos</div></div>
+          <div class="kpi-card"><div class="kpi-val" id="k-saldo" style="color:var(--gold);">0</div><div class="kpi-lbl">Saldo em Circulação</div></div>
+          <div class="kpi-card"><div class="kpi-val" id="k-exp5d" style="color:var(--red);">0</div><div class="kpi-lbl">Vencendo em ≤5d</div></div>
+          <div class="kpi-card"><div class="kpi-val" id="k-resgates" style="color:var(--green);">0</div><div class="kpi-lbl">Resgates Registrados</div></div>
+        </div>
+
+        <!-- ================= 1. PILOTOS & SALDOS ================= -->
+        <section id="tab-pilotos" class="p-panel active">
+          <h2 class="sec-title-outer">LANÇAR PONTOS / AJUSTE MANUAL (FIFO)</h2>
+          <div class="card">
+            <div class="grid-4">
+              <div class="field"><label>Telefone / WhatsApp *</label><input type="tel" id="l-tel" class="input" maxlength="15" placeholder="(62) 99999-8888" oninput="formatWhatsInputEl(this)"></div>
+              <div class="field"><label>Pontos (+ Crédito / - Débito) *</label><input type="number" id="l-pts" class="input" placeholder="30"></div>
+              <div class="field"><label>Origem</label><select id="l-orig"><option value="MISSAO">Missão</option><option value="INDICACAO">Indicação</option><option value="BONUS">Bônus Manual</option><option value="AJUSTE">Ajuste</option></select></div>
+              <div class="field"><label>Observação</label><input type="text" id="l-obs" class="input upper-input" placeholder="Ex: Story @gardoburger"></div>
+            </div>
+            <button type="button" id="btn-lancar-pts" class="btn-orange" onclick="lancarPontosManual()">⚡ APLICAR PONTOS NO PADDOCK</button>
+          </div>
+
+          <h2 class="sec-title-outer">RANKING DE PILOTOS & ALERTAS</h2>
+          <div class="card">
+            <div class="grid-3">
+              <input type="text" id="filtro-piloto" class="input" placeholder="Buscar por nome ou DDD+número..." oninput="renderPilotos()">
+              <select id="filtro-venc" class="input" onchange="renderPilotos()">
+                <option value="TODOS">Todos os Pilotos</option>
+                <option value="EXP5">⚠️ Vencendo em até 5 dias</option>
+                <option value="SALDO">Com saldo disponível</option>
+              </select>
+              <button type="button" class="btn-sec" onclick="carregarPodium(true)">🔄 ATUALIZAR PODIUM</button>
+            </div>
+            <div class="list-stack" id="pilotos-list"></div>
+          </div>
+        </section>
+
+        <!-- ================= 2. MISSÕES & PRÊMIOS ================= -->
+        <section id="tab-catalogo" class="p-panel">
+          <h2 class="sec-title-outer">NOVA RECOMPENSA OU MISSÃO</h2>
+          <div class="card">
+            <div class="grid-4">
+              <div class="field"><label>Tipo</label><select id="cat-tipo"><option value="RECOMPENSA">Recompensa</option><option value="MISSAO">Missão</option></select></div>
+              <div class="field"><label>Título *</label><input type="text" id="cat-tit" class="input upper-input" placeholder="Ex: NÍVEL TURBO"></div>
+              <div class="field"><label>Pontos *</label><input type="number" id="cat-pts" class="input" placeholder="120"></div>
+              <div class="field"><label>Tag</label><input type="text" id="cat-tag" class="input upper-input" placeholder="🏆 120 PTS"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Descrição / Prêmio *</label><input type="text" id="cat-desc" class="input" placeholder="Ex: 1 Batata Média ou R$ 12 OFF"></div>
+              <div class="field"><label>Observação</label><input type="text" id="cat-obs" class="input" placeholder="Opcional"></div>
+            </div>
+            <button type="button" class="btn-orange" onclick="criarCatalogoItem()">➕ ADICIONAR AO CATÁLOGO PADDOCK</button>
+          </div>
+
+          <h2 class="sec-title-outer">CATÁLOGO ATIVO (EDITAR / PAUSAR / EXCLUIR)</h2>
+          <div class="list-stack" id="catalogo-list"></div>
+        </section>
+
+        <!-- ================= 3. REGRAS & DESTAQUE ================= -->
+        <section id="tab-regras" class="p-panel">
+          <h2 class="sec-title-outer">REGRAS DE PONTUAÇÃO (PADDOCK_REGRAS)</h2>
+          <div class="card">
+            <div class="grid-4">
+              <div class="field"><label>Pts / R$10 Delivery</label><input type="number" id="r-deliv" class="input" value="10"></div>
+              <div class="field"><label>Bônus / R$10 Retirada</label><input type="number" id="r-ret" class="input" value="2"></div>
+              <div class="field"><label>Validade (Dias)</label><input type="number" id="r-val" class="input" value="30"></div>
+              <div class="field"><label>Status Paddock</label><select id="r-ativo"><option value="true">Ativo</option><option value="false">Pausado</option></select></div>
+            </div>
+            <div class="field"><label>Canais Bloqueados (separados por vírgula)</label><input type="text" id="r-bloq" class="input upper-input" value="IFOOD"></div>
+            <button type="button" class="btn-green" onclick="salvarRegrasPaddock()">💾 SALVAR REGRAS DO PADDOCK</button>
+          </div>
+
+          <h2 class="sec-title-outer">PUBLICAR NO CARD DESTAQUE DO CARDÁPIO</h2>
+          <div class="card">
+            <div class="grid-3">
+              <div class="field"><label>Slot Destaque</label><select id="pub-slot"><option value="destaque-1">Destaque 1</option><option value="destaque-2">Destaque 2</option></select></div>
+              <div class="field"><label>Tag</label><input type="text" id="pub-tag" class="input upper-input" value="🏆 PADDOCK GARDO"></div>
+              <div class="field"><label>Título</label><input type="text" id="pub-tit" class="input upper-input" value="CLUBE PADDOCK GARDO"></div>
+            </div>
+            <div class="field"><label>Descrição</label><input type="text" id="pub-desc" class="input" value="Acumule pontos em todos os pedidos diretos e troque por prêmios na chapa!"></div>
+            <button type="button" class="btn-orange" onclick="publicarDestaquePaddock()">🚀 PUBLICAR NO CARDÁPIO AGORA</button>
+          </div>
+        </section>
+
+        <!-- ================= 4. EXTRATO FIFO ================= -->
+        <section id="tab-extrato" class="p-panel">
+          <h2 class="sec-title-outer">MOVIMENTAÇÕES & LOTES FIFO</h2>
+          <div class="card">
+            <div class="list-stack" id="extrato-list"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL DE RESGATE RÁPIDO -->
+<div class="modal-bg" id="resgate-modal" onclick="if(event.target===this) fecharModalResgate()">
+  <div class="modal-box">
+    <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalResgate()">✕</button>
+    <div class="card-head"><h3>🎁 RESGATAR RECOMPENSA (FIFO)</h3><span class="badge-pill" id="res-piloto-lbl">PILOTO</span></div>
+    <input type="hidden" id="res-tel">
+    <div class="field"><label>Recompensa do Catálogo</label><select id="res-premio"></select></div>
+    <button type="button" class="btn-green" onclick="confirmarResgateFIFO()">✅ CONFIRMAR BAIXA FIFO</button>
+    <button type="button" class="btn-sec" onclick="fecharModalResgate()">CANCELAR</button>
+  </div>
+</div>
+
+<!-- MODAL EXPORTAÇÃO WHATSAPP -->
+<div class="modal-bg" id="export-whats-modal" onclick="if(event.target===this) fecharModalExportWhats()">
+  <div class="modal-box">
+    <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExportWhats()">✕</button>
+    <div class="card-head"><h3>💬 ENVIAR RELATÓRIO PADDOCK</h3><span class="badge-pill">WHATSAPP</span></div>
+    <div class="field"><label>Número de Destino</label><input type="tel" id="exp-wpp-num" class="input" maxlength="15" value="(62) 98285-1065" oninput="formatWhatsInputEl(this)"></div>
+    <div class="comanda-pre" id="exp-wpp-preview"></div>
+    <div class="grid-2">
+      <button type="button" class="btn-sec" onclick="copiarExportWhats()">📋 COPIAR TEXTO</button>
+      <button type="button" class="btn-green" onclick="enviarExportWhats()">🚀 ABRIR WHATSAPP</button>
+    </div>
+    <button type="button" class="btn-sec" onclick="fecharModalExportWhats()">FECHAR</button>
+  </div>
+</div>
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
+  const WHATSAPP_NUM = "5562982851065";
+  const CACHE_KEY = "gardo_sheet_cache_v1";
+  const SYNC_PULSE_KEY = "gardo_sync_ts";
+
+  let ADMIN_PIN = "", toastTimer = null, syncInterval = null, isSyncing = false;
+  let PD_DATA = { regras: {}, catalogo: [], pilotos: [], extrato: [] };
+  let lastExportWhatsText = "";
+
+  const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const escXml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  const escJs = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;").replace(/\r?\n/g, " ");
+  const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtDataBr = iso => (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) ? iso.split("-").reverse().join("/") : (iso || "—");
+
+  function cleanWhatsDigits(raw) {
+    let d = String(raw || "").replace(/\D/g, "");
+    if (d.startsWith("55") && d.length >= 12) d = d.slice(2);
+    return d.slice(0, 11);
+  }
+
+  function formatWhatsInputEl(el) {
+    if (!el) return;
+    let digits = cleanWhatsDigits(el.value), f = digits;
+    if (digits.length > 2) {
+      const ddd = digits.slice(0, 2), rest = digits.slice(2);
+      if (rest.length > 5) {
+        const splitIdx = rest.length === 9 ? 5 : 4;
+        f = `(${ddd}) ${rest.slice(0, splitIdx)}-${rest.slice(splitIdx)}`;
+      } else f = `(${ddd}) ${rest}`;
+    }
+    el.value = f;
+  }
+
+  function togglePassEye(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+    const isPass = inp.type === "password";
+    inp.type = isPass ? "text" : "password";
+    if (btn) btn.textContent = isPass ? "🙈" : "👁️";
+  }
+
+  function toast(msg, isErr) {
+    const bar = document.getElementById("live-bar");
+    bar.textContent = (isErr ? "❌ " : "✅ ") + msg;
+    bar.className = "live-bar show " + (isErr ? "err" : "ok");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => bar.classList.remove("show"), isErr ? 3600 : 2400);
+  }
+
+  function setSyncStatus(mode, label) {
+    const pill = document.getElementById("sync-pill"), lbl = document.getElementById("sync-label");
+    if (!pill || !lbl) return;
+    pill.className = "sync-pill" + (mode === "syncing" ? " syncing" : (mode === "err" ? " err" : ""));
+    if (label) { lbl.textContent = label; return; }
+    if (mode === "ok") {
+      const n = new Date();
+      lbl.textContent = `SYNC AO VIVO • ${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`;
+    } else if (mode === "syncing") lbl.textContent = "SINCRONIZANDO...";
+    else lbl.textContent = "FALHA DE SYNC";
+  }
+
+  function broadcastEcossistema() {
+    const ts = String(Date.now());
+    try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {}
+    try { new BroadcastChannel("gardo_sync").postMessage({ ts, source: "paddock" }); } catch (e) {}
+  }
+
+  async function apiPost(payload) {
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST", redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(Object.assign({ pin: ADMIN_PIN }, payload))
+      });
+      const txt = await res.text();
+      try { return JSON.parse(txt); } catch (e) { return { ok: false, error: "Resposta inválida do Apps Script." }; }
+    } catch (e) { return { ok: false, error: "Falha de conexão." }; }
+  }
+
+  async function doLogin() {
+    const pin = document.getElementById("pin-input").value.trim();
+    if (!pin) { toast("DIGITE A SENHA DE ADMINISTRADOR", true); return; }
+    const btn = document.getElementById("btn-login");
+    btn.disabled = true; btn.textContent = "⏳ VALIDANDO...";
+    ADMIN_PIN = pin;
+    const r = await apiPost({ action: "paddock_getPodium" });
+    btn.disabled = false; btn.textContent = "🔓 ACESSAR PADDOCK GARDO";
+    if (!r || !r.ok) {
+      ADMIN_PIN = "";
+      toast(r && r.error ? r.error : "SENHA INCORRETA", true);
+      return;
+    }
+    PD_DATA = r;
+    document.getElementById("login-screen").style.display = "none";
+    document.getElementById("pd-app").style.display = "block";
+    renderAll();
+    setSyncStatus("ok");
+    gardoPageView("/paddock", "GARDO BURGER — Paddock Gardo & Podium");
+    toast("PADDOCK GARDO LIBERADO!");
+    if (!syncInterval) syncInterval = setInterval(() => { if (!isSyncing && !document.hidden) carregarPodium(false); }, 5000);
+  }
+
+  async function carregarPodium(showToast) {
+    if (!ADMIN_PIN || isSyncing) return;
+    isSyncing = true;
+    if (showToast) setSyncStatus("syncing");
+    const r = await apiPost({ action: "paddock_getPodium" });
+    isSyncing = false;
+    if (r && r.ok) {
+      PD_DATA = r;
+      renderAll();
+      setSyncStatus("ok");
+      if (showToast) toast("PODIUM ATUALIZADO!");
+    } else {
+      setSyncStatus("err");
+      if (showToast) toast("ERRO AO ATUALIZAR PODIUM", true);
+    }
+  }
+
+  try {
+    const bc = new BroadcastChannel("gardo_sync");
+    bc.onmessage = ev => { if (ADMIN_PIN && (!ev.data || ev.data.source !== "paddock")) carregarPodium(false); };
+  } catch (e) {}
+
+  function openTab(id, btn) {
+    document.querySelectorAll(".p-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".p-tab").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-" + id)?.classList.add("active");
+    if (btn) btn.classList.add("active");
+    gardoTrack("paddock_tab_view", { tab: id });
+  }
+
+  function renderAll() {
+    const pilotos = PD_DATA.pilotos || [], extrato = PD_DATA.extrato || [];
+    document.getElementById("k-pilotos").textContent = pilotos.length;
+    document.getElementById("k-saldo").textContent = pilotos.reduce((a, p) => a + Number(p.saldoPontos || 0), 0);
+    document.getElementById("k-exp5d").textContent = pilotos.reduce((a, p) => a + Number(p.expirando5d || 0), 0);
+    document.getElementById("k-resgates").textContent = extrato.filter(e => e.tipo === "RESGATE").length;
+
+    renderPilotos();
+    renderCatalogo();
+    renderRegras();
+    renderExtrato();
+  }
+
+  function renderPilotos() {
+    const q = (document.getElementById("filtro-piloto")?.value || "").toLowerCase().trim();
+    const venc = document.getElementById("filtro-venc")?.value || "TODOS";
+    const list = (PD_DATA.pilotos || []).filter(p => {
+      if (venc === "EXP5" && Number(p.expirando5d || 0) <= 0) return false;
+      if (venc === "SALDO" && Number(p.saldoPontos || 0) <= 0) return false;
+      if (!q) return true;
+      return String(p.nome || "").toLowerCase().includes(q) || String(p.telefone || "").includes(q.replace(/\D/g, ""));
+    });
+    const box = document.getElementById("pilotos-list");
+    if (!list.length) { box.innerHTML = `<div class="op-card" style="text-align:center; color:var(--muted);">Nenhum piloto encontrado.</div>`; return; }
+
+    box.innerHTML = list.map((p, idx) => {
+      const expAlerta = Number(p.expirando5d || 0) > 0;
+      const waMsg = encodeURIComponent(`Olá ${p.nome}! Você tem ${p.saldoPontos} pts no Paddock GARDO BURGER${expAlerta ? ` (${p.expirando5d} pts vencendo em até 5 dias!)` : ""}.`);
+      return `<div class="op-card ${expAlerta ? 'st-pendente' : 'st-pago'}">
+        <div class="op-top">
+          <span class="op-id">#${idx + 1} ${esc(p.nome)} • ${esc(p.telefone)}</span>
+          <span class="op-tag ${expAlerta ? 'pendente' : 'pago'}">${p.saldoPontos} PTS</span>
+        </div>
+        <div style="font-size:12.5px; color:var(--muted);">
+          Pedidos pagos: <strong>${p.qtdPedidos}</strong> • Total gasto: <strong>${fmt(p.totalGasto)}</strong> • Setor: <strong>${esc(p.ultimoBairro || "—")}</strong>
+          ${expAlerta ? `<br><span style="color:#fbbf24; font-weight:900;">⚠️ ${p.expirando5d} pts vencendo em até 5 dias (próx: ${fmtDataBr(p.proxVenc)})</span>` : ""}
+        </div>
+        <div class="grid-3">
+          <button type="button" class="btn-green" onclick="abrirModalResgate('${escJs(p.telefone)}','${escJs(p.nome)}')">🎁 RESGATAR FIFO</button>
+          <a class="btn-sec" href="https://wa.me/55${cleanWhatsDigits(p.telefone)}?text=${waMsg}" target="_blank" rel="noopener">💬 AVISAR WHATS</a>
+          <button type="button" class="btn-del-fast" onclick="excluirPiloto('${escJs(p.telefone)}','${escJs(p.nome)}')">🗑️ EXCLUIR PILOTO</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  async function lancarPontosManual() {
+    const tel = cleanWhatsDigits(document.getElementById("l-tel").value);
+    const pts = Number(document.getElementById("l-pts").value || 0);
+    if (tel.length < 8 || !pts) { toast("INFORME TELEFONE E PONTOS", true); return; }
+    const r = await apiPost({
+      action: "paddock_lancarPontos",
+      telefone: tel, pontos: pts,
+      origem: document.getElementById("l-orig").value,
+      obs: document.getElementById("l-obs").value.trim().toUpperCase()
+    });
+    if (!r || !r.ok) { toast(r && r.error ? r.error : "ERRO AO LANÇAR", true); return; }
+    document.getElementById("l-pts").value = ""; document.getElementById("l-obs").value = "";
+    broadcastEcossistema(); await carregarPodium(true);
+  }
+
+  async function excluirPiloto(tel, nome) {
+    if (!confirm(`Excluir piloto ${nome} (${tel}) de LEADS e PADDOCK_EXTRATO?`)) return;
+    const r = await apiPost({ action: "paddock_deletePiloto", telefone: tel });
+    if (!r || !r.ok) { toast("ERRO AO EXCLUIR PILOTO", true); return; }
+    broadcastEcossistema(); await carregarPodium(true);
+  }
+
+  function abrirModalResgate(tel, nome) {
+    document.getElementById("res-tel").value = tel;
+    document.getElementById("res-piloto-lbl").textContent = `${nome} • ${tel}`;
+    const recs = (PD_DATA.catalogo || []).filter(c => c.tipo === "RECOMPENSA" && c.ativo);
+    document.getElementById("res-premio").innerHTML = recs.length
+      ? recs.map(c => `<option value="${c.pontos}|${escAttr(c.titulo)}">${esc(c.titulo)} (${c.pontos} pts)</option>`).join("")
+      : `<option value="90|NÍVEL PIT STOP">Nível Pit Stop (90 pts)</option>`;
+    document.getElementById("resgate-modal").classList.add("open");
+  }
+  function fecharModalResgate() { document.getElementById("resgate-modal").classList.remove("open"); }
+
+  async function confirmarResgateFIFO() {
+    const tel = document.getElementById("res-tel").value;
+    const [ptsStr, titulo] = (document.getElementById("res-premio").value || "0|RESGATE").split("|");
+    const r = await apiPost({ action: "paddock_resgatar", telefone: tel, pontos: Number(ptsStr || 0), titulo });
+    if (!r || !r.ok) { toast(r && r.error ? r.error : "SALDO INSUFICIENTE", true); return; }
+    fecharModalResgate(); broadcastEcossistema(); await carregarPodium(true);
+    toast(`RESGATE CONFIRMADO! NOVO SALDO: ${r.novoSaldo} PTS`);
+  }
+
+  function renderCatalogo() {
+    const box = document.getElementById("catalogo-list");
+    const items = PD_DATA.catalogo || [];
+    box.innerHTML = items.length ? items.map(c => `
+      <div class="op-card ${c.ativo ? 'st-pago' : 'st-cancelado'}">
+        <div class="op-top"><span class="op-id">${esc(c.tag || "🏆")} • ${esc(c.titulo)}</span><span class="op-tag info">${esc(c.tipo)} • ${c.pontos} PTS</span></div>
+        <div style="font-size:12.5px; color:var(--muted);">${esc(c.desc)} ${c.obs ? "• " + esc(c.obs) : ""}</div>
+        <div class="grid-2">
+          <button type="button" class="${c.ativo ? 'btn-gold' : 'btn-green'}" onclick="toggleCatalogo(${c.row}, ${!c.ativo})">${c.ativo ? '⏸ PAUSAR' : '▶ ATIVAR'}</button>
+          <button type="button" class="btn-del-fast" onclick="excluirCatalogo(${c.row})">🗑️ EXCLUIR</button>
+        </div>
+      </div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted);">Catálogo vazio.</div>`;
+  }
+
+  async function criarCatalogoItem() {
+    const titulo = document.getElementById("cat-tit").value.trim().toUpperCase();
+    const pontos = Number(document.getElementById("cat-pts").value || 0);
+    const desc = document.getElementById("cat-desc").value.trim();
+    if (!titulo || !pontos || !desc) { toast("PREENCHA TÍTULO, PONTOS E DESCRIÇÃO", true); return; }
+    const r = await apiPost({
+      action: "paddock_addCatalogo",
+      tipo: document.getElementById("cat-tipo").value,
+      titulo, pontos, desc,
+      tag: document.getElementById("cat-tag").value.trim().toUpperCase(),
+      obs: document.getElementById("cat-obs").value.trim()
+    });
+    if (!r || !r.ok) { toast("ERRO AO ADICIONAR", true); return; }
+    document.getElementById("cat-tit").value = ""; document.getElementById("cat-pts").value = ""; document.getElementById("cat-desc").value = ""; document.getElementById("cat-obs").value = "";
+    broadcastEcossistema(); await carregarPodium(true);
+  }
+
+  async function toggleCatalogo(row, ativo) {
+    const r = await apiPost({ action: "paddock_updateCatalogo", row, ativo });
+    if (!r || !r.ok) { toast("ERRO AO ATUALIZAR", true); return; }
+    broadcastEcossistema(); await carregarPodium(false);
+  }
+
+  async function excluirCatalogo(row) {
+    if (!confirm("Excluir este item do catálogo Paddock?")) return;
+    const r = await apiPost({ action: "paddock_deleteCatalogo", row });
+    if (!r || !r.ok) { toast("ERRO AO EXCLUIR", true); return; }
+    broadcastEcossistema(); await carregarPodium(true);
+  }
+
+  function renderRegras() {
+    const rg = PD_DATA.regras || {};
+    document.getElementById("r-deliv").value = rg.ptsPor10Delivery ?? 10;
+    document.getElementById("r-ret").value = rg.bonusPor10Retirada ?? 2;
+    document.getElementById("r-val").value = rg.validadeDias ?? 30;
+    document.getElementById("r-ativo").value = rg.ativo === false ? "false" : "true";
+    document.getElementById("r-bloq").value = rg.canaisBloqueados || "IFOOD";
+  }
+
+  async function salvarRegrasPaddock() {
+    const r = await apiPost({
+      action: "paddock_saveRegras",
+      regras: {
+        ptsPor10Delivery: Number(document.getElementById("r-deliv").value || 10),
+        bonusPor10Retirada: Number(document.getElementById("r-ret").value || 2),
+        validadeDias: Number(document.getElementById("r-val").value || 30),
+        ativo: document.getElementById("r-ativo").value === "true",
+        canaisBloqueados: document.getElementById("r-bloq").value.trim().toUpperCase()
+      }
+    });
+    if (!r || !r.ok) { toast("ERRO AO SALVAR REGRAS", true); return; }
+    broadcastEcossistema(); await carregarPodium(true);
+  }
+
+  async function publicarDestaquePaddock() {
+    const r = await apiPost({
+      action: "paddock_publicarDestaque",
+      destaqueId: document.getElementById("pub-slot").value,
+      tag: document.getElementById("pub-tag").value.trim().toUpperCase(),
+      titulo: document.getElementById("pub-tit").value.trim().toUpperCase(),
+      desc: document.getElementById("pub-desc").value.trim()
+    });
+    if (!r || !r.ok) { toast("ERRO AO PUBLICAR DESTAQUE", true); return; }
+    broadcastEcossistema(); toast("DESTAQUE PADDOCK PUBLICADO NO CARDÁPIO!");
+  }
+
+  function renderExtrato() {
+    const box = document.getElementById("extrato-list");
+    const rows = (PD_DATA.extrato || []).slice().reverse().slice(0, 80);
+    box.innerHTML = rows.length ? rows.map(e => `
+      <div class="op-card ${e.tipo === 'RESGATE' ? 'st-cancelado' : (e.expirado ? 'st-pendente' : 'st-pago')}">
+        <div class="op-top"><span class="op-id">${esc(e.telefone)} • ${esc(e.origem)}</span><span class="op-tag ${e.tipo === 'RESGATE' ? 'cancelado' : (e.expirado ? 'pendente' : 'pago')}">${e.tipo}${e.expirado ? ' • EXPIRADO' : ''}</span></div>
+        <div style="font-size:12.5px; color:var(--muted);">${fmtDataBr(e.data)} • Val: ${fmtDataBr(e.validade)} • Lançamento: <strong>${e.pontos > 0 ? '+' : ''}${e.pontos} pts</strong> • Saldo lote: <strong>${e.saldoLote}</strong> • ${esc(e.obs)}</div>
+      </div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted);">Sem movimentações.</div>`;
+  }
+
+  /* ================= EXPORTAÇÃO GARDO_EXPORTER ================= */
+  const GARDO_EXPORTER = {
+    stamp() { const n = new Date(); return n.toLocaleDateString("pt-BR") + " às " + n.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); },
+    openPDF(report) {
+      const win = window.open("", "_blank");
+      if (!win) { toast("PERMITA POP-UPS PARA PDF", true); return; }
+      const kpis = (report.kpis || []).map(k => `<div class="kpi"><div class="kl">${esc(k.label)}</div><div class="kv">${esc(k.value)}</div></div>`).join("");
+      const secs = (report.sections || []).map(s => `<section class="sec"><h2>${esc(s.title)}</h2><table><thead><tr>${s.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${(s.rows || []).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></section>`).join("");
+      win.document.open();
+      win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${esc(report.title)}</title><style>*{box-sizing:border-box;margin:0;padding:0}@page{size:A4;margin:12mm}body{font-family:'Roboto',Arial,sans-serif;background:#fff;color:#111;font-size:11.5px;padding:18px}.hdr{background:#111;color:#fff;padding:16px;border-radius:10px;border-bottom:4px solid #FF4F00;display:flex;justify-content:space-between;margin-bottom:14px}.hdr h1 span{color:#FF4F00}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}.kpi{border:1px solid #d4d4d8;border-top:3px solid #FF4F00;border-radius:8px;padding:10px}.kl{font-size:9px;font-weight:900;color:#52525b}.kv{font-size:16px;font-weight:900;margin-top:3px}.sec{margin-bottom:14px}.sec h2{font-size:12px;border-left:4px solid #FF4F00;padding-left:8px;margin-bottom:7px;text-transform:uppercase}table{width:100%;border-collapse:collapse;font-size:10.5px}th{background:#18181b;color:#fff;text-align:left;padding:6px 8px}td{padding:6px 8px;border-bottom:1px solid #e4e4e7}</style></head><body><div class="hdr"><div><h1>GARDO <span>BURGER</span></h1><div>${esc(report.title)}</div></div><div style="text-align:right;font-size:10.5px;">${esc(this.stamp())}</div></div><div class="kpis">${kpis}</div>${secs}</body></html>`);
+      win.document.close(); setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 350);
+    },
+    downloadXLS(base, sheets) {
+      const xmlSheets = sheets.map(sh => `<Worksheet ss:Name="${escXml(sh.name.slice(0,31))}"><Table><Row ss:StyleID="hdr">${sh.headers.map(h => `<Cell><Data ss:Type="String">${escXml(h)}</Data></Cell>`).join("")}</Row>${(sh.rows || []).map(r => `<Row>${r.map(c => `<Cell ss:StyleID="txt"><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join("")}</Row>`).join("")}</Table></Worksheet>`).join("");
+      const xml = `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="hdr"><Font ss:FontName="Arial" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#111111" ss:Pattern="Solid"/></Style><Style ss:ID="txt"><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E4E4E7"/></Borders></Style></Styles>${xmlSheets}</Workbook>`;
+      const blob = new Blob([xml], { type: "application/vnd.ms-excel;charset=utf-8;" }), url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = `${base}.xls`; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1200);
+      toast(`ARQUIVO ${base}.xls GERADO!`);
+    }
+  };
+
+  function exportarPaddockPDF() {
+    const pilots = PD_DATA.pilotos || [];
+    GARDO_EXPORTER.openPDF({
+      title: "Paddock Gardo — Ranking & Fidelidade",
+      kpis: [
+        { label: "Pilotos", value: String(pilots.length) },
+        { label: "Saldo Total", value: String(pilots.reduce((a, p) => a + Number(p.saldoPontos || 0), 0)) },
+        { label: "Vencendo ≤5d", value: String(pilots.reduce((a, p) => a + Number(p.expirando5d || 0), 0)) },
+        { label: "Resgates", value: String((PD_DATA.extrato || []).filter(e => e.tipo === "RESGATE").length) }
+      ],
+      sections: [{ title: "Ranking de Pilotos", headers: ["#", "Nome", "Telefone", "Saldo", "Venc ≤5d", "Total Gasto"], rows: pilots.map((p, i) => [String(i + 1), p.nome, p.telefone, String(p.saldoPontos), String(p.expirando5d), fmt(p.totalGasto)]) }]
+    });
+  }
+
+  function exportarPaddockXLS() {
+    const pilots = PD_DATA.pilotos || [];
+    GARDO_EXPORTER.downloadXLS("gardo-paddock", [
+      { name: "Pilotos", headers: ["Pos", "Nome", "Telefone", "Saldo", "Venc 5d", "Pedidos", "Gasto"], rows: pilots.map((p, i) => [String(i + 1), p.nome, p.telefone, String(p.saldoPontos), String(p.expirando5d), String(p.qtdPedidos), fmt(p.totalGasto)]) },
+      { name: "Extrato", headers: ["Data", "Validade", "Telefone", "Tipo", "Origem", "Pontos", "Saldo Lote"], rows: (PD_DATA.extrato || []).slice(-120).map(e => [e.data, e.validade, e.telefone, e.tipo, e.origem, String(e.pontos), String(e.saldoLote)]) }
+    ]);
+  }
+
+  function abrirModalExportWhats() {
+    const pilots = (PD_DATA.pilotos || []).slice(0, 5);
+    lastExportWhatsText = ["==============================", "GARDO BURGER — PADDOCK GARDO", "==============================", ...pilots.map((p, i) => `${i + 1}º ${p.nome} (${p.telefone}): ${p.saldoPontos} pts`)].join("\n");
+    document.getElementById("exp-wpp-preview").textContent = lastExportWhatsText;
+    document.getElementById("export-whats-modal").classList.add("open");
+  }
+  function fecharModalExportWhats() { document.getElementById("export-whats-modal").classList.remove("open"); }
+  function copiarExportWhats() { navigator.clipboard.writeText(lastExportWhatsText).then(() => toast("RELATÓRIO COPIADO!")); }
+  function enviarExportWhats() {
+    const digits = cleanWhatsDigits(document.getElementById("exp-wpp-num")?.value || "") || cleanWhatsDigits(WHATSAPP_NUM);
+    window.open(`https://wa.me/${digits.startsWith("55") ? digits : "55" + digits}?text=${encodeURIComponent(lastExportWhatsText)}`, "_blank", "noopener");
+  }
+</script>
+</body>
+</html>
