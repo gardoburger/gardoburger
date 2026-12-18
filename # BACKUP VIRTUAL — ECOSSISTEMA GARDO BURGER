@@ -1,0 +1,71 @@
+# BACKUP VIRTUAL — ECOSSISTEMA GARDO BURGER
+- **Data de referência:** 18/12/2026
+- **Operador:** Senhor Alan (Alan Clei Paiva Lizardo)
+- **Base operacional:** Setor Urias Magalhães, Goiânia - GO
+- **Padrão de divisão:** `MÓDULO / BLOCO / SUB-BLOCO / MICRO-BLOCO`
+- **Sincronização entre telas:** `BroadcastChannel("gardo_sync")` + `localStorage["gardo_sync_ts"]` + `localStorage["gardo_sheet_cache_v1"]`
+- **Monitoramento:** GA4 (`G-NNYPDQ2C7V`) + GTM (`GTM-NZ6L95PM`)
+
+---
+
+## 1. `index.html` (Cardápio, Institucional, LGPD & Central de Comandos)
+- **MÓDULO 01 — Cabeçalho, Analytics & CSS**
+  - `BLOCO 1.1–1.4`: Meta SEO, GA4 (`G-NNYPDQ2C7V`), GTM (`GTM-NZ6L95PM`), Schema.org, fontes.
+  - `BLOCO 1.5`: Variáveis (`#000000`, `#111111`, `#FF4F00`, `#F5A623`), `SUB-BLOCO 1.5.4` (selos & tags), `SUB-BLOCO 1.5.9` (grid e mobile), `SUB-BLOCO 1.5.12` (Central ADM, `.adm-period-bar` em grid e `xp-export-bar`).
+- **MÓDULO 02 — Corpo HTML**
+  - `BLOCO 2.1–2.2`: Toast, FAB WhatsApp, modais de item e pop-up dinâmica.
+  - `BLOCO 2.3`: `#app-cardapio` (hero, tabs, grid, checkout, confirmação, pós-pedido, quiz).
+  - `BLOCO 2.4–2.5`: `#app-empresa` (prova social, radar 7 km, engenharia, chef) e `#app-privacy` (LGPD).
+  - `BLOCO 2.6`: `#app-adm` (topo `← VOLTAR AO CARDÁPIO`, abas sticky, barra de períodos, Visão Geral 2x2 com `paddock.html`, Telemetria Venda, Analytics GA4).
+  - `BLOCO 2.7`: Modais de login ADM (com olho de senha) e exportação WhatsApp.
+- **MÓDULO 03 — Script Principal**
+  - `BLOCO 3.1–3.4`: Constantes, helpers, imagens ImgBB/`wsrv.nl`, selos, tags e pop-ups dinâmicas.
+  - `BLOCO 3.5`: Períodos, expediente (virada às 06:00), validação de cupom (1–5 dias) e `GARDO_EXPORTER`.
+  - `BLOCO 3.6`: Central ADM e `openEditorNewTab()` (largura 100% mobile + `resizeTo`).
+  - `BLOCO 3.7–3.11`: Radar, áudio, sync 4s (`BroadcastChannel("gardo_sync")`), carrinho, checkout e `initFromSheet()`.
+- **Ajustes críticos aplicados:**
+  - Remoção de `</div>` duplicado após o card `04 / FIDELIDADE` (`paddock.html`).
+  - Grade de períodos em `.adm-period-bar` com `#adm-btn-cmp` alinhado e `ATUALIZAR` sem sobra.
+  - Editor em nova aba (`openEditorNewTab()`) com largura `100%` / `max-width: 100vw` no mobile.
+
+---
+
+## 2. `suporte.html` (Painel de Suporte & Operação)
+- **MÓDULO 01 — Cabeçalho, GA4/GTM & CSS**: `BLOCO 1.4` (`MICRO-BLOCO 1.4.2.1` com `.eco-nav` de 4 colunas, `SUB-BLOCO 1.4.5` financeiro XP Invest, `SUB-BLOCO 1.4.6` sons/semáforo, `SUB-BLOCO 1.4.7` editor dual de imagens).
+- **MÓDULO 02 — Corpo HTML**: Barra de 4 módulos (`← VOLTAR AO CARDÁPIO`, `🛠️ SUPORTE`, `🚀 MOTOR`, `🏆 PADDOCK`), login e 7 abas (`BLOCO 2.2` Pedidos & Caixa, `BLOCO 2.3` Financeiro, `BLOCO 2.4` Cardápio, `BLOCO 2.5` Cupons & Destaques, `BLOCO 2.6` Estoque & Custos, `BLOCO 2.7` Horários & Frete, `BLOCO 2.8` Editor do Site).
+- **MÓDULO 03 — Script Operacional**: `BLOCO 3.3` sons (`coin`, `siren`, `levelup`), `BLOCO 3.4` enquadramento dual Site/Mobile, `BLOCO 3.5` sync 4s, `BLOCO 3.6` financeiro + `GARDO_EXPORTER`, `BLOCO 3.7–3.10` tags, pop-ups, pedidos manuais e CRUD.
+
+---
+
+## 3. `motor.html` (Motor de Tração, SEO 20 Dias & Campanhas)
+- **MÓDULO 01 — Cabeçalho, GA4/GTM & CSS**: `gtag/js?id=G-NNYPDQ2C7V` corrigido, `.eco-nav` de 4 colunas, semáforo de ciclo de 20 dias.
+- **MÓDULO 02 — Corpo HTML**: Barra de 4 módulos, login e 4 engrenagens (`BLOCO 2.2` SEO & Palavras, `BLOCO 2.3` Máquina 5★, `BLOCO 2.4` Reativação, `BLOCO 2.5` Indique & Ganhe).
+- **MÓDULO 03 — Script Principal**: `BLOCO 3.1` trava (`DEFAULT_LOCK_START` / `SEO_CYCLE_DAYS`), `BLOCO 3.4` matriz A/B/C e ranking por peso, `BLOCO 3.5` disparos WhatsApp, `BLOCO 3.6` `GARDO_EXPORTER`.
+
+---
+
+## 4. `paddock.html` (Fidelidade, FIFO & Podium)
+- **MÓDULO 01 — Cabeçalho, GA4/GTM & CSS**: `.eco-nav` de 4 colunas (`← VOLTAR AO CARDÁPIO`), KPIs, cards e modais.
+- **MÓDULO 02 — Corpo HTML**: 4 abas (`BLOCO 2.2` Pilotos & Saldos, `BLOCO 2.3` Missões & Prêmios, `BLOCO 2.4` Regras & Destaque, `BLOCO 2.5` Extrato FIFO).
+- **MÓDULO 03 — Script Principal**: `BLOCO 3.3` ranking e alertas de 5 dias, `BLOCO 3.4` resgate FIFO e catálogo, `BLOCO 3.5` exportação PDF/XLS/WhatsApp.
+
+---
+
+## 5. `Code.gs` (Back-end Principal — Google Apps Script)
+- **MÓDULO 01**: `BLOCO 1.1` (`expedienteBaseStr()` virando às 06:00), `BLOCO 1.3` (`recalcularPrecificacao()` e estoque), `BLOCO 1.4` getters de abas e `upsertLead()`, `BLOCO 1.5` `doGet()`.
+- **MÓDULO 02**: `BLOCO 2.1` `doPost()` com `LockService` (15s) e guarda de payload, `BLOCO 2.2` enquete/cupom/pedido/telemetria, `BLOCO 2.4` analytics, `BLOCO 2.5` pedidos manuais e `getTelemetria`, `BLOCO 2.6` CRUD de pedidos, estoque, saídas, config e cupons (1–5 dias).
+
+---
+
+## 6. `paddock.gs` (Módulo Back-end do Paddock)
+- **MÓDULO 01**: `pdNormPhone()`, `pdAddDaysISO()`, `pdDiffDays()` e auto-criação de `PADDOCK_REGRAS`, `PADDOCK_CATALOGO` e `PADDOCK_EXTRATO`.
+- **MÓDULO 02**: `paddockHookPedidoPago()` (exclui canais bloqueados como `IFOOD`) e `paddockDebitarFIFO()`.
+- **MÓDULO 03**: `handlePaddockAction()` (`paddock_getPodium`, `paddock_deletePiloto`, `paddock_lancarPontos`, `paddock_resgatar`, `paddock_saveRegras`, catálogo e destaque).
+
+---
+
+## 7. Roteiro Rápido de Recuperação
+1. **Quebra de layout ou barra superior incompleta:** conferir `.eco-nav { grid-template-columns: repeat(4, 1fr); }` e links (`./`, `./suporte.html`, `./motor.html`, `./paddock.html`).
+2. **Editor mobile estreito:** conferir `openEditorNewTab()` no `BLOCO 3.6` do `index.html`.
+3. **Concorrência na planilha / validade de cupom:** conferir `LockService` em `Code.gs` (`BLOCO 2.1`) e `expedienteBaseStr()` (`BLOCO 1.1`).
+4. **Dessincronia entre telas:** confirmar `BroadcastChannel("gardo_sync")` e `gardo_sync_ts` no `localStorage`.
