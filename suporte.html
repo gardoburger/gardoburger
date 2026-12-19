@@ -20,14 +20,12 @@
   <!-- [BLOCO 1.2] GOOGLE ANALYTICS 4 (G-NNYPDQ2C7V) & DATA LAYER GTM (GTM-NZ6L95PM) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNYPDQ2C7V"></script>
   <script>
-    /* [SUB-BLOCO 1.2.1] Inicialização do dataLayer e gtag */
     window.dataLayer = window.dataLayer || [];
     function gtag(){ window.dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-NNYPDQ2C7V', { send_page_view: false });
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js', gtm_id: 'GTM-NZ6L95PM' });
 
-    /* [SUB-BLOCO 1.2.2] Helpers de rastreamento do Suporte */
     function gardoTrack(eventName, params) {
       try {
         const payload = Object.assign({ gtm_container: 'GTM-NZ6L95PM' }, params || {});
@@ -46,7 +44,7 @@
   <link rel="preconnect" href="https://wsrv.nl">
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-  <!-- [BLOCO 1.4] FOLHA DE ESTILOS (CSS — SIMETRIA DESKTOP & MOBILE) -->
+  <!-- [BLOCO 1.4] FOLHA DE ESTILOS (CSS — SIMETRIA ABSOLUTA DESKTOP & MOBILE) -->
   <style>
     /* [SUB-BLOCO 1.4.1] VARIÁVEIS DE COR, TIPOGRAFIA & RESET GLOBAL */
     :root {
@@ -71,7 +69,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; max-width: 100vw; height: 100%;
-      overflow: hidden; overscroll-behavior: none;
+      overflow: hidden; overflow-x: hidden; overscroll-behavior: none;
       background: #000000; color: var(--text);
       font-family: var(--font-body); font-size: 15px; line-height: 1.4;
       -webkit-font-smoothing: antialiased;
@@ -94,7 +92,7 @@
     }
     .btn-tap { box-shadow: 0 0 0 2px var(--orange-ring) !important; }
 
-    /* [SUB-BLOCO 1.4.2] TOAST GLOBAL & SHELL PRINCIPAL */
+    /* [SUB-BLOCO 1.4.2] TOAST GLOBAL & SHELL CONGELADO */
     .live-bar {
       position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 9999;
       width: min(94%, 640px); padding: 11px 15px; border-radius: 11px;
@@ -110,23 +108,23 @@
       display: flex; flex-direction: column; overflow: hidden; background: #000000;
     }
 
-    /* [MICRO-BLOCO 1.4.2.1] Barra superior simétrica do ecossistema (4 módulos) */
+    /* [MICRO-BLOCO 1.4.2.1] Barra superior simétrica do ecossistema (5 módulos) */
     .frozen-eco-top {
       flex-shrink: 0; width: 100%; background: #000000;
-      border-bottom: 1.5px solid var(--border); padding: 7px 12px; z-index: 60;
+      border-bottom: 1.5px solid var(--border); padding: 7px 10px; z-index: 60;
     }
     .eco-nav {
       max-width: 1180px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px;
       align-items: stretch;
     }
     .eco-btn {
       background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
-      padding: 7px 6px; font-size: 11px; text-transform: uppercase; min-height: 36px; border-radius: 9px; gap: 4px;
+      padding: 6px 4px; font-size: 10.5px; text-transform: uppercase; min-height: 36px; border-radius: 9px; gap: 3px;
     }
     .eco-btn:hover { color: #ffffff; border-color: var(--orange); }
-    .eco-btn.accent { color: #ffffff; border-color: rgba(255, 79, 0, 0.72); background: #190d08; }
-    @media (max-width: 520px) { .eco-btn { font-size: 9.8px; padding: 6px 4px; } }
+    .eco-btn.accent { color: #ffffff; border-color: rgba(255, 79, 0, 0.8); background: #1c0e08; }
+    @media (max-width: 560px) { .eco-btn { font-size: 9px; padding: 5px 2px; } }
 
     .sup-scroll-body {
       flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden;
@@ -135,7 +133,7 @@
     }
     .wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
 
-    /* [SUB-BLOCO 1.4.3] CABEÇALHO INTERNO, SYNC PILL & ABAS STICKY */
+    /* [SUB-BLOCO 1.4.3] CABEÇALHO INTERNO, SYNC PILL & ABAS CONGELADAS (5 ABAS) */
     .sup-header-area { padding: 12px 0 6px; text-align: center; }
     .sync-pill {
       display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
@@ -154,15 +152,17 @@
     }
     .sup-nav {
       max-width: 1180px; margin: 0 auto;
-      display: flex; flex-wrap: nowrap; overflow-x: auto;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 7px; width: 100%;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%;
     }
-    .sup-nav::-webkit-scrollbar { display: none; }
+    @media (max-width: 820px) {
+      .sup-nav { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; }
+      .sup-nav::-webkit-scrollbar { display: none; }
+      .s-tab { flex: 0 0 auto; width: auto; min-width: max-content; padding: 0 13px; }
+    }
     .s-tab {
-      flex: 0 0 auto; width: auto; min-width: max-content;
       background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
-      padding: 0 14px; height: 40px; min-height: 40px;
-      font-size: 12px; text-transform: uppercase; white-space: nowrap;
+      padding: 0 8px; height: 40px; min-height: 40px;
+      font-size: 11.5px; text-transform: uppercase; white-space: nowrap;
     }
     .s-tab.active { background: var(--orange); color: #ffffff; border-color: var(--orange); box-shadow: 0 0 14px rgba(255,79,0,0.35); }
     .s-panel { display: none; }
@@ -201,7 +201,6 @@
     .input, textarea, select { width: 100%; min-width: 0; max-width: 100%; background: #050506; border: 1.5px solid var(--border); color: #ffffff; padding: 9px 11px; border-radius: 10px; font-family: var(--font-body); font-size: 14.5px; font-weight: 600; min-height: 40px; }
     .upper-input { text-transform: uppercase; }
     input[type="time"], input[type="date"] { appearance: none; -webkit-appearance: none; padding: 9px 7px; font-size: 14px; text-align: center; }
-    input[type="color"] { width: 100%; height: 40px; padding: 3px; background: #050506; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; }
     textarea { resize: none; height: 78px; min-height: 78px; max-height: 78px; line-height: 1.38; }
 
     .btn-orange { background: var(--orange); color: #ffffff; border: 1.5px solid var(--orange); padding: 10px 12px; font-size: 13px; text-transform: uppercase; width: 100%; min-height: 40px; }
@@ -213,33 +212,39 @@
     .btn-del-fast { background: #1f1215; color: #fca5a5; border: 1.5px solid var(--red); padding: 9px 11px; font-size: 12.5px; text-transform: uppercase; width: 100%; min-height: 40px; }
     .btn-del-fast:hover { background: var(--red); color: #ffffff; }
 
-    /* [SUB-BLOCO 1.4.5] ORDENAÇÃO 4-VIAS DO CATÁLOGO, 2 PAGAMENTOS & CRM */
-    .order-bar-4 {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; width: 100%;
-      padding: 6px 0; border-top: 1px solid #1e1e26; border-bottom: 1px solid #1e1e26;
-    }
-    .ord-btn {
-      background: #0c0c10; color: #e4e4e7; border: 1.5px solid #2e2e38;
-      padding: 6px 4px; font-size: 11px; min-height: 36px; border-radius: 8px;
-      text-transform: uppercase; gap: 3px;
-    }
-    .ord-btn:hover:not(:disabled) { border-color: var(--orange); color: #fff; background: #190d08; }
-    .ord-btn:disabled { opacity: 0.35; }
-    .split-manual-box {
-      background: #08080b; border: 1.5px solid var(--border); border-radius: 10px;
-      padding: 10px; display: flex; flex-direction: column; gap: 8px;
-    }
+    /* [SUB-BLOCO 1.4.5] PAGAMENTO COMBINADO (2 FORMAS) & CARRINHO MANUAL */
+    .split-manual-box { background: #08080b; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
     .split-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .split-toggle-row label { font-size: 12px; font-weight: 900; color: #fff; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
     .split-toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--orange); cursor: pointer; }
     .split-rest-pill { background: #141418; border: 1px dashed var(--orange); border-radius: 8px; padding: 7px 10px; font-size: 12px; color: #ff9d6e; font-weight: 900; text-align: center; }
+    .m-cart-box { background: #08080a; border: 1.5px dashed rgba(255, 79, 0, 0.55); border-radius: 10px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .m-cart-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: #f4f4f5; padding-bottom: 5px; border-bottom: 1px solid #1e1e24; min-width: 0; }
+    .m-cart-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .m-cart-del { background: #1f1215; color: #fca5a5; border: 1px solid var(--red); min-height: 28px; padding: 2px 8px; font-size: 11px; border-radius: 7px; flex-shrink: 0; }
+    .m-total-bar { background: #050506; border: 1.5px solid var(--border); border-left: 4px solid var(--green); border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 900; gap: 8px; flex-wrap: wrap; }
 
-    /* [SUB-BLOCO 1.4.6] FINANCEIRO (XP INVEST), GRÁFICOS, TERMÔMETRO & EXPORTAÇÃO */
-    .xp-period-bar { background: var(--surface); border: 1.5px solid var(--border); border-left: 4px solid var(--gold); border-radius: 13px; padding: 11px 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 9px; }
-    .xp-period-pills { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-    .xp-p-btn { background: #060608; color: var(--muted); border: 1.5px solid var(--border); padding: 6px 11px; border-radius: 9px; font-size: 11px; min-height: 34px; text-transform: uppercase; }
-    .xp-p-btn.active { background: var(--gold); color: #111111; border-color: var(--gold); }
-    .xp-p-btn.cmp-on { background: #1c1009; color: var(--orange); border-color: var(--orange); }
+    /* [SUB-BLOCO 1.4.6] FINANCEIRO — GRADE DE PERÍODOS IDÊNTICA À CENTRAL DE COMANDOS */
+    .xp-period-bar {
+      background: var(--surface); border: 1.5px solid var(--border); border-left: 4px solid var(--orange);
+      border-radius: 13px; padding: 11px 12px; margin-bottom: 12px;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .xp-period-top { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; }
+    .xp-period-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .xp-p-btn {
+      width: 100%; background: #050506; color: var(--muted); border: 1.5px solid var(--border);
+      padding: 6px 8px; border-radius: 9px; font-size: 10.5px; min-height: 36px;
+      text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .xp-p-btn.active { background: var(--orange); color: #ffffff; border-color: var(--orange); }
+    .xp-p-btn.cmp-on { background: #1c1009; color: #fbbf24; border-color: var(--gold); }
+    #fin-btn-cmp { grid-column: span 2; }
+    @media (max-width: 680px) {
+      .xp-period-top { grid-template-columns: 1fr; }
+      .xp-period-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #fin-btn-cmp { grid-column: 1 / -1; }
+    }
     .xp-dates-row { display: none; grid-template-columns: repeat(2, 1fr) auto; gap: 8px; align-items: end; }
     .xp-dates-row.show { display: grid; }
     @media (max-width: 640px) { .xp-dates-row { grid-template-columns: 1fr; } }
@@ -284,23 +289,7 @@
     .xp-thermo-head { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px; }
     .xp-thermo-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #121218; border: 1px solid #22222b; border-radius: 9px; padding: 8px 10px; font-size: 13px; font-weight: 800; }
 
-    /* [SUB-BLOCO 1.4.7] SELOS, TAGS, CARRINHO MANUAL, SONS & SEMÁFORO */
-    .tag-chip-prev { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 6px; font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px; border: 1px solid rgba(255,255,255,0.2); }
-    .seal-mob-preview { position: absolute; background: rgba(10, 10, 12, 0.9); color: #fff; border: 1px solid rgba(255, 79, 0, 0.72); font-size: 6.8px; font-weight: 900; letter-spacing: 0.3px; text-transform: uppercase; padding: 2px 4px; border-radius: 4px; line-height: 1; pointer-events: none; z-index: 6; }
-    .seal-pos-tr { top: 4px; right: 4px; }
-    .seal-pos-tl { top: 4px; left: 4px; }
-    .seal-pos-br { bottom: 4px; right: 4px; }
-    .seal-pos-bl { bottom: 4px; left: 4px; }
-    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #070709; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
-    .switch-lbl { font-size: 12.5px; font-weight: 800; color: #fff; text-align: left; }
-    .switch-sub { font-size: 11px; color: var(--muted); display: block; font-weight: 500; }
-
-    .m-cart-box { background: #08080a; border: 1.5px dashed rgba(255, 79, 0, 0.55); border-radius: 10px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .m-cart-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: #f4f4f5; padding-bottom: 5px; border-bottom: 1px solid #1e1e24; min-width: 0; }
-    .m-cart-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .m-cart-del { background: #1f1215; color: #fca5a5; border: 1px solid var(--red); min-height: 28px; padding: 2px 8px; font-size: 11px; border-radius: 7px; flex-shrink: 0; }
-    .m-total-bar { background: #050506; border: 1.5px solid var(--border); border-left: 4px solid var(--green); border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 900; gap: 8px; flex-wrap: wrap; }
-
+    /* [SUB-BLOCO 1.4.7] SONS, SEMÁFORO, KPIs, HORÁRIOS, LOGO DUAL, LISTAS & MODAIS */
     .sound-tri-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
     @media (max-width: 520px) { .sound-tri-grid { grid-template-columns: 1fr; } }
     .snd-opt-btn { background: #050506; color: var(--muted); border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 6px; font-size: 11px; font-weight: 900; text-transform: uppercase; min-height: 40px; width: 100%; }
@@ -314,7 +303,6 @@
     .sem-dot.yellow { background: #F5A623; box-shadow: 0 0 7px #F5A623; }
     .sem-dot.red { background: #ef4444; box-shadow: 0 0 7px #ef4444; }
 
-    /* [SUB-BLOCO 1.4.8] KPIs, HORÁRIOS, EDITOR DE IMAGENS DUAL, LISTAS & MODAIS */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
     @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 400px) { .kpi-grid { grid-template-columns: 1fr; } }
@@ -366,37 +354,28 @@
     .op-tag.cancelado { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid var(--red); }
     .op-tag.info { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid var(--blue); }
 
-    .menu-admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    @media (max-width: 740px) { .menu-admin-grid { grid-template-columns: 1fr; } }
-    .m-item-card { background: #050506; border: 1.5px solid var(--border); border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; width: 100%; }
-    .m-item-thumb { position: relative; width: 100%; height: 176px; padding: 4px; background: #050506; border-bottom: 1px solid #1e1e24; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #71717a; font-size: 12.5px; font-weight: 700; }
-    .m-item-thumb img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; }
-    .img-frame-badge { position: absolute; bottom: 6px; right: 6px; z-index: 4; background: rgba(10, 10, 14, 0.88); color: #fbbf24; border: 1px solid rgba(255, 79, 0, 0.65); border-radius: 6px; padding: 2px 7px; font-size: 10px; font-weight: 900; pointer-events: none; }
-    .m-item-body { padding: 12px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
-
     .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9000; display: none; pointer-events: none; justify-content: center; align-items: center; padding: 14px 12px; overflow-y: auto; }
     .modal-bg.open { display: flex; pointer-events: auto; }
     .modal-box { position: relative; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 18px 42px rgba(0,0,0,0.92); animation: modalPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
-    .modal-box.pop-preview { max-width: 380px; text-align: center; align-items: center; }
     @keyframes modalPopIn { from { opacity: 0; transform: scale(0.94) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-    .modal-x { position: absolute; top: 9px; right: 9px; z-index: 15; width: 34px; min-width: 34px; height: 34px; min-height: 34px; border-radius: 50%; padding: 0; background: rgba(12, 12, 14, 0.88); border: 1.5px solid var(--orange); color: #ffffff; font-size: 16px; line-height: 1; animation: xPulseGlow 2.2s ease-in-out infinite; transition: transform 0.25s ease, background 0.18s ease; }
+    .modal-x { position: absolute; top: 9px; right: 9px; z-index: 15; width: 34px; min-width: 34px; height: 34px; min-height: 34px; border-radius: 50%; padding: 0; background: rgba(12, 12, 14, 0.88); border: 1.5px solid var(--orange); color: #ffffff; font-size: 16px; line-height: 1; transition: transform 0.25s ease, background 0.18s ease; }
     .modal-x:hover, .modal-x:active { background: var(--orange); transform: rotate(90deg) scale(1.06); }
-    @keyframes xPulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 79, 0, 0.55); } 50% { box-shadow: 0 0 12px 3px rgba(255, 79, 0, 0.45); } }
     .comanda-pre { width: 100%; background: #050506; color: #f4f4f5; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; font-family: 'Roboto Mono', monospace, sans-serif; font-size: 12px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
   </style>
 </head>
 <!-- =========================================================================
-     MÓDULO 02: CORPO DO SUPORTE (NAVEGAÇÃO, 7 ABAS OPERACIONAIS & MODAIS)
+     MÓDULO 02: CORPO DO SUPORTE (5 MÓDULOS, 5 ABAS OPERACIONAIS & MODAIS)
      ========================================================================= -->
 <body>
   <!-- [BLOCO 2.1] TOAST GLOBAL & SHELL PRINCIPAL -->
   <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
 
   <div id="sup-shell">
-    <!-- [SUB-BLOCO 2.1.1] Barra superior simétrica do ecossistema (4 módulos) -->
+    <!-- [SUB-BLOCO 2.1.1] Barra superior simétrica do ecossistema (5 módulos) -->
     <header class="frozen-eco-top">
       <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
         <a class="eco-btn" href="./">← CARDÁPIO</a>
+        <a class="eco-btn" href="./designer.html">🎨 DESIGNER</a>
         <span class="eco-btn accent" aria-current="page">🛠️ SUPORTE</span>
         <a class="eco-btn" href="./motor.html">🚀 MOTOR</a>
         <a class="eco-btn" href="./paddock.html">🏆 PADDOCK</a>
@@ -409,7 +388,7 @@
         <!-- [MICRO-BLOCO 2.1.2.1] Tela de login administrativo -->
         <div id="login-screen" class="login-box">
           <h1 class="hero-title" style="font-size:21px;">SUPORTE & <span>OPERAÇÃO</span></h1>
-          <p>Acesso restrito ao <strong>Senhor Alan</strong> — pedidos, CRM, financeiro XP Invest, cardápio (ordenação), CMS total, pop-ups, cupons, estoque e horários em tempo real.</p>
+          <p>Painel operacional do <strong>Senhor Alan</strong> — pedidos ao vivo, CRM, 2 pagamentos, financeiro XP Invest, cupons, estoque, custos, horários e frete em tempo real.</p>
           <div class="field" style="text-align:left;">
             <label for="pin-input">Senha de Administrador</label>
             <div class="pass-wrap">
@@ -424,7 +403,7 @@
         <div id="sup-app" style="display:none;">
           <div class="sup-header-area">
             <h1 class="hero-title">CENTRAL DE SUPORTE <span>GARDO BURGER</span></h1>
-            <p class="hero-sub">Sincronismo em tempo real (4s) com Cardápio, Central de Comandos, Motor de Tração e Paddock</p>
+            <p class="hero-sub">Operação pura em tempo real (4s) • Edições visuais e cardápio no DESIGNER GARDO EDIT</p>
             <div class="sync-pill" id="sync-pill"><span class="sync-dot"></span><span id="sync-label">SYNC AO VIVO</span></div>
           </div>
 
@@ -432,23 +411,23 @@
             <nav class="sup-nav" aria-label="Abas do Suporte">
               <button type="button" class="s-tab active" onclick="openTab('pedidos', this)">📦 1. Pedidos & Caixa</button>
               <button type="button" class="s-tab" onclick="openTab('financeiro', this)">💹 2. Financeiro</button>
-              <button type="button" class="s-tab" onclick="openTab('cardapio', this)">🍔 3. Cardápio</button>
-              <button type="button" class="s-tab" onclick="openTab('promos', this)">🎟️ 4. Cupons & Destaques</button>
-              <button type="button" class="s-tab" onclick="openTab('estoque', this)">📊 5. Estoque & Custos</button>
-              <button type="button" class="s-tab" onclick="openTab('horarios', this)">🕒 6. Horários & Frete</button>
-              <button type="button" class="s-tab" onclick="openTab('editor', this)">🎨 7. Editor do Site</button>
+              <button type="button" class="s-tab" onclick="openTab('cupons', this)">🎟️ 3. Cupons</button>
+              <button type="button" class="s-tab" onclick="openTab('estoque', this)">📊 4. Estoque & Custos</button>
+              <button type="button" class="s-tab" onclick="openTab('horarios', this)">🕒 5. Horários & Frete</button>
             </nav>
           </div>
 
-          <!-- [BLOCO 2.2] ABA 1 — PEDIDOS, CRM & CAIXA -->
+          <!-- ===============================================================
+               [BLOCO 2.2] ABA 1 — PEDIDOS, CRM & CAIXA
+               =============================================================== -->
           <section id="tab-pedidos" class="s-panel active">
-            <!-- [SUB-BLOCO 2.2.1] KPIs do dia & alerta sonoro -->
             <div class="kpi-grid">
               <div class="kpi-card"><div class="kpi-val" id="k-ped-hoje">0</div><div class="kpi-lbl">Pedidos Hoje</div></div>
               <div class="kpi-card"><div class="kpi-val" id="k-fat-hoje" style="color:var(--green);">R$ 0,00</div><div class="kpi-lbl">Faturamento Hoje</div></div>
               <div class="kpi-card"><div class="kpi-val" id="k-pend" style="color:var(--gold);">0</div><div class="kpi-lbl">Pendentes</div></div>
               <div class="kpi-card"><div class="kpi-val" id="k-leads">0</div><div class="kpi-lbl">Clientes / Leads</div></div>
             </div>
+
             <div class="card">
               <div class="card-head"><h3>🔊 ALERTA SONORO DE NOVO PEDIDO</h3><span class="badge-pill">3 OPÇÕES • SALVO NA PLANILHA</span></div>
               <div class="sound-tri-grid" id="sound-tri-grid">
@@ -458,7 +437,6 @@
               </div>
             </div>
 
-            <!-- [SUB-BLOCO 2.2.2] Lançamento manual multi-itens (WhatsApp 1º, CRM & 2 Pagamentos) -->
             <h2 class="sec-title-outer">LANÇAR PEDIDO MANUAL (WHATSAPP / BALCÃO)</h2>
             <div class="card">
               <div class="grid-3">
@@ -486,7 +464,6 @@
                 <div class="field"><label for="m-pag">Forma de Pagamento Principal</label><select id="m-pag" onchange="atualizarTotalManual()"><option value="Pix">Pix</option><option value="Cartão de Crédito">Cartão de Crédito</option><option value="Cartão de Débito">Cartão de Débito</option><option value="Dinheiro">Dinheiro</option></select></div>
               </div>
 
-              <!-- [MICRO-BLOCO 2.2.2.1] Combinação de 2 Pagamentos no Lançamento Manual -->
               <div class="split-manual-box">
                 <div class="split-toggle-row">
                   <label for="m-pay-split">
@@ -510,7 +487,6 @@
               </div>
             </div>
 
-            <!-- [SUB-BLOCO 2.2.3] Fila de pedidos ao vivo -->
             <h2 class="sec-title-outer">FILA DE PEDIDOS AO VIVO</h2>
             <div class="card">
               <div class="grid-2">
@@ -526,18 +502,23 @@
             </div>
           </section>
 
-          <!-- [BLOCO 2.3] ABA 2 — FINANCEIRO (XP INVEST) -->
+          <!-- ===============================================================
+               [BLOCO 2.3] ABA 2 — FINANCEIRO (GRADE SIMÉTRICA CENTRAL DE COMANDOS)
+               =============================================================== -->
           <section id="tab-financeiro" class="s-panel">
             <h2 class="sec-title-outer">PAINEL FINANCEIRO • FLUXO DE CAIXA</h2>
             <div class="xp-period-bar">
-              <div class="xp-period-pills" id="fin-period-pills">
-                <button type="button" class="xp-p-btn" data-p="1d" onclick="setFinPeriod('1d')">📅 1 DIA</button>
-                <button type="button" class="xp-p-btn" data-p="7d" onclick="setFinPeriod('7d')">📅 7 DIAS</button>
-                <button type="button" class="xp-p-btn" data-p="15d" onclick="setFinPeriod('15d')">📅 15 DIAS</button>
-                <button type="button" class="xp-p-btn active" data-p="30d" onclick="setFinPeriod('30d')">📅 30 DIAS</button>
-                <button type="button" class="xp-p-btn" data-p="tudo" onclick="setFinPeriod('tudo')">📅 TUDO</button>
-                <button type="button" class="xp-p-btn" data-p="custom" onclick="setFinPeriod('custom')">🗓️ PERSONALIZADO</button>
-                <button type="button" class="xp-p-btn" id="fin-btn-cmp" onclick="toggleFinCompare()">⚖️ COMPARAR PERÍODOS</button>
+              <div class="xp-period-top">
+                <div class="xp-period-pills" id="fin-period-pills">
+                  <button type="button" class="xp-p-btn" data-p="1d" onclick="setFinPeriod('1d')">📅 1 DIA</button>
+                  <button type="button" class="xp-p-btn" data-p="7d" onclick="setFinPeriod('7d')">📅 1 SEMANA</button>
+                  <button type="button" class="xp-p-btn" data-p="15d" onclick="setFinPeriod('15d')">📅 15 DIAS</button>
+                  <button type="button" class="xp-p-btn active" data-p="30d" onclick="setFinPeriod('30d')">📅 30 DIAS</button>
+                  <button type="button" class="xp-p-btn" data-p="tudo" onclick="setFinPeriod('tudo')">📅 TUDO</button>
+                  <button type="button" class="xp-p-btn" data-p="custom" onclick="setFinPeriod('custom')">🗓️ PERSONALIZADO</button>
+                  <button type="button" class="xp-p-btn" id="fin-btn-cmp" onclick="toggleFinCompare()">⚖️ COMPARAR PERÍODOS</button>
+                </div>
+                <button type="button" class="xp-p-btn" onclick="recarregarTudo(true)">🔄 ATUALIZAR</button>
               </div>
               <div class="xp-dates-row" id="fin-dates-row">
                 <div class="field"><label for="fin-dt-ini">Data Inicial</label><input type="date" id="fin-dt-ini" class="input" onchange="applyCustomFinPeriod()"></div>
@@ -551,20 +532,24 @@
                 <button type="button" class="xp-exp-btn ext" onclick="abrirModalExtrato()">🧾 VER EXTRATO</button>
               </div>
             </div>
+
             <div class="xp-kpi-grid">
               <div class="xp-kpi pos"><div class="xp-kpi-lbl">Receita Bruta</div><div class="xp-kpi-val" id="fin-bruta">R$ 0,00</div><div class="xp-kpi-sub" id="fin-bruta-sub">0 pedidos válidos</div></div>
               <div class="xp-kpi neg"><div class="xp-kpi-lbl">Saídas & Retiradas</div><div class="xp-kpi-val" id="fin-saidas" style="color:#f87171;">R$ 0,00</div><div class="xp-kpi-sub" id="fin-saidas-sub">0 lançamentos</div></div>
               <div class="xp-kpi"><div class="xp-kpi-lbl">Receita Líquida</div><div class="xp-kpi-val" id="fin-liquida" style="color:var(--gold);">R$ 0,00</div><div class="xp-kpi-sub" id="fin-liquida-sub">Ticket médio: R$ 0,00</div></div>
               <div class="xp-kpi neu"><div class="xp-kpi-lbl">Margem Líquida</div><div class="xp-kpi-val" id="fin-margem">0,0%</div><div class="xp-kpi-sub" id="fin-margem-sub">Saldo real do período</div></div>
             </div>
+
             <div class="xp-chart-card">
               <div class="xp-chart-head"><span class="xp-chart-title">📈 ENTRADAS VS SAÍDAS & SALDO LÍQUIDO</span><div class="xp-legend"><span><i class="xp-dot" style="background:#22c55e;"></i>Entradas</span><span><i class="xp-dot" style="background:#ef4444;"></i>Saídas</span><span><i class="xp-dot" style="background:#F5A623;"></i>Líquido</span></div></div>
               <div class="xp-svg-wrap" id="fin-chart-svg"></div>
             </div>
+
             <div class="xp-thermo-grid">
               <div class="xp-thermo-card up"><div class="xp-thermo-head" style="color:#4ade80;">▲ O QUE PUXA PARA CIMA (MOTOR DE LUCRO)</div><div id="fin-pull-up"></div></div>
               <div class="xp-thermo-card down"><div class="xp-thermo-head" style="color:#f87171;">▼ O QUE PUXA PARA BAIXO (CUSTOS & RETIRADAS)</div><div id="fin-pull-down"></div></div>
             </div>
+
             <h2 class="sec-title-outer">RETIRADA / COMPRA AVULSA DE CAIXA</h2>
             <div class="card">
               <div class="grid-3">
@@ -575,56 +560,15 @@
               <div class="field" id="ret-outro-wrap" style="display:none;"><label for="ret-outro">Especificar Motivo</label><input type="text" id="ret-outro" class="input upper-input" placeholder="Digite o motivo da saída"></div>
               <button type="button" id="btn-save-ret" class="btn-orange" onclick="registrarRetiradaCaixa()">💸 REGISTRAR RETIRADA NO CAIXA</button>
             </div>
+
             <h2 class="sec-title-outer">RASTREIO DE COMPRAS & RETIRADAS</h2>
             <div class="card"><div class="list-stack" id="fin-compras-list"></div></div>
           </section>
 
-          <!-- [BLOCO 2.4] ABA 3 — CARDÁPIO & ORDENAÇÃO 4-VIAS -->
-          <section id="tab-cardapio" class="s-panel">
-            <h2 class="sec-title-outer">CADASTRAR NOVO ITEM NO GRID</h2>
-            <div class="card">
-              <div class="grid-3">
-                <div class="field"><label for="n-name">Nome do Item *</label><input type="text" id="n-name" class="input upper-input" placeholder="Ex: X-MONZA"></div>
-                <div class="field"><label for="n-cat">Categoria</label><select id="n-cat"><option>Ofertas</option><option>Os Lendários</option><option selected>Pole Position</option><option>Pit Stop</option><option>Fritas & Adicionais</option><option>Bebidas</option></select></div>
-                <div class="field"><label for="n-price">Preço (R$) *</label><input type="text" inputmode="decimal" id="n-price" class="input" placeholder="29,90"></div>
-              </div>
-              <div class="grid-4">
-                <div class="field"><label for="n-old">Preço Antigo</label><input type="text" inputmode="decimal" id="n-old" class="input" placeholder="Opcional"></div>
-                <div class="field"><label for="n-tag">Tag / Selo</label><input type="text" id="n-tag" class="input upper-input" placeholder="Ex: MAIS PEDIDO"></div>
-                <div class="field"><label for="n-flag">Bandeira</label><select id="n-flag"><option value="">Nenhuma</option><option value="crown">👑 Lendário</option><option value="check">🏁 Pista</option><option value="jp">🇯🇵 Japão</option><option value="it">🇮🇹 Itália</option><option value="us">🇺🇸 EUA</option><option value="br">🇧🇷 Brasil</option></select></div>
-                <div class="field"><label for="n-feat">Destaque</label><select id="n-feat"><option value="false">Normal</option><option value="true">Destaque (Borda Dourada)</option></select></div>
-              </div>
-              <div class="grid-2">
-                <div class="field"><label for="n-selo-site">Selo Imagem Ilustrativa — Desktop</label><select id="n-selo-site"><option value="true" selected>Exibir no Desktop</option><option value="false">Ocultar no Desktop</option></select></div>
-                <div class="field"><label for="n-selo-mob">Selo Imagem Ilustrativa — Mobile</label><select id="n-selo-mob"><option value="true" selected>Exibir no Mobile</option><option value="false">Ocultar no Mobile</option></select></div>
-              </div>
-              <div class="field"><label for="n-desc">Descrição / Ingredientes</label><input type="text" id="n-desc" class="input upper-input" placeholder="Pão brioche, blend 150g, molho supremo..."></div>
-              <div class="img-box">
-                <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Imagem do Item (Foto Site / Foto Mobile)</label>
-                <div class="target-toggle-2">
-                  <button type="button" class="tgt-btn active" id="tgt-site-n-img" onclick="switchImgTarget('n-img','site')">🖥️ FOTO SITE</button>
-                  <button type="button" class="tgt-btn" id="tgt-mob-n-img" onclick="switchImgTarget('n-img','mob')">📱 FOTO MOBILE</button>
-                </div>
-                <input type="text" id="raw-n-img" class="input" placeholder="Cole o código HTML ou URL direta do ImgBB..." oninput="handleImgBBInput('n-img')"><input type="hidden" id="url-n-img">
-                <div class="img-prev-grid">
-                  <div class="img-prev-slot"><span class="img-prev-lbl" id="lbl-slot-site-n-img">Foto Site (Editando)</span><div class="img-prev" id="prev-n-img"><span>Cole o código do ImgBB acima</span></div></div>
-                  <div class="img-prev-slot"><span class="img-prev-lbl mob" id="lbl-slot-mob-n-img">Foto Mobile 90×90</span><div class="img-prev-mob" id="prev-mob-n-img"><span>90×90</span></div></div>
-                </div>
-                <div class="img-controls">
-                  <div class="ctrl-row"><div class="ctrl-head"><span>↔ Horizontal</span><span id="lbl-x-n-img">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-x-n-img" class="gardo-range" oninput="updateImgFrame('n-img')"></div>
-                  <div class="ctrl-row"><div class="ctrl-head"><span>↕ Vertical</span><span id="lbl-y-n-img">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-y-n-img" class="gardo-range" oninput="updateImgFrame('n-img')"></div>
-                  <div class="ctrl-row"><div class="ctrl-head"><span>🔍 Zoom Progressivo (40% a 300%)</span><span id="lbl-z-n-img">100%</span></div><input type="range" min="40" max="300" value="100" id="pos-z-n-img" class="gardo-range" oninput="updateImgFrame('n-img')"></div>
-                  <div class="grid-2"><button type="button" class="btn-sec" onclick="resetImgFrame('n-img')">↺ CENTRALIZAR</button><button type="button" class="btn-del-fast" onclick="removerImgSlot('n-img')">🗑️ REMOVER IMAGEM</button></div>
-                </div>
-              </div>
-              <button type="button" id="btn-save-new-item" class="btn-orange" onclick="criarNovoItem()">🍔 SALVAR E PUBLICAR NO CARDÁPIO</button>
-            </div>
-            <h2 class="sec-title-outer">ITENS CADASTRADOS (ORDENAR / PAUSAR / EDITAR / EXCLUIR)</h2>
-            <div class="menu-admin-grid" id="admin-menu-list"></div>
-          </section>
-
-          <!-- [BLOCO 2.5] ABA 4 — CUPONS & DESTAQUES -->
-          <section id="tab-promos" class="s-panel">
+          <!-- ===============================================================
+               [BLOCO 2.4] ABA 3 — CUPONS DE DESCONTO
+               =============================================================== -->
+          <section id="tab-cupons" class="s-panel">
             <h2 class="sec-title-outer">CUPONS DE DESCONTO</h2>
             <div class="card">
               <div class="grid-4">
@@ -640,19 +584,11 @@
               <button type="button" class="btn-orange" onclick="criarCupom()">🎟️ CRIAR NOVO CUPOM</button>
               <div class="list-stack" id="cupons-list"></div>
             </div>
-            <h2 class="sec-title-outer">2 CARDS DE DESTAQUE (SITE & MOBILE)</h2>
-            <div id="destaques-list"></div>
-            <h2 class="sec-title-outer">ENQUETE PREMIADA</h2>
-            <div class="card">
-              <div class="grid-2"><div class="field"><label for="eq-ativo">Status</label><select id="eq-ativo"><option value="true">Ativa</option><option value="false">Desativada</option></select></div><div class="field"><label for="eq-correta">Alternativa Correta</label><select id="eq-correta"><option>A</option><option selected>B</option><option>C</option><option>D</option></select></div></div>
-              <div class="field"><label for="eq-perg">Pergunta</label><input type="text" id="eq-perg" class="input upper-input"></div>
-              <div class="grid-2"><div class="field"><label for="eq-a">Opção A</label><input type="text" id="eq-a" class="input upper-input"></div><div class="field"><label for="eq-b">Opção B</label><input type="text" id="eq-b" class="input upper-input"></div><div class="field"><label for="eq-c">Opção C</label><input type="text" id="eq-c" class="input upper-input"></div><div class="field"><label for="eq-d">Opção D</label><input type="text" id="eq-d" class="input upper-input"></div></div>
-              <div class="grid-3"><div class="field"><label for="eq-tdesc">Tipo Prêmio</label><select id="eq-tdesc"><option value="porcentagem">Porcentagem (%)</option><option value="fixo">Valor Fixo (R$)</option></select></div><div class="field"><label for="eq-vdesc">Valor Prêmio</label><input type="text" inputmode="decimal" id="eq-vdesc" class="input" value="10"></div><div class="field"><label for="eq-min">Mínimo (R$)</label><input type="text" inputmode="decimal" id="eq-min" class="input" value="30"></div></div>
-              <div class="grid-2"><button type="button" class="btn-orange" onclick="salvarEnquete(false)">💾 SALVAR ENQUETE</button><button type="button" class="btn-sec" onclick="salvarEnquete(true)">🔄 LIBERAR NOVA RODADA</button></div>
-            </div>
           </section>
 
-          <!-- [BLOCO 2.6] ABA 5 — ESTOQUE & CUSTOS -->
+          <!-- ===============================================================
+               [BLOCO 2.5] ABA 4 — ESTOQUE & CUSTOS
+               =============================================================== -->
           <section id="tab-estoque" class="s-panel">
             <h2 class="sec-title-outer">ESTOQUE DE INSUMOS (BD_INSUMOS)</h2>
             <div class="card"><div class="list-stack" id="insumos-list"></div></div>
@@ -660,10 +596,19 @@
             <div class="card"><div class="list-stack" id="precif-list"></div></div>
           </section>
 
-          <!-- [BLOCO 2.7] ABA 6 — HORÁRIOS & FRETE -->
+          <!-- ===============================================================
+               [BLOCO 2.6] ABA 5 — HORÁRIOS & FRETE
+               =============================================================== -->
           <section id="tab-horarios" class="s-panel">
             <h2 class="sec-title-outer">STATUS DA LOJA (SEMÁFORO AO VIVO)</h2>
-            <div class="card"><div class="status-tri-grid" id="status-tri-grid"><button type="button" class="st-tri-btn" data-mode="ABERTO" onclick="setModoManualInstantaneo('ABERTO')"><span class="sem-dot green"></span><span>ABERTO</span></button><button type="button" class="st-tri-btn active" data-mode="AUTO" onclick="setModoManualInstantaneo('AUTO')"><span class="sem-dot yellow"></span><span>AUTO</span></button><button type="button" class="st-tri-btn" data-mode="FECHADO" onclick="setModoManualInstantaneo('FECHADO')"><span class="sem-dot red"></span><span>FECHADO</span></button></div></div>
+            <div class="card">
+              <div class="status-tri-grid" id="status-tri-grid">
+                <button type="button" class="st-tri-btn" data-mode="ABERTO" onclick="setModoManualInstantaneo('ABERTO')"><span class="sem-dot green"></span><span>ABERTO</span></button>
+                <button type="button" class="st-tri-btn active" data-mode="AUTO" onclick="setModoManualInstantaneo('AUTO')"><span class="sem-dot yellow"></span><span>AUTO</span></button>
+                <button type="button" class="st-tri-btn" data-mode="FECHADO" onclick="setModoManualInstantaneo('FECHADO')"><span class="sem-dot red"></span><span>FECHADO</span></button>
+              </div>
+            </div>
+
             <h2 class="sec-title-outer">HORÁRIOS DE FUNCIONAMENTO</h2>
             <div class="card">
               <div class="field"><label for="cfg-texto-hor">Texto no Selo / Expediente</label><input type="text" id="cfg-texto-hor" class="input upper-input"></div>
@@ -671,6 +616,7 @@
               <div class="sched-days-grid" id="sched-days-grid"></div>
               <button type="button" id="btn-save-hor" class="btn-orange" onclick="salvarHorarios()">💾 SALVAR HORÁRIOS DE FUNCIONAMENTO</button>
             </div>
+
             <h2 class="sec-title-outer">FRETE, PIX, PAGBANK & LOGO</h2>
             <div class="card">
               <div class="grid-3"><div class="field"><label for="fr-modo">Modo de Frete</label><select id="fr-modo"><option value="FIXO">Faixas Fixas</option><option value="KM">Cálculo por KM</option></select></div><div class="field"><label for="fr-f1l">Faixa 1 Nome</label><input type="text" id="fr-f1l" class="input upper-input"></div><div class="field"><label for="fr-f1v">Faixa 1 Valor (R$)</label><input type="text" inputmode="decimal" id="fr-f1v" class="input"></div></div>
@@ -679,7 +625,7 @@
               <div class="img-box">
                 <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">🖼️ Logo da Marca (Foto Site / Foto Mobile)</label>
                 <div class="target-toggle-2"><button type="button" class="tgt-btn active" id="tgt-site-logo" onclick="switchImgTarget('logo','site')">🖥️ FOTO SITE</button><button type="button" class="tgt-btn" id="tgt-mob-logo" onclick="switchImgTarget('logo','mob')">📱 FOTO MOBILE</button></div>
-                <input type="text" id="raw-logo" class="input" placeholder="Cole o código ou URL do ImgBB..." oninput="handleImgBBInput('logo')"><input type="hidden" id="url-logo">
+                <input type="text" id="raw-logo" class="input" placeholder="Cole o código ou URL (ex: https://gardoburger.com.br/icon-512.png)" oninput="handleImgBBInput('logo')"><input type="hidden" id="url-logo">
                 <div class="img-prev-grid"><div class="img-prev-slot"><span class="img-prev-lbl" id="lbl-slot-site-logo">Foto Site (Editando)</span><div class="img-prev" id="prev-logo"><span>Logo</span></div></div><div class="img-prev-slot"><span class="img-prev-lbl mob" id="lbl-slot-mob-logo">Foto Mobile 90×90</span><div class="img-prev-mob" id="prev-mob-logo"><span>90×90</span></div></div></div>
                 <div class="img-controls">
                   <div class="ctrl-row"><div class="ctrl-head"><span>↔ Horizontal</span><span id="lbl-x-logo">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-x-logo" class="gardo-range" oninput="updateImgFrame('logo')"></div>
@@ -691,123 +637,18 @@
               <button type="button" id="btn-save-ops" class="btn-orange" onclick="salvarOperacaoGeral()">💾 SALVAR FRETE, PIX E LOGO</button>
             </div>
           </section>
-
-          <!-- [BLOCO 2.8] ABA 7 — EDITOR CMS TOTAL DO SITE, FIDELIDADE, BLOCOS & POP-UPS -->
-          <section id="tab-editor" class="s-panel">
-            <h2 class="sec-title-outer">CABEÇALHO, RODAPÉ & TEXTOS DO SITE</h2>
-            <div class="card">
-              <div class="grid-2"><div class="field"><label for="ed-site-slogan">Slogan Principal</label><input type="text" id="ed-site-slogan" class="input upper-input"></div><div class="field"><label for="ed-site-sec-dest">Título Seção Destaques</label><input type="text" id="ed-site-sec-dest" class="input upper-input"></div></div>
-              <div class="field"><label for="ed-site-desc">Subdescrição do Topo</label><input type="text" id="ed-site-desc" class="input"></div>
-              <div class="grid-3"><div class="field"><label for="ed-site-badge-open">Badge Loja Aberta</label><input type="text" id="ed-site-badge-open" class="input upper-input"></div><div class="field"><label for="ed-site-badge-closed">Badge Loja Fechada</label><input type="text" id="ed-site-badge-closed" class="input upper-input"></div><div class="field"><label for="ed-site-btn-cart">Texto Botão Carrinho</label><input type="text" id="ed-site-btn-cart" class="input upper-input"></div></div>
-              <div class="field"><label for="ed-site-footer">Rodapé do Cardápio</label><input type="text" id="ed-site-footer" class="input"></div>
-            </div>
-
-            <!-- [SUB-BLOCO 2.8.1] Fidelidade / Faixas de Pontos no Carrinho -->
-            <h2 class="sec-title-outer">🏆 PONTOS PADDOCK & FAIXAS DE RESGATE NO CARRINHO</h2>
-            <div class="card">
-              <div class="grid-2">
-                <div class="field"><label for="ed-loy-on">Exibir Pontos no Carrinho</label><select id="ed-loy-on" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativo (Visível ao cliente)</option><option value="false">Oculto</option></select></div>
-                <div class="field"><label for="ed-loy-min">Pontuação Mínima p/ Resgate</label><input type="number" id="ed-loy-min" class="input" value="50" min="1"></div>
-              </div>
-              <div class="grid-3">
-                <div class="field"><label>Faixa 1 (Pts / % OFF)</label><div class="grid-2"><input type="number" id="ed-lt1-p" class="input" value="50" placeholder="Pts"><input type="number" id="ed-lt1-d" class="input" value="5" placeholder="%"></div></div>
-                <div class="field"><label>Faixa 2 (Pts / % OFF)</label><div class="grid-2"><input type="number" id="ed-lt2-p" class="input" value="100" placeholder="Pts"><input type="number" id="ed-lt2-d" class="input" value="10" placeholder="%"></div></div>
-                <div class="field"><label>Faixa 3 (Pts / % OFF)</label><div class="grid-2"><input type="number" id="ed-lt3-p" class="input" value="200" placeholder="Pts"><input type="number" id="ed-lt3-d" class="input" value="15" placeholder="%"></div></div>
-              </div>
-            </div>
-
-            <!-- [SUB-BLOCO 2.8.2] Blocos Livres CMS (Criar / Editar / Posicionar sem código) -->
-            <h2 class="sec-title-outer">🧩 BLOCOS LIVRES DO SITE (CMS TOTAL)</h2>
-            <div class="card">
-              <input type="hidden" id="cb-id">
-              <div class="grid-4">
-                <div class="field"><label for="cb-ativo">Status</label><select id="cb-ativo"><option value="true">Ativo</option><option value="false">Oculto</option></select></div>
-                <div class="field"><label for="cb-pos">Posição no Site</label><select id="cb-pos"><option value="TOPO">Acima do Cardápio (Topo)</option><option value="RODAPE">Abaixo do Cardápio (Rodapé)</option></select></div>
-                <div class="field"><label for="cb-device">Dispositivo</label><select id="cb-device"><option value="AMBOS">Desktop + Mobile</option><option value="DESKTOP">Somente Desktop</option><option value="MOBILE">Somente Mobile</option></select></div>
-                <div class="field"><label for="cb-border">Cor Destaque</label><input type="color" id="cb-border" value="#FF4F00"></div>
-              </div>
-              <div class="grid-2">
-                <div class="field"><label for="cb-badge">Badge / Selo</label><input type="text" id="cb-badge" class="input upper-input" placeholder="Ex: NOVIDADE DA SEMANA"></div>
-                <div class="field"><label for="cb-title">Título do Bloco *</label><input type="text" id="cb-title" class="input upper-input" placeholder="Ex: COMBO QUARTA AUDACIOSA"></div>
-              </div>
-              <div class="field"><label for="cb-body">Texto / Descrição</label><textarea id="cb-body" placeholder="Escreva sua oferta, aviso ou novidade..."></textarea></div>
-              <div class="grid-3">
-                <div class="field"><label for="cb-btn-txt">Texto do Botão</label><input type="text" id="cb-btn-txt" class="input upper-input" placeholder="Ex: APROVEITAR AGORA"></div>
-                <div class="field"><label for="cb-btn-action">Ação do Botão</label><select id="cb-btn-action"><option value="CUPOM">Aplicar cupom</option><option value="ADD_ITEM">Adicionar item</option><option value="ABRIR_CARRINHO">Abrir carrinho</option><option value="ABRIR_EMPRESA">Abrir página GARDO</option><option value="WHATSAPP">Abrir WhatsApp</option><option value="LINK">Abrir link externo</option></select></div>
-                <div class="field"><label for="cb-btn-val">Parâmetro (Cupom / ID / Link)</label><input type="text" id="cb-btn-val" class="input" placeholder="Ex: GARDO10 ou URL"></div>
-              </div>
-              <div class="field"><label for="cb-img">Imagem do Bloco (ImgBB — opcional)</label><input type="text" id="cb-img" class="input" placeholder="Cole a URL ou código ImgBB"></div>
-              <div class="grid-2">
-                <button type="button" class="btn-orange" onclick="salvarCustomBlock()">💾 PUBLICAR BLOCO NO SITE</button>
-                <button type="button" class="btn-sec" onclick="limparFormBlock()">🧹 LIMPAR CAMPOS</button>
-              </div>
-              <div class="list-stack" id="custom-blocks-list"></div>
-            </div>
-
-            <h2 class="sec-title-outer">UPSELLS DO CARRINHO (ATÉ 3)</h2>
-            <div class="card">
-              <div class="grid-3"><div class="field"><label for="ed-up1-on">Upsell 1 Status</label><select id="ed-up1-on"><option value="true">Ativo</option><option value="false">Desativado</option></select></div><div class="field"><label for="ed-up1-t">Upsell 1 Título</label><input type="text" id="ed-up1-t" class="input upper-input"></div><div class="field"><label for="ed-up1-k">Upsell 1 Palavra-Chave</label><input type="text" id="ed-up1-k" class="input upper-input"></div></div>
-              <div class="grid-3"><div class="field"><label for="ed-up2-on">Upsell 2 Status</label><select id="ed-up2-on"><option value="true">Ativo</option><option value="false">Desativado</option></select></div><div class="field"><label for="ed-up2-t">Upsell 2 Título</label><input type="text" id="ed-up2-t" class="input upper-input"></div><div class="field"><label for="ed-up2-k">Upsell 2 Palavra-Chave</label><input type="text" id="ed-up2-k" class="input upper-input"></div></div>
-              <div class="grid-3"><div class="field"><label for="ed-up3-on">Upsell 3 Status</label><select id="ed-up3-on"><option value="true">Ativo</option><option value="false">Desativado</option></select></div><div class="field"><label for="ed-up3-t">Upsell 3 Título</label><input type="text" id="ed-up3-t" class="input upper-input"></div><div class="field"><label for="ed-up3-k">Upsell 3 Palavra-Chave</label><input type="text" id="ed-up3-k" class="input upper-input"></div></div>
-            </div>
-
-            <h2 class="sec-title-outer">SELO IMAGEM ILUSTRATIVA (DESKTOP & MOBILE)</h2>
-            <div class="card">
-              <div class="grid-4"><div class="field"><label for="ed-seal-desk">Cards Desktop</label><select id="ed-seal-desk" onchange="salvarEditorSiteSilencioso()"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div><div class="field"><label for="ed-seal-mob">Cards Mobile</label><select id="ed-seal-mob" onchange="salvarEditorSiteSilencioso()"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div><div class="field"><label for="ed-seal-dest">Destaques</label><select id="ed-seal-dest" onchange="salvarEditorSiteSilencioso()"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div><div class="field"><label for="ed-seal-modal">Modal / Pop-up</label><select id="ed-seal-modal" onchange="salvarEditorSiteSilencioso()"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div></div>
-              <div class="grid-2"><div class="field"><label for="ed-seal-text">Texto do Selo</label><input type="text" id="ed-seal-text" class="input upper-input"></div><div class="field"><label for="ed-seal-pos">Posição do Selo</label><select id="ed-seal-pos" onchange="salvarEditorSiteSilencioso()"><option value="tr">Canto Superior Direito</option><option value="tl">Canto Superior Esquerdo</option><option value="br">Canto Inferior Direito</option><option value="bl">Canto Inferior Esquerdo</option></select></div></div>
-            </div>
-
-            <h2 class="sec-title-outer">TAGS PERSONALIZADAS (DESKTOP & MOBILE)</h2>
-            <div class="card">
-              <div class="grid-4"><div class="field"><label for="tg-text">Texto da Tag *</label><input type="text" id="tg-text" class="input upper-input" placeholder="Ex: NOVO" oninput="atualizarPreviewTag()"></div><div class="field"><label for="tg-loc">Local</label><select id="tg-loc"><option value="CARD_ITEM">Card de Item</option><option value="DESTAQUE">Card de Destaque</option><option value="HERO">Cabeçalho (Hero)</option><option value="SECAO">Título de Seção</option><option value="POPUP">Topo de Pop-up</option><option value="RODAPE">Rodapé</option></select></div><div class="field"><label for="tg-target">Alvo (Vazio = Todos)</label><input type="text" id="tg-target" class="input upper-input" placeholder="Ex: X-SUZUKA"></div><div class="field"><label for="tg-device">Dispositivo</label><select id="tg-device"><option value="AMBOS">Desktop + Mobile</option><option value="DESKTOP">Somente Desktop</option><option value="MOBILE">Somente Mobile</option></select></div></div>
-              <div class="grid-4" style="align-items:end;"><div class="field"><label for="tg-pos">Posição</label><select id="tg-pos"><option value="tl">Sup. Esquerdo</option><option value="tr">Sup. Direito</option><option value="bl">Inf. Esquerdo</option><option value="br">Inf. Direito</option></select></div><div class="field"><label for="tg-bg">Cor Fundo</label><input type="color" id="tg-bg" value="#FF4F00" onchange="atualizarPreviewTag()"></div><div class="field"><label for="tg-color">Cor Texto</label><input type="color" id="tg-color" value="#FFFFFF" onchange="atualizarPreviewTag()"></div><div class="field"><label>Prévia</label><div style="min-height:40px; display:flex; align-items:center; justify-content:center; background:#050506; border:1px solid var(--border); border-radius:10px;"><span class="tag-chip-prev" id="tg-prev-chip" style="background:#FF4F00; color:#FFFFFF;">NOVA TAG</span></div></div></div>
-              <button type="button" class="btn-orange" onclick="adicionarCustomTag()">🏷️ ADICIONAR TAG AO SITE</button>
-              <div class="list-stack" id="custom-tags-list"></div>
-            </div>
-
-            <h2 class="sec-title-outer">POP-UPS PADRÃO (SALVAMENTO INSTANTÂNEO)</h2>
-            <div class="card">
-              <div class="switch-row"><div class="switch-lbl">Pop-up Loja Fechada<span class="switch-sub">Exibida ao tocar no cardápio fora do expediente</span></div><select id="ed-pop-closed-on" style="width:130px;" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativa</option><option value="false">Oculta</option></select></div>
-              <div class="grid-2"><div class="field"><label for="ed-pop-closed-tit">Título Loja Fechada</label><input type="text" id="ed-pop-closed-tit" class="input upper-input"></div><div class="field"><label for="ed-pop-closed-btn">Botão Loja Fechada</label><input type="text" id="ed-pop-closed-btn" class="input upper-input"></div></div>
-              <div class="field"><label for="ed-pop-closed-txt">Mensagem Loja Fechada</label><textarea id="ed-pop-closed-txt"></textarea></div>
-              <div style="display:flex; justify-content:flex-end;"><button type="button" class="btn-blue" style="width:auto; padding:0 16px;" onclick="previewSystemPopup('closed')">👁️ PRÉ-VISUALIZAR LOJA FECHADA</button></div>
-              <div class="grid-2">
-                <div class="field"><label for="ed-pop-pix-on">Aviso Pix</label><select id="ed-pop-pix-on" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativo</option><option value="false">Oculto</option></select><textarea id="ed-pop-pix"></textarea></div>
-                <div class="field"><label for="ed-pop-card-on">Aviso Cartão</label><select id="ed-pop-card-on" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativo</option><option value="false">Oculto</option></select><textarea id="ed-pop-card"></textarea></div>
-                <div class="field"><label for="ed-pop-cash-on">Aviso Dinheiro</label><select id="ed-pop-cash-on" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativo</option><option value="false">Oculto</option></select><textarea id="ed-pop-cash"></textarea></div>
-                <div class="field"><label for="ed-pop-done-on">Tela Obrigado</label><select id="ed-pop-done-on" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativa</option><option value="false">Oculta</option></select><input type="text" id="ed-pop-done-tit" class="input upper-input" style="margin-bottom:4px;"><textarea id="ed-pop-done"></textarea></div>
-              </div>
-              <div class="grid-3"><div class="field"><label for="ed-pop-quiz-on">Pop-up Enquete</label><select id="ed-pop-quiz-on" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativa</option><option value="false">Oculta</option></select></div><div class="field"><label for="ed-pop-quiz-win">Texto Acerto Enquete</label><input type="text" id="ed-pop-quiz-win" class="input"></div><div class="field"><label for="ed-pop-quiz-lose">Texto Erro Enquete</label><input type="text" id="ed-pop-quiz-lose" class="input"></div></div>
-              <div class="grid-2"><div class="field"><label for="ed-pop-dest-on">Pop-up Destaque</label><select id="ed-pop-dest-on" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativa</option><option value="false">Oculta</option></select></div><div class="field"><label for="ed-pop-dest-btn">Botão Destaque</label><input type="text" id="ed-pop-dest-btn" class="input upper-input"></div></div>
-            </div>
-
-            <h2 class="sec-title-outer">POP-UPS PERSONALIZADAS POR GATILHO</h2>
-            <div class="card">
-              <input type="hidden" id="cp-id">
-              <div class="grid-4"><div class="field"><label for="cp-ativo">Status</label><select id="cp-ativo"><option value="true">Ativa</option><option value="false">Oculta</option></select></div><div class="field"><label for="cp-trigger">Gatilho</label><select id="cp-trigger"><option value="ON_LOAD">Abertura do site (Cardápio)</option><option value="ON_CLOSED_CLICK">Loja fechada ao clicar</option><option value="ON_DESTAQUE_CLICK">Clique em Card de Destaque</option><option value="ON_ITEM_CLICK">Clique em Item do cardápio</option><option value="ON_ADD_CART">Após adicionar item ao carrinho</option><option value="ON_CART_OPEN">Ao abrir carrinho / checkout</option><option value="ON_CAT_FILTER">Ao filtrar categoria</option><option value="ON_COUPON_CLICK">Ao aplicar cupom</option><option value="ON_BTN_EMPRESA">Ao clicar em GARDO</option><option value="ON_EXIT_INTENT">Ao tentar sair / voltar ao topo</option><option value="CUSTOM_SELECTOR">Clique em botão específico (ID/Classe)</option></select></div><div class="field"><label for="cp-target">Alvo / Seletor</label><input type="text" id="cp-target" class="input" placeholder="Ex: X-SUZUKA ou #id"></div><div class="field"><label for="cp-freq">Frequência</label><select id="cp-freq"><option value="1X_SESSAO">1x por sessão</option><option value="1X_DIA">1x por dia</option><option value="1X_DISPOSITIVO">1x por dispositivo</option><option value="SEMPRE">Sempre</option></select></div></div>
-              <div class="grid-3"><div class="field"><label for="cp-device">Dispositivo</label><select id="cp-device"><option value="AMBOS">Desktop + Mobile</option><option value="DESKTOP">Somente Desktop</option><option value="MOBILE">Somente Mobile</option></select></div><div class="field"><label for="cp-border">Cor da Borda</label><input type="color" id="cp-border" value="#FF4F00"></div><div class="field"><label for="cp-badge">Badge / Selo</label><input type="text" id="cp-badge" class="input upper-input" placeholder="Ex: OFERTA DO DIA"></div></div>
-              <div class="grid-2"><div class="field"><label for="cp-title">Título *</label><input type="text" id="cp-title" class="input upper-input"></div><div class="field"><label for="cp-btn-txt">Texto do Botão</label><input type="text" id="cp-btn-txt" class="input upper-input" placeholder="OK, ENTENDI"></div></div>
-              <div class="field"><label for="cp-body">Mensagem *</label><textarea id="cp-body"></textarea></div>
-              <div class="grid-3"><div class="field"><label for="cp-btn-action">Ação do Botão</label><select id="cp-btn-action"><option value="FECHAR">Apenas fechar</option><option value="CUPOM">Aplicar cupom</option><option value="ADD_ITEM">Adicionar item</option><option value="ABRIR_CARRINHO">Abrir carrinho</option><option value="ABRIR_EMPRESA">Abrir página GARDO</option><option value="WHATSAPP">Abrir WhatsApp</option><option value="LINK">Abrir link externo</option></select></div><div class="field"><label for="cp-btn-val">Parâmetro da Ação</label><input type="text" id="cp-btn-val" class="input" placeholder="Código, ID ou URL"></div><div class="field"><label for="cp-img">Imagem (ImgBB)</label><input type="text" id="cp-img" class="input" placeholder="Opcional"></div></div>
-              <div class="grid-3"><button type="button" class="btn-blue" onclick="previewPopupFromForm()">👁️ PRÉ-VISUALIZAR</button><button type="button" class="btn-orange" onclick="salvarCustomPopup()">💾 SALVAR POP-UP</button><button type="button" class="btn-sec" onclick="limparFormPopup()">🧹 LIMPAR</button></div>
-              <div class="list-stack" id="custom-popups-list"></div>
-            </div>
-            <button type="button" id="btn-save-site-editor" class="btn-green" style="padding:14px; font-size:14.5px;" onclick="salvarEditorSite()">💾 SALVAR E PUBLICAR TODO O EDITOR NO SITE AGORA</button>
-          </section>
         </div>
       </div>
     </main>
   </div>
 
-  <!-- [BLOCO 2.9] MODAIS DO SUPORTE (ITEM, CUPOM, COMANDA, EXTRATO, WHATSAPP & PRÉVIA) -->
-  <div class="modal-bg" id="edit-item-modal" onclick="if(event.target===this) fecharModalItem()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalItem()">✕</button><div class="card-head"><h3>✏️ EDITAR ITEM DO GRID</h3><span class="badge-pill" id="ed-item-id-lbl">ID</span></div><input type="hidden" id="ed-id"><div class="grid-2"><div class="field"><label for="ed-name">Nome *</label><input type="text" id="ed-name" class="input upper-input"></div><div class="field"><label for="ed-cat">Categoria</label><select id="ed-cat"><option>Ofertas</option><option>Os Lendários</option><option>Pole Position</option><option>Pit Stop</option><option>Fritas & Adicionais</option><option>Bebidas</option></select></div></div><div class="grid-4"><div class="field"><label for="ed-price">Preço *</label><input type="text" inputmode="decimal" id="ed-price" class="input"></div><div class="field"><label for="ed-old">Preço Antigo</label><input type="text" inputmode="decimal" id="ed-old" class="input"></div><div class="field"><label for="ed-tag">Tag</label><input type="text" id="ed-tag" class="input upper-input"></div><div class="field"><label for="ed-feat">Destaque</label><select id="ed-feat"><option value="false">Normal</option><option value="true">Destaque</option></select></div></div><div class="grid-3"><div class="field"><label for="ed-flag">Bandeira</label><select id="ed-flag"><option value="">Nenhuma</option><option value="crown">👑 Lendário</option><option value="check">🏁 Pista</option><option value="jp">🇯🇵 Japão</option><option value="it">🇮🇹 Itália</option><option value="us">🇺🇸 EUA</option><option value="br">🇧🇷 Brasil</option></select></div><div class="field"><label for="ed-selo-site">Selo Desktop</label><select id="ed-selo-site"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div><div class="field"><label for="ed-selo-mob">Selo Mobile</label><select id="ed-selo-mob"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div></div><div class="field"><label for="ed-desc">Descrição</label><input type="text" id="ed-desc" class="input upper-input"></div><div class="img-box"><div class="target-toggle-2"><button type="button" class="tgt-btn active" id="tgt-site-ed-img" onclick="switchImgTarget('ed-img','site')">🖥️ FOTO SITE</button><button type="button" class="tgt-btn" id="tgt-mob-ed-img" onclick="switchImgTarget('ed-img','mob')">📱 FOTO MOBILE</button></div><input type="text" id="raw-ed-img" class="input" oninput="handleImgBBInput('ed-img')"><input type="hidden" id="url-ed-img"><div class="img-prev-grid"><div class="img-prev-slot"><span class="img-prev-lbl" id="lbl-slot-site-ed-img">Foto Site (Editando)</span><div class="img-prev" id="prev-ed-img"><span>Foto</span></div></div><div class="img-prev-slot"><span class="img-prev-lbl mob" id="lbl-slot-mob-ed-img">Foto Mobile 90×90</span><div class="img-prev-mob" id="prev-mob-ed-img"><span>90×90</span></div></div></div><div class="img-controls"><div class="ctrl-row"><div class="ctrl-head"><span>↔ Horizontal</span><span id="lbl-x-ed-img">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-x-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')"></div><div class="ctrl-row"><div class="ctrl-head"><span>↕ Vertical</span><span id="lbl-y-ed-img">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-y-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')"></div><div class="ctrl-row"><div class="ctrl-head"><span>🔍 Zoom</span><span id="lbl-z-ed-img">100%</span></div><input type="range" min="40" max="300" value="100" id="pos-z-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')"></div><div class="grid-2"><button type="button" class="btn-sec" onclick="resetImgFrame('ed-img')">↺ CENTRALIZAR</button><button type="button" class="btn-del-fast" onclick="removerImgSlot('ed-img')">🗑️ REMOVER IMAGEM</button></div></div></div><button type="button" id="btn-save-edit-item" class="btn-orange" onclick="salvarEdicaoItem()">💾 SALVAR ALTERAÇÕES DO ITEM</button><button type="button" class="btn-sec" onclick="fecharModalItem()">CANCELAR</button></div></div>
+  <!-- [BLOCO 2.7] MODAIS OPERACIONAIS (CUPOM, COMANDA, EXTRATO & WHATSAPP) -->
   <div class="modal-bg" id="edit-cupom-modal" onclick="if(event.target===this) fecharModalCupom()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalCupom()">✕</button><div class="card-head"><h3>✏️ EDITAR CUPOM DE DESCONTO</h3><span class="badge-pill" id="ed-cup-code-lbl">CUPOM</span></div><input type="hidden" id="ed-cup-old-code"><div class="grid-2"><div class="field"><label for="ed-cup-code">Nome / Código do Cupom *</label><input type="text" id="ed-cup-code" class="input upper-input"></div><div class="field"><label for="ed-cup-tipo">Tipo</label><select id="ed-cup-tipo"><option value="fixo">Valor Fixo (R$)</option><option value="porcentagem">Porcentagem (%)</option></select></div></div><div class="grid-2"><div class="field"><label for="ed-cup-val">Valor *</label><input type="text" inputmode="decimal" id="ed-cup-val" class="input"></div><div class="field"><label for="ed-cup-min">Pedido Mínimo (R$)</label><input type="text" inputmode="decimal" id="ed-cup-min" class="input"></div></div><div class="grid-2"><div class="field"><label for="ed-cup-dias">Validade (1 a 5 Dias de Operação)</label><select id="ed-cup-dias"><option value="1">1 dia</option><option value="2">2 dias</option><option value="3">3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option></select></div><div class="field"><label for="ed-cup-unico">Modalidade de Uso</label><select id="ed-cup-unico"><option value="false">Recorrente</option><option value="true">Cupom único (1 uso)</option></select></div></div><button type="button" id="btn-save-edit-cup" class="btn-orange" onclick="salvarEdicaoCupom()">💾 SALVAR ALTERAÇÕES DO CUPOM</button><button type="button" class="btn-sec" onclick="fecharModalCupom()">CANCELAR</button></div></div>
   <div class="modal-bg" id="comanda-modal" onclick="if(event.target===this) fecharModalComanda()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalComanda()">✕</button><div class="card-head"><h3>🧾 COMANDA DO PEDIDO</h3><span class="badge-pill" id="cmd-modal-id">ID</span></div><div class="comanda-pre" id="cmd-texto-box"></div><div class="grid-2"><button type="button" class="btn-orange" onclick="copiarComandaModal()">📋 COPIAR COMANDA</button><a id="cmd-whats-link" class="btn-green" href="#" target="_blank" rel="noopener">💬 ENVIAR WHATSAPP</a></div><button type="button" class="btn-sec" onclick="fecharModalComanda()">FECHAR</button></div></div>
   <div class="modal-bg" id="extrato-modal" onclick="if(event.target===this) fecharModalExtrato()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExtrato()">✕</button><div class="card-head"><h3>🧾 EXTRATO FINANCEIRO</h3><span class="badge-pill" id="ext-modal-lbl">PERÍODO</span></div><div class="list-stack" id="ext-modal-list"></div><button type="button" class="btn-sec" onclick="fecharModalExtrato()">FECHAR</button></div></div>
   <div class="modal-bg" id="export-whats-modal" onclick="if(event.target===this) fecharModalExportWhats()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExportWhats()">✕</button><div class="card-head"><h3>💬 ENVIAR RELATÓRIO NO WHATSAPP</h3><span class="badge-pill" id="exp-wpp-lbl">PERÍODO</span></div><div class="field"><label for="exp-wpp-num">Número de Destino (Aceita +55 62...)</label><input type="tel" id="exp-wpp-num" class="input" maxlength="22" value="(62)982851065" oninput="formatWhatsInput(this, false)" onblur="formatWhatsInput(this, true)" onpaste="setTimeout(()=>formatWhatsInput(this, true),0)"></div><div class="comanda-pre" id="exp-wpp-preview"></div><div class="grid-2"><button type="button" class="btn-sec" onclick="copiarTextoExportWhats()">📋 COPIAR TEXTO</button><button type="button" class="btn-green" onclick="enviarExportWhats()">🚀 ABRIR WHATSAPP</button></div><button type="button" class="btn-sec" onclick="fecharModalExportWhats()">FECHAR</button></div></div>
-  <div class="modal-bg" id="popup-preview-modal" onclick="if(event.target===this) fecharModalPreviewPopup()"><div class="modal-box pop-preview" id="prev-pop-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalPreviewPopup()">✕</button><div id="prev-pop-content" style="width:100%; display:flex; flex-direction:column; gap:10px; align-items:center;"></div></div></div>
 <!-- =========================================================================
-     MÓDULO 03: SCRIPT OPERACIONAL (ESTADO, CRM, ÁUDIO, SYNC & FINANCEIRO)
+     MÓDULO 03: SCRIPT OPERACIONAL (CRM, ÁUDIO, SYNC ?nocache=1 & FINANCEIRO)
      ========================================================================= -->
 <script>
   /* [BLOCO 3.1] CONSTANTES, PWA, CANAL ÚNICO & ESTADO GLOBAL */
@@ -835,12 +676,10 @@
   let clientesMap = new Map();
   let selectedSoundMode = (function(){ try { return localStorage.getItem(SOUND_KEY) || "siren"; } catch (e) { return "siren"; } })();
 
-  /* [SUB-BLOCO 3.1.1] Estados do Financeiro XP Invest, Tags, Pop-ups, Blocos CMS & Cache */
   let finPeriod = "30d", finCustomIni = "", finCustomFim = "", finCompareMode = false;
-  let customTagsArr = [], customPopupsArr = [], customBlocksArr = [], itemSealsMap = {};
-  const IMG_SLOTS_STATE = {}, recentMenuEdits = {};
-  let recentCfgUntil = 0, recentPromosUntil = 0, recentOrderUntil = 0;
-  let LAST_SNAP_MENU = "", LAST_SNAP_CFG = "", LAST_SNAP_PROMOS = "", LAST_SNAP_PEDIDOS = "", LAST_SNAP_ESTOQUE = "", LAST_SNAP_FIN = "";
+  const IMG_SLOTS_STATE = {};
+  let recentCfgUntil = 0, recentCuponsUntil = 0;
+  let LAST_SNAP_CFG = "", LAST_SNAP_CUPONS = "", LAST_SNAP_PEDIDOS = "", LAST_SNAP_ESTOQUE = "", LAST_SNAP_FIN = "";
 
   /* [BLOCO 3.2] HELPERS DE FORMATAÇÃO, SANITIZADOR WHATSAPP (62)993080815 & CRM */
   const parseDec = v => { const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
@@ -856,23 +695,19 @@
     pill.className = "sync-pill" + (mode === "syncing" ? " syncing" : (mode === "err" ? " err" : ""));
     if (label) { lbl.textContent = label; return; }
     if (mode === "ok") { const n = new Date(); lbl.textContent = `SYNC AO VIVO • ${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`; }
-    else lbl.textContent = mode === "syncing" ? "SINCRONIZANDO..." : "FALHA DE SYNC — TENTANDO NOVAMENTE";
+    else lbl.textContent = mode === "syncing" ? "SINCRONIZANDO..." : "FALHA DE SYNC";
   }
   function togglePassEye(inputId, btn) { const inp = document.getElementById(inputId); if (!inp) return; const isPass = inp.type === "password"; inp.type = isPass ? "text" : "password"; if (btn) btn.textContent = isPass ? "🙈" : "👁️"; }
 
-  /* [SUB-BLOCO 3.2.1] Sanitizador oficial GARDO: +55 62 9308-0815 -> (62)993080815 */
   function cleanWhatsDigits(raw, autoFixNine) {
     let d = String(raw || "").replace(/\D/g, "");
     if (d.startsWith("55") && d.length >= 12) d = d.slice(2);
-    if (autoFixNine && d.length === 10 && /^[6-9]/.test(d.charAt(2))) {
-      d = d.slice(0, 2) + "9" + d.slice(2);
-    }
+    if (autoFixNine && d.length === 10 && /^[6-9]/.test(d.charAt(2))) d = d.slice(0, 2) + "9" + d.slice(2);
     return d.slice(0, 11);
   }
   function formatWhatsGardo(raw, autoFixNine) {
     const d = cleanWhatsDigits(raw, autoFixNine);
-    if (d.length > 2) return `(${d.slice(0, 2)})${d.slice(2)}`;
-    return d;
+    return d.length > 2 ? `(${d.slice(0, 2)})${d.slice(2)}` : d;
   }
   function formatWhatsInput(el, autoFixNine) {
     if (!el) return "";
@@ -916,52 +751,33 @@
     if (ADMIN_PIN) {
       PUBLIC_DATA.config = PUBLIC_DATA.config || {}; PUBLIC_DATA.config.somPedido = mode; recentCfgUntil = Date.now() + 18000;
       const r = await apiPost({ action: "updateConfig", key: "somPedido", value: mode });
-      if (r && r.ok) { LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config); broadcastEcossistema(); toast(`SOM ATIVO SALVO: ${labels[mode] || mode.toUpperCase()}`); }
-      else toast(`SOM LOCAL ATIVADO (AVISO API: ${r?.error || "SEM RETORNO"})`, true);
+      if (r?.ok) { LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config); broadcastEcossistema(); toast(`SOM ATIVO SALVO: ${labels[mode] || mode.toUpperCase()}`); }
+      else toast("ERRO AO SALVAR SOM NA PLANILHA", true);
     } else toast(`SOM ATIVO: ${labels[mode] || mode.toUpperCase()}`);
   }
 
-  /* [BLOCO 3.4] MOTOR IMGBB & ENQUADRAMENTO DUAL (FOTO SITE / FOTO MOBILE) */
+  /* [BLOCO 3.4] MOTOR IMGBB DUAL (LOGO DA MARCA) */
   function parseFramePart(str) { const m = String(str || "").match(/(\d+),(\d+),(\d+)/); return !m ? { x: 50, y: 50, z: 100 } : { x: Math.min(100, Math.max(0, Number(m[1]))), y: Math.min(100, Math.max(0, Number(m[2]))), z: Math.min(300, Math.max(40, Number(m[3]))) }; }
-  function parseImgMeta(raw) { const s = String(raw || "").trim(); if (!s) return { cleanUrl: "", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 }, x: 50, y: 50, z: 100 }; const mSite = s.match(/#gpos=(\d+,\d+,\d+)/i), mMob = s.match(/#gmob=(\d+,\d+,\d+)/i), cleanUrl = s.replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim(), site = mSite ? parseFramePart(mSite[1]) : { x: 50, y: 50, z: 100 }, mob = mMob ? parseFramePart(mMob[1]) : Object.assign({}, site); return { cleanUrl, site, mob, x: site.x, y: site.y, z: site.z }; }
+  function parseImgMeta(raw) { const s = String(raw || "").trim(); if (!s) return { cleanUrl: "", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; const mSite = s.match(/#gpos=(\d+,\d+,\d+)/i), mMob = s.match(/#gmob=(\d+,\d+,\d+)/i), cleanUrl = s.replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim(), site = mSite ? parseFramePart(mSite[1]) : { x: 50, y: 50, z: 100 }, mob = mMob ? parseFramePart(mMob[1]) : Object.assign({}, site); return { cleanUrl, site, mob }; }
   function buildImgUrlDual(cleanUrl, site, mob) { const u = String(cleanUrl || "").replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim(); if (!u) return ""; let out = u; if (Number(site.x) !== 50 || Number(site.y) !== 50 || Number(site.z) !== 100) out += `#gpos=${site.x},${site.y},${site.z}`; if (Number(mob.x) !== 50 || Number(mob.y) !== 50 || Number(mob.z) !== 100) out += `#gmob=${mob.x},${mob.y},${mob.z}`; return out; }
   function imgFrameStyle(x, y, z) { return `object-fit:contain; object-position:center; transform:translate(${((Number(x)-50)*1.2).toFixed(1)}%,${((Number(y)-50)*1.2).toFixed(1)}%) scale(${(Number(z||100)/100).toFixed(2)}); transform-origin:center;`; }
   function cdnImg(url, w) { const { cleanUrl } = parseImgMeta(url); if (!cleanUrl) return ""; if (cleanUrl.startsWith("data:") || cleanUrl.startsWith("https://wsrv.nl/")) return cleanUrl; return `https://wsrv.nl/?url=${encodeURIComponent(cleanUrl)}&w=${w || 640}&output=webp&q=85`; }
-  function extractImgBB(raw) { const s = String(raw || "").trim(); if (!s) return ""; const mHtml = s.match(/<img[^>]+src=["']([^"']+)["']/i); if (mHtml?.[1]) return mHtml[1].trim(); const mBb = s.match(/\[img\](https?:\/\/[^\[]+)\[\/img\]/i); if (mBb?.[1]) return mBb[1].trim(); const mMd = s.match(/!\[[^\]]*\]\((https?:\/\/[^)]+)\)/i); if (mMd?.[1]) return mMd[1].trim(); const mIbb = s.match(/https?:\/\/i\.ibb\.co\/[^\s"'<>)\]]+/i); if (mIbb?.[0]) return mIbb[0].trim(); return s.match(/https?:\/\/[^\s"'<>)\]]+/i)?.[0].trim() || ""; }
-  function syncSlotInputsFromState(slot) { const st = IMG_SLOTS_STATE[slot] || { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }, active = st.target === "mob" ? st.mob : st.site; const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; }; set("url-" + slot, buildImgUrlDual(st.cleanUrl, st.site, st.mob)); set("pos-x-" + slot, active.x); set("pos-y-" + slot, active.y); set("pos-z-" + slot, active.z); document.getElementById("tgt-site-" + slot)?.classList.toggle("active", st.target !== "mob"); document.getElementById("tgt-mob-" + slot)?.classList.toggle("active", st.target === "mob"); const lS = document.getElementById("lbl-slot-site-" + slot), lM = document.getElementById("lbl-slot-mob-" + slot); if (lS) lS.textContent = st.target !== "mob" ? "Foto Site (Editando)" : "Foto Site"; if (lM) lM.textContent = st.target === "mob" ? "Foto Mobile 90×90 (Editando)" : "Foto Mobile 90×90"; renderPrevBox(slot, st.cleanUrl, st.site, st.mob, active); }
+  function extractImgBB(raw) { const s = String(raw || "").trim(); if (!s) return ""; const mHtml = s.match(/<img[^>]+src=["']([^"']+)["']/i); if (mHtml?.[1]) return mHtml[1].trim(); const mBb = s.match(/\[img\](https?:\/\/[^\[]+)\[\/img\]/i); if (mBb?.[1]) return mBb[1].trim(); const mIbb = s.match(/https?:\/\/i\.ibb\.co\/[^\s"'<>)\]]+/i); if (mIbb?.[0]) return mIbb[0].trim(); return s.match(/https?:\/\/[^\s"'<>)\]]+/i)?.[0].trim() || ""; }
+  function syncSlotInputsFromState(slot) { const st = IMG_SLOTS_STATE[slot] || { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }, active = st.target === "mob" ? st.mob : st.site; const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; }; set("url-" + slot, buildImgUrlDual(st.cleanUrl, st.site, st.mob)); set("pos-x-" + slot, active.x); set("pos-y-" + slot, active.y); set("pos-z-" + slot, active.z); document.getElementById("tgt-site-" + slot)?.classList.toggle("active", st.target !== "mob"); document.getElementById("tgt-mob-" + slot)?.classList.toggle("active", st.target === "mob"); const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; }; setT("lbl-x-" + slot, active.x + "%"); setT("lbl-y-" + slot, active.y + "%"); setT("lbl-z-" + slot, active.z + "%"); const box = document.getElementById("prev-" + slot), mobBox = document.getElementById("prev-mob-" + slot); if (!st.cleanUrl) { if (box) box.innerHTML = "<span>Sem imagem</span>"; if (mobBox) mobBox.innerHTML = "<span>90×90</span>"; return; } if (box) box.innerHTML = `<img src="${cdnImg(st.cleanUrl, 640)}" style="${imgFrameStyle(st.site.x, st.site.y, st.site.z)}" onerror="this.src='${esc(st.cleanUrl)}'">`; if (mobBox) mobBox.innerHTML = `<img src="${cdnImg(st.cleanUrl, 320)}" style="${imgFrameStyle(st.mob.x, st.mob.y, st.mob.z)}" onerror="this.src='${esc(st.cleanUrl)}'">`; }
   function loadImgSlot(slot, fullUrl) { const m = parseImgMeta(fullUrl); IMG_SLOTS_STATE[slot] = { cleanUrl: m.cleanUrl, target: "site", site: Object.assign({}, m.site), mob: Object.assign({}, m.mob) }; syncSlotInputsFromState(slot); }
-  function switchImgTarget(slot, target) { if (!IMG_SLOTS_STATE[slot]) { const m = parseImgMeta(document.getElementById("url-" + slot)?.value || ""); IMG_SLOTS_STATE[slot] = { cleanUrl: m.cleanUrl, target: "site", site: m.site, mob: m.mob }; } IMG_SLOTS_STATE[slot].target = target === "mob" ? "mob" : "site"; syncSlotInputsFromState(slot); }
-  function applyTransformToBox(box, cleanUrl, stCss) { if (!box || !cleanUrl) return; const ex = box.querySelector("img"); if (ex && ex.getAttribute("data-orig") === cleanUrl) { ex.style.cssText = stCss; return; } box.innerHTML = `<img src="${cdnImg(cleanUrl, 640)}" data-orig="${esc(cleanUrl)}" style="${stCss}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">`; }
-  function renderPrevBox(slot, cleanUrl, siteFrm, mobFrm, activeFrm) { const box = document.getElementById("prev-" + slot), mobBox = document.getElementById("prev-mob-" + slot), cur = activeFrm || siteFrm; const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; }; set("lbl-x-" + slot, cur.x + "%"); set("lbl-y-" + slot, cur.y + "%"); set("lbl-z-" + slot, cur.z + "%"); if (!cleanUrl) { if (box) box.innerHTML = "<span>Cole o código do ImgBB acima</span>"; if (mobBox) mobBox.innerHTML = "<span>90×90</span>"; return; } applyTransformToBox(box, cleanUrl, imgFrameStyle(siteFrm.x, siteFrm.y, siteFrm.z)); applyTransformToBox(mobBox, cleanUrl, imgFrameStyle(mobFrm.x, mobFrm.y, mobFrm.z)); }
-  function handleImgBBInput(slot) { const rawEl = document.getElementById("raw-" + slot); if (!rawEl) return; const ex = extractImgBB(rawEl.value); if (!ex) return; if (!IMG_SLOTS_STATE[slot]) IMG_SLOTS_STATE[slot] = { cleanUrl: ex, target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; else IMG_SLOTS_STATE[slot].cleanUrl = ex; rawEl.value = ex; syncSlotInputsFromState(slot); toast("URL DO IMGBB EXTRAÍDA AUTOMATICAMENTE!"); }
-  function updateImgFrame(slot) { if (!IMG_SLOTS_STATE[slot]) { const m = parseImgMeta(document.getElementById("url-" + slot)?.value || ""); IMG_SLOTS_STATE[slot] = { cleanUrl: m.cleanUrl, target: "site", site: m.site, mob: m.mob }; } const st = IMG_SLOTS_STATE[slot], x = Number(document.getElementById("pos-x-" + slot)?.value ?? 50), y = Number(document.getElementById("pos-y-" + slot)?.value ?? 50), z = Number(document.getElementById("pos-z-" + slot)?.value ?? 100); if (st.target === "mob") st.mob = { x, y, z }; else st.site = { x, y, z }; const urlEl = document.getElementById("url-" + slot); if (urlEl && st.cleanUrl) urlEl.value = buildImgUrlDual(st.cleanUrl, st.site, st.mob); renderPrevBox(slot, st.cleanUrl, st.site, st.mob, { x, y, z }); }
+  function switchImgTarget(slot, target) { if (!IMG_SLOTS_STATE[slot]) loadImgSlot(slot, document.getElementById("url-" + slot)?.value || ""); IMG_SLOTS_STATE[slot].target = target === "mob" ? "mob" : "site"; syncSlotInputsFromState(slot); }
+  function handleImgBBInput(slot) { const rawEl = document.getElementById("raw-" + slot); if (!rawEl) return; const ex = extractImgBB(rawEl.value); if (!ex) return; if (!IMG_SLOTS_STATE[slot]) IMG_SLOTS_STATE[slot] = { cleanUrl: ex, target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; else IMG_SLOTS_STATE[slot].cleanUrl = ex; rawEl.value = ex; syncSlotInputsFromState(slot); }
+  function updateImgFrame(slot) { if (!IMG_SLOTS_STATE[slot]) loadImgSlot(slot, document.getElementById("url-" + slot)?.value || ""); const st = IMG_SLOTS_STATE[slot], x = Number(document.getElementById("pos-x-" + slot)?.value ?? 50), y = Number(document.getElementById("pos-y-" + slot)?.value ?? 50), z = Number(document.getElementById("pos-z-" + slot)?.value ?? 100); if (st.target === "mob") st.mob = { x, y, z }; else st.site = { x, y, z }; syncSlotInputsFromState(slot); }
   function resetImgFrame(slot) { if (!IMG_SLOTS_STATE[slot]) return; const st = IMG_SLOTS_STATE[slot]; if (st.target === "mob") st.mob = { x: 50, y: 50, z: 100 }; else st.site = { x: 50, y: 50, z: 100 }; syncSlotInputsFromState(slot); }
-  function removerImgSlot(slot) { const r = document.getElementById("raw-" + slot), u = document.getElementById("url-" + slot); if (r) r.value = ""; if (u) u.value = ""; IMG_SLOTS_STATE[slot] = { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; syncSlotInputsFromState(slot); toast("IMAGEM REMOVIDA!"); }
+  function removerImgSlot(slot) { const r = document.getElementById("raw-" + slot), u = document.getElementById("url-" + slot); if (r) r.value = ""; if (u) u.value = ""; IMG_SLOTS_STATE[slot] = { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; syncSlotInputsFromState(slot); }
 
-  /* [BLOCO 3.5] AUTENTICAÇÃO, BROADCAST & POLLING (4S) */
-  function mergeRecentEditsIntoPublicData(incoming) {
-    if (!incoming) return;
-    const now = Date.now();
-    if (Array.isArray(incoming.menu)) {
-      if (now < recentOrderUntil && Array.isArray(PUBLIC_DATA.menu) && PUBLIC_DATA.menu.length) {
-        const orderIdx = new Map(PUBLIC_DATA.menu.map((m, i) => [m.id, i]));
-        incoming.menu.sort((a, b) => (orderIdx.get(a.id) ?? 9999) - (orderIdx.get(b.id) ?? 9999));
-      } else {
-        incoming.menu.sort((a, b) => (Number(a.ordem ?? 9999) - Number(b.ordem ?? 9999)));
-      }
-      incoming.menu.forEach(item => { const rec = recentMenuEdits[item.id]; if (rec && now < rec.until) Object.assign(item, rec.data); });
-    }
-    if (now < recentCfgUntil && PUBLIC_DATA.config) incoming.config = Object.assign({}, incoming.config, PUBLIC_DATA.config);
-    if (now < recentPromosUntil && Array.isArray(PUBLIC_DATA.destaques)) incoming.destaques = PUBLIC_DATA.destaques.slice();
-    if (now < recentPromosUntil && PUBLIC_DATA.cupons) incoming.cupons = Object.assign({}, incoming.cupons, PUBLIC_DATA.cupons);
-  }
+  /* [BLOCO 3.5] AUTENTICAÇÃO, BROADCAST & POLLING BLINDADO (?nocache=1) */
   function broadcastEcossistema() {
     const ts = String(Date.now());
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(PUBLIC_DATA)); } catch (e) {}
     try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {}
     try { if (syncChannel) syncChannel.postMessage({ ts, source: "suporte" }); } catch (e) {}
   }
-  function prewarmImages(urls) { const list = [...new Set((urls || []).map(u => parseImgMeta(u).cleanUrl).filter(Boolean))]; if (list.length) setTimeout(() => list.forEach(u => { const im = new Image(); im.src = cdnImg(u, 640); }), 700); }
   function toast(msg, isErr) { const b = document.getElementById("live-bar"); b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3600 : 2300); }
   document.addEventListener("click", ev => { const el = ev.target?.closest?.("button, a"); if (el) { el.classList.add("btn-tap"); setTimeout(() => el.classList.remove("btn-tap"), 120); } }, true);
 
@@ -973,14 +789,12 @@
     const pin = document.getElementById("pin-input").value.trim(); if (!pin) { toast("DIGITE A SENHA DE ADMINISTRADOR", true); return; }
     const btn = document.getElementById("btn-login"); if (btn) { btn.disabled = true; btn.textContent = "⏳ VALIDANDO SENHA..."; }
     ADMIN_PIN = pin;
-    const [pubRes, teleRes] = await Promise.all([fetch(API_URL + "?t=" + Date.now(), { redirect: "follow", cache: "no-store" }).then(r => r.json()).catch(() => null), apiPost({ action: "getTelemetria" })]);
+    const [pubRes, teleRes] = await Promise.all([fetch(API_URL + "?nocache=1&t=" + Date.now(), { redirect: "follow", cache: "no-store" }).then(r => r.json()).catch(() => null), apiPost({ action: "getTelemetria" })]);
     if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR PAINEL OPERACIONAL"; }
     if (!teleRes || !teleRes.ok) { ADMIN_PIN = ""; toast(teleRes?.error || "SENHA INCORRETA — ACESSO NEGADO", true); return; }
     try { ensureAudioCtx(); } catch (e) {}
     if (pubRes?.ok) {
-      if (Array.isArray(pubRes.menu)) pubRes.menu.sort((a, b) => (Number(a.ordem ?? 9999) - Number(b.ordem ?? 9999)));
       PUBLIC_DATA = pubRes;
-      if (pubRes.clientes) indexarClientesCRM(pubRes.clientes);
       if (PUBLIC_DATA.config?.somPedido) { selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase(); try { localStorage.setItem(SOUND_KEY, selectedSoundMode); } catch (e) {} }
     }
     TELE_DATA = teleRes;
@@ -994,10 +808,11 @@
   async function recarregarTudo(showToast) {
     if (!ADMIN_PIN || isSyncing) return; isSyncing = true; if (showToast) setSyncStatus("syncing");
     try {
-      const [pubRes, teleRes] = await Promise.all([fetch(API_URL + "?t=" + Date.now(), { redirect: "follow", cache: "no-store" }).then(r => r.json()).catch(() => null), apiPost({ action: "getTelemetria" })]);
+      const [pubRes, teleRes] = await Promise.all([fetch(API_URL + "?nocache=1&t=" + Date.now(), { redirect: "follow", cache: "no-store" }).then(r => r.json()).catch(() => null), apiPost({ action: "getTelemetria" })]);
       if (pubRes?.ok) {
-        mergeRecentEditsIntoPublicData(pubRes); PUBLIC_DATA = pubRes;
-        if (pubRes.clientes) indexarClientesCRM(pubRes.clientes);
+        if (Date.now() < recentCfgUntil && PUBLIC_DATA.config) pubRes.config = Object.assign({}, pubRes.config, PUBLIC_DATA.config);
+        if (Date.now() < recentCuponsUntil && PUBLIC_DATA.cupons) pubRes.cupons = Object.assign({}, pubRes.cupons, PUBLIC_DATA.cupons);
+        PUBLIC_DATA = pubRes;
         if (PUBLIC_DATA.config?.somPedido && Date.now() >= recentCfgUntil) { selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase(); try { localStorage.setItem(SOUND_KEY, selectedSoundMode); } catch (e) {} renderSoundButtons(); }
       }
       if (teleRes?.ok) {
@@ -1021,7 +836,7 @@
     document.getElementById("tab-" + id)?.classList.add("active"); btn?.classList.add("active");
     const sb = document.getElementById("sup-scroll-body"), navTop = document.querySelector(".sup-header-area")?.offsetHeight || 0;
     if (sb && sb.scrollTop > navTop) sb.scrollTop = navTop;
-    if (id === "financeiro") renderFinanceiro(); if (id === "editor") renderSiteEditor(); if (id === "cardapio") renderAdminMenu();
+    if (id === "financeiro") renderFinanceiro();
     gardoTrack("support_tab_view", { tab: id });
   }
   function renderAll(force) {
@@ -1030,14 +845,11 @@
     const snapFin = JSON.stringify({ p: TELE_DATA.pedidos, s: TELE_DATA.saidas, pr: TELE_DATA.precificacao, fp: finPeriod, fi: finCustomIni, ff: finCustomFim, fc: finCompareMode });
     if (force || snapFin !== LAST_SNAP_FIN) { LAST_SNAP_FIN = snapFin; renderFinanceiro(); }
     const snapCfg = JSON.stringify(PUBLIC_DATA.config || {});
-    if (force || snapCfg !== LAST_SNAP_CFG) { LAST_SNAP_CFG = snapCfg; itemSealsMap = (getSiteCustomConfigObj().itemSeals && typeof getSiteCustomConfigObj().itemSeals === "object") ? getSiteCustomConfigObj().itemSeals : {}; if (force || !isEditingSection("tab-horarios")) renderHorariosFrete(); if (force || !isEditingSection("tab-editor")) renderSiteEditor(); }
-    const snapMenu = JSON.stringify({ m: PUBLIC_DATA.menu || [], s: itemSealsMap });
-    if (force || snapMenu !== LAST_SNAP_MENU) { LAST_SNAP_MENU = snapMenu; renderAdminMenu(); }
-    const snapPromos = JSON.stringify({ c: PUBLIC_DATA.cupons, d: PUBLIC_DATA.destaques, e: PUBLIC_DATA.enquete });
-    if (force || snapPromos !== LAST_SNAP_PROMOS) { if (force || !isEditingSection("tab-promos")) { LAST_SNAP_PROMOS = snapPromos; renderPromos(); } }
+    if (force || snapCfg !== LAST_SNAP_CFG) { LAST_SNAP_CFG = snapCfg; if (force || !isEditingSection("tab-horarios")) renderHorariosFrete(); }
+    const snapCup = JSON.stringify(PUBLIC_DATA.cupons || {});
+    if (force || snapCup !== LAST_SNAP_CUPONS) { if (force || !isEditingSection("tab-cupons")) { LAST_SNAP_CUPONS = snapCup; renderCupons(); } }
     const snapEst = JSON.stringify({ i: TELE_DATA.insumos, p: TELE_DATA.precificacao });
     if (force || snapEst !== LAST_SNAP_ESTOQUE) { LAST_SNAP_ESTOQUE = snapEst; renderEstoquePrecif(); }
-    if (force) prewarmImages([PUBLIC_DATA.config?.logoUrl, ...(PUBLIC_DATA.menu || []).map(m => m.img), ...(PUBLIC_DATA.destaques || []).map(d => d.img)]);
   }
 
   /* [BLOCO 3.6] FINANCEIRO (XP INVEST) & EXPORTAÇÃO GARDO_EXPORTER */
@@ -1104,7 +916,7 @@
     stamp() { const n = new Date(); return n.toLocaleDateString("pt-BR") + " às " + n.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); },
     fileSlug(prefix, label) { return `${prefix}-${String(label||"relatorio").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}-${isoTodaySp()}`; },
     openPDF(report) { const win = window.open("", "_blank"); if (!win) { toast("PERMITA POP-UPS PARA GERAR O PDF", true); return; } const kpiHtml = (report.kpis||[]).map(k => `<div class="kpi"><div class="kl">${esc(k.label)}</div><div class="kv" style="color:${k.color||'#111'};">${esc(k.value)}</div>${k.sub?`<div class="ks">${esc(k.sub)}</div>`:""}</div>`).join(""); const secHtml = (report.sections||[]).map(s => `<section class="sec"><h2>${esc(s.title)}</h2>${s.rows?.length?`<table><thead><tr>${s.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${s.align?.[i]||''}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:`<p class="empty">${esc(s.empty||"Sem registros no período.")}</p>`}</section>`).join(""); win.document.open(); win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${esc(report.title)}</title><style>*{box-sizing:border-box;margin:0;padding:0}@page{size:A4;margin:12mm}body{font-family:'Roboto',Arial,sans-serif;background:#fff;color:#111;font-size:11.5px;padding:18px}.noprint{margin-bottom:14px;display:flex;gap:8px;justify-content:flex-end}.noprint button{background:#FF4F00;color:#fff;border:none;padding:9px 16px;border-radius:7px;font-weight:900;cursor:pointer}.hdr{background:#111;color:#fff;padding:16px;border-radius:10px;border-bottom:4px solid #FF4F00;display:flex;justify-content:space-between;margin-bottom:14px}.hdr h1 span{color:#FF4F00}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}.kpi{border:1px solid #d4d4d8;border-top:3px solid #FF4F00;border-radius:8px;padding:10px}.kl{font-size:9px;font-weight:900;color:#52525b;text-transform:uppercase}.kv{font-size:16px;font-weight:900;margin:3px 0}.ks{font-size:9.5px;color:#71717a}.sec{margin-bottom:14px}.sec h2{font-size:12px;border-left:4px solid #FF4F00;padding-left:8px;margin-bottom:7px;text-transform:uppercase}table{width:100%;border-collapse:collapse;font-size:10.5px}th{background:#18181b;color:#fff;text-align:left;padding:6px 8px}td{padding:6px 8px;border-bottom:1px solid #e4e4e7}.r{text-align:right;font-weight:700}@media print{.noprint{display:none!important}}</style></head><body><div class="noprint"><button onclick="window.print()">🖨️ IMPRIMIR / SALVAR PDF</button></div><div class="hdr"><div><h1>GARDO <span>BURGER</span></h1><div>${esc(report.title)}</div></div><div style="text-align:right;font-size:10.5px;"><strong>${esc(report.periodLabel)}</strong><br>${esc(this.stamp())}</div></div><div class="kpis">${kpiHtml}</div>${secHtml}</body></html>`); win.document.close(); setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 400); toast("RELATÓRIO PDF PRONTO!"); },
-    downloadXLS(filenameBase, sheets) { const sheetsXml = sheets.map(sh => `<Worksheet ss:Name="${escXml(String(sh.name||'Dados').slice(0,31))}"><Table><Row ss:StyleID="hdr">${sh.headers.map(h=>`<Cell><Data ss:Type="String">${escXml(h)}</Data></Cell>`).join("")}</Row>${(sh.rows||[]).map(r=>`<Row>${r.map(c=>c&&typeof c==="object"&&"v"in c?`<Cell ss:StyleID="${escXml(c.s||'txt')}"><Data ss:Type="${c.t||'String'}">${escXml(c.v)}</Data></Cell>`:`<Cell ss:StyleID="txt"><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join("")}</Row>`).join("")}</Table></Worksheet>`).join(""); const xml = `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="hdr"><Font ss:FontName="Arial" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#111111" ss:Pattern="Solid"/></Style><Style ss:ID="txt"><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E4E4E7"/></Borders></Style><Style ss:ID="brl"><NumberFormat ss:Format="&quot;R$&quot; #,##0.00"/></Style><Style ss:ID="pct"><NumberFormat ss:Format="0.0%"/></Style></Styles>${sheetsXml}</Workbook>`; const blob = new Blob([xml], { type: "application/vnd.ms-excel;charset=utf-8;" }), url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = filenameBase + ".xls"; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1500); toast(`ARQUIVO ${filenameBase}.xls GERADO!`); },
+    downloadXLS(filenameBase, sheets) { const sheetsXml = sheets.map(sh => `<Worksheet ss:Name="${escXml(String(sh.name||'Dados').slice(0,31))}"><Table><Row ss:StyleID="hdr">${sh.headers.map(h=>`<Cell><Data ss:Type="String">${escXml(h)}</Data></Cell>`).join("")}</Row>${(sh.rows||[]).map(r=>`<Row>${r.map(c=>c&&typeof c==="object"&&"v"in c?`<Cell ss:StyleID="${escXml(c.s||'txt')}"><Data ss:Type="${c.t||'String'}">${escXml(c.v)}</Data></Cell>`:`<Cell ss:StyleID="txt"><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join("")}</Row>`).join("")}</Table></Worksheet>`).join(""); const xml = `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="hdr"><Font ss:FontName="Arial" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#111111" ss:Pattern="Solid"/></Style><Style ss:ID="txt"><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E4E4E7"/></Borders></Style><Style ss:ID="brl"><NumberFormat ss:Format="&quot;R$&quot; #,##0.00"/></Style></Styles>${sheetsXml}</Workbook>`; const blob = new Blob([xml], { type: "application/vnd.ms-excel;charset=utf-8;" }), url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = filenameBase + ".xls"; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1500); toast(`ARQUIVO ${filenameBase}.xls GERADO!`); },
     buildWhatsText(report) { const lines = ["==============================", `GARDO BURGER — ${report.title.toUpperCase()}`, `Período: ${report.periodLabel}`, `Emitido em: ${this.stamp()}`, "=============================="]; (report.kpis||[]).forEach(k => lines.push(`• ${k.label}: ${k.value}${k.sub?" ("+k.sub+")":""}`)); (report.blocks||[]).forEach(b => { lines.push("", `*${b.title}*`); (b.items||[]).forEach(it => lines.push(it)); }); return lines.join("\n"); }
   };
   function exportarFinanceiroPDF() { const s = buildFinancialSnapshot(); GARDO_EXPORTER.openPDF({ title: "Relatório Financeiro & Fluxo de Caixa", periodLabel: s.range.label, kpis: [{ label: "Receita Bruta", value: fmt(s.recBruta), sub: `${s.peds.length} pedidos`, color: "#15803d" }, { label: "Saídas", value: fmt(s.totSaidas), sub: `${s.saidas.length} lançamentos`, color: "#b91c1c" }, { label: "Receita Líquida", value: fmt(s.recLiquida), sub: `Ticket: ${fmt(s.ticketMedio)}`, color: "#b45309" }, { label: "Margem Líquida", value: `${s.margemPct.toFixed(1).replace(".",",")}%`, color: "#0369a1" }], sections: [{ title: "Fluxo Diário", headers: ["Data", "Entradas", "Saídas", "Líquido"], align: ["","r","r","r"], rows: s.dailyRows.map(d => [d.data.split("-").reverse().join("/"), fmt(d.in), fmt(d.out), fmt(d.net)]) }, { title: "Extrato", headers: ["Data", "Tipo", "Descrição", "Valor"], align: ["","","","r"], rows: s.lancamentos.map(e => [e.data?e.data.split("-").reverse().join("/"):"—", e.tipo, e.titulo, (e.tipo==="ENTRADA"?"+ ":"- ")+fmt(e.valor)]) }] }); }
@@ -1113,122 +925,11 @@
   function fecharModalExportWhats() { document.getElementById("export-whats-modal").classList.remove("open"); }
   function copiarTextoExportWhats() { if (lastExportWhatsText) navigator.clipboard.writeText(lastExportWhatsText).then(() => toast("RELATÓRIO COPIADO!")); }
   function enviarExportWhats() { const d = cleanWhatsDigits(document.getElementById("exp-wpp-num")?.value || "", true) || cleanWhatsDigits(WHATSAPP_NUM, true); window.open(`https://wa.me/55${d}?text=${encodeURIComponent(lastExportWhatsText)}`, "_blank", "noopener"); }
-  /* [BLOCO 3.7] EDITOR CMS TOTAL, FAIXAS PADDOCK, BLOCOS LIVRES, TAGS & POP-UPS */
-  const TRIGGER_LABELS = { ON_LOAD: "Abertura do site (Cardápio)", ON_CLOSED_CLICK: "Loja fechada ao clicar", ON_DESTAQUE_CLICK: "Clique em Card de Destaque", ON_ITEM_CLICK: "Clique em Item do cardápio", ON_ADD_CART: "Após adicionar item ao carrinho", ON_CART_OPEN: "Ao abrir carrinho / checkout", ON_CAT_FILTER: "Ao filtrar categoria", ON_COUPON_CLICK: "Ao aplicar cupom", ON_BTN_EMPRESA: "Ao clicar em GARDO", ON_EXIT_INTENT: "Ao tentar sair / voltar ao topo", CUSTOM_SELECTOR: "Clique em botão específico (ID/Classe)" };
-  const TAG_LOC_LABELS = { CARD_ITEM: "Card de Item", DESTAQUE: "Card de Destaque", HERO: "Cabeçalho (Hero)", SECAO: "Título de Seção", POPUP: "Topo de Pop-up", RODAPE: "Rodapé" };
-  function getSiteCustomConfigObj() { const r = PUBLIC_DATA.config?.siteCustomConfig; if (!r) return {}; if (typeof r === "object") return Object.assign({}, r); try { return JSON.parse(r) || {}; } catch (e) { return {}; } }
 
-  function buildSiteCustomConfigFromDom() {
-    const prev = getSiteCustomConfigObj(), gv = id => (document.getElementById(id)?.value ?? "").trim(), gb = id => (document.getElementById(id)?.value ?? "true") === "true", gn = (id, def) => { const n = Number(document.getElementById(id)?.value); return isNaN(n) || n <= 0 ? def : n; };
-    const tiers = [
-      { pts: gn("ed-lt1-p", 50), pct: gn("ed-lt1-d", 5), label: `${gn("ed-lt1-d", 5)}% OFF` },
-      { pts: gn("ed-lt2-p", 100), pct: gn("ed-lt2-d", 10), label: `${gn("ed-lt2-d", 10)}% OFF` },
-      { pts: gn("ed-lt3-p", 200), pct: gn("ed-lt3-d", 15), label: `${gn("ed-lt3-d", 15)}% OFF` }
-    ].sort((a, b) => a.pts - b.pts);
-    return Object.assign({}, prev, {
-      slogan: gv("ed-site-slogan").toUpperCase() || "POTÊNCIA NO SABOR • VELOCIDADE NO DELIVERY",
-      footer: gv("ed-site-footer") || "GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00",
-      subDesc: gv("ed-site-desc"), badgeOpen: gv("ed-site-badge-open").toUpperCase() || "GRID ABERTO AGORA",
-      badgeClosed: gv("ed-site-badge-closed").toUpperCase() || "ESTAMOS NO BOX AJUSTANDO A COZINHA",
-      btnCartText: gv("ed-site-btn-cart").toUpperCase() || "VER MEU PEDIDO", secDestTitle: gv("ed-site-sec-dest").toUpperCase() || "DESTAQUES DO DIA",
-      loyaltyOn: gb("ed-loy-on"), loyaltyMinPts: gn("ed-loy-min", 50), loyaltyTiers: tiers,
-      up1On: gb("ed-up1-on"), up1Title: gv("ed-up1-t").toUpperCase() || "TOQUE AGRIDOCE ARTESANAL", up1Key: gv("ed-up1-k").toUpperCase() || "GELEIA",
-      up2On: gb("ed-up2-on"), up2Title: gv("ed-up2-t").toUpperCase() || "TURBINE SEU BURGER", up2Key: gv("ed-up2-k").toUpperCase() || "BACON",
-      up3On: gb("ed-up3-on"), up3Title: gv("ed-up3-t").toUpperCase() || "MAIS SABOR ARTESANAL", up3Key: gv("ed-up3-k").toUpperCase() || "MOLHO",
-      sealDesk: gb("ed-seal-desk"), sealMob: gb("ed-seal-mob"), sealDest: gb("ed-seal-dest"), sealModal: gb("ed-seal-modal"),
-      sealText: gv("ed-seal-text").toUpperCase() || "IMAGEM ILUSTRATIVA", sealPos: gv("ed-seal-pos") || "tr",
-      popClosedOn: gb("ed-pop-closed-on"), popClosedTit: gv("ed-pop-closed-tit").toUpperCase() || "ESTAMOS NO BOX AGORA!",
-      popClosedBtn: gv("ed-pop-closed-btn").toUpperCase() || "ENTENDI • VER CARDÁPIO", popClosedTxt: gv("ed-pop-closed-txt"),
-      popPixOn: gb("ed-pop-pix-on"), popPix: gv("ed-pop-pix"), popCardOn: gb("ed-pop-card-on"), popCard: gv("ed-pop-card"),
-      popCashOn: gb("ed-pop-cash-on"), popCash: gv("ed-pop-cash"), popDoneOn: gb("ed-pop-done-on"),
-      popDoneTit: gv("ed-pop-done-tit").toUpperCase() || "OBRIGADO PELA PREFERÊNCIA!", popDone: gv("ed-pop-done"),
-      popQuizOn: gb("ed-pop-quiz-on"), popQuizWin: gv("ed-pop-quiz-win"), popQuizLose: gv("ed-pop-quiz-lose"),
-      popDestOn: gb("ed-pop-dest-on"), popDestBtn: gv("ed-pop-dest-btn").toUpperCase() || "CONTINUAR",
-      itemSeals: itemSealsMap || {}, customTags: customTagsArr || [], customPopups: customPopupsArr || [], customBlocks: customBlocksArr || [],
-      destaquesMeta: (prev.destaquesMeta && typeof prev.destaquesMeta === "object") ? prev.destaquesMeta : {}, updatedAt: Date.now()
-    });
-  }
-
-  async function persistSiteCustomConfig(cfgObj, okMsg) {
-    const serialized = JSON.stringify(cfgObj);
-    PUBLIC_DATA.config = PUBLIC_DATA.config || {};
-    PUBLIC_DATA.config.siteCustomConfig = serialized;
-    recentCfgUntil = Date.now() + 18000;
-    LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config);
-    broadcastEcossistema();
-    const r = await apiPost({ action: "updateConfig", key: "siteCustomConfig", value: serialized });
-    if (!r?.ok) { toast("ERRO AO SINCRONIZAR SITE: " + (r?.error || "FALHA NA PLANILHA"), true); return false; }
-    setSyncStatus("ok");
-    if (okMsg) toast(okMsg);
-    return true;
-  }
-
-  async function salvarEditorSiteSilencioso() {
-    await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), "ALTERAÇÃO PUBLICADA NO SITE NA HORA!");
-    renderAdminMenu();
-  }
-
-  function renderSiteEditor() {
-    const sc = getSiteCustomConfigObj(), setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; }, setBool = (id, v, def) => { const el = document.getElementById(id); if (el) el.value = (v === undefined ? def : !!v) ? "true" : "false"; };
-    setVal("ed-site-slogan", sc.slogan || "POTÊNCIA NO SABOR • VELOCIDADE NO DELIVERY"); setVal("ed-site-footer", sc.footer || "GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00");
-    setVal("ed-site-desc", sc.subDesc || "Sanduíches artesanais no pão brioche com Blend bovino suculento e o exclusivo Molho Supremo sem conservantes."); setVal("ed-site-badge-open", sc.badgeOpen || "GRID ABERTO AGORA");
-    setVal("ed-site-badge-closed", sc.badgeClosed || "ESTAMOS NO BOX AJUSTANDO A COZINHA"); setVal("ed-site-btn-cart", sc.btnCartText || "VER MEU PEDIDO"); setVal("ed-site-sec-dest", sc.secDestTitle || "DESTAQUES DO DIA");
-    const tiers = Array.isArray(sc.loyaltyTiers) && sc.loyaltyTiers.length >= 3 ? sc.loyaltyTiers : [{ pts: 50, pct: 5 }, { pts: 100, pct: 10 }, { pts: 200, pct: 15 }];
-    setBool("ed-loy-on", sc.loyaltyOn, true); setVal("ed-loy-min", sc.loyaltyMinPts || 50);
-    setVal("ed-lt1-p", tiers[0]?.pts || 50); setVal("ed-lt1-d", tiers[0]?.pct || 5);
-    setVal("ed-lt2-p", tiers[1]?.pts || 100); setVal("ed-lt2-d", tiers[1]?.pct || 10);
-    setVal("ed-lt3-p", tiers[2]?.pts || 200); setVal("ed-lt3-d", tiers[2]?.pct || 15);
-    setBool("ed-up1-on", sc.up1On, true); setVal("ed-up1-t", sc.up1Title || "TOQUE AGRIDOCE ARTESANAL"); setVal("ed-up1-k", sc.up1Key || "GELEIA");
-    setBool("ed-up2-on", sc.up2On, true); setVal("ed-up2-t", sc.up2Title || "TURBINE SEU BURGER"); setVal("ed-up2-k", sc.up2Key || "BACON");
-    setBool("ed-up3-on", sc.up3On, true); setVal("ed-up3-t", sc.up3Title || "MAIS SABOR ARTESANAL"); setVal("ed-up3-k", sc.up3Key || "MOLHO");
-    setBool("ed-seal-desk", sc.sealDesk, true); setBool("ed-seal-mob", sc.sealMob, true); setBool("ed-seal-dest", sc.sealDest, true); setBool("ed-seal-modal", sc.sealModal, true);
-    setVal("ed-seal-text", sc.sealText || "IMAGEM ILUSTRATIVA"); setVal("ed-seal-pos", sc.sealPos || "tr");
-    setBool("ed-pop-closed-on", sc.popClosedOn, true); setVal("ed-pop-closed-tit", sc.popClosedTit || "ESTAMOS NO BOX AGORA!"); setVal("ed-pop-closed-btn", sc.popClosedBtn || "ENTENDI • VER CARDÁPIO"); setVal("ed-pop-closed-txt", sc.popClosedTxt || "Abrimos de quarta a domingo a partir das 18h30!");
-    setBool("ed-pop-pix-on", sc.popPixOn, true); setVal("ed-pop-pix", sc.popPix || ""); setBool("ed-pop-card-on", sc.popCardOn, true); setVal("ed-pop-card", sc.popCard || "");
-    setBool("ed-pop-cash-on", sc.popCashOn, true); setVal("ed-pop-cash", sc.popCash || ""); setBool("ed-pop-done-on", sc.popDoneOn, true); setVal("ed-pop-done-tit", sc.popDoneTit || "OBRIGADO PELA PREFERÊNCIA!"); setVal("ed-pop-done", sc.popDone || "");
-    setBool("ed-pop-quiz-on", sc.popQuizOn, true); setVal("ed-pop-quiz-win", sc.popQuizWin || "Você ganhou seu cupom exclusivo do dia!"); setVal("ed-pop-quiz-lose", sc.popQuizLose || "Não foi dessa vez! Tente na próxima rodada.");
-    setBool("ed-pop-dest-on", sc.popDestOn, true); setVal("ed-pop-dest-btn", sc.popDestBtn || "CONTINUAR");
-    itemSealsMap = (sc.itemSeals && typeof sc.itemSeals === "object") ? Object.assign({}, sc.itemSeals) : {};
-    customTagsArr = Array.isArray(sc.customTags) ? sc.customTags.slice() : [];
-    customPopupsArr = Array.isArray(sc.customPopups) ? sc.customPopups.slice() : [];
-    customBlocksArr = Array.isArray(sc.customBlocks) ? sc.customBlocks.slice() : [];
-    atualizarPreviewTag(); renderCustomTagsList(); renderCustomPopupsList(); renderCustomBlocksList();
-  }
-
-  async function salvarEditorSite() { const btn = document.getElementById("btn-save-site-editor"); if (btn) { btn.disabled = true; btn.textContent = "⏳ PUBLICANDO NO SITE..."; } const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), "EDITOR, POP-UPS, FAIXAS E BLOCOS SINCRONIZADOS NO SITE!"); if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR E PUBLICAR TODO O EDITOR NO SITE AGORA"; } if (ok) renderAdminMenu(); }
-
-  /* [SUB-BLOCO 3.7.1] Blocos Livres CMS (Criar / Editar / Ocultar / Excluir) */
-  function limparFormBlock() { ["cb-id","cb-badge","cb-title","cb-body","cb-btn-txt","cb-btn-val","cb-img"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; }); document.getElementById("cb-ativo").value = "true"; document.getElementById("cb-pos").value = "TOPO"; document.getElementById("cb-device").value = "AMBOS"; document.getElementById("cb-border").value = "#FF4F00"; document.getElementById("cb-btn-action").value = "CUPOM"; }
-  function renderCustomBlocksList() { const box = document.getElementById("custom-blocks-list"); if (!box) return; box.innerHTML = customBlocksArr.length ? customBlocksArr.map(b => `<div class="op-card ${b.ativo!==false?'st-pago':'st-cancelado'}" style="opacity:${b.ativo!==false?'1':'0.68'};"><div class="op-top"><span class="op-id">🧩 ${esc(b.title)}</span><div style="display:flex; gap:5px; flex-wrap:wrap;"><span class="op-tag ${b.ativo!==false?'pago':'cancelado'}">${b.ativo!==false?'ATIVO':'OCULTO'}</span><span class="op-tag info">${esc(b.pos||'TOPO')} • ${esc(b.device||'AMBOS')}</span></div></div><div style="font-size:12.5px; color:var(--muted);">${esc(b.body||'')}</div><div class="grid-3"><button type="button" class="btn-orange" onclick="editarCustomBlock('${escJs(b.id)}')">✏️ EDITAR</button><button type="button" class="${b.ativo!==false?'btn-gold':'btn-green'}" onclick="toggleCustomBlock('${escJs(b.id)}')">${b.ativo!==false?'⏸ OCULTAR':'▶ ATIVAR'}</button><button type="button" class="btn-del-fast" onclick="excluirCustomBlock('${escJs(b.id)}')">🗑️ EXCLUIR</button></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12.5px;">Nenhum bloco livre criado. Use o formulário acima para lançar novidades sem mexer no código!</div>`; }
-  function editarCustomBlock(id) { const b = customBlocksArr.find(x => x.id === id); if (!b) return; const set = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v ?? ""; }; set("cb-id", b.id); set("cb-ativo", b.ativo!==false?"true":"false"); set("cb-pos", b.pos||"TOPO"); set("cb-device", b.device||"AMBOS"); set("cb-border", b.borderColor||"#FF4F00"); set("cb-badge", b.badge||""); set("cb-title", b.title||""); set("cb-body", b.body||""); set("cb-btn-txt", b.btnTxt||""); set("cb-btn-action", b.btnAction||"CUPOM"); set("cb-btn-val", b.btnVal||""); set("cb-img", b.img||""); document.getElementById("cb-title")?.scrollIntoView({ behavior: "smooth", block: "center" }); toast("BLOCO CARREGADO PARA EDIÇÃO!"); }
-  async function salvarCustomBlock() { const title = (document.getElementById("cb-title")?.value||"").trim().toUpperCase(); if (!title) { toast("INFORME O TÍTULO DO BLOCO", true); return; } const existingId = (document.getElementById("cb-id")?.value||"").trim(), imgRaw = (document.getElementById("cb-img")?.value||"").trim(), obj = { id: existingId || ("blk-" + Date.now()), ativo: (document.getElementById("cb-ativo")?.value||"true") === "true", pos: document.getElementById("cb-pos")?.value || "TOPO", device: document.getElementById("cb-device")?.value || "AMBOS", borderColor: document.getElementById("cb-border")?.value || "#FF4F00", badge: (document.getElementById("cb-badge")?.value||"").trim().toUpperCase(), title, body: (document.getElementById("cb-body")?.value||"").trim(), btnTxt: (document.getElementById("cb-btn-txt")?.value||"").trim().toUpperCase(), btnAction: document.getElementById("cb-btn-action")?.value || "LINK", btnVal: (document.getElementById("cb-btn-val")?.value||"").trim(), img: imgRaw ? (extractImgBB(imgRaw) || imgRaw) : "" }, backup = customBlocksArr.slice(), idx = customBlocksArr.findIndex(x => x.id === obj.id); if (idx !== -1) customBlocksArr[idx] = obj; else customBlocksArr.push(obj); renderCustomBlocksList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), idx !== -1 ? "BLOCO ATUALIZADO NO SITE!" : "NOVO BLOCO PUBLICADO NO SITE!"); if (!ok) { customBlocksArr = backup; renderCustomBlocksList(); return; } limparFormBlock(); }
-  async function toggleCustomBlock(id) { const b = customBlocksArr.find(x => x.id === id); if (!b) return; b.ativo = b.ativo === false ? true : false; renderCustomBlocksList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), b.ativo ? "BLOCO ATIVADO!" : "BLOCO OCULTADO!"); if (!ok) { b.ativo = !b.ativo; renderCustomBlocksList(); } }
-  async function excluirCustomBlock(id) { if (!confirm("Excluir permanentemente este bloco do site?")) return; const backup = customBlocksArr.slice(); customBlocksArr = backup.filter(x => x.id !== id); renderCustomBlocksList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), "BLOCO EXCLUÍDO!"); if (!ok) { customBlocksArr = backup; renderCustomBlocksList(); } }
-
-  /* [SUB-BLOCO 3.7.2] Tags Personalizadas & Pop-ups Dinâmicas */
-  function atualizarPreviewTag() { const chip = document.getElementById("tg-prev-chip"); if (!chip) return; chip.textContent = (document.getElementById("tg-text")?.value || "").trim().toUpperCase() || "NOVA TAG"; chip.style.background = document.getElementById("tg-bg")?.value || "#FF4F00"; chip.style.color = document.getElementById("tg-color")?.value || "#FFFFFF"; }
-  function renderCustomTagsList() { const box = document.getElementById("custom-tags-list"); if (!box) return; box.innerHTML = customTagsArr.length ? customTagsArr.map(t => `<div class="op-card ${t.ativo!==false?'st-pago':'st-cancelado'}" style="opacity:${t.ativo!==false?'1':'0.68'};"><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;"><span class="tag-chip-prev" style="background:${esc(t.bg||'#FF4F00')}; color:${esc(t.color||'#FFFFFF')};">${esc(t.text)}</span><span class="op-tag ${t.ativo!==false?'pago':'cancelado'}">${t.ativo!==false?'ATIVA':'OCULTA'}</span></div><div style="font-size:12px; color:var(--muted);">Local: <strong style="color:#fff;">${esc(TAG_LOC_LABELS[t.loc]||t.loc)}</strong> • Alvo: <strong style="color:#fff;">${esc(t.target||'TODOS')}</strong> • Dispositivo: <strong style="color:var(--orange);">${esc(t.device||'AMBOS')}</strong></div><div class="grid-2"><button type="button" class="${t.ativo!==false?'btn-gold':'btn-green'}" onclick="toggleCustomTag('${escJs(t.id)}')">${t.ativo!==false?'👁️ OCULTAR':'▶ ATIVAR'}</button><button type="button" class="btn-del-fast" onclick="removerCustomTag('${escJs(t.id)}')">🗑️ REMOVER</button></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12.5px;">Nenhuma tag personalizada cadastrada.</div>`; }
-  async function adicionarCustomTag() { const text = (document.getElementById("tg-text")?.value || "").trim().toUpperCase(); if (!text) { toast("DIGITE O TEXTO DA TAG", true); return; } const tagObj = { id: "tag-" + Date.now(), ativo: true, text, loc: document.getElementById("tg-loc")?.value || "CARD_ITEM", target: (document.getElementById("tg-target")?.value || "").trim().toUpperCase(), device: document.getElementById("tg-device")?.value || "AMBOS", pos: document.getElementById("tg-pos")?.value || "tl", bg: document.getElementById("tg-bg")?.value || "#FF4F00", color: document.getElementById("tg-color")?.value || "#FFFFFF" }, backup = customTagsArr.slice(); customTagsArr.push(tagObj); renderCustomTagsList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), "TAG ADICIONADA E PUBLICADA NO SITE!"); if (!ok) { customTagsArr = backup; renderCustomTagsList(); return; } document.getElementById("tg-text").value = ""; document.getElementById("tg-target").value = ""; atualizarPreviewTag(); }
-  async function toggleCustomTag(id) { const tag = customTagsArr.find(x => x.id === id); if (!tag) return; tag.ativo = tag.ativo === false ? true : false; renderCustomTagsList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), tag.ativo ? "TAG REATIVADA!" : "TAG OCULTADA!"); if (!ok) { tag.ativo = !tag.ativo; renderCustomTagsList(); } }
-  async function removerCustomTag(id) { if (!confirm("Remover esta tag do site?")) return; const backup = customTagsArr.slice(); customTagsArr = backup.filter(x => x.id !== id); renderCustomTagsList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), "TAG REMOVIDA DO SITE!"); if (!ok) { customTagsArr = backup; renderCustomTagsList(); } }
-  function openPopupPreview(cfg) { const box = document.getElementById("prev-pop-box"), content = document.getElementById("prev-pop-content"); if (!box || !content) return; box.style.borderColor = cfg.borderColor || "#FF4F00"; const imgUrl = extractImgBB(cfg.img || ""); content.innerHTML = `${cfg.badge?`<span class="badge-pill" style="border-color:${esc(cfg.borderColor||'#FF4F00')}; color:${esc(cfg.borderColor||'#FF4F00')};">${esc(cfg.badge)}</span>`:""}${imgUrl?`<div style="width:100%; height:150px; background:#050506; border-radius:10px; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:4px; border:1px solid var(--border);"><img src="${cdnImg(imgUrl,480)}" style="width:100%; height:100%; object-fit:contain;" onerror="this.src='${esc(imgUrl)}'"></div>`:""}<h3 style="font-family:var(--font-title); font-size:15.5px; color:#fff; text-transform:uppercase; padding:0 18px;">${esc(cfg.title||"TÍTULO DA POP-UP")}</h3><p style="font-size:13.5px; color:var(--muted); line-height:1.42;">${esc(cfg.body||"Mensagem da pop-up.")}</p><button type="button" class="btn-orange" onclick="fecharModalPreviewPopup()">${esc(cfg.btnTxt||"ENTENDI")}</button><button type="button" class="btn-sec" onclick="fecharModalPreviewPopup()">FECHAR PRÉVIA</button>`; document.getElementById("popup-preview-modal").classList.add("open"); }
-  function fecharModalPreviewPopup() { document.getElementById("popup-preview-modal").classList.remove("open"); }
-  function previewSystemPopup(type) { if (type === "closed") openPopupPreview({ badge: "🔒 LOJA FECHADA", title: document.getElementById("ed-pop-closed-tit")?.value || "ESTAMOS NO BOX AGORA!", body: document.getElementById("ed-pop-closed-txt")?.value || "", btnTxt: document.getElementById("ed-pop-closed-btn")?.value || "ENTENDI • VER CARDÁPIO", borderColor: "#ef4444" }); }
-  function previewPopupFromForm() { openPopupPreview({ badge: document.getElementById("cp-badge")?.value.trim().toUpperCase(), title: document.getElementById("cp-title")?.value.trim().toUpperCase() || "NOVA POP-UP GARDO", body: document.getElementById("cp-body")?.value.trim() || "", btnTxt: document.getElementById("cp-btn-txt")?.value.trim().toUpperCase() || "OK, ENTENDI", borderColor: document.getElementById("cp-border")?.value || "#FF4F00", img: document.getElementById("cp-img")?.value.trim() || "" }); }
-  function previewCustomPopupById(id) { const p = customPopupsArr.find(x => x.id === id); if (p) openPopupPreview(p); }
-  function limparFormPopup() { ["cp-id","cp-target","cp-badge","cp-title","cp-body","cp-btn-txt","cp-btn-val","cp-img"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; }); document.getElementById("cp-ativo").value = "true"; document.getElementById("cp-trigger").value = "ON_LOAD"; document.getElementById("cp-freq").value = "1X_SESSAO"; document.getElementById("cp-device").value = "AMBOS"; document.getElementById("cp-border").value = "#FF4F00"; document.getElementById("cp-btn-action").value = "FECHAR"; }
-  function renderCustomPopupsList() { const box = document.getElementById("custom-popups-list"); if (!box) return; box.innerHTML = customPopupsArr.length ? customPopupsArr.map(p => `<div class="op-card ${p.ativo!==false?'st-pago':'st-cancelado'}" style="opacity:${p.ativo!==false?'1':'0.68'};"><div class="op-top"><span class="op-id">🪟 ${esc(p.title)}</span><div style="display:flex; gap:5px; flex-wrap:wrap;"><span class="op-tag ${p.ativo!==false?'pago':'cancelado'}">${p.ativo!==false?'ATIVA':'OCULTA'}</span><span class="op-tag info">${esc(TRIGGER_LABELS[p.trigger]||p.trigger)}</span></div></div><div style="font-size:12.5px; color:var(--muted);">${esc(p.body)}</div><div class="grid-4"><button type="button" class="btn-blue" onclick="previewCustomPopupById('${escJs(p.id)}')">👁️ VER</button><button type="button" class="btn-orange" onclick="editarCustomPopup('${escJs(p.id)}')">✏️ EDITAR</button><button type="button" class="${p.ativo!==false?'btn-gold':'btn-green'}" onclick="toggleCustomPopup('${escJs(p.id)}')">${p.ativo!==false?'⏸ OCULTAR':'▶ ATIVAR'}</button><button type="button" class="btn-del-fast" onclick="excluirCustomPopup('${escJs(p.id)}')">🗑️ EXCLUIR</button></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12.5px;">Nenhuma pop-up personalizada criada ainda.</div>`; }
-  function editarCustomPopup(id) { const p = customPopupsArr.find(x => x.id === id); if (!p) return; const set = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v ?? ""; }; set("cp-id", p.id); set("cp-ativo", p.ativo!==false?"true":"false"); set("cp-trigger", p.trigger||"ON_LOAD"); set("cp-target", p.target||""); set("cp-freq", p.freq||"1X_SESSAO"); set("cp-device", p.device||"AMBOS"); set("cp-border", p.borderColor||"#FF4F00"); set("cp-badge", p.badge||""); set("cp-title", p.title||""); set("cp-body", p.body||""); set("cp-btn-txt", p.btnTxt||""); set("cp-btn-action", p.btnAction||"FECHAR"); set("cp-btn-val", p.btnVal||""); set("cp-img", p.img||""); document.getElementById("cp-title")?.scrollIntoView({ behavior: "smooth", block: "center" }); toast("POP-UP CARREGADA PARA EDIÇÃO!"); }
-  async function salvarCustomPopup() { const title = (document.getElementById("cp-title")?.value||"").trim().toUpperCase(), body = (document.getElementById("cp-body")?.value||"").trim(); if (!title || !body) { toast("INFORME TÍTULO E MENSAGEM DA POP-UP", true); return; } const existingId = (document.getElementById("cp-id")?.value||"").trim(), imgRaw = (document.getElementById("cp-img")?.value||"").trim(), popObj = { id: existingId || ("pop-" + Date.now()), ativo: (document.getElementById("cp-ativo")?.value||"true") === "true", trigger: document.getElementById("cp-trigger")?.value || "ON_LOAD", target: (document.getElementById("cp-target")?.value||"").trim(), freq: document.getElementById("cp-freq")?.value || "1X_SESSAO", device: document.getElementById("cp-device")?.value || "AMBOS", borderColor: document.getElementById("cp-border")?.value || "#FF4F00", badge: (document.getElementById("cp-badge")?.value||"").trim().toUpperCase(), title, body, btnTxt: (document.getElementById("cp-btn-txt")?.value||"").trim().toUpperCase() || "OK, ENTENDI", btnAction: document.getElementById("cp-btn-action")?.value || "FECHAR", btnVal: (document.getElementById("cp-btn-val")?.value||"").trim(), img: imgRaw ? (extractImgBB(imgRaw) || imgRaw) : "" }, backup = customPopupsArr.slice(), idx = customPopupsArr.findIndex(x => x.id === popObj.id); if (idx !== -1) customPopupsArr[idx] = popObj; else customPopupsArr.push(popObj); renderCustomPopupsList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), idx !== -1 ? "POP-UP ATUALIZADA!" : "NOVA POP-UP PUBLICADA!"); if (!ok) { customPopupsArr = backup; renderCustomPopupsList(); return; } limparFormPopup(); }
-  async function toggleCustomPopup(id) { const p = customPopupsArr.find(x => x.id === id); if (!p) return; p.ativo = p.ativo === false ? true : false; renderCustomPopupsList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), p.ativo ? "POP-UP ATIVADA!" : "POP-UP OCULTADA!"); if (!ok) { p.ativo = !p.ativo; renderCustomPopupsList(); } }
-  async function excluirCustomPopup(id) { if (!confirm("Excluir permanentemente esta pop-up personalizada?")) return; const backup = customPopupsArr.slice(); customPopupsArr = backup.filter(x => x.id !== id); renderCustomPopupsList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), "POP-UP EXCLUÍDA!"); if (!ok) { customPopupsArr = backup; renderCustomPopupsList(); } }
-
-  /* [BLOCO 3.8] PEDIDOS MANUAIS (CRM + 2 PAGAMENTOS), COMANDA & FILA AO VIVO */
+  /* [BLOCO 3.7] PEDIDOS MANUAIS (CRM + 2 PAGAMENTOS), COMANDA & FILA AO VIVO */
   function handleManualPhone(autoFixNine) {
     const el = document.getElementById("m-tel"); if (!el) return;
-    const digits = formatWhatsInput(el, autoFixNine);
-    const key = cleanWhatsDigits(digits, true);
-    const tag = document.getElementById("m-crm-tag");
+    const digits = formatWhatsInput(el, autoFixNine), key = cleanWhatsDigits(digits, true), tag = document.getElementById("m-crm-tag");
     const cli = key.length >= 10 ? clientesMap.get(key) : null;
     if (cli) {
       if (cli.nome && !document.getElementById("m-cli").value.trim()) document.getElementById("m-cli").value = String(cli.nome).toUpperCase();
@@ -1236,33 +937,20 @@
       const endParts = [cli.rua, cli.numero ? "Nº " + cli.numero : "", cli.complemento, cli.referencia].filter(Boolean).join(" - ");
       if (endParts && !document.getElementById("m-end").value.trim()) document.getElementById("m-end").value = endParts.toUpperCase();
       if (tag) tag.classList.add("show");
-    } else if (tag) {
-      tag.classList.remove("show");
-    }
+    } else if (tag) tag.classList.remove("show");
   }
-
   async function salvarClienteManualCRM() {
-    const telEl = document.getElementById("m-tel");
-    const digits = formatWhatsInput(telEl, true);
-    const nome = document.getElementById("m-cli").value.trim().toUpperCase();
-    const bairro = document.getElementById("m-bairro").value.trim().toUpperCase();
-    const endereco = document.getElementById("m-end").value.trim().toUpperCase();
+    const telEl = document.getElementById("m-tel"), digits = formatWhatsInput(telEl, true);
+    const nome = document.getElementById("m-cli").value.trim().toUpperCase(), bairro = document.getElementById("m-bairro").value.trim().toUpperCase(), endereco = document.getElementById("m-end").value.trim().toUpperCase();
     if (digits.length < 10 || !nome) { toast("INFORME WHATSAPP E NOME PARA CADASTRAR NO CRM", true); return; }
     const cliObj = { whatsapp: formatWhatsGardo(digits, true), nome, bairro, rua: endereco };
     clientesMap.set(digits, Object.assign({}, clientesMap.get(digits) || {}, cliObj));
     document.getElementById("m-crm-tag")?.classList.add("show");
     const r = await apiPost(Object.assign({ action: "upsertCliente" }, cliObj));
     if (!r?.ok) { toast("ERRO AO SALVAR CLIENTE NO CRM", true); return; }
-    broadcastEcossistema();
-    toast(`CLIENTE ${nome} SALVO NO BANCO CRM!`);
+    broadcastEcossistema(); toast(`CLIENTE ${nome} SALVO NO BANCO CRM!`);
   }
-
-  function toggleManualSplitPay() {
-    const on = !!document.getElementById("m-pay-split")?.checked;
-    const box = document.getElementById("m-pay-split-fields");
-    if (box) box.style.display = on ? "flex" : "none";
-    atualizarTotalManual();
-  }
+  function toggleManualSplitPay() { const on = !!document.getElementById("m-pay-split")?.checked, box = document.getElementById("m-pay-split-fields"); if (box) box.style.display = on ? "flex" : "none"; atualizarTotalManual(); }
 
   function getActiveMenuOrdered() { const ativos = (PUBLIC_DATA.menu || []).filter(m => m?.ativo), ordered = []; ORDEM_CATS.forEach(cat => ativos.filter(m => m.cat === cat).forEach(m => ordered.push(m))); ativos.forEach(m => { if (!ordered.some(x => x.id === m.id)) ordered.push(m); }); return ordered; }
   function renderManualCart() { const box = document.getElementById("m-cart-box"); if (!box) return; if (!manualCart.length) { box.style.display = "none"; box.innerHTML = ""; } else { box.style.display = "flex"; box.innerHTML = manualCart.map((it, idx) => `<div class="m-cart-row"><span><strong>${it.qty}x</strong> ${esc(it.name)} — ${fmt(it.price*it.qty)}</span><button type="button" class="m-cart-del" onclick="removerManualItem(${idx})">✕</button></div>`).join(""); } atualizarTotalManual(); }
@@ -1278,8 +966,7 @@
     if (restEl && document.getElementById("m-pay-split")?.checked) {
       const v1 = Math.max(0, Math.min(total, parseDec(document.getElementById("m-pay-val1")?.value || 0)));
       const v2 = Math.max(0, Number((total - v1).toFixed(2)));
-      const pag2 = document.getElementById("m-pag2")?.value || "Dinheiro";
-      restEl.textContent = `Restante na 2ª forma (${pag2}): ${fmt(v2)}`;
+      restEl.textContent = `Restante na 2ª forma (${document.getElementById("m-pag2")?.value || "Dinheiro"}): ${fmt(v2)}`;
     }
   }
 
@@ -1300,17 +987,12 @@
   }
 
   async function lancarPedidoManual(statusInicial) {
-    const telEl = document.getElementById("m-tel");
-    const phoneFormatted = formatWhatsGardo(telEl.value, true);
-    telEl.value = phoneFormatted;
+    const telEl = document.getElementById("m-tel"), phoneFormatted = formatWhatsGardo(telEl.value, true); telEl.value = phoneFormatted;
     const cli = document.getElementById("m-cli").value.trim().toUpperCase(), itens = getManualOrderItems();
     if (!cli || !itens.length) { toast("INFORME O CLIENTE E PELO MENOS 1 ITEM", true); return; }
     const subtotal = itens.reduce((a, it) => a + (Number(it.price||0)*Number(it.qty||1)), 0), frete = parseDec(document.getElementById("m-frete").value), desconto = parseDec(document.getElementById("m-desc").value), totalVal = Number((Math.max(0,subtotal-desconto)+frete).toFixed(2));
-    const pag1 = document.getElementById("m-pag").value;
-    const isSplit = !!document.getElementById("m-pay-split")?.checked;
-    const pag2 = document.getElementById("m-pag2")?.value || "Dinheiro";
-    const val1 = isSplit ? Math.max(0, Math.min(totalVal, parseDec(document.getElementById("m-pay-val1")?.value || 0))) : totalVal;
-    const val2 = isSplit ? Math.max(0, Number((totalVal - val1).toFixed(2))) : 0;
+    const pag1 = document.getElementById("m-pag").value, isSplit = !!document.getElementById("m-pay-split")?.checked, pag2 = document.getElementById("m-pag2")?.value || "Dinheiro";
+    const val1 = isSplit ? Math.max(0, Math.min(totalVal, parseDec(document.getElementById("m-pay-val1")?.value || 0))) : totalVal, val2 = isSplit ? Math.max(0, Number((totalVal - val1).toFixed(2))) : 0;
     if (isSplit && (val1 <= 0 || val2 <= 0)) { toast("NO PAGAMENTO DIVIDIDO, INFORME UM VALOR VÁLIDO PARA A 1ª FORMA", true); return; }
     const paySummary = isSplit ? `${pag1} (R$ ${fmtNum(val1)}) + ${pag2} (R$ ${fmtNum(val2)})` : pag1;
     const bairro = document.getElementById("m-bairro").value.trim().toUpperCase(), rua = document.getElementById("m-end").value.trim().toUpperCase(), stFinal = statusInicial === "PENDENTE" ? "PENDENTE" : "PAGO";
@@ -1318,91 +1000,43 @@
     if (!r?.ok) { toast("NÃO REGISTROU PEDIDO: " + (r?.error || "ERRO NO APPS SCRIPT"), true); return; }
     manualCart = []; renderManualCart(); ["m-cli","m-tel","m-end","m-pay-val1"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
     const spCb = document.getElementById("m-pay-split"); if (spCb) { spCb.checked = false; toggleManualSplitPay(); }
-    document.getElementById("m-crm-tag")?.classList.remove("show");
-    document.getElementById("m-qty").value = "1"; document.getElementById("m-desc").value = "0";
+    document.getElementById("m-crm-tag")?.classList.remove("show"); document.getElementById("m-qty").value = "1"; document.getElementById("m-desc").value = "0";
     toast(`PEDIDO ${stFinal} CONFIRMADO!`); broadcastEcossistema(); await recarregarTudo(false);
   }
   async function mudarStatusPedido(pedidoId, status) { const ped = (TELE_DATA.pedidos||[]).find(p => String(p.id).trim() === String(pedidoId).trim()), prev = ped?.status || "PENDENTE"; if (ped) { ped.status = status; renderPedidos(true); renderFinanceiro(); } const r = await apiPost({ action: "updateOrderStatus", pedidoId, status }); if (!r?.ok) { if (ped) { ped.status = prev; renderPedidos(true); renderFinanceiro(); } toast("ERRO AO ALTERAR STATUS", true); return; } broadcastEcossistema(); toast(`PEDIDO ${status} CONFIRMADO!`); }
   async function cancelarPedido(pedidoId) { const motivo = prompt("Motivo do cancelamento:", "CLIENTE DESISTIU"); if (motivo === null) return; const ped = (TELE_DATA.pedidos||[]).find(p => String(p.id).trim() === String(pedidoId).trim()), prev = ped?.status || "PENDENTE"; if (ped) { ped.status = "CANCELADO"; renderPedidos(true); renderFinanceiro(); } const r = await apiPost({ action: "updateOrderStatus", pedidoId, status: "CANCELADO", motivo }); if (!r?.ok) { if (ped) { ped.status = prev; renderPedidos(true); renderFinanceiro(); } toast("ERRO AO CANCELAR", true); return; } broadcastEcossistema(); toast("PEDIDO CANCELADO!"); }
   async function excluirPedido(pedidoId) { const cleanId = String(pedidoId||"").trim(); if (!cleanId || !confirm(`Excluir permanentemente o pedido ${cleanId}?`)) return; isSyncing = true; const backup = (TELE_DATA.pedidos||[]).slice(); TELE_DATA.pedidos = backup.filter(p => String(p.id||"").trim() !== cleanId); renderPedidos(true); renderFinanceiro(); const r = await apiPost({ action: "deleteOrder", pedidoId: cleanId }); isSyncing = false; if (!r?.ok) { TELE_DATA.pedidos = backup; renderPedidos(true); renderFinanceiro(); toast("ERRO AO EXCLUIR PEDIDO", true); return; } broadcastEcossistema(); toast("PEDIDO EXCLUÍDO!"); }
 
-  /* [BLOCO 3.9] CRUD & ORDENAÇÃO 4-VIAS DO CARDÁPIO, CUPONS, DESTAQUES, ENQUETE, ESTOQUE & HORÁRIOS */
-  function getEffectiveItemSeal(itemId) { const sc = getSiteCustomConfigObj(), ov = itemSealsMap[itemId] || {}; return { site: ov.site !== undefined ? !!ov.site : (sc.sealDesk !== false), mob: ov.mob !== undefined ? !!ov.mob : (sc.sealMob !== false), text: sc.sealText || "IMAGEM ILUSTRATIVA", pos: sc.sealPos || "tr" }; }
-
-  /* [SUB-BLOCO 3.9.1] Ordenação instantânea 4-vias (Topo / Subir / Descer / Último) */
-  async function moverItemOrdem(id, dir) {
-    const arr = PUBLIC_DATA.menu || [];
-    const idx = arr.findIndex(x => x.id === id);
-    if (idx === -1) return;
-    let targetIdx = idx;
-    if (dir === "top") targetIdx = 0;
-    else if (dir === "up") targetIdx = Math.max(0, idx - 1);
-    else if (dir === "down") targetIdx = Math.min(arr.length - 1, idx + 1);
-    else if (dir === "bottom") targetIdx = arr.length - 1;
-    if (targetIdx === idx) return;
-
-    const [moved] = arr.splice(idx, 1);
-    arr.splice(targetIdx, 0, moved);
-    arr.forEach((it, i) => { it.ordem = i + 1; });
-    recentOrderUntil = Date.now() + 18000;
-    LAST_SNAP_MENU = JSON.stringify({ m: PUBLIC_DATA.menu, s: itemSealsMap });
-    renderAdminMenu();
-    broadcastEcossistema();
-
-    const r = await apiPost({ action: "reorderMenu", ids: arr.map(x => x.id) });
-    if (!r?.ok) { toast("ORDEM LOCAL ATUALIZADA (ATUALIZE O Code.gs PARA PERSISTIR)", true); return; }
-    toast("POSIÇÃO ATUALIZADA NO SITE NA HORA!");
-  }
-
-  function renderAdminMenu() {
-    const el = document.getElementById("admin-menu-list"); if (!el) return;
-    const list = PUBLIC_DATA.menu || [], total = list.length;
-    el.innerHTML = list.map((item, idx) => {
-      const m = parseImgMeta(item.img), seal = getEffectiveItemSeal(item.id), frameBadge = m.cleanUrl ? `<span class="img-frame-badge">Site:${m.site.z}% • Mob:${m.mob.z}%</span>` : "", sealPrev = (m.cleanUrl && (seal.site || seal.mob)) ? `<span class="seal-mob-preview seal-pos-${esc(seal.pos)}">${esc(seal.text)} (${seal.site?'D':''}${seal.site&&seal.mob?'/':''}${seal.mob?'M':''})</span>` : "", imgHtml = m.cleanUrl ? `<img src="${cdnImg(m.cleanUrl,640)}" data-orig="${esc(m.cleanUrl)}" style="${imgFrameStyle(m.site.x,m.site.y,m.site.z)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">${sealPrev}${frameBadge}` : `<span>Sem imagem cadastrada</span>`;
-      const isFirst = idx === 0, isLast = idx === total - 1;
-      return `<div class="m-item-card"><div class="m-item-thumb">${imgHtml}</div><div class="m-item-body"><div style="font-size:11px; color:var(--orange); font-weight:900; text-transform:uppercase;">#${idx+1} • ${esc(item.cat)} • ${item.ativo?'ATIVO':'OCULTO'} ${item.pausado?'• PAUSADO':''}</div><div style="font-size:16.5px; font-weight:900; color:#fff;">${esc(item.name)}</div><div style="font-size:13px; color:var(--muted);">${esc(item.desc)}</div><div style="font-size:11px; color:var(--gold); font-weight:800;">Selo Ilustrativa: Desktop ${seal.site?'ON':'OFF'} • Mobile ${seal.mob?'ON':'OFF'}</div><div style="font-size:18px; font-weight:900; color:#4ade80;">${fmt(item.price)}</div><div class="order-bar-4" aria-label="Ordenar item"><button type="button" class="ord-btn" ${isFirst?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','top')" title="Ir para o topo">⏫ TOPO</button><button type="button" class="ord-btn" ${isFirst?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','up')" title="Subir 1 posição">⬆️ SUBIR</button><button type="button" class="ord-btn" ${isLast?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','down')" title="Descer 1 posição">⬇️ DESCER</button><button type="button" class="ord-btn" ${isLast?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','bottom')" title="Ir para o último">⏬ ÚLTIMO</button></div><div class="grid-2" style="margin-top:auto;"><button type="button" class="btn-orange" onclick="abrirModalItem('${escJs(item.id)}')">✏️ EDITAR / FOTO</button><button type="button" class="${item.pausado?'btn-green':'btn-gold'}" onclick="togglePausaItem('${escJs(item.id)}', ${!item.pausado})">${item.pausado?'▶ REATIVAR':'⏸ PAUSAR'}</button></div><div class="grid-2"><button type="button" class="btn-sec" onclick="toggleAtivoItem('${escJs(item.id)}', ${!item.ativo})">${item.ativo?'👁️ OCULTAR':'👁️ EXIBIR'}</button><button type="button" class="btn-del-fast" onclick="excluirItem('${escJs(item.id)}', '${escJs(item.name)}')">🗑️ EXCLUIR</button></div></div></div>`;
-    }).join("");
-  }
-
-  async function criarNovoItem() { const name = document.getElementById("n-name").value.trim().toUpperCase(), price = parseDec(document.getElementById("n-price").value); if (!name || price <= 0) { toast("INFORME NOME E PREÇO VÁLIDO", true); return; } const st = IMG_SLOTS_STATE["n-img"], finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-n-img").value.trim(), oldVal = document.getElementById("n-old").value.trim(), novoObj = { ativo: true, pausado: false, ordem: (PUBLIC_DATA.menu?.length || 0) + 1, name, cat: document.getElementById("n-cat").value, price, precoAntigo: oldVal ? parseDec(oldVal) : null, tag: document.getElementById("n-tag").value.trim().toUpperCase(), flag: document.getElementById("n-flag").value, featured: document.getElementById("n-feat").value === "true", desc: document.getElementById("n-desc").value.trim().toUpperCase(), img: finalImg }; const r = await apiPost(Object.assign({ action: "addItem" }, novoObj)); if (!r?.ok) { toast("ERRO AO CRIAR ITEM", true); return; } novoObj.id = r.id || ("item-" + Date.now()); PUBLIC_DATA.menu.push(novoObj); itemSealsMap[novoObj.id] = { site: (document.getElementById("n-selo-site")?.value||"true") === "true", mob: (document.getElementById("n-selo-mob")?.value||"true") === "true" }; await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), ""); LAST_SNAP_MENU = JSON.stringify({ m: PUBLIC_DATA.menu, s: itemSealsMap }); broadcastEcossistema(); renderAdminMenu(); renderPedidos(true); toast("ITEM PUBLICADO!"); ["n-name","n-price","n-old","n-tag","n-desc"].forEach(id => document.getElementById(id).value = ""); removerImgSlot("n-img"); }
-  function abrirModalItem(id) { const it = (PUBLIC_DATA.menu||[]).find(x => x.id === id); if (!it) return; const seal = getEffectiveItemSeal(id); document.getElementById("ed-id").value = it.id; document.getElementById("ed-item-id-lbl").textContent = it.id; document.getElementById("ed-name").value = it.name; document.getElementById("ed-cat").value = it.cat; document.getElementById("ed-price").value = it.price; document.getElementById("ed-old").value = it.precoAntigo || ""; document.getElementById("ed-tag").value = it.tag || ""; document.getElementById("ed-flag").value = it.flag || ""; document.getElementById("ed-feat").value = it.featured ? "true" : "false"; document.getElementById("ed-selo-site").value = seal.site ? "true" : "false"; document.getElementById("ed-selo-mob").value = seal.mob ? "true" : "false"; document.getElementById("ed-desc").value = it.desc || ""; document.getElementById("raw-ed-img").value = parseImgMeta(it.img || "").cleanUrl; loadImgSlot("ed-img", it.img || ""); document.getElementById("edit-item-modal").classList.add("open"); }
-  function fecharModalItem() { document.getElementById("edit-item-modal").classList.remove("open"); }
-  async function salvarEdicaoItem() { const id = document.getElementById("ed-id").value, st = IMG_SLOTS_STATE["ed-img"], finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-ed-img").value.trim(), oldVal = document.getElementById("ed-old").value.trim(), updated = { id, name: document.getElementById("ed-name").value.trim().toUpperCase(), cat: document.getElementById("ed-cat").value, price: parseDec(document.getElementById("ed-price").value), precoAntigo: oldVal ? parseDec(oldVal) : null, tag: document.getElementById("ed-tag").value.trim().toUpperCase(), flag: document.getElementById("ed-flag").value, featured: document.getElementById("ed-feat").value === "true", desc: document.getElementById("ed-desc").value.trim().toUpperCase(), img: finalImg }; const r = await apiPost(Object.assign({ action: "updateItem" }, updated)); if (!r?.ok) { toast("NÃO SALVOU O ITEM", true); return; } const idx = (PUBLIC_DATA.menu||[]).findIndex(x => x.id === id); if (idx !== -1) PUBLIC_DATA.menu[idx] = Object.assign({}, PUBLIC_DATA.menu[idx], updated); recentMenuEdits[id] = { data: Object.assign({}, updated), until: Date.now() + 18000 }; itemSealsMap[id] = { site: document.getElementById("ed-selo-site").value === "true", mob: document.getElementById("ed-selo-mob").value === "true" }; await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), ""); LAST_SNAP_MENU = JSON.stringify({ m: PUBLIC_DATA.menu, s: itemSealsMap }); broadcastEcossistema(); renderAdminMenu(); renderPedidos(true); fecharModalItem(); toast("ITEM SALVO!"); }
-  async function togglePausaItem(id, pausado) { const it = (PUBLIC_DATA.menu||[]).find(x => x.id === id); if (it) { it.pausado = pausado; renderAdminMenu(); } const r = await apiPost({ action: "updateItem", id, pausado }); if (!r?.ok) { toast("ERRO AO ALTERAR PAUSA", true); return; } broadcastEcossistema(); toast(pausado ? "ITEM PAUSADO!" : "ITEM REATIVADO!"); }
-  async function toggleAtivoItem(id, ativo) { const it = (PUBLIC_DATA.menu||[]).find(x => x.id === id); if (it) { it.ativo = ativo; renderAdminMenu(); } const r = await apiPost({ action: "updateItem", id, ativo }); if (!r?.ok) { toast("ERRO AO ALTERAR VISIBILIDADE", true); return; } broadcastEcossistema(); renderPedidos(true); toast(ativo ? "ITEM VISÍVEL!" : "ITEM OCULTO!"); }
-  async function excluirItem(id, nome) { if (!confirm(`Excluir "${nome}" do cardápio?`)) return; isSyncing = true; PUBLIC_DATA.menu = (PUBLIC_DATA.menu||[]).filter(x => x.id !== id); renderAdminMenu(); const r = await apiPost({ action: "deleteItem", id }); isSyncing = false; if (!r?.ok) { toast("ERRO AO EXCLUIR ITEM", true); return; } delete itemSealsMap[id]; broadcastEcossistema(); renderPedidos(true); toast("ITEM EXCLUÍDO!"); }
-
+  /* [BLOCO 3.8] CUPONS, ESTOQUE & HORÁRIOS / FRETE */
   function getExpedienteBaseIso() { const nowSp = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" })), hoje = isoTodaySp(); return nowSp.getHours() < 6 ? shiftIso(hoje, -1) : hoje; }
   function cupomExpiraIso(c) { if (!c) return ""; if (c.expiraExpediente) return String(c.expiraExpediente).slice(0, 10); return shiftIso(normAnyDate(c.criadoEm) || getExpedienteBaseIso(), Math.min(5, Math.max(1, parseInt(c.validadeDias,10)||1)) - 1); }
   function formatDataBrIso(iso) { return iso && /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.split("-").reverse().join("/") : "—"; }
-  function renderPromos() {
+
+  function renderCupons() {
     const cups = PUBLIC_DATA.cupons || {}, expBase = getExpedienteBaseIso();
-    document.getElementById("cupons-list").innerHTML = Object.entries(cups).map(([code, c]) => { const dias = Math.min(5, Math.max(1, parseInt(c.validadeDias,10)||1)), expIso = cupomExpiraIso(c), vencido = !!(expIso && expIso < expBase), ativoEf = !!c.ativo && !vencido; return `<div class="op-card"><div class="op-top"><span class="op-id">🎟️ ${esc(code)} (${esc(c.desc)})</span><span class="op-tag ${ativoEf?'pago':'cancelado'}">${vencido?'EXPIRADO':(c.ativo?'ATIVO':'INATIVO')}</span></div><div style="font-size:12.5px; color:var(--muted);">Mínimo: ${fmt(c.minimo)} • Validade: <strong>${dias}d</strong> (até ${formatDataBrIso(expIso)} • madrugada inclusa) ${c.usoUnico?'• <strong>ÚNICO</strong>':'• Recorrente'}</div><div class="grid-3"><button type="button" class="${c.ativo?'btn-gold':'btn-green'}" onclick="toggleCupom('${escJs(code)}', ${!c.ativo})">${c.ativo?'⏸ DESATIVAR':'▶ ATIVAR'}</button><button type="button" class="btn-orange" onclick="abrirModalCupom('${escJs(code)}')">✏️ EDITAR</button><button type="button" class="btn-del-fast" onclick="excluirCupom('${escJs(code)}')">🗑️ EXCLUIR</button></div></div>`; }).join("");
-    const destMetaMap = (getSiteCustomConfigObj().destaquesMeta && typeof getSiteCustomConfigObj().destaquesMeta === "object") ? getSiteCustomConfigObj().destaquesMeta : {}, destBase = Array.isArray(PUBLIC_DATA.destaques) ? PUBLIC_DATA.destaques.slice(0,2) : [], dests = [0,1].map(i => destBase[i] || { id: "destaque-" + (i+1), ativo: false, tipoAcao: "anuncio", tag: "", titulo: "", desc: "", btnTexto: "", valorAcao: "", img: "" });
-    document.getElementById("destaques-list").innerHTML = dests.map((d, idx) => { const slot = "dest-" + idx, m = parseImgMeta(d.img||""), meta = destMetaMap[d.id] || {}, seloMode = meta.seloMode || (d.seloIlustrativa===false?"NONE":"AMBOS"); IMG_SLOTS_STATE[slot] = { cleanUrl: m.cleanUrl, target: "site", site: m.site, mob: m.mob }; const tipoAtual = d.tipoAcao || "anuncio"; return `<div class="card"><div class="card-head"><h3>⭐ CARD DESTAQUE ${idx+1} (${esc(d.id)})</h3><span class="badge-pill">${d.ativo?'ATIVO':'OCULTO'}</span></div><div class="grid-3"><div class="field"><label>Visibilidade</label><select id="d-ativo-${idx}"><option value="true" ${d.ativo?'selected':''}>Ativo</option><option value="false" ${!d.ativo?'selected':''}>Oculto</option></select></div><div class="field"><label>Formato</label><select id="d-tipo-${idx}" onchange="toggleDestFields(${idx})"><option value="anuncio" ${tipoAtual==='anuncio'||tipoAtual==='link'?'selected':''}>Anúncio</option><option value="enquete" ${tipoAtual==='enquete'?'selected':''}>Enquete</option><option value="item" ${tipoAtual==='item'?'selected':''}>Combo / Item</option><option value="cupom" ${tipoAtual==='cupom'?'selected':''}>Cupom</option></select></div><div class="field"><label>Tag</label><input type="text" id="d-tag-${idx}" class="input upper-input" value="${esc(d.tag)}"></div></div><div class="grid-2"><div class="field"><label>Título</label><input type="text" id="d-tit-${idx}" class="input upper-input" value="${esc(d.titulo)}"></div><div class="field"><label>Botão</label><input type="text" id="d-btn-${idx}" class="input upper-input" value="${esc(d.btnTexto||'ACESSAR AGORA')}"></div></div><div class="field"><label>Descrição</label><input type="text" id="d-desc-${idx}" class="input upper-input" value="${esc(d.desc)}"></div><div class="field"><label>Link / ID / Cupom</label><input type="text" id="d-val-${idx}" class="input" value="${esc(d.valorAcao)}"></div><div class="grid-3"><div class="field"><label>Selo</label><select id="d-selo-${idx}"><option value="AMBOS" ${seloMode==='AMBOS'?'selected':''}>Desktop + Mobile</option><option value="DESKTOP" ${seloMode==='DESKTOP'?'selected':''}>Desktop</option><option value="MOBILE" ${seloMode==='MOBILE'?'selected':''}>Mobile</option><option value="NONE" ${seloMode==='NONE'?'selected':''}>Ocultar</option></select></div><div class="field"><label>Pop-up</label><select id="d-pop-on-${idx}"><option value="false" ${!meta.popOn?'selected':''}>Desativada</option><option value="true" ${meta.popOn?'selected':''}>Ativa</option></select></div><div class="field"><label>Texto Pop-up</label><input type="text" id="d-pop-txt-${idx}" class="input" value="${esc(meta.popTxt||'')}"></div></div><div class="img-box"><div class="target-toggle-2"><button type="button" class="tgt-btn active" id="tgt-site-${slot}" onclick="switchImgTarget('${slot}','site')">🖥️ FOTO SITE</button><button type="button" class="tgt-btn" id="tgt-mob-${slot}" onclick="switchImgTarget('${slot}','mob')">📱 FOTO MOBILE</button></div><input type="text" id="raw-${slot}" class="input" value="${esc(m.cleanUrl)}" oninput="handleImgBBInput('${slot}')"><input type="hidden" id="url-${slot}" value="${esc(d.img||'')}"><div class="img-prev-grid"><div class="img-prev-slot"><span class="img-prev-lbl" id="lbl-slot-site-${slot}">Foto Site</span><div class="img-prev" id="prev-${slot}">${m.cleanUrl?`<img src="${cdnImg(m.cleanUrl,640)}" style="${imgFrameStyle(m.site.x,m.site.y,m.site.z)}">`:'<span>Sem imagem</span>'}</div></div><div class="img-prev-slot"><span class="img-prev-lbl mob" id="lbl-slot-mob-${slot}">Mobile 90×90</span><div class="img-prev-mob" id="prev-mob-${slot}">${m.cleanUrl?`<img src="${cdnImg(m.cleanUrl,640)}" style="${imgFrameStyle(m.mob.x,m.mob.y,m.mob.z)}">`:'<span>90×90</span>'}</div></div></div><div class="img-controls"><div class="ctrl-row"><div class="ctrl-head"><span>↔ Horizontal</span><span id="lbl-x-${slot}">${m.site.x}%</span></div><input type="range" min="0" max="100" value="${m.site.x}" id="pos-x-${slot}" class="gardo-range" oninput="updateImgFrame('${slot}')"></div><div class="ctrl-row"><div class="ctrl-head"><span>↕ Vertical</span><span id="lbl-y-${slot}">${m.site.y}%</span></div><input type="range" min="0" max="100" value="${m.site.y}" id="pos-y-${slot}" class="gardo-range" oninput="updateImgFrame('${slot}')"></div><div class="ctrl-row"><div class="ctrl-head"><span>🔍 Zoom</span><span id="lbl-z-${slot}">${m.site.z}%</span></div><input type="range" min="40" max="300" value="${m.site.z}" id="pos-z-${slot}" class="gardo-range" oninput="updateImgFrame('${slot}')"></div><div class="grid-2"><button type="button" class="btn-sec" onclick="resetImgFrame('${slot}')">↺ CENTRALIZAR</button><button type="button" class="btn-del-fast" onclick="removerImgSlot('${slot}')">🗑️ REMOVER</button></div></div></div><div class="grid-2"><button type="button" id="btn-save-dest-${idx}" class="btn-orange" onclick="salvarDestaque('${escJs(d.id)}', ${idx})">💾 SALVAR DESTAQUE ${idx+1}</button><button type="button" class="btn-del-fast" onclick="excluirDestaque('${escJs(d.id)}', ${idx})">🗑️ EXCLUIR</button></div></div>`; }).join("");
-    const eq = PUBLIC_DATA.enquete || {}; document.getElementById("eq-ativo").value = eq.ativo ? "true" : "false"; document.getElementById("eq-correta").value = eq.correta || "B"; document.getElementById("eq-perg").value = eq.pergunta || ""; document.getElementById("eq-a").value = eq.opcoes?.A || ""; document.getElementById("eq-b").value = eq.opcoes?.B || ""; document.getElementById("eq-c").value = eq.opcoes?.C || ""; document.getElementById("eq-d").value = eq.opcoes?.D || ""; document.getElementById("eq-tdesc").value = eq.tipoDesc || "porcentagem"; document.getElementById("eq-vdesc").value = eq.valorDesc || 10; document.getElementById("eq-min").value = eq.minimo || 30;
+    document.getElementById("cupons-list").innerHTML = Object.entries(cups).map(([code, c]) => {
+      const dias = Math.min(5, Math.max(1, parseInt(c.validadeDias,10)||1)), expIso = cupomExpiraIso(c), vencido = !!(expIso && expIso < expBase), ativoEf = !!c.ativo && !vencido;
+      return `<div class="op-card"><div class="op-top"><span class="op-id">🎟️ ${esc(code)} (${esc(c.desc)})</span><span class="op-tag ${ativoEf?'pago':'cancelado'}">${vencido?'EXPIRADO':(c.ativo?'ATIVO':'INATIVO')}</span></div><div style="font-size:12.5px; color:var(--muted);">Mínimo: ${fmt(c.minimo)} • Validade: <strong>${dias}d</strong> (até ${formatDataBrIso(expIso)} • madrugada inclusa) ${c.usoUnico?'• <strong>ÚNICO</strong>':'• Recorrente'}</div><div class="grid-3"><button type="button" class="${c.ativo?'btn-gold':'btn-green'}" onclick="toggleCupom('${escJs(code)}', ${!c.ativo})">${c.ativo?'⏸ DESATIVAR':'▶ ATIVAR'}</button><button type="button" class="btn-orange" onclick="abrirModalCupom('${escJs(code)}')">✏️ EDITAR</button><button type="button" class="btn-del-fast" onclick="excluirCupom('${escJs(code)}')">🗑️ EXCLUIR</button></div></div>`;
+    }).join("") || `<div class="op-card" style="text-align:center; color:var(--muted);">Nenhum cupom cadastrado.</div>`;
   }
   function abrirModalCupom(code) { const c = (PUBLIC_DATA.cupons||{})[code]; if (!c) return; document.getElementById("ed-cup-old-code").value = code; document.getElementById("ed-cup-code").value = code; document.getElementById("ed-cup-code-lbl").textContent = code; document.getElementById("ed-cup-tipo").value = c.tipo || "fixo"; document.getElementById("ed-cup-val").value = fmtNum(c.valor||0); document.getElementById("ed-cup-min").value = fmtNum(c.minimo||0); document.getElementById("ed-cup-dias").value = String(Math.min(5,Math.max(1,parseInt(c.validadeDias,10)||1))); document.getElementById("ed-cup-unico").value = c.usoUnico ? "true" : "false"; document.getElementById("edit-cupom-modal").classList.add("open"); }
   function fecharModalCupom() { document.getElementById("edit-cupom-modal").classList.remove("open"); }
-  async function salvarEdicaoCupom() { const oldCode = document.getElementById("ed-cup-old-code").value.trim().toUpperCase(), newCode = document.getElementById("ed-cup-code").value.trim().toUpperCase(), tipo = document.getElementById("ed-cup-tipo").value, valor = parseDec(document.getElementById("ed-cup-val").value), minimo = parseDec(document.getElementById("ed-cup-min").value), validadeDias = Math.min(5,Math.max(1,parseInt(document.getElementById("ed-cup-dias").value,10)||1)), usoUnico = document.getElementById("ed-cup-unico").value === "true"; if (!newCode || valor <= 0) { toast("INFORME NOME E VALOR VÁLIDO", true); return; } const prevObj = Object.assign({}, (PUBLIC_DATA.cupons||{})[oldCode]||{}), expiraExpediente = shiftIso(normAnyDate(prevObj.criadoEm)||getExpedienteBaseIso(), validadeDias-1), desc = tipo==="porcentagem"?`${valor}% OFF`:`${fmt(valor)} OFF`, btn = document.getElementById("btn-save-edit-cup"); if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO CUPOM..."; } let r = await apiPost({ action: "updateCoupon", oldCode, code: newCode, tipo, valor, minimo, validadeDias, expiraExpediente, usoUnico, desc }); if ((!r?.ok) && oldCode !== newCode) { await apiPost({ action: "addCoupon", code: newCode, tipo, valor, minimo, validadeDias, expiraExpediente, usoUnico, desc }); r = await apiPost({ action: "deleteCoupon", code: oldCode }); } if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR ALTERAÇÕES DO CUPOM"; } if (!r?.ok) { toast("ERRO AO EDITAR CUPOM", true); return; } if (oldCode !== newCode) delete PUBLIC_DATA.cupons[oldCode]; PUBLIC_DATA.cupons[newCode] = Object.assign({}, prevObj, { ativo: prevObj.ativo!==false, tipo, valor, minimo, validadeDias, expiraExpediente, usoUnico, desc }); recentPromosUntil = Date.now() + 18000; LAST_SNAP_PROMOS = JSON.stringify({ c: PUBLIC_DATA.cupons, d: PUBLIC_DATA.destaques, e: PUBLIC_DATA.enquete }); broadcastEcossistema(); renderPromos(); fecharModalCupom(); toast("CUPOM ATUALIZADO E SINCRONIZADO!"); }
-  function toggleDestFields(idx) { const tipo = document.getElementById("d-tipo-" + idx)?.value, btnEl = document.getElementById("d-btn-" + idx); if (!btnEl) return; btnEl.value = tipo==="enquete"?"CONFIRMAR RESPOSTA":(tipo==="cupom"?"COPIAR E APLICAR CUPOM":(tipo==="item"?"+ ADICIONAR COMBO":"ACESSAR AGORA")); }
-  async function criarCupom() { const code = document.getElementById("c-code").value.trim().toUpperCase(), tipo = document.getElementById("c-tipo").value, valor = parseDec(document.getElementById("c-val").value), minimo = parseDec(document.getElementById("c-min").value), validadeDias = Math.min(5,Math.max(1,parseInt(document.getElementById("c-dias").value,10)||1)), usoUnico = document.getElementById("c-unico").value === "true"; if (!code || valor <= 0) { toast("INFORME CÓDIGO E VALOR", true); return; } const criadoEm = getExpedienteBaseIso(), expiraExpediente = shiftIso(criadoEm, validadeDias-1), desc = tipo==="porcentagem"?`${valor}% OFF`:`${fmt(valor)} OFF`, r = await apiPost({ action: "addCoupon", code, tipo, valor, minimo, validadeDias, criadoEm, expiraExpediente, usoUnico, desc }); if (!r?.ok) { toast("ERRO AO CRIAR CUPOM", true); return; } PUBLIC_DATA.cupons[code] = { ativo: true, tipo, valor, minimo, validadeDias, criadoEm, expiraExpediente, usoUnico, desc }; recentPromosUntil = Date.now() + 18000; LAST_SNAP_PROMOS = JSON.stringify({ c: PUBLIC_DATA.cupons, d: PUBLIC_DATA.destaques, e: PUBLIC_DATA.enquete }); broadcastEcossistema(); renderPromos(); document.getElementById("c-code").value = ""; document.getElementById("c-val").value = ""; document.getElementById("c-unico").value = "false"; toast(`CUPOM ${code} CRIADO (${validadeDias}D • ${usoUnico?"ÚNICO":"RECORRENTE"})!`); }
-  async function toggleCupom(code, ativo) { const r = await apiPost({ action: "updateCoupon", code, ativo }); if (!r?.ok) { toast("ERRO AO ATUALIZAR CUPOM", true); return; } if (PUBLIC_DATA.cupons[code]) { PUBLIC_DATA.cupons[code].ativo = ativo; broadcastEcossistema(); renderPromos(); } toast("CUPOM ATUALIZADO!"); }
-  async function excluirCupom(code) { if (!confirm(`Excluir cupom ${code}?`)) return; isSyncing = true; const r = await apiPost({ action: "deleteCoupon", code }); isSyncing = false; if (!r?.ok) { toast("ERRO AO EXCLUIR CUPOM", true); return; } delete PUBLIC_DATA.cupons[code]; broadcastEcossistema(); renderPromos(); toast("CUPOM EXCLUÍDO!"); }
-  async function salvarDestaque(id, idx) { const slot = "dest-" + idx, st = IMG_SLOTS_STATE[slot], finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-" + slot).value.trim(), seloMode = document.getElementById("d-selo-" + idx)?.value || "AMBOS", popOn = (document.getElementById("d-pop-on-" + idx)?.value||"false") === "true", popTxt = (document.getElementById("d-pop-txt-" + idx)?.value||"").trim(), payload = { action: "updateDestaque", id, ativo: document.getElementById("d-ativo-" + idx).value === "true", tag: document.getElementById("d-tag-" + idx).value.trim().toUpperCase(), titulo: document.getElementById("d-tit-" + idx).value.trim().toUpperCase(), btnTexto: document.getElementById("d-btn-" + idx).value.trim().toUpperCase(), desc: document.getElementById("d-desc-" + idx).value.trim().toUpperCase(), tipoAcao: document.getElementById("d-tipo-" + idx).value, valorAcao: document.getElementById("d-val-" + idx).value.trim(), img: finalImg, seloIlustrativa: seloMode !== "NONE" }; const r = await apiPost(payload); if (!r?.ok) { toast("ERRO AO SALVAR DESTAQUE", true); return; } const sc = getSiteCustomConfigObj(); sc.destaquesMeta = sc.destaquesMeta || {}; sc.destaquesMeta[id] = { seloMode, popOn, popTxt }; await persistSiteCustomConfig(sc, ""); PUBLIC_DATA.destaques[idx] = Object.assign({}, PUBLIC_DATA.destaques[idx]||{}, payload); broadcastEcossistema(); renderPromos(); toast(`DESTAQUE ${idx+1} SALVO!`); }
-  async function excluirDestaque(id, idx) { if (!confirm(`Excluir Destaque ${idx+1}?`)) return; const payload = { action: "updateDestaque", id, ativo: false, titulo: "", desc: "", tag: "", btnTexto: "", valorAcao: "", img: "" }, r = await apiPost(payload); if (!r?.ok) { toast("ERRO AO EXCLUIR DESTAQUE", true); return; } PUBLIC_DATA.destaques[idx] = Object.assign({}, PUBLIC_DATA.destaques[idx]||{id}, payload); broadcastEcossistema(); renderPromos(); toast("DESTAQUE EXCLUÍDO!"); }
-  async function salvarEnquete(resetarTrava) { const r = await apiPost({ action: "updateEnquete", ativo: document.getElementById("eq-ativo").value === "true", correta: document.getElementById("eq-correta").value, pergunta: document.getElementById("eq-perg").value.trim().toUpperCase(), opA: document.getElementById("eq-a").value.trim().toUpperCase(), opB: document.getElementById("eq-b").value.trim().toUpperCase(), opC: document.getElementById("eq-c").value.trim().toUpperCase(), opD: document.getElementById("eq-d").value.trim().toUpperCase(), tipoDesc: document.getElementById("eq-tdesc").value, valorDesc: parseDec(document.getElementById("eq-vdesc").value)||5, minimo: parseDec(document.getElementById("eq-min").value), resetarTrava }); if (!r?.ok) { toast("ERRO AO SALVAR ENQUETE", true); return; } broadcastEcossistema(); toast(resetarTrava ? "NOVA RODADA LIBERADA!" : "ENQUETE SALVA!"); }
+  async function salvarEdicaoCupom() { const oldCode = document.getElementById("ed-cup-old-code").value.trim().toUpperCase(), newCode = document.getElementById("ed-cup-code").value.trim().toUpperCase(), tipo = document.getElementById("ed-cup-tipo").value, valor = parseDec(document.getElementById("ed-cup-val").value), minimo = parseDec(document.getElementById("ed-cup-min").value), validadeDias = Math.min(5,Math.max(1,parseInt(document.getElementById("ed-cup-dias").value,10)||1)), usoUnico = document.getElementById("ed-cup-unico").value === "true"; if (!newCode || valor <= 0) { toast("INFORME NOME E VALOR VÁLIDO", true); return; } const prevObj = Object.assign({}, (PUBLIC_DATA.cupons||{})[oldCode]||{}), expiraExpediente = shiftIso(normAnyDate(prevObj.criadoEm)||getExpedienteBaseIso(), validadeDias-1), desc = tipo==="porcentagem"?`${valor}% OFF`:`${fmt(valor)} OFF`, btn = document.getElementById("btn-save-edit-cup"); if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO CUPOM..."; } let r = await apiPost({ action: "updateCoupon", oldCode, code: newCode, tipo, valor, minimo, validadeDias, expiraExpediente, usoUnico, desc }); if ((!r?.ok) && oldCode !== newCode) { await apiPost({ action: "addCoupon", code: newCode, tipo, valor, minimo, validadeDias, expiraExpediente, usoUnico, desc }); r = await apiPost({ action: "deleteCoupon", code: oldCode }); } if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR ALTERAÇÕES DO CUPOM"; } if (!r?.ok) { toast("ERRO AO EDITAR CUPOM", true); return; } if (oldCode !== newCode) delete PUBLIC_DATA.cupons[oldCode]; PUBLIC_DATA.cupons[newCode] = Object.assign({}, prevObj, { ativo: prevObj.ativo!==false, tipo, valor, minimo, validadeDias, expiraExpediente, usoUnico, desc }); recentCuponsUntil = Date.now() + 18000; LAST_SNAP_CUPONS = JSON.stringify(PUBLIC_DATA.cupons); broadcastEcossistema(); renderCupons(); fecharModalCupom(); toast("CUPOM ATUALIZADO E SINCRONIZADO!"); }
+  async function criarCupom() { const code = document.getElementById("c-code").value.trim().toUpperCase(), tipo = document.getElementById("c-tipo").value, valor = parseDec(document.getElementById("c-val").value), minimo = parseDec(document.getElementById("c-min").value), validadeDias = Math.min(5,Math.max(1,parseInt(document.getElementById("c-dias").value,10)||1)), usoUnico = document.getElementById("c-unico").value === "true"; if (!code || valor <= 0) { toast("INFORME CÓDIGO E VALOR", true); return; } const criadoEm = getExpedienteBaseIso(), expiraExpediente = shiftIso(criadoEm, validadeDias-1), desc = tipo==="porcentagem"?`${valor}% OFF`:`${fmt(valor)} OFF`, r = await apiPost({ action: "addCoupon", code, tipo, valor, minimo, validadeDias, criadoEm, expiraExpediente, usoUnico, desc }); if (!r?.ok) { toast("ERRO AO CRIAR CUPOM", true); return; } PUBLIC_DATA.cupons[code] = { ativo: true, tipo, valor, minimo, validadeDias, criadoEm, expiraExpediente, usoUnico, desc }; recentCuponsUntil = Date.now() + 18000; LAST_SNAP_CUPONS = JSON.stringify(PUBLIC_DATA.cupons); broadcastEcossistema(); renderCupons(); document.getElementById("c-code").value = ""; document.getElementById("c-val").value = ""; document.getElementById("c-unico").value = "false"; toast(`CUPOM ${code} CRIADO (${validadeDias}D • ${usoUnico?"ÚNICO":"RECORRENTE"})!`); }
+  async function toggleCupom(code, ativo) { const r = await apiPost({ action: "updateCoupon", code, ativo }); if (!r?.ok) { toast("ERRO AO ATUALIZAR CUPOM", true); return; } if (PUBLIC_DATA.cupons[code]) { PUBLIC_DATA.cupons[code].ativo = ativo; broadcastEcossistema(); renderCupons(); } toast("CUPOM ATUALIZADO!"); }
+  async function excluirCupom(code) { if (!confirm(`Excluir cupom ${code}?`)) return; isSyncing = true; const r = await apiPost({ action: "deleteCoupon", code }); isSyncing = false; if (!r?.ok) { toast("ERRO AO EXCLUIR CUPOM", true); return; } delete PUBLIC_DATA.cupons[code]; broadcastEcossistema(); renderCupons(); toast("CUPOM EXCLUÍDO!"); }
 
   function renderEstoquePrecif() { const ins = TELE_DATA.insumos || []; document.getElementById("insumos-list").innerHTML = ins.length ? ins.map(i => `<div class="op-card"><div class="op-top"><span class="op-id">${esc(i.nome)}</span><span class="op-tag ${String(i.statusEstoque||'').includes('CRÍTICO')?'cancelado':'pago'}">${esc(i.statusEstoque)}</span></div><div style="font-size:13px; color:var(--muted);">Saldo: <strong style="color:#fff;">${i.estAtual} ${esc(i.unid)}</strong> • Ideal: ${i.estIdeal} ${esc(i.unid)}</div><button type="button" class="btn-green" onclick="reporInsumoPrompt(${i.row}, '${escJs(i.nome)}', '${escJs(i.unid)}')">➕ REPOR ESTOQUE</button></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted);">Nenhum insumo na planilha.</div>`; const prec = TELE_DATA.precificacao || []; document.getElementById("precif-list").innerHTML = prec.length ? prec.map(p => `<div class="op-card"><div class="op-top"><span class="op-id">${esc(p.produto)}</span><span class="op-tag ${p.statusCmv==='SAUDÁVEL'?'pago':'pendente'}">CMV ${(Number(p.cmvPct||0)*100).toFixed(1)}%</span></div><div style="font-size:13px; color:var(--muted);">Preço: <strong>${fmt(p.precoGrid)}</strong> • Lucro: <strong style="color:#4ade80;">${fmt(p.lucroLiq)}</strong></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted);">Sem fichas técnicas.</div>`; }
   async function reporInsumoPrompt(row, nome, unid) { const qtd = parseDec(prompt(`Quantidade para ${nome} (${unid}):`, "1000")); if (qtd <= 0) return; const val = parseDec(prompt("Valor total pago (R$):", "50")); if (val < 0) return; const r = await apiPost({ action: "reporEstoque", row, qtdEntrada: qtd, valorPago: val, lancarSaida: true }); if (r?.ok) { toast("ESTOQUE REPOSTO!"); broadcastEcossistema(); await recarregarTudo(false); } else toast("ERRO AO REPOR", true); }
+
   function renderStatusTriButtons(modoAtual) { const modo = String(modoAtual||"AUTO").trim().toUpperCase(); document.querySelectorAll("#status-tri-grid .st-tri-btn").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-mode") === modo)); }
   async function setModoManualInstantaneo(novoModo) { const prev = PUBLIC_DATA.config.modoManual || "AUTO"; PUBLIC_DATA.config.modoManual = novoModo; recentCfgUntil = Date.now() + 18000; renderStatusTriButtons(novoModo); const r = await apiPost({ action: "updateConfig", key: "modoManual", value: novoModo }); if (!r?.ok) { PUBLIC_DATA.config.modoManual = prev; renderStatusTriButtons(prev); toast("NÃO SALVOU STATUS", true); return; } broadcastEcossistema(); toast(`STATUS: ${novoModo}`); }
   function renderHorariosFrete() { const c = PUBLIC_DATA.config || {}; renderStatusTriButtons(c.modoManual || "AUTO"); document.getElementById("cfg-texto-hor").value = c.textoHorario || "QUA A DOM 18H30 ÀS 23H00"; diasAbertosArr = String(c.diasAbertos||"0,3,4,5,6").split(",").map(s=>s.trim()).filter(Boolean).map(Number); try { horariosPorDiaObj = c.horariosPorDia ? JSON.parse(c.horariosPorDia) : {}; } catch (e) { horariosPorDiaObj = {}; } document.getElementById("days-grid").innerHTML = DIAS_CURTO.map((lbl, idx) => `<button type="button" class="day-pill ${diasAbertosArr.includes(idx)?'active':''}" onclick="toggleDia(${idx})">${diasAbertosArr.includes(idx)?'✓ ':''}${lbl}</button>`).join(""); document.getElementById("sched-days-grid").innerHTML = DIAS_SEMANA.map((nomeDia, idx) => { if (!diasAbertosArr.includes(idx)) return ""; const d = horariosPorDiaObj[idx] || horariosPorDiaObj[String(idx)] || {}; return `<div class="sched-day-card"><div class="sched-day-title">${nomeDia}</div><div class="sched-time-pair"><div class="field"><label>Abertura</label><input type="time" id="ab-${idx}" class="input" value="${String(d.abertura||'18:30').slice(0,5)}"></div><div class="field"><label>Fechamento</label><input type="time" id="fe-${idx}" class="input" value="${String(d.fechamento||'23:00').slice(0,5)}"></div></div></div>`; }).join(""); let fr = { modo: "FIXO", f1Label: "ATÉ 4 KM", f1Val: 5, f2Label: "4 A 8 KM", f2Val: 7 }; try { if (c.freteConfig) fr = Object.assign(fr, JSON.parse(c.freteConfig)); } catch (e) {} document.getElementById("fr-modo").value = fr.modo || "FIXO"; document.getElementById("fr-f1l").value = fr.f1Label || "ATÉ 4 KM"; document.getElementById("fr-f1v").value = fmtNum(fr.f1Val ?? 5); document.getElementById("fr-f2l").value = fr.f2Label || "4 A 8 KM"; document.getElementById("fr-f2v").value = fmtNum(fr.f2Val ?? 7); document.getElementById("cfg-pix").value = c.pixChave || "+5562982851065"; document.getElementById("cfg-pagbank").value = c.pagbankLink || ""; document.getElementById("raw-logo").value = parseImgMeta(c.logoUrl||"").cleanUrl; loadImgSlot("logo", c.logoUrl||""); }
   function toggleDia(idx) { diasAbertosArr = diasAbertosArr.includes(idx) ? diasAbertosArr.filter(d => d !== idx) : diasAbertosArr.concat(idx); PUBLIC_DATA.config.diasAbertos = diasAbertosArr.join(","); renderHorariosFrete(); }
-  async function salvarHorarios() { const novoMapa = {}; diasAbertosArr.forEach(idx => { novoMapa[idx] = { abertura: document.getElementById("ab-"+idx)?.value || "18:30", fechamento: document.getElementById("fe-"+idx)?.value || "23:00" }; }); const first = novoMapa[diasAbertosArr[0]] || { abertura: "18:30", fechamento: "23:00" }, textoHor = document.getElementById("cfg-texto-hor").value.trim().toUpperCase(), res = await Promise.all([ apiPost({ action: "updateConfig", key: "textoHorario", value: textoHor }), apiPost({ action: "updateConfig", key: "diasAbertos", value: diasAbertosArr.join(",") }), apiPost({ action: "updateConfig", key: "abertura", value: first.abertura }), apiPost({ action: "updateConfig", key: "fechamento", value: first.fechamento }), apiPost({ action: "updateConfig", key: "horariosPorDia", value: JSON.stringify(novoMapa) }) ]); if (res.some(r => !r?.ok)) { toast("ERRO AO SALVAR HORÁRIOS", true); return; } Object.assign(PUBLIC_DATA.config, { textoHorario: textoHor, diasAbertos: diasAbertosArr.join(","), abertura: first.abertura, fechamento: first.fechamento, horariosPorDia: JSON.stringify(novoMapa) }); recentCfgUntil = Date.now() + 18000; broadcastEcossistema(); toast("HORÁRIOS SALVOS!"); }
-  async function salvarOperacaoGeral() { const freteObj = { modo: document.getElementById("fr-modo").value, f1Label: document.getElementById("fr-f1l").value.trim().toUpperCase(), f1Val: parseDec(document.getElementById("fr-f1v").value), f2Label: document.getElementById("fr-f2l").value.trim().toUpperCase(), f2Val: parseDec(document.getElementById("fr-f2v").value), f3Label: "Acima de 8 km (Consultar Uber Envios)", kmBase: 3, kmValor: 1.5 }, stLogo = IMG_SLOTS_STATE["logo"], logoVal = stLogo ? buildImgUrlDual(stLogo.cleanUrl, stLogo.site, stLogo.mob) : document.getElementById("url-logo").value.trim(), pixVal = document.getElementById("cfg-pix").value.trim(), pagVal = document.getElementById("cfg-pagbank").value.trim(), res = await Promise.all([ apiPost({ action: "updateConfig", key: "freteConfig", value: JSON.stringify(freteObj) }), apiPost({ action: "updateConfig", key: "pixChave", value: pixVal }), apiPost({ action: "updateConfig", key: "pagbankLink", value: pagVal }), apiPost({ action: "updateConfig", key: "logoUrl", value: logoVal }) ]); if (res.some(r => !r?.ok)) { toast("ERRO AO SALVAR FRETE/LOGO", true); return; } Object.assign(PUBLIC_DATA.config, { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal, logoUrl: logoVal }); recentCfgUntil = Date.now() + 18000; broadcastEcossistema(); toast("FRETE, PIX E LOGO SALVOS!"); }
+  async function salvarHorarios() { const novoMapa = {}; diasAbertosArr.forEach(idx => { novoMapa[idx] = { abertura: document.getElementById("ab-"+idx)?.value || "18:30", fechamento: document.getElementById("fe-"+idx)?.value || "23:00" }; }); const first = novoMapa[diasAbertosArr[0]] || { abertura: "18:30", fechamento: "23:00" }, textoHor = document.getElementById("cfg-texto-hor").value.trim().toUpperCase(); const r = await apiPost({ action: "updateConfigBatch", items: { textoHorario: textoHor, diasAbertos: diasAbertosArr.join(","), abertura: first.abertura, fechamento: first.fechamento, horariosPorDia: JSON.stringify(novoMapa) } }); if (!r?.ok) { toast("ERRO AO SALVAR HORÁRIOS", true); return; } Object.assign(PUBLIC_DATA.config, { textoHorario: textoHor, diasAbertos: diasAbertosArr.join(","), abertura: first.abertura, fechamento: first.fechamento, horariosPorDia: JSON.stringify(novoMapa) }); recentCfgUntil = Date.now() + 18000; broadcastEcossistema(); toast("HORÁRIOS SALVOS!"); }
+  async function salvarOperacaoGeral() { const freteObj = { modo: document.getElementById("fr-modo").value, f1Label: document.getElementById("fr-f1l").value.trim().toUpperCase(), f1Val: parseDec(document.getElementById("fr-f1v").value), f2Label: document.getElementById("fr-f2l").value.trim().toUpperCase(), f2Val: parseDec(document.getElementById("fr-f2v").value), f3Label: "Acima de 8 km (Consultar Uber Envios)", kmBase: 3, kmValor: 1.5 }, stLogo = IMG_SLOTS_STATE["logo"], logoVal = stLogo ? buildImgUrlDual(stLogo.cleanUrl, stLogo.site, stLogo.mob) : document.getElementById("url-logo").value.trim(), pixVal = document.getElementById("cfg-pix").value.trim(), pagVal = document.getElementById("cfg-pagbank").value.trim(); const r = await apiPost({ action: "updateConfigBatch", items: { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal, logoUrl: logoVal } }); if (!r?.ok) { toast("ERRO AO SALVAR FRETE/LOGO", true); return; } Object.assign(PUBLIC_DATA.config, { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal, logoUrl: logoVal }); recentCfgUntil = Date.now() + 18000; broadcastEcossistema(); toast("FRETE, PIX E LOGO SALVOS!"); }
 
-  /* [BLOCO 3.10] BOOTSTRAP INICIAL */
+  /* [BLOCO 3.9] BOOTSTRAP INICIAL */
   renderSoundButtons();
 </script>
 </body>
