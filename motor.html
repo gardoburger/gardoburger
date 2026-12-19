@@ -2,16 +2,23 @@
 <html lang="pt-BR">
 
 <!-- =========================================================================
-     MÓDULO 01: CABEÇALHO, ANALYTICS (GA4/GTM) & DESIGN SYSTEM (CSS)
+     MÓDULO 01: CABEÇALHO, PWA, ANALYTICS (GA4/GTM) & DESIGN SYSTEM (CSS)
      ========================================================================= -->
 <head>
-  <!-- [BLOCO 1.1] METADADOS & VIEWPORT -->
+  <!-- [BLOCO 1.1] METADADOS, VIEWPORT & PWA -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GARDO BURGER">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./icon-192.png">
   <title>MOTOR DE TRAÇÃO — GARDO BURGER</title>
 
   <!-- [BLOCO 1.2] GOOGLE ANALYTICS 4 (G-NNYPDQ2C7V) & GTM (GTM-NZ6L95PM) -->
-  <!-- [SUB-BLOCO 1.2.1] Carregamento corrigido para gtag/js -->
+  <!-- [SUB-BLOCO 1.2.1] Carregamento assíncrono do gtag/js -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNYPDQ2C7V"></script>
   <script>
     /* [SUB-BLOCO 1.2.2] Inicialização do dataLayer e gtag */
@@ -41,14 +48,15 @@
 
   <!-- [BLOCO 1.3] FONTES & PRECONNECT -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@600;700;800;900&family=Orbitron:wght@700;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-  <!-- [BLOCO 1.4] FOLHA DE ESTILOS (CSS) -->
+  <!-- [BLOCO 1.4] FOLHA DE ESTILOS (CSS — SIMETRIA DESKTOP & MOBILE) -->
   <style>
     /* [SUB-BLOCO 1.4.1] VARIÁVEIS DE COR, TIPOGRAFIA & RESET GLOBAL */
     :root {
-      --bg: #000000;
-      --surface: #121215;
+      --bg: #0a0a0c;
+      --surface: #111111;
       --surface-2: #1c1c21;
       --border: #2a2a32;
       --orange: #FF4F00;
@@ -61,9 +69,11 @@
       --text: #ffffff;
       --muted: #d4d4de;
       --font-title: 'Eurostile Extended', 'Eurostile', 'Michroma', sans-serif;
-      --font-f1: 'Roboto', sans-serif;
+      --font-f1: 'Orbitron', 'Roboto', sans-serif;
       --font-body: 'Roboto', sans-serif;
       --font-accent: 'Montserrat', 'Roboto', sans-serif;
+      --radius-md: 12px;
+      --radius-lg: 16px;
     }
 
     /* [MICRO-BLOCO 1.4.1.1] Contenção de viewport e reset */
@@ -72,18 +82,18 @@
       width: 100%; max-width: 100vw; height: 100%;
       overflow: hidden; overscroll-behavior: none;
       background: #000000; color: var(--text);
-      font-family: var(--font-body); font-size: 15.5px; line-height: 1.45;
+      font-family: var(--font-body); font-size: 15px; line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
-    img, svg, iframe { max-width: 100%; }
+    img, svg, iframe { max-width: 100%; display: block; }
     input, select, textarea, button, a { min-width: 0; max-width: 100%; }
 
-    /* [MICRO-BLOCO 1.4.1.2] Padrão global de botões, links e estados */
+    /* [MICRO-BLOCO 1.4.1.2] Padrão global simétrico de botões, links e estados */
     a, button {
       font-family: var(--font-body); font-weight: 900; text-decoration: none; cursor: pointer;
       min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
       text-align: center; white-space: normal; overflow-wrap: break-word; word-break: break-word;
-      line-height: 1.22; border-radius: 12px;
+      line-height: 1.22; border-radius: var(--radius-md);
       transition: transform 0.1s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, filter 0.14s ease;
       user-select: none; -webkit-tap-highlight-color: transparent;
     }
@@ -100,35 +110,41 @@
 
     /* [SUB-BLOCO 1.4.2] TOAST GLOBAL & SHELL CONGELADO */
     .live-bar {
-      position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 9999;
-      width: min(92%, 640px); padding: 12px 16px; border-radius: 12px;
-      font-size: 14px; text-transform: uppercase; text-align: center;
-      display: none; font-weight: 900; box-shadow: 0 12px 32px rgba(0,0,0,0.9);
+      position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 9999;
+      width: min(92%, 640px); padding: 12px 16px; border-radius: var(--radius-md);
+      font-size: 13.5px; text-transform: uppercase; text-align: center;
+      display: none; pointer-events: none; font-weight: 900; box-shadow: 0 12px 32px rgba(0,0,0,0.9);
     }
-    .live-bar.show { display: block; }
+    .live-bar.show { display: block; pointer-events: auto; }
     .live-bar.ok { background: #22c55e; color: #052e16; border: 2px solid #86efac; }
-    .live-bar.err { background: #ef4444; color: #fff; border: 2px solid #fca5a5; }
+    .live-bar.err { background: #ef4444; color: #ffffff; border: 2px solid #fca5a5; }
 
     #motor-shell {
       position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%;
       display: flex; flex-direction: column; overflow: hidden; background: #000000;
     }
-    /* [MICRO-BLOCO 1.4.2.1] Barra superior do ecossistema ajustada para 4 módulos */
+
+    /* [MICRO-BLOCO 1.4.2.1] Barra superior simétrica do ecossistema (4 módulos) */
     .frozen-eco-top {
       flex-shrink: 0; width: 100%; background: #000000;
-      border-bottom: 1.5px solid var(--border); padding: 7px 12px; z-index: 60;
+      border-bottom: 1.5px solid var(--border); padding: 8px 12px; z-index: 60;
     }
     .eco-nav {
       max-width: 1140px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+      align-items: stretch;
     }
     .eco-btn {
       background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
-      padding: 7px 6px; font-size: 11px; text-transform: uppercase; min-height: 36px; border-radius: 9px; gap: 4px;
+      padding: 7px 6px; font-size: 11px; text-transform: uppercase;
+      min-height: 38px; height: 100%; border-radius: 10px; gap: 4px;
     }
     .eco-btn:hover { color: #ffffff; border-color: var(--orange); }
-    .eco-btn.accent { color: #ffffff; border-color: rgba(255, 79, 0, 0.55); background: #140d0a; }
-    @media (max-width: 520px) { .eco-btn { font-size: 9.8px; padding: 6px 4px; } }
+    .eco-btn.accent { color: #ffffff; border-color: rgba(255, 79, 0, 0.75); background: #190d08; box-shadow: inset 0 0 12px rgba(255, 79, 0, 0.14); }
+    @media (max-width: 560px) {
+      .eco-nav { gap: 5px; }
+      .eco-btn { font-size: 9.8px; padding: 6px 4px; min-height: 36px; }
+    }
 
     .motor-scroll-body {
       flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden;
@@ -136,59 +152,68 @@
       scroll-behavior: smooth; padding: 0 12px 96px; background: #000000;
     }
     .wrap { max-width: 1140px; margin: 0 auto; width: 100%; }
-    .motor-header-area { padding: 14px 0 6px; text-align: center; }
+    .motor-header-area { padding: 16px 0 8px; text-align: center; }
 
     /* [SUB-BLOCO 1.4.3] SYNC PILL & ABAS STICKY DO MOTOR */
     .sync-pill {
-      display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px;
       background: #0c0c10; border: 1px solid var(--border); border-radius: 999px;
-      padding: 3px 10px; font-size: 10.5px; font-weight: 900; color: var(--muted); text-transform: uppercase;
+      padding: 4px 12px; font-size: 10.5px; font-weight: 900; color: var(--muted); text-transform: uppercase;
     }
     .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 7px var(--green); flex-shrink: 0; }
     .sync-pill.syncing .sync-dot { background: var(--gold); box-shadow: 0 0 7px var(--gold); }
     .sync-pill.err .sync-dot { background: var(--red); box-shadow: 0 0 7px var(--red); }
 
     .sticky-motor-nav {
-      position: sticky; top: 0; z-index: 55; background: #000000;
+      position: sticky; top: 0; z-index: 55; background: rgba(0, 0, 0, 0.96);
+      backdrop-filter: blur(8px);
       margin: 0 -12px 14px; padding: 8px 12px 10px;
       border-bottom: 2px solid var(--border); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.92);
     }
-    .motor-nav { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
-    @media (max-width: 820px) {
-      .motor-nav { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 7px !important; }
-      .motor-nav::-webkit-scrollbar { display: none; }
-      .m-tab { flex: 0 0 auto !important; width: auto !important; min-width: max-content !important; padding: 0 14px !important; height: 40px !important; min-height: 40px !important; white-space: nowrap !important; }
+    .motor-nav {
+      max-width: 1140px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%;
     }
-    .m-tab { background: var(--surface); color: var(--muted); border: 1.5px solid var(--border); padding: 10px; font-size: 12.5px; text-transform: uppercase; width: 100%; min-height: 40px; }
+    @media (max-width: 820px) {
+      .motor-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+      }
+      .m-tab { font-size: 11.5px; padding: 8px 6px; min-height: 40px; }
+    }
+    .m-tab {
+      background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
+      padding: 10px; font-size: 12.5px; text-transform: uppercase; width: 100%; min-height: 42px;
+    }
     .m-tab.active { background: var(--orange); color: #ffffff; border-color: var(--orange); box-shadow: 0 4px 16px rgba(255, 79, 0, 0.35); }
     .m-panel { display: none; }
-    .m-panel.active { display: block; }
+    .m-panel.active { display: block; animation: gardoFadeIn 0.18s ease; }
+    @keyframes gardoFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     /* [SUB-BLOCO 1.4.4] TÍTULOS, LOGIN, EXPORTAÇÃO & SEMÁFORO DE 20 DIAS */
-    .hero-title { font-family: var(--font-title); font-size: clamp(20px, 4.4vw, 34px); letter-spacing: 1.8px; text-transform: uppercase; text-align: center; line-height: 1.18; font-weight: 900; }
+    .hero-title { font-family: var(--font-title); font-size: clamp(20px, 4.2vw, 32px); letter-spacing: 1.6px; text-transform: uppercase; text-align: center; line-height: 1.18; font-weight: 900; }
     .hero-title span { color: var(--orange); }
-    .hero-sub { text-align: center; color: var(--muted); font-size: 14px; margin-top: 5px; font-weight: 500; }
-    .sec-title-outer { font-family: var(--font-title); font-size: clamp(15.5px, 2.9vw, 21px); letter-spacing: 1.2px; text-transform: uppercase; color: #ffffff; display: flex; align-items: center; justify-content: center; text-align: center; gap: 10px; margin: 24px 0 14px; font-weight: 900; }
-    .sec-title-outer::before, .sec-title-outer::after { content: ""; flex: 1; max-width: 36px; height: 2px; background: var(--orange); border-radius: 2px; }
+    .hero-sub { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 5px; font-weight: 500; }
+    .sec-title-outer { font-family: var(--font-title); font-size: clamp(14.5px, 2.6vw, 20px); letter-spacing: 1.2px; text-transform: uppercase; color: #ffffff; display: flex; align-items: center; justify-content: center; text-align: center; gap: 10px; margin: 20px 0 14px; font-weight: 900; }
+    .sec-title-outer::before, .sec-title-outer::after { content: ""; flex: 1; max-width: 42px; height: 2px; background: var(--orange); border-radius: 2px; }
 
-    .login-box { max-width: 440px; margin: 40px auto; background: var(--surface); border: 2px solid var(--orange); border-radius: 18px; padding: 26px 20px; display: flex; flex-direction: column; gap: 15px; text-align: center; }
+    .login-box { max-width: 440px; margin: 40px auto; background: var(--surface); border: 2px solid var(--orange); border-radius: 18px; padding: 26px 20px; display: flex; flex-direction: column; gap: 15px; text-align: center; box-shadow: 0 14px 36px rgba(255, 79, 0, 0.14); }
     .login-box p { color: var(--muted); font-size: 14px; font-weight: 400; }
     .pass-wrap { position: relative; width: 100%; display: flex; align-items: center; }
     .pass-wrap .input { padding-right: 46px; }
     .pass-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 36px; min-width: 36px; height: 34px; min-height: 34px; background: transparent; border: none; color: var(--muted); font-size: 17px; padding: 0; border-radius: 8px; }
     .pass-eye:hover { color: var(--orange); }
 
-    .xp-export-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; }
-    @media (max-width: 600px) { .xp-export-bar { grid-template-columns: 1fr; } }
-    .xp-exp-btn { background: #0a0a0e; color: #fff; border: 1.5px solid #2d2d38; padding: 9px 10px; border-radius: 10px; font-size: 11.5px; min-height: 40px; text-transform: uppercase; gap: 5px; }
+    .xp-export-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 560px) { .xp-export-bar { gap: 6px; } .xp-exp-btn { font-size: 10.5px; padding: 8px 6px; } }
+    .xp-exp-btn { background: #0a0a0e; color: #ffffff; border: 1.5px solid #2d2d38; padding: 10px; border-radius: 10px; font-size: 11.5px; min-height: 40px; text-transform: uppercase; gap: 5px; }
     .xp-exp-btn.pdf { border-color: rgba(239,68,68,0.65); color: #fca5a5; }
-    .xp-exp-btn.pdf:hover { background: #7f1d1d; color: #fff; }
+    .xp-exp-btn.pdf:hover { background: #7f1d1d; color: #ffffff; }
     .xp-exp-btn.xls { border-color: rgba(34,197,94,0.65); color: #86efac; }
-    .xp-exp-btn.xls:hover { background: #14532d; color: #fff; }
+    .xp-exp-btn.xls:hover { background: #14532d; color: #ffffff; }
     .xp-exp-btn.wpp { border-color: rgba(37,211,102,0.75); color: #4ade80; }
-    .xp-exp-btn.wpp:hover { background: #052e16; color: #fff; }
+    .xp-exp-btn.wpp:hover { background: #052e16; color: #ffffff; }
 
-    .semaforo-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; width: 100%; }
+    .semaforo-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; width: 100%; }
     .semaforo-box.st-red { border-color: var(--red); background: #170a0b; }
     .semaforo-box.st-yellow { border-color: var(--gold); background: #1a1408; }
     .semaforo-box.st-green { border-color: var(--green); background: #08170e; }
@@ -198,7 +223,7 @@
     .s-dot.on-red { background: var(--red); box-shadow: 0 0 12px var(--red); }
     .s-dot.on-yellow { background: var(--gold); box-shadow: 0 0 12px var(--gold); }
     .s-dot.on-green { background: var(--green); box-shadow: 0 0 12px var(--green); }
-    .semaforo-title { font-size: 15.5px; text-transform: uppercase; font-weight: 900; letter-spacing: 0.4px; }
+    .semaforo-title { font-size: 15px; text-transform: uppercase; font-weight: 900; letter-spacing: 0.4px; }
     .st-red .semaforo-title { color: #f87171; } .st-yellow .semaforo-title { color: #fbbf24; } .st-green .semaforo-title { color: #4ade80; }
     .semaforo-desc { font-size: 13.5px; color: var(--muted); margin-top: 3px; font-weight: 400; }
     .semaforo-date-pill { background: #08080a; border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px; text-align: center; min-width: 170px; flex-shrink: 0; }
@@ -207,32 +232,34 @@
     @media (max-width: 680px) { .semaforo-box { flex-direction: column; text-align: center; } .semaforo-left { flex-direction: column; flex: 1 1 100%; } .semaforo-lights { flex-direction: row; } .semaforo-date-pill { width: 100%; } }
 
     /* [SUB-BLOCO 1.4.5] CARDS, FORMULÁRIOS, CHIPS, RANKING & MODAL */
-    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 18px 15px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; width: 100%; }
+    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; width: 100%; }
     .card-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding-bottom: 11px; border-bottom: 1px solid var(--border); }
-    .card-head h3 { font-family: var(--font-body); font-size: 17px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
-    .badge-pill { font-family: var(--font-body); font-size: 11px; font-weight: 900; background: #08080a; border: 1px solid var(--orange); color: var(--orange); padding: 3px 12px; border-radius: 999px; text-transform: uppercase; }
+    .card-head h3 { font-family: var(--font-body); font-size: 16.5px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
+    .badge-pill { font-family: var(--font-body); font-size: 10.5px; font-weight: 900; background: #08080a; border: 1px solid var(--orange); color: var(--orange); padding: 3px 12px; border-radius: 999px; text-transform: uppercase; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; align-items: stretch; }
     @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
     .field { display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; }
-    .field label { font-size: 12px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-    .input, textarea, select { width: 100%; min-width: 0; max-width: 100%; background: #08080a; border: 1.5px solid var(--border); color: #ffffff; padding: 11px 13px; border-radius: 12px; font-family: var(--font-body); font-size: 15px; font-weight: 600; min-height: 44px; }
+    .field label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .crm-tag { font-size: 10px; color: var(--green); font-weight: 900; display: none; }
+    .crm-tag.show { display: inline; }
+    .input, textarea, select { width: 100%; min-width: 0; max-width: 100%; background: #08080a; border: 1.5px solid var(--border); color: #ffffff; padding: 11px 13px; border-radius: var(--radius-md); font-family: var(--font-body); font-size: 15px; font-weight: 600; min-height: 44px; }
     textarea { resize: vertical; min-height: 112px; line-height: 1.45; }
 
-    .btn-orange { background: var(--orange); color: #ffffff; border: 1.5px solid var(--orange); padding: 12px 16px; font-size: 13.5px; text-transform: uppercase; width: 100%; gap: 8px; }
+    .btn-orange { background: var(--orange); color: #ffffff; border: 1.5px solid var(--orange); padding: 12px 16px; font-size: 13px; text-transform: uppercase; width: 100%; gap: 8px; }
     .btn-sec { background: var(--surface-2); color: #ffffff; border: 1.5px solid var(--border); padding: 11px 14px; font-size: 13px; text-transform: uppercase; width: 100%; gap: 8px; }
     .btn-sec:hover { border-color: var(--orange); }
-    .btn-whats { background: #25D366; color: #052e16; border: 1.5px solid #25D366; padding: 13px 16px; font-size: 14px; text-transform: uppercase; width: 100%; gap: 8px; }
+    .btn-whats { background: #25D366; color: #052e16; border: 1.5px solid #25D366; padding: 12px 16px; font-size: 13.5px; text-transform: uppercase; width: 100%; gap: 8px; }
 
-    .period-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
-    @media (max-width: 720px) { .period-row { grid-template-columns: repeat(2, 1fr); } }
+    .period-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
+    @media (max-width: 720px) { .period-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .period-btn { background: #08080a; color: var(--muted); border: 1.5px solid var(--border); padding: 10px; font-size: 12px; text-transform: uppercase; width: 100%; }
     .period-btn.selected { color: #ffffff; border-color: var(--orange); background: #1a0f0a; box-shadow: 0 0 0 1px var(--orange-ring); }
 
     .combo-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; width: 100%; }
-    .combo-chip { background: #08080a; color: var(--muted); border: 1.5px solid var(--border); padding: 9px 13px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; gap: 7px; min-height: 42px; }
+    .combo-chip { background: #08080a; color: var(--muted); border: 1.5px solid var(--border); padding: 9px 13px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; gap: 7px; min-height: 42px; }
     .combo-chip.selected { color: #ffffff; border-color: var(--orange); background: #180d08; box-shadow: 0 0 0 1px var(--orange-ring); }
 
     .rank-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding-right: 2px; width: 100%; }
@@ -245,36 +272,37 @@
     .rank-tag.high { background: rgba(245, 166, 35, 0.18); color: #fbbf24; border: 1px solid var(--gold); }
     .rank-tag.med { background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid var(--green); }
 
-    .sel-card { background: #08080a; border: 1.5px solid var(--border); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; cursor: pointer; width: 100%; }
+    .sel-card { background: #08080a; border: 1.5px solid var(--border); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 7px; cursor: pointer; width: 100%; height: 100%; }
     .sel-card.selected { border-color: var(--orange); background: #160e0a; box-shadow: 0 0 0 2px var(--orange-ring); }
-    .sel-card h4 { font-size: 15px; text-transform: uppercase; color: var(--orange); font-weight: 900; }
-    .sel-card p { font-size: 13.5px; color: var(--muted); font-weight: 400; }
+    .sel-card h4 { font-size: 14.5px; text-transform: uppercase; color: var(--orange); font-weight: 900; }
+    .sel-card p { font-size: 13px; color: var(--muted); font-weight: 400; }
 
-    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
     @media (max-width: 680px) { .kpi-row { grid-template-columns: 1fr; } }
-    .kpi-box { background: #08080a; border: 1.5px solid var(--border); border-bottom: 3px solid var(--orange); border-radius: 14px; padding: 14px; text-align: center; }
+    .kpi-box { background: #08080a; border: 1.5px solid var(--border); border-bottom: 3px solid var(--orange); border-radius: 14px; padding: 14px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
     .kpi-val { font-family: var(--font-body); font-size: 24px; font-weight: 900; color: var(--orange); font-variant-numeric: tabular-nums; }
-    .kpi-lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; margin-top: 4px; font-weight: 700; }
+    .kpi-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; margin-top: 4px; font-weight: 700; }
 
-    .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9000; display: none; justify-content: center; align-items: center; padding: 14px 12px; overflow-y: auto; }
-    .modal-bg.open { display: flex; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9000; display: none; pointer-events: none; justify-content: center; align-items: center; padding: 14px 12px; overflow-y: auto; }
+    .modal-bg.open { display: flex; pointer-events: auto; }
     .modal-box { position: relative; width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; padding: 18px 15px; display: flex; flex-direction: column; gap: 11px; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
     .modal-x { position: absolute; top: 9px; right: 9px; z-index: 15; width: 34px; min-width: 34px; height: 34px; min-height: 34px; border-radius: 50%; padding: 0; background: rgba(12, 12, 14, 0.88); border: 1.5px solid var(--orange); color: #ffffff; font-size: 16px; }
     .comanda-pre { width: 100%; background: #050506; color: #f4f4f5; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; font-family: 'Roboto Mono', monospace, sans-serif; font-size: 12px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; max-height: 280px; overflow-y: auto; }
   </style>
 </head>
+
 <!-- =========================================================================
      MÓDULO 02: CORPO DO MOTOR DE TRAÇÃO (4 ENGRENAGENS & MODAL WHATSAPP)
      ========================================================================= -->
 <body>
   <!-- [BLOCO 2.1] TOAST GLOBAL & SHELL PRINCIPAL -->
-  <div id="live-bar" class="live-bar"></div>
+  <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
 
   <div id="motor-shell">
-    <!-- [SUB-BLOCO 2.1.1] Barra superior do ecossistema (4 módulos) -->
+    <!-- [SUB-BLOCO 2.1.1] Barra superior simétrica do ecossistema (4 módulos) -->
     <header class="frozen-eco-top">
       <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
-        <a class="eco-btn" href="./">← VOLTAR AO CARDÁPIO</a>
+        <a class="eco-btn" href="./">← CARDÁPIO</a>
         <a class="eco-btn" href="./suporte.html">🛠️ SUPORTE</a>
         <span class="eco-btn accent" aria-current="page">🚀 MOTOR</span>
         <a class="eco-btn" href="./paddock.html">🏆 PADDOCK</a>
@@ -289,7 +317,7 @@
           <h1 class="hero-title" style="font-size:22px;">MOTOR DE <span>TRAÇÃO</span></h1>
           <p>Painel exclusivo de crescimento, SEO dinâmico e recorrência da <strong>GARDO BURGER</strong> — acesso restrito ao <strong>Senhor Alan</strong>.</p>
           <div class="field" style="text-align:left;">
-            <label>Senha de Administrador</label>
+            <label for="pin-input">Senha de Administrador</label>
             <div class="pass-wrap">
               <input type="password" id="pin-input" class="input" autocomplete="current-password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') doLogin()">
               <button type="button" class="pass-eye" aria-label="Mostrar ou ocultar senha" onclick="togglePassEye('pin-input', this)">👁️</button>
@@ -316,9 +344,9 @@
           </div>
 
           <div class="xp-export-bar" aria-label="Exportar relatório do Motor de Tração">
-            <button type="button" class="xp-exp-btn pdf" onclick="exportarMotorPDF()">📕 EXPORTAR PDF</button>
-            <button type="button" class="xp-exp-btn xls" onclick="exportarMotorXLS()">📗 EXPORTAR XLS</button>
-            <button type="button" class="xp-exp-btn wpp" onclick="abrirModalExportWhats()">💬 ENVIAR WHATSAPP</button>
+            <button type="button" class="xp-exp-btn pdf" onclick="exportarMotorPDF()">📕 PDF</button>
+            <button type="button" class="xp-exp-btn xls" onclick="exportarMotorXLS()">📗 XLS</button>
+            <button type="button" class="xp-exp-btn wpp" onclick="abrirModalExportWhats()">💬 WHATSAPP</button>
           </div>
 
           <!-- [BLOCO 2.2] MÓDULO 1 — SEO & PALAVRAS-CHAVE -->
@@ -339,14 +367,14 @@
 
             <div class="card">
               <div class="card-head"><h3>🔍 1. PESQUISAR TENDÊNCIAS POR PERÍODO (GOIÂNIA / GO)</h3><span class="badge-pill">GOOGLE TRENDS LIVE</span></div>
-              <p style="color:var(--muted); font-size:14px; text-align:center;">Pesquise no Google Trends e envie até <strong>3 termos novos</strong> direto para a Caixa A. Sua base fixa no <code>/cardapio</code> nunca é apagada — o Motor atualiza apenas o complemento rotativo:</p>
+              <p style="color:var(--muted); font-size:13.5px; text-align:center;">Pesquise no Google Trends e envie até <strong>3 termos novos</strong> direto para a Caixa A. Sua base fixa em <code>gardoburger.com.br</code> nunca é apagada — o Motor atualiza apenas o complemento rotativo:</p>
               <div class="period-row" id="period-row">
                 <button type="button" class="period-btn selected" data-p="now 1-d" onclick="selectPeriod(this)">📅 HOJE (24H)</button>
                 <button type="button" class="period-btn" data-p="now 7-d" onclick="selectPeriod(this)">📆 SEMANA (7D)</button>
-                <button type="button" class="period-btn" data-p="today 1-m" onclick="selectPeriod(this)">🗓️ QUINZENA / MÊS</button>
+                <button type="button" class="period-btn" data-p="today 1-m" onclick="selectPeriod(this)">🗓️ MÊS (30D)</button>
                 <button type="button" class="period-btn" data-p="today 3-m" onclick="selectPeriod(this)">📊 TRIMESTRE (90D)</button>
               </div>
-              <div class="field"><label>Termos de Pesquisa (separe por vírgula — até 3 termos para enviar à Caixa A)</label><input type="text" id="trend-query" class="input" value="hamburguer artesanal, delivery hamburguer, hamburgueria"></div>
+              <div class="field"><label for="trend-query">Termos de Pesquisa (separe por vírgula — até 3 termos para enviar à Caixa A)</label><input type="text" id="trend-query" class="input" value="hamburguer artesanal, delivery hamburguer, hamburgueria"></div>
               <div class="grid-3">
                 <button type="button" class="btn-orange" onclick="openGoogleTrends()">📈 ABRIR GOOGLE TRENDS (GO)</button>
                 <button type="button" class="btn-sec" onclick="openGoogleLive()">🔎 VER BUSCAS GOIÂNIA</button>
@@ -357,12 +385,12 @@
             <div class="card">
               <div class="card-head"><h3>⚙️ 2. MATRIZ EDITÁVEL & GERADOR DE COMPLEMENTO SEO</h3><span class="badge-pill">BASE FIXA BLINDADA</span></div>
               <div class="grid-3">
-                <div class="field"><label>A) Produtos & Termos (Rotação 30%)</label><textarea id="seo-produtos"></textarea></div>
-                <div class="field"><label>B) Diferenciais GARDO (Fixo 70%)</label><textarea id="seo-diferenciais"></textarea></div>
-                <div class="field"><label>C) Bairros & Setores (Fixo 70%)</label><textarea id="seo-bairros"></textarea></div>
+                <div class="field"><label for="seo-produtos">A) Produtos & Termos (Rotação 30%)</label><textarea id="seo-produtos"></textarea></div>
+                <div class="field"><label for="seo-diferenciais">B) Diferenciais GARDO (Fixo 70%)</label><textarea id="seo-diferenciais"></textarea></div>
+                <div class="field"><label for="seo-bairros">C) Bairros & Setores (Fixo 70%)</label><textarea id="seo-bairros"></textarea></div>
               </div>
               <div class="grid-3" style="align-items:end;">
-                <div class="field"><label>Limite do Complemento</label><select id="seo-limit"><option value="18">18 combinações (Conservador)</option><option value="22" selected>22 combinações (Ideal Google)</option><option value="25">25 combinações (Máximo seguro)</option></select></div>
+                <div class="field"><label for="seo-limit">Limite do Complemento</label><select id="seo-limit"><option value="18">18 combinações (Conservador)</option><option value="22" selected>22 combinações (Ideal Google)</option><option value="25">25 combinações (Máximo seguro)</option></select></div>
                 <button type="button" id="btn-save-matriz" class="btn-sec" onclick="salvarMatrizABC()">💾 SALVAR MATRIZ (A, B e C)</button>
                 <button type="button" class="btn-orange" onclick="gerarCombinacoesSEO()">⚡ GERAR COMBINAÇÕES</button>
               </div>
@@ -372,7 +400,7 @@
                   <div class="kpi-box"><div class="kpi-val" id="kpi-ativas">0</div><div class="kpi-lbl">Selecionadas p/ Complemento</div></div>
                   <div class="kpi-box"><div class="kpi-val" style="color:var(--green);">BLINDADO</div><div class="kpi-lbl">Base Fixa Preservada</div></div>
                 </div>
-                <p style="font-size:14px; color:var(--muted); text-align:center;">Toque em qualquer combinação abaixo para ativar ou desativar:</p>
+                <p style="font-size:13.5px; color:var(--muted); text-align:center;">Toque em qualquer combinação abaixo para ativar ou desativar:</p>
                 <div class="combo-grid" id="combo-chips"></div>
                 <div class="grid-2" style="margin-top:6px;">
                   <button type="button" id="btn-sync-seo" class="btn-orange" onclick="sincronizarSEOSite()">🚀 SUBIR COMPLEMENTO PARA O SITE</button>
@@ -384,7 +412,7 @@
             <div class="card" style="border-left:5px solid var(--orange);">
               <div class="card-head">
                 <h3>🏆 3. COMPLEMENTO ATIVO NO SITE (RANKING POR PESO)</h3>
-                <p id="active-seo-meta" style="font-size:13.5px; color:var(--muted);">Carregando termos publicados no /cardapio...</p>
+                <p id="active-seo-meta" style="font-size:13px; color:var(--muted);">Carregando termos publicados em gardoburger.com.br...</p>
                 <button type="button" id="btn-refresh-rank" class="btn-sec" style="max-width:340px; margin-top:4px;" onclick="atualizarRankingAtivo()">🔄 ATUALIZAR RANKING ATIVO</button>
               </div>
               <div class="rank-list" id="active-rank-list"></div>
@@ -397,11 +425,14 @@
             <div class="card">
               <div class="card-head"><h3>⭐ DISPARO PÓS-ENTREGA (IMPULSIONA O MAPA DO GOOGLE)</h3><span class="badge-pill">SEO LOCAL GOIÂNIA</span></div>
               <div class="grid-2">
-                <div class="field"><label>Nome do Cliente</label><input type="text" id="g-cli-nome" class="input" placeholder="Ex: Carlos"></div>
-                <div class="field"><label>WhatsApp do Cliente (com DDD)</label><input type="tel" id="g-cli-tel" class="input" maxlength="15" placeholder="Ex: (62) 99999-8888" oninput="formatWhatsInputEl(this)" onpaste="setTimeout(()=>formatWhatsInputEl(this),0)"></div>
+                <div class="field">
+                  <label for="g-cli-tel">1. WhatsApp do Cliente (Busca CRM) <span id="g-crm-tag" class="crm-tag">✓ CLIENTE ENCONTRADO</span></label>
+                  <input type="tel" id="g-cli-tel" class="input" maxlength="22" placeholder="Ex: (62)993080815" oninput="handleWhatsField(this, 'g-cli-nome', 'g-crm-tag', false)" onblur="handleWhatsField(this, 'g-cli-nome', 'g-crm-tag', true)" onpaste="setTimeout(()=>handleWhatsField(this, 'g-cli-nome', 'g-crm-tag', true),0)">
+                </div>
+                <div class="field"><label for="g-cli-nome">2. Nome do Cliente</label><input type="text" id="g-cli-nome" class="input" placeholder="Ex: Carlos"></div>
               </div>
-              <div class="field"><label>Mensagem Editável (use {NOME} e {LINK})</label><textarea id="g-msg-tpl"></textarea></div>
-              <div class="field"><label>Link Oficial de Avaliações Google</label><input type="text" id="g-link-rev" class="input"></div>
+              <div class="field"><label for="g-msg-tpl">Mensagem Editável (use {NOME} e {LINK})</label><textarea id="g-msg-tpl"></textarea></div>
+              <div class="field"><label for="g-link-rev">Link Oficial de Avaliações Google</label><input type="text" id="g-link-rev" class="input"></div>
               <div class="grid-2">
                 <button type="button" class="btn-whats" onclick="dispararAvaliacao()">💬 ENVIAR PEDIDO DE AVALIAÇÃO NO WHATSAPP</button>
                 <button type="button" id="btn-save-m2" class="btn-sec" onclick="salvarMotorCompleto(this)">💾 SALVAR MODELO</button>
@@ -420,10 +451,13 @@
                 <div class="sel-card" tabindex="0" onclick="selectReat(2, this)"><h4>03 / CHUVA OU QUARTA-FEIRA</h4><p>Disparo estratégico para dias de movimento mais leve ou chuva em Goiânia.</p></div>
               </div>
               <div class="grid-2">
-                <div class="field"><label>Nome do Cliente</label><input type="text" id="r-cli-nome" class="input" placeholder="Ex: Mariana"></div>
-                <div class="field"><label>WhatsApp do Cliente (com DDD)</label><input type="tel" id="r-cli-tel" class="input" maxlength="15" placeholder="Ex: (62) 99999-8888" oninput="formatWhatsInputEl(this)" onpaste="setTimeout(()=>formatWhatsInputEl(this),0)"></div>
+                <div class="field">
+                  <label for="r-cli-tel">1. WhatsApp do Cliente (Busca CRM) <span id="r-crm-tag" class="crm-tag">✓ CLIENTE ENCONTRADO</span></label>
+                  <input type="tel" id="r-cli-tel" class="input" maxlength="22" placeholder="Ex: (62)993080815" oninput="handleWhatsField(this, 'r-cli-nome', 'r-crm-tag', false)" onblur="handleWhatsField(this, 'r-cli-nome', 'r-crm-tag', true)" onpaste="setTimeout(()=>handleWhatsField(this, 'r-cli-nome', 'r-crm-tag', true),0)">
+                </div>
+                <div class="field"><label for="r-cli-nome">2. Nome do Cliente</label><input type="text" id="r-cli-nome" class="input" placeholder="Ex: Mariana"></div>
               </div>
-              <div class="field"><label>Texto da Campanha Selecionada (Editável — use {NOME})</label><textarea id="r-msg-tpl" oninput="updateCurrentReatTpl()"></textarea></div>
+              <div class="field"><label for="r-msg-tpl">Texto da Campanha Selecionada (Editável — use {NOME})</label><textarea id="r-msg-tpl" oninput="updateCurrentReatTpl()"></textarea></div>
               <div class="grid-2">
                 <button type="button" class="btn-whats" onclick="dispararReativacao()">💬 DISPARAR REATIVAÇÃO NO WHATSAPP</button>
                 <button type="button" id="btn-save-m3" class="btn-sec" onclick="salvarMotorCompleto(this)">💾 SALVAR CAMPANHAS</button>
@@ -437,11 +471,14 @@
             <div class="card">
               <div class="card-head"><h3>🏁 GERADOR DE CONVITE PESSOAL DO CLIENTE</h3><span class="badge-pill">CRESCIMENTO ORGÂNICO</span></div>
               <div class="grid-2">
-                <div class="field"><label>Nome do Cliente Indicador</label><input type="text" id="v-cli-nome" class="input" placeholder="Ex: Lucas" oninput="atualizarPreviewViral()"></div>
-                <div class="field"><label>WhatsApp do Cliente (com DDD)</label><input type="tel" id="v-cli-tel" class="input" maxlength="15" placeholder="Ex: (62) 99999-8888" oninput="formatWhatsInputEl(this)" onpaste="setTimeout(()=>formatWhatsInputEl(this),0)"></div>
+                <div class="field">
+                  <label for="v-cli-tel">1. WhatsApp do Cliente (Busca CRM) <span id="v-crm-tag" class="crm-tag">✓ CLIENTE ENCONTRADO</span></label>
+                  <input type="tel" id="v-cli-tel" class="input" maxlength="22" placeholder="Ex: (62)993080815" oninput="handleWhatsField(this, 'v-cli-nome', 'v-crm-tag', false, true)" onblur="handleWhatsField(this, 'v-cli-nome', 'v-crm-tag', true, true)" onpaste="setTimeout(()=>handleWhatsField(this, 'v-cli-nome', 'v-crm-tag', true, true),0)">
+                </div>
+                <div class="field"><label for="v-cli-nome">2. Nome do Cliente Indicador</label><input type="text" id="v-cli-nome" class="input" placeholder="Ex: Lucas" oninput="atualizarPreviewViral()"></div>
               </div>
-              <div class="field"><label>Mensagem do Convite (Editável — use {NOME} e {CODIGO})</label><textarea id="v-msg-tpl" oninput="atualizarPreviewViral()"></textarea></div>
-              <div class="kpi-box" style="border-color:var(--orange);"><div style="font-size:12px; color:var(--orange); text-transform:uppercase; font-weight:900;">CÓDIGO GERADO AUTOMATICAMENTE:</div><div id="v-code-preview" style="font-family:var(--font-f1); font-size:22px; color:#fff; margin-top:4px;">GARDO-VIP</div></div>
+              <div class="field"><label for="v-msg-tpl">Mensagem do Convite (Editável — use {NOME} e {CODIGO})</label><textarea id="v-msg-tpl" oninput="atualizarPreviewViral()"></textarea></div>
+              <div class="kpi-box" style="border-color:var(--orange);"><div style="font-size:12px; color:var(--orange); text-transform:uppercase; font-weight:900;">CÓDIGO GERADO AUTOMATICAMENTE:</div><div id="v-code-preview" style="font-family:var(--font-f1); font-size:22px; color:#ffffff; margin-top:4px;">GARDO-VIP</div></div>
               <div class="grid-2">
                 <button type="button" class="btn-whats" onclick="dispararViral()">💬 ENVIAR CÓDIGO DE INDICAÇÃO NO WHATSAPP</button>
                 <button type="button" id="btn-save-m4" class="btn-sec" onclick="salvarMotorCompleto(this)">💾 SALVAR MODELO VIRAL</button>
@@ -458,7 +495,7 @@
     <div class="modal-box">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExportWhats()">✕</button>
       <div class="card-head"><h3>💬 ENVIAR RELATÓRIO NO WHATSAPP</h3><span class="badge-pill" id="exp-wpp-lbl">MOTOR DE TRAÇÃO</span></div>
-      <div class="field"><label>Número de Destino (Aceita +55 62...)</label><input type="tel" id="exp-wpp-num" class="input" maxlength="15" value="(62) 98285-1065" oninput="formatWhatsInputEl(this)" onpaste="setTimeout(()=>formatWhatsInputEl(this),0)"></div>
+      <div class="field"><label for="exp-wpp-num">Número de Destino (Aceita +55 62...)</label><input type="tel" id="exp-wpp-num" class="input" maxlength="22" value="(62)982851065" oninput="formatWhatsInputEl(this, false)" onblur="formatWhatsInputEl(this, true)" onpaste="setTimeout(()=>formatWhatsInputEl(this, true),0)"></div>
       <div class="comanda-pre" id="exp-wpp-preview"></div>
       <div class="grid-2">
         <button type="button" class="btn-sec" onclick="copiarTextoExportWhats()">📋 COPIAR TEXTO</button>
@@ -467,13 +504,15 @@
       <button type="button" class="btn-sec" onclick="fecharModalExportWhats()">FECHAR</button>
     </div>
   </div>
+
 <!-- =========================================================================
-     MÓDULO 03: SCRIPT PRINCIPAL (AUTH, SYNC, SEMÁFORO 20D, SEO & EXPORTADOR)
+     MÓDULO 03: SCRIPT PRINCIPAL (AUTH, SYNC, CRM, SEMÁFORO 20D, SEO & EXPORT)
      ========================================================================= -->
 <script>
   /* [BLOCO 3.1] CONSTANTES, TRAVA DE 20 DIAS & ESTADO GLOBAL */
-  /* [SUB-BLOCO 3.1.1] Endpoints, chaves de cache & janela de consolidação */
+  /* [SUB-BLOCO 3.1.1] Endpoints, chaves de cache & canal único de sincronização */
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
+  const SITE_URL = "https://gardoburger.com.br/";
   const WHATSAPP_NUM = "5562982851065";
   const CACHE_KEY = "gardo_sheet_cache_v1";
   const SYNC_PULSE_KEY = "gardo_sync_ts";
@@ -485,6 +524,9 @@
   let ADMIN_PIN = "", toastTimer = null, selectedPeriod = "now 1-d", activeReatIdx = 0;
   let generatedCombos = [], activeSiteKeywords = [], activeSeoUpdatedAt = DEFAULT_LOCK_START;
   let seoCicloLiberado = false, seoProximaDataStr = "", lastExportWhatsText = "";
+  let isLoadingMotor = false, clientesMap = new Map();
+  let syncChannel = null;
+  try { syncChannel = new BroadcastChannel("gardo_sync"); } catch (e) {}
 
   let MOTOR_DATA = {
     produtos: "hamburguer artesanal\ndelivery hamburguer aberto agora\nmelhor hamburgueria\nbatata frita cheddar e bacon\nx-suzuka\nx-daytona\npedir lanche artesanal",
@@ -494,35 +536,137 @@
     googleLink: "https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews",
     googleTpl: "Fala, {NOME}! 🏁 Aqui é da GARDO BURGER.\n\nO que achou do seu burger hoje? Sua avaliação 5 estrelas no Google ajuda demais nossa cozinha artesanal a crescer aqui na região!\n\nLeva 10 segundos: {LINK}\n\nValeu pela moral! 🍔🔥",
     reatTpls: [
-      "Fala, {NOME}! 🏁 Faz uns dias que você não passa pelo nosso GRID da GARDO BURGER!\n\nHoje a chapa já está quente a partir das 18h30 com o Molho Supremo fresquinho. Bora pedir seu favorito?\n\n🍔 Cardápio: https://gardoburger.github.io/gardoburger/",
-      "Atenção no Paddock, {NOME}! ⚠️🏁\n\nSeus pontos no Paddock Gardo estão chegando perto do vencimento. Aproveite para fazer seu pedido hoje e manter sua pontuação ativa!\n\n🍔 Cardápio: https://gardoburger.github.io/gardoburger/",
-      "Fala, {NOME}! 🌧️🍔 Tempo perfeito para não sair de casa e receber um GARDO BURGER quentinho e suculento na porta!\n\nEntrega expressa saindo agora do Setor Urias Magalhães:\nhttps://gardoburger.github.io/gardoburger/"
+      "Fala, {NOME}! 🏁 Faz uns dias que você não passa pelo nosso GRID da GARDO BURGER!\n\nHoje a chapa já está quente a partir das 18h30 com o Molho Supremo fresquinho. Bora pedir seu favorito?\n\n🍔 Cardápio: https://gardoburger.com.br/",
+      "Atenção no Paddock, {NOME}! ⚠️🏁\n\nSeus pontos no Paddock Gardo estão chegando perto do vencimento. Aproveite para fazer seu pedido hoje e manter sua pontuação ativa!\n\n🍔 Cardápio: https://gardoburger.com.br/",
+      "Fala, {NOME}! 🌧️🍔 Tempo perfeito para não sair de casa e receber um GARDO BURGER quentinho e suculento na porta!\n\nEntrega expressa saindo agora do Setor Urias Magalhães:\nhttps://gardoburger.com.br/"
     ],
-    viralTpl: "Fala, {NOME}! 🏁 Quer ganhar pontos extras no Paddock Gardo?\n\nIndique a GARDO BURGER para seus amigos com o seu código pessoal *{CODIGO}*.\n\nÉ só eles informarem seu código no pedido pelo nosso cardápio: https://gardoburger.github.io/gardoburger/ 🍔🔥"
+    viralTpl: "Fala, {NOME}! 🏁 Quer ganhar pontos extras no Paddock Gardo?\n\nIndique a GARDO BURGER para seus amigos com o seu código pessoal *{CODIGO}*.\n\nÉ só eles informarem seu código no pedido pelo nosso cardápio: https://gardoburger.com.br/ 🍔🔥"
   };
 
-  /* [BLOCO 3.2] HELPERS, FORMATAÇÃO, SYNC & TOAST */
+  /* [SUB-BLOCO 3.1.3] Registro leve do Service Worker (PWA) */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  /* [BLOCO 3.2] HELPERS, SANITIZADOR WHATSAPP (62)993080815, CRM & SYNC */
   const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const escXml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
   const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   function isoTodaySp() { return new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); }
 
-  function togglePassEye(inputId, btn) { const inp = document.getElementById(inputId); if (!inp) return; const isPass = inp.type === "password"; inp.type = isPass ? "text" : "password"; if (btn) btn.textContent = isPass ? "🙈" : "👁️"; }
-  function cleanWhatsDigits(raw) { let d = String(raw || "").replace(/\D/g, ""); if (d.startsWith("55") && d.length >= 12) d = d.slice(2); return d.slice(0, 11); }
-  function formatWhatsInputEl(el) { if (!el) return; let digits = cleanWhatsDigits(el.value), f = digits; if (digits.length > 2) { const ddd = digits.slice(0, 2), rest = digits.slice(2); if (rest.length > 5) { const s = rest.length === 9 ? 5 : 4; f = `(${ddd}) ${rest.slice(0, s)}-${rest.slice(s)}`; } else f = `(${ddd}) ${rest}`; } el.value = f; }
+  function togglePassEye(inputId, btn) {
+    const inp = document.getElementById(inputId); if (!inp) return;
+    const isPass = inp.type === "password";
+    inp.type = isPass ? "text" : "password";
+    if (btn) btn.textContent = isPass ? "🙈" : "👁️";
+  }
+
+  /* [SUB-BLOCO 3.2.1] Sanitizador oficial GARDO: remove +55, corrige 9º dígito e formata (62)993080815 */
+  function cleanWhatsDigits(raw, autoFixNine) {
+    let d = String(raw || "").replace(/\D/g, "");
+    if (d.startsWith("55") && d.length >= 12) d = d.slice(2);
+    if (autoFixNine && d.length === 10 && /^[6-9]/.test(d.charAt(2))) {
+      d = d.slice(0, 2) + "9" + d.slice(2);
+    }
+    return d.slice(0, 11);
+  }
+  function formatWhatsGardo(raw, autoFixNine) {
+    const d = cleanWhatsDigits(raw, autoFixNine);
+    if (d.length > 2) return `(${d.slice(0, 2)})${d.slice(2)}`;
+    return d;
+  }
+  function formatWhatsInputEl(el, autoFixNine) {
+    if (!el) return "";
+    const formatted = formatWhatsGardo(el.value, !!autoFixNine);
+    el.value = formatted;
+    return cleanWhatsDigits(formatted, !!autoFixNine);
+  }
+
+  /* [SUB-BLOCO 3.2.2] Auto-preenchimento pelo banco CRM (CLIENTES) */
+  function indexarClientesCRM(lista) {
+    if (!Array.isArray(lista)) return;
+    lista.forEach(c => {
+      const key = cleanWhatsDigits(c.whatsapp || c.telefone || c.tel || c.chave || "", true);
+      if (key.length >= 10) clientesMap.set(key, c);
+    });
+  }
+  function handleWhatsField(el, nomeInputId, tagId, autoFixNine, updateViral) {
+    const digits = formatWhatsInputEl(el, autoFixNine);
+    const tag = document.getElementById(tagId);
+    const key = cleanWhatsDigits(digits, true);
+    const cli = key.length >= 10 ? clientesMap.get(key) : null;
+    if (cli && cli.nome) {
+      const nomeEl = document.getElementById(nomeInputId);
+      if (nomeEl && !nomeEl.value.trim()) nomeEl.value = cli.nome;
+      if (tag) tag.classList.add("show");
+      if (updateViral) atualizarPreviewViral();
+    } else if (tag) {
+      tag.classList.remove("show");
+    }
+  }
+
   function setSyncStatus(mode, label) {
     const pill = document.getElementById("sync-pill"), lbl = document.getElementById("sync-label");
     if (!pill || !lbl) return;
     pill.className = "sync-pill" + (mode === "syncing" ? " syncing" : (mode === "err" ? " err" : ""));
     if (label) { lbl.textContent = label; return; }
-    if (mode === "ok") { const n = new Date(); lbl.textContent = `SYNC AO VIVO • ${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`; }
-    else lbl.textContent = mode === "syncing" ? "SINCRONIZANDO..." : "FALHA DE SYNC";
+    if (mode === "ok") {
+      const n = new Date();
+      lbl.textContent = `SYNC AO VIVO • ${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`;
+    } else {
+      lbl.textContent = mode === "syncing" ? "SINCRONIZANDO..." : "FALHA DE SYNC";
+    }
   }
-  function broadcastEcossistema() { const ts = String(Date.now()); try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {} try { new BroadcastChannel("gardo_sync").postMessage({ ts, source: "motor" }); } catch (e) {} }
-  function toast(msg, isErr) { const bar = document.getElementById("live-bar"); bar.textContent = (isErr ? "❌ " : "✅ ") + msg; bar.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => bar.classList.remove("show"), 3200); }
-  document.addEventListener("click", ev => { const el = ev.target?.closest?.("button, a"); if (el && !el.disabled) { el.classList.add("btn-tap"); setTimeout(() => el.classList.remove("btn-tap"), 180); } }, true);
+  function broadcastEcossistema() {
+    const ts = String(Date.now());
+    try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {}
+    try { if (syncChannel) syncChannel.postMessage({ ts, source: "motor" }); } catch (e) {}
+  }
+  function toast(msg, isErr) {
+    const bar = document.getElementById("live-bar");
+    bar.textContent = (isErr ? "❌ " : "✅ ") + msg;
+    bar.className = "live-bar show " + (isErr ? "err" : "ok");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => bar.classList.remove("show"), 3200);
+  }
+  document.addEventListener("click", ev => {
+    const el = ev.target?.closest?.("button, a");
+    if (el && !el.disabled) { el.classList.add("btn-tap"); setTimeout(() => el.classList.remove("btn-tap"), 180); }
+  }, true);
 
-  /* [BLOCO 3.3] AUTENTICAÇÃO, CARREGAMENTO & NAVEGAÇÃO ENTRE ABAS */
+  /* [BLOCO 3.3] AUTENTICAÇÃO, CARREGAMENTO INSTANTÂNEO & NAVEGAÇÃO */
+  function aplicarDadosRecebidos(data) {
+    if (!data?.ok) return;
+    if (data.clientes) indexarClientesCRM(data.clientes);
+    if (data.config) {
+      if (data.config.gardoMotorTracao) {
+        try {
+          const parsed = JSON.parse(data.config.gardoMotorTracao);
+          MOTOR_DATA = Object.assign(MOTOR_DATA, parsed);
+          /* Migra automaticamente URLs antigas do GitHub Pages para o domínio oficial */
+          if (Array.isArray(MOTOR_DATA.reatTpls)) {
+            MOTOR_DATA.reatTpls = MOTOR_DATA.reatTpls.map(t => String(t || "").replace(/https:\/\/gardoburger\.github\.io\/gardoburger\/?/gi, SITE_URL));
+          }
+          if (MOTOR_DATA.viralTpl) {
+            MOTOR_DATA.viralTpl = String(MOTOR_DATA.viralTpl).replace(/https:\/\/gardoburger\.github\.io\/gardoburger\/?/gi, SITE_URL);
+          }
+        } catch (e) {}
+      }
+      if (data.config.gardoSeoDinamico) {
+        try {
+          const seo = JSON.parse(data.config.gardoSeoDinamico);
+          activeSiteKeywords = String(seo.keywords || "").split(",").map(s => s.trim()).filter(Boolean);
+          activeSeoUpdatedAt = seo.updatedAt || DEFAULT_LOCK_START;
+        } catch (e) {}
+      }
+    }
+    preencherCampos();
+    renderRankingAtivo();
+    atualizarSemaforoSEO();
+  }
+
   async function doLogin() {
     const pin = document.getElementById("pin-input").value.trim(), btn = document.getElementById("btn-login");
     if (!pin) { toast("DIGITE A SENHA DE ADMINISTRADOR", true); return; }
@@ -531,38 +675,63 @@
       const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "login", pin }) });
       const r = await res.json();
       if (!r.ok) { btn.disabled = false; btn.classList.remove("btn-busy"); btn.textContent = "🔓 ACIONAR MOTOR DE TRAÇÃO"; toast(r.error || "SENHA INCORRETA", true); return; }
-      ADMIN_PIN = pin; gardoPageView("/motor-de-tracao", "GARDO BURGER — Motor de Tração"); gardoTrack("motor_login_success", { role: "Senhor Alan" });
+      ADMIN_PIN = pin;
+      gardoPageView("/motor-de-tracao", "GARDO BURGER — Motor de Tração");
+      gardoTrack("motor_login_success", { role: "Senhor Alan" });
+      /* Hidratação instantânea via cache local antes da rede */
+      try { const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); if (cached) aplicarDadosRecebidos(cached); } catch (e) {}
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("motor-app").style.display = "block";
       await carregarDadosSalvos();
-      document.getElementById("login-screen").style.display = "none"; document.getElementById("motor-app").style.display = "block";
-      setSyncStatus("ok"); toast("MOTOR DE TRAÇÃO ACIONADO, SENHOR ALAN!");
-    } catch (e) { btn.disabled = false; btn.classList.remove("btn-busy"); btn.textContent = "🔓 ACIONAR MOTOR DE TRAÇÃO"; toast("ERRO DE CONEXÃO", true); }
+      toast("MOTOR DE TRAÇÃO ACIONADO, SENHOR ALAN!");
+    } catch (e) {
+      btn.disabled = false; btn.classList.remove("btn-busy"); btn.textContent = "🔓 ACIONAR MOTOR DE TRAÇÃO";
+      toast("ERRO DE CONEXÃO", true);
+    }
   }
+
   async function carregarDadosSalvos() {
+    if (isLoadingMotor) return;
+    isLoadingMotor = true;
     setSyncStatus("syncing");
     try {
-      const res = await fetch(API_URL + "?t=" + Date.now(), { redirect: "follow", cache: "no-store" }), data = await res.json();
-      if (data?.ok && data.config) {
+      const res = await fetch(API_URL + "?t=" + Date.now(), { redirect: "follow", cache: "no-store" });
+      const data = await res.json();
+      if (data?.ok) {
         try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
-        if (data.config.gardoMotorTracao) MOTOR_DATA = Object.assign(MOTOR_DATA, JSON.parse(data.config.gardoMotorTracao));
-        if (data.config.gardoSeoDinamico) { const seo = JSON.parse(data.config.gardoSeoDinamico); activeSiteKeywords = String(seo.keywords || "").split(",").map(s => s.trim()).filter(Boolean); activeSeoUpdatedAt = seo.updatedAt || DEFAULT_LOCK_START; }
+        aplicarDadosRecebidos(data);
       }
       setSyncStatus("ok");
-    } catch (e) { setSyncStatus("err"); }
-    preencherCampos(); renderRankingAtivo(); atualizarSemaforoSEO();
+    } catch (e) {
+      setSyncStatus("err");
+    } finally {
+      isLoadingMotor = false;
+    }
   }
-  try { const bc = new BroadcastChannel("gardo_sync"); bc.onmessage = ev => { if (ADMIN_PIN && (!ev.data || ev.data.source !== "motor")) carregarDadosSalvos(); }; } catch (e) {}
+
+  if (syncChannel) {
+    syncChannel.onmessage = ev => { if (ADMIN_PIN && (!ev.data || ev.data.source !== "motor")) carregarDadosSalvos(); };
+  }
   window.addEventListener("storage", ev => { if (ADMIN_PIN && ev.key === SYNC_PULSE_KEY) carregarDadosSalvos(); });
   window.addEventListener("focus", () => { if (ADMIN_PIN) carregarDadosSalvos(); });
+
   function preencherCampos() {
-    document.getElementById("seo-produtos").value = MOTOR_DATA.produtos; document.getElementById("seo-diferenciais").value = MOTOR_DATA.diferenciais; document.getElementById("seo-bairros").value = MOTOR_DATA.bairros;
-    document.getElementById("g-link-rev").value = MOTOR_DATA.googleLink; document.getElementById("g-msg-tpl").value = MOTOR_DATA.googleTpl;
-    document.getElementById("r-msg-tpl").value = MOTOR_DATA.reatTpls[activeReatIdx] || ""; document.getElementById("v-msg-tpl").value = MOTOR_DATA.viralTpl;
+    document.getElementById("seo-produtos").value = MOTOR_DATA.produtos;
+    document.getElementById("seo-diferenciais").value = MOTOR_DATA.diferenciais;
+    document.getElementById("seo-bairros").value = MOTOR_DATA.bairros;
+    document.getElementById("g-link-rev").value = MOTOR_DATA.googleLink;
+    document.getElementById("g-msg-tpl").value = MOTOR_DATA.googleTpl;
+    document.getElementById("r-msg-tpl").value = MOTOR_DATA.reatTpls[activeReatIdx] || "";
+    document.getElementById("v-msg-tpl").value = MOTOR_DATA.viralTpl;
     if (MOTOR_DATA.combosAtivos?.length) { generatedCombos = MOTOR_DATA.combosAtivos.map(t => ({ text: t, active: true })); renderCombosUI(); }
     atualizarPreviewViral();
   }
+
   function openTab(id, btn) {
-    document.querySelectorAll(".m-panel").forEach(p => p.classList.remove("active")); document.querySelectorAll(".m-tab").forEach(b => b.classList.remove("active"));
-    document.getElementById("tab-" + id).classList.add("active"); btn?.classList.add("active");
+    document.querySelectorAll(".m-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".m-tab").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-" + id).classList.add("active");
+    btn?.classList.add("active");
     const sb = document.getElementById("motor-scroll-body"), hdrH = document.querySelector(".motor-header-area")?.offsetHeight || 0;
     if (sb && sb.scrollTop > hdrH) sb.scrollTop = hdrH;
     gardoTrack("motor_tab_view", { tab: id });
@@ -633,7 +802,7 @@
   }
   function renderRankingAtivo() {
     const listEl = document.getElementById("active-rank-list"), metaEl = document.getElementById("active-seo-meta");
-    if (!activeSiteKeywords.length) { metaEl.textContent = "Base Fixa ativa no /cardapio • Primeiro complemento rotativo liberado em 03/01/2027."; listEl.innerHTML = `<div class="rank-row"><span class="rank-kw" style="color:var(--muted);">Base Fixa principal consolidando no Google (24 setores + catálogo).</span></div>`; return; }
+    if (!activeSiteKeywords.length) { metaEl.textContent = "Base Fixa ativa em gardoburger.com.br • Primeiro complemento rotativo liberado em 03/01/2027."; listEl.innerHTML = `<div class="rank-row"><span class="rank-kw" style="color:var(--muted);">Base Fixa principal consolidando no Google (24 setores + catálogo).</span></div>`; return; }
     metaEl.textContent = `${activeSiteKeywords.length} termos no complemento ativo • Última sincronização: ${activeSeoUpdatedAt ? new Date(activeSeoUpdatedAt).toLocaleString("pt-BR") : "Agora"}`;
     const ranked = activeSiteKeywords.map(kw => ({ kw, score: calcularPesoSEO(kw) })).sort((a, b) => b.score - a.score);
     listEl.innerHTML = ranked.map((it, idx) => { const cls = it.score >= 85 ? "max" : (it.score >= 70 ? "high" : "med"), lbl = it.score >= 85 ? `PESO MÁXIMO (${it.score})` : (it.score >= 70 ? `ALTO (${it.score})` : `MÉDIO (${it.score})`); return `<div class="rank-row"><div class="rank-left"><span class="rank-pos">#${idx+1}</span><span class="rank-kw">${esc(it.kw)}</span></div><span class="rank-tag ${cls}">${lbl}</span></div>`; }).join("");
@@ -641,7 +810,7 @@
   async function atualizarRankingAtivo() { const btn = document.getElementById("btn-refresh-rank"); btn.disabled = true; btn.classList.add("btn-busy"); btn.textContent = "⏳ LENDO SITE..."; await carregarDadosSalvos(); btn.classList.remove("btn-busy"); btn.classList.add("btn-ok"); btn.textContent = "✅ ATUALIZADO!"; toast("RANKING E SEMÁFORO ATUALIZADOS!"); setTimeout(() => { btn.classList.remove("btn-ok"); btn.textContent = "🔄 ATUALIZAR RANKING ATIVO"; btn.disabled = false; }, 1200); }
 
   /* [BLOCO 3.5] DISPAROS WHATSAPP (5★, REATIVAÇÃO, VIRAL) & PERSISTÊNCIA */
-  function cleanPhone(raw) { const d = cleanWhatsDigits(raw); return d ? (d.startsWith("55") ? d : "55" + d) : ""; }
+  function cleanPhone(raw) { const d = cleanWhatsDigits(raw, true); return d.length >= 10 ? "55" + d : ""; }
   function dispararAvaliacao() { const nome = document.getElementById("g-cli-nome").value.trim() || "piloto", tel = cleanPhone(document.getElementById("g-cli-tel").value); if (!tel) { toast("INFORME O WHATSAPP DO CLIENTE", true); return; } gardoTrack("whatsapp_campaign_send", { type: "google_review_5star" }); window.open(`https://wa.me/${tel}?text=${encodeURIComponent(document.getElementById("g-msg-tpl").value.replace(/\{NOME\}/g, nome).replace(/\{LINK\}/g, document.getElementById("g-link-rev").value.trim()))}`, "_blank", "noopener"); }
   function selectReat(idx, card) { activeReatIdx = idx; document.querySelectorAll("#tab-reativar .sel-card").forEach(c => c.classList.remove("selected")); card.classList.add("selected"); document.getElementById("r-msg-tpl").value = MOTOR_DATA.reatTpls[idx] || ""; }
   function updateCurrentReatTpl() { MOTOR_DATA.reatTpls[activeReatIdx] = document.getElementById("r-msg-tpl").value; }
@@ -678,12 +847,52 @@
       return lines.join("\n");
     }
   };
-  function exportarMotorPDF() { const ranked = activeSiteKeywords.map(kw => ({ kw, score: calcularPesoSEO(kw) })).sort((a,b) => b.score - a.score); GARDO_EXPORTER.openPDF({ title: "Motor de Tração — SEO & Campanhas", periodLabel: seoCicloLiberado ? "CICLO LIBERADO" : `TRAVADO ATÉ ${seoProximaDataStr}`, kpis: [{ label: "Combinações Geradas", value: String(generatedCombos.length), sub: "Matriz A/B/C" }, { label: "Termos Ativos no Site", value: String(activeSiteKeywords.length), sub: "Complemento SEO" }, { label: "Campanhas Prontas", value: "3 + 1", sub: "5★, Reativação e Viral" }], sections: [{ title: "Ranking de Palavras-Chave Ativas", headers: ["#", "Palavra-Chave", "Peso"], rows: ranked.map((r,i)=>[String(i+1),r.kw,String(r.score)]) }, { title: "Caixa A — Produtos / Termos", headers: ["Termo"], rows: document.getElementById("seo-produtos").value.split("\n").filter(Boolean).map(t=>[t.trim()]) }, { title: "Caixa C — Bairros / Setores", headers: ["Setor"], rows: document.getElementById("seo-bairros").value.split("\n").filter(Boolean).map(t=>[t.trim()]) }] }); }
-  function exportarMotorXLS() { const ranked = activeSiteKeywords.map(kw => ({ kw, score: calcularPesoSEO(kw) })).sort((a,b) => b.score - a.score); GARDO_EXPORTER.downloadXLS(GARDO_EXPORTER.fileSlug("gardo-motor-seo"), [{ name: "Ranking SEO", headers: ["Pos", "Palavra-Chave", "Peso"], rows: ranked.map((r,i)=>[String(i+1),r.kw,String(r.score)]) }, { name: "Matriz ABC", headers: ["Caixa A (Produtos)", "Caixa B (Diferenciais)", "Caixa C (Bairros)"], rows: document.getElementById("seo-produtos").value.split("\n").filter(Boolean).map((p,i)=>[p.trim(),(document.getElementById("seo-diferenciais").value.split("\n")[i]||"").trim(),(document.getElementById("seo-bairros").value.split("\n")[i]||"").trim()]) }]); }
-  function abrirModalExportWhats() { const ranked = activeSiteKeywords.map(kw => ({ kw, score: calcularPesoSEO(kw) })).sort((a,b) => b.score - a.score); lastExportWhatsText = GARDO_EXPORTER.buildWhatsText({ title: "Motor de Tração SEO", periodLabel: seoCicloLiberado ? "LIBERADO" : `TRAVADO ATÉ ${seoProximaDataStr}`, kpis: [{ label: "Termos Ativos", value: String(activeSiteKeywords.length) }, { label: "Geradas na Sessão", value: String(generatedCombos.length) }], blocks: [{ title: "🏆 TOP 5 KEYWORDS", items: ranked.slice(0,5).map((r,i)=>`${i+1}º ${r.kw} (${r.score})`) }] }); document.getElementById("exp-wpp-preview").textContent = lastExportWhatsText; document.getElementById("export-whats-modal").classList.add("open"); }
+  function exportarMotorPDF() {
+    const ranked = activeSiteKeywords.map(kw => ({ kw, score: calcularPesoSEO(kw) })).sort((a,b) => b.score - a.score);
+    GARDO_EXPORTER.openPDF({
+      title: "Motor de Tração — SEO & Campanhas",
+      periodLabel: seoCicloLiberado ? "CICLO LIBERADO" : `TRAVADO ATÉ ${seoProximaDataStr}`,
+      kpis: [
+        { label: "Combinações Geradas", value: String(generatedCombos.length), sub: "Matriz A/B/C" },
+        { label: "Termos Ativos no Site", value: String(activeSiteKeywords.length), sub: "Complemento SEO" },
+        { label: "Campanhas Prontas", value: "3 + 1", sub: "5★, Reativação e Viral" }
+      ],
+      sections: [
+        { title: "Ranking de Palavras-Chave Ativas", headers: ["#", "Palavra-Chave", "Peso"], rows: ranked.map((r,i)=>[String(i+1),r.kw,String(r.score)]) },
+        { title: "Caixa A — Produtos / Termos", headers: ["Termo"], rows: document.getElementById("seo-produtos").value.split("\n").filter(Boolean).map(t=>[t.trim()]) },
+        { title: "Caixa C — Bairros / Setores", headers: ["Setor"], rows: document.getElementById("seo-bairros").value.split("\n").filter(Boolean).map(t=>[t.trim()]) }
+      ]
+    });
+  }
+  function exportarMotorXLS() {
+    const ranked = activeSiteKeywords.map(kw => ({ kw, score: calcularPesoSEO(kw) })).sort((a,b) => b.score - a.score);
+    const colA = document.getElementById("seo-produtos").value.split("\n").map(s => s.trim()).filter(Boolean);
+    const colB = document.getElementById("seo-diferenciais").value.split("\n").map(s => s.trim()).filter(Boolean);
+    const colC = document.getElementById("seo-bairros").value.split("\n").map(s => s.trim()).filter(Boolean);
+    const maxLen = Math.max(colA.length, colB.length, colC.length);
+    const matrizRows = Array.from({ length: maxLen }, (_, i) => [colA[i] || "", colB[i] || "", colC[i] || ""]);
+    GARDO_EXPORTER.downloadXLS(GARDO_EXPORTER.fileSlug("gardo-motor-seo"), [
+      { name: "Ranking SEO", headers: ["Pos", "Palavra-Chave", "Peso"], rows: ranked.map((r,i)=>[String(i+1),r.kw,String(r.score)]) },
+      { name: "Matriz ABC", headers: ["Caixa A (Produtos)", "Caixa B (Diferenciais)", "Caixa C (Bairros)"], rows: matrizRows }
+    ]);
+  }
+  function abrirModalExportWhats() {
+    const ranked = activeSiteKeywords.map(kw => ({ kw, score: calcularPesoSEO(kw) })).sort((a,b) => b.score - a.score);
+    lastExportWhatsText = GARDO_EXPORTER.buildWhatsText({
+      title: "Motor de Tração SEO",
+      periodLabel: seoCicloLiberado ? "LIBERADO" : `TRAVADO ATÉ ${seoProximaDataStr}`,
+      kpis: [{ label: "Termos Ativos", value: String(activeSiteKeywords.length) }, { label: "Geradas na Sessão", value: String(generatedCombos.length) }],
+      blocks: [{ title: "🏆 TOP 5 KEYWORDS", items: ranked.slice(0,5).map((r,i)=>`${i+1}º ${r.kw} (${r.score})`) }]
+    });
+    document.getElementById("exp-wpp-preview").textContent = lastExportWhatsText;
+    document.getElementById("export-whats-modal").classList.add("open");
+  }
   function fecharModalExportWhats() { document.getElementById("export-whats-modal").classList.remove("open"); }
   function copiarTextoExportWhats() { navigator.clipboard.writeText(lastExportWhatsText).then(() => toast("RELATÓRIO COPIADO!")); }
-  function enviarExportWhats() { const d = cleanWhatsDigits(document.getElementById("exp-wpp-num")?.value || "") || cleanWhatsDigits(WHATSAPP_NUM); window.open(`https://wa.me/${d.startsWith("55")?d:"55"+d}?text=${encodeURIComponent(lastExportWhatsText)}`, "_blank", "noopener"); }
+  function enviarExportWhats() {
+    const tel = cleanPhone(document.getElementById("exp-wpp-num")?.value || "") || WHATSAPP_NUM;
+    window.open(`https://wa.me/${tel}?text=${encodeURIComponent(lastExportWhatsText)}`, "_blank", "noopener");
+  }
 </script>
 </body>
 </html>
