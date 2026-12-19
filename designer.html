@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<!-- =========================================================================
+     MÓDULO 01: CABEÇALHO, PWA, ANALYTICS (GA4/GTM) & DESIGN SYSTEM (CSS)
+     ========================================================================= -->
+<head>
+  <!-- [BLOCO 1.1] METADADOS, VIEWPORT & PWA -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DESIGNER GARDO">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <title>DESIGNER GARDO EDIT — CONTROLE TOTAL</title>
+
+  <!-- [BLOCO 1.2] GOOGLE ANALYTICS 4 (G-NNYPDQ2C7V) & GTM (GTM-NZ6L95PM) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNYPDQ2C7V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-NNYPDQ2C7V', { send_page_view: false });
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js', gtm_id: 'GTM-NZ6L95PM' });
+    function gardoTrack(eventName, params) {
+      try {
+        const payload = Object.assign({ gtm_container: 'GTM-NZ6L95PM' }, params || {});
+        if (typeof gtag === 'function') gtag('event', eventName, payload);
+        if (Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({ event: eventName }, payload));
+      } catch (e) {}
+    }
+    function gardoPageView(viewPath, viewTitle) {
+      gardoTrack('page_view', { page_path: viewPath, page_title: viewTitle, page_location: window.location.href });
+    }
+  </script>
+
+  <!-- [BLOCO 1.3] FONTES & PRECONNECT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://wsrv.nl">
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- [BLOCO 1.4] FOLHA DE ESTILOS (CSS — SIMETRIA ABSOLUTA DESKTOP & MOBILE) -->
+  <style>
+    /* [SUB-BLOCO 1.4.1] VARIÁVEIS DE COR, TIPOGRAFIA & RESET GLOBAL */
+    :root {
+      --bg: #000000;
+      --surface: #111114;
+      --surface-2: #18181d;
+      --border: #272730;
+      --orange: #FF4F00;
+      --orange-hover: #FF6B00;
+      --orange-ring: rgba(255, 79, 0, 0.55);
+      --gold: #F5A623;
+      --green: #22c55e;
+      --red: #ef4444;
+      --blue: #38bdf8;
+      --text: #ffffff;
+      --muted: #d4d4de;
+      --font-title: 'Eurostile Extended', 'Eurostile', 'Michroma', sans-serif;
+      --font-body: 'Roboto', sans-serif;
+      --font-accent: 'Montserrat', 'Roboto', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; max-width: 100vw; height: 100%;
+      overflow: hidden; overflow-x: hidden; overscroll-behavior: none;
+      background: #000000; color: var(--text);
+      font-family: var(--font-body); font-size: 15px; line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg, iframe { max-width: 100%; }
+    input, select, textarea, button, a { min-width: 0; max-width: 100%; }
+
+    button, a {
+      font-family: var(--font-body); font-weight: 900; text-decoration: none; cursor: pointer;
+      min-height: 42px; display: inline-flex; align-items: center; justify-content: center;
+      text-align: center; white-space: normal; overflow-wrap: break-word; word-break: break-word;
+      line-height: 1.2; border-radius: 10px;
+      transition: transform 0.08s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    button:active:not(:disabled), a:active { transform: scale(0.96); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:focus-visible, a:focus-visible, input:focus, select:focus, textarea:focus {
+      outline: none !important; border-color: var(--orange) !important; box-shadow: 0 0 0 2px var(--orange-ring) !important;
+    }
+
+    /* [SUB-BLOCO 1.4.2] TOAST GLOBAL & SHELL CONGELADO */
+    .live-bar {
+      position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 9999;
+      width: min(94%, 640px); padding: 11px 15px; border-radius: 11px;
+      font-size: 13.5px; text-transform: uppercase; text-align: center;
+      display: none; pointer-events: none; font-weight: 900; box-shadow: 0 10px 28px rgba(0,0,0,0.9);
+    }
+    .live-bar.show { display: block; pointer-events: auto; }
+    .live-bar.ok { background: #22c55e; color: #052e16; border: 2px solid #86efac; }
+    .live-bar.err { background: #ef4444; color: #fff; border: 2px solid #fca5a5; }
+
+    #des-shell {
+      position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%;
+      display: flex; flex-direction: column; overflow: hidden; background: #000000;
+    }
+
+    /* [MICRO-BLOCO 1.4.2.1] Barra superior simétrica do ecossistema (5 módulos) */
+    .frozen-eco-top {
+      flex-shrink: 0; width: 100%; background: #000000;
+      border-bottom: 1.5px solid var(--border); padding: 7px 10px; z-index: 60;
+    }
+    .eco-nav {
+      max-width: 1180px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px;
+      align-items: stretch;
+    }
+    .eco-btn {
+      background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
+      padding: 6px 4px; font-size: 10.5px; text-transform: uppercase; min-height: 36px; border-radius: 9px; gap: 3px;
+    }
+    .eco-btn:hover { color: #ffffff; border-color: var(--orange); }
+    .eco-btn.accent { color: #ffffff; border-color: rgba(255, 79, 0, 0.8); background: #1c0e08; }
+    @media (max-width: 560px) { .eco-btn { font-size: 9px; padding: 5px 2px; } }
+
+    .des-scroll-body {
+      flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden;
+      overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth; padding: 0 12px 110px; background: #000000;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
+
+    /* [SUB-BLOCO 1.4.3] CABEÇALHO, SYNC PILL & MENU CONGELADO DE 5 CATEGORIAS */
+    .des-header-area { padding: 12px 0 6px; text-align: center; }
+    .hero-title { font-family: var(--font-title); font-size: clamp(18px, 4vw, 30px); letter-spacing: 1.5px; text-transform: uppercase; text-align: center; line-height: 1.15; font-weight: 900; }
+    .hero-title span { color: var(--orange); }
+    .hero-sub { text-align: center; color: var(--muted); font-size: 12.8px; margin-top: 3px; font-weight: 500; }
+
+    .sync-row { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 7px; }
+    .sync-pill { display: inline-flex; align-items: center; gap: 6px; background: #0c0c10; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; font-size: 10.5px; font-weight: 900; color: var(--muted); text-transform: uppercase; }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 7px var(--green); }
+    .sync-pill.syncing .sync-dot { background: var(--gold); box-shadow: 0 0 7px var(--gold); }
+    .sync-pill.err .sync-dot { background: var(--red); box-shadow: 0 0 7px var(--red); }
+
+    .sticky-des-nav {
+      position: sticky; top: 0; z-index: 55; background: rgba(0, 0, 0, 0.96);
+      backdrop-filter: blur(8px);
+      margin: 0 -12px 12px; padding: 8px 12px 10px;
+      border-bottom: 2px solid var(--border); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.92);
+    }
+    .des-nav {
+      max-width: 1180px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%;
+    }
+    @media (max-width: 820px) {
+      .des-nav { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; }
+      .des-nav::-webkit-scrollbar { display: none; }
+      .d-tab { flex: 0 0 auto; width: auto; min-width: max-content; padding: 0 13px; }
+    }
+    .d-tab {
+      background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
+      padding: 0 8px; height: 40px; min-height: 40px; font-size: 11.5px; text-transform: uppercase; white-space: nowrap;
+    }
+    .d-tab.active { background: var(--orange); color: #ffffff; border-color: var(--orange); box-shadow: 0 0 14px rgba(255,79,0,0.35); }
+    .d-panel { display: none; }
+    .d-panel.active { display: block; animation: desFadeIn 0.16s ease; }
+    @keyframes desFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* [SUB-BLOCO 1.4.4] BARRA FIXA INFERIOR (SALVAR + DESFAZER 1X) */
+    .floating-action-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 70;
+      background: rgba(10, 10, 14, 0.97); backdrop-filter: blur(10px);
+      border-top: 2px solid var(--orange); padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
+    }
+    .floating-action-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; align-items: stretch;
+    }
+    @media (max-width: 480px) { .floating-action-inner { grid-template-columns: 1fr 1.35fr; gap: 6px; } }
+
+    /* [SUB-BLOCO 1.4.5] LOGIN, CARDS, GRIDS & FORMULÁRIOS */
+    .login-box { max-width: 440px; margin: 28px auto 20px; background: var(--surface); border: 2px solid var(--orange); border-radius: 15px; padding: 18px 15px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+    .login-box p { color: var(--muted); font-size: 13.5px; }
+    .pass-wrap { position: relative; width: 100%; display: flex; align-items: center; }
+    .pass-wrap .input { padding-right: 46px; }
+    .pass-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 36px; min-width: 36px; height: 34px; min-height: 34px; background: transparent; border: none; color: var(--muted); font-size: 17px; padding: 0; border-radius: 8px; }
+    .pass-eye:hover { color: var(--orange); }
+
+    .sec-title-outer { font-family: var(--font-title); font-size: clamp(14px, 2.5vw, 18.5px); letter-spacing: 1.1px; text-transform: uppercase; color: #ffffff; display: flex; align-items: center; justify-content: center; text-align: center; gap: 8px; margin: 18px 0 10px; font-weight: 900; }
+    .sec-title-outer::before, .sec-title-outer::after { content: ""; flex: 1; max-width: 32px; height: 2px; background: var(--orange); border-radius: 2px; }
+
+    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; width: 100%; }
+    .card-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
+    .card-head h3 { font-family: var(--font-body); font-size: 15px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
+    .badge-pill { font-family: var(--font-body); font-size: 10px; font-weight: 900; background: #050506; border: 1px solid var(--orange); color: var(--orange); padding: 2px 9px; border-radius: 999px; text-transform: uppercase; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; width: 100%; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; width: 100%; align-items: stretch; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; align-items: stretch; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 400px) { .grid-4 { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 0; }
+    .field label { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .input, textarea, select { width: 100%; min-width: 0; max-width: 100%; background: #050506; border: 1.5px solid var(--border); color: #ffffff; padding: 9px 11px; border-radius: 10px; font-family: var(--font-body); font-size: 14.5px; font-weight: 600; min-height: 40px; }
+    .upper-input { text-transform: uppercase; }
+    textarea { resize: none; height: 78px; min-height: 78px; max-height: 78px; line-height: 1.38; }
+
+    .btn-orange { background: var(--orange); color: #ffffff; border: 1.5px solid var(--orange); padding: 10px 12px; font-size: 12.8px; text-transform: uppercase; width: 100%; min-height: 40px; }
+    .btn-green { background: var(--green); color: #052e16; border: 1.5px solid var(--green); padding: 10px 12px; font-size: 12.5px; text-transform: uppercase; width: 100%; min-height: 40px; }
+    .btn-gold { background: var(--gold); color: #111111; border: 1.5px solid var(--gold); padding: 10px 12px; font-size: 12.5px; text-transform: uppercase; width: 100%; min-height: 40px; }
+    .btn-blue { background: #0284c7; color: #ffffff; border: 1.5px solid var(--blue); padding: 10px 12px; font-size: 12.5px; text-transform: uppercase; width: 100%; min-height: 40px; }
+    .btn-sec { background: var(--surface-2); color: #ffffff; border: 1.5px solid var(--border); padding: 9px 11px; font-size: 12.2px; text-transform: uppercase; width: 100%; min-height: 40px; }
+    .btn-sec:hover { border-color: var(--orange); }
+    .btn-del-fast { background: #1f1215; color: #fca5a5; border: 1.5px solid var(--red); padding: 9px 11px; font-size: 12.2px; text-transform: uppercase; width: 100%; min-height: 40px; }
+    .btn-del-fast:hover { background: var(--red); color: #ffffff; }
+
+    /* [SUB-BLOCO 1.4.6] SELETOR DE COR PRO (HEX + PICKER + 4 RECENTES EM FILA) */
+    .color-pro-wrap {
+      background: #07070a; border: 1.5px solid var(--border); border-radius: 11px;
+      padding: 8px; display: flex; flex-direction: column; gap: 7px; width: 100%;
+    }
+    .color-pro-top {
+      display: grid; grid-template-columns: 44px 1fr; gap: 7px; align-items: center;
+    }
+    .color-pro-picker {
+      width: 44px; height: 40px; padding: 2px; background: #050506;
+      border: 1.5px solid var(--border); border-radius: 8px; cursor: pointer;
+    }
+    .color-pro-hex {
+      font-family: 'Roboto Mono', monospace, sans-serif; text-transform: uppercase;
+      letter-spacing: 0.8px; text-align: center;
+    }
+    .color-recents-row {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+    }
+    .color-swatch-btn {
+      height: 28px; min-height: 28px; border-radius: 7px; padding: 0;
+      border: 1.5px solid rgba(255,255,255,0.28); font-size: 9px; color: #fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.9);
+    }
+    .color-swatch-btn:hover { border-color: #ffffff; transform: scale(1.04); }
+
+    /* [SUB-BLOCO 1.4.7] MATRIZ 9 POSIÇÕES (SUP/CEN/INF × ESQ/CEN/DIR) */
+    .pos9-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
+      background: #07070a; border: 1.5px solid var(--border); border-radius: 10px; padding: 6px;
+    }
+    .pos9-btn {
+      min-height: 32px; height: 32px; padding: 2px 4px; font-size: 10px; border-radius: 7px;
+      background: #111115; color: var(--muted); border: 1.5px solid var(--border); text-transform: uppercase;
+    }
+    .pos9-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+    /* [SUB-BLOCO 1.4.8] ORDENAÇÃO 4-VIAS, EDITOR IMGBB DUAL, LISTAS & MODAIS */
+    .order-bar-4 {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; width: 100%;
+      padding: 6px 0; border-top: 1px solid #1e1e26; border-bottom: 1px solid #1e1e26;
+    }
+    .ord-btn {
+      background: #0c0c10; color: #e4e4e7; border: 1.5px solid #2e2e38;
+      padding: 6px 4px; font-size: 10.5px; min-height: 36px; border-radius: 8px; text-transform: uppercase;
+    }
+    .ord-btn:hover:not(:disabled) { border-color: var(--orange); color: #fff; background: #190d08; }
+
+    .img-box { background: #050506; border: 1.5px dashed #3f3f46; border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 9px; width: 100%; }
+    .target-toggle-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+    .tgt-btn { background: #0c0c0f; color: var(--muted); border: 1.5px solid var(--border); padding: 8px 10px; font-size: 11px; text-transform: uppercase; min-height: 38px; width: 100%; }
+    .tgt-btn.active { background: var(--orange); color: #ffffff; border-color: var(--orange); }
+    .img-prev-grid { display: grid; grid-template-columns: 1fr 118px; gap: 9px; align-items: stretch; width: 100%; }
+    @media (max-width: 420px) { .img-prev-grid { grid-template-columns: 1fr; } }
+    .img-prev-slot { display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center; background: #0a0a0d; border: 1px solid var(--border); border-radius: 10px; padding: 7px; }
+    .img-prev-lbl { font-size: 9.5px; font-weight: 900; color: var(--muted); text-transform: uppercase; text-align: center; white-space: nowrap; }
+    .img-prev-lbl.mob { color: var(--orange); }
+    .img-prev { width: 100%; height: 150px; padding: 4px; background: #050506; border: 1.5px solid var(--border); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #8b8b99; font-size: 12px; font-weight: 700; text-align: center; position: relative; }
+    .img-prev img { width: 100%; height: 100%; object-fit: contain; border-radius: 7px; display: block; }
+    .img-prev-mob { width: 90px; height: 90px; padding: 2px; background: #050506; border: 1.5px solid var(--orange); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #71717a; font-size: 9.5px; font-weight: 700; text-align: center; margin: auto 0; flex-shrink: 0; position: relative; }
+    .img-prev-mob img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; }
+    .img-controls { background: #0c0c0f; border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .ctrl-row { display: flex; flex-direction: column; gap: 3px; }
+    .ctrl-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .ctrl-head span:last-child { color: var(--orange); }
+    input[type="range"].gardo-range { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; background: #27272a; border-radius: 999px; outline: none; padding: 0; border: none; min-height: 6px; }
+    input[type="range"].gardo-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--orange); cursor: pointer; border: 2px solid #fff; }
+
+    .list-stack { display: flex; flex-direction: column; gap: 9px; width: 100%; }
+    .op-card { background: #050506; border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; width: 100%; }
+    .op-card.st-pago { border-left: 5px solid var(--green); }
+    .op-card.st-cancelado { border-left: 5px solid var(--red); opacity: 0.72; }
+    .op-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .op-id { font-size: 14px; font-weight: 900; color: #ffffff; }
+    .op-tag { font-size: 10px; font-weight: 900; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+    .op-tag.pago { background: rgba(34,197,94,0.18); color: #4ade80; border: 1px solid var(--green); }
+    .op-tag.cancelado { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid var(--red); }
+    .op-tag.info { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid var(--blue); }
+
+    .menu-admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 740px) { .menu-admin-grid { grid-template-columns: 1fr; } }
+    .m-item-card { background: #050506; border: 1.5px solid var(--border); border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; width: 100%; }
+    .m-item-thumb { position: relative; width: 100%; height: 170px; padding: 4px; background: #050506; border-bottom: 1px solid #1e1e24; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #71717a; font-size: 12.5px; font-weight: 700; }
+    .m-item-thumb img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; }
+    .m-item-body { padding: 12px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9000; display: none; pointer-events: none; justify-content: center; align-items: center; padding: 14px 12px; overflow-y: auto; }
+    .modal-bg.open { display: flex; pointer-events: auto; }
+    .modal-box { position: relative; width: 100%; max-width: 580px; max-height: 88vh; overflow-y: auto; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
+    .modal-x { position: absolute; top: 9px; right: 9px; z-index: 15; width: 34px; min-width: 34px; height: 34px; min-height: 34px; border-radius: 50%; padding: 0; background: rgba(12, 12, 14, 0.88); border: 1.5px solid var(--orange); color: #ffffff; font-size: 16px; }
+  </style>
+</head>
+<!-- =========================================================================
+     MÓDULO 02: CORPO DO DESIGNER GARDO EDIT (5 MENUS, BARRA FIXA & MODAIS)
+     ========================================================================= -->
+<body>
+  <!-- [BLOCO 2.1] TOAST GLOBAL & SHELL PRINCIPAL -->
+  <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
+
+  <div id="des-shell">
+    <!-- [SUB-BLOCO 2.1.1] Barra superior simétrica do ecossistema (5 módulos) -->
+    <header class="frozen-eco-top">
+      <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
+        <a class="eco-btn" href="./">← CARDÁPIO</a>
+        <span class="eco-btn accent" aria-current="page">🎨 DESIGNER</span>
+        <a class="eco-btn" href="./suporte.html">🛠️ SUPORTE</a>
+        <a class="eco-btn" href="./motor.html">🚀 MOTOR</a>
+        <a class="eco-btn" href="./paddock.html">🏆 PADDOCK</a>
+      </nav>
+    </header>
+
+    <!-- [SUB-BLOCO 2.1.2] Área rolável do Estúdio -->
+    <main class="des-scroll-body" id="des-scroll-body">
+      <div class="wrap">
+        <!-- [MICRO-BLOCO 2.1.2.1] Login administrativo -->
+        <div id="login-screen" class="login-box">
+          <h1 class="hero-title" style="font-size:21px;">DESIGNER <span>GARDO EDIT</span></h1>
+          <p>Estúdio de controle total do <strong>Senhor Alan</strong> — manipule 100% dos textos, cores HEX, cards, selos, tags (9 posições), pop-ups, blocos CMS e página institucional.</p>
+          <div class="field" style="text-align:left;">
+            <label for="pin-input">Senha de Administrador</label>
+            <div class="pass-wrap">
+              <input type="password" id="pin-input" class="input" autocomplete="current-password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') doLogin()">
+              <button type="button" class="pass-eye" aria-label="Mostrar ou ocultar senha" onclick="togglePassEye('pin-input', this)">👁️</button>
+            </div>
+          </div>
+          <button type="button" id="btn-login" class="btn-orange" onclick="doLogin()">🔓 ACESSAR DESIGNER GARDO</button>
+        </div>
+
+        <!-- [MICRO-BLOCO 2.1.2.2] Conteúdo autenticado do Designer -->
+        <div id="des-app" style="display:none;">
+          <div class="des-header-area">
+            <h1 class="hero-title">DESIGNER <span>GARDO EDIT</span></h1>
+            <p class="hero-sub">Acesso total sem travas • Cores HEX com 4 recentes • Desfazer 1x • Tempo real</p>
+            <div class="sync-row">
+              <div class="sync-pill" id="sync-pill"><span class="sync-dot"></span><span id="sync-label">CONECTADO</span></div>
+              <button type="button" class="btn-sec" style="width:auto; min-height:30px; padding:4px 12px; font-size:10.5px;" onclick="recarregarDesigner(true)">🔄 RECARREGAR DA PLANILHA</button>
+            </div>
+          </div>
+
+          <!-- [SUB-BLOCO 2.1.3] Menu congelado de 5 categorias -->
+          <div class="sticky-des-nav">
+            <nav class="des-nav" aria-label="Menus do Designer">
+              <button type="button" class="d-tab active" onclick="openDesTab('identidade', this)">🎨 1. Identidade & Cores</button>
+              <button type="button" class="d-tab" onclick="openDesTab('cardapio', this)">🍔 2. Cardápio & Cards</button>
+              <button type="button" class="d-tab" onclick="openDesTab('destaques', this)">⭐ 3. Destaques & Blocos</button>
+              <button type="button" class="d-tab" onclick="openDesTab('popups', this)">🪟 4. Pop-ups & Upsells</button>
+              <button type="button" class="d-tab" onclick="openDesTab('institucional', this)">🏁 5. Página GARDO</button>
+            </nav>
+          </div>
+
+          <!-- ===============================================================
+               [BLOCO 2.2] MENU 1 — IDENTIDADE, CORES GLOBAIS & TEXTOS DO SITE
+               =============================================================== -->
+          <section id="tab-identidade" class="d-panel active">
+            <h2 class="sec-title-outer">TEXTOS DO TOPO, BADGES & RODAPÉ</h2>
+            <div class="card">
+              <div class="grid-2">
+                <div class="field"><label for="ed-site-slogan">Slogan Principal</label><input type="text" id="ed-site-slogan" class="input upper-input"></div>
+                <div class="field"><label for="ed-site-sec-dest">Título da Seção Destaques</label><input type="text" id="ed-site-sec-dest" class="input upper-input"></div>
+              </div>
+              <div class="field"><label for="ed-site-desc">Subdescrição do Topo</label><input type="text" id="ed-site-desc" class="input"></div>
+              <div class="grid-3">
+                <div class="field"><label for="ed-site-badge-open">Badge Loja Aberta</label><input type="text" id="ed-site-badge-open" class="input upper-input"></div>
+                <div class="field"><label for="ed-site-badge-closed">Badge Loja Fechada</label><input type="text" id="ed-site-badge-closed" class="input upper-input"></div>
+                <div class="field"><label for="ed-site-btn-cart">Texto Botão Carrinho</label><input type="text" id="ed-site-btn-cart" class="input upper-input"></div>
+              </div>
+              <div class="field"><label for="ed-site-footer">Rodapé do Cardápio</label><input type="text" id="ed-site-footer" class="input"></div>
+            </div>
+
+            <h2 class="sec-title-outer">PALETA GLOBAL (HEX + 4 CORES RECENTES)</h2>
+            <div class="card">
+              <div class="grid-3">
+                <div class="field"><label>Cor Principal (Botões / Destaque)</label><div id="cp-wrap-primary"></div></div>
+                <div class="field"><label>Cor Dourada (Slogan / Destaques)</label><div id="cp-wrap-gold"></div></div>
+                <div class="field"><label>Cor de Fundo dos Cards</label><div id="cp-wrap-surface"></div></div>
+              </div>
+            </div>
+
+            <h2 class="sec-title-outer">PADRÃO GLOBAL DO SELO ILUSTRATIVO (EDITÁVEL POR CARD)</h2>
+            <div class="card">
+              <div class="grid-4">
+                <div class="field"><label for="ed-seal-desk">Padrão Desktop</label><select id="ed-seal-desk"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div>
+                <div class="field"><label for="ed-seal-mob">Padrão Mobile</label><select id="ed-seal-mob"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div>
+                <div class="field"><label for="ed-seal-dest">Padrão Destaques</label><select id="ed-seal-dest"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div>
+                <div class="field"><label for="ed-seal-modal">Padrão Modais</label><select id="ed-seal-modal"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="ed-seal-text">Texto Padrão do Selo</label><input type="text" id="ed-seal-text" class="input upper-input"></div>
+                <div class="field"><label>Posição Padrão do Selo (9 Posições)</label><div id="pos9-global-seal"></div></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               [BLOCO 2.3] MENU 2 — CARDÁPIO & CONTROLE INDIVIDUAL DE CARDS
+               =============================================================== -->
+          <section id="tab-cardapio" class="d-panel">
+            <h2 class="sec-title-outer">CADASTRAR NOVO ITEM NO GRID</h2>
+            <div class="card">
+              <div class="grid-3">
+                <div class="field"><label for="n-name">Nome do Item *</label><input type="text" id="n-name" class="input upper-input" placeholder="Ex: X-MONZA"></div>
+                <div class="field"><label for="n-cat">Categoria</label><select id="n-cat"><option>Ofertas</option><option>Os Lendários</option><option selected>Pole Position</option><option>Pit Stop</option><option>Fritas & Adicionais</option><option>Bebidas</option></select></div>
+                <div class="field"><label for="n-price">Preço (R$) *</label><input type="text" inputmode="decimal" id="n-price" class="input" placeholder="29,90"></div>
+              </div>
+              <div class="grid-4">
+                <div class="field"><label for="n-old">Preço Antigo</label><input type="text" inputmode="decimal" id="n-old" class="input" placeholder="Opcional"></div>
+                <div class="field"><label for="n-tag">Tag do Card</label><input type="text" id="n-tag" class="input upper-input" placeholder="Ex: MAIS PEDIDO"></div>
+                <div class="field"><label for="n-flag">Bandeira</label><select id="n-flag"><option value="">Nenhuma</option><option value="crown">👑 Lendário</option><option value="check">🏁 Pista</option><option value="jp">🇯🇵 Japão</option><option value="it">🇮🇹 Itália</option><option value="us">🇺🇸 EUA</option><option value="br">🇧🇷 Brasil</option></select></div>
+                <div class="field"><label for="n-feat">Destaque (Borda)</label><select id="n-feat"><option value="false">Normal</option><option value="true">Destaque</option></select></div>
+              </div>
+              <div class="field"><label for="n-desc">Descrição / Ingredientes</label><input type="text" id="n-desc" class="input upper-input" placeholder="Pão brioche, blend 150g, molho supremo..."></div>
+              <div class="img-box">
+                <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Imagem do Item (Foto Site / Foto Mobile)</label>
+                <div class="target-toggle-2">
+                  <button type="button" class="tgt-btn active" id="tgt-site-n-img" onclick="switchImgTarget('n-img','site')">🖥️ FOTO SITE</button>
+                  <button type="button" class="tgt-btn" id="tgt-mob-n-img" onclick="switchImgTarget('n-img','mob')">📱 FOTO MOBILE</button>
+                </div>
+                <input type="text" id="raw-n-img" class="input" placeholder="Cole o código HTML ou URL direta do ImgBB..." oninput="handleImgBBInput('n-img')"><input type="hidden" id="url-n-img">
+                <div class="img-prev-grid">
+                  <div class="img-prev-slot"><span class="img-prev-lbl" id="lbl-slot-site-n-img">Foto Site (Editando)</span><div class="img-prev" id="prev-n-img"><span>Cole o código do ImgBB acima</span></div></div>
+                  <div class="img-prev-slot"><span class="img-prev-lbl mob" id="lbl-slot-mob-n-img">Foto Mobile 90×90</span><div class="img-prev-mob" id="prev-mob-n-img"><span>90×90</span></div></div>
+                </div>
+                <div class="img-controls">
+                  <div class="ctrl-row"><div class="ctrl-head"><span>↔ Horizontal</span><span id="lbl-x-n-img">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-x-n-img" class="gardo-range" oninput="updateImgFrame('n-img')"></div>
+                  <div class="ctrl-row"><div class="ctrl-head"><span>↕ Vertical</span><span id="lbl-y-n-img">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-y-n-img" class="gardo-range" oninput="updateImgFrame('n-img')"></div>
+                  <div class="ctrl-row"><div class="ctrl-head"><span>🔍 Zoom (40% a 300%)</span><span id="lbl-z-n-img">100%</span></div><input type="range" min="40" max="300" value="100" id="pos-z-n-img" class="gardo-range" oninput="updateImgFrame('n-img')"></div>
+                  <div class="grid-2"><button type="button" class="btn-sec" onclick="resetImgFrame('n-img')">↺ CENTRALIZAR</button><button type="button" class="btn-del-fast" onclick="removerImgSlot('n-img')">🗑️ REMOVER IMAGEM</button></div>
+                </div>
+              </div>
+              <button type="button" id="btn-save-new-item" class="btn-orange" onclick="criarNovoItem()">🍔 PUBLICAR NOVO ITEM NO CARDÁPIO</button>
+            </div>
+
+            <h2 class="sec-title-outer">ITENS DO CARDÁPIO (ORDENAR & EDITAR INDIVIDUALMENTE)</h2>
+            <div class="menu-admin-grid" id="admin-menu-list"></div>
+          </section>
+
+          <!-- ===============================================================
+               [BLOCO 2.4] MENU 3 — DESTAQUES, ENQUETE & BLOCOS LIVRES (CMS)
+               =============================================================== -->
+          <section id="tab-destaques" class="d-panel">
+            <h2 class="sec-title-outer">2 CARDS DE DESTAQUE (CONTROLE INDIVIDUAL)</h2>
+            <div id="destaques-list"></div>
+
+            <h2 class="sec-title-outer">🧩 BLOCOS LIVRES DO SITE (ORDENAR / CRIAR / OCULTAR)</h2>
+            <div class="card">
+              <input type="hidden" id="cb-id">
+              <div class="grid-3">
+                <div class="field"><label for="cb-ativo">Status</label><select id="cb-ativo"><option value="true">Ativo</option><option value="false">Oculto</option></select></div>
+                <div class="field"><label for="cb-pos">Posição no Site</label><select id="cb-pos"><option value="TOPO">Acima do Cardápio (Topo)</option><option value="RODAPE">Abaixo do Cardápio (Rodapé)</option></select></div>
+                <div class="field"><label for="cb-device">Dispositivo</label><select id="cb-device"><option value="AMBOS">Desktop + Mobile</option><option value="DESKTOP">Somente Desktop</option><option value="MOBILE">Somente Mobile</option></select></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Cor Destaque (HEX + 4 Recentes)</label><div id="cp-wrap-cb-border"></div></div>
+                <div class="field"><label for="cb-badge">Badge / Selo do Bloco</label><input type="text" id="cb-badge" class="input upper-input" placeholder="Ex: NOVIDADE DA SEMANA"></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="cb-title">Título do Bloco *</label><input type="text" id="cb-title" class="input upper-input" placeholder="Ex: COMBO QUARTA AUDACIOSA"></div>
+                <div class="field"><label for="cb-btn-txt">Texto do Botão</label><input type="text" id="cb-btn-txt" class="input upper-input" placeholder="Ex: APROVEITAR AGORA"></div>
+              </div>
+              <div class="field"><label for="cb-body">Texto / Descrição</label><textarea id="cb-body" placeholder="Escreva sua oferta, aviso ou novidade..."></textarea></div>
+              <div class="grid-3">
+                <div class="field"><label for="cb-btn-action">Ação do Botão</label><select id="cb-btn-action"><option value="CUPOM">Aplicar cupom</option><option value="ADD_ITEM">Adicionar item</option><option value="ABRIR_CARRINHO">Abrir carrinho</option><option value="ABRIR_EMPRESA">Abrir página GARDO</option><option value="WHATSAPP">Abrir WhatsApp</option><option value="LINK">Abrir link externo</option></select></div>
+                <div class="field"><label for="cb-btn-val">Parâmetro (Cupom / ID / Link)</label><input type="text" id="cb-btn-val" class="input" placeholder="Ex: GARDO10 ou URL"></div>
+                <div class="field"><label for="cb-img">Imagem (ImgBB — opcional)</label><input type="text" id="cb-img" class="input" placeholder="URL ou código ImgBB"></div>
+              </div>
+              <div class="grid-2">
+                <button type="button" class="btn-orange" onclick="salvarCustomBlock()">💾 PUBLICAR BLOCO NO SITE</button>
+                <button type="button" class="btn-sec" onclick="limparFormBlock()">🧹 LIMPAR CAMPOS</button>
+              </div>
+              <div class="list-stack" id="custom-blocks-list"></div>
+            </div>
+
+            <h2 class="sec-title-outer">🎯 ENQUETE PREMIADA</h2>
+            <div class="card">
+              <div class="grid-2"><div class="field"><label for="eq-ativo">Status</label><select id="eq-ativo"><option value="true">Ativa</option><option value="false">Desativada</option></select></div><div class="field"><label for="eq-correta">Alternativa Correta</label><select id="eq-correta"><option>A</option><option selected>B</option><option>C</option><option>D</option></select></div></div>
+              <div class="field"><label for="eq-perg">Pergunta</label><input type="text" id="eq-perg" class="input upper-input"></div>
+              <div class="grid-2"><div class="field"><label for="eq-a">Opção A</label><input type="text" id="eq-a" class="input upper-input"></div><div class="field"><label for="eq-b">Opção B</label><input type="text" id="eq-b" class="input upper-input"></div><div class="field"><label for="eq-c">Opção C</label><input type="text" id="eq-c" class="input upper-input"></div><div class="field"><label for="eq-d">Opção D</label><input type="text" id="eq-d" class="input upper-input"></div></div>
+              <div class="grid-3"><div class="field"><label for="eq-tdesc">Tipo Prêmio</label><select id="eq-tdesc"><option value="porcentagem">Porcentagem (%)</option><option value="fixo">Valor Fixo (R$)</option></select></div><div class="field"><label for="eq-vdesc">Valor Prêmio</label><input type="text" inputmode="decimal" id="eq-vdesc" class="input" value="10"></div><div class="field"><label for="eq-min">Mínimo (R$)</label><input type="text" inputmode="decimal" id="eq-min" class="input" value="30"></div></div>
+              <div class="grid-2"><button type="button" class="btn-orange" onclick="salvarEnquete(false)">💾 SALVAR ENQUETE</button><button type="button" class="btn-sec" onclick="salvarEnquete(true)">🔄 LIBERAR NOVA RODADA</button></div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               [BLOCO 2.5] MENU 4 — POP-UPS, UPSELLS & FAIXAS PADDOCK
+               =============================================================== -->
+          <section id="tab-popups" class="d-panel">
+            <h2 class="sec-title-outer">UPSELLS DO CARRINHO (ATÉ 3)</h2>
+            <div class="card">
+              <div class="grid-3"><div class="field"><label for="ed-up1-on">Upsell 1 Status</label><select id="ed-up1-on"><option value="true">Ativo</option><option value="false">Desativado</option></select></div><div class="field"><label for="ed-up1-t">Upsell 1 Título</label><input type="text" id="ed-up1-t" class="input upper-input"></div><div class="field"><label for="ed-up1-k">Upsell 1 Palavra-Chave</label><input type="text" id="ed-up1-k" class="input upper-input"></div></div>
+              <div class="grid-3"><div class="field"><label for="ed-up2-on">Upsell 2 Status</label><select id="ed-up2-on"><option value="true">Ativo</option><option value="false">Desativado</option></select></div><div class="field"><label for="ed-up2-t">Upsell 2 Título</label><input type="text" id="ed-up2-t" class="input upper-input"></div><div class="field"><label for="ed-up2-k">Upsell 2 Palavra-Chave</label><input type="text" id="ed-up2-k" class="input upper-input"></div></div>
+              <div class="grid-3"><div class="field"><label for="ed-up3-on">Upsell 3 Status</label><select id="ed-up3-on"><option value="true">Ativo</option><option value="false">Desativado</option></select></div><div class="field"><label for="ed-up3-t">Upsell 3 Título</label><input type="text" id="ed-up3-t" class="input upper-input"></div><div class="field"><label for="ed-up3-k">Upsell 3 Palavra-Chave</label><input type="text" id="ed-up3-k" class="input upper-input"></div></div>
+            </div>
+
+            <h2 class="sec-title-outer">🏆 FAIXAS DE PONTOS PADDOCK NO CARRINHO</h2>
+            <div class="card">
+              <div class="grid-2">
+                <div class="field"><label for="ed-loy-on">Exibir Pontos no Carrinho</label><select id="ed-loy-on"><option value="true">Ativo (Visível ao cliente)</option><option value="false">Oculto</option></select></div>
+                <div class="field"><label for="ed-loy-min">Pontuação Mínima p/ Resgate</label><input type="number" id="ed-loy-min" class="input" value="50" min="1"></div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label>Faixa 1 (Pts / % OFF)</label><div class="grid-2"><input type="number" id="ed-lt1-p" class="input" value="50"><input type="number" id="ed-lt1-d" class="input" value="5"></div></div>
+                <div class="field"><label>Faixa 2 (Pts / % OFF)</label><div class="grid-2"><input type="number" id="ed-lt2-p" class="input" value="100"><input type="number" id="ed-lt2-d" class="input" value="10"></div></div>
+                <div class="field"><label>Faixa 3 (Pts / % OFF)</label><div class="grid-2"><input type="number" id="ed-lt3-p" class="input" value="200"><input type="number" id="ed-lt3-d" class="input" value="15"></div></div>
+              </div>
+            </div>
+
+            <h2 class="sec-title-outer">POP-UPS PADRÃO DO SISTEMA</h2>
+            <div class="card">
+              <div class="grid-3">
+                <div class="field"><label for="ed-pop-closed-on">Pop-up Loja Fechada</label><select id="ed-pop-closed-on"><option value="true">Ativa</option><option value="false">Oculta</option></select></div>
+                <div class="field"><label for="ed-pop-closed-tit">Título Loja Fechada</label><input type="text" id="ed-pop-closed-tit" class="input upper-input"></div>
+                <div class="field"><label for="ed-pop-closed-btn">Botão Loja Fechada</label><input type="text" id="ed-pop-closed-btn" class="input upper-input"></div>
+              </div>
+              <div class="field"><label for="ed-pop-closed-txt">Mensagem Loja Fechada</label><textarea id="ed-pop-closed-txt"></textarea></div>
+              <div class="grid-2">
+                <div class="field"><label for="ed-pop-pix-on">Aviso Pix</label><select id="ed-pop-pix-on"><option value="true">Ativo</option><option value="false">Oculto</option></select><textarea id="ed-pop-pix"></textarea></div>
+                <div class="field"><label for="ed-pop-card-on">Aviso Cartão</label><select id="ed-pop-card-on"><option value="true">Ativo</option><option value="false">Oculto</option></select><textarea id="ed-pop-card"></textarea></div>
+                <div class="field"><label for="ed-pop-cash-on">Aviso Dinheiro</label><select id="ed-pop-cash-on"><option value="true">Ativo</option><option value="false">Oculto</option></select><textarea id="ed-pop-cash"></textarea></div>
+                <div class="field"><label for="ed-pop-done-on">Tela Obrigado</label><select id="ed-pop-done-on"><option value="true">Ativa</option><option value="false">Oculta</option></select><input type="text" id="ed-pop-done-tit" class="input upper-input" style="margin-bottom:4px;"><textarea id="ed-pop-done"></textarea></div>
+              </div>
+              <div class="grid-3"><div class="field"><label for="ed-pop-quiz-on">Pop-up Enquete</label><select id="ed-pop-quiz-on"><option value="true">Ativa</option><option value="false">Oculta</option></select></div><div class="field"><label for="ed-pop-quiz-win">Texto Acerto Enquete</label><input type="text" id="ed-pop-quiz-win" class="input"></div><div class="field"><label for="ed-pop-quiz-lose">Texto Erro Enquete</label><input type="text" id="ed-pop-quiz-lose" class="input"></div></div>
+              <div class="grid-2"><div class="field"><label for="ed-pop-dest-on">Pop-up Destaque</label><select id="ed-pop-dest-on"><option value="true">Ativa</option><option value="false">Oculta</option></select></div><div class="field"><label for="ed-pop-dest-btn">Botão Destaque</label><input type="text" id="ed-pop-dest-btn" class="input upper-input"></div></div>
+            </div>
+
+            <h2 class="sec-title-outer">POP-UPS PERSONALIZADAS POR GATILHO</h2>
+            <div class="card">
+              <input type="hidden" id="cp-id">
+              <div class="grid-4"><div class="field"><label for="cp-ativo">Status</label><select id="cp-ativo"><option value="true">Ativa</option><option value="false">Oculta</option></select></div><div class="field"><label for="cp-trigger">Gatilho</label><select id="cp-trigger"><option value="ON_LOAD">Abertura do site (Cardápio)</option><option value="ON_CLOSED_CLICK">Loja fechada ao clicar</option><option value="ON_DESTAQUE_CLICK">Clique em Card de Destaque</option><option value="ON_ITEM_CLICK">Clique em Item do cardápio</option><option value="ON_ADD_CART">Após adicionar item ao carrinho</option><option value="ON_CART_OPEN">Ao abrir carrinho / checkout</option><option value="ON_CAT_FILTER">Ao filtrar categoria</option><option value="ON_COUPON_CLICK">Ao aplicar cupom</option><option value="ON_BTN_EMPRESA">Ao clicar em GARDO</option><option value="ON_EXIT_INTENT">Ao tentar sair / voltar ao topo</option><option value="CUSTOM_SELECTOR">Clique em botão específico (ID/Classe)</option></select></div><div class="field"><label for="cp-target">Alvo / Seletor</label><input type="text" id="cp-target" class="input" placeholder="Ex: X-SUZUKA ou #id"></div><div class="field"><label for="cp-freq">Frequência</label><select id="cp-freq"><option value="1X_SESSAO">1x por sessão</option><option value="1X_DIA">1x por dia</option><option value="1X_DISPOSITIVO">1x por dispositivo</option><option value="SEMPRE">Sempre</option></select></div></div>
+              <div class="grid-3">
+                <div class="field"><label for="cp-device">Dispositivo</label><select id="cp-device"><option value="AMBOS">Desktop + Mobile</option><option value="DESKTOP">Somente Desktop</option><option value="MOBILE">Somente Mobile</option></select></div>
+                <div class="field"><label>Cor da Borda (HEX + 4 Recentes)</label><div id="cp-wrap-pop-border"></div></div>
+                <div class="field"><label for="cp-selo-on">Selo na Imagem</label><select id="cp-selo-on"><option value="false">Ocultar Selo</option><option value="true">Exibir Selo</option></select></div>
+              </div>
+              <div class="grid-2"><div class="field"><label for="cp-badge">Badge / Selo Topo</label><input type="text" id="cp-badge" class="input upper-input" placeholder="Ex: OFERTA DO DIA"></div><div class="field"><label for="cp-title">Título *</label><input type="text" id="cp-title" class="input upper-input"></div></div>
+              <div class="field"><label for="cp-body">Mensagem *</label><textarea id="cp-body"></textarea></div>
+              <div class="grid-3"><div class="field"><label for="cp-btn-txt">Texto do Botão</label><input type="text" id="cp-btn-txt" class="input upper-input" placeholder="OK, ENTENDI"></div><div class="field"><label for="cp-btn-action">Ação do Botão</label><select id="cp-btn-action"><option value="FECHAR">Apenas fechar</option><option value="CUPOM">Aplicar cupom</option><option value="ADD_ITEM">Adicionar item</option><option value="ABRIR_CARRINHO">Abrir carrinho</option><option value="ABRIR_EMPRESA">Abrir página GARDO</option><option value="WHATSAPP">Abrir WhatsApp</option><option value="LINK">Abrir link externo</option></select></div><div class="field"><label for="cp-btn-val">Parâmetro da Ação</label><input type="text" id="cp-btn-val" class="input" placeholder="Código, ID ou URL"></div></div>
+              <div class="field"><label for="cp-img">Imagem (ImgBB — opcional)</label><input type="text" id="cp-img" class="input" placeholder="URL ou código ImgBB"></div>
+              <div class="grid-3"><button type="button" class="btn-blue" onclick="previewPopupFromForm()">👁️ PRÉ-VISUALIZAR</button><button type="button" class="btn-orange" onclick="salvarCustomPopup()">💾 SALVAR POP-UP</button><button type="button" class="btn-sec" onclick="limparFormPopup()">🧹 LIMPAR</button></div>
+              <div class="list-stack" id="custom-popups-list"></div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               [BLOCO 2.6] MENU 5 — PÁGINA INSTITUCIONAL (GARDO)
+               =============================================================== -->
+          <section id="tab-institucional" class="d-panel">
+            <h2 class="sec-title-outer">TOPO, REDES & AVALIAÇÕES GOOGLE</h2>
+            <div class="card">
+              <div class="field"><label for="inst-slogan">Slogan Institucional</label><input type="text" id="inst-slogan" class="input"></div>
+              <div class="grid-3">
+                <div class="field"><label for="inst-insta">Link Instagram</label><input type="text" id="inst-insta" class="input"></div>
+                <div class="field"><label for="inst-whats">Link WhatsApp</label><input type="text" id="inst-whats" class="input"></div>
+                <div class="field"><label for="inst-gurl">Link Google Reviews</label><input type="text" id="inst-gurl" class="input"></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="inst-gnota">Nota Google</label><input type="text" id="inst-gnota" class="input"></div>
+                <div class="field"><label for="inst-gmeta">Subtítulo Google</label><input type="text" id="inst-gmeta" class="input"></div>
+              </div>
+              <div class="grid-2"><div class="field"><label for="inst-r1-n">Avaliação 1 — Nome</label><input type="text" id="inst-r1-n" class="input"></div><div class="field"><label for="inst-r1-t">Avaliação 1 — Texto</label><input type="text" id="inst-r1-t" class="input"></div></div>
+              <div class="grid-2"><div class="field"><label for="inst-r2-n">Avaliação 2 — Nome</label><input type="text" id="inst-r2-n" class="input"></div><div class="field"><label for="inst-r2-t">Avaliação 2 — Texto</label><input type="text" id="inst-r2-t" class="input"></div></div>
+              <div class="grid-2"><div class="field"><label for="inst-r3-n">Avaliação 3 — Nome</label><input type="text" id="inst-r3-n" class="input"></div><div class="field"><label for="inst-r3-t">Avaliação 3 — Texto</label><input type="text" id="inst-r3-t" class="input"></div></div>
+            </div>
+
+            <h2 class="sec-title-outer">ENGENHARIA GARDO (3 CARDS) & O CHEF</h2>
+            <div class="card">
+              <div class="grid-2"><div class="field"><label for="inst-p1-t">Card 1 Título</label><input type="text" id="inst-p1-t" class="input upper-input"></div><div class="field"><label for="inst-p1-img">Card 1 Foto (ImgBB)</label><input type="text" id="inst-p1-img" class="input"></div></div>
+              <div class="field"><label for="inst-p1-d">Card 1 Texto</label><input type="text" id="inst-p1-d" class="input"></div>
+              <div class="grid-2"><div class="field"><label for="inst-p2-t">Card 2 Título</label><input type="text" id="inst-p2-t" class="input upper-input"></div><div class="field"><label for="inst-p2-img">Card 2 Foto (ImgBB)</label><input type="text" id="inst-p2-img" class="input"></div></div>
+              <div class="field"><label for="inst-p2-d">Card 2 Texto</label><input type="text" id="inst-p2-d" class="input"></div>
+              <div class="grid-2"><div class="field"><label for="inst-p3-t">Card 3 Título</label><input type="text" id="inst-p3-t" class="input upper-input"></div><div class="field"><label for="inst-p3-img">Card 3 Foto (ImgBB)</label><input type="text" id="inst-p3-img" class="input"></div></div>
+              <div class="field"><label for="inst-p3-d">Card 3 Texto</label><input type="text" id="inst-p3-d" class="input"></div>
+              <div class="grid-2"><div class="field"><label for="inst-ctit">Título do Chef</label><input type="text" id="inst-ctit" class="input upper-input"></div><div class="field"><label for="inst-cimg">Foto do Chef (ImgBB)</label><input type="text" id="inst-cimg" class="input"></div></div>
+              <div class="field"><label for="inst-cp1">História do Chef — Parágrafo 1</label><textarea id="inst-cp1"></textarea></div>
+              <div class="field"><label for="inst-cp2">História do Chef — Parágrafo 2 (Opcional)</label><textarea id="inst-cp2"></textarea></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- [BLOCO 2.7] BARRA FIXA INFERIOR — DESFAZER 1X + SALVAR & PUBLICAR -->
+    <div id="floating-action-bar" class="floating-action-bar" style="display:none;">
+      <div class="floating-action-inner">
+        <button type="button" id="btn-undo-1x" class="btn-sec" onclick="desfazerUltimaAlteracao()">↩️ DESFAZER (1X)</button>
+        <button type="button" id="btn-save-all-des" class="btn-green" onclick="salvarTudoDesigner()">💾 SALVAR & PUBLICAR NO SITE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- [BLOCO 2.8] MODAL DE EDIÇÃO INDIVIDUAL DE CARD (SELO, TAG, CORES & 9 POSIÇÕES) -->
+  <div class="modal-bg" id="edit-item-modal" onclick="if(event.target===this) fecharModalItem()">
+    <div class="modal-box">
+      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalItem()">✕</button>
+      <div class="card-head"><h3>✏️ EDITOR INDIVIDUAL DO CARD</h3><span class="badge-pill" id="ed-item-id-lbl">ID</span></div>
+      <input type="hidden" id="ed-id">
+      <div class="grid-2"><div class="field"><label for="ed-name">Nome *</label><input type="text" id="ed-name" class="input upper-input"></div><div class="field"><label for="ed-cat">Categoria</label><select id="ed-cat"><option>Ofertas</option><option>Os Lendários</option><option>Pole Position</option><option>Pit Stop</option><option>Fritas & Adicionais</option><option>Bebidas</option></select></div></div>
+      <div class="grid-4"><div class="field"><label for="ed-price">Preço *</label><input type="text" inputmode="decimal" id="ed-price" class="input"></div><div class="field"><label for="ed-old">Preço Antigo</label><input type="text" inputmode="decimal" id="ed-old" class="input"></div><div class="field"><label for="ed-flag">Bandeira</label><select id="ed-flag"><option value="">Nenhuma</option><option value="crown">👑 Lendário</option><option value="check">🏁 Pista</option><option value="jp">🇯🇵 Japão</option><option value="it">🇮🇹 Itália</option><option value="us">🇺🇸 EUA</option><option value="br">🇧🇷 Brasil</option></select></div><div class="field"><label for="ed-feat">Borda Destaque</label><select id="ed-feat"><option value="false">Normal</option><option value="true">Destaque</option></select></div></div>
+      <div class="field"><label for="ed-desc">Descrição</label><input type="text" id="ed-desc" class="input upper-input"></div>
+
+      <!-- [SUB-BLOCO 2.8.1] Controle individual de Tag (Texto, Cor HEX + 9 Posições) -->
+      <div class="card" style="margin-bottom:0; background:#09090d;">
+        <div class="card-head"><h3>🏷️ TAG INDIVIDUAL DESTE CARD</h3></div>
+        <div class="grid-2">
+          <div class="field"><label for="ed-tag">Texto da Tag (Vazio = Sem Tag)</label><input type="text" id="ed-tag" class="input upper-input" placeholder="Ex: CARRO-CHEFE"></div>
+          <div class="field"><label>Posição da Tag (9 Posições)</label><div id="pos9-ed-tag"></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Cor Fundo da Tag (HEX)</label><div id="cp-wrap-ed-tag-bg"></div></div>
+          <div class="field"><label>Cor Texto da Tag (HEX)</label><div id="cp-wrap-ed-tag-txt"></div></div>
+        </div>
+      </div>
+
+      <!-- [SUB-BLOCO 2.8.2] Controle individual de Selo Ilustrativo (Desktop/Mobile + 9 Posições) -->
+      <div class="card" style="margin-bottom:0; background:#09090d;">
+        <div class="card-head"><h3>🖼️ SELO ILUSTRATIVO DESTE CARD</h3></div>
+        <div class="grid-3">
+          <div class="field"><label for="ed-selo-site">Desktop</label><select id="ed-selo-site"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div>
+          <div class="field"><label for="ed-selo-mob">Mobile</label><select id="ed-selo-mob"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div>
+          <div class="field"><label for="ed-selo-txt">Texto do Selo</label><input type="text" id="ed-selo-txt" class="input upper-input" placeholder="IMAGEM ILUSTRATIVA"></div>
+        </div>
+        <div class="field"><label>Posição do Selo (9 Posições)</label><div id="pos9-ed-seal"></div></div>
+      </div>
+
+      <!-- [SUB-BLOCO 2.8.3] Foto Dual Desktop / Mobile -->
+      <div class="img-box">
+        <div class="target-toggle-2"><button type="button" class="tgt-btn active" id="tgt-site-ed-img" onclick="switchImgTarget('ed-img','site')">🖥️ FOTO SITE</button><button type="button" class="tgt-btn" id="tgt-mob-ed-img" onclick="switchImgTarget('ed-img','mob')">📱 FOTO MOBILE</button></div>
+        <input type="text" id="raw-ed-img" class="input" oninput="handleImgBBInput('ed-img')"><input type="hidden" id="url-ed-img">
+        <div class="img-prev-grid"><div class="img-prev-slot"><span class="img-prev-lbl" id="lbl-slot-site-ed-img">Foto Site (Editando)</span><div class="img-prev" id="prev-ed-img"><span>Foto</span></div></div><div class="img-prev-slot"><span class="img-prev-lbl mob" id="lbl-slot-mob-ed-img">Foto Mobile 90×90</span><div class="img-prev-mob" id="prev-mob-ed-img"><span>90×90</span></div></div></div>
+        <div class="img-controls">
+          <div class="ctrl-row"><div class="ctrl-head"><span>↔ Horizontal</span><span id="lbl-x-ed-img">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-x-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')"></div>
+          <div class="ctrl-row"><div class="ctrl-head"><span>↕ Vertical</span><span id="lbl-y-ed-img">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-y-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')"></div>
+          <div class="ctrl-row"><div class="ctrl-head"><span>🔍 Zoom</span><span id="lbl-z-ed-img">100%</span></div><input type="range" min="40" max="300" value="100" id="pos-z-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')"></div>
+          <div class="grid-2"><button type="button" class="btn-sec" onclick="resetImgFrame('ed-img')">↺ CENTRALIZAR</button><button type="button" class="btn-del-fast" onclick="removerImgSlot('ed-img')">🗑️ REMOVER IMAGEM</button></div>
+        </div>
+      </div>
+
+      <button type="button" id="btn-save-edit-item" class="btn-orange" onclick="salvarEdicaoItem()">💾 SALVAR CARD NO SITE</button>
+      <button type="button" class="btn-sec" onclick="fecharModalItem()">CANCELAR</button>
+    </div>
+  </div>
+
+  <!-- [BLOCO 2.9] MODAL DE PRÉ-VISUALIZAÇÃO DE POP-UP -->
+  <div class="modal-bg" id="popup-preview-modal" onclick="if(event.target===this) fecharModalPreviewPopup()">
+    <div class="modal-box" id="prev-pop-box" style="max-width:390px; text-align:center; align-items:center;">
+      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalPreviewPopup()">✕</button>
+      <div id="prev-pop-content" style="width:100%; display:flex; flex-direction:column; gap:10px; align-items:center;"></div>
+    </div>
+  </div>
+<!-- =========================================================================
+     MÓDULO 03: SCRIPT DO DESIGNER (CORES PRO, 9 POSIÇÕES, SYNC & DESFAZER 1X)
+     ========================================================================= -->
+<script>
+  /* [BLOCO 3.1] CONSTANTES, PWA, CANAL ÚNICO & ESTADO GLOBAL */
+  const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
+  const CACHE_KEY = "gardo_sheet_cache_v1";
+  const SYNC_PULSE_KEY = "gardo_sync_ts";
+  const RECENTS_COLORS_KEY = "gardo_designer_recent_colors_v1";
+  const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews";
+
+  let syncChannel = null;
+  try { syncChannel = new BroadcastChannel("gardo_sync"); } catch (e) {}
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+  }
+
+  let ADMIN_PIN = "", toastTimer = null;
+  let PUBLIC_DATA = { config: {}, menu: [], destaques: [], enquete: {} };
+  let SITE_CFG = {};
+  let INST_DATA = {};
+  let customBlocksArr = [], customPopupsArr = [];
+  let itemStylesMap = {}; // Controle individual por card: { [itemId]: { tagPos, tagBg, tagColor, sealSite, sealMob, sealText, sealPos } }
+  let recentColors = ["#FF4F00", "#F5A623", "#22C55E", "#FFFFFF"];
+  const IMG_SLOTS_STATE = {};
+  const COLOR_STATE = {};
+  const POS9_STATE = {};
+
+  const parseDec = v => { const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
+  const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const escJs = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;").replace(/\r?\n/g, " ");
+
+  function togglePassEye(inputId, btn) { const inp = document.getElementById(inputId); if (!inp) return; const isPass = inp.type === "password"; inp.type = isPass ? "text" : "password"; if (btn) btn.textContent = isPass ? "🙈" : "👁️"; }
+  function toast(msg, isErr) { const b = document.getElementById("live-bar"); b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3600 : 2400); }
+  function setSyncStatus(mode, label) {
+    const pill = document.getElementById("sync-pill"), lbl = document.getElementById("sync-label");
+    if (!pill || !lbl) return;
+    pill.className = "sync-pill" + (mode === "syncing" ? " syncing" : (mode === "err" ? " err" : ""));
+    if (label) { lbl.textContent = label; return; }
+    if (mode === "ok") { const n = new Date(); lbl.textContent = `SINCRONIZADO • ${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`; }
+    else lbl.textContent = mode === "syncing" ? "SALVANDO..." : "ERRO DE SYNC";
+  }
+  function broadcastEcossistema() {
+    const ts = String(Date.now());
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(PUBLIC_DATA)); } catch (e) {}
+    try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {}
+    try { if (syncChannel) syncChannel.postMessage({ ts, source: "designer" }); } catch (e) {}
+  }
+  document.addEventListener("input", ev => { const t = ev.target; if (t && t.classList && t.classList.contains("upper-input")) { const s = t.selectionStart, e = t.selectionEnd, up = t.value.toUpperCase(); if (t.value !== up) { t.value = up; try { t.setSelectionRange(s, e); } catch (err) {} } } });
+
+  /* [BLOCO 3.2] SELETOR DE COR PRO (HEX + PICKER + 4 RECENTES EM FILA CRESCENTE) */
+  function loadRecentColors() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(RECENTS_COLORS_KEY) || "null");
+      if (Array.isArray(saved) && saved.length === 4) recentColors = saved;
+    } catch (e) {}
+  }
+  function normalizeHex(raw) {
+    let s = String(raw || "").trim().toUpperCase();
+    if (!s) return "";
+    if (!s.startsWith("#")) s = "#" + s;
+    if (/^#[0-9A-F]{3}$/.test(s)) s = "#" + s[1]+s[1] + s[2]+s[2] + s[3]+s[3];
+    return /^#[0-9A-F]{6}$/.test(s) ? s : "";
+  }
+  /* Fila crescente de 4 quadradinhos: ao buscar nova cor, entra na próxima posição e substitui em ordem */
+  let recentColorCursor = 0;
+  function pushRecentColor(hex) {
+    const clean = normalizeHex(hex);
+    if (!clean) return;
+    if (recentColors.includes(clean)) return;
+    recentColors[recentColorCursor] = clean;
+    recentColorCursor = (recentColorCursor + 1) % 4;
+    try { localStorage.setItem(RECENTS_COLORS_KEY, JSON.stringify(recentColors)); } catch (e) {}
+    refreshAllRecentSwatches();
+  }
+  function refreshAllRecentSwatches() {
+    document.querySelectorAll("[data-cp-recents]").forEach(row => {
+      const key = row.getAttribute("data-cp-recents");
+      row.innerHTML = recentColors.map(hex => `<button type="button" class="color-swatch-btn" style="background:${hex};" title="Aplicar ${hex}" onclick="setColorProValue('${escJs(key)}','${hex}',false)">${hex.slice(1,4)}</button>`).join("");
+    });
+  }
+  function mountColorPro(containerId, key, initialHex) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    const val = normalizeHex(initialHex) || "#FF4F00";
+    COLOR_STATE[key] = val;
+    el.innerHTML = `<div class="color-pro-wrap"><div class="color-pro-top"><input type="color" class="color-pro-picker" id="cp-pk-${key}" value="${val}" onchange="setColorProValue('${escJs(key)}', this.value, true)"><input type="text" class="input color-pro-hex" id="cp-hx-${key}" value="${val}" maxlength="7" placeholder="#FF4F00" oninput="onHexType('${escJs(key)}', this.value)" onblur="onHexCommit('${escJs(key)}', this.value)"></div><div class="color-recents-row" data-cp-recents="${key}"></div></div>`;
+    refreshAllRecentSwatches();
+  }
+  function setColorProValue(key, hex, recordRecent) {
+    const clean = normalizeHex(hex);
+    if (!clean) return;
+    COLOR_STATE[key] = clean;
+    const pk = document.getElementById("cp-pk-" + key), hx = document.getElementById("cp-hx-" + key);
+    if (pk) pk.value = clean;
+    if (hx) hx.value = clean;
+    if (recordRecent) pushRecentColor(clean);
+  }
+  function onHexType(key, raw) {
+    const clean = normalizeHex(raw);
+    if (!clean) return;
+    COLOR_STATE[key] = clean;
+    const pk = document.getElementById("cp-pk-" + key);
+    if (pk) pk.value = clean;
+  }
+  function onHexCommit(key, raw) {
+    const clean = normalizeHex(raw);
+    if (clean) setColorProValue(key, clean, true);
+    else { const hx = document.getElementById("cp-hx-" + key); if (hx) hx.value = COLOR_STATE[key] || "#FF4F00"; }
+  }
+  function getColorPro(key, fallback) { return COLOR_STATE[key] || fallback || "#FF4F00"; }
+
+  /* [BLOCO 3.3] MATRIZ DE 9 POSIÇÕES (SUP/CEN/INF × ESQ/CEN/DIR) */
+  const POS9_OPTIONS = [
+    { id: "tl", lbl: "↖ SUP ESQ" }, { id: "tc", lbl: "↑ SUP CEN" }, { id: "tr", lbl: "↗ SUP DIR" },
+    { id: "ml", lbl: "← CEN ESQ" }, { id: "mc", lbl: "✦ CENTRO" },  { id: "mr", lbl: "→ CEN DIR" },
+    { id: "bl", lbl: "↙ INF ESQ" }, { id: "bc", lbl: "↓ INF CEN" }, { id: "br", lbl: "↘ INF DIR" }
+  ];
+  function mountPos9(containerId, key, initialPos) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    const pos = POS9_OPTIONS.some(o => o.id === initialPos) ? initialPos : "tr";
+    POS9_STATE[key] = pos;
+    el.innerHTML = `<div class="pos9-grid" id="pos9-box-${key}">${POS9_OPTIONS.map(o => `<button type="button" class="pos9-btn ${o.id === pos ? 'active' : ''}" data-pos="${o.id}" onclick="setPos9('${escJs(key)}','${o.id}')">${o.lbl}</button>`).join("")}</div>`;
+  }
+  function setPos9(key, pos) {
+    POS9_STATE[key] = pos;
+    document.querySelectorAll(`#pos9-box-${key} .pos9-btn`).forEach(b => b.classList.toggle("active", b.getAttribute("data-pos") === pos));
+  }
+  function getPos9(key, fallback) { return POS9_STATE[key] || fallback || "tr"; }
+
+  /* [BLOCO 3.4] MOTOR IMGBB DUAL, LOGIN, SALVAMENTO BLINDADO & DESFAZER 1X */
+  function parseFramePart(str) { const m = String(str || "").match(/(\d+),(\d+),(\d+)/); return !m ? { x: 50, y: 50, z: 100 } : { x: Math.min(100, Math.max(0, Number(m[1]))), y: Math.min(100, Math.max(0, Number(m[2]))), z: Math.min(300, Math.max(40, Number(m[3]))) }; }
+  function parseImgMeta(raw) { const s = String(raw || "").trim(); if (!s) return { cleanUrl: "", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; const mSite = s.match(/#gpos=(\d+,\d+,\d+)/i), mMob = s.match(/#gmob=(\d+,\d+,\d+)/i), cleanUrl = s.replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim(), site = mSite ? parseFramePart(mSite[1]) : { x: 50, y: 50, z: 100 }, mob = mMob ? parseFramePart(mMob[1]) : Object.assign({}, site); return { cleanUrl, site, mob }; }
+  function buildImgUrlDual(cleanUrl, site, mob) { const u = String(cleanUrl || "").replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim(); if (!u) return ""; let out = u; if (Number(site.x) !== 50 || Number(site.y) !== 50 || Number(site.z) !== 100) out += `#gpos=${site.x},${site.y},${site.z}`; if (Number(mob.x) !== 50 || Number(mob.y) !== 50 || Number(mob.z) !== 100) out += `#gmob=${mob.x},${mob.y},${mob.z}`; return out; }
+  function imgFrameStyle(x, y, z) { return `object-fit:contain; object-position:center; transform:translate(${((Number(x)-50)*1.2).toFixed(1)}%,${((Number(y)-50)*1.2).toFixed(1)}%) scale(${(Number(z||100)/100).toFixed(2)}); transform-origin:center;`; }
+  function cdnImg(url, w) { const { cleanUrl } = parseImgMeta(url); if (!cleanUrl) return ""; if (cleanUrl.startsWith("data:") || cleanUrl.startsWith("https://wsrv.nl/")) return cleanUrl; return `https://wsrv.nl/?url=${encodeURIComponent(cleanUrl)}&w=${w || 640}&output=webp&q=85`; }
+  function extractImgBB(raw) { const s = String(raw || "").trim(); if (!s) return ""; const mHtml = s.match(/<img[^>]+src=["']([^"']+)["']/i); if (mHtml?.[1]) return mHtml[1].trim(); const mBb = s.match(/\[img\](https?:\/\/[^\[]+)\[\/img\]/i); if (mBb?.[1]) return mBb[1].trim(); const mIbb = s.match(/https?:\/\/i\.ibb\.co\/[^\s"'<>)\]]+/i); if (mIbb?.[0]) return mIbb[0].trim(); return s.match(/https?:\/\/[^\s"'<>)\]]+/i)?.[0].trim() || ""; }
+
+  function syncSlotInputsFromState(slot) {
+    const st = IMG_SLOTS_STATE[slot] || { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } };
+    const active = st.target === "mob" ? st.mob : st.site;
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    set("url-" + slot, buildImgUrlDual(st.cleanUrl, st.site, st.mob));
+    set("pos-x-" + slot, active.x); set("pos-y-" + slot, active.y); set("pos-z-" + slot, active.z);
+    document.getElementById("tgt-site-" + slot)?.classList.toggle("active", st.target !== "mob");
+    document.getElementById("tgt-mob-" + slot)?.classList.toggle("active", st.target === "mob");
+    const box = document.getElementById("prev-" + slot), mobBox = document.getElementById("prev-mob-" + slot);
+    const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setT("lbl-x-" + slot, active.x + "%"); setT("lbl-y-" + slot, active.y + "%"); setT("lbl-z-" + slot, active.z + "%");
+    if (!st.cleanUrl) { if (box) box.innerHTML = "<span>Sem imagem</span>"; if (mobBox) mobBox.innerHTML = "<span>90×90</span>"; return; }
+    if (box) box.innerHTML = `<img src="${cdnImg(st.cleanUrl, 640)}" style="${imgFrameStyle(st.site.x, st.site.y, st.site.z)}" onerror="this.src='${esc(st.cleanUrl)}'">`;
+    if (mobBox) mobBox.innerHTML = `<img src="${cdnImg(st.cleanUrl, 320)}" style="${imgFrameStyle(st.mob.x, st.mob.y, st.mob.z)}" onerror="this.src='${esc(st.cleanUrl)}'">`;
+  }
+  function loadImgSlot(slot, fullUrl) { const m = parseImgMeta(fullUrl); IMG_SLOTS_STATE[slot] = { cleanUrl: m.cleanUrl, target: "site", site: Object.assign({}, m.site), mob: Object.assign({}, m.mob) }; syncSlotInputsFromState(slot); }
+  function switchImgTarget(slot, target) { if (!IMG_SLOTS_STATE[slot]) loadImgSlot(slot, document.getElementById("url-" + slot)?.value || ""); IMG_SLOTS_STATE[slot].target = target === "mob" ? "mob" : "site"; syncSlotInputsFromState(slot); }
+  function handleImgBBInput(slot) { const rawEl = document.getElementById("raw-" + slot); if (!rawEl) return; const ex = extractImgBB(rawEl.value); if (!ex) return; if (!IMG_SLOTS_STATE[slot]) IMG_SLOTS_STATE[slot] = { cleanUrl: ex, target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; else IMG_SLOTS_STATE[slot].cleanUrl = ex; rawEl.value = ex; syncSlotInputsFromState(slot); }
+  function updateImgFrame(slot) { if (!IMG_SLOTS_STATE[slot]) loadImgSlot(slot, document.getElementById("url-" + slot)?.value || ""); const st = IMG_SLOTS_STATE[slot], x = Number(document.getElementById("pos-x-" + slot)?.value ?? 50), y = Number(document.getElementById("pos-y-" + slot)?.value ?? 50), z = Number(document.getElementById("pos-z-" + slot)?.value ?? 100); if (st.target === "mob") st.mob = { x, y, z }; else st.site = { x, y, z }; syncSlotInputsFromState(slot); }
+  function resetImgFrame(slot) { if (!IMG_SLOTS_STATE[slot]) return; const st = IMG_SLOTS_STATE[slot]; if (st.target === "mob") st.mob = { x: 50, y: 50, z: 100 }; else st.site = { x: 50, y: 50, z: 100 }; syncSlotInputsFromState(slot); }
+  function removerImgSlot(slot) { const r = document.getElementById("raw-" + slot), u = document.getElementById("url-" + slot); if (r) r.value = ""; if (u) u.value = ""; IMG_SLOTS_STATE[slot] = { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; syncSlotInputsFromState(slot); }
+
+  async function apiPost(payload) {
+    try {
+      const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ pin: ADMIN_PIN }, payload)) });
+      const txt = await res.text();
+      try { return JSON.parse(txt); } catch (e) { return { ok: false, error: "Resposta inválida do Apps Script." }; }
+    } catch (e) { return { ok: false, error: "Falha de conexão." }; }
+  }
+
+  async function doLogin() {
+    const pin = document.getElementById("pin-input").value.trim();
+    if (!pin) { toast("DIGITE A SENHA DE ADMINISTRADOR", true); return; }
+    const btn = document.getElementById("btn-login");
+    btn.disabled = true; btn.textContent = "⏳ VALIDANDO...";
+    ADMIN_PIN = pin;
+    const auth = await apiPost({ action: "login" });
+    if (!auth?.ok) { ADMIN_PIN = ""; btn.disabled = false; btn.textContent = "🔓 ACESSAR DESIGNER GARDO"; toast(auth?.error || "SENHA INCORRETA", true); return; }
+    loadRecentColors();
+    await recarregarDesigner(false);
+    btn.disabled = false; btn.textContent = "🔓 ACESSAR DESIGNER GARDO";
+    document.getElementById("login-screen").style.display = "none";
+    document.getElementById("des-app").style.display = "block";
+    document.getElementById("floating-action-bar").style.display = "block";
+    gardoPageView("/designer", "DESIGNER GARDO EDIT");
+    toast("DESIGNER GARDO LIBERADO, SENHOR ALAN!");
+  }
+
+  /* Carregamento sem cache (?nocache=1) — nunca sobrescreve nada sozinho durante edição */
+  async function recarregarDesigner(showToast) {
+    setSyncStatus("syncing", "CARREGANDO...");
+    try {
+      const res = await fetch(API_URL + "?nocache=1&t=" + Date.now(), { redirect: "follow", cache: "no-store" });
+      const data = await res.json();
+      if (!data?.ok) throw new Error("Falha ao carregar");
+      PUBLIC_DATA = data;
+      PUBLIC_DATA.menu = (data.menu || []).slice().sort((a, b) => Number(a.ordem ?? 9999) - Number(b.ordem ?? 9999));
+      try { SITE_CFG = typeof data.config?.siteCustomConfig === "string" ? JSON.parse(data.config.siteCustomConfig) : (data.config?.siteCustomConfig || {}); } catch (e) { SITE_CFG = {}; }
+      try { INST_DATA = typeof data.config?.gardoInstitucional === "string" ? JSON.parse(data.config.gardoInstitucional) : (data.config?.gardoInstitucional || {}); } catch (e) { INST_DATA = {}; }
+      if (Array.isArray(SITE_CFG.recentColors) && SITE_CFG.recentColors.length === 4) recentColors = SITE_CFG.recentColors.slice();
+      itemStylesMap = (SITE_CFG.itemStyles && typeof SITE_CFG.itemStyles === "object") ? Object.assign({}, SITE_CFG.itemStyles) : {};
+      customBlocksArr = Array.isArray(SITE_CFG.customBlocks) ? SITE_CFG.customBlocks.slice() : [];
+      customPopupsArr = Array.isArray(SITE_CFG.customPopups) ? SITE_CFG.customPopups.slice() : [];
+      renderDesignerAll();
+      setSyncStatus("ok");
+      if (showToast) toast("DADOS RECARREGADOS DA PLANILHA!");
+    } catch (e) { setSyncStatus("err"); if (showToast) toast("ERRO AO CARREGAR DADOS", true); }
+  }
+
+  function openDesTab(id, btn) {
+    document.querySelectorAll(".d-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".d-tab").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-" + id)?.classList.add("active");
+    if (btn) btn.classList.add("active");
+    const sb = document.getElementById("des-scroll-body");
+    if (sb) sb.scrollTop = 0;
+  }
+
+  /* Desfazer 1x — restaura snapshot anterior direto da planilha */
+  async function desfazerUltimaAlteracao() {
+    if (!confirm("Desfazer a última alteração publicada no site?")) return;
+    const btn = document.getElementById("btn-undo-1x");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ DESFAZENDO..."; }
+    const r = await apiPost({ action: "undoConfig", key: "siteCustomConfig" });
+    if (btn) { btn.disabled = false; btn.textContent = "↩️ DESFAZER (1X)"; }
+    if (!r?.ok) { toast(r?.error || "NADA PARA DESFAZER", true); return; }
+    await recarregarDesigner(false);
+    broadcastEcossistema();
+    toast("ÚLTIMA ALTERAÇÃO DESFEITA E RESTAURADA NO SITE!");
+  }
+  /* [BLOCO 3.5] RENDERIZAÇÃO DOS 5 MENUS DO DESIGNER */
+  const TRIGGER_LABELS = { ON_LOAD: "Abertura do site", ON_CLOSED_CLICK: "Loja fechada", ON_DESTAQUE_CLICK: "Clique em Destaque", ON_ITEM_CLICK: "Clique em Item", ON_ADD_CART: "Após adicionar item", ON_CART_OPEN: "Ao abrir carrinho", ON_CAT_FILTER: "Ao filtrar categoria", ON_COUPON_CLICK: "Ao aplicar cupom", ON_BTN_EMPRESA: "Ao clicar em GARDO", ON_EXIT_INTENT: "Intenção de saída", CUSTOM_SELECTOR: "Seletor específico" };
+
+  function renderDesignerAll() {
+    const sc = SITE_CFG || {};
+    const sv = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; };
+    const sb = (id, v, def) => { const el = document.getElementById(id); if (el) el.value = (v === undefined ? def : !!v) ? "true" : "false"; };
+
+    /* Menu 1 — Identidade, Cores & Selo Padrão */
+    sv("ed-site-slogan", sc.slogan || "POTÊNCIA NO SABOR • VELOCIDADE NO DELIVERY");
+    sv("ed-site-sec-dest", sc.secDestTitle || "DESTAQUES DO DIA");
+    sv("ed-site-desc", sc.subDesc || "Sanduíches artesanais no pão brioche com Blend bovino suculento e o exclusivo Molho Supremo sem conservantes.");
+    sv("ed-site-badge-open", sc.badgeOpen || "GRID ABERTO AGORA");
+    sv("ed-site-badge-closed", sc.badgeClosed || "ESTAMOS NO BOX AJUSTANDO A COZINHA");
+    sv("ed-site-btn-cart", sc.btnCartText || "VER MEU PEDIDO");
+    sv("ed-site-footer", sc.footer || "GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00");
+    mountColorPro("cp-wrap-primary", "themePrimary", sc.themePrimary || "#FF4F00");
+    mountColorPro("cp-wrap-gold", "themeGold", sc.themeGold || "#F5A623");
+    mountColorPro("cp-wrap-surface", "themeSurface", sc.themeSurface || "#121215");
+    sb("ed-seal-desk", sc.sealDesk, true); sb("ed-seal-mob", sc.sealMob, true);
+    sb("ed-seal-dest", sc.sealDest, true); sb("ed-seal-modal", sc.sealModal, true);
+    sv("ed-seal-text", sc.sealText || "IMAGEM ILUSTRATIVA");
+    mountPos9("pos9-global-seal", "globalSealPos", sc.sealPos || "tr");
+
+    /* Menu 2 — Cardápio */
+    renderAdminMenu();
+
+    /* Menu 3 — Destaques, Blocos Livres & Enquete */
+    mountColorPro("cp-wrap-cb-border", "cbBorder", "#FF4F00");
+    renderDestaques();
+    renderCustomBlocksList();
+    renderEnquete();
+
+    /* Menu 4 — Upsells, Faixas Paddock & Pop-ups */
+    sb("ed-up1-on", sc.up1On, true); sv("ed-up1-t", sc.up1Title || "TOQUE AGRIDOCE ARTESANAL"); sv("ed-up1-k", sc.up1Key || "GELEIA");
+    sb("ed-up2-on", sc.up2On, true); sv("ed-up2-t", sc.up2Title || "TURBINE SEU BURGER"); sv("ed-up2-k", sc.up2Key || "BACON");
+    sb("ed-up3-on", sc.up3On, true); sv("ed-up3-t", sc.up3Title || "MAIS SABOR ARTESANAL"); sv("ed-up3-k", sc.up3Key || "MOLHO");
+    const tiers = Array.isArray(sc.loyaltyTiers) && sc.loyaltyTiers.length >= 3 ? sc.loyaltyTiers : [{ pts: 50, pct: 5 }, { pts: 100, pct: 10 }, { pts: 200, pct: 15 }];
+    sb("ed-loy-on", sc.loyaltyOn, true); sv("ed-loy-min", sc.loyaltyMinPts || 50);
+    sv("ed-lt1-p", tiers[0]?.pts || 50); sv("ed-lt1-d", tiers[0]?.pct || 5);
+    sv("ed-lt2-p", tiers[1]?.pts || 100); sv("ed-lt2-d", tiers[1]?.pct || 10);
+    sv("ed-lt3-p", tiers[2]?.pts || 200); sv("ed-lt3-d", tiers[2]?.pct || 15);
+    sb("ed-pop-closed-on", sc.popClosedOn, true); sv("ed-pop-closed-tit", sc.popClosedTit || "ESTAMOS NO BOX AGORA!");
+    sv("ed-pop-closed-btn", sc.popClosedBtn || "ENTENDI • VER CARDÁPIO"); sv("ed-pop-closed-txt", sc.popClosedTxt || "Abrimos de quarta a domingo a partir das 18h30!");
+    sb("ed-pop-pix-on", sc.popPixOn, true); sv("ed-pop-pix", sc.popPix || "");
+    sb("ed-pop-card-on", sc.popCardOn, true); sv("ed-pop-card", sc.popCard || "");
+    sb("ed-pop-cash-on", sc.popCashOn, true); sv("ed-pop-cash", sc.popCash || "");
+    sb("ed-pop-done-on", sc.popDoneOn, true); sv("ed-pop-done-tit", sc.popDoneTit || "OBRIGADO PELA PREFERÊNCIA!"); sv("ed-pop-done", sc.popDone || "");
+    sb("ed-pop-quiz-on", sc.popQuizOn, true); sv("ed-pop-quiz-win", sc.popQuizWin || "Você ganhou seu cupom exclusivo do dia!"); sv("ed-pop-quiz-lose", sc.popQuizLose || "Não foi dessa vez! Tente na próxima rodada.");
+    sb("ed-pop-dest-on", sc.popDestOn, true); sv("ed-pop-dest-btn", sc.popDestBtn || "CONTINUAR");
+    mountColorPro("cp-wrap-pop-border", "popBorder", "#FF4F00");
+    renderCustomPopupsList();
+
+    /* Menu 5 — Página Institucional (GARDO) */
+    renderInstitucional();
+  }
+
+  /* [BLOCO 3.6] MENU 2 — CARDÁPIO, ORDENAÇÃO 4-VIAS & EDITOR INDIVIDUAL */
+  function getItemStyle(id) {
+    const sc = SITE_CFG || {}, st = itemStylesMap[id] || {}, oldSeal = (sc.itemSeals && sc.itemSeals[id]) || {};
+    return {
+      tagPos: st.tagPos || "tl",
+      tagBg: st.tagBg || "#F5A623",
+      tagColor: st.tagColor || "#111111",
+      sealSite: st.sealSite !== undefined ? !!st.sealSite : (oldSeal.site !== undefined ? !!oldSeal.site : sc.sealDesk !== false),
+      sealMob: st.sealMob !== undefined ? !!st.sealMob : (oldSeal.mob !== undefined ? !!oldSeal.mob : sc.sealMob !== false),
+      sealText: st.sealText || sc.sealText || "IMAGEM ILUSTRATIVA",
+      sealPos: st.sealPos || sc.sealPos || "tr"
+    };
+  }
+
+  async function moverItemOrdem(id, dir) {
+    const arr = PUBLIC_DATA.menu || [], idx = arr.findIndex(x => x.id === id);
+    if (idx === -1) return;
+    let target = idx;
+    if (dir === "top") target = 0;
+    else if (dir === "up") target = Math.max(0, idx - 1);
+    else if (dir === "down") target = Math.min(arr.length - 1, idx + 1);
+    else if (dir === "bottom") target = arr.length - 1;
+    if (target === idx) return;
+    const [moved] = arr.splice(idx, 1);
+    arr.splice(target, 0, moved);
+    arr.forEach((it, i) => { it.ordem = i + 1; });
+    renderAdminMenu();
+    const r = await apiPost({ action: "reorderMenu", ids: arr.map(x => x.id) });
+    if (!r?.ok) { toast("ERRO AO REORDENAR NA PLANILHA", true); return; }
+    broadcastEcossistema();
+    toast("POSIÇÃO ATUALIZADA NO SITE!");
+  }
+
+  function renderAdminMenu() {
+    const el = document.getElementById("admin-menu-list"); if (!el) return;
+    const list = PUBLIC_DATA.menu || [], total = list.length;
+    el.innerHTML = list.map((item, idx) => {
+      const m = parseImgMeta(item.img), st = getItemStyle(item.id);
+      const imgHtml = m.cleanUrl ? `<img src="${cdnImg(m.cleanUrl, 640)}" style="${imgFrameStyle(m.site.x, m.site.y, m.site.z)}" loading="lazy" onerror="this.src='${esc(m.cleanUrl)}'">` : `<span>Sem imagem</span>`;
+      const isFirst = idx === 0, isLast = idx === total - 1;
+      return `<div class="m-item-card"><div class="m-item-thumb">${imgHtml}</div><div class="m-item-body"><div style="font-size:11px; color:var(--orange); font-weight:900; text-transform:uppercase;">#${idx+1} • ${esc(item.cat)} • ${item.ativo?'ATIVO':'OCULTO'} ${item.pausado?'• PAUSADO':''}</div><div style="font-size:16px; font-weight:900; color:#fff;">${esc(item.name)}</div><div style="font-size:12px; color:var(--muted);">Tag: <strong>${esc(item.tag||'—')}</strong> (${st.tagPos.toUpperCase()}) • Selo: D:${st.sealSite?'ON':'OFF'} / M:${st.sealMob?'ON':'OFF'} (${st.sealPos.toUpperCase()})</div><div style="font-size:17px; font-weight:900; color:#4ade80;">${fmt(item.price)}</div><div class="order-bar-4"><button type="button" class="ord-btn" ${isFirst?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','top')">⏫ TOPO</button><button type="button" class="ord-btn" ${isFirst?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','up')">⬆️ SUBIR</button><button type="button" class="ord-btn" ${isLast?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','down')">⬇️ DESCER</button><button type="button" class="ord-btn" ${isLast?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','bottom')">⏬ ÚLTIMO</button></div><div class="grid-2" style="margin-top:auto;"><button type="button" class="btn-orange" onclick="abrirModalItem('${escJs(item.id)}')">✏️ EDITAR CARD</button><button type="button" class="${item.pausado?'btn-green':'btn-gold'}" onclick="togglePausaItem('${escJs(item.id)}', ${!item.pausado})">${item.pausado?'▶ REATIVAR':'⏸ PAUSAR'}</button></div><div class="grid-2"><button type="button" class="btn-sec" onclick="toggleAtivoItem('${escJs(item.id)}', ${!item.ativo})">${item.ativo?'👁️ OCULTAR':'👁️ EXIBIR'}</button><button type="button" class="btn-del-fast" onclick="excluirItem('${escJs(item.id)}','${escJs(item.name)}')">🗑️ EXCLUIR</button></div></div></div>`;
+    }).join("");
+  }
+
+  async function criarNovoItem() {
+    const name = document.getElementById("n-name").value.trim().toUpperCase(), price = parseDec(document.getElementById("n-price").value);
+    if (!name || price <= 0) { toast("INFORME NOME E PREÇO VÁLIDO", true); return; }
+    const st = IMG_SLOTS_STATE["n-img"], finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-n-img").value.trim();
+    const oldVal = document.getElementById("n-old").value.trim();
+    const novoObj = { ativo: true, pausado: false, ordem: (PUBLIC_DATA.menu?.length || 0) + 1, name, cat: document.getElementById("n-cat").value, price, precoAntigo: oldVal ? parseDec(oldVal) : null, tag: document.getElementById("n-tag").value.trim().toUpperCase(), flag: document.getElementById("n-flag").value, featured: document.getElementById("n-feat").value === "true", desc: document.getElementById("n-desc").value.trim().toUpperCase(), img: finalImg };
+    const r = await apiPost(Object.assign({ action: "addItem" }, novoObj));
+    if (!r?.ok) { toast("ERRO AO CRIAR ITEM", true); return; }
+    novoObj.id = r.id || ("item-" + Date.now());
+    PUBLIC_DATA.menu.push(novoObj);
+    renderAdminMenu(); broadcastEcossistema();
+    ["n-name","n-price","n-old","n-tag","n-desc"].forEach(id => document.getElementById(id).value = "");
+    removerImgSlot("n-img");
+    toast("NOVO ITEM PUBLICADO NO CARDÁPIO!");
+  }
+
+  function abrirModalItem(id) {
+    const it = (PUBLIC_DATA.menu || []).find(x => x.id === id); if (!it) return;
+    const st = getItemStyle(id);
+    document.getElementById("ed-id").value = it.id;
+    document.getElementById("ed-item-id-lbl").textContent = it.id;
+    document.getElementById("ed-name").value = it.name;
+    document.getElementById("ed-cat").value = it.cat;
+    document.getElementById("ed-price").value = it.price;
+    document.getElementById("ed-old").value = it.precoAntigo || "";
+    document.getElementById("ed-flag").value = it.flag || "";
+    document.getElementById("ed-feat").value = it.featured ? "true" : "false";
+    document.getElementById("ed-desc").value = it.desc || "";
+    document.getElementById("ed-tag").value = it.tag || "";
+    mountPos9("pos9-ed-tag", "edTagPos", st.tagPos);
+    mountColorPro("cp-wrap-ed-tag-bg", "edTagBg", st.tagBg);
+    mountColorPro("cp-wrap-ed-tag-txt", "edTagTxt", st.tagColor);
+    document.getElementById("ed-selo-site").value = st.sealSite ? "true" : "false";
+    document.getElementById("ed-selo-mob").value = st.sealMob ? "true" : "false";
+    document.getElementById("ed-selo-txt").value = st.sealText;
+    mountPos9("pos9-ed-seal", "edSealPos", st.sealPos);
+    document.getElementById("raw-ed-img").value = parseImgMeta(it.img || "").cleanUrl;
+    loadImgSlot("ed-img", it.img || "");
+    document.getElementById("edit-item-modal").classList.add("open");
+  }
+  function fecharModalItem() { document.getElementById("edit-item-modal").classList.remove("open"); }
+
+  async function salvarEdicaoItem() {
+    const id = document.getElementById("ed-id").value;
+    const stImg = IMG_SLOTS_STATE["ed-img"], finalImg = stImg ? buildImgUrlDual(stImg.cleanUrl, stImg.site, stImg.mob) : document.getElementById("url-ed-img").value.trim();
+    const oldVal = document.getElementById("ed-old").value.trim();
+    const updated = { id, name: document.getElementById("ed-name").value.trim().toUpperCase(), cat: document.getElementById("ed-cat").value, price: parseDec(document.getElementById("ed-price").value), precoAntigo: oldVal ? parseDec(oldVal) : null, tag: document.getElementById("ed-tag").value.trim().toUpperCase(), flag: document.getElementById("ed-flag").value, featured: document.getElementById("ed-feat").value === "true", desc: document.getElementById("ed-desc").value.trim().toUpperCase(), img: finalImg };
+    itemStylesMap[id] = {
+      tagPos: getPos9("edTagPos", "tl"),
+      tagBg: getColorPro("edTagBg", "#F5A623"),
+      tagColor: getColorPro("edTagTxt", "#111111"),
+      sealSite: document.getElementById("ed-selo-site").value === "true",
+      sealMob: document.getElementById("ed-selo-mob").value === "true",
+      sealText: document.getElementById("ed-selo-txt").value.trim().toUpperCase() || "IMAGEM ILUSTRATIVA",
+      sealPos: getPos9("edSealPos", "tr")
+    };
+    const btn = document.getElementById("btn-save-edit-item");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO CARD..."; }
+    const [rItem] = await Promise.all([apiPost(Object.assign({ action: "updateItem" }, updated)), salvarTudoDesigner(true)]);
+    if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR CARD NO SITE"; }
+    if (!rItem?.ok) { toast("ERRO AO SALVAR CARD", true); return; }
+    const idx = (PUBLIC_DATA.menu || []).findIndex(x => x.id === id);
+    if (idx !== -1) PUBLIC_DATA.menu[idx] = Object.assign({}, PUBLIC_DATA.menu[idx], updated);
+    renderAdminMenu(); fecharModalItem(); broadcastEcossistema();
+    toast("CARD, TAG E SELO SALVOS NO SITE!");
+  }
+
+  async function togglePausaItem(id, pausado) { const it = (PUBLIC_DATA.menu||[]).find(x => x.id === id); if (it) { it.pausado = pausado; renderAdminMenu(); } await apiPost({ action: "updateItem", id, pausado }); broadcastEcossistema(); toast(pausado ? "ITEM PAUSADO!" : "ITEM REATIVADO!"); }
+  async function toggleAtivoItem(id, ativo) { const it = (PUBLIC_DATA.menu||[]).find(x => x.id === id); if (it) { it.ativo = ativo; renderAdminMenu(); } await apiPost({ action: "updateItem", id, ativo }); broadcastEcossistema(); toast(ativo ? "ITEM VISÍVEL!" : "ITEM OCULTO!"); }
+  async function excluirItem(id, nome) { if (!confirm(`Excluir "${nome}" do cardápio?`)) return; PUBLIC_DATA.menu = (PUBLIC_DATA.menu||[]).filter(x => x.id !== id); renderAdminMenu(); await apiPost({ action: "deleteItem", id }); broadcastEcossistema(); toast("ITEM EXCLUÍDO!"); }
+
+  /* [BLOCO 3.7] MENU 3 & 4 — DESTAQUES, BLOCOS LIVRES (4-VIAS), ENQUETE & POP-UPS */
+  function renderDestaques() {
+    const destMetaMap = (SITE_CFG.destaquesMeta && typeof SITE_CFG.destaquesMeta === "object") ? SITE_CFG.destaquesMeta : {};
+    const destBase = Array.isArray(PUBLIC_DATA.destaques) ? PUBLIC_DATA.destaques.slice(0, 2) : [];
+    const dests = [0, 1].map(i => destBase[i] || { id: "destaque-" + (i+1), ativo: false, tipoAcao: "anuncio", tag: "", titulo: "", desc: "", btnTexto: "", valorAcao: "", img: "" });
+    document.getElementById("destaques-list").innerHTML = dests.map((d, idx) => {
+      const slot = "dest-" + idx, m = parseImgMeta(d.img || ""), meta = destMetaMap[d.id] || {}, seloMode = meta.seloMode || (d.seloIlustrativa === false ? "NONE" : "AMBOS");
+      IMG_SLOTS_STATE[slot] = { cleanUrl: m.cleanUrl, target: "site", site: m.site, mob: m.mob };
+      const tipoAtual = d.tipoAcao || "anuncio";
+      return `<div class="card"><div class="card-head"><h3>⭐ DESTAQUE ${idx+1} (${esc(d.id)})</h3><span class="badge-pill">${d.ativo?'ATIVO':'OCULTO'}</span></div><div class="grid-3"><div class="field"><label>Status</label><select id="d-ativo-${idx}"><option value="true" ${d.ativo?'selected':''}>Ativo</option><option value="false" ${!d.ativo?'selected':''}>Oculto</option></select></div><div class="field"><label>Formato</label><select id="d-tipo-${idx}"><option value="anuncio" ${tipoAtual==='anuncio'||tipoAtual==='link'?'selected':''}>Anúncio</option><option value="enquete" ${tipoAtual==='enquete'?'selected':''}>Enquete</option><option value="item" ${tipoAtual==='item'?'selected':''}>Combo / Item</option><option value="cupom" ${tipoAtual==='cupom'?'selected':''}>Cupom</option></select></div><div class="field"><label>Tag</label><input type="text" id="d-tag-${idx}" class="input upper-input" value="${esc(d.tag)}"></div></div><div class="grid-2"><div class="field"><label>Título</label><input type="text" id="d-tit-${idx}" class="input upper-input" value="${esc(d.titulo)}"></div><div class="field"><label>Botão</label><input type="text" id="d-btn-${idx}" class="input upper-input" value="${esc(d.btnTexto||'ACESSAR AGORA')}"></div></div><div class="field"><label>Descrição</label><input type="text" id="d-desc-${idx}" class="input upper-input" value="${esc(d.desc)}"></div><div class="field"><label>Link / ID / Cupom</label><input type="text" id="d-val-${idx}" class="input" value="${esc(d.valorAcao)}"></div><div class="grid-3"><div class="field"><label>Selo na Foto</label><select id="d-selo-${idx}"><option value="NONE" ${seloMode==='NONE'?'selected':''}>Ocultar</option><option value="AMBOS" ${seloMode==='AMBOS'?'selected':''}>Desktop + Mobile</option><option value="DESKTOP" ${seloMode==='DESKTOP'?'selected':''}>Somente Desktop</option><option value="MOBILE" ${seloMode==='MOBILE'?'selected':''}>Somente Mobile</option></select></div><div class="field"><label>Pop-up ao Clicar</label><select id="d-pop-on-${idx}"><option value="false" ${!meta.popOn?'selected':''}>Desativada</option><option value="true" ${meta.popOn?'selected':''}>Ativa</option></select></div><div class="field"><label>Texto Pop-up</label><input type="text" id="d-pop-txt-${idx}" class="input" value="${esc(meta.popTxt||'')}"></div></div><div class="img-box"><div class="target-toggle-2"><button type="button" class="tgt-btn active" id="tgt-site-${slot}" onclick="switchImgTarget('${slot}','site')">🖥️ FOTO SITE</button><button type="button" class="tgt-btn" id="tgt-mob-${slot}" onclick="switchImgTarget('${slot}','mob')">📱 FOTO MOBILE</button></div><input type="text" id="raw-${slot}" class="input" value="${esc(m.cleanUrl)}" oninput="handleImgBBInput('${slot}')"><input type="hidden" id="url-${slot}" value="${esc(d.img||'')}"><div class="img-prev-grid"><div class="img-prev-slot"><span class="img-prev-lbl">Foto Site</span><div class="img-prev" id="prev-${slot}">${m.cleanUrl?`<img src="${cdnImg(m.cleanUrl,640)}" style="${imgFrameStyle(m.site.x,m.site.y,m.site.z)}">`:'<span>Sem imagem</span>'}</div></div><div class="img-prev-slot"><span class="img-prev-lbl mob">Mobile 90×90</span><div class="img-prev-mob" id="prev-mob-${slot}">${m.cleanUrl?`<img src="${cdnImg(m.cleanUrl,320)}" style="${imgFrameStyle(m.mob.x,m.mob.y,m.mob.z)}">`:'<span>90×90</span>'}</div></div></div><div class="img-controls"><div class="ctrl-row"><div class="ctrl-head"><span>↔ Horizontal</span><span id="lbl-x-${slot}">${m.site.x}%</span></div><input type="range" min="0" max="100" value="${m.site.x}" id="pos-x-${slot}" class="gardo-range" oninput="updateImgFrame('${slot}')"></div><div class="ctrl-row"><div class="ctrl-head"><span>↕ Vertical</span><span id="lbl-y-${slot}">${m.site.y}%</span></div><input type="range" min="0" max="100" value="${m.site.y}" id="pos-y-${slot}" class="gardo-range" oninput="updateImgFrame('${slot}')"></div><div class="ctrl-row"><div class="ctrl-head"><span>🔍 Zoom</span><span id="lbl-z-${slot}">${m.site.z}%</span></div><input type="range" min="40" max="300" value="${m.site.z}" id="pos-z-${slot}" class="gardo-range" oninput="updateImgFrame('${slot}')"></div><div class="grid-2"><button type="button" class="btn-sec" onclick="resetImgFrame('${slot}')">↺ CENTRALIZAR</button><button type="button" class="btn-del-fast" onclick="removerImgSlot('${slot}')">🗑️ REMOVER</button></div></div></div><div class="grid-2"><button type="button" class="btn-orange" onclick="salvarDestaque('${escJs(d.id)}', ${idx})">💾 SALVAR DESTAQUE ${idx+1}</button><button type="button" class="btn-del-fast" onclick="excluirDestaque('${escJs(d.id)}', ${idx})">🗑️ OCULTAR / LIMPAR</button></div></div>`;
+    }).join("");
+  }
+  async function salvarDestaque(id, idx) {
+    const slot = "dest-" + idx, st = IMG_SLOTS_STATE[slot], finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-" + slot).value.trim();
+    const seloMode = document.getElementById("d-selo-" + idx)?.value || "NONE", popOn = document.getElementById("d-pop-on-" + idx)?.value === "true", popTxt = document.getElementById("d-pop-txt-" + idx)?.value.trim() || "";
+    const payload = { action: "updateDestaque", id, ativo: document.getElementById("d-ativo-" + idx).value === "true", tag: document.getElementById("d-tag-" + idx).value.trim().toUpperCase(), titulo: document.getElementById("d-tit-" + idx).value.trim().toUpperCase(), btnTexto: document.getElementById("d-btn-" + idx).value.trim().toUpperCase(), desc: document.getElementById("d-desc-" + idx).value.trim().toUpperCase(), tipoAcao: document.getElementById("d-tipo-" + idx).value, valorAcao: document.getElementById("d-val-" + idx).value.trim(), img: finalImg, seloIlustrativa: seloMode !== "NONE" };
+    SITE_CFG.destaquesMeta = SITE_CFG.destaquesMeta || {};
+    SITE_CFG.destaquesMeta[id] = { seloMode, popOn, popTxt };
+    const [r] = await Promise.all([apiPost(payload), salvarTudoDesigner(true)]);
+    if (!r?.ok) { toast("ERRO AO SALVAR DESTAQUE", true); return; }
+    PUBLIC_DATA.destaques[idx] = Object.assign({}, PUBLIC_DATA.destaques[idx] || {}, payload);
+    renderDestaques(); broadcastEcossistema(); toast(`DESTAQUE ${idx+1} PUBLICADO!`);
+  }
+  async function excluirDestaque(id, idx) { if (!confirm(`Limpar e ocultar Destaque ${idx+1}?`)) return; const p = { action: "updateDestaque", id, ativo: false, titulo: "", desc: "", tag: "", btnTexto: "", valorAcao: "", img: "" }; await apiPost(p); PUBLIC_DATA.destaques[idx] = Object.assign({}, PUBLIC_DATA.destaques[idx]||{id}, p); renderDestaques(); broadcastEcossistema(); toast("DESTAQUE REMOVIDO!"); }
+
+  function limparFormBlock() { ["cb-id","cb-badge","cb-title","cb-body","cb-btn-txt","cb-btn-val","cb-img"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; }); document.getElementById("cb-ativo").value = "true"; document.getElementById("cb-pos").value = "TOPO"; document.getElementById("cb-device").value = "AMBOS"; setColorProValue("cbBorder", "#FF4F00", false); }
+  function renderCustomBlocksList() {
+    const box = document.getElementById("custom-blocks-list"); if (!box) return;
+    const total = customBlocksArr.length;
+    box.innerHTML = total ? customBlocksArr.map((b, idx) => `<div class="op-card ${b.ativo!==false?'st-pago':'st-cancelado'}"><div class="op-top"><span class="op-id">🧩 #${idx+1} ${esc(b.title)}</span><span class="op-tag info">${esc(b.pos||'TOPO')} • ${esc(b.device||'AMBOS')}</span></div><div style="font-size:12.5px; color:var(--muted);">${esc(b.body||'')}</div><div class="order-bar-4"><button type="button" class="ord-btn" ${idx===0?'disabled':''} onclick="moverBlockOrdem('${escJs(b.id)}','top')">⏫ TOPO</button><button type="button" class="ord-btn" ${idx===0?'disabled':''} onclick="moverBlockOrdem('${escJs(b.id)}','up')">⬆️ SUBIR</button><button type="button" class="ord-btn" ${idx===total-1?'disabled':''} onclick="moverBlockOrdem('${escJs(b.id)}','down')">⬇️ DESCER</button><button type="button" class="ord-btn" ${idx===total-1?'disabled':''} onclick="moverBlockOrdem('${escJs(b.id)}','bottom')">⏬ ÚLTIMO</button></div><div class="grid-3"><button type="button" class="btn-orange" onclick="editarCustomBlock('${escJs(b.id)}')">✏️ EDITAR</button><button type="button" class="${b.ativo!==false?'btn-gold':'btn-green'}" onclick="toggleCustomBlock('${escJs(b.id)}')">${b.ativo!==false?'⏸ OCULTAR':'▶ ATIVAR'}</button><button type="button" class="btn-del-fast" onclick="excluirCustomBlock('${escJs(b.id)}')">🗑️ EXCLUIR</button></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12.5px;">Nenhum bloco livre criado.</div>`;
+  }
+  async function moverBlockOrdem(id, dir) { const idx = customBlocksArr.findIndex(x => x.id === id); if (idx === -1) return; let t = dir==="top"?0:(dir==="up"?Math.max(0,idx-1):(dir==="down"?Math.min(customBlocksArr.length-1,idx+1):customBlocksArr.length-1)); if (t === idx) return; const [m] = customBlocksArr.splice(idx, 1); customBlocksArr.splice(t, 0, m); renderCustomBlocksList(); await salvarTudoDesigner(true); toast("ORDEM DOS BLOCOS ATUALIZADA!"); }
+  function editarCustomBlock(id) { const b = customBlocksArr.find(x => x.id === id); if (!b) return; ["cb-id","cb-badge","cb-title","cb-body","cb-btn-txt","cb-btn-val","cb-img"].forEach((k,i) => { const map = [b.id,b.badge,b.title,b.body,b.btnTxt,b.btnVal,b.img]; document.getElementById(k).value = map[i] || ""; }); document.getElementById("cb-ativo").value = b.ativo!==false?"true":"false"; document.getElementById("cb-pos").value = b.pos||"TOPO"; document.getElementById("cb-device").value = b.device||"AMBOS"; document.getElementById("cb-btn-action").value = b.btnAction||"CUPOM"; setColorProValue("cbBorder", b.borderColor||"#FF4F00", false); document.getElementById("cb-title")?.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  async function salvarCustomBlock() { const title = document.getElementById("cb-title").value.trim().toUpperCase(); if (!title) { toast("INFORME O TÍTULO DO BLOCO", true); return; } const exId = document.getElementById("cb-id").value.trim(), imgRaw = document.getElementById("cb-img").value.trim(), obj = { id: exId || ("blk-" + Date.now()), ativo: document.getElementById("cb-ativo").value === "true", pos: document.getElementById("cb-pos").value, device: document.getElementById("cb-device").value, borderColor: getColorPro("cbBorder", "#FF4F00"), badge: document.getElementById("cb-badge").value.trim().toUpperCase(), title, body: document.getElementById("cb-body").value.trim(), btnTxt: document.getElementById("cb-btn-txt").value.trim().toUpperCase(), btnAction: document.getElementById("cb-btn-action").value, btnVal: document.getElementById("cb-btn-val").value.trim(), img: imgRaw ? (extractImgBB(imgRaw) || imgRaw) : "" }; const idx = customBlocksArr.findIndex(x => x.id === obj.id); if (idx !== -1) customBlocksArr[idx] = obj; else customBlocksArr.push(obj); renderCustomBlocksList(); limparFormBlock(); await salvarTudoDesigner(true); toast("BLOCO PUBLICADO NO SITE!"); }
+  async function toggleCustomBlock(id) { const b = customBlocksArr.find(x => x.id === id); if (!b) return; b.ativo = b.ativo === false ? true : false; renderCustomBlocksList(); await salvarTudoDesigner(true); toast(b.ativo ? "BLOCO ATIVADO!" : "BLOCO OCULTADO!"); }
+  async function excluirCustomBlock(id) { if (!confirm("Excluir este bloco do site?")) return; customBlocksArr = customBlocksArr.filter(x => x.id !== id); renderCustomBlocksList(); await salvarTudoDesigner(true); toast("BLOCO EXCLUÍDO!"); }
+
+  function renderEnquete() { const eq = PUBLIC_DATA.enquete || {}; document.getElementById("eq-ativo").value = eq.ativo ? "true" : "false"; document.getElementById("eq-correta").value = eq.correta || "B"; document.getElementById("eq-perg").value = eq.pergunta || ""; document.getElementById("eq-a").value = eq.opcoes?.A || ""; document.getElementById("eq-b").value = eq.opcoes?.B || ""; document.getElementById("eq-c").value = eq.opcoes?.C || ""; document.getElementById("eq-d").value = eq.opcoes?.D || ""; document.getElementById("eq-tdesc").value = eq.tipoDesc || "porcentagem"; document.getElementById("eq-vdesc").value = eq.valorDesc || 10; document.getElementById("eq-min").value = eq.minimo || 30; }
+  async function salvarEnquete(resetarTrava) { const r = await apiPost({ action: "updateEnquete", ativo: document.getElementById("eq-ativo").value === "true", correta: document.getElementById("eq-correta").value, pergunta: document.getElementById("eq-perg").value.trim().toUpperCase(), opA: document.getElementById("eq-a").value.trim().toUpperCase(), opB: document.getElementById("eq-b").value.trim().toUpperCase(), opC: document.getElementById("eq-c").value.trim().toUpperCase(), opD: document.getElementById("eq-d").value.trim().toUpperCase(), tipoDesc: document.getElementById("eq-tdesc").value, valorDesc: parseDec(document.getElementById("eq-vdesc").value)||5, minimo: parseDec(document.getElementById("eq-min").value), resetarTrava }); if (!r?.ok) { toast("ERRO AO SALVAR ENQUETE", true); return; } broadcastEcossistema(); toast(resetarTrava ? "NOVA RODADA LIBERADA!" : "ENQUETE SALVA!"); }
+
+  function limparFormPopup() { ["cp-id","cp-target","cp-badge","cp-title","cp-body","cp-btn-txt","cp-btn-val","cp-img"].forEach(id => document.getElementById(id).value = ""); document.getElementById("cp-ativo").value = "true"; document.getElementById("cp-trigger").value = "ON_LOAD"; document.getElementById("cp-freq").value = "1X_SESSAO"; document.getElementById("cp-device").value = "AMBOS"; document.getElementById("cp-selo-on").value = "false"; setColorProValue("popBorder", "#FF4F00", false); }
+  function renderCustomPopupsList() { const box = document.getElementById("custom-popups-list"); if (!box) return; box.innerHTML = customPopupsArr.length ? customPopupsArr.map(p => `<div class="op-card ${p.ativo!==false?'st-pago':'st-cancelado'}"><div class="op-top"><span class="op-id">🪟 ${esc(p.title)}</span><span class="op-tag info">${esc(TRIGGER_LABELS[p.trigger]||p.trigger)}</span></div><div style="font-size:12.5px; color:var(--muted);">${esc(p.body)}</div><div class="grid-4"><button type="button" class="btn-blue" onclick="previewCustomPopupById('${escJs(p.id)}')">👁️ VER</button><button type="button" class="btn-orange" onclick="editarCustomPopup('${escJs(p.id)}')">✏️ EDITAR</button><button type="button" class="${p.ativo!==false?'btn-gold':'btn-green'}" onclick="toggleCustomPopup('${escJs(p.id)}')">${p.ativo!==false?'⏸ OCULTAR':'▶ ATIVAR'}</button><button type="button" class="btn-del-fast" onclick="excluirCustomPopup('${escJs(p.id)}')">🗑️ EXCLUIR</button></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12.5px;">Nenhuma pop-up personalizada criada.</div>`; }
+  function editarCustomPopup(id) { const p = customPopupsArr.find(x => x.id === id); if (!p) return; document.getElementById("cp-id").value = p.id; document.getElementById("cp-ativo").value = p.ativo!==false?"true":"false"; document.getElementById("cp-trigger").value = p.trigger||"ON_LOAD"; document.getElementById("cp-target").value = p.target||""; document.getElementById("cp-freq").value = p.freq||"1X_SESSAO"; document.getElementById("cp-device").value = p.device||"AMBOS"; document.getElementById("cp-selo-on").value = p.seloOn?"true":"false"; setColorProValue("popBorder", p.borderColor||"#FF4F00", false); document.getElementById("cp-badge").value = p.badge||""; document.getElementById("cp-title").value = p.title||""; document.getElementById("cp-body").value = p.body||""; document.getElementById("cp-btn-txt").value = p.btnTxt||""; document.getElementById("cp-btn-action").value = p.btnAction||"FECHAR"; document.getElementById("cp-btn-val").value = p.btnVal||""; document.getElementById("cp-img").value = p.img||""; document.getElementById("cp-title")?.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  async function salvarCustomPopup() { const title = document.getElementById("cp-title").value.trim().toUpperCase(), body = document.getElementById("cp-body").value.trim(); if (!title || !body) { toast("INFORME TÍTULO E MENSAGEM", true); return; } const exId = document.getElementById("cp-id").value.trim(), imgRaw = document.getElementById("cp-img").value.trim(), obj = { id: exId || ("pop-" + Date.now()), ativo: document.getElementById("cp-ativo").value === "true", trigger: document.getElementById("cp-trigger").value, target: document.getElementById("cp-target").value.trim(), freq: document.getElementById("cp-freq").value, device: document.getElementById("cp-device").value, seloOn: document.getElementById("cp-selo-on").value === "true", borderColor: getColorPro("popBorder", "#FF4F00"), badge: document.getElementById("cp-badge").value.trim().toUpperCase(), title, body, btnTxt: document.getElementById("cp-btn-txt").value.trim().toUpperCase() || "OK, ENTENDI", btnAction: document.getElementById("cp-btn-action").value, btnVal: document.getElementById("cp-btn-val").value.trim(), img: imgRaw ? (extractImgBB(imgRaw) || imgRaw) : "" }; const idx = customPopupsArr.findIndex(x => x.id === obj.id); if (idx !== -1) customPopupsArr[idx] = obj; else customPopupsArr.push(obj); renderCustomPopupsList(); limparFormPopup(); await salvarTudoDesigner(true); toast("POP-UP SALVA NO SITE!"); }
+  async function toggleCustomPopup(id) { const p = customPopupsArr.find(x => x.id === id); if (!p) return; p.ativo = p.ativo === false ? true : false; renderCustomPopupsList(); await salvarTudoDesigner(true); toast(p.ativo ? "POP-UP ATIVADA!" : "POP-UP OCULTADA!"); }
+  async function excluirCustomPopup(id) { if (!confirm("Excluir esta pop-up?")) return; customPopupsArr = customPopupsArr.filter(x => x.id !== id); renderCustomPopupsList(); await salvarTudoDesigner(true); toast("POP-UP EXCLUÍDA!"); }
+  function openPopupPreview(cfg) { const box = document.getElementById("prev-pop-box"), content = document.getElementById("prev-pop-content"); box.style.borderColor = cfg.borderColor || "#FF4F00"; const imgUrl = extractImgBB(cfg.img || ""); content.innerHTML = `${cfg.badge?`<span class="badge-pill" style="border-color:${esc(cfg.borderColor||'#FF4F00')}; color:${esc(cfg.borderColor||'#FF4F00')};">${esc(cfg.badge)}</span>`:""}${imgUrl?`<div style="width:100%; height:150px; background:#050506; border-radius:10px; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:4px; border:1px solid var(--border);"><img src="${cdnImg(imgUrl,480)}" style="width:100%; height:100%; object-fit:contain;"></div>`:""}<h3 style="font-family:var(--font-title); font-size:15.5px; color:#fff; text-transform:uppercase;">${esc(cfg.title||"POP-UP")}</h3><p style="font-size:13.5px; color:var(--muted);">${esc(cfg.body||"")}</p><button type="button" class="btn-orange" onclick="fecharModalPreviewPopup()">${esc(cfg.btnTxt||"ENTENDI")}</button>`; document.getElementById("popup-preview-modal").classList.add("open"); }
+  function previewPopupFromForm() { openPopupPreview({ badge: document.getElementById("cp-badge").value.trim().toUpperCase(), title: document.getElementById("cp-title").value.trim().toUpperCase(), body: document.getElementById("cp-body").value.trim(), btnTxt: document.getElementById("cp-btn-txt").value.trim().toUpperCase() || "ENTENDI", borderColor: getColorPro("popBorder", "#FF4F00"), img: document.getElementById("cp-img").value.trim() }); }
+  function previewCustomPopupById(id) { const p = customPopupsArr.find(x => x.id === id); if (p) openPopupPreview(p); }
+  function fecharModalPreviewPopup() { document.getElementById("popup-preview-modal").classList.remove("open"); }
+
+  /* [BLOCO 3.8] MENU 5 (INSTITUCIONAL) & SALVAMENTO GLOBAL EM LOTE */
+  function renderInstitucional() {
+    const d = INST_DATA || {}, rev = i => (d.reviews && d.reviews[i]) || {}, pil = i => (d.pillars && d.pillars[i]) || {};
+    const sv = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; };
+    sv("inst-slogan", d.slogan || ""); sv("inst-insta", d.insta || "https://www.instagram.com/gardoburger/");
+    sv("inst-whats", d.whats || "https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!"); sv("inst-gurl", d.gUrl || GOOGLE_REVIEWS_URL);
+    sv("inst-gnota", d.gNota || "5.0"); sv("inst-gmeta", d.gMeta || "Nota máxima no Google • Clientes reais em Goiânia");
+    [0,1,2].forEach(i => { sv(`inst-r${i+1}-n`, rev(i).nome || ""); sv(`inst-r${i+1}-t`, rev(i).texto || ""); sv(`inst-p${i+1}-t`, pil(i).titulo || ""); sv(`inst-p${i+1}-d`, pil(i).desc || ""); sv(`inst-p${i+1}-img`, pil(i).img || ""); });
+    sv("inst-ctit", d.chefTitle || ""); sv("inst-cimg", d.chefImg || ""); sv("inst-cp1", d.chefP1 || ""); sv("inst-cp2", d.chefP2 || "");
+  }
+
+  function buildSiteCfgFromDom() {
+    const gv = id => (document.getElementById(id)?.value ?? "").trim(), gb = id => (document.getElementById(id)?.value ?? "true") === "true", gn = (id, def) => { const n = Number(document.getElementById(id)?.value); return isNaN(n) || n <= 0 ? def : n; };
+    const tiers = [{ pts: gn("ed-lt1-p",50), pct: gn("ed-lt1-d",5), label: `${gn("ed-lt1-d",5)}% OFF` }, { pts: gn("ed-lt2-p",100), pct: gn("ed-lt2-d",10), label: `${gn("ed-lt2-d",10)}% OFF` }, { pts: gn("ed-lt3-p",200), pct: gn("ed-lt3-d",15), label: `${gn("ed-lt3-d",15)}% OFF` }].sort((a,b) => a.pts - b.pts);
+    return Object.assign({}, SITE_CFG, {
+      slogan: gv("ed-site-slogan").toUpperCase() || "POTÊNCIA NO SABOR • VELOCIDADE NO DELIVERY",
+      secDestTitle: gv("ed-site-sec-dest").toUpperCase() || "DESTAQUES DO DIA",
+      subDesc: gv("ed-site-desc"), badgeOpen: gv("ed-site-badge-open").toUpperCase() || "GRID ABERTO AGORA",
+      badgeClosed: gv("ed-site-badge-closed").toUpperCase() || "ESTAMOS NO BOX AJUSTANDO A COZINHA",
+      btnCartText: gv("ed-site-btn-cart").toUpperCase() || "VER MEU PEDIDO", footer: gv("ed-site-footer"),
+      themePrimary: getColorPro("themePrimary", "#FF4F00"), themeGold: getColorPro("themeGold", "#F5A623"), themeSurface: getColorPro("themeSurface", "#121215"),
+      recentColors: recentColors.slice(0, 4),
+      sealDesk: gb("ed-seal-desk"), sealMob: gb("ed-seal-mob"), sealDest: gb("ed-seal-dest"), sealModal: gb("ed-seal-modal"),
+      sealText: gv("ed-seal-text").toUpperCase() || "IMAGEM ILUSTRATIVA", sealPos: getPos9("globalSealPos", "tr"),
+      up1On: gb("ed-up1-on"), up1Title: gv("ed-up1-t").toUpperCase(), up1Key: gv("ed-up1-k").toUpperCase(),
+      up2On: gb("ed-up2-on"), up2Title: gv("ed-up2-t").toUpperCase(), up2Key: gv("ed-up2-k").toUpperCase(),
+      up3On: gb("ed-up3-on"), up3Title: gv("ed-up3-t").toUpperCase(), up3Key: gv("ed-up3-k").toUpperCase(),
+      loyaltyOn: gb("ed-loy-on"), loyaltyMinPts: gn("ed-loy-min", 50), loyaltyTiers: tiers,
+      popClosedOn: gb("ed-pop-closed-on"), popClosedTit: gv("ed-pop-closed-tit").toUpperCase(), popClosedBtn: gv("ed-pop-closed-btn").toUpperCase(), popClosedTxt: gv("ed-pop-closed-txt"),
+      popPixOn: gb("ed-pop-pix-on"), popPix: gv("ed-pop-pix"), popCardOn: gb("ed-pop-card-on"), popCard: gv("ed-pop-card"),
+      popCashOn: gb("ed-pop-cash-on"), popCash: gv("ed-pop-cash"), popDoneOn: gb("ed-pop-done-on"), popDoneTit: gv("ed-pop-done-tit").toUpperCase(), popDone: gv("ed-pop-done"),
+      popQuizOn: gb("ed-pop-quiz-on"), popQuizWin: gv("ed-pop-quiz-win"), popQuizLose: gv("ed-pop-quiz-lose"),
+      popDestOn: gb("ed-pop-dest-on"), popDestBtn: gv("ed-pop-dest-btn").toUpperCase(),
+      itemStyles: itemStylesMap, customBlocks: customBlocksArr, customPopups: customPopupsArr, updatedAt: Date.now()
+    });
+  }
+
+  function buildInstFromDom() {
+    const gv = id => (document.getElementById(id)?.value ?? "").trim();
+    return Object.assign({}, INST_DATA, {
+      slogan: gv("inst-slogan"), insta: gv("inst-insta"), whats: gv("inst-whats"), gUrl: gv("inst-gurl"), gNota: gv("inst-gnota"), gMeta: gv("inst-gmeta"),
+      reviews: [0,1,2].map(i => ({ nome: gv(`inst-r${i+1}-n`), texto: gv(`inst-r${i+1}-t`) })),
+      pillars: [0,1,2].map(i => Object.assign({}, (INST_DATA.pillars && INST_DATA.pillars[i]) || {}, { titulo: gv(`inst-p${i+1}-t`).toUpperCase(), desc: gv(`inst-p${i+1}-d`), img: extractImgBB(gv(`inst-p${i+1}-img`)) || gv(`inst-p${i+1}-img`) })),
+      chefTitle: gv("inst-ctit").toUpperCase(), chefImg: extractImgBB(gv("inst-cimg")) || gv("inst-cimg"), chefP1: gv("inst-cp1"), chefP2: gv("inst-cp2")
+    });
+  }
+
+  async function salvarTudoDesigner(silent) {
+    const btn = document.getElementById("btn-save-all-des");
+    if (btn && !silent) { btn.disabled = true; btn.textContent = "⏳ PUBLICANDO NO SITE..."; }
+    setSyncStatus("syncing");
+    SITE_CFG = buildSiteCfgFromDom();
+    INST_DATA = buildInstFromDom();
+    const r = await apiPost({ action: "updateConfigBatch", items: { siteCustomConfig: JSON.stringify(SITE_CFG), gardoInstitucional: JSON.stringify(INST_DATA) } });
+    if (btn && !silent) { btn.disabled = false; btn.textContent = "💾 SALVAR & PUBLICAR NO SITE"; }
+    if (!r?.ok) { setSyncStatus("err"); toast("ERRO AO PUBLICAR: " + (r?.error || "FALHA"), true); return false; }
+    PUBLIC_DATA.config = PUBLIC_DATA.config || {};
+    PUBLIC_DATA.config.siteCustomConfig = JSON.stringify(SITE_CFG);
+    PUBLIC_DATA.config.gardoInstitucional = JSON.stringify(INST_DATA);
+    broadcastEcossistema();
+    setSyncStatus("ok");
+    if (!silent) toast("100% DAS ALTERAÇÕES PUBLICADAS NO SITE!");
+    return true;
+  }
+</script>
+</body>
+</html>
