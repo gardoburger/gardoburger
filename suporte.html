@@ -2,12 +2,19 @@
 <html lang="pt-BR">
 
 <!-- =========================================================================
-     MÓDULO 01: CABEÇALHO, ANALYTICS (GA4/GTM) & DESIGN SYSTEM (CSS)
+     MÓDULO 01: CABEÇALHO, PWA, ANALYTICS (GA4/GTM) & DESIGN SYSTEM (CSS)
      ========================================================================= -->
 <head>
-  <!-- [BLOCO 1.1] METADADOS & VIEWPORT -->
+  <!-- [BLOCO 1.1] METADADOS, VIEWPORT & PWA -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GARDO SUPORTE">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./icon-192.png">
   <title>SUPORTE & OPERAÇÃO — GARDO BURGER</title>
 
   <!-- [BLOCO 1.2] GOOGLE ANALYTICS 4 (G-NNYPDQ2C7V) & DATA LAYER GTM (GTM-NZ6L95PM) -->
@@ -35,10 +42,11 @@
 
   <!-- [BLOCO 1.3] FONTES & PRECONNECT -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://wsrv.nl">
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-  <!-- [BLOCO 1.4] FOLHA DE ESTILOS (CSS) -->
+  <!-- [BLOCO 1.4] FOLHA DE ESTILOS (CSS — SIMETRIA DESKTOP & MOBILE) -->
   <style>
     /* [SUB-BLOCO 1.4.1] VARIÁVEIS DE COR, TIPOGRAFIA & RESET GLOBAL */
     :root {
@@ -91,9 +99,9 @@
       position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 9999;
       width: min(94%, 640px); padding: 11px 15px; border-radius: 11px;
       font-size: 13.5px; text-transform: uppercase; text-align: center;
-      display: none; font-weight: 900; box-shadow: 0 10px 28px rgba(0,0,0,0.9);
+      display: none; pointer-events: none; font-weight: 900; box-shadow: 0 10px 28px rgba(0,0,0,0.9);
     }
-    .live-bar.show { display: block; }
+    .live-bar.show { display: block; pointer-events: auto; }
     .live-bar.ok { background: #22c55e; color: #052e16; border: 2px solid #86efac; }
     .live-bar.err { background: #ef4444; color: #fff; border: 2px solid #fca5a5; }
 
@@ -101,21 +109,23 @@
       position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%;
       display: flex; flex-direction: column; overflow: hidden; background: #000000;
     }
-    /* [MICRO-BLOCO 1.4.2.1] Barra superior do ecossistema ajustada para 4 módulos */
+
+    /* [MICRO-BLOCO 1.4.2.1] Barra superior simétrica do ecossistema (4 módulos) */
     .frozen-eco-top {
       flex-shrink: 0; width: 100%; background: #000000;
       border-bottom: 1.5px solid var(--border); padding: 7px 12px; z-index: 60;
     }
     .eco-nav {
       max-width: 1180px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+      align-items: stretch;
     }
     .eco-btn {
       background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
       padding: 7px 6px; font-size: 11px; text-transform: uppercase; min-height: 36px; border-radius: 9px; gap: 4px;
     }
     .eco-btn:hover { color: #ffffff; border-color: var(--orange); }
-    .eco-btn.accent { color: #ffffff; border-color: rgba(255, 79, 0, 0.55); background: #140d0a; }
+    .eco-btn.accent { color: #ffffff; border-color: rgba(255, 79, 0, 0.72); background: #190d08; }
     @media (max-width: 520px) { .eco-btn { font-size: 9.8px; padding: 6px 4px; } }
 
     .sup-scroll-body {
@@ -137,7 +147,8 @@
     .sync-pill.err .sync-dot { background: var(--red); box-shadow: 0 0 7px var(--red); }
 
     .sticky-sup-nav {
-      position: sticky; top: 0; z-index: 55; background: #000000;
+      position: sticky; top: 0; z-index: 55; background: rgba(0, 0, 0, 0.96);
+      backdrop-filter: blur(8px);
       margin: 0 -12px 12px; padding: 8px 12px 10px;
       border-bottom: 2px solid var(--border); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.92);
     }
@@ -155,7 +166,8 @@
     }
     .s-tab.active { background: var(--orange); color: #ffffff; border-color: var(--orange); box-shadow: 0 0 14px rgba(255,79,0,0.35); }
     .s-panel { display: none; }
-    .s-panel.active { display: block; }
+    .s-panel.active { display: block; animation: supFadeIn 0.16s ease; }
+    @keyframes supFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     /* [SUB-BLOCO 1.4.4] TÍTULOS, LOGIN, CARDS, GRIDS & FORMULÁRIOS */
     .hero-title { font-family: var(--font-title); font-size: clamp(19px, 4.2vw, 31px); letter-spacing: 1.5px; text-transform: uppercase; text-align: center; line-height: 1.15; font-weight: 900; }
@@ -176,14 +188,16 @@
     .card-head h3 { font-family: var(--font-body); font-size: 15.5px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
     .badge-pill { font-family: var(--font-body); font-size: 10px; font-weight: 900; background: #050506; border: 1px solid var(--orange); color: var(--orange); padding: 2px 9px; border-radius: 999px; text-transform: uppercase; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; width: 100%; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; width: 100%; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
-    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; width: 100%; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; width: 100%; align-items: stretch; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; align-items: stretch; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 400px) { .grid-4 { grid-template-columns: 1fr; } }
 
     .field { display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 0; }
-    .field label { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .field label { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .crm-tag { font-size: 10px; color: var(--green); font-weight: 900; display: none; }
+    .crm-tag.show { display: inline; }
     .input, textarea, select { width: 100%; min-width: 0; max-width: 100%; background: #050506; border: 1.5px solid var(--border); color: #ffffff; padding: 9px 11px; border-radius: 10px; font-family: var(--font-body); font-size: 14.5px; font-weight: 600; min-height: 40px; }
     .upper-input { text-transform: uppercase; }
     input[type="time"], input[type="date"] { appearance: none; -webkit-appearance: none; padding: 9px 7px; font-size: 14px; text-align: center; }
@@ -199,7 +213,28 @@
     .btn-del-fast { background: #1f1215; color: #fca5a5; border: 1.5px solid var(--red); padding: 9px 11px; font-size: 12.5px; text-transform: uppercase; width: 100%; min-height: 40px; }
     .btn-del-fast:hover { background: var(--red); color: #ffffff; }
 
-    /* [SUB-BLOCO 1.4.5] FINANCEIRO (XP INVEST), GRÁFICOS, TERMÔMETRO & EXPORTAÇÃO */
+    /* [SUB-BLOCO 1.4.5] ORDENAÇÃO 4-VIAS DO CATÁLOGO, 2 PAGAMENTOS & CRM */
+    .order-bar-4 {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; width: 100%;
+      padding: 6px 0; border-top: 1px solid #1e1e26; border-bottom: 1px solid #1e1e26;
+    }
+    .ord-btn {
+      background: #0c0c10; color: #e4e4e7; border: 1.5px solid #2e2e38;
+      padding: 6px 4px; font-size: 11px; min-height: 36px; border-radius: 8px;
+      text-transform: uppercase; gap: 3px;
+    }
+    .ord-btn:hover:not(:disabled) { border-color: var(--orange); color: #fff; background: #190d08; }
+    .ord-btn:disabled { opacity: 0.35; }
+    .split-manual-box {
+      background: #08080b; border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .split-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .split-toggle-row label { font-size: 12px; font-weight: 900; color: #fff; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+    .split-toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--orange); cursor: pointer; }
+    .split-rest-pill { background: #141418; border: 1px dashed var(--orange); border-radius: 8px; padding: 7px 10px; font-size: 12px; color: #ff9d6e; font-weight: 900; text-align: center; }
+
+    /* [SUB-BLOCO 1.4.6] FINANCEIRO (XP INVEST), GRÁFICOS, TERMÔMETRO & EXPORTAÇÃO */
     .xp-period-bar { background: var(--surface); border: 1.5px solid var(--border); border-left: 4px solid var(--gold); border-radius: 13px; padding: 11px 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 9px; }
     .xp-period-pills { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
     .xp-p-btn { background: #060608; color: var(--muted); border: 1.5px solid var(--border); padding: 6px 11px; border-radius: 9px; font-size: 11px; min-height: 34px; text-transform: uppercase; }
@@ -209,8 +244,8 @@
     .xp-dates-row.show { display: grid; }
     @media (max-width: 640px) { .xp-dates-row { grid-template-columns: 1fr; } }
 
-    .xp-export-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding-top: 8px; border-top: 1px solid #22222b; }
-    @media (max-width: 720px) { .xp-export-bar { grid-template-columns: repeat(2, 1fr); } }
+    .xp-export-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; padding-top: 8px; border-top: 1px solid #22222b; }
+    @media (max-width: 720px) { .xp-export-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .xp-exp-btn { background: #0a0a0e; color: #fff; border: 1.5px solid #2d2d38; padding: 8px 10px; border-radius: 9px; font-size: 11.5px; min-height: 38px; text-transform: uppercase; gap: 5px; }
     .xp-exp-btn.pdf { border-color: rgba(239,68,68,0.65); color: #fca5a5; }
     .xp-exp-btn.pdf:hover { background: #7f1d1d; color: #fff; }
@@ -221,8 +256,8 @@
     .xp-exp-btn.ext { border-color: rgba(245,166,35,0.65); color: #fde68a; }
     .xp-exp-btn.ext:hover { background: #422006; color: #fff; }
 
-    .xp-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 12px; }
-    @media (max-width: 900px) { .xp-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .xp-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
+    @media (max-width: 900px) { .xp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 440px) { .xp-kpi-grid { grid-template-columns: 1fr; } }
     .xp-kpi { background: linear-gradient(160deg, #131318 0%, #09090c 100%); border: 1.5px solid #2b2b34; border-top: 3px solid var(--gold); border-radius: 13px; padding: 13px 11px; display: flex; flex-direction: column; gap: 4px; }
     .xp-kpi.pos { border-top-color: var(--green); }
@@ -249,7 +284,7 @@
     .xp-thermo-head { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px; }
     .xp-thermo-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #121218; border: 1px solid #22222b; border-radius: 9px; padding: 8px 10px; font-size: 13px; font-weight: 800; }
 
-    /* [SUB-BLOCO 1.4.6] SELOS, TAGS, CARRINHO MANUAL, SONS & SEMÁFORO */
+    /* [SUB-BLOCO 1.4.7] SELOS, TAGS, CARRINHO MANUAL, SONS & SEMÁFORO */
     .tag-chip-prev { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 6px; font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px; border: 1px solid rgba(255,255,255,0.2); }
     .seal-mob-preview { position: absolute; background: rgba(10, 10, 12, 0.9); color: #fff; border: 1px solid rgba(255, 79, 0, 0.72); font-size: 6.8px; font-weight: 900; letter-spacing: 0.3px; text-transform: uppercase; padding: 2px 4px; border-radius: 4px; line-height: 1; pointer-events: none; z-index: 6; }
     .seal-pos-tr { top: 4px; right: 4px; }
@@ -266,7 +301,7 @@
     .m-cart-del { background: #1f1215; color: #fca5a5; border: 1px solid var(--red); min-height: 28px; padding: 2px 8px; font-size: 11px; border-radius: 7px; flex-shrink: 0; }
     .m-total-bar { background: #050506; border: 1.5px solid var(--border); border-left: 4px solid var(--green); border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 900; gap: 8px; flex-wrap: wrap; }
 
-    .sound-tri-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+    .sound-tri-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
     @media (max-width: 520px) { .sound-tri-grid { grid-template-columns: 1fr; } }
     .snd-opt-btn { background: #050506; color: var(--muted); border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 6px; font-size: 11px; font-weight: 900; text-transform: uppercase; min-height: 40px; width: 100%; }
     .snd-opt-btn.active { background: #1c1009; color: #ffffff; border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange-ring); }
@@ -279,20 +314,20 @@
     .sem-dot.yellow { background: #F5A623; box-shadow: 0 0 7px #F5A623; }
     .sem-dot.red { background: #ef4444; box-shadow: 0 0 7px #ef4444; }
 
-    /* [SUB-BLOCO 1.4.7] KPIs, HORÁRIOS, EDITOR DE IMAGENS DUAL, LISTAS & MODAIS */
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
-    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    /* [SUB-BLOCO 1.4.8] KPIs, HORÁRIOS, EDITOR DE IMAGENS DUAL, LISTAS & MODAIS */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 400px) { .kpi-grid { grid-template-columns: 1fr; } }
     .kpi-card { background: var(--surface); border: 1.5px solid var(--border); border-bottom: 3px solid var(--orange); border-radius: 11px; padding: 11px 9px; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
     .kpi-val { font-family: var(--font-body); font-size: clamp(20px, 2.8vw, 26px); font-weight: 900; color: #ffffff; }
     .kpi-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
 
-    .days-toggle-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-    @media (max-width: 720px) { .days-toggle-grid { grid-template-columns: repeat(4, 1fr); } }
-    @media (max-width: 420px) { .days-toggle-grid { grid-template-columns: repeat(2, 1fr); } }
+    .days-toggle-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+    @media (max-width: 720px) { .days-toggle-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 420px) { .days-toggle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .day-pill { background: #050506; color: var(--muted); border: 1.5px solid var(--border); padding: 8px 4px; font-size: 11.5px; text-transform: uppercase; width: 100%; white-space: nowrap; min-height: 38px; }
     .day-pill.active { background: #1f140d; border-color: var(--orange); color: #ffffff; box-shadow: 0 0 0 1px var(--orange-ring); }
-    .sched-days-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
+    .sched-days-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
     @media (max-width: 680px) { .sched-days-grid { grid-template-columns: 1fr; } }
     .sched-day-card { background: #050506; border: 1.5px solid var(--border); border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 7px; width: 100%; min-width: 0; }
     .sched-day-title { font-size: 13px; font-weight: 900; color: var(--orange); text-transform: uppercase; text-align: center; }
@@ -331,7 +366,7 @@
     .op-tag.cancelado { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid var(--red); }
     .op-tag.info { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid var(--blue); }
 
-    .menu-admin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .menu-admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     @media (max-width: 740px) { .menu-admin-grid { grid-template-columns: 1fr; } }
     .m-item-card { background: #050506; border: 1.5px solid var(--border); border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; width: 100%; }
     .m-item-thumb { position: relative; width: 100%; height: 176px; padding: 4px; background: #050506; border-bottom: 1px solid #1e1e24; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #71717a; font-size: 12.5px; font-weight: 700; }
@@ -339,8 +374,8 @@
     .img-frame-badge { position: absolute; bottom: 6px; right: 6px; z-index: 4; background: rgba(10, 10, 14, 0.88); color: #fbbf24; border: 1px solid rgba(255, 79, 0, 0.65); border-radius: 6px; padding: 2px 7px; font-size: 10px; font-weight: 900; pointer-events: none; }
     .m-item-body { padding: 12px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
 
-    .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9000; display: none; justify-content: center; align-items: center; padding: 14px 12px; overflow-y: auto; }
-    .modal-bg.open { display: flex; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9000; display: none; pointer-events: none; justify-content: center; align-items: center; padding: 14px 12px; overflow-y: auto; }
+    .modal-bg.open { display: flex; pointer-events: auto; }
     .modal-box { position: relative; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 18px 42px rgba(0,0,0,0.92); animation: modalPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
     .modal-box.pop-preview { max-width: 380px; text-align: center; align-items: center; }
     @keyframes modalPopIn { from { opacity: 0; transform: scale(0.94) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
@@ -355,13 +390,13 @@
      ========================================================================= -->
 <body>
   <!-- [BLOCO 2.1] TOAST GLOBAL & SHELL PRINCIPAL -->
-  <div id="live-bar" class="live-bar"></div>
+  <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
 
   <div id="sup-shell">
-    <!-- [SUB-BLOCO 2.1.1] Barra superior do ecossistema (4 módulos) -->
+    <!-- [SUB-BLOCO 2.1.1] Barra superior simétrica do ecossistema (4 módulos) -->
     <header class="frozen-eco-top">
       <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
-        <a class="eco-btn" href="./">← VOLTAR AO CARDÁPIO</a>
+        <a class="eco-btn" href="./">← CARDÁPIO</a>
         <span class="eco-btn accent" aria-current="page">🛠️ SUPORTE</span>
         <a class="eco-btn" href="./motor.html">🚀 MOTOR</a>
         <a class="eco-btn" href="./paddock.html">🏆 PADDOCK</a>
@@ -374,9 +409,9 @@
         <!-- [MICRO-BLOCO 2.1.2.1] Tela de login administrativo -->
         <div id="login-screen" class="login-box">
           <h1 class="hero-title" style="font-size:21px;">SUPORTE & <span>OPERAÇÃO</span></h1>
-          <p>Acesso restrito ao <strong>Senhor Alan</strong> — pedidos, financeiro XP Invest, cardápio, selo/tags, pop-ups, cupons, estoque e horários em tempo real.</p>
+          <p>Acesso restrito ao <strong>Senhor Alan</strong> — pedidos, CRM, financeiro XP Invest, cardápio (ordenação), CMS total, pop-ups, cupons, estoque e horários em tempo real.</p>
           <div class="field" style="text-align:left;">
-            <label>Senha de Administrador</label>
+            <label for="pin-input">Senha de Administrador</label>
             <div class="pass-wrap">
               <input type="password" id="pin-input" class="input" autocomplete="current-password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') doLogin()">
               <button type="button" class="pass-eye" aria-label="Mostrar ou ocultar senha" onclick="togglePassEye('pin-input', this)">👁️</button>
@@ -405,7 +440,7 @@
             </nav>
           </div>
 
-          <!-- [BLOCO 2.2] ABA 1 — PEDIDOS & CAIXA -->
+          <!-- [BLOCO 2.2] ABA 1 — PEDIDOS, CRM & CAIXA -->
           <section id="tab-pedidos" class="s-panel active">
             <!-- [SUB-BLOCO 2.2.1] KPIs do dia & alerta sonoro -->
             <div class="kpi-grid">
@@ -423,26 +458,51 @@
               </div>
             </div>
 
-            <!-- [SUB-BLOCO 2.2.2] Lançamento manual multi-itens -->
+            <!-- [SUB-BLOCO 2.2.2] Lançamento manual multi-itens (WhatsApp 1º, CRM & 2 Pagamentos) -->
             <h2 class="sec-title-outer">LANÇAR PEDIDO MANUAL (WHATSAPP / BALCÃO)</h2>
             <div class="card">
               <div class="grid-3">
-                <div class="field"><label>Canal</label><select id="m-canal"><option value="WHATSAPP">WhatsApp</option><option value="BALCÃO">Balcão / Retirada</option><option value="IGUATEMI / APP">App Externo</option></select></div>
-                <div class="field"><label>Nome do Cliente *</label><input type="text" id="m-cli" class="input upper-input" placeholder="Ex: João Silva"></div>
-                <div class="field"><label>WhatsApp (DDD + Número)</label><input type="tel" id="m-tel" class="input" maxlength="15" placeholder="(62) 99999-8888" oninput="formatWhatsInput(this)" onpaste="setTimeout(()=>formatWhatsInput(this),0)"></div>
+                <div class="field">
+                  <label for="m-tel">1. WhatsApp (Busca CRM) <span id="m-crm-tag" class="crm-tag">✓ NO BANCO</span></label>
+                  <input type="tel" id="m-tel" class="input" maxlength="22" placeholder="Ex: (62)993080815" oninput="handleManualPhone(false)" onblur="handleManualPhone(true)" onpaste="setTimeout(()=>handleManualPhone(true),0)">
+                </div>
+                <div class="field"><label for="m-cli">2. Nome do Cliente *</label><input type="text" id="m-cli" class="input upper-input" placeholder="Ex: João Silva"></div>
+                <div class="field"><label for="m-canal">Canal</label><select id="m-canal"><option value="WHATSAPP">WhatsApp</option><option value="BALCÃO">Balcão / Retirada</option><option value="IGUATEMI / APP">App Externo</option></select></div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label for="m-bairro">Bairro / Retirada</label><input type="text" id="m-bairro" class="input upper-input" value="URIAS MAGALHÃES"></div>
+                <div class="field"><label for="m-end">Endereço / Referência (CRM)</label><input type="text" id="m-end" class="input upper-input" placeholder="Rua, nº, complemento (opcional)"></div>
+                <div class="field"><label>&nbsp;</label><button type="button" class="btn-blue" onclick="salvarClienteManualCRM()">👤 SALVAR CLIENTE NO CRM</button></div>
               </div>
               <div class="grid-4">
-                <div class="field"><label>Item do Cardápio *</label><select id="m-item" onchange="atualizarTotalManual()"></select></div>
-                <div class="field"><label>Qtd</label><input type="number" id="m-qty" class="input" value="1" min="1" oninput="atualizarTotalManual()"></div>
-                <div class="field"><label>Frete (R$)</label><input type="text" inputmode="decimal" id="m-frete" class="input" value="5,00" oninput="atualizarTotalManual()"></div>
-                <div class="field"><label>Desconto (R$)</label><input type="text" inputmode="decimal" id="m-desc" class="input" value="0" oninput="atualizarTotalManual()"></div>
+                <div class="field"><label for="m-item">Item do Cardápio *</label><select id="m-item" onchange="atualizarTotalManual()"></select></div>
+                <div class="field"><label for="m-qty">Qtd</label><input type="number" id="m-qty" class="input" value="1" min="1" oninput="atualizarTotalManual()"></div>
+                <div class="field"><label for="m-frete">Frete (R$)</label><input type="text" inputmode="decimal" id="m-frete" class="input" value="5,00" oninput="atualizarTotalManual()"></div>
+                <div class="field"><label for="m-desc">Desconto (R$)</label><input type="text" inputmode="decimal" id="m-desc" class="input" value="0" oninput="atualizarTotalManual()"></div>
               </div>
               <div class="m-cart-box" id="m-cart-box" style="display:none;"></div>
-              <div class="grid-3">
+              <div class="grid-2">
                 <button type="button" class="btn-sec" onclick="addManualItem()">➕ ADICIONAR ITEM NA COMANDA</button>
-                <div class="field"><label>Bairro / Retirada</label><input type="text" id="m-bairro" class="input upper-input" value="URIAS MAGALHÃES"></div>
-                <div class="field"><label>Pagamento</label><select id="m-pag"><option value="Pix">Pix</option><option value="Cartão de Crédito">Cartão de Crédito</option><option value="Cartão de Débito">Cartão de Débito</option><option value="Dinheiro">Dinheiro</option></select></div>
+                <div class="field"><label for="m-pag">Forma de Pagamento Principal</label><select id="m-pag" onchange="atualizarTotalManual()"><option value="Pix">Pix</option><option value="Cartão de Crédito">Cartão de Crédito</option><option value="Cartão de Débito">Cartão de Débito</option><option value="Dinheiro">Dinheiro</option></select></div>
               </div>
+
+              <!-- [MICRO-BLOCO 2.2.2.1] Combinação de 2 Pagamentos no Lançamento Manual -->
+              <div class="split-manual-box">
+                <div class="split-toggle-row">
+                  <label for="m-pay-split">
+                    <input type="checkbox" id="m-pay-split" onchange="toggleManualSplitPay()">
+                    <span>💳 DIVIDIR EM 2 FORMAS DE PAGAMENTO</span>
+                  </label>
+                </div>
+                <div id="m-pay-split-fields" style="display:none; flex-direction:column; gap:8px;">
+                  <div class="grid-2">
+                    <div class="field"><label for="m-pay-val1">Valor na 1ª Forma (R$)</label><input type="text" inputmode="decimal" id="m-pay-val1" class="input" placeholder="Ex: 20,00" oninput="atualizarTotalManual()"></div>
+                    <div class="field"><label for="m-pag2">2ª Forma de Pagamento</label><select id="m-pag2" onchange="atualizarTotalManual()"><option value="Dinheiro">Dinheiro</option><option value="Pix">Pix</option><option value="Cartão de Crédito">Cartão de Crédito</option><option value="Cartão de Débito">Cartão de Débito</option></select></div>
+                  </div>
+                  <div class="split-rest-pill" id="m-pay-split-rest">Restante na 2ª forma: R$ 0,00</div>
+                </div>
+              </div>
+
               <div class="m-total-bar"><span>TOTAL CALCULADO DO PEDIDO:</span><span id="m-total-prev" style="color:#4ade80; font-size:17px;">R$ 0,00</span></div>
               <div class="grid-2">
                 <button type="button" id="btn-add-manual" class="btn-green" onclick="lancarPedidoManual('PAGO')">✅ REGISTRAR PEDIDO PAGO</button>
@@ -480,8 +540,8 @@
                 <button type="button" class="xp-p-btn" id="fin-btn-cmp" onclick="toggleFinCompare()">⚖️ COMPARAR PERÍODOS</button>
               </div>
               <div class="xp-dates-row" id="fin-dates-row">
-                <div class="field"><label>Data Inicial</label><input type="date" id="fin-dt-ini" class="input" onchange="applyCustomFinPeriod()"></div>
-                <div class="field"><label>Data Final</label><input type="date" id="fin-dt-fim" class="input" onchange="applyCustomFinPeriod()"></div>
+                <div class="field"><label for="fin-dt-ini">Data Inicial</label><input type="date" id="fin-dt-ini" class="input" onchange="applyCustomFinPeriod()"></div>
+                <div class="field"><label for="fin-dt-fim">Data Final</label><input type="date" id="fin-dt-fim" class="input" onchange="applyCustomFinPeriod()"></div>
                 <button type="button" class="btn-orange" style="width:auto; padding:0 16px;" onclick="applyCustomFinPeriod()">APLICAR</button>
               </div>
               <div class="xp-export-bar" aria-label="Exportar relatório financeiro">
@@ -508,37 +568,37 @@
             <h2 class="sec-title-outer">RETIRADA / COMPRA AVULSA DE CAIXA</h2>
             <div class="card">
               <div class="grid-3">
-                <div class="field"><label>Motivo / Categoria</label><select id="ret-motivo" onchange="toggleOutroMotivo()"><option value="COMPRAS">Compras de Insumos</option><option value="PAGAMENTO ENTREGADOR">Pagamento Entregador</option><option value="EMBALAGENS">Embalagens</option><option value="PRO-LABORE">Pró-Labore / Retirada Sócios</option><option value="ENERGIA / INTERNET">Energia / Água / Internet</option><option value="OUTROS">Outros (Especificar)</option></select></div>
-                <div class="field"><label>Descrição *</label><input type="text" id="ret-desc" class="input upper-input" placeholder="Ex: 2kg bacon / Diária moto"></div>
-                <div class="field"><label>Valor (R$) *</label><input type="text" inputmode="decimal" id="ret-val" class="input" placeholder="0,00"></div>
+                <div class="field"><label for="ret-motivo">Motivo / Categoria</label><select id="ret-motivo" onchange="toggleOutroMotivo()"><option value="COMPRAS">Compras de Insumos</option><option value="PAGAMENTO ENTREGADOR">Pagamento Entregador</option><option value="EMBALAGENS">Embalagens</option><option value="PRO-LABORE">Pró-Labore / Retirada Sócios</option><option value="ENERGIA / INTERNET">Energia / Água / Internet</option><option value="OUTROS">Outros (Especificar)</option></select></div>
+                <div class="field"><label for="ret-desc">Descrição *</label><input type="text" id="ret-desc" class="input upper-input" placeholder="Ex: 2kg bacon / Diária moto"></div>
+                <div class="field"><label for="ret-val">Valor (R$) *</label><input type="text" inputmode="decimal" id="ret-val" class="input" placeholder="0,00"></div>
               </div>
-              <div class="field" id="ret-outro-wrap" style="display:none;"><label>Especificar Motivo</label><input type="text" id="ret-outro" class="input upper-input" placeholder="Digite o motivo da saída"></div>
+              <div class="field" id="ret-outro-wrap" style="display:none;"><label for="ret-outro">Especificar Motivo</label><input type="text" id="ret-outro" class="input upper-input" placeholder="Digite o motivo da saída"></div>
               <button type="button" id="btn-save-ret" class="btn-orange" onclick="registrarRetiradaCaixa()">💸 REGISTRAR RETIRADA NO CAIXA</button>
             </div>
             <h2 class="sec-title-outer">RASTREIO DE COMPRAS & RETIRADAS</h2>
             <div class="card"><div class="list-stack" id="fin-compras-list"></div></div>
           </section>
 
-          <!-- [BLOCO 2.4] ABA 3 — CARDÁPIO -->
+          <!-- [BLOCO 2.4] ABA 3 — CARDÁPIO & ORDENAÇÃO 4-VIAS -->
           <section id="tab-cardapio" class="s-panel">
             <h2 class="sec-title-outer">CADASTRAR NOVO ITEM NO GRID</h2>
             <div class="card">
               <div class="grid-3">
-                <div class="field"><label>Nome do Item *</label><input type="text" id="n-name" class="input upper-input" placeholder="Ex: X-MONZA"></div>
-                <div class="field"><label>Categoria</label><select id="n-cat"><option>Ofertas</option><option>Os Lendários</option><option selected>Pole Position</option><option>Pit Stop</option><option>Fritas & Adicionais</option><option>Bebidas</option></select></div>
-                <div class="field"><label>Preço (R$) *</label><input type="text" inputmode="decimal" id="n-price" class="input" placeholder="29,90"></div>
+                <div class="field"><label for="n-name">Nome do Item *</label><input type="text" id="n-name" class="input upper-input" placeholder="Ex: X-MONZA"></div>
+                <div class="field"><label for="n-cat">Categoria</label><select id="n-cat"><option>Ofertas</option><option>Os Lendários</option><option selected>Pole Position</option><option>Pit Stop</option><option>Fritas & Adicionais</option><option>Bebidas</option></select></div>
+                <div class="field"><label for="n-price">Preço (R$) *</label><input type="text" inputmode="decimal" id="n-price" class="input" placeholder="29,90"></div>
               </div>
               <div class="grid-4">
-                <div class="field"><label>Preço Antigo</label><input type="text" inputmode="decimal" id="n-old" class="input" placeholder="Opcional"></div>
-                <div class="field"><label>Tag / Selo</label><input type="text" id="n-tag" class="input upper-input" placeholder="Ex: MAIS PEDIDO"></div>
-                <div class="field"><label>Bandeira</label><select id="n-flag"><option value="">Nenhuma</option><option value="crown">👑 Lendário</option><option value="check">🏁 Pista</option><option value="jp">🇯🇵 Japão</option><option value="it">🇮🇹 Itália</option><option value="us">🇺🇸 EUA</option><option value="br">🇧🇷 Brasil</option></select></div>
-                <div class="field"><label>Destaque</label><select id="n-feat"><option value="false">Normal</option><option value="true">Destaque (Borda Dourada)</option></select></div>
+                <div class="field"><label for="n-old">Preço Antigo</label><input type="text" inputmode="decimal" id="n-old" class="input" placeholder="Opcional"></div>
+                <div class="field"><label for="n-tag">Tag / Selo</label><input type="text" id="n-tag" class="input upper-input" placeholder="Ex: MAIS PEDIDO"></div>
+                <div class="field"><label for="n-flag">Bandeira</label><select id="n-flag"><option value="">Nenhuma</option><option value="crown">👑 Lendário</option><option value="check">🏁 Pista</option><option value="jp">🇯🇵 Japão</option><option value="it">🇮🇹 Itália</option><option value="us">🇺🇸 EUA</option><option value="br">🇧🇷 Brasil</option></select></div>
+                <div class="field"><label for="n-feat">Destaque</label><select id="n-feat"><option value="false">Normal</option><option value="true">Destaque (Borda Dourada)</option></select></div>
               </div>
               <div class="grid-2">
-                <div class="field"><label>Selo Imagem Ilustrativa — Desktop</label><select id="n-selo-site"><option value="true" selected>Exibir no Desktop</option><option value="false">Ocultar no Desktop</option></select></div>
-                <div class="field"><label>Selo Imagem Ilustrativa — Mobile</label><select id="n-selo-mob"><option value="true" selected>Exibir no Mobile</option><option value="false">Ocultar no Mobile</option></select></div>
+                <div class="field"><label for="n-selo-site">Selo Imagem Ilustrativa — Desktop</label><select id="n-selo-site"><option value="true" selected>Exibir no Desktop</option><option value="false">Ocultar no Desktop</option></select></div>
+                <div class="field"><label for="n-selo-mob">Selo Imagem Ilustrativa — Mobile</label><select id="n-selo-mob"><option value="true" selected>Exibir no Mobile</option><option value="false">Ocultar no Mobile</option></select></div>
               </div>
-              <div class="field"><label>Descrição / Ingredientes</label><input type="text" id="n-desc" class="input upper-input" placeholder="Pão brioche, blend 150g, molho supremo..."></div>
+              <div class="field"><label for="n-desc">Descrição / Ingredientes</label><input type="text" id="n-desc" class="input upper-input" placeholder="Pão brioche, blend 150g, molho supremo..."></div>
               <div class="img-box">
                 <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">📸 Imagem do Item (Foto Site / Foto Mobile)</label>
                 <div class="target-toggle-2">
@@ -559,7 +619,7 @@
               </div>
               <button type="button" id="btn-save-new-item" class="btn-orange" onclick="criarNovoItem()">🍔 SALVAR E PUBLICAR NO CARDÁPIO</button>
             </div>
-            <h2 class="sec-title-outer">ITENS CADASTRADOS (PAUSAR / EDITAR / EXCLUIR)</h2>
+            <h2 class="sec-title-outer">ITENS CADASTRADOS (ORDENAR / PAUSAR / EDITAR / EXCLUIR)</h2>
             <div class="menu-admin-grid" id="admin-menu-list"></div>
           </section>
 
@@ -568,14 +628,14 @@
             <h2 class="sec-title-outer">CUPONS DE DESCONTO</h2>
             <div class="card">
               <div class="grid-4">
-                <div class="field"><label>Código *</label><input type="text" id="c-code" class="input upper-input" placeholder="EX: GARDO10"></div>
-                <div class="field"><label>Tipo</label><select id="c-tipo"><option value="fixo">Valor Fixo (R$)</option><option value="porcentagem">Porcentagem (%)</option></select></div>
-                <div class="field"><label>Valor *</label><input type="text" inputmode="decimal" id="c-val" class="input" placeholder="10"></div>
-                <div class="field"><label>Pedido Mínimo (R$)</label><input type="text" inputmode="decimal" id="c-min" class="input" placeholder="35"></div>
+                <div class="field"><label for="c-code">Código *</label><input type="text" id="c-code" class="input upper-input" placeholder="EX: GARDO10"></div>
+                <div class="field"><label for="c-tipo">Tipo</label><select id="c-tipo"><option value="fixo">Valor Fixo (R$)</option><option value="porcentagem">Porcentagem (%)</option></select></div>
+                <div class="field"><label for="c-val">Valor *</label><input type="text" inputmode="decimal" id="c-val" class="input" placeholder="10"></div>
+                <div class="field"><label for="c-min">Pedido Mínimo (R$)</label><input type="text" inputmode="decimal" id="c-min" class="input" placeholder="35"></div>
               </div>
               <div class="grid-2">
-                <div class="field"><label>Validade (Expedientes da Loja)</label><select id="c-dias"><option value="1">1 dia (expediente atual / madrugada inclusa)</option><option value="2">2 dias de operação</option><option value="3">3 dias de operação</option><option value="4">4 dias de operação</option><option value="5">5 dias de operação</option></select></div>
-                <div class="field"><label>Modalidade de Uso</label><select id="c-unico"><option value="false">Recorrente (vários clientes)</option><option value="true">Cupom único (1 uso)</option></select></div>
+                <div class="field"><label for="c-dias">Validade (Expedientes da Loja)</label><select id="c-dias"><option value="1">1 dia (expediente atual / madrugada inclusa)</option><option value="2">2 dias de operação</option><option value="3">3 dias de operação</option><option value="4">4 dias de operação</option><option value="5">5 dias de operação</option></select></div>
+                <div class="field"><label for="c-unico">Modalidade de Uso</label><select id="c-unico"><option value="false">Recorrente (vários clientes)</option><option value="true">Cupom único (1 uso)</option></select></div>
               </div>
               <button type="button" class="btn-orange" onclick="criarCupom()">🎟️ CRIAR NOVO CUPOM</button>
               <div class="list-stack" id="cupons-list"></div>
@@ -584,10 +644,10 @@
             <div id="destaques-list"></div>
             <h2 class="sec-title-outer">ENQUETE PREMIADA</h2>
             <div class="card">
-              <div class="grid-2"><div class="field"><label>Status</label><select id="eq-ativo"><option value="true">Ativa</option><option value="false">Desativada</option></select></div><div class="field"><label>Alternativa Correta</label><select id="eq-correta"><option>A</option><option selected>B</option><option>C</option><option>D</option></select></div></div>
-              <div class="field"><label>Pergunta</label><input type="text" id="eq-perg" class="input upper-input"></div>
-              <div class="grid-2"><div class="field"><label>Opção A</label><input type="text" id="eq-a" class="input upper-input"></div><div class="field"><label>Opção B</label><input type="text" id="eq-b" class="input upper-input"></div><div class="field"><label>Opção C</label><input type="text" id="eq-c" class="input upper-input"></div><div class="field"><label>Opção D</label><input type="text" id="eq-d" class="input upper-input"></div></div>
-              <div class="grid-3"><div class="field"><label>Tipo Prêmio</label><select id="eq-tdesc"><option value="porcentagem">Porcentagem (%)</option><option value="fixo">Valor Fixo (R$)</option></select></div><div class="field"><label>Valor Prêmio</label><input type="text" inputmode="decimal" id="eq-vdesc" class="input" value="10"></div><div class="field"><label>Mínimo (R$)</label><input type="text" inputmode="decimal" id="eq-min" class="input" value="30"></div></div>
+              <div class="grid-2"><div class="field"><label for="eq-ativo">Status</label><select id="eq-ativo"><option value="true">Ativa</option><option value="false">Desativada</option></select></div><div class="field"><label for="eq-correta">Alternativa Correta</label><select id="eq-correta"><option>A</option><option selected>B</option><option>C</option><option>D</option></select></div></div>
+              <div class="field"><label for="eq-perg">Pergunta</label><input type="text" id="eq-perg" class="input upper-input"></div>
+              <div class="grid-2"><div class="field"><label for="eq-a">Opção A</label><input type="text" id="eq-a" class="input upper-input"></div><div class="field"><label for="eq-b">Opção B</label><input type="text" id="eq-b" class="input upper-input"></div><div class="field"><label for="eq-c">Opção C</label><input type="text" id="eq-c" class="input upper-input"></div><div class="field"><label for="eq-d">Opção D</label><input type="text" id="eq-d" class="input upper-input"></div></div>
+              <div class="grid-3"><div class="field"><label for="eq-tdesc">Tipo Prêmio</label><select id="eq-tdesc"><option value="porcentagem">Porcentagem (%)</option><option value="fixo">Valor Fixo (R$)</option></select></div><div class="field"><label for="eq-vdesc">Valor Prêmio</label><input type="text" inputmode="decimal" id="eq-vdesc" class="input" value="10"></div><div class="field"><label for="eq-min">Mínimo (R$)</label><input type="text" inputmode="decimal" id="eq-min" class="input" value="30"></div></div>
               <div class="grid-2"><button type="button" class="btn-orange" onclick="salvarEnquete(false)">💾 SALVAR ENQUETE</button><button type="button" class="btn-sec" onclick="salvarEnquete(true)">🔄 LIBERAR NOVA RODADA</button></div>
             </div>
           </section>
@@ -606,16 +666,16 @@
             <div class="card"><div class="status-tri-grid" id="status-tri-grid"><button type="button" class="st-tri-btn" data-mode="ABERTO" onclick="setModoManualInstantaneo('ABERTO')"><span class="sem-dot green"></span><span>ABERTO</span></button><button type="button" class="st-tri-btn active" data-mode="AUTO" onclick="setModoManualInstantaneo('AUTO')"><span class="sem-dot yellow"></span><span>AUTO</span></button><button type="button" class="st-tri-btn" data-mode="FECHADO" onclick="setModoManualInstantaneo('FECHADO')"><span class="sem-dot red"></span><span>FECHADO</span></button></div></div>
             <h2 class="sec-title-outer">HORÁRIOS DE FUNCIONAMENTO</h2>
             <div class="card">
-              <div class="field"><label>Texto no Selo / Expediente</label><input type="text" id="cfg-texto-hor" class="input upper-input"></div>
+              <div class="field"><label for="cfg-texto-hor">Texto no Selo / Expediente</label><input type="text" id="cfg-texto-hor" class="input upper-input"></div>
               <div class="field"><label>Dias em que a Loja Abre</label><div class="days-toggle-grid" id="days-grid"></div></div>
               <div class="sched-days-grid" id="sched-days-grid"></div>
               <button type="button" id="btn-save-hor" class="btn-orange" onclick="salvarHorarios()">💾 SALVAR HORÁRIOS DE FUNCIONAMENTO</button>
             </div>
             <h2 class="sec-title-outer">FRETE, PIX, PAGBANK & LOGO</h2>
             <div class="card">
-              <div class="grid-3"><div class="field"><label>Modo de Frete</label><select id="fr-modo"><option value="FIXO">Faixas Fixas</option><option value="KM">Cálculo por KM</option></select></div><div class="field"><label>Faixa 1 Nome</label><input type="text" id="fr-f1l" class="input upper-input"></div><div class="field"><label>Faixa 1 Valor (R$)</label><input type="text" inputmode="decimal" id="fr-f1v" class="input"></div></div>
-              <div class="grid-2"><div class="field"><label>Faixa 2 Nome</label><input type="text" id="fr-f2l" class="input upper-input"></div><div class="field"><label>Faixa 2 Valor (R$)</label><input type="text" inputmode="decimal" id="fr-f2v" class="input"></div></div>
-              <div class="grid-2"><div class="field"><label>Chave Pix</label><input type="text" id="cfg-pix" class="input"></div><div class="field"><label>Link PagBank</label><input type="text" id="cfg-pagbank" class="input"></div></div>
+              <div class="grid-3"><div class="field"><label for="fr-modo">Modo de Frete</label><select id="fr-modo"><option value="FIXO">Faixas Fixas</option><option value="KM">Cálculo por KM</option></select></div><div class="field"><label for="fr-f1l">Faixa 1 Nome</label><input type="text" id="fr-f1l" class="input upper-input"></div><div class="field"><label for="fr-f1v">Faixa 1 Valor (R$)</label><input type="text" inputmode="decimal" id="fr-f1v" class="input"></div></div>
+              <div class="grid-2"><div class="field"><label for="fr-f2l">Faixa 2 Nome</label><input type="text" id="fr-f2l" class="input upper-input"></div><div class="field"><label for="fr-f2v">Faixa 2 Valor (R$)</label><input type="text" inputmode="decimal" id="fr-f2v" class="input"></div></div>
+              <div class="grid-2"><div class="field"><label for="cfg-pix">Chave Pix</label><input type="text" id="cfg-pix" class="input"></div><div class="field"><label for="cfg-pagbank">Link PagBank</label><input type="text" id="cfg-pagbank" class="input"></div></div>
               <div class="img-box">
                 <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">🖼️ Logo da Marca (Foto Site / Foto Mobile)</label>
                 <div class="target-toggle-2"><button type="button" class="tgt-btn active" id="tgt-site-logo" onclick="switchImgTarget('logo','site')">🖥️ FOTO SITE</button><button type="button" class="tgt-btn" id="tgt-mob-logo" onclick="switchImgTarget('logo','mob')">📱 FOTO MOBILE</button></div>
@@ -632,56 +692,103 @@
             </div>
           </section>
 
-          <!-- [BLOCO 2.8] ABA 7 — EDITOR DO SITE, SELOS, TAGS & POP-UPS -->
+          <!-- [BLOCO 2.8] ABA 7 — EDITOR CMS TOTAL DO SITE, FIDELIDADE, BLOCOS & POP-UPS -->
           <section id="tab-editor" class="s-panel">
             <h2 class="sec-title-outer">CABEÇALHO, RODAPÉ & TEXTOS DO SITE</h2>
             <div class="card">
-              <div class="grid-2"><div class="field"><label>Slogan Principal</label><input type="text" id="ed-site-slogan" class="input upper-input"></div><div class="field"><label>Título Seção Destaques</label><input type="text" id="ed-site-sec-dest" class="input upper-input"></div></div>
-              <div class="field"><label>Subdescrição do Topo</label><input type="text" id="ed-site-desc" class="input"></div>
-              <div class="grid-3"><div class="field"><label>Badge Loja Aberta</label><input type="text" id="ed-site-badge-open" class="input upper-input"></div><div class="field"><label>Badge Loja Fechada</label><input type="text" id="ed-site-badge-closed" class="input upper-input"></div><div class="field"><label>Texto Botão Carrinho</label><input type="text" id="ed-site-btn-cart" class="input upper-input"></div></div>
-              <div class="field"><label>Rodapé do Cardápio</label><input type="text" id="ed-site-footer" class="input"></div>
+              <div class="grid-2"><div class="field"><label for="ed-site-slogan">Slogan Principal</label><input type="text" id="ed-site-slogan" class="input upper-input"></div><div class="field"><label for="ed-site-sec-dest">Título Seção Destaques</label><input type="text" id="ed-site-sec-dest" class="input upper-input"></div></div>
+              <div class="field"><label for="ed-site-desc">Subdescrição do Topo</label><input type="text" id="ed-site-desc" class="input"></div>
+              <div class="grid-3"><div class="field"><label for="ed-site-badge-open">Badge Loja Aberta</label><input type="text" id="ed-site-badge-open" class="input upper-input"></div><div class="field"><label for="ed-site-badge-closed">Badge Loja Fechada</label><input type="text" id="ed-site-badge-closed" class="input upper-input"></div><div class="field"><label for="ed-site-btn-cart">Texto Botão Carrinho</label><input type="text" id="ed-site-btn-cart" class="input upper-input"></div></div>
+              <div class="field"><label for="ed-site-footer">Rodapé do Cardápio</label><input type="text" id="ed-site-footer" class="input"></div>
             </div>
+
+            <!-- [SUB-BLOCO 2.8.1] Fidelidade / Faixas de Pontos no Carrinho -->
+            <h2 class="sec-title-outer">🏆 PONTOS PADDOCK & FAIXAS DE RESGATE NO CARRINHO</h2>
+            <div class="card">
+              <div class="grid-2">
+                <div class="field"><label for="ed-loy-on">Exibir Pontos no Carrinho</label><select id="ed-loy-on" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativo (Visível ao cliente)</option><option value="false">Oculto</option></select></div>
+                <div class="field"><label for="ed-loy-min">Pontuação Mínima p/ Resgate</label><input type="number" id="ed-loy-min" class="input" value="50" min="1"></div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label>Faixa 1 (Pts / % OFF)</label><div class="grid-2"><input type="number" id="ed-lt1-p" class="input" value="50" placeholder="Pts"><input type="number" id="ed-lt1-d" class="input" value="5" placeholder="%"></div></div>
+                <div class="field"><label>Faixa 2 (Pts / % OFF)</label><div class="grid-2"><input type="number" id="ed-lt2-p" class="input" value="100" placeholder="Pts"><input type="number" id="ed-lt2-d" class="input" value="10" placeholder="%"></div></div>
+                <div class="field"><label>Faixa 3 (Pts / % OFF)</label><div class="grid-2"><input type="number" id="ed-lt3-p" class="input" value="200" placeholder="Pts"><input type="number" id="ed-lt3-d" class="input" value="15" placeholder="%"></div></div>
+              </div>
+            </div>
+
+            <!-- [SUB-BLOCO 2.8.2] Blocos Livres CMS (Criar / Editar / Posicionar sem código) -->
+            <h2 class="sec-title-outer">🧩 BLOCOS LIVRES DO SITE (CMS TOTAL)</h2>
+            <div class="card">
+              <input type="hidden" id="cb-id">
+              <div class="grid-4">
+                <div class="field"><label for="cb-ativo">Status</label><select id="cb-ativo"><option value="true">Ativo</option><option value="false">Oculto</option></select></div>
+                <div class="field"><label for="cb-pos">Posição no Site</label><select id="cb-pos"><option value="TOPO">Acima do Cardápio (Topo)</option><option value="RODAPE">Abaixo do Cardápio (Rodapé)</option></select></div>
+                <div class="field"><label for="cb-device">Dispositivo</label><select id="cb-device"><option value="AMBOS">Desktop + Mobile</option><option value="DESKTOP">Somente Desktop</option><option value="MOBILE">Somente Mobile</option></select></div>
+                <div class="field"><label for="cb-border">Cor Destaque</label><input type="color" id="cb-border" value="#FF4F00"></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="cb-badge">Badge / Selo</label><input type="text" id="cb-badge" class="input upper-input" placeholder="Ex: NOVIDADE DA SEMANA"></div>
+                <div class="field"><label for="cb-title">Título do Bloco *</label><input type="text" id="cb-title" class="input upper-input" placeholder="Ex: COMBO QUARTA AUDACIOSA"></div>
+              </div>
+              <div class="field"><label for="cb-body">Texto / Descrição</label><textarea id="cb-body" placeholder="Escreva sua oferta, aviso ou novidade..."></textarea></div>
+              <div class="grid-3">
+                <div class="field"><label for="cb-btn-txt">Texto do Botão</label><input type="text" id="cb-btn-txt" class="input upper-input" placeholder="Ex: APROVEITAR AGORA"></div>
+                <div class="field"><label for="cb-btn-action">Ação do Botão</label><select id="cb-btn-action"><option value="CUPOM">Aplicar cupom</option><option value="ADD_ITEM">Adicionar item</option><option value="ABRIR_CARRINHO">Abrir carrinho</option><option value="ABRIR_EMPRESA">Abrir página GARDO</option><option value="WHATSAPP">Abrir WhatsApp</option><option value="LINK">Abrir link externo</option></select></div>
+                <div class="field"><label for="cb-btn-val">Parâmetro (Cupom / ID / Link)</label><input type="text" id="cb-btn-val" class="input" placeholder="Ex: GARDO10 ou URL"></div>
+              </div>
+              <div class="field"><label for="cb-img">Imagem do Bloco (ImgBB — opcional)</label><input type="text" id="cb-img" class="input" placeholder="Cole a URL ou código ImgBB"></div>
+              <div class="grid-2">
+                <button type="button" class="btn-orange" onclick="salvarCustomBlock()">💾 PUBLICAR BLOCO NO SITE</button>
+                <button type="button" class="btn-sec" onclick="limparFormBlock()">🧹 LIMPAR CAMPOS</button>
+              </div>
+              <div class="list-stack" id="custom-blocks-list"></div>
+            </div>
+
             <h2 class="sec-title-outer">UPSELLS DO CARRINHO (ATÉ 3)</h2>
             <div class="card">
-              <div class="grid-3"><div class="field"><label>Upsell 1 Status</label><select id="ed-up1-on"><option value="true">Ativo</option><option value="false">Desativado</option></select></div><div class="field"><label>Upsell 1 Título</label><input type="text" id="ed-up1-t" class="input upper-input"></div><div class="field"><label>Upsell 1 Palavra-Chave</label><input type="text" id="ed-up1-k" class="input upper-input"></div></div>
-              <div class="grid-3"><div class="field"><label>Upsell 2 Status</label><select id="ed-up2-on"><option value="true">Ativo</option><option value="false">Desativado</option></select></div><div class="field"><label>Upsell 2 Título</label><input type="text" id="ed-up2-t" class="input upper-input"></div><div class="field"><label>Upsell 2 Palavra-Chave</label><input type="text" id="ed-up2-k" class="input upper-input"></div></div>
-              <div class="grid-3"><div class="field"><label>Upsell 3 Status</label><select id="ed-up3-on"><option value="true">Ativo</option><option value="false">Desativado</option></select></div><div class="field"><label>Upsell 3 Título</label><input type="text" id="ed-up3-t" class="input upper-input"></div><div class="field"><label>Upsell 3 Palavra-Chave</label><input type="text" id="ed-up3-k" class="input upper-input"></div></div>
+              <div class="grid-3"><div class="field"><label for="ed-up1-on">Upsell 1 Status</label><select id="ed-up1-on"><option value="true">Ativo</option><option value="false">Desativado</option></select></div><div class="field"><label for="ed-up1-t">Upsell 1 Título</label><input type="text" id="ed-up1-t" class="input upper-input"></div><div class="field"><label for="ed-up1-k">Upsell 1 Palavra-Chave</label><input type="text" id="ed-up1-k" class="input upper-input"></div></div>
+              <div class="grid-3"><div class="field"><label for="ed-up2-on">Upsell 2 Status</label><select id="ed-up2-on"><option value="true">Ativo</option><option value="false">Desativado</option></select></div><div class="field"><label for="ed-up2-t">Upsell 2 Título</label><input type="text" id="ed-up2-t" class="input upper-input"></div><div class="field"><label for="ed-up2-k">Upsell 2 Palavra-Chave</label><input type="text" id="ed-up2-k" class="input upper-input"></div></div>
+              <div class="grid-3"><div class="field"><label for="ed-up3-on">Upsell 3 Status</label><select id="ed-up3-on"><option value="true">Ativo</option><option value="false">Desativado</option></select></div><div class="field"><label for="ed-up3-t">Upsell 3 Título</label><input type="text" id="ed-up3-t" class="input upper-input"></div><div class="field"><label for="ed-up3-k">Upsell 3 Palavra-Chave</label><input type="text" id="ed-up3-k" class="input upper-input"></div></div>
             </div>
+
             <h2 class="sec-title-outer">SELO IMAGEM ILUSTRATIVA (DESKTOP & MOBILE)</h2>
             <div class="card">
-              <div class="grid-4"><div class="field"><label>Cards Desktop</label><select id="ed-seal-desk"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div><div class="field"><label>Cards Mobile</label><select id="ed-seal-mob"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div><div class="field"><label>Destaques</label><select id="ed-seal-dest"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div><div class="field"><label>Modal / Pop-up</label><select id="ed-seal-modal"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div></div>
-              <div class="grid-2"><div class="field"><label>Texto do Selo</label><input type="text" id="ed-seal-text" class="input upper-input"></div><div class="field"><label>Posição do Selo</label><select id="ed-seal-pos"><option value="tr">Canto Superior Direito</option><option value="tl">Canto Superior Esquerdo</option><option value="br">Canto Inferior Direito</option><option value="bl">Canto Inferior Esquerdo</option></select></div></div>
+              <div class="grid-4"><div class="field"><label for="ed-seal-desk">Cards Desktop</label><select id="ed-seal-desk" onchange="salvarEditorSiteSilencioso()"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div><div class="field"><label for="ed-seal-mob">Cards Mobile</label><select id="ed-seal-mob" onchange="salvarEditorSiteSilencioso()"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div><div class="field"><label for="ed-seal-dest">Destaques</label><select id="ed-seal-dest" onchange="salvarEditorSiteSilencioso()"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div><div class="field"><label for="ed-seal-modal">Modal / Pop-up</label><select id="ed-seal-modal" onchange="salvarEditorSiteSilencioso()"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div></div>
+              <div class="grid-2"><div class="field"><label for="ed-seal-text">Texto do Selo</label><input type="text" id="ed-seal-text" class="input upper-input"></div><div class="field"><label for="ed-seal-pos">Posição do Selo</label><select id="ed-seal-pos" onchange="salvarEditorSiteSilencioso()"><option value="tr">Canto Superior Direito</option><option value="tl">Canto Superior Esquerdo</option><option value="br">Canto Inferior Direito</option><option value="bl">Canto Inferior Esquerdo</option></select></div></div>
             </div>
+
             <h2 class="sec-title-outer">TAGS PERSONALIZADAS (DESKTOP & MOBILE)</h2>
             <div class="card">
-              <div class="grid-4"><div class="field"><label>Texto da Tag *</label><input type="text" id="tg-text" class="input upper-input" placeholder="Ex: NOVO" oninput="atualizarPreviewTag()"></div><div class="field"><label>Local</label><select id="tg-loc"><option value="CARD_ITEM">Card de Item</option><option value="DESTAQUE">Card de Destaque</option><option value="HERO">Cabeçalho (Hero)</option><option value="SECAO">Título de Seção</option><option value="POPUP">Topo de Pop-up</option><option value="RODAPE">Rodapé</option></select></div><div class="field"><label>Alvo (Vazio = Todos)</label><input type="text" id="tg-target" class="input upper-input" placeholder="Ex: X-SUZUKA"></div><div class="field"><label>Dispositivo</label><select id="tg-device"><option value="AMBOS">Desktop + Mobile</option><option value="DESKTOP">Somente Desktop</option><option value="MOBILE">Somente Mobile</option></select></div></div>
-              <div class="grid-4" style="align-items:end;"><div class="field"><label>Posição</label><select id="tg-pos"><option value="tl">Sup. Esquerdo</option><option value="tr">Sup. Direito</option><option value="bl">Inf. Esquerdo</option><option value="br">Inf. Direito</option></select></div><div class="field"><label>Cor Fundo</label><input type="color" id="tg-bg" value="#FF4F00" onchange="atualizarPreviewTag()"></div><div class="field"><label>Cor Texto</label><input type="color" id="tg-color" value="#FFFFFF" onchange="atualizarPreviewTag()"></div><div class="field"><label>Prévia</label><div style="min-height:40px; display:flex; align-items:center; justify-content:center; background:#050506; border:1px solid var(--border); border-radius:10px;"><span class="tag-chip-prev" id="tg-prev-chip" style="background:#FF4F00; color:#FFFFFF;">NOVA TAG</span></div></div></div>
+              <div class="grid-4"><div class="field"><label for="tg-text">Texto da Tag *</label><input type="text" id="tg-text" class="input upper-input" placeholder="Ex: NOVO" oninput="atualizarPreviewTag()"></div><div class="field"><label for="tg-loc">Local</label><select id="tg-loc"><option value="CARD_ITEM">Card de Item</option><option value="DESTAQUE">Card de Destaque</option><option value="HERO">Cabeçalho (Hero)</option><option value="SECAO">Título de Seção</option><option value="POPUP">Topo de Pop-up</option><option value="RODAPE">Rodapé</option></select></div><div class="field"><label for="tg-target">Alvo (Vazio = Todos)</label><input type="text" id="tg-target" class="input upper-input" placeholder="Ex: X-SUZUKA"></div><div class="field"><label for="tg-device">Dispositivo</label><select id="tg-device"><option value="AMBOS">Desktop + Mobile</option><option value="DESKTOP">Somente Desktop</option><option value="MOBILE">Somente Mobile</option></select></div></div>
+              <div class="grid-4" style="align-items:end;"><div class="field"><label for="tg-pos">Posição</label><select id="tg-pos"><option value="tl">Sup. Esquerdo</option><option value="tr">Sup. Direito</option><option value="bl">Inf. Esquerdo</option><option value="br">Inf. Direito</option></select></div><div class="field"><label for="tg-bg">Cor Fundo</label><input type="color" id="tg-bg" value="#FF4F00" onchange="atualizarPreviewTag()"></div><div class="field"><label for="tg-color">Cor Texto</label><input type="color" id="tg-color" value="#FFFFFF" onchange="atualizarPreviewTag()"></div><div class="field"><label>Prévia</label><div style="min-height:40px; display:flex; align-items:center; justify-content:center; background:#050506; border:1px solid var(--border); border-radius:10px;"><span class="tag-chip-prev" id="tg-prev-chip" style="background:#FF4F00; color:#FFFFFF;">NOVA TAG</span></div></div></div>
               <button type="button" class="btn-orange" onclick="adicionarCustomTag()">🏷️ ADICIONAR TAG AO SITE</button>
               <div class="list-stack" id="custom-tags-list"></div>
             </div>
-            <h2 class="sec-title-outer">POP-UPS PADRÃO (INCLUINDO LOJA FECHADA)</h2>
+
+            <h2 class="sec-title-outer">POP-UPS PADRÃO (SALVAMENTO INSTANTÂNEO)</h2>
             <div class="card">
-              <div class="switch-row"><div class="switch-lbl">Pop-up Loja Fechada<span class="switch-sub">Exibida ao tocar no cardápio fora do expediente</span></div><select id="ed-pop-closed-on" style="width:130px;"><option value="true">Ativa</option><option value="false">Desativada</option></select></div>
-              <div class="grid-2"><div class="field"><label>Título Loja Fechada</label><input type="text" id="ed-pop-closed-tit" class="input upper-input"></div><div class="field"><label>Botão Loja Fechada</label><input type="text" id="ed-pop-closed-btn" class="input upper-input"></div></div>
-              <div class="field"><label>Mensagem Loja Fechada</label><textarea id="ed-pop-closed-txt"></textarea></div>
+              <div class="switch-row"><div class="switch-lbl">Pop-up Loja Fechada<span class="switch-sub">Exibida ao tocar no cardápio fora do expediente</span></div><select id="ed-pop-closed-on" style="width:130px;" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativa</option><option value="false">Oculta</option></select></div>
+              <div class="grid-2"><div class="field"><label for="ed-pop-closed-tit">Título Loja Fechada</label><input type="text" id="ed-pop-closed-tit" class="input upper-input"></div><div class="field"><label for="ed-pop-closed-btn">Botão Loja Fechada</label><input type="text" id="ed-pop-closed-btn" class="input upper-input"></div></div>
+              <div class="field"><label for="ed-pop-closed-txt">Mensagem Loja Fechada</label><textarea id="ed-pop-closed-txt"></textarea></div>
               <div style="display:flex; justify-content:flex-end;"><button type="button" class="btn-blue" style="width:auto; padding:0 16px;" onclick="previewSystemPopup('closed')">👁️ PRÉ-VISUALIZAR LOJA FECHADA</button></div>
               <div class="grid-2">
-                <div class="field"><label>Aviso Pix</label><select id="ed-pop-pix-on"><option value="true">Ativo</option><option value="false">Desativado</option></select><textarea id="ed-pop-pix"></textarea></div>
-                <div class="field"><label>Aviso Cartão</label><select id="ed-pop-card-on"><option value="true">Ativo</option><option value="false">Desativado</option></select><textarea id="ed-pop-card"></textarea></div>
-                <div class="field"><label>Aviso Dinheiro</label><select id="ed-pop-cash-on"><option value="true">Ativo</option><option value="false">Desativado</option></select><textarea id="ed-pop-cash"></textarea></div>
-                <div class="field"><label>Tela Obrigado</label><select id="ed-pop-done-on"><option value="true">Ativa</option><option value="false">Desativada</option></select><input type="text" id="ed-pop-done-tit" class="input upper-input" style="margin-bottom:4px;"><textarea id="ed-pop-done"></textarea></div>
+                <div class="field"><label for="ed-pop-pix-on">Aviso Pix</label><select id="ed-pop-pix-on" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativo</option><option value="false">Oculto</option></select><textarea id="ed-pop-pix"></textarea></div>
+                <div class="field"><label for="ed-pop-card-on">Aviso Cartão</label><select id="ed-pop-card-on" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativo</option><option value="false">Oculto</option></select><textarea id="ed-pop-card"></textarea></div>
+                <div class="field"><label for="ed-pop-cash-on">Aviso Dinheiro</label><select id="ed-pop-cash-on" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativo</option><option value="false">Oculto</option></select><textarea id="ed-pop-cash"></textarea></div>
+                <div class="field"><label for="ed-pop-done-on">Tela Obrigado</label><select id="ed-pop-done-on" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativa</option><option value="false">Oculta</option></select><input type="text" id="ed-pop-done-tit" class="input upper-input" style="margin-bottom:4px;"><textarea id="ed-pop-done"></textarea></div>
               </div>
-              <div class="grid-3"><div class="field"><label>Pop-up Enquete</label><select id="ed-pop-quiz-on"><option value="true">Ativa</option><option value="false">Desativada</option></select></div><div class="field"><label>Texto Acerto Enquete</label><input type="text" id="ed-pop-quiz-win" class="input"></div><div class="field"><label>Texto Erro Enquete</label><input type="text" id="ed-pop-quiz-lose" class="input"></div></div>
-              <div class="grid-2"><div class="field"><label>Pop-up Destaque</label><select id="ed-pop-dest-on"><option value="true">Ativa</option><option value="false">Desativada</option></select></div><div class="field"><label>Botão Destaque</label><input type="text" id="ed-pop-dest-btn" class="input upper-input"></div></div>
+              <div class="grid-3"><div class="field"><label for="ed-pop-quiz-on">Pop-up Enquete</label><select id="ed-pop-quiz-on" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativa</option><option value="false">Oculta</option></select></div><div class="field"><label for="ed-pop-quiz-win">Texto Acerto Enquete</label><input type="text" id="ed-pop-quiz-win" class="input"></div><div class="field"><label for="ed-pop-quiz-lose">Texto Erro Enquete</label><input type="text" id="ed-pop-quiz-lose" class="input"></div></div>
+              <div class="grid-2"><div class="field"><label for="ed-pop-dest-on">Pop-up Destaque</label><select id="ed-pop-dest-on" onchange="salvarEditorSiteSilencioso()"><option value="true">Ativa</option><option value="false">Oculta</option></select></div><div class="field"><label for="ed-pop-dest-btn">Botão Destaque</label><input type="text" id="ed-pop-dest-btn" class="input upper-input"></div></div>
             </div>
+
             <h2 class="sec-title-outer">POP-UPS PERSONALIZADAS POR GATILHO</h2>
             <div class="card">
               <input type="hidden" id="cp-id">
-              <div class="grid-4"><div class="field"><label>Status</label><select id="cp-ativo"><option value="true">Ativa</option><option value="false">Oculta</option></select></div><div class="field"><label>Gatilho</label><select id="cp-trigger"><option value="ON_LOAD">Abertura do site (Cardápio)</option><option value="ON_CLOSED_CLICK">Loja fechada ao clicar</option><option value="ON_DESTAQUE_CLICK">Clique em Card de Destaque</option><option value="ON_ITEM_CLICK">Clique em Item do cardápio</option><option value="ON_ADD_CART">Após adicionar item ao carrinho</option><option value="ON_CART_OPEN">Ao abrir carrinho / checkout</option><option value="ON_CAT_FILTER">Ao filtrar categoria</option><option value="ON_COUPON_CLICK">Ao aplicar cupom</option><option value="ON_BTN_EMPRESA">Ao clicar em GARDO</option><option value="ON_EXIT_INTENT">Ao tentar sair / voltar ao topo</option><option value="CUSTOM_SELECTOR">Clique em botão específico (ID/Classe)</option></select></div><div class="field"><label>Alvo / Seletor</label><input type="text" id="cp-target" class="input" placeholder="Ex: X-SUZUKA ou #id"></div><div class="field"><label>Frequência</label><select id="cp-freq"><option value="1X_SESSAO">1x por sessão</option><option value="1X_DIA">1x por dia</option><option value="1X_DISPOSITIVO">1x por dispositivo</option><option value="SEMPRE">Sempre</option></select></div></div>
-              <div class="grid-3"><div class="field"><label>Dispositivo</label><select id="cp-device"><option value="AMBOS">Desktop + Mobile</option><option value="DESKTOP">Somente Desktop</option><option value="MOBILE">Somente Mobile</option></select></div><div class="field"><label>Cor da Borda</label><input type="color" id="cp-border" value="#FF4F00"></div><div class="field"><label>Badge / Selo</label><input type="text" id="cp-badge" class="input upper-input" placeholder="Ex: OFERTA DO DIA"></div></div>
-              <div class="grid-2"><div class="field"><label>Título *</label><input type="text" id="cp-title" class="input upper-input"></div><div class="field"><label>Texto do Botão</label><input type="text" id="cp-btn-txt" class="input upper-input" placeholder="OK, ENTENDI"></div></div>
-              <div class="field"><label>Mensagem *</label><textarea id="cp-body"></textarea></div>
-              <div class="grid-3"><div class="field"><label>Ação do Botão</label><select id="cp-btn-action"><option value="FECHAR">Apenas fechar</option><option value="CUPOM">Aplicar cupom</option><option value="ADD_ITEM">Adicionar item</option><option value="ABRIR_CARRINHO">Abrir carrinho</option><option value="ABRIR_EMPRESA">Abrir página GARDO</option><option value="WHATSAPP">Abrir WhatsApp</option><option value="LINK">Abrir link externo</option></select></div><div class="field"><label>Parâmetro da Ação</label><input type="text" id="cp-btn-val" class="input" placeholder="Código, ID ou URL"></div><div class="field"><label>Imagem (ImgBB)</label><input type="text" id="cp-img" class="input" placeholder="Opcional"></div></div>
+              <div class="grid-4"><div class="field"><label for="cp-ativo">Status</label><select id="cp-ativo"><option value="true">Ativa</option><option value="false">Oculta</option></select></div><div class="field"><label for="cp-trigger">Gatilho</label><select id="cp-trigger"><option value="ON_LOAD">Abertura do site (Cardápio)</option><option value="ON_CLOSED_CLICK">Loja fechada ao clicar</option><option value="ON_DESTAQUE_CLICK">Clique em Card de Destaque</option><option value="ON_ITEM_CLICK">Clique em Item do cardápio</option><option value="ON_ADD_CART">Após adicionar item ao carrinho</option><option value="ON_CART_OPEN">Ao abrir carrinho / checkout</option><option value="ON_CAT_FILTER">Ao filtrar categoria</option><option value="ON_COUPON_CLICK">Ao aplicar cupom</option><option value="ON_BTN_EMPRESA">Ao clicar em GARDO</option><option value="ON_EXIT_INTENT">Ao tentar sair / voltar ao topo</option><option value="CUSTOM_SELECTOR">Clique em botão específico (ID/Classe)</option></select></div><div class="field"><label for="cp-target">Alvo / Seletor</label><input type="text" id="cp-target" class="input" placeholder="Ex: X-SUZUKA ou #id"></div><div class="field"><label for="cp-freq">Frequência</label><select id="cp-freq"><option value="1X_SESSAO">1x por sessão</option><option value="1X_DIA">1x por dia</option><option value="1X_DISPOSITIVO">1x por dispositivo</option><option value="SEMPRE">Sempre</option></select></div></div>
+              <div class="grid-3"><div class="field"><label for="cp-device">Dispositivo</label><select id="cp-device"><option value="AMBOS">Desktop + Mobile</option><option value="DESKTOP">Somente Desktop</option><option value="MOBILE">Somente Mobile</option></select></div><div class="field"><label for="cp-border">Cor da Borda</label><input type="color" id="cp-border" value="#FF4F00"></div><div class="field"><label for="cp-badge">Badge / Selo</label><input type="text" id="cp-badge" class="input upper-input" placeholder="Ex: OFERTA DO DIA"></div></div>
+              <div class="grid-2"><div class="field"><label for="cp-title">Título *</label><input type="text" id="cp-title" class="input upper-input"></div><div class="field"><label for="cp-btn-txt">Texto do Botão</label><input type="text" id="cp-btn-txt" class="input upper-input" placeholder="OK, ENTENDI"></div></div>
+              <div class="field"><label for="cp-body">Mensagem *</label><textarea id="cp-body"></textarea></div>
+              <div class="grid-3"><div class="field"><label for="cp-btn-action">Ação do Botão</label><select id="cp-btn-action"><option value="FECHAR">Apenas fechar</option><option value="CUPOM">Aplicar cupom</option><option value="ADD_ITEM">Adicionar item</option><option value="ABRIR_CARRINHO">Abrir carrinho</option><option value="ABRIR_EMPRESA">Abrir página GARDO</option><option value="WHATSAPP">Abrir WhatsApp</option><option value="LINK">Abrir link externo</option></select></div><div class="field"><label for="cp-btn-val">Parâmetro da Ação</label><input type="text" id="cp-btn-val" class="input" placeholder="Código, ID ou URL"></div><div class="field"><label for="cp-img">Imagem (ImgBB)</label><input type="text" id="cp-img" class="input" placeholder="Opcional"></div></div>
               <div class="grid-3"><button type="button" class="btn-blue" onclick="previewPopupFromForm()">👁️ PRÉ-VISUALIZAR</button><button type="button" class="btn-orange" onclick="salvarCustomPopup()">💾 SALVAR POP-UP</button><button type="button" class="btn-sec" onclick="limparFormPopup()">🧹 LIMPAR</button></div>
               <div class="list-stack" id="custom-popups-list"></div>
             </div>
@@ -693,17 +800,17 @@
   </div>
 
   <!-- [BLOCO 2.9] MODAIS DO SUPORTE (ITEM, CUPOM, COMANDA, EXTRATO, WHATSAPP & PRÉVIA) -->
-  <div class="modal-bg" id="edit-item-modal" onclick="if(event.target===this) fecharModalItem()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalItem()">✕</button><div class="card-head"><h3>✏️ EDITAR ITEM DO GRID</h3><span class="badge-pill" id="ed-item-id-lbl">ID</span></div><input type="hidden" id="ed-id"><div class="grid-2"><div class="field"><label>Nome *</label><input type="text" id="ed-name" class="input upper-input"></div><div class="field"><label>Categoria</label><select id="ed-cat"><option>Ofertas</option><option>Os Lendários</option><option>Pole Position</option><option>Pit Stop</option><option>Fritas & Adicionais</option><option>Bebidas</option></select></div></div><div class="grid-4"><div class="field"><label>Preço *</label><input type="text" inputmode="decimal" id="ed-price" class="input"></div><div class="field"><label>Preço Antigo</label><input type="text" inputmode="decimal" id="ed-old" class="input"></div><div class="field"><label>Tag</label><input type="text" id="ed-tag" class="input upper-input"></div><div class="field"><label>Destaque</label><select id="ed-feat"><option value="false">Normal</option><option value="true">Destaque</option></select></div></div><div class="grid-3"><div class="field"><label>Bandeira</label><select id="ed-flag"><option value="">Nenhuma</option><option value="crown">👑 Lendário</option><option value="check">🏁 Pista</option><option value="jp">🇯🇵 Japão</option><option value="it">🇮🇹 Itália</option><option value="us">🇺🇸 EUA</option><option value="br">🇧🇷 Brasil</option></select></div><div class="field"><label>Selo Desktop</label><select id="ed-selo-site"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div><div class="field"><label>Selo Mobile</label><select id="ed-selo-mob"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div></div><div class="field"><label>Descrição</label><input type="text" id="ed-desc" class="input upper-input"></div><div class="img-box"><div class="target-toggle-2"><button type="button" class="tgt-btn active" id="tgt-site-ed-img" onclick="switchImgTarget('ed-img','site')">🖥️ FOTO SITE</button><button type="button" class="tgt-btn" id="tgt-mob-ed-img" onclick="switchImgTarget('ed-img','mob')">📱 FOTO MOBILE</button></div><input type="text" id="raw-ed-img" class="input" oninput="handleImgBBInput('ed-img')"><input type="hidden" id="url-ed-img"><div class="img-prev-grid"><div class="img-prev-slot"><span class="img-prev-lbl" id="lbl-slot-site-ed-img">Foto Site (Editando)</span><div class="img-prev" id="prev-ed-img"><span>Foto</span></div></div><div class="img-prev-slot"><span class="img-prev-lbl mob" id="lbl-slot-mob-ed-img">Foto Mobile 90×90</span><div class="img-prev-mob" id="prev-mob-ed-img"><span>90×90</span></div></div></div><div class="img-controls"><div class="ctrl-row"><div class="ctrl-head"><span>↔ Horizontal</span><span id="lbl-x-ed-img">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-x-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')"></div><div class="ctrl-row"><div class="ctrl-head"><span>↕ Vertical</span><span id="lbl-y-ed-img">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-y-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')"></div><div class="ctrl-row"><div class="ctrl-head"><span>🔍 Zoom</span><span id="lbl-z-ed-img">100%</span></div><input type="range" min="40" max="300" value="100" id="pos-z-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')"></div><div class="grid-2"><button type="button" class="btn-sec" onclick="resetImgFrame('ed-img')">↺ CENTRALIZAR</button><button type="button" class="btn-del-fast" onclick="removerImgSlot('ed-img')">🗑️ REMOVER IMAGEM</button></div></div></div><button type="button" id="btn-save-edit-item" class="btn-orange" onclick="salvarEdicaoItem()">💾 SALVAR ALTERAÇÕES DO ITEM</button><button type="button" class="btn-sec" onclick="fecharModalItem()">CANCELAR</button></div></div>
-  <div class="modal-bg" id="edit-cupom-modal" onclick="if(event.target===this) fecharModalCupom()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalCupom()">✕</button><div class="card-head"><h3>✏️ EDITAR CUPOM DE DESCONTO</h3><span class="badge-pill" id="ed-cup-code-lbl">CUPOM</span></div><input type="hidden" id="ed-cup-old-code"><div class="grid-2"><div class="field"><label>Nome / Código do Cupom *</label><input type="text" id="ed-cup-code" class="input upper-input"></div><div class="field"><label>Tipo</label><select id="ed-cup-tipo"><option value="fixo">Valor Fixo (R$)</option><option value="porcentagem">Porcentagem (%)</option></select></div></div><div class="grid-2"><div class="field"><label>Valor *</label><input type="text" inputmode="decimal" id="ed-cup-val" class="input"></div><div class="field"><label>Pedido Mínimo (R$)</label><input type="text" inputmode="decimal" id="ed-cup-min" class="input"></div></div><div class="grid-2"><div class="field"><label>Validade (1 a 5 Dias de Operação)</label><select id="ed-cup-dias"><option value="1">1 dia</option><option value="2">2 dias</option><option value="3">3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option></select></div><div class="field"><label>Modalidade de Uso</label><select id="ed-cup-unico"><option value="false">Recorrente</option><option value="true">Cupom único (1 uso)</option></select></div></div><button type="button" id="btn-save-edit-cup" class="btn-orange" onclick="salvarEdicaoCupom()">💾 SALVAR ALTERAÇÕES DO CUPOM</button><button type="button" class="btn-sec" onclick="fecharModalCupom()">CANCELAR</button></div></div>
+  <div class="modal-bg" id="edit-item-modal" onclick="if(event.target===this) fecharModalItem()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalItem()">✕</button><div class="card-head"><h3>✏️ EDITAR ITEM DO GRID</h3><span class="badge-pill" id="ed-item-id-lbl">ID</span></div><input type="hidden" id="ed-id"><div class="grid-2"><div class="field"><label for="ed-name">Nome *</label><input type="text" id="ed-name" class="input upper-input"></div><div class="field"><label for="ed-cat">Categoria</label><select id="ed-cat"><option>Ofertas</option><option>Os Lendários</option><option>Pole Position</option><option>Pit Stop</option><option>Fritas & Adicionais</option><option>Bebidas</option></select></div></div><div class="grid-4"><div class="field"><label for="ed-price">Preço *</label><input type="text" inputmode="decimal" id="ed-price" class="input"></div><div class="field"><label for="ed-old">Preço Antigo</label><input type="text" inputmode="decimal" id="ed-old" class="input"></div><div class="field"><label for="ed-tag">Tag</label><input type="text" id="ed-tag" class="input upper-input"></div><div class="field"><label for="ed-feat">Destaque</label><select id="ed-feat"><option value="false">Normal</option><option value="true">Destaque</option></select></div></div><div class="grid-3"><div class="field"><label for="ed-flag">Bandeira</label><select id="ed-flag"><option value="">Nenhuma</option><option value="crown">👑 Lendário</option><option value="check">🏁 Pista</option><option value="jp">🇯🇵 Japão</option><option value="it">🇮🇹 Itália</option><option value="us">🇺🇸 EUA</option><option value="br">🇧🇷 Brasil</option></select></div><div class="field"><label for="ed-selo-site">Selo Desktop</label><select id="ed-selo-site"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div><div class="field"><label for="ed-selo-mob">Selo Mobile</label><select id="ed-selo-mob"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div></div><div class="field"><label for="ed-desc">Descrição</label><input type="text" id="ed-desc" class="input upper-input"></div><div class="img-box"><div class="target-toggle-2"><button type="button" class="tgt-btn active" id="tgt-site-ed-img" onclick="switchImgTarget('ed-img','site')">🖥️ FOTO SITE</button><button type="button" class="tgt-btn" id="tgt-mob-ed-img" onclick="switchImgTarget('ed-img','mob')">📱 FOTO MOBILE</button></div><input type="text" id="raw-ed-img" class="input" oninput="handleImgBBInput('ed-img')"><input type="hidden" id="url-ed-img"><div class="img-prev-grid"><div class="img-prev-slot"><span class="img-prev-lbl" id="lbl-slot-site-ed-img">Foto Site (Editando)</span><div class="img-prev" id="prev-ed-img"><span>Foto</span></div></div><div class="img-prev-slot"><span class="img-prev-lbl mob" id="lbl-slot-mob-ed-img">Foto Mobile 90×90</span><div class="img-prev-mob" id="prev-mob-ed-img"><span>90×90</span></div></div></div><div class="img-controls"><div class="ctrl-row"><div class="ctrl-head"><span>↔ Horizontal</span><span id="lbl-x-ed-img">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-x-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')"></div><div class="ctrl-row"><div class="ctrl-head"><span>↕ Vertical</span><span id="lbl-y-ed-img">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-y-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')"></div><div class="ctrl-row"><div class="ctrl-head"><span>🔍 Zoom</span><span id="lbl-z-ed-img">100%</span></div><input type="range" min="40" max="300" value="100" id="pos-z-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')"></div><div class="grid-2"><button type="button" class="btn-sec" onclick="resetImgFrame('ed-img')">↺ CENTRALIZAR</button><button type="button" class="btn-del-fast" onclick="removerImgSlot('ed-img')">🗑️ REMOVER IMAGEM</button></div></div></div><button type="button" id="btn-save-edit-item" class="btn-orange" onclick="salvarEdicaoItem()">💾 SALVAR ALTERAÇÕES DO ITEM</button><button type="button" class="btn-sec" onclick="fecharModalItem()">CANCELAR</button></div></div>
+  <div class="modal-bg" id="edit-cupom-modal" onclick="if(event.target===this) fecharModalCupom()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalCupom()">✕</button><div class="card-head"><h3>✏️ EDITAR CUPOM DE DESCONTO</h3><span class="badge-pill" id="ed-cup-code-lbl">CUPOM</span></div><input type="hidden" id="ed-cup-old-code"><div class="grid-2"><div class="field"><label for="ed-cup-code">Nome / Código do Cupom *</label><input type="text" id="ed-cup-code" class="input upper-input"></div><div class="field"><label for="ed-cup-tipo">Tipo</label><select id="ed-cup-tipo"><option value="fixo">Valor Fixo (R$)</option><option value="porcentagem">Porcentagem (%)</option></select></div></div><div class="grid-2"><div class="field"><label for="ed-cup-val">Valor *</label><input type="text" inputmode="decimal" id="ed-cup-val" class="input"></div><div class="field"><label for="ed-cup-min">Pedido Mínimo (R$)</label><input type="text" inputmode="decimal" id="ed-cup-min" class="input"></div></div><div class="grid-2"><div class="field"><label for="ed-cup-dias">Validade (1 a 5 Dias de Operação)</label><select id="ed-cup-dias"><option value="1">1 dia</option><option value="2">2 dias</option><option value="3">3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option></select></div><div class="field"><label for="ed-cup-unico">Modalidade de Uso</label><select id="ed-cup-unico"><option value="false">Recorrente</option><option value="true">Cupom único (1 uso)</option></select></div></div><button type="button" id="btn-save-edit-cup" class="btn-orange" onclick="salvarEdicaoCupom()">💾 SALVAR ALTERAÇÕES DO CUPOM</button><button type="button" class="btn-sec" onclick="fecharModalCupom()">CANCELAR</button></div></div>
   <div class="modal-bg" id="comanda-modal" onclick="if(event.target===this) fecharModalComanda()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalComanda()">✕</button><div class="card-head"><h3>🧾 COMANDA DO PEDIDO</h3><span class="badge-pill" id="cmd-modal-id">ID</span></div><div class="comanda-pre" id="cmd-texto-box"></div><div class="grid-2"><button type="button" class="btn-orange" onclick="copiarComandaModal()">📋 COPIAR COMANDA</button><a id="cmd-whats-link" class="btn-green" href="#" target="_blank" rel="noopener">💬 ENVIAR WHATSAPP</a></div><button type="button" class="btn-sec" onclick="fecharModalComanda()">FECHAR</button></div></div>
   <div class="modal-bg" id="extrato-modal" onclick="if(event.target===this) fecharModalExtrato()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExtrato()">✕</button><div class="card-head"><h3>🧾 EXTRATO FINANCEIRO</h3><span class="badge-pill" id="ext-modal-lbl">PERÍODO</span></div><div class="list-stack" id="ext-modal-list"></div><button type="button" class="btn-sec" onclick="fecharModalExtrato()">FECHAR</button></div></div>
-  <div class="modal-bg" id="export-whats-modal" onclick="if(event.target===this) fecharModalExportWhats()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExportWhats()">✕</button><div class="card-head"><h3>💬 ENVIAR RELATÓRIO NO WHATSAPP</h3><span class="badge-pill" id="exp-wpp-lbl">PERÍODO</span></div><div class="field"><label>Número de Destino</label><input type="tel" id="exp-wpp-num" class="input" maxlength="15" value="(62) 98285-1065" oninput="formatWhatsInput(this)"></div><div class="comanda-pre" id="exp-wpp-preview"></div><div class="grid-2"><button type="button" class="btn-sec" onclick="copiarTextoExportWhats()">📋 COPIAR TEXTO</button><button type="button" class="btn-green" onclick="enviarExportWhats()">🚀 ABRIR WHATSAPP</button></div><button type="button" class="btn-sec" onclick="fecharModalExportWhats()">FECHAR</button></div></div>
+  <div class="modal-bg" id="export-whats-modal" onclick="if(event.target===this) fecharModalExportWhats()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExportWhats()">✕</button><div class="card-head"><h3>💬 ENVIAR RELATÓRIO NO WHATSAPP</h3><span class="badge-pill" id="exp-wpp-lbl">PERÍODO</span></div><div class="field"><label for="exp-wpp-num">Número de Destino (Aceita +55 62...)</label><input type="tel" id="exp-wpp-num" class="input" maxlength="22" value="(62)982851065" oninput="formatWhatsInput(this, false)" onblur="formatWhatsInput(this, true)" onpaste="setTimeout(()=>formatWhatsInput(this, true),0)"></div><div class="comanda-pre" id="exp-wpp-preview"></div><div class="grid-2"><button type="button" class="btn-sec" onclick="copiarTextoExportWhats()">📋 COPIAR TEXTO</button><button type="button" class="btn-green" onclick="enviarExportWhats()">🚀 ABRIR WHATSAPP</button></div><button type="button" class="btn-sec" onclick="fecharModalExportWhats()">FECHAR</button></div></div>
   <div class="modal-bg" id="popup-preview-modal" onclick="if(event.target===this) fecharModalPreviewPopup()"><div class="modal-box pop-preview" id="prev-pop-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalPreviewPopup()">✕</button><div id="prev-pop-content" style="width:100%; display:flex; flex-direction:column; gap:10px; align-items:center;"></div></div></div>
 <!-- =========================================================================
-     MÓDULO 03: SCRIPT OPERACIONAL (ESTADO, ÁUDIO, SYNC, PEDIDOS & FINANCEIRO)
+     MÓDULO 03: SCRIPT OPERACIONAL (ESTADO, CRM, ÁUDIO, SYNC & FINANCEIRO)
      ========================================================================= -->
 <script>
-  /* [BLOCO 3.1] CONSTANTES & ESTADO GLOBAL */
+  /* [BLOCO 3.1] CONSTANTES, PWA, CANAL ÚNICO & ESTADO GLOBAL */
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const WHATSAPP_NUM = "5562982851065";
   const CACHE_KEY = "gardo_sheet_cache_v1";
@@ -713,23 +820,30 @@
   const DIAS_SEMANA = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
   const DIAS_CURTO = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
 
+  let syncChannel = null;
+  try { syncChannel = new BroadcastChannel("gardo_sync"); } catch (e) {}
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+  }
+
   let ADMIN_PIN = "", toastTimer = null, syncInterval = null, isSyncing = false;
-  let PUBLIC_DATA = { config: {}, cupons: {}, menu: [], destaques: [], enquete: {} };
-  let TELE_DATA = { pedidos: [], leads: [], insumos: [], precificacao: [], saidas: [] };
+  let PUBLIC_DATA = { config: {}, cupons: {}, menu: [], destaques: [], enquete: {}, clientes: [] };
+  let TELE_DATA = { pedidos: [], leads: [], insumos: [], precificacao: [], saidas: [], clientes: [] };
   let diasAbertosArr = [0, 3, 4, 5, 6], horariosPorDiaObj = {};
   let currentComandaText = "", lastExportWhatsText = "";
   let knownOrderIds = new Set(), firstTeleLoad = true, sirenCtx = null, manualCart = [];
+  let clientesMap = new Map();
   let selectedSoundMode = (function(){ try { return localStorage.getItem(SOUND_KEY) || "siren"; } catch (e) { return "siren"; } })();
 
-  /* [SUB-BLOCO 3.1.1] Estados do Financeiro XP Invest, Tags, Pop-ups & Cache de Edições */
+  /* [SUB-BLOCO 3.1.1] Estados do Financeiro XP Invest, Tags, Pop-ups, Blocos CMS & Cache */
   let finPeriod = "30d", finCustomIni = "", finCustomFim = "", finCompareMode = false;
-  let customTagsArr = [], customPopupsArr = [], itemSealsMap = {};
+  let customTagsArr = [], customPopupsArr = [], customBlocksArr = [], itemSealsMap = {};
   const IMG_SLOTS_STATE = {}, recentMenuEdits = {};
-  let recentCfgUntil = 0, recentPromosUntil = 0;
+  let recentCfgUntil = 0, recentPromosUntil = 0, recentOrderUntil = 0;
   let LAST_SNAP_MENU = "", LAST_SNAP_CFG = "", LAST_SNAP_PROMOS = "", LAST_SNAP_PEDIDOS = "", LAST_SNAP_ESTOQUE = "", LAST_SNAP_FIN = "";
 
-  /* [BLOCO 3.2] HELPERS DE FORMATAÇÃO, ESCAPE, TELEFONE & CAIXA ALTA */
-  const parseDec = v => { const s = String(v ?? "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
+  /* [BLOCO 3.2] HELPERS DE FORMATAÇÃO, SANITIZADOR WHATSAPP (62)993080815 & CRM */
+  const parseDec = v => { const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fmtNum = v => Number(v || 0).toFixed(2).replace(".", ",");
   const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -745,8 +859,35 @@
     else lbl.textContent = mode === "syncing" ? "SINCRONIZANDO..." : "FALHA DE SYNC — TENTANDO NOVAMENTE";
   }
   function togglePassEye(inputId, btn) { const inp = document.getElementById(inputId); if (!inp) return; const isPass = inp.type === "password"; inp.type = isPass ? "text" : "password"; if (btn) btn.textContent = isPass ? "🙈" : "👁️"; }
-  function cleanWhatsDigits(raw) { let d = String(raw || "").replace(/\D/g, ""); if (d.startsWith("55") && d.length >= 12) d = d.slice(2); return d.slice(0, 11); }
-  function formatWhatsInput(el) { if (!el) return; let digits = cleanWhatsDigits(el.value), f = digits; if (digits.length > 2) { const ddd = digits.slice(0, 2), rest = digits.slice(2); if (rest.length > 5) { const s = rest.length === 9 ? 5 : 4; f = `(${ddd}) ${rest.slice(0, s)}-${rest.slice(s)}`; } else f = `(${ddd}) ${rest}`; } el.value = f; }
+
+  /* [SUB-BLOCO 3.2.1] Sanitizador oficial GARDO: +55 62 9308-0815 -> (62)993080815 */
+  function cleanWhatsDigits(raw, autoFixNine) {
+    let d = String(raw || "").replace(/\D/g, "");
+    if (d.startsWith("55") && d.length >= 12) d = d.slice(2);
+    if (autoFixNine && d.length === 10 && /^[6-9]/.test(d.charAt(2))) {
+      d = d.slice(0, 2) + "9" + d.slice(2);
+    }
+    return d.slice(0, 11);
+  }
+  function formatWhatsGardo(raw, autoFixNine) {
+    const d = cleanWhatsDigits(raw, autoFixNine);
+    if (d.length > 2) return `(${d.slice(0, 2)})${d.slice(2)}`;
+    return d;
+  }
+  function formatWhatsInput(el, autoFixNine) {
+    if (!el) return "";
+    const f = formatWhatsGardo(el.value, !!autoFixNine);
+    el.value = f;
+    return cleanWhatsDigits(f, !!autoFixNine);
+  }
+  function indexarClientesCRM(lista) {
+    if (!Array.isArray(lista)) return;
+    lista.forEach(c => {
+      const k = cleanWhatsDigits(c.whatsapp || c.telefone || c.tel || c.chave || "", true);
+      if (k.length >= 10) clientesMap.set(k, c);
+    });
+  }
+
   document.addEventListener("input", ev => { const t = ev.target; if (t && t.classList && t.classList.contains("upper-input")) { const s = t.selectionStart, e = t.selectionEnd, up = t.value.toUpperCase(); if (t.value !== up) { t.value = up; try { t.setSelectionRange(s, e); } catch (err) {} } } });
   function isEditingSection(sectionId) { const active = document.activeElement; if (!active || !["INPUT","TEXTAREA","SELECT"].includes(active.tagName)) return false; return !!document.getElementById(sectionId)?.contains(active); }
 
@@ -798,8 +939,28 @@
   function removerImgSlot(slot) { const r = document.getElementById("raw-" + slot), u = document.getElementById("url-" + slot); if (r) r.value = ""; if (u) u.value = ""; IMG_SLOTS_STATE[slot] = { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; syncSlotInputsFromState(slot); toast("IMAGEM REMOVIDA!"); }
 
   /* [BLOCO 3.5] AUTENTICAÇÃO, BROADCAST & POLLING (4S) */
-  function mergeRecentEditsIntoPublicData(incoming) { if (!incoming) return; const now = Date.now(); if (Array.isArray(incoming.menu)) incoming.menu.forEach(item => { const rec = recentMenuEdits[item.id]; if (rec && now < rec.until) Object.assign(item, rec.data); }); if (now < recentCfgUntil && PUBLIC_DATA.config) incoming.config = Object.assign({}, incoming.config, PUBLIC_DATA.config); if (now < recentPromosUntil && Array.isArray(PUBLIC_DATA.destaques)) incoming.destaques = PUBLIC_DATA.destaques.slice(); if (now < recentPromosUntil && PUBLIC_DATA.cupons) incoming.cupons = Object.assign({}, incoming.cupons, PUBLIC_DATA.cupons); }
-  function broadcastEcossistema() { const ts = String(Date.now()); try { localStorage.setItem(CACHE_KEY, JSON.stringify(PUBLIC_DATA)); } catch (e) {} try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {} try { new BroadcastChannel("gardo_sync").postMessage({ ts, source: "suporte" }); } catch (e) {} }
+  function mergeRecentEditsIntoPublicData(incoming) {
+    if (!incoming) return;
+    const now = Date.now();
+    if (Array.isArray(incoming.menu)) {
+      if (now < recentOrderUntil && Array.isArray(PUBLIC_DATA.menu) && PUBLIC_DATA.menu.length) {
+        const orderIdx = new Map(PUBLIC_DATA.menu.map((m, i) => [m.id, i]));
+        incoming.menu.sort((a, b) => (orderIdx.get(a.id) ?? 9999) - (orderIdx.get(b.id) ?? 9999));
+      } else {
+        incoming.menu.sort((a, b) => (Number(a.ordem ?? 9999) - Number(b.ordem ?? 9999)));
+      }
+      incoming.menu.forEach(item => { const rec = recentMenuEdits[item.id]; if (rec && now < rec.until) Object.assign(item, rec.data); });
+    }
+    if (now < recentCfgUntil && PUBLIC_DATA.config) incoming.config = Object.assign({}, incoming.config, PUBLIC_DATA.config);
+    if (now < recentPromosUntil && Array.isArray(PUBLIC_DATA.destaques)) incoming.destaques = PUBLIC_DATA.destaques.slice();
+    if (now < recentPromosUntil && PUBLIC_DATA.cupons) incoming.cupons = Object.assign({}, incoming.cupons, PUBLIC_DATA.cupons);
+  }
+  function broadcastEcossistema() {
+    const ts = String(Date.now());
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(PUBLIC_DATA)); } catch (e) {}
+    try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {}
+    try { if (syncChannel) syncChannel.postMessage({ ts, source: "suporte" }); } catch (e) {}
+  }
   function prewarmImages(urls) { const list = [...new Set((urls || []).map(u => parseImgMeta(u).cleanUrl).filter(Boolean))]; if (list.length) setTimeout(() => list.forEach(u => { const im = new Image(); im.src = cdnImg(u, 640); }), 700); }
   function toast(msg, isErr) { const b = document.getElementById("live-bar"); b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3600 : 2300); }
   document.addEventListener("click", ev => { const el = ev.target?.closest?.("button, a"); if (el) { el.classList.add("btn-tap"); setTimeout(() => el.classList.remove("btn-tap"), 120); } }, true);
@@ -816,8 +977,15 @@
     if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR PAINEL OPERACIONAL"; }
     if (!teleRes || !teleRes.ok) { ADMIN_PIN = ""; toast(teleRes?.error || "SENHA INCORRETA — ACESSO NEGADO", true); return; }
     try { ensureAudioCtx(); } catch (e) {}
-    if (pubRes?.ok) { PUBLIC_DATA = pubRes; if (PUBLIC_DATA.config?.somPedido) { selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase(); try { localStorage.setItem(SOUND_KEY, selectedSoundMode); } catch (e) {} } }
+    if (pubRes?.ok) {
+      if (Array.isArray(pubRes.menu)) pubRes.menu.sort((a, b) => (Number(a.ordem ?? 9999) - Number(b.ordem ?? 9999)));
+      PUBLIC_DATA = pubRes;
+      if (pubRes.clientes) indexarClientesCRM(pubRes.clientes);
+      if (PUBLIC_DATA.config?.somPedido) { selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase(); try { localStorage.setItem(SOUND_KEY, selectedSoundMode); } catch (e) {} }
+    }
     TELE_DATA = teleRes;
+    if (teleRes.clientes) indexarClientesCRM(teleRes.clientes);
+    if (teleRes.leads) indexarClientesCRM(teleRes.leads);
     if (Array.isArray(teleRes.pedidos)) { knownOrderIds = new Set(teleRes.pedidos.map(p => String(p.id || "").trim()).filter(Boolean)); firstTeleLoad = false; }
     document.getElementById("login-screen").style.display = "none"; document.getElementById("sup-app").style.display = "block";
     renderSoundButtons(); broadcastEcossistema(); renderAll(true); setSyncStatus("ok"); gardoPageView("/suporte", "GARDO BURGER — Painel de Suporte"); toast("ACESSO VALIDADO, SENHOR ALAN!");
@@ -827,14 +995,23 @@
     if (!ADMIN_PIN || isSyncing) return; isSyncing = true; if (showToast) setSyncStatus("syncing");
     try {
       const [pubRes, teleRes] = await Promise.all([fetch(API_URL + "?t=" + Date.now(), { redirect: "follow", cache: "no-store" }).then(r => r.json()).catch(() => null), apiPost({ action: "getTelemetria" })]);
-      if (pubRes?.ok) { mergeRecentEditsIntoPublicData(pubRes); PUBLIC_DATA = pubRes; if (PUBLIC_DATA.config?.somPedido && Date.now() >= recentCfgUntil) { selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase(); try { localStorage.setItem(SOUND_KEY, selectedSoundMode); } catch (e) {} renderSoundButtons(); } }
-      if (teleRes?.ok) { TELE_DATA = teleRes; if (Array.isArray(teleRes.pedidos)) { const ids = teleRes.pedidos.map(p => String(p.id || "").trim()).filter(Boolean); if (firstTeleLoad) { knownOrderIds = new Set(ids); firstTeleLoad = false; } else { if (ids.some(id => !knownOrderIds.has(id))) { playOrderSound(selectedSoundMode); toast("🚨 NOVO PEDIDO NA TELA!"); } ids.forEach(id => knownOrderIds.add(id)); } } setSyncStatus("ok"); }
-      else { setSyncStatus("err"); if (showToast) toast("ERRO NA TELEMETRIA: " + (teleRes?.error || "VERIFIQUE O PIN"), true); }
+      if (pubRes?.ok) {
+        mergeRecentEditsIntoPublicData(pubRes); PUBLIC_DATA = pubRes;
+        if (pubRes.clientes) indexarClientesCRM(pubRes.clientes);
+        if (PUBLIC_DATA.config?.somPedido && Date.now() >= recentCfgUntil) { selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase(); try { localStorage.setItem(SOUND_KEY, selectedSoundMode); } catch (e) {} renderSoundButtons(); }
+      }
+      if (teleRes?.ok) {
+        TELE_DATA = teleRes;
+        if (teleRes.clientes) indexarClientesCRM(teleRes.clientes);
+        if (teleRes.leads) indexarClientesCRM(teleRes.leads);
+        if (Array.isArray(teleRes.pedidos)) { const ids = teleRes.pedidos.map(p => String(p.id || "").trim()).filter(Boolean); if (firstTeleLoad) { knownOrderIds = new Set(ids); firstTeleLoad = false; } else { if (ids.some(id => !knownOrderIds.has(id))) { playOrderSound(selectedSoundMode); toast("🚨 NOVO PEDIDO NA TELA!"); } ids.forEach(id => knownOrderIds.add(id)); } }
+        setSyncStatus("ok");
+      } else { setSyncStatus("err"); if (showToast) toast("ERRO NA TELEMETRIA: " + (teleRes?.error || "VERIFIQUE O PIN"), true); }
       try { localStorage.setItem(CACHE_KEY, JSON.stringify(PUBLIC_DATA)); } catch (e) {}
       renderAll(showToast); if (showToast && teleRes?.ok) toast("ECOSSISTEMA SINCRONIZADO!");
     } catch (e) { setSyncStatus("err"); if (showToast) toast("ERRO AO SINCRONIZAR", true); } finally { isSyncing = false; }
   }
-  try { const bc = new BroadcastChannel("gardo_sync"); bc.onmessage = ev => { if (ADMIN_PIN && (!ev.data || ev.data.source !== "suporte")) recarregarTudo(false); }; } catch (e) {}
+  if (syncChannel) { syncChannel.onmessage = ev => { if (ADMIN_PIN && (!ev.data || ev.data.source !== "suporte")) recarregarTudo(false); }; }
   window.addEventListener("storage", ev => { if (ADMIN_PIN && ev.key === SYNC_PULSE_KEY) recarregarTudo(false); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && ADMIN_PIN) recarregarTudo(false); });
   window.addEventListener("focus", () => { if (ADMIN_PIN) recarregarTudo(false); });
@@ -935,19 +1112,26 @@
   function abrirModalExportWhats() { const s = buildFinancialSnapshot(); lastExportWhatsText = GARDO_EXPORTER.buildWhatsText({ title: "Relatório Financeiro", periodLabel: s.range.label, kpis: [{ label: "Receita Bruta", value: fmt(s.recBruta) }, { label: "Saídas", value: fmt(s.totSaidas) }, { label: "Receita Líquida", value: fmt(s.recLiquida) }, { label: "Margem", value: `${s.margemPct.toFixed(1)}%` }] }); document.getElementById("exp-wpp-lbl").textContent = s.range.label; document.getElementById("exp-wpp-preview").textContent = lastExportWhatsText; document.getElementById("export-whats-modal").classList.add("open"); }
   function fecharModalExportWhats() { document.getElementById("export-whats-modal").classList.remove("open"); }
   function copiarTextoExportWhats() { if (lastExportWhatsText) navigator.clipboard.writeText(lastExportWhatsText).then(() => toast("RELATÓRIO COPIADO!")); }
-  function enviarExportWhats() { const d = cleanWhatsDigits(document.getElementById("exp-wpp-num")?.value || "") || cleanWhatsDigits(WHATSAPP_NUM); window.open(`https://wa.me/${d.startsWith("55")?d:"55"+d}?text=${encodeURIComponent(lastExportWhatsText)}`, "_blank", "noopener"); }
-  /* [BLOCO 3.7] EDITOR TOTAL DO SITE, SELOS, TAGS & POP-UPS DINÂMICAS */
+  function enviarExportWhats() { const d = cleanWhatsDigits(document.getElementById("exp-wpp-num")?.value || "", true) || cleanWhatsDigits(WHATSAPP_NUM, true); window.open(`https://wa.me/55${d}?text=${encodeURIComponent(lastExportWhatsText)}`, "_blank", "noopener"); }
+  /* [BLOCO 3.7] EDITOR CMS TOTAL, FAIXAS PADDOCK, BLOCOS LIVRES, TAGS & POP-UPS */
   const TRIGGER_LABELS = { ON_LOAD: "Abertura do site (Cardápio)", ON_CLOSED_CLICK: "Loja fechada ao clicar", ON_DESTAQUE_CLICK: "Clique em Card de Destaque", ON_ITEM_CLICK: "Clique em Item do cardápio", ON_ADD_CART: "Após adicionar item ao carrinho", ON_CART_OPEN: "Ao abrir carrinho / checkout", ON_CAT_FILTER: "Ao filtrar categoria", ON_COUPON_CLICK: "Ao aplicar cupom", ON_BTN_EMPRESA: "Ao clicar em GARDO", ON_EXIT_INTENT: "Ao tentar sair / voltar ao topo", CUSTOM_SELECTOR: "Clique em botão específico (ID/Classe)" };
   const TAG_LOC_LABELS = { CARD_ITEM: "Card de Item", DESTAQUE: "Card de Destaque", HERO: "Cabeçalho (Hero)", SECAO: "Título de Seção", POPUP: "Topo de Pop-up", RODAPE: "Rodapé" };
   function getSiteCustomConfigObj() { const r = PUBLIC_DATA.config?.siteCustomConfig; if (!r) return {}; if (typeof r === "object") return Object.assign({}, r); try { return JSON.parse(r) || {}; } catch (e) { return {}; } }
+
   function buildSiteCustomConfigFromDom() {
-    const prev = getSiteCustomConfigObj(), gv = id => (document.getElementById(id)?.value ?? "").trim(), gb = id => (document.getElementById(id)?.value ?? "true") === "true";
+    const prev = getSiteCustomConfigObj(), gv = id => (document.getElementById(id)?.value ?? "").trim(), gb = id => (document.getElementById(id)?.value ?? "true") === "true", gn = (id, def) => { const n = Number(document.getElementById(id)?.value); return isNaN(n) || n <= 0 ? def : n; };
+    const tiers = [
+      { pts: gn("ed-lt1-p", 50), pct: gn("ed-lt1-d", 5), label: `${gn("ed-lt1-d", 5)}% OFF` },
+      { pts: gn("ed-lt2-p", 100), pct: gn("ed-lt2-d", 10), label: `${gn("ed-lt2-d", 10)}% OFF` },
+      { pts: gn("ed-lt3-p", 200), pct: gn("ed-lt3-d", 15), label: `${gn("ed-lt3-d", 15)}% OFF` }
+    ].sort((a, b) => a.pts - b.pts);
     return Object.assign({}, prev, {
       slogan: gv("ed-site-slogan").toUpperCase() || "POTÊNCIA NO SABOR • VELOCIDADE NO DELIVERY",
       footer: gv("ed-site-footer") || "GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00",
       subDesc: gv("ed-site-desc"), badgeOpen: gv("ed-site-badge-open").toUpperCase() || "GRID ABERTO AGORA",
       badgeClosed: gv("ed-site-badge-closed").toUpperCase() || "ESTAMOS NO BOX AJUSTANDO A COZINHA",
       btnCartText: gv("ed-site-btn-cart").toUpperCase() || "VER MEU PEDIDO", secDestTitle: gv("ed-site-sec-dest").toUpperCase() || "DESTAQUES DO DIA",
+      loyaltyOn: gb("ed-loy-on"), loyaltyMinPts: gn("ed-loy-min", 50), loyaltyTiers: tiers,
       up1On: gb("ed-up1-on"), up1Title: gv("ed-up1-t").toUpperCase() || "TOQUE AGRIDOCE ARTESANAL", up1Key: gv("ed-up1-k").toUpperCase() || "GELEIA",
       up2On: gb("ed-up2-on"), up2Title: gv("ed-up2-t").toUpperCase() || "TURBINE SEU BURGER", up2Key: gv("ed-up2-k").toUpperCase() || "BACON",
       up3On: gb("ed-up3-on"), up3Title: gv("ed-up3-t").toUpperCase() || "MAIS SABOR ARTESANAL", up3Key: gv("ed-up3-k").toUpperCase() || "MOLHO",
@@ -960,22 +1144,40 @@
       popDoneTit: gv("ed-pop-done-tit").toUpperCase() || "OBRIGADO PELA PREFERÊNCIA!", popDone: gv("ed-pop-done"),
       popQuizOn: gb("ed-pop-quiz-on"), popQuizWin: gv("ed-pop-quiz-win"), popQuizLose: gv("ed-pop-quiz-lose"),
       popDestOn: gb("ed-pop-dest-on"), popDestBtn: gv("ed-pop-dest-btn").toUpperCase() || "CONTINUAR",
-      itemSeals: itemSealsMap || {}, customTags: customTagsArr || [], customPopups: customPopupsArr || [],
+      itemSeals: itemSealsMap || {}, customTags: customTagsArr || [], customPopups: customPopupsArr || [], customBlocks: customBlocksArr || [],
       destaquesMeta: (prev.destaquesMeta && typeof prev.destaquesMeta === "object") ? prev.destaquesMeta : {}, updatedAt: Date.now()
     });
   }
+
   async function persistSiteCustomConfig(cfgObj, okMsg) {
-    const serialized = JSON.stringify(cfgObj), r = await apiPost({ action: "updateConfig", key: "siteCustomConfig", value: serialized });
+    const serialized = JSON.stringify(cfgObj);
+    PUBLIC_DATA.config = PUBLIC_DATA.config || {};
+    PUBLIC_DATA.config.siteCustomConfig = serialized;
+    recentCfgUntil = Date.now() + 18000;
+    LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config);
+    broadcastEcossistema();
+    const r = await apiPost({ action: "updateConfig", key: "siteCustomConfig", value: serialized });
     if (!r?.ok) { toast("ERRO AO SINCRONIZAR SITE: " + (r?.error || "FALHA NA PLANILHA"), true); return false; }
-    PUBLIC_DATA.config = PUBLIC_DATA.config || {}; PUBLIC_DATA.config.siteCustomConfig = serialized;
-    recentCfgUntil = Date.now() + 18000; LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config); broadcastEcossistema(); setSyncStatus("ok");
-    if (okMsg) toast(okMsg); return true;
+    setSyncStatus("ok");
+    if (okMsg) toast(okMsg);
+    return true;
   }
+
+  async function salvarEditorSiteSilencioso() {
+    await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), "ALTERAÇÃO PUBLICADA NO SITE NA HORA!");
+    renderAdminMenu();
+  }
+
   function renderSiteEditor() {
     const sc = getSiteCustomConfigObj(), setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; }, setBool = (id, v, def) => { const el = document.getElementById(id); if (el) el.value = (v === undefined ? def : !!v) ? "true" : "false"; };
     setVal("ed-site-slogan", sc.slogan || "POTÊNCIA NO SABOR • VELOCIDADE NO DELIVERY"); setVal("ed-site-footer", sc.footer || "GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00");
     setVal("ed-site-desc", sc.subDesc || "Sanduíches artesanais no pão brioche com Blend bovino suculento e o exclusivo Molho Supremo sem conservantes."); setVal("ed-site-badge-open", sc.badgeOpen || "GRID ABERTO AGORA");
     setVal("ed-site-badge-closed", sc.badgeClosed || "ESTAMOS NO BOX AJUSTANDO A COZINHA"); setVal("ed-site-btn-cart", sc.btnCartText || "VER MEU PEDIDO"); setVal("ed-site-sec-dest", sc.secDestTitle || "DESTAQUES DO DIA");
+    const tiers = Array.isArray(sc.loyaltyTiers) && sc.loyaltyTiers.length >= 3 ? sc.loyaltyTiers : [{ pts: 50, pct: 5 }, { pts: 100, pct: 10 }, { pts: 200, pct: 15 }];
+    setBool("ed-loy-on", sc.loyaltyOn, true); setVal("ed-loy-min", sc.loyaltyMinPts || 50);
+    setVal("ed-lt1-p", tiers[0]?.pts || 50); setVal("ed-lt1-d", tiers[0]?.pct || 5);
+    setVal("ed-lt2-p", tiers[1]?.pts || 100); setVal("ed-lt2-d", tiers[1]?.pct || 10);
+    setVal("ed-lt3-p", tiers[2]?.pts || 200); setVal("ed-lt3-d", tiers[2]?.pct || 15);
     setBool("ed-up1-on", sc.up1On, true); setVal("ed-up1-t", sc.up1Title || "TOQUE AGRIDOCE ARTESANAL"); setVal("ed-up1-k", sc.up1Key || "GELEIA");
     setBool("ed-up2-on", sc.up2On, true); setVal("ed-up2-t", sc.up2Title || "TURBINE SEU BURGER"); setVal("ed-up2-k", sc.up2Key || "BACON");
     setBool("ed-up3-on", sc.up3On, true); setVal("ed-up3-t", sc.up3Title || "MAIS SABOR ARTESANAL"); setVal("ed-up3-k", sc.up3Key || "MOLHO");
@@ -987,10 +1189,23 @@
     setBool("ed-pop-quiz-on", sc.popQuizOn, true); setVal("ed-pop-quiz-win", sc.popQuizWin || "Você ganhou seu cupom exclusivo do dia!"); setVal("ed-pop-quiz-lose", sc.popQuizLose || "Não foi dessa vez! Tente na próxima rodada.");
     setBool("ed-pop-dest-on", sc.popDestOn, true); setVal("ed-pop-dest-btn", sc.popDestBtn || "CONTINUAR");
     itemSealsMap = (sc.itemSeals && typeof sc.itemSeals === "object") ? Object.assign({}, sc.itemSeals) : {};
-    customTagsArr = Array.isArray(sc.customTags) ? sc.customTags.slice() : []; customPopupsArr = Array.isArray(sc.customPopups) ? sc.customPopups.slice() : [];
-    atualizarPreviewTag(); renderCustomTagsList(); renderCustomPopupsList();
+    customTagsArr = Array.isArray(sc.customTags) ? sc.customTags.slice() : [];
+    customPopupsArr = Array.isArray(sc.customPopups) ? sc.customPopups.slice() : [];
+    customBlocksArr = Array.isArray(sc.customBlocks) ? sc.customBlocks.slice() : [];
+    atualizarPreviewTag(); renderCustomTagsList(); renderCustomPopupsList(); renderCustomBlocksList();
   }
-  async function salvarEditorSite() { const btn = document.getElementById("btn-save-site-editor"); if (btn) { btn.disabled = true; btn.textContent = "⏳ PUBLICANDO NO SITE..."; } const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), "EDITOR, POP-UPS E TAGS SINCRONIZADOS NO SITE!"); if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR E PUBLICAR TODO O EDITOR NO SITE AGORA"; } if (ok) renderAdminMenu(); }
+
+  async function salvarEditorSite() { const btn = document.getElementById("btn-save-site-editor"); if (btn) { btn.disabled = true; btn.textContent = "⏳ PUBLICANDO NO SITE..."; } const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), "EDITOR, POP-UPS, FAIXAS E BLOCOS SINCRONIZADOS NO SITE!"); if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR E PUBLICAR TODO O EDITOR NO SITE AGORA"; } if (ok) renderAdminMenu(); }
+
+  /* [SUB-BLOCO 3.7.1] Blocos Livres CMS (Criar / Editar / Ocultar / Excluir) */
+  function limparFormBlock() { ["cb-id","cb-badge","cb-title","cb-body","cb-btn-txt","cb-btn-val","cb-img"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; }); document.getElementById("cb-ativo").value = "true"; document.getElementById("cb-pos").value = "TOPO"; document.getElementById("cb-device").value = "AMBOS"; document.getElementById("cb-border").value = "#FF4F00"; document.getElementById("cb-btn-action").value = "CUPOM"; }
+  function renderCustomBlocksList() { const box = document.getElementById("custom-blocks-list"); if (!box) return; box.innerHTML = customBlocksArr.length ? customBlocksArr.map(b => `<div class="op-card ${b.ativo!==false?'st-pago':'st-cancelado'}" style="opacity:${b.ativo!==false?'1':'0.68'};"><div class="op-top"><span class="op-id">🧩 ${esc(b.title)}</span><div style="display:flex; gap:5px; flex-wrap:wrap;"><span class="op-tag ${b.ativo!==false?'pago':'cancelado'}">${b.ativo!==false?'ATIVO':'OCULTO'}</span><span class="op-tag info">${esc(b.pos||'TOPO')} • ${esc(b.device||'AMBOS')}</span></div></div><div style="font-size:12.5px; color:var(--muted);">${esc(b.body||'')}</div><div class="grid-3"><button type="button" class="btn-orange" onclick="editarCustomBlock('${escJs(b.id)}')">✏️ EDITAR</button><button type="button" class="${b.ativo!==false?'btn-gold':'btn-green'}" onclick="toggleCustomBlock('${escJs(b.id)}')">${b.ativo!==false?'⏸ OCULTAR':'▶ ATIVAR'}</button><button type="button" class="btn-del-fast" onclick="excluirCustomBlock('${escJs(b.id)}')">🗑️ EXCLUIR</button></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12.5px;">Nenhum bloco livre criado. Use o formulário acima para lançar novidades sem mexer no código!</div>`; }
+  function editarCustomBlock(id) { const b = customBlocksArr.find(x => x.id === id); if (!b) return; const set = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v ?? ""; }; set("cb-id", b.id); set("cb-ativo", b.ativo!==false?"true":"false"); set("cb-pos", b.pos||"TOPO"); set("cb-device", b.device||"AMBOS"); set("cb-border", b.borderColor||"#FF4F00"); set("cb-badge", b.badge||""); set("cb-title", b.title||""); set("cb-body", b.body||""); set("cb-btn-txt", b.btnTxt||""); set("cb-btn-action", b.btnAction||"CUPOM"); set("cb-btn-val", b.btnVal||""); set("cb-img", b.img||""); document.getElementById("cb-title")?.scrollIntoView({ behavior: "smooth", block: "center" }); toast("BLOCO CARREGADO PARA EDIÇÃO!"); }
+  async function salvarCustomBlock() { const title = (document.getElementById("cb-title")?.value||"").trim().toUpperCase(); if (!title) { toast("INFORME O TÍTULO DO BLOCO", true); return; } const existingId = (document.getElementById("cb-id")?.value||"").trim(), imgRaw = (document.getElementById("cb-img")?.value||"").trim(), obj = { id: existingId || ("blk-" + Date.now()), ativo: (document.getElementById("cb-ativo")?.value||"true") === "true", pos: document.getElementById("cb-pos")?.value || "TOPO", device: document.getElementById("cb-device")?.value || "AMBOS", borderColor: document.getElementById("cb-border")?.value || "#FF4F00", badge: (document.getElementById("cb-badge")?.value||"").trim().toUpperCase(), title, body: (document.getElementById("cb-body")?.value||"").trim(), btnTxt: (document.getElementById("cb-btn-txt")?.value||"").trim().toUpperCase(), btnAction: document.getElementById("cb-btn-action")?.value || "LINK", btnVal: (document.getElementById("cb-btn-val")?.value||"").trim(), img: imgRaw ? (extractImgBB(imgRaw) || imgRaw) : "" }, backup = customBlocksArr.slice(), idx = customBlocksArr.findIndex(x => x.id === obj.id); if (idx !== -1) customBlocksArr[idx] = obj; else customBlocksArr.push(obj); renderCustomBlocksList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), idx !== -1 ? "BLOCO ATUALIZADO NO SITE!" : "NOVO BLOCO PUBLICADO NO SITE!"); if (!ok) { customBlocksArr = backup; renderCustomBlocksList(); return; } limparFormBlock(); }
+  async function toggleCustomBlock(id) { const b = customBlocksArr.find(x => x.id === id); if (!b) return; b.ativo = b.ativo === false ? true : false; renderCustomBlocksList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), b.ativo ? "BLOCO ATIVADO!" : "BLOCO OCULTADO!"); if (!ok) { b.ativo = !b.ativo; renderCustomBlocksList(); } }
+  async function excluirCustomBlock(id) { if (!confirm("Excluir permanentemente este bloco do site?")) return; const backup = customBlocksArr.slice(); customBlocksArr = backup.filter(x => x.id !== id); renderCustomBlocksList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), "BLOCO EXCLUÍDO!"); if (!ok) { customBlocksArr = backup; renderCustomBlocksList(); } }
+
+  /* [SUB-BLOCO 3.7.2] Tags Personalizadas & Pop-ups Dinâmicas */
   function atualizarPreviewTag() { const chip = document.getElementById("tg-prev-chip"); if (!chip) return; chip.textContent = (document.getElementById("tg-text")?.value || "").trim().toUpperCase() || "NOVA TAG"; chip.style.background = document.getElementById("tg-bg")?.value || "#FF4F00"; chip.style.color = document.getElementById("tg-color")?.value || "#FFFFFF"; }
   function renderCustomTagsList() { const box = document.getElementById("custom-tags-list"); if (!box) return; box.innerHTML = customTagsArr.length ? customTagsArr.map(t => `<div class="op-card ${t.ativo!==false?'st-pago':'st-cancelado'}" style="opacity:${t.ativo!==false?'1':'0.68'};"><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;"><span class="tag-chip-prev" style="background:${esc(t.bg||'#FF4F00')}; color:${esc(t.color||'#FFFFFF')};">${esc(t.text)}</span><span class="op-tag ${t.ativo!==false?'pago':'cancelado'}">${t.ativo!==false?'ATIVA':'OCULTA'}</span></div><div style="font-size:12px; color:var(--muted);">Local: <strong style="color:#fff;">${esc(TAG_LOC_LABELS[t.loc]||t.loc)}</strong> • Alvo: <strong style="color:#fff;">${esc(t.target||'TODOS')}</strong> • Dispositivo: <strong style="color:var(--orange);">${esc(t.device||'AMBOS')}</strong></div><div class="grid-2"><button type="button" class="${t.ativo!==false?'btn-gold':'btn-green'}" onclick="toggleCustomTag('${escJs(t.id)}')">${t.ativo!==false?'👁️ OCULTAR':'▶ ATIVAR'}</button><button type="button" class="btn-del-fast" onclick="removerCustomTag('${escJs(t.id)}')">🗑️ REMOVER</button></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12.5px;">Nenhuma tag personalizada cadastrada.</div>`; }
   async function adicionarCustomTag() { const text = (document.getElementById("tg-text")?.value || "").trim().toUpperCase(); if (!text) { toast("DIGITE O TEXTO DA TAG", true); return; } const tagObj = { id: "tag-" + Date.now(), ativo: true, text, loc: document.getElementById("tg-loc")?.value || "CARD_ITEM", target: (document.getElementById("tg-target")?.value || "").trim().toUpperCase(), device: document.getElementById("tg-device")?.value || "AMBOS", pos: document.getElementById("tg-pos")?.value || "tl", bg: document.getElementById("tg-bg")?.value || "#FF4F00", color: document.getElementById("tg-color")?.value || "#FFFFFF" }, backup = customTagsArr.slice(); customTagsArr.push(tagObj); renderCustomTagsList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), "TAG ADICIONADA E PUBLICADA NO SITE!"); if (!ok) { customTagsArr = backup; renderCustomTagsList(); return; } document.getElementById("tg-text").value = ""; document.getElementById("tg-target").value = ""; atualizarPreviewTag(); }
@@ -1008,37 +1223,149 @@
   async function toggleCustomPopup(id) { const p = customPopupsArr.find(x => x.id === id); if (!p) return; p.ativo = p.ativo === false ? true : false; renderCustomPopupsList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), p.ativo ? "POP-UP ATIVADA!" : "POP-UP OCULTADA!"); if (!ok) { p.ativo = !p.ativo; renderCustomPopupsList(); } }
   async function excluirCustomPopup(id) { if (!confirm("Excluir permanentemente esta pop-up personalizada?")) return; const backup = customPopupsArr.slice(); customPopupsArr = backup.filter(x => x.id !== id); renderCustomPopupsList(); const ok = await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), "POP-UP EXCLUÍDA!"); if (!ok) { customPopupsArr = backup; renderCustomPopupsList(); } }
 
-  /* [BLOCO 3.8] PEDIDOS MANUAIS, COMANDA & FILA AO VIVO */
+  /* [BLOCO 3.8] PEDIDOS MANUAIS (CRM + 2 PAGAMENTOS), COMANDA & FILA AO VIVO */
+  function handleManualPhone(autoFixNine) {
+    const el = document.getElementById("m-tel"); if (!el) return;
+    const digits = formatWhatsInput(el, autoFixNine);
+    const key = cleanWhatsDigits(digits, true);
+    const tag = document.getElementById("m-crm-tag");
+    const cli = key.length >= 10 ? clientesMap.get(key) : null;
+    if (cli) {
+      if (cli.nome && !document.getElementById("m-cli").value.trim()) document.getElementById("m-cli").value = String(cli.nome).toUpperCase();
+      if (cli.bairro) document.getElementById("m-bairro").value = String(cli.bairro).toUpperCase();
+      const endParts = [cli.rua, cli.numero ? "Nº " + cli.numero : "", cli.complemento, cli.referencia].filter(Boolean).join(" - ");
+      if (endParts && !document.getElementById("m-end").value.trim()) document.getElementById("m-end").value = endParts.toUpperCase();
+      if (tag) tag.classList.add("show");
+    } else if (tag) {
+      tag.classList.remove("show");
+    }
+  }
+
+  async function salvarClienteManualCRM() {
+    const telEl = document.getElementById("m-tel");
+    const digits = formatWhatsInput(telEl, true);
+    const nome = document.getElementById("m-cli").value.trim().toUpperCase();
+    const bairro = document.getElementById("m-bairro").value.trim().toUpperCase();
+    const endereco = document.getElementById("m-end").value.trim().toUpperCase();
+    if (digits.length < 10 || !nome) { toast("INFORME WHATSAPP E NOME PARA CADASTRAR NO CRM", true); return; }
+    const cliObj = { whatsapp: formatWhatsGardo(digits, true), nome, bairro, rua: endereco };
+    clientesMap.set(digits, Object.assign({}, clientesMap.get(digits) || {}, cliObj));
+    document.getElementById("m-crm-tag")?.classList.add("show");
+    const r = await apiPost(Object.assign({ action: "upsertCliente" }, cliObj));
+    if (!r?.ok) { toast("ERRO AO SALVAR CLIENTE NO CRM", true); return; }
+    broadcastEcossistema();
+    toast(`CLIENTE ${nome} SALVO NO BANCO CRM!`);
+  }
+
+  function toggleManualSplitPay() {
+    const on = !!document.getElementById("m-pay-split")?.checked;
+    const box = document.getElementById("m-pay-split-fields");
+    if (box) box.style.display = on ? "flex" : "none";
+    atualizarTotalManual();
+  }
+
   function getActiveMenuOrdered() { const ativos = (PUBLIC_DATA.menu || []).filter(m => m?.ativo), ordered = []; ORDEM_CATS.forEach(cat => ativos.filter(m => m.cat === cat).forEach(m => ordered.push(m))); ativos.forEach(m => { if (!ordered.some(x => x.id === m.id)) ordered.push(m); }); return ordered; }
   function renderManualCart() { const box = document.getElementById("m-cart-box"); if (!box) return; if (!manualCart.length) { box.style.display = "none"; box.innerHTML = ""; } else { box.style.display = "flex"; box.innerHTML = manualCart.map((it, idx) => `<div class="m-cart-row"><span><strong>${it.qty}x</strong> ${esc(it.name)} — ${fmt(it.price*it.qty)}</span><button type="button" class="m-cart-del" onclick="removerManualItem(${idx})">✕</button></div>`).join(""); } atualizarTotalManual(); }
   function addManualItem() { const sel = document.getElementById("m-item"), opt = sel?.options?.[sel.selectedIndex]; if (!opt?.value) { toast("SELECIONE UM ITEM DO CARDÁPIO", true); return; } const qty = Math.max(1, parseInt(document.getElementById("m-qty").value, 10) || 1), price = parseDec(opt.getAttribute("data-price")), id = opt.value, name = opt.getAttribute("data-name") || opt.textContent, cat = opt.getAttribute("data-cat") || "", ex = manualCart.find(x => x.id === id); if (ex) ex.qty += qty; else manualCart.push({ id, name, cat, price, qty }); document.getElementById("m-qty").value = "1"; renderManualCart(); toast(`+${qty}x ${name} NA COMANDA`); }
   function removerManualItem(idx) { manualCart.splice(idx, 1); renderManualCart(); }
   function getManualOrderItems() { if (manualCart.length) return manualCart.map(x => Object.assign({}, x)); const sel = document.getElementById("m-item"), opt = sel?.options?.[sel.selectedIndex]; if (!opt?.value) return []; return [{ id: opt.value, name: opt.getAttribute("data-name") || opt.textContent, cat: opt.getAttribute("data-cat") || "", price: parseDec(opt.getAttribute("data-price")), qty: Math.max(1, parseInt(document.getElementById("m-qty").value, 10) || 1) }]; }
-  function atualizarTotalManual() { const el = document.getElementById("m-total-prev"); if (!el) return; const sub = getManualOrderItems().reduce((a, it) => a + (Number(it.price||0) * Number(it.qty||1)), 0); el.textContent = fmt(Math.max(0, sub - parseDec(document.getElementById("m-desc")?.value)) + parseDec(document.getElementById("m-frete")?.value)); }
+  function atualizarTotalManual() {
+    const el = document.getElementById("m-total-prev"); if (!el) return;
+    const sub = getManualOrderItems().reduce((a, it) => a + (Number(it.price||0) * Number(it.qty||1)), 0);
+    const total = Math.max(0, sub - parseDec(document.getElementById("m-desc")?.value)) + parseDec(document.getElementById("m-frete")?.value);
+    el.textContent = fmt(total);
+    const restEl = document.getElementById("m-pay-split-rest");
+    if (restEl && document.getElementById("m-pay-split")?.checked) {
+      const v1 = Math.max(0, Math.min(total, parseDec(document.getElementById("m-pay-val1")?.value || 0)));
+      const v2 = Math.max(0, Number((total - v1).toFixed(2)));
+      const pag2 = document.getElementById("m-pag2")?.value || "Dinheiro";
+      restEl.textContent = `Restante na 2ª forma (${pag2}): ${fmt(v2)}`;
+    }
+  }
+
   function montarComandaPadrao(p) { const iso = normAnyDate(p.data), dataBr = iso ? iso.split("-").reverse().join("/") : (p.data||""), servico = p.servico || "Entrega", isRet = String(servico).toUpperCase().includes("RETIRAR"), endLinha = isRet ? "" : `Região: ${p.bairro||"NÃO INFORMADO"}\n${p.cep?"CEP: "+p.cep+"\n":""}Bairro: ${p.bairro||"NÃO INFORMADO"}\n`, itens = extractOrderItems(p), prodLinhas = itens.length ? itens.map(it => `${Number(it.qty||1)}x ${it.name} - R$ ${fmtNum(Number(it.price||0)*Number(it.qty||1))}`).join("\n") : String(p.resumo||"").split(" | ").filter(Boolean).join("\n"), stPag = String(p.status||"").trim().toUpperCase() === "PAGO" ? "PAGAMENTO CONFIRMADO — Liberado para produção" : "PAGAMENTO PENDENTE — Aguardando confirmação para entrar em produção"; return `==============================\nGARDO BURGER\nPOTENCIA NO SABOR\nVELOCIDADE NO DELIVERY\n(62) 98285-1065\n==============================\nPEDIDO ${p.id}\n==============================\n📅 ${dataBr} 🕒 ${p.hora||""}\n\nTipo de serviço: ${servico}\n\nNome: ${p.cliente||""}\nTelefone: ${p.whatsapp||""}\n${endLinha}Pagamento: ${p.pagamento||""}\n\nStatus: ${stPag}\n\n📝 Produtos\n${prodLinhas}\nSubtotal: R$ ${fmtNum(parseDec(p.subtotal||p.total))}${parseDec(p.desconto)>0?"\nDesconto ("+(p.cupom||"CUPOM")+"): -R$ "+fmtNum(parseDec(p.desconto)):""}\nDelivery: R$ ${fmtNum(parseDec(p.frete))}\nTotal: R$ ${fmtNum(parseDec(p.total))}\n==============================\nOBRIGADO PELA PREFERENCIA!\n==============================`; }
-  function gerarComandaPedido(pedidoId) { const p = (TELE_DATA.pedidos || []).find(x => String(x.id).trim() === String(pedidoId).trim()); if (!p) { toast("PEDIDO NÃO ENCONTRADO", true); return; } currentComandaText = montarComandaPadrao(p); document.getElementById("cmd-modal-id").textContent = p.id; document.getElementById("cmd-texto-box").textContent = currentComandaText; const digits = cleanWhatsDigits(p.whatsapp) || cleanWhatsDigits(WHATSAPP_NUM); document.getElementById("cmd-whats-link").href = `https://wa.me/${digits.startsWith("55")?digits:"55"+digits}?text=${encodeURIComponent(currentComandaText)}`; document.getElementById("comanda-modal").classList.add("open"); }
+  function gerarComandaPedido(pedidoId) { const p = (TELE_DATA.pedidos || []).find(x => String(x.id).trim() === String(pedidoId).trim()); if (!p) { toast("PEDIDO NÃO ENCONTRADO", true); return; } currentComandaText = montarComandaPadrao(p); document.getElementById("cmd-modal-id").textContent = p.id; document.getElementById("cmd-texto-box").textContent = currentComandaText; const digits = cleanWhatsDigits(p.whatsapp, true) || cleanWhatsDigits(WHATSAPP_NUM, true); document.getElementById("cmd-whats-link").href = `https://wa.me/55${digits}?text=${encodeURIComponent(currentComandaText)}`; document.getElementById("comanda-modal").classList.add("open"); }
   function fecharModalComanda() { document.getElementById("comanda-modal").classList.remove("open"); }
   function copiarComandaModal() { if (currentComandaText) navigator.clipboard.writeText(currentComandaText).then(() => toast("COMANDA COPIADA!")); }
+
   function renderPedidos(force) {
     const peds = TELE_DATA.pedidos || [], leads = TELE_DATA.leads || [], iniExp = getExpedienteBaseIso(), hojeIso = isoTodaySp(), normSt = s => String(s||"").trim().toUpperCase();
     const validosHoje = peds.filter(p => { const d = normAnyDate(p.data||p.dataHora); return d && d >= iniExp && d <= hojeIso && normSt(p.status) !== "CANCELADO"; });
-    document.getElementById("k-ped-hoje").textContent = validosHoje.length; document.getElementById("k-fat-hoje").textContent = fmt(validosHoje.reduce((a,p) => a + parseDec(p.total||p.valor), 0)); document.getElementById("k-pend").textContent = peds.filter(p => normSt(p.status) === "PENDENTE").length; document.getElementById("k-leads").textContent = leads.length;
+    document.getElementById("k-ped-hoje").textContent = validosHoje.length; document.getElementById("k-fat-hoje").textContent = fmt(validosHoje.reduce((a,p) => a + parseDec(p.total||p.valor), 0)); document.getElementById("k-pend").textContent = peds.filter(p => normSt(p.status) === "PENDENTE").length; document.getElementById("k-leads").textContent = Math.max(leads.length, clientesMap.size);
     const selItem = document.getElementById("m-item");
     if (selItem && (force || document.activeElement !== selItem)) { const prev = selItem.value, ativos = getActiveMenuOrdered(); let o = ativos.length ? "" : `<option value="">Nenhum item ativo no cardápio</option>`; [...new Set(ativos.map(m => m.cat))].forEach(cat => { o += `<optgroup label="${esc(String(cat||"OUTROS").toUpperCase())}">`; ativos.filter(m => m.cat === cat).forEach(m => { o += `<option value="${esc(m.id)}" data-price="${m.price}" data-cat="${esc(m.cat)}" data-name="${esc(m.name)}">${esc(m.name)} (${fmt(m.price)})</option>`; }); o += `</optgroup>`; }); if (selItem.innerHTML !== o) { selItem.innerHTML = o; if (prev && Array.from(selItem.options).some(x => x.value === prev)) selItem.value = prev; } atualizarTotalManual(); }
     const filtro = normSt(document.getElementById("filtro-status").value || "TODOS"), filtrados = peds.slice().reverse().filter(p => filtro === "TODOS" || normSt(p.status) === filtro), listEl = document.getElementById("pedidos-list");
     if (!filtrados.length) { listEl.innerHTML = `<div class="op-card" style="text-align:center; color:var(--muted);">Nenhum pedido encontrado neste filtro (${peds.length} no histórico).</div>`; return; }
-    listEl.innerHTML = filtrados.slice(0, 60).map(p => { const stUpper = normSt(p.status) || "PENDENTE", stCls = stUpper==="PAGO"?"pago":(stUpper==="CANCELADO"?"cancelado":"pendente"), phoneClean = cleanWhatsDigits(p.whatsapp), whatsUrl = phoneClean ? `https://wa.me/55${phoneClean}?text=${encodeURIComponent("Olá "+(p.cliente||"")+", sobre seu pedido "+p.id+" na GARDO BURGER:")}` : "", iso = normAnyDate(p.data||p.dataHora), dataExib = iso ? iso.split("-").reverse().join("/") : (p.data||"—"); return `<div class="op-card st-${stCls}"><div class="op-top"><span class="op-id">${esc(p.id)} • ${esc(p.cliente)}</span><span class="op-tag ${stCls}">${stUpper}</span></div><div style="font-size:13px; color:var(--muted);">📅 ${esc(dataExib)} às ${esc(p.hora||"—")} • Canal: <strong>${esc(p.canal||"SITE")}</strong> • ${esc(p.servico||"ENTREGA")} (${esc(p.bairro||"—")})<br>🍔 <strong>${esc(p.resumo)}</strong><br>💳 ${esc(p.pagamento)} • Total: <strong style="color:#fff; font-size:15px;">${fmt(p.total)}</strong></div><div class="grid-3">${stUpper!=="PAGO"?`<button type="button" class="btn-green" onclick="mudarStatusPedido('${escJs(p.id)}','PAGO')">✅ MARCAR PAGO</button>`:`<button type="button" class="btn-gold" onclick="mudarStatusPedido('${escJs(p.id)}','PENDENTE')">⏳ VOLTAR PENDENTE</button>`}<button type="button" class="btn-orange" onclick="gerarComandaPedido('${escJs(p.id)}')">🧾 GERAR COMANDA</button>${whatsUrl?`<a class="btn-sec" href="${whatsUrl}" target="_blank" rel="noopener">💬 WHATSAPP</a>`:`<button type="button" class="btn-sec" disabled>SEM WHATSAPP</button>`}</div><div class="grid-2">${stUpper!=="CANCELADO"?`<button type="button" class="btn-del-fast" onclick="cancelarPedido('${escJs(p.id)}')">🚫 CANCELAR PEDIDO</button>`:`<div></div>`}<button type="button" class="btn-del-fast" onclick="excluirPedido('${escJs(p.id)}')">🗑️ EXCLUIR PEDIDO</button></div></div>`; }).join("");
+    listEl.innerHTML = filtrados.slice(0, 60).map(p => { const stUpper = normSt(p.status) || "PENDENTE", stCls = stUpper==="PAGO"?"pago":(stUpper==="CANCELADO"?"cancelado":"pendente"), phoneClean = cleanWhatsDigits(p.whatsapp, true), whatsUrl = phoneClean ? `https://wa.me/55${phoneClean}?text=${encodeURIComponent("Olá "+(p.cliente||"")+", sobre seu pedido "+p.id+" na GARDO BURGER:")}` : "", iso = normAnyDate(p.data||p.dataHora), dataExib = iso ? iso.split("-").reverse().join("/") : (p.data||"—"); return `<div class="op-card st-${stCls}"><div class="op-top"><span class="op-id">${esc(p.id)} • ${esc(p.cliente)}</span><span class="op-tag ${stCls}">${stUpper}</span></div><div style="font-size:13px; color:var(--muted);">📅 ${esc(dataExib)} às ${esc(p.hora||"—")} • Canal: <strong>${esc(p.canal||"SITE")}</strong> • ${esc(p.servico||"ENTREGA")} (${esc(p.bairro||"—")})<br>🍔 <strong>${esc(p.resumo)}</strong><br>💳 ${esc(p.pagamento)} • Total: <strong style="color:#fff; font-size:15px;">${fmt(p.total)}</strong></div><div class="grid-3">${stUpper!=="PAGO"?`<button type="button" class="btn-green" onclick="mudarStatusPedido('${escJs(p.id)}','PAGO')">✅ MARCAR PAGO</button>`:`<button type="button" class="btn-gold" onclick="mudarStatusPedido('${escJs(p.id)}','PENDENTE')">⏳ VOLTAR PENDENTE</button>`}<button type="button" class="btn-orange" onclick="gerarComandaPedido('${escJs(p.id)}')">🧾 GERAR COMANDA</button>${whatsUrl?`<a class="btn-sec" href="${whatsUrl}" target="_blank" rel="noopener">💬 WHATSAPP</a>`:`<button type="button" class="btn-sec" disabled>SEM WHATSAPP</button>`}</div><div class="grid-2">${stUpper!=="CANCELADO"?`<button type="button" class="btn-del-fast" onclick="cancelarPedido('${escJs(p.id)}')">🚫 CANCELAR PEDIDO</button>`:`<div></div>`}<button type="button" class="btn-del-fast" onclick="excluirPedido('${escJs(p.id)}')">🗑️ EXCLUIR PEDIDO</button></div></div>`; }).join("");
   }
-  async function lancarPedidoManual(statusInicial) { const cli = document.getElementById("m-cli").value.trim().toUpperCase(), itens = getManualOrderItems(); if (!cli || !itens.length) { toast("INFORME O CLIENTE E PELO MENOS 1 ITEM", true); return; } const subtotal = itens.reduce((a, it) => a + (Number(it.price||0)*Number(it.qty||1)), 0), frete = parseDec(document.getElementById("m-frete").value), desconto = parseDec(document.getElementById("m-desc").value), bairro = document.getElementById("m-bairro").value.trim().toUpperCase(), stFinal = statusInicial === "PENDENTE" ? "PENDENTE" : "PAGO"; const r = await apiPost({ action: "addPedidoManual", canal: document.getElementById("m-canal").value, cliente: cli, whatsapp: cleanWhatsDigits(document.getElementById("m-tel").value), servico: bairro.includes("RETIRAD")?"RETIRAR NA LOJA":"ENTREGA", bairro: bairro||"URIAS MAGALHÃES", itens, subtotal: Number(subtotal.toFixed(2)), desconto: Number(desconto.toFixed(2)), frete: Number(frete.toFixed(2)), total: Number((Math.max(0,subtotal-desconto)+frete).toFixed(2)), pagamento: document.getElementById("m-pag").value, status: stFinal }); if (!r?.ok) { toast("NÃO REGISTROU PEDIDO: " + (r?.error || "ERRO NO APPS SCRIPT"), true); return; } manualCart = []; renderManualCart(); ["m-cli","m-tel"].forEach(id => document.getElementById(id).value = ""); document.getElementById("m-qty").value = "1"; document.getElementById("m-desc").value = "0"; toast(`PEDIDO ${stFinal} CONFIRMADO!`); broadcastEcossistema(); await recarregarTudo(false); }
+
+  async function lancarPedidoManual(statusInicial) {
+    const telEl = document.getElementById("m-tel");
+    const phoneFormatted = formatWhatsGardo(telEl.value, true);
+    telEl.value = phoneFormatted;
+    const cli = document.getElementById("m-cli").value.trim().toUpperCase(), itens = getManualOrderItems();
+    if (!cli || !itens.length) { toast("INFORME O CLIENTE E PELO MENOS 1 ITEM", true); return; }
+    const subtotal = itens.reduce((a, it) => a + (Number(it.price||0)*Number(it.qty||1)), 0), frete = parseDec(document.getElementById("m-frete").value), desconto = parseDec(document.getElementById("m-desc").value), totalVal = Number((Math.max(0,subtotal-desconto)+frete).toFixed(2));
+    const pag1 = document.getElementById("m-pag").value;
+    const isSplit = !!document.getElementById("m-pay-split")?.checked;
+    const pag2 = document.getElementById("m-pag2")?.value || "Dinheiro";
+    const val1 = isSplit ? Math.max(0, Math.min(totalVal, parseDec(document.getElementById("m-pay-val1")?.value || 0))) : totalVal;
+    const val2 = isSplit ? Math.max(0, Number((totalVal - val1).toFixed(2))) : 0;
+    if (isSplit && (val1 <= 0 || val2 <= 0)) { toast("NO PAGAMENTO DIVIDIDO, INFORME UM VALOR VÁLIDO PARA A 1ª FORMA", true); return; }
+    const paySummary = isSplit ? `${pag1} (R$ ${fmtNum(val1)}) + ${pag2} (R$ ${fmtNum(val2)})` : pag1;
+    const bairro = document.getElementById("m-bairro").value.trim().toUpperCase(), rua = document.getElementById("m-end").value.trim().toUpperCase(), stFinal = statusInicial === "PENDENTE" ? "PENDENTE" : "PAGO";
+    const r = await apiPost({ action: "addPedidoManual", canal: document.getElementById("m-canal").value, cliente: cli, whatsapp: phoneFormatted, servico: bairro.includes("RETIRAD")?"RETIRAR NA LOJA":"ENTREGA", bairro: bairro||"URIAS MAGALHÃES", rua, itens, subtotal: Number(subtotal.toFixed(2)), desconto: Number(desconto.toFixed(2)), frete: Number(frete.toFixed(2)), total: totalVal, pagamento: paySummary, pagamento1: pag1, valor1: Number(val1.toFixed(2)), pagamento2: isSplit ? pag2 : "", valor2: Number(val2.toFixed(2)), status: stFinal });
+    if (!r?.ok) { toast("NÃO REGISTROU PEDIDO: " + (r?.error || "ERRO NO APPS SCRIPT"), true); return; }
+    manualCart = []; renderManualCart(); ["m-cli","m-tel","m-end","m-pay-val1"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+    const spCb = document.getElementById("m-pay-split"); if (spCb) { spCb.checked = false; toggleManualSplitPay(); }
+    document.getElementById("m-crm-tag")?.classList.remove("show");
+    document.getElementById("m-qty").value = "1"; document.getElementById("m-desc").value = "0";
+    toast(`PEDIDO ${stFinal} CONFIRMADO!`); broadcastEcossistema(); await recarregarTudo(false);
+  }
   async function mudarStatusPedido(pedidoId, status) { const ped = (TELE_DATA.pedidos||[]).find(p => String(p.id).trim() === String(pedidoId).trim()), prev = ped?.status || "PENDENTE"; if (ped) { ped.status = status; renderPedidos(true); renderFinanceiro(); } const r = await apiPost({ action: "updateOrderStatus", pedidoId, status }); if (!r?.ok) { if (ped) { ped.status = prev; renderPedidos(true); renderFinanceiro(); } toast("ERRO AO ALTERAR STATUS", true); return; } broadcastEcossistema(); toast(`PEDIDO ${status} CONFIRMADO!`); }
   async function cancelarPedido(pedidoId) { const motivo = prompt("Motivo do cancelamento:", "CLIENTE DESISTIU"); if (motivo === null) return; const ped = (TELE_DATA.pedidos||[]).find(p => String(p.id).trim() === String(pedidoId).trim()), prev = ped?.status || "PENDENTE"; if (ped) { ped.status = "CANCELADO"; renderPedidos(true); renderFinanceiro(); } const r = await apiPost({ action: "updateOrderStatus", pedidoId, status: "CANCELADO", motivo }); if (!r?.ok) { if (ped) { ped.status = prev; renderPedidos(true); renderFinanceiro(); } toast("ERRO AO CANCELAR", true); return; } broadcastEcossistema(); toast("PEDIDO CANCELADO!"); }
   async function excluirPedido(pedidoId) { const cleanId = String(pedidoId||"").trim(); if (!cleanId || !confirm(`Excluir permanentemente o pedido ${cleanId}?`)) return; isSyncing = true; const backup = (TELE_DATA.pedidos||[]).slice(); TELE_DATA.pedidos = backup.filter(p => String(p.id||"").trim() !== cleanId); renderPedidos(true); renderFinanceiro(); const r = await apiPost({ action: "deleteOrder", pedidoId: cleanId }); isSyncing = false; if (!r?.ok) { TELE_DATA.pedidos = backup; renderPedidos(true); renderFinanceiro(); toast("ERRO AO EXCLUIR PEDIDO", true); return; } broadcastEcossistema(); toast("PEDIDO EXCLUÍDO!"); }
 
-  /* [BLOCO 3.9] CRUD DE CARDÁPIO, CUPONS (1-5 DIAS), DESTAQUES, ENQUETE, ESTOQUE & HORÁRIOS */
+  /* [BLOCO 3.9] CRUD & ORDENAÇÃO 4-VIAS DO CARDÁPIO, CUPONS, DESTAQUES, ENQUETE, ESTOQUE & HORÁRIOS */
   function getEffectiveItemSeal(itemId) { const sc = getSiteCustomConfigObj(), ov = itemSealsMap[itemId] || {}; return { site: ov.site !== undefined ? !!ov.site : (sc.sealDesk !== false), mob: ov.mob !== undefined ? !!ov.mob : (sc.sealMob !== false), text: sc.sealText || "IMAGEM ILUSTRATIVA", pos: sc.sealPos || "tr" }; }
-  function renderAdminMenu() { const el = document.getElementById("admin-menu-list"); if (!el) return; el.innerHTML = (PUBLIC_DATA.menu||[]).map(item => { const m = parseImgMeta(item.img), seal = getEffectiveItemSeal(item.id), frameBadge = m.cleanUrl ? `<span class="img-frame-badge">Site:${m.site.z}% • Mob:${m.mob.z}%</span>` : "", sealPrev = (m.cleanUrl && (seal.site || seal.mob)) ? `<span class="seal-mob-preview seal-pos-${esc(seal.pos)}">${esc(seal.text)} (${seal.site?'D':''}${seal.site&&seal.mob?'/':''}${seal.mob?'M':''})</span>` : "", imgHtml = m.cleanUrl ? `<img src="${cdnImg(m.cleanUrl,640)}" data-orig="${esc(m.cleanUrl)}" style="${imgFrameStyle(m.site.x,m.site.y,m.site.z)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">${sealPrev}${frameBadge}` : `<span>Sem imagem cadastrada</span>`; return `<div class="m-item-card"><div class="m-item-thumb">${imgHtml}</div><div class="m-item-body"><div style="font-size:11px; color:var(--orange); font-weight:900; text-transform:uppercase;">${esc(item.cat)} • ${item.ativo?'ATIVO':'OCULTO'} ${item.pausado?'• PAUSADO':''}</div><div style="font-size:16.5px; font-weight:900; color:#fff;">${esc(item.name)}</div><div style="font-size:13px; color:var(--muted);">${esc(item.desc)}</div><div style="font-size:11px; color:var(--gold); font-weight:800;">Selo Ilustrativa: Desktop ${seal.site?'ON':'OFF'} • Mobile ${seal.mob?'ON':'OFF'}</div><div style="font-size:18px; font-weight:900; color:#4ade80;">${fmt(item.price)}</div><div class="grid-2" style="margin-top:auto;"><button type="button" class="btn-orange" onclick="abrirModalItem('${escJs(item.id)}')">✏️ EDITAR / FOTO</button><button type="button" class="${item.pausado?'btn-green':'btn-gold'}" onclick="togglePausaItem('${escJs(item.id)}', ${!item.pausado})">${item.pausado?'▶ REATIVAR':'⏸ PAUSAR'}</button></div><div class="grid-2"><button type="button" class="btn-sec" onclick="toggleAtivoItem('${escJs(item.id)}', ${!item.ativo})">${item.ativo?'👁️ OCULTAR':'👁️ EXIBIR'}</button><button type="button" class="btn-del-fast" onclick="excluirItem('${escJs(item.id)}', '${escJs(item.name)}')">🗑️ EXCLUIR</button></div></div></div>`; }).join(""); }
-  async function criarNovoItem() { const name = document.getElementById("n-name").value.trim().toUpperCase(), price = parseDec(document.getElementById("n-price").value); if (!name || price <= 0) { toast("INFORME NOME E PREÇO VÁLIDO", true); return; } const st = IMG_SLOTS_STATE["n-img"], finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-n-img").value.trim(), oldVal = document.getElementById("n-old").value.trim(), novoObj = { ativo: true, pausado: false, name, cat: document.getElementById("n-cat").value, price, precoAntigo: oldVal ? parseDec(oldVal) : null, tag: document.getElementById("n-tag").value.trim().toUpperCase(), flag: document.getElementById("n-flag").value, featured: document.getElementById("n-feat").value === "true", desc: document.getElementById("n-desc").value.trim().toUpperCase(), img: finalImg }; const r = await apiPost(Object.assign({ action: "addItem" }, novoObj)); if (!r?.ok) { toast("ERRO AO CRIAR ITEM", true); return; } novoObj.id = r.id || ("item-" + Date.now()); PUBLIC_DATA.menu.push(novoObj); itemSealsMap[novoObj.id] = { site: (document.getElementById("n-selo-site")?.value||"true") === "true", mob: (document.getElementById("n-selo-mob")?.value||"true") === "true" }; await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), ""); LAST_SNAP_MENU = JSON.stringify({ m: PUBLIC_DATA.menu, s: itemSealsMap }); broadcastEcossistema(); renderAdminMenu(); renderPedidos(true); toast("ITEM PUBLICADO!"); ["n-name","n-price","n-old","n-tag","n-desc"].forEach(id => document.getElementById(id).value = ""); removerImgSlot("n-img"); }
-  function abrirModalItem(id) { const it = (PUBLIC_DATA.menu||[]).find(x => x.id === id); if (!it) return; const seal = getEffectiveItemSeal(id); ["ed-id","ed-name","ed-cat","ed-price","ed-old","ed-tag","ed-flag","ed-feat","ed-selo-site","ed-selo-mob","ed-desc"].forEach(k => {}); document.getElementById("ed-id").value = it.id; document.getElementById("ed-item-id-lbl").textContent = it.id; document.getElementById("ed-name").value = it.name; document.getElementById("ed-cat").value = it.cat; document.getElementById("ed-price").value = it.price; document.getElementById("ed-old").value = it.precoAntigo || ""; document.getElementById("ed-tag").value = it.tag || ""; document.getElementById("ed-flag").value = it.flag || ""; document.getElementById("ed-feat").value = it.featured ? "true" : "false"; document.getElementById("ed-selo-site").value = seal.site ? "true" : "false"; document.getElementById("ed-selo-mob").value = seal.mob ? "true" : "false"; document.getElementById("ed-desc").value = it.desc || ""; document.getElementById("raw-ed-img").value = parseImgMeta(it.img || "").cleanUrl; loadImgSlot("ed-img", it.img || ""); document.getElementById("edit-item-modal").classList.add("open"); }
+
+  /* [SUB-BLOCO 3.9.1] Ordenação instantânea 4-vias (Topo / Subir / Descer / Último) */
+  async function moverItemOrdem(id, dir) {
+    const arr = PUBLIC_DATA.menu || [];
+    const idx = arr.findIndex(x => x.id === id);
+    if (idx === -1) return;
+    let targetIdx = idx;
+    if (dir === "top") targetIdx = 0;
+    else if (dir === "up") targetIdx = Math.max(0, idx - 1);
+    else if (dir === "down") targetIdx = Math.min(arr.length - 1, idx + 1);
+    else if (dir === "bottom") targetIdx = arr.length - 1;
+    if (targetIdx === idx) return;
+
+    const [moved] = arr.splice(idx, 1);
+    arr.splice(targetIdx, 0, moved);
+    arr.forEach((it, i) => { it.ordem = i + 1; });
+    recentOrderUntil = Date.now() + 18000;
+    LAST_SNAP_MENU = JSON.stringify({ m: PUBLIC_DATA.menu, s: itemSealsMap });
+    renderAdminMenu();
+    broadcastEcossistema();
+
+    const r = await apiPost({ action: "reorderMenu", ids: arr.map(x => x.id) });
+    if (!r?.ok) { toast("ORDEM LOCAL ATUALIZADA (ATUALIZE O Code.gs PARA PERSISTIR)", true); return; }
+    toast("POSIÇÃO ATUALIZADA NO SITE NA HORA!");
+  }
+
+  function renderAdminMenu() {
+    const el = document.getElementById("admin-menu-list"); if (!el) return;
+    const list = PUBLIC_DATA.menu || [], total = list.length;
+    el.innerHTML = list.map((item, idx) => {
+      const m = parseImgMeta(item.img), seal = getEffectiveItemSeal(item.id), frameBadge = m.cleanUrl ? `<span class="img-frame-badge">Site:${m.site.z}% • Mob:${m.mob.z}%</span>` : "", sealPrev = (m.cleanUrl && (seal.site || seal.mob)) ? `<span class="seal-mob-preview seal-pos-${esc(seal.pos)}">${esc(seal.text)} (${seal.site?'D':''}${seal.site&&seal.mob?'/':''}${seal.mob?'M':''})</span>` : "", imgHtml = m.cleanUrl ? `<img src="${cdnImg(m.cleanUrl,640)}" data-orig="${esc(m.cleanUrl)}" style="${imgFrameStyle(m.site.x,m.site.y,m.site.z)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">${sealPrev}${frameBadge}` : `<span>Sem imagem cadastrada</span>`;
+      const isFirst = idx === 0, isLast = idx === total - 1;
+      return `<div class="m-item-card"><div class="m-item-thumb">${imgHtml}</div><div class="m-item-body"><div style="font-size:11px; color:var(--orange); font-weight:900; text-transform:uppercase;">#${idx+1} • ${esc(item.cat)} • ${item.ativo?'ATIVO':'OCULTO'} ${item.pausado?'• PAUSADO':''}</div><div style="font-size:16.5px; font-weight:900; color:#fff;">${esc(item.name)}</div><div style="font-size:13px; color:var(--muted);">${esc(item.desc)}</div><div style="font-size:11px; color:var(--gold); font-weight:800;">Selo Ilustrativa: Desktop ${seal.site?'ON':'OFF'} • Mobile ${seal.mob?'ON':'OFF'}</div><div style="font-size:18px; font-weight:900; color:#4ade80;">${fmt(item.price)}</div><div class="order-bar-4" aria-label="Ordenar item"><button type="button" class="ord-btn" ${isFirst?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','top')" title="Ir para o topo">⏫ TOPO</button><button type="button" class="ord-btn" ${isFirst?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','up')" title="Subir 1 posição">⬆️ SUBIR</button><button type="button" class="ord-btn" ${isLast?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','down')" title="Descer 1 posição">⬇️ DESCER</button><button type="button" class="ord-btn" ${isLast?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','bottom')" title="Ir para o último">⏬ ÚLTIMO</button></div><div class="grid-2" style="margin-top:auto;"><button type="button" class="btn-orange" onclick="abrirModalItem('${escJs(item.id)}')">✏️ EDITAR / FOTO</button><button type="button" class="${item.pausado?'btn-green':'btn-gold'}" onclick="togglePausaItem('${escJs(item.id)}', ${!item.pausado})">${item.pausado?'▶ REATIVAR':'⏸ PAUSAR'}</button></div><div class="grid-2"><button type="button" class="btn-sec" onclick="toggleAtivoItem('${escJs(item.id)}', ${!item.ativo})">${item.ativo?'👁️ OCULTAR':'👁️ EXIBIR'}</button><button type="button" class="btn-del-fast" onclick="excluirItem('${escJs(item.id)}', '${escJs(item.name)}')">🗑️ EXCLUIR</button></div></div></div>`;
+    }).join("");
+  }
+
+  async function criarNovoItem() { const name = document.getElementById("n-name").value.trim().toUpperCase(), price = parseDec(document.getElementById("n-price").value); if (!name || price <= 0) { toast("INFORME NOME E PREÇO VÁLIDO", true); return; } const st = IMG_SLOTS_STATE["n-img"], finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-n-img").value.trim(), oldVal = document.getElementById("n-old").value.trim(), novoObj = { ativo: true, pausado: false, ordem: (PUBLIC_DATA.menu?.length || 0) + 1, name, cat: document.getElementById("n-cat").value, price, precoAntigo: oldVal ? parseDec(oldVal) : null, tag: document.getElementById("n-tag").value.trim().toUpperCase(), flag: document.getElementById("n-flag").value, featured: document.getElementById("n-feat").value === "true", desc: document.getElementById("n-desc").value.trim().toUpperCase(), img: finalImg }; const r = await apiPost(Object.assign({ action: "addItem" }, novoObj)); if (!r?.ok) { toast("ERRO AO CRIAR ITEM", true); return; } novoObj.id = r.id || ("item-" + Date.now()); PUBLIC_DATA.menu.push(novoObj); itemSealsMap[novoObj.id] = { site: (document.getElementById("n-selo-site")?.value||"true") === "true", mob: (document.getElementById("n-selo-mob")?.value||"true") === "true" }; await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), ""); LAST_SNAP_MENU = JSON.stringify({ m: PUBLIC_DATA.menu, s: itemSealsMap }); broadcastEcossistema(); renderAdminMenu(); renderPedidos(true); toast("ITEM PUBLICADO!"); ["n-name","n-price","n-old","n-tag","n-desc"].forEach(id => document.getElementById(id).value = ""); removerImgSlot("n-img"); }
+  function abrirModalItem(id) { const it = (PUBLIC_DATA.menu||[]).find(x => x.id === id); if (!it) return; const seal = getEffectiveItemSeal(id); document.getElementById("ed-id").value = it.id; document.getElementById("ed-item-id-lbl").textContent = it.id; document.getElementById("ed-name").value = it.name; document.getElementById("ed-cat").value = it.cat; document.getElementById("ed-price").value = it.price; document.getElementById("ed-old").value = it.precoAntigo || ""; document.getElementById("ed-tag").value = it.tag || ""; document.getElementById("ed-flag").value = it.flag || ""; document.getElementById("ed-feat").value = it.featured ? "true" : "false"; document.getElementById("ed-selo-site").value = seal.site ? "true" : "false"; document.getElementById("ed-selo-mob").value = seal.mob ? "true" : "false"; document.getElementById("ed-desc").value = it.desc || ""; document.getElementById("raw-ed-img").value = parseImgMeta(it.img || "").cleanUrl; loadImgSlot("ed-img", it.img || ""); document.getElementById("edit-item-modal").classList.add("open"); }
   function fecharModalItem() { document.getElementById("edit-item-modal").classList.remove("open"); }
   async function salvarEdicaoItem() { const id = document.getElementById("ed-id").value, st = IMG_SLOTS_STATE["ed-img"], finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-ed-img").value.trim(), oldVal = document.getElementById("ed-old").value.trim(), updated = { id, name: document.getElementById("ed-name").value.trim().toUpperCase(), cat: document.getElementById("ed-cat").value, price: parseDec(document.getElementById("ed-price").value), precoAntigo: oldVal ? parseDec(oldVal) : null, tag: document.getElementById("ed-tag").value.trim().toUpperCase(), flag: document.getElementById("ed-flag").value, featured: document.getElementById("ed-feat").value === "true", desc: document.getElementById("ed-desc").value.trim().toUpperCase(), img: finalImg }; const r = await apiPost(Object.assign({ action: "updateItem" }, updated)); if (!r?.ok) { toast("NÃO SALVOU O ITEM", true); return; } const idx = (PUBLIC_DATA.menu||[]).findIndex(x => x.id === id); if (idx !== -1) PUBLIC_DATA.menu[idx] = Object.assign({}, PUBLIC_DATA.menu[idx], updated); recentMenuEdits[id] = { data: Object.assign({}, updated), until: Date.now() + 18000 }; itemSealsMap[id] = { site: document.getElementById("ed-selo-site").value === "true", mob: document.getElementById("ed-selo-mob").value === "true" }; await persistSiteCustomConfig(buildSiteCustomConfigFromDom(), ""); LAST_SNAP_MENU = JSON.stringify({ m: PUBLIC_DATA.menu, s: itemSealsMap }); broadcastEcossistema(); renderAdminMenu(); renderPedidos(true); fecharModalItem(); toast("ITEM SALVO!"); }
   async function togglePausaItem(id, pausado) { const it = (PUBLIC_DATA.menu||[]).find(x => x.id === id); if (it) { it.pausado = pausado; renderAdminMenu(); } const r = await apiPost({ action: "updateItem", id, pausado }); if (!r?.ok) { toast("ERRO AO ALTERAR PAUSA", true); return; } broadcastEcossistema(); toast(pausado ? "ITEM PAUSADO!" : "ITEM REATIVADO!"); }
