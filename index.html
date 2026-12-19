@@ -1826,10 +1826,13 @@
   function renderAdmUI() {
     if (!LAST_TELE_RAW) return;
     const s = buildAdmSnapshot(), setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+    /* 1. VISÃO GERAL */
     setTxt("adm-kpi-leads", s.leadsExibir); setTxt("adm-kpi-pedidos", s.curSum.numPedidos); setTxt("adm-kpi-vendas", fmt(s.curSum.totalVendas));
     setTxt("adm-kpi-ticket", fmt(s.curSum.ticketMedio)); setTxt("adm-kpi-cmv", s.cmvPct.toFixed(1) + "%"); setTxt("adm-kpi-cupons", s.cuponsAtivos);
     setTxt("adm-kpi-saidas", fmt(s.totalSaidas)); setTxt("adm-kpi-liquida", fmt(s.receitaLiquida)); setTxt("adm-kpi-margem", s.margemLiqCaixa.toFixed(1) + "%"); setTxt("adm-kpi-visitas", s.visitas);
 
+    /* Comparativo de períodos */
     const cmpBox = document.getElementById("adm-cmp-banner"), cmpGrid = document.getElementById("adm-cmp-grid");
     if (cmpBox && cmpGrid) {
       if (s.cmp) {
@@ -1838,6 +1841,7 @@
       } else cmpBox.classList.remove("show");
     }
 
+    /* 2. TELEMETRIA VENDA — SETORES, GAUGE & PRODUTOS */
     const topSetEl = document.getElementById("tv-top-setores");
     if (topSetEl) topSetEl.innerHTML = s.topSetores.slice(0, 3).map(([b, q], i) => `<div class="tv-sector-row ${i===1?'s2':(i===2?'s3':'')}"><span class="tv-sector-name">#${i+1} ${esc(b)}</span><span class="tv-sector-val">${q} PED</span></div>`).join("") || `<div class="tv-stint-note">Sem entregas no período.</div>`;
     setTxt("tv-ped-num", s.curSum.numPedidos); setTxt("tv-cli-num", `${s.curSum.uniqueLeads} CLIENTES ÚNICOS`);
@@ -1847,16 +1851,93 @@
     if (arcCli) arcCli.style.strokeDashoffset = Math.max(0, 176 - Math.min(176, s.curSum.uniqueLeads * 4));
     const topProdEl = document.getElementById("tv-top-produtos");
     if (topProdEl) topProdEl.innerHTML = s.topProds.slice(0, 4).map(([nm, q], i) => `<div class="tv-rc-item"><div class="tv-rc-top"><span>POS #${i+1}</span><span>${q} UN</span></div><div class="tv-rc-name">${esc(nm)}</div></div>`).join("") || `<div class="tv-stint-note">Sem saídas no período.</div>`;
-    setTxt("tv-visitas", s.visitas); setTxt("tv-ticket-val", fmt(s.curSum.ticketMedio));
+
+    /* Navegação no Site */
+    const avgSec = Number(s.anal.avgNavSec || 0), navMin = String(Math.floor(avgSec / 60)).padStart(2, "0"), navS = String(avgSec % 60).padStart(2, "0");
+    setTxt("tv-visitas", s.visitas);
+    setTxt("tv-tempo-nav", `${navMin}:${navS}`);
+    const totalClicks = Object.values(s.anal.counts || {}).reduce((a, v) => a + Number(v || 0), 0);
+    setTxt("tv-cliques-med", s.visitas > 0 ? (totalClicks / s.visitas).toFixed(1) : "0");
+    setTxt("tv-retencao-msg", avgSec >= 60 ? "🟢 Ótima retenção na vitrine GARDO." : "🟡 Monitorando tempo médio de decisão.");
+
+    /* CMV & PROJEÇÃO */
+    const precValid = (s.prec || []).filter(p => Number(p.cmvUnit || 0) > 0 && Number(p.precoGrid || 0) > 0);
+    if (precValid.length) {
+      const byCmv = precValid.slice().sort((a, b) => Number(b.cmvPct || 0) - Number(a.cmvPct || 0));
+      const maxC = byCmv[0], minC = byCmv[byCmv.length - 1];
+      setTxt("tv-cmv-max", (Number(maxC.cmvPct || 0) * 100).toFixed(1) + "%");
+      setTxt("tv-cmv-max-n", maxC.produto || "—");
+      setTxt("tv-cmv-min", (Number(minC.cmvPct || 0) * 100).toFixed(1) + "%");
+      setTxt("tv-cmv-min-n", minC.produto || "—");
+      const metaM = Number(LAST_TELE_RAW?.params?.metaMensal || 15000);
+      const pctMeta = metaM > 0 ? Math.min(999, (s.curSum.totalVendas / metaM) * 100).toFixed(1) : "0.0";
+      setTxt("tv-cmv-proj", `CMV médio do cardápio em ${s.cmvPct.toFixed(1)}% • Meta mensal (${fmt(metaM)}): ${pctMeta}% atingido no período.`);
+    } else {
+      setTxt("tv-cmv-max", "0%"); setTxt("tv-cmv-max-n", "—");
+      setTxt("tv-cmv-min", "0%"); setTxt("tv-cmv-min-n", "—");
+      setTxt("tv-cmv-proj", "Cadastre fichas técnicas em FICHAS_TEC para ver o CMV.");
+    }
+
+    /* RENTABILIDADE DO GRID (MAIOR E MENOR MARGEM) */
+    if (precValid.length) {
+      const byMarg = precValid.slice().sort((a, b) => Number(b.lucroLiq || 0) - Number(a.lucroLiq || 0));
+      const best = byMarg[0], worst = byMarg[byMarg.length - 1];
+      setTxt("tv-best-mg", (Number(best.margemLiq || 0) * 100).toFixed(1) + "%");
+      setTxt("tv-best-name", best.produto || "—");
+      setTxt("tv-best-pr", fmt(best.precoGrid));
+      setTxt("tv-best-lu", fmt(best.lucroLiq));
+      setTxt("tv-worst-mg", (Number(worst.margemLiq || 0) * 100).toFixed(1) + "%");
+      setTxt("tv-worst-name", worst.produto || "—");
+      setTxt("tv-worst-pr", fmt(worst.precoGrid));
+      setTxt("tv-worst-lu", fmt(worst.lucroLiq));
+      const diffLucro = Number(best.lucroLiq || 0) - Number(worst.lucroLiq || 0);
+      setTxt("tv-rent-diff", `Diferença de ${fmt(diffLucro)} de lucro líquido por unidade entre o líder e o menor retorno.`);
+    }
+
+    /* ESCALA GOOGLE */
+    const gScore = Number(PAGE_DATA.gNota || 5.0);
+    setTxt("tv-g-score", gScore.toFixed(1));
+    setTxt("tv-g-count", PAGE_DATA.gMeta || "NOTA MÁXIMA NO GOOGLE");
+    const gBars = document.getElementById("tv-g-bars");
+    if (gBars) gBars.innerHTML = Array.from({ length: 10 }, (_, i) => `<span class="tv-seg ${i < Math.round(gScore * 2) ? 'on-g' : ''}"></span>`).join("");
+
+    /* TICKET, ESTOQUE EXTREMOS & CANAL */
+    setTxt("tv-ticket-val", fmt(s.curSum.ticketMedio));
     setTxt("tv-itens-ped", s.curSum.numPedidos > 0 ? (s.totalItensSold / s.curSum.numPedidos).toFixed(1) : "0.0");
     setTxt("tv-top-rev", s.topRev[0] ? s.topRev[0][0] : "—");
+    const stBox = document.getElementById("tv-stock-4"), insAll = (LAST_TELE_RAW?.insumos || []).filter(i => Number(i.estIdeal || 0) > 0);
+    if (stBox) {
+      const sortedIns = insAll.slice().sort((a, b) => Number(a.pctEstoque || 0) - Number(b.pctEstoque || 0)).slice(0, 4);
+      stBox.innerHTML = sortedIns.length ? sortedIns.map(i => {
+        const pct = Math.min(100, Math.round(Number(i.pctEstoque || 0) * 100)), cor = pct <= 20 ? "#ef4444" : (pct <= 30 ? "#F5A623" : "#22c55e");
+        return `<div class="tv-stock-card" style="border-top-color:${cor};"><div class="tv-stock-pct" style="color:${cor};">${pct}%</div><div class="tv-stock-bar"><div class="tv-stock-fill" style="width:${pct}%; background:${cor};"></div></div><div class="tv-ring-name" title="${esc(i.nome)}">${esc(i.nome)}</div><div class="tv-ring-tag" style="color:${cor};">${esc(i.statusEstoque || "")}</div></div>`;
+      }).join("") : `<div class="tv-stint-note" style="grid-column:1/-1;">Sem inventário ideal configurado em BD_INSUMOS.</div>`;
+    }
     setTxt("tv-whats-pct", `${s.whatsPct}% WHATSAPP • ${s.sitePct}% SITE`);
     const bS = document.getElementById("tv-bar-site"), bW = document.getElementById("tv-bar-whats");
     if (bS) bS.style.width = s.sitePct + "%"; if (bW) bW.style.width = s.whatsPct + "%";
     setTxt("tv-canal-note", `${s.pedSite} pedidos via Site • ${s.pedWhats} via WhatsApp/Manual.`);
-    setTxt("ga-period-lbl", `PERÍODO: ${s.range.label}`); setTxt("ga-speed-val", s.visitas);
+
+    /* 3. ANALYTICS (GA4) */
+    setTxt("ga-period-lbl", `PERÍODO: ${s.range.label}`);
+    setTxt("ga-speed-val", s.visitas);
     setTxt("ga-m-conv", (s.visitas > 0 ? ((s.curSum.numPedidos / s.visitas) * 100).toFixed(1) : "0.0") + "%");
+    setTxt("ga-m-aband", Number(s.anal.abandono || 0));
+    setTxt("ga-m-whats", Number(s.anal.counts?.whatsDirect || 0));
+    setTxt("ga-m-insta", Number(s.anal.counts?.instagram || 0));
+    const podEl = document.getElementById("ga-podium"), topCards = s.anal.topCards || [];
+    if (podEl) podEl.innerHTML = [0, 1, 2].map(i => { const c = topCards[i] || { nome: "—", qtd: 0 }; return `<div class="f1-pod-card p${i+1}"><div class="f1-pod-top"><div class="f1-pod-thumb">🍔</div><div class="f1-pod-info"><div class="f1-pod-rank">P${i+1} • MAIS CLICADO</div><div class="f1-pod-name">${esc(c.nome)}</div></div></div><div class="f1-pod-foot"><span>INTERAÇÕES</span><strong>${c.qtd}</strong></div></div>`; }).join("");
+    const fastEl = document.getElementById("ga-fastest");
+    if (fastEl) fastEl.innerHTML = `<span class="f1-fastest-lbl">⚡ FASTEST LAP</span><span>EXTRA: ${esc(s.anal.topExtra?.nome || "—")} • COMBO: ${esc(s.anal.topCombo?.nome || "—")} • RADAR: ${esc(s.anal.topBusca?.nome || "—")}</span>`;
+    const hmEl = document.getElementById("ga-heatmap-list"), hm = s.anal.heatmap || [], maxHm = hm[0]?.qtd || 1;
+    if (hmEl) hmEl.innerHTML = hm.slice(0, 6).map(h => `<div class="heat-row"><div class="heat-row-top"><span>${esc(h.nome)}</span><span>${h.qtd}</span></div><div class="heat-bar-bg"><div class="heat-bar-fill" style="width:${Math.round((h.qtd/maxHm)*100)}%;"></div></div></div>`).join("") || `<div class="tv-stint-note">Sem dados de bairros no período.</div>`;
+    const fgEl = document.getElementById("ga-full-grid"), cnt = s.anal.counts || {};
+    if (fgEl) {
+      const rows = [["VISITAS CARDÁPIO", cnt.visitas || 0], ["PÁGINA GARDO", cnt.empresa || 0], ["INÍCIO CHECKOUT", cnt.beginCheckout || 0], ["PEDIDOS SITE", cnt.purchase || 0], ["CLIQUES DESTAQUES", cnt.destaques || 0], ["CUPONS APLICADOS", cnt.cupons || 0], ["COPIAR PIX", cnt.copyPix || 0], ["GOOGLE REVIEWS", cnt.googleReviews || 0]];
+      fgEl.innerHTML = rows.map(([lbl, val], idx) => `<div class="f1-grid-row"><span class="f1-grid-pos">${idx+1}</span><span class="f1-grid-lbl">${lbl}</span><span class="f1-grid-val">${val}</span></div>`).join("");
+    }
   }
+
 
   function swToggle() {
     const btn = document.getElementById("sw-toggle-btn");
