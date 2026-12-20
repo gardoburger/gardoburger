@@ -889,6 +889,10 @@
       itemStylesMap = (SITE_CFG.itemStyles && typeof SITE_CFG.itemStyles === "object") ? Object.assign({}, SITE_CFG.itemStyles) : {};
       customBlocksArr = Array.isArray(SITE_CFG.customBlocks) ? SITE_CFG.customBlocks.slice() : [];
       customPopupsArr = Array.isArray(SITE_CFG.customPopups) ? SITE_CFG.customPopups.slice() : [];
+     
+          renderMenuCatsAdmin();
+          syncCategorySelects();
+
       renderDesignerAll();
       setSyncStatus("ok");
       if (showToast) toast("DADOS RECARREGADOS DA PLANILHA!");
@@ -985,6 +989,103 @@
       sealText: st.sealText || sc.sealText || "IMAGEM ILUSTRATIVA",
       sealPos: st.sealPos || sc.sealPos || "tr"
     };
+  }
+  /* [SUB-BLOCO 3.6.1] MANIPULAÇÃO TOTAL DE CATEGORIAS (INCLUINDO "TODOS") */
+  function syncCategorySelects() {
+    const cats = menuCatsArr.filter(c => !c.isTodos);
+    ["n-cat", "ed-cat"].forEach(selId => {
+      const sel = document.getElementById(selId); if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = cats.map(c => `<option value="${esc(c.name)}">${esc(c.icon ? c.icon + " " : "")}${esc(c.name)}</option>`).join("");
+      if (prev && cats.some(c => c.name === prev)) sel.value = prev;
+    });
+  }
+
+  function limparFormCategoria() {
+    document.getElementById("cat-edit-idx").value = "";
+    document.getElementById("cat-name").value = "";
+    document.getElementById("cat-icon").value = "🍔";
+    document.getElementById("cat-active").value = "true";
+  }
+
+  function renderMenuCatsAdmin() {
+    const box = document.getElementById("menu-cats-list"); if (!box) return;
+    const total = menuCatsArr.length;
+    box.innerHTML = menuCatsArr.map((c, idx) => {
+      const isFirst = idx === 0, isLast = idx === total - 1;
+      return `<div class="op-card ${c.active !== false ? 'st-pago' : 'st-cancelado'}">
+        <div class="op-top">
+          <span class="op-id">#${idx + 1} ${esc(c.icon || "")} ${esc(c.name)} ${c.isTodos ? '(ABA GERAL)' : ''}</span>
+          <span class="op-tag ${c.active !== false ? 'pago' : 'cancelado'}">${c.active !== false ? 'ATIVA' : 'OCULTA'}</span>
+        </div>
+        <div class="order-bar-4">
+          <button type="button" class="ord-btn" ${isFirst ? 'disabled' : ''} onclick="moverCatOrdem(${idx},'top')">⏫ TOPO</button>
+          <button type="button" class="ord-btn" ${isFirst ? 'disabled' : ''} onclick="moverCatOrdem(${idx},'up')">⬆️ SUBIR</button>
+          <button type="button" class="ord-btn" ${isLast ? 'disabled' : ''} onclick="moverCatOrdem(${idx},'down')">⬇️ DESCER</button>
+          <button type="button" class="ord-btn" ${isLast ? 'disabled' : ''} onclick="moverCatOrdem(${idx},'bottom')">⏬ ÚLTIMO</button>
+        </div>
+        <div class="grid-3">
+          <button type="button" class="btn-orange" onclick="editarCategoriaMenu(${idx})">✏️ EDITAR</button>
+          <button type="button" class="${c.active !== false ? 'btn-gold' : 'btn-green'}" onclick="toggleCategoriaMenu(${idx})">${c.active !== false ? '⏸ OCULTAR' : '▶ ATIVAR'}</button>
+          <button type="button" class="btn-del-fast" onclick="removerCategoriaMenu(${idx})">🗑️ REMOVER</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  async function moverCatOrdem(idx, dir) {
+    let t = dir === "top" ? 0 : (dir === "up" ? Math.max(0, idx - 1) : (dir === "down" ? Math.min(menuCatsArr.length - 1, idx + 1) : menuCatsArr.length - 1));
+    if (t === idx) return;
+    const [m] = menuCatsArr.splice(idx, 1);
+    menuCatsArr.splice(t, 0, m);
+    renderMenuCatsAdmin(); syncCategorySelects();
+    await salvarTudoDesigner(true);
+    toast("ORDEM DAS CATEGORIAS ATUALIZADA NO SITE!");
+  }
+
+  function editarCategoriaMenu(idx) {
+    const c = menuCatsArr[idx]; if (!c) return;
+    document.getElementById("cat-edit-idx").value = String(idx);
+    document.getElementById("cat-name").value = c.name || "";
+    document.getElementById("cat-icon").value = c.icon || "";
+    document.getElementById("cat-active").value = c.active !== false ? "true" : "false";
+    document.getElementById("cat-name")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  async function salvarCategoriaMenu() {
+    const name = (document.getElementById("cat-name")?.value || "").trim();
+    if (!name) { toast("INFORME O NOME DA CATEGORIA", true); return; }
+    const icon = (document.getElementById("cat-icon")?.value || "").trim();
+    const active = document.getElementById("cat-active")?.value === "true";
+    const idxStr = document.getElementById("cat-edit-idx").value;
+
+    if (idxStr !== "") {
+      const idx = Number(idxStr), old = menuCatsArr[idx];
+      if (old) menuCatsArr[idx] = Object.assign({}, old, { name, icon, active });
+    } else {
+      const isTodos = name.toUpperCase() === "TODOS";
+      menuCatsArr.push({ id: isTodos ? "todos" : ("cat-" + Date.now()), name, icon: icon || (isTodos ? "📋" : "🍔"), isTodos, active });
+    }
+    limparFormCategoria(); renderMenuCatsAdmin(); syncCategorySelects();
+    await salvarTudoDesigner(true);
+    toast("CATEGORIA SALVA E PUBLICADA NO SITE!");
+  }
+
+  async function toggleCategoriaMenu(idx) {
+    const c = menuCatsArr[idx]; if (!c) return;
+    c.active = c.active === false ? true : false;
+    renderMenuCatsAdmin();
+    await salvarTudoDesigner(true);
+    toast(c.active ? "CATEGORIA ATIVADA!" : "CATEGORIA OCULTADA!");
+  }
+
+  async function removerCategoriaMenu(idx) {
+    const c = menuCatsArr[idx]; if (!c) return;
+    if (!confirm(`Remover a categoria "${c.name}" do cardápio?`)) return;
+    menuCatsArr.splice(idx, 1);
+    renderMenuCatsAdmin(); syncCategorySelects();
+    await salvarTudoDesigner(true);
+    toast("CATEGORIA REMOVIDA!");
   }
 
   async function moverItemOrdem(id, dir) {
@@ -1172,7 +1273,7 @@
       popCashOn: gb("ed-pop-cash-on"), popCash: gv("ed-pop-cash"), popDoneOn: gb("ed-pop-done-on"), popDoneTit: gv("ed-pop-done-tit").toUpperCase(), popDone: gv("ed-pop-done"),
       popQuizOn: gb("ed-pop-quiz-on"), popQuizWin: gv("ed-pop-quiz-win"), popQuizLose: gv("ed-pop-quiz-lose"),
       popDestOn: gb("ed-pop-dest-on"), popDestBtn: gv("ed-pop-dest-btn").toUpperCase(),
-      itemStyles: itemStylesMap, customBlocks: customBlocksArr, customPopups: customPopupsArr, updatedAt: Date.now()
+      itemStyles: itemStylesMap, menuCategories: menuCatsArr, customBlocks: customBlocksArr, customPopups: customPopupsArr, updatedAt: Date.now()
     });
   }
 
