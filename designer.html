@@ -413,6 +413,22 @@
                [BLOCO 2.3] MENU 2 — CARDÁPIO & CONTROLE INDIVIDUAL DE CARDS
                =============================================================== -->
           <section id="tab-cardapio" class="d-panel">
+               
+          <h2 class="sec-title-outer">📂 CATEGORIAS DO CARDÁPIO (ORDENAR / EDITAR / INCLUINDO "TODOS")</h2>
+            <div class="card">
+              <input type="hidden" id="cat-edit-idx">
+              <div class="grid-3">
+                <div class="field"><label for="cat-name">Nome da Categoria *</label><input type="text" id="cat-name" class="input" placeholder="Ex: Combos Especiais"></div>
+                <div class="field"><label for="cat-icon">Ícone / Emoji</label><input type="text" id="cat-icon" class="input" placeholder="Ex: 🍔" value="🍔"></div>
+                <div class="field"><label for="cat-active">Visibilidade</label><select id="cat-active"><option value="true">Ativa no Site</option><option value="false">Oculta</option></select></div>
+              </div>
+              <div class="grid-2">
+                <button type="button" class="btn-orange" onclick="salvarCategoriaMenu()">💾 SALVAR / ADICIONAR CATEGORIA</button>
+                <button type="button" class="btn-sec" onclick="limparFormCategoria()">🧹 LIMPAR CAMPOS</button>
+              </div>
+              <div class="list-stack" id="menu-cats-list"></div>
+            </div>
+
             <h2 class="sec-title-outer">CADASTRAR NOVO ITEM NO GRID</h2>
             <div class="card">
               <div class="grid-3">
@@ -686,6 +702,17 @@
   let SITE_CFG = {};
   let INST_DATA = {};
   let customBlocksArr = [], customPopupsArr = [];
+       const DEFAULT_MENU_CATS = [
+    { id: "todos", name: "TODOS", icon: "📋", isTodos: true, active: true },
+    { id: "cat-ofertas", name: "Ofertas", icon: "🔥", isTodos: false, active: true },
+    { id: "cat-lendarios", name: "Os Lendários", icon: "👑", isTodos: false, active: true },
+    { id: "cat-pole", name: "Pole Position", icon: "🏁", isTodos: false, active: true },
+    { id: "cat-pit", name: "Pit Stop", icon: "⏱️", isTodos: false, active: true },
+    { id: "cat-fritas", name: "Fritas & Adicionais", icon: "🍟", isTodos: false, active: true },
+    { id: "cat-bebidas", name: "Bebidas", icon: "🥤", isTodos: false, active: true }
+  ];
+  let menuCatsArr = DEFAULT_MENU_CATS.map(c => Object.assign({}, c));
+
   let itemStylesMap = {}; // Controle individual por card: { [itemId]: { tagPos, tagBg, tagColor, sealSite, sealMob, sealText, sealPos } }
   let recentColors = ["#FF4F00", "#F5A623", "#22C55E", "#FFFFFF"];
   const IMG_SLOTS_STATE = {};
@@ -822,12 +849,7 @@
   function loadImgSlot(slot, fullUrl) { const m = parseImgMeta(fullUrl); IMG_SLOTS_STATE[slot] = { cleanUrl: m.cleanUrl, target: "site", site: Object.assign({}, m.site), mob: Object.assign({}, m.mob) }; syncSlotInputsFromState(slot); }
   function switchImgTarget(slot, target) { if (!IMG_SLOTS_STATE[slot]) loadImgSlot(slot, document.getElementById("url-" + slot)?.value || ""); IMG_SLOTS_STATE[slot].target = target === "mob" ? "mob" : "site"; syncSlotInputsFromState(slot); }
   function handleImgBBInput(slot) { const rawEl = document.getElementById("raw-" + slot); if (!rawEl) return; const ex = extractImgBB(rawEl.value); if (!ex) return; if (!IMG_SLOTS_STATE[slot]) IMG_SLOTS_STATE[slot] = { cleanUrl: ex, target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; else IMG_SLOTS_STATE[slot].cleanUrl = ex; rawEl.value = ex; syncSlotInputsFromState(slot); }
-  function updateImgFrame(slot) { if (!IMG_SLOTS_STATE[slot]) loadImgSlot(slot, document.getElementById("url-" + slot)?.value || ""); const st = IMG_SLOTS_STATE[slot], x = Number(document.getElementById("pos-x-" + slot)?.value ?? 50), y = Number(document.getElementById("pos-y-" + slot)?.value ?? 50), z = Number(document.getElementById("pos-z-" + slot)?.value ?? 100); if (st.target === "mob") st.mob = { x, y, z }; else st.site = { x, y, z }; syncSlotInputsFromState(slot); }
-  function resetImgFrame(slot) { if (!IMG_SLOTS_STATE[slot]) return; const st = IMG_SLOTS_STATE[slot]; if (st.target === "mob") st.mob = { x: 50, y: 50, z: 100 }; else st.site = { x: 50, y: 50, z: 100 }; syncSlotInputsFromState(slot); }
-  function removerImgSlot(slot) { const r = document.getElementById("raw-" + slot), u = document.getElementById("url-" + slot); if (r) r.value = ""; if (u) u.value = ""; IMG_SLOTS_STATE[slot] = { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; syncSlotInputsFromState(slot); }
-
-  async function apiPost(payload) {
-    try {
+  function updateImgFrame(slot
       const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ pin: ADMIN_PIN }, payload)) });
       const txt = await res.text();
       try { return JSON.parse(txt); } catch (e) { return { ok: false, error: "Resposta inválida do Apps Script." }; }
