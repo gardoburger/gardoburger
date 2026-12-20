@@ -150,7 +150,7 @@
     .p-panel.active { display: block; animation: pdFadeIn 0.16s ease; }
     @keyframes pdFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* [SUB-BLOCO 1.4.4] EXPORTAÇÃO, LOGIN, KPIs, CARDS, CASHBACK & MODAIS */
+    /* [SUB-BLOCO 1.4.4] EXPORTAÇÃO, LOGIN, KPIs, CARDS, CASHBACK, CONTROLE ABSOLUTO & MODAIS */
     .xp-export-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
     @media (max-width: 560px) { .xp-export-bar { gap: 5px; } .xp-exp-btn { font-size: 10.5px; padding: 7px 6px; } }
     .xp-exp-btn { background: #0a0a0e; color: #fff; border: 1.5px solid #2d2d38; padding: 8px 10px; border-radius: 9px; font-size: 11.5px; min-height: 38px; text-transform: uppercase; gap: 5px; }
@@ -181,10 +181,14 @@
 
     .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 13px 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; width: 100%; }
     .card.cashback-card { border-color: rgba(34, 197, 94, 0.55); background: linear-gradient(160deg, #0b1610 0%, #111114 55%); }
+    .card.killswitch-card { border-color: rgba(239, 68, 68, 0.6); background: linear-gradient(160deg, #1b0b0d 0%, #111114 60%); }
+    .card.bulk-card { border-color: rgba(56, 189, 248, 0.55); background: linear-gradient(160deg, #0a141d 0%, #111114 60%); }
     .card-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
     .card-head h3 { font-family: var(--font-body); font-size: 15.5px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
     .badge-pill { font-family: var(--font-body); font-size: 10px; font-weight: 900; background: #050506; border: 1px solid var(--orange); color: var(--orange); padding: 2px 9px; border-radius: 999px; text-transform: uppercase; }
     .badge-pill.cb { border-color: var(--green); color: #4ade80; }
+    .badge-pill.red { border-color: var(--red); color: #fca5a5; }
+    .badge-pill.blue { border-color: var(--blue); color: #7dd3fc; }
     .dirty-banner { display: none; background: rgba(245, 166, 35, 0.14); border: 1.5px solid var(--gold); color: #fde68a; border-radius: 10px; padding: 8px 11px; font-size: 12px; font-weight: 900; text-align: center; text-transform: uppercase; }
     .dirty-banner.show { display: block; }
 
@@ -203,6 +207,7 @@
     .btn-orange { background: var(--orange); color: #ffffff; border: 1.5px solid var(--orange); padding: 10px 12px; font-size: 13px; text-transform: uppercase; width: 100%; }
     .btn-green { background: var(--green); color: #052e16; border: 1.5px solid var(--green); padding: 10px 12px; font-size: 12.5px; text-transform: uppercase; width: 100%; }
     .btn-gold { background: var(--gold); color: #111111; border: 1.5px solid var(--gold); padding: 10px 12px; font-size: 12.5px; text-transform: uppercase; width: 100%; }
+    .btn-blue { background: #0284c7; color: #ffffff; border: 1.5px solid var(--blue); padding: 10px 12px; font-size: 12.5px; text-transform: uppercase; width: 100%; }
     .btn-sec { background: var(--surface-2); color: #ffffff; border: 1.5px solid var(--border); padding: 9px 11px; font-size: 12.5px; text-transform: uppercase; width: 100%; }
     .btn-sec:hover { border-color: var(--orange); }
     .btn-del-fast { background: #1f1215; color: #fca5a5; border: 1.5px solid var(--red); padding: 9px 11px; font-size: 12.5px; text-transform: uppercase; width: 100%; }
@@ -213,7 +218,10 @@
     .op-card.st-pago { border-left: 5px solid var(--green); }
     .op-card.st-pendente { border-left: 5px solid var(--gold); }
     .op-card.st-cancelado { border-left: 5px solid var(--red); }
+    .op-card.st-oculto { opacity: 0.72; border-style: dashed; }
     .op-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .op-id-wrap { display: inline-flex; align-items: center; gap: 8px; }
+    .bulk-chk { width: 18px; height: 18px; accent-color: var(--orange); cursor: pointer; flex-shrink: 0; }
     .op-id { font-size: 14.5px; font-weight: 900; color: #ffffff; }
     .op-tags-wrap { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
     .op-tag { font-size: 10.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
@@ -256,7 +264,7 @@
         <!-- [MICRO-BLOCO 2.1.2.1] Tela de login administrativo -->
         <div id="login-screen" class="login-box">
           <h1 class="hero-title" style="font-size:21px;">PADDOCK <span>GARDO</span></h1>
-          <p>Acesso restrito ao <strong>Senhor Alan</strong> — ranking de pilotos, FIFO de validade, missões, recompensas, motor de Cashback e extrato em tempo real.</p>
+          <p>Acesso restrito ao <strong>Senhor Alan</strong> — controle absoluto de saldos, travas de resgate, ações em massa, FIFO de validade, missões e Cashback em tempo real.</p>
           <div class="field" style="text-align:left;">
             <label for="pin-input">Senha de Administrador</label>
             <div class="pass-wrap">
@@ -271,7 +279,7 @@
         <div id="pd-app" style="display:none;">
           <div class="pd-header-area">
             <h1 class="hero-title">PADDOCK <span>GARDO & PODIUM</span></h1>
-            <p class="hero-sub">Fidelidade direta (exclui iFood) • Baixa FIFO por lote • Pontos + Motor de Cashback</p>
+            <p class="hero-sub">Controle Absoluto Individual & Em Massa • Trava Global de Resgate • FIFO + Cashback</p>
             <div class="sync-pill" id="sync-pill"><span class="sync-dot"></span><span id="sync-label">SYNC AO VIVO</span></div>
           </div>
 
@@ -297,8 +305,20 @@
             <div class="kpi-card"><div class="kpi-val" id="k-resgates" style="color:var(--green);">0</div><div class="kpi-lbl">Resgates Registrados</div></div>
           </div>
 
-          <!-- [BLOCO 2.2] ABA 1 — PILOTOS & SALDOS -->
+          <!-- [BLOCO 2.2] ABA 1 — PILOTOS, TRAVA GLOBAL & CONTROLE EM MASSA -->
           <section id="tab-pilotos" class="p-panel active">
+            <div class="card killswitch-card">
+              <div class="card-head">
+                <h3>🛡️ TRAVA GLOBAL DE RESGATE & VISIBILIDADE (KILL SWITCH)</h3>
+                <span class="badge-pill red" id="ks-badge">RESGATE LIBERADO</span>
+              </div>
+              <div class="grid-3">
+                <button type="button" id="btn-ks-resgate" class="btn-del-fast" onclick="toggleTravaGlobalResgate()">⏸ PAUSAR RESGATES NO SITE</button>
+                <button type="button" id="btn-ks-ocultar" class="btn-gold" onclick="toggleOcultarGlobalSite()">🙈 OCULTAR SALDO NO SITE</button>
+                <button type="button" id="btn-ks-acumulo" class="btn-sec" onclick="toggleAcumuloGlobal()">⚙️ ACÚMULO AUTOMÁTICO: ATIVO</button>
+              </div>
+            </div>
+
             <h2 class="sec-title-outer">LANÇAR PONTOS OU CASHBACK MANUAL (FIFO)</h2>
             <div class="card">
               <div class="grid-4">
@@ -311,7 +331,39 @@
               <button type="button" id="btn-lancar-pts" class="btn-orange" onclick="lancarPontosManual()">⚡ APLICAR NO PADDOCK</button>
             </div>
 
-            <h2 class="sec-title-outer">RANKING DE PILOTOS & ALERTAS</h2>
+            <h2 class="sec-title-outer">⚡ CONTROLE EM MASSA (SELECIONADOS OU TODOS)</h2>
+            <div class="card bulk-card">
+              <div class="card-head">
+                <h3>MANIPULAÇÃO EM LOTE</h3>
+                <span class="badge-pill blue" id="bulk-count-lbl">0 PILOTOS SELECIONADOS</span>
+              </div>
+              <div class="grid-3">
+                <button type="button" class="btn-sec" onclick="selecionarTodosFiltrados(true)">☑️ MARCAR TODOS FILTRADOS</button>
+                <button type="button" class="btn-sec" onclick="selecionarTodosFiltrados(false)">⬜ LIMPAR SELEÇÃO</button>
+                <select id="bulk-op" class="input" onchange="atualizarCampoValorBulk()">
+                  <option value="ADICIONAR_PTS">➕ Adicionar Pontos</option>
+                  <option value="DEBITAR_PTS">➖ Debitar Pontos</option>
+                  <option value="DEFINIR_PTS">✏️ Definir Saldo Exato (Pts)</option>
+                  <option value="ADICIONAR_CB">💰 Adicionar Cashback (R$)</option>
+                  <option value="DEBITAR_CB">💸 Debitar Cashback (R$)</option>
+                  <option value="DEFINIR_CB">✏️ Definir Cashback Exato (R$)</option>
+                  <option value="ZERAR_TUDO">🧹 Zerar Pontos + Cashback</option>
+                  <option value="PAUSAR">⏸ Pausar Resgates</option>
+                  <option value="BLOQUEAR">🚫 Bloquear (Acúmulo + Resgate)</option>
+                  <option value="ATIVAR">✅ Ativar / Desbloquear / Exibir</option>
+                  <option value="OCULTAR">🙈 Ocultar no Site</option>
+                  <option value="EXIBIR">👁️ Voltar a Exibir no Site</option>
+                  <option value="EXCLUIR">🗑️ Excluir Pilotos Permanentemente</option>
+                </select>
+              </div>
+              <div class="grid-3">
+                <div class="field" id="bulk-val-wrap"><label for="bulk-val">Valor / Pontos</label><input type="number" step="0.01" id="bulk-val" class="input" placeholder="Ex: 50"></div>
+                <div class="field"><label for="bulk-obs">Motivo / Observação</label><input type="text" id="bulk-obs" class="input upper-input" placeholder="Ex: Campanha ou ajuste em massa"></div>
+                <div class="field"><label>&nbsp;</label><button type="button" id="btn-exec-bulk" class="btn-blue" onclick="executarAcaoEmMassa()">⚡ EXECUTAR EM MASSA</button></div>
+              </div>
+            </div>
+
+            <h2 class="sec-title-outer">RANKING DE PILOTOS & CONTROLE INDIVIDUAL</h2>
             <div class="card">
               <div class="grid-3">
                 <input type="text" id="filtro-piloto" class="input" placeholder="Buscar por nome ou DDD+número..." oninput="renderPilotos()">
@@ -320,6 +372,9 @@
                   <option value="EXP5">⚠️ Vencendo em até 5 dias</option>
                   <option value="SALDO">🏆 Com saldo de Pontos</option>
                   <option value="CASHBACK">💰 Com saldo de Cashback</option>
+                  <option value="PAUSADO">⏸ Apenas Pausados</option>
+                  <option value="BLOQUEADO">🚫 Apenas Bloqueados</option>
+                  <option value="OCULTO">🙈 Apenas Ocultos</option>
                 </select>
                 <button type="button" class="btn-sec" onclick="carregarPodium(true)">🔄 ATUALIZAR PODIUM</button>
               </div>
@@ -348,19 +403,23 @@
             <div class="list-stack" id="catalogo-list"></div>
           </section>
 
-          <!-- [BLOCO 2.4] ABA 3 — REGRAS, MOTOR DE CASHBACK & DESTAQUE -->
+          <!-- [BLOCO 2.4] ABA 3 — REGRAS, TRAVAS GLOBAIS, CASHBACK & DESTAQUE -->
           <section id="tab-regras" class="p-panel">
             <div id="regras-dirty-banner" class="dirty-banner">✏️ Alterações não salvas — clique em SALVAR REGRAS abaixo para validar na planilha.</div>
 
-            <h2 class="sec-title-outer">REGRAS DE PONTUAÇÃO (PADDOCK_REGRAS)</h2>
+            <h2 class="sec-title-outer">REGRAS DE PONTUAÇÃO & TRAVAS GLOBAIS (PADDOCK_REGRAS)</h2>
             <div class="card">
               <div class="grid-4">
                 <div class="field"><label for="r-deliv">Pts / R$10 Delivery</label><input type="number" id="r-deliv" class="input" value="10"></div>
                 <div class="field"><label for="r-ret">Bônus / R$10 Retirada</label><input type="number" id="r-ret" class="input" value="2"></div>
                 <div class="field"><label for="r-val">Validade (Dias)</label><input type="number" id="r-val" class="input" value="30"></div>
-                <div class="field"><label for="r-ativo">Status Paddock</label><select id="r-ativo"><option value="true">Ativo</option><option value="false">Pausado</option></select></div>
+                <div class="field"><label for="r-ativo">Acúmulo Automático</label><select id="r-ativo"><option value="true">Ativo</option><option value="false">Pausado</option></select></div>
               </div>
-              <div class="field"><label for="r-bloq">Canais Bloqueados (separados por vírgula)</label><input type="text" id="r-bloq" class="input upper-input" value="IFOOD"></div>
+              <div class="grid-3">
+                <div class="field"><label for="r-resgate-ativo">Resgate no Site (Trava Global)</label><select id="r-resgate-ativo"><option value="true">Liberado</option><option value="false">Bloqueado / Pausado</option></select></div>
+                <div class="field"><label for="r-ocultar-site">Exibição de Saldo no Site</label><select id="r-ocultar-site"><option value="false">Visível</option><option value="true">Oculto no Site</option></select></div>
+                <div class="field"><label for="r-bloq">Canais Bloqueados (vírgula)</label><input type="text" id="r-bloq" class="input upper-input" value="IFOOD"></div>
+              </div>
             </div>
 
             <h2 class="sec-title-outer">💰 MOTOR DE CASHBACK (ESTRUTURA PRONTA)</h2>
@@ -386,7 +445,7 @@
                 <div class="field"><label for="cb-res-min">Saldo Mínimo p/ Resgate (R$)</label><input type="number" step="1" id="cb-res-min" class="input" value="5" min="1"></div>
                 <div class="field"><label for="cb-teto-pct">Teto de Abatimento / Pedido (%)</label><input type="number" step="5" id="cb-teto-pct" class="input" value="30" min="5" max="100"></div>
               </div>
-              <button type="button" id="btn-save-regras" class="btn-green" onclick="salvarRegrasPaddock()">💾 SALVAR REGRAS DE PONTOS & CASHBACK</button>
+              <button type="button" id="btn-save-regras" class="btn-green" onclick="salvarRegrasPaddock()">💾 SALVAR REGRAS DE PONTOS, TRAVAS & CASHBACK</button>
             </div>
 
             <h2 class="sec-title-outer">PUBLICAR NO CARD DESTAQUE DO CARDÁPIO</h2>
@@ -411,7 +470,43 @@
     </main>
   </div>
 
-  <!-- [BLOCO 2.6] MODAIS DE RESGATE FIFO & EXPORTAÇÃO WHATSAPP -->
+  <!-- [BLOCO 2.6] MODAIS DE EDIÇÃO EXATA DE SALDO, RESGATE FIFO & EXPORTAÇÃO WHATSAPP -->
+  <div class="modal-bg" id="edit-saldo-modal" onclick="if(event.target===this) fecharModalEditSaldo()">
+    <div class="modal-box">
+      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalEditSaldo()">✕</button>
+      <div class="card-head"><h3>✏️ EDITAR SALDO & STATUS DO PILOTO</h3><span class="badge-pill" id="ed-piloto-lbl">PILOTO</span></div>
+      <input type="hidden" id="ed-tel">
+      <input type="hidden" id="ed-nome">
+      <div class="grid-2">
+        <div class="field"><label for="ed-pts">Saldo Exato de Pontos</label><input type="number" step="1" min="0" id="ed-pts" class="input"></div>
+        <div class="field"><label for="ed-cb">Saldo Exato de Cashback (R$)</label><input type="number" step="0.01" min="0" id="ed-cb" class="input"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="ed-status">Status Operacional</label>
+          <select id="ed-status">
+            <option value="ATIVO">✅ ATIVO (Normal)</option>
+            <option value="PAUSADO">⏸ PAUSADO (Congela Resgate)</option>
+            <option value="BLOQUEADO">🚫 BLOQUEADO (Barra Tudo)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ed-oculto">Visibilidade no Site</label>
+          <select id="ed-oculto">
+            <option value="false">👁️ Visível</option>
+            <option value="true">🙈 Oculto</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="ed-obs">Observação do Ajuste</label><input type="text" id="ed-obs" class="input upper-input" placeholder="Ex: Correção manual de saldo"></div>
+      <div class="grid-2">
+        <button type="button" id="btn-save-edit-saldo" class="btn-green" onclick="confirmarEdicaoPiloto()">💾 SALVAR ALTERAÇÕES</button>
+        <button type="button" class="btn-del-fast" onclick="zerarSaldoModal()">🧹 ZERAR TUDO (0)</button>
+      </div>
+      <button type="button" class="btn-sec" onclick="fecharModalEditSaldo()">CANCELAR</button>
+    </div>
+  </div>
+
   <div class="modal-bg" id="resgate-modal" onclick="if(event.target===this) fecharModalResgate()">
     <div class="modal-box">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalResgate()">✕</button>
@@ -436,8 +531,9 @@
       <button type="button" class="btn-sec" onclick="fecharModalExportWhats()">FECHAR</button>
     </div>
   </div>
+
 <!-- =========================================================================
-     MÓDULO 03: SCRIPT PRINCIPAL (AUTH, FIFO, CASHBACK, BLINDAGEM & EXPORTADOR)
+     MÓDULO 03: SCRIPT PRINCIPAL (AUTH, FIFO, CONTROLE ABSOLUTO & EXPORTADOR)
      ========================================================================= -->
 <script>
   /* [BLOCO 3.1] CONSTANTES, PWA, CANAL ÚNICO & ESTADO GLOBAL */
@@ -456,6 +552,7 @@
   let PD_DATA = { regras: {}, catalogo: [], pilotos: [], extrato: [] };
   let lastExportWhatsText = "";
   let regrasDirty = false, recentRegrasUntil = 0;
+  let selectedPilotos = new Set();
 
   const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const escAttr = esc;
@@ -558,6 +655,7 @@
     PD_DATA = r;
     document.getElementById("login-screen").style.display = "none";
     document.getElementById("pd-app").style.display = "block";
+    atualizarCampoValorBulk();
     renderAll(true); setSyncStatus("ok");
     gardoPageView("/paddock", "GARDO BURGER — Paddock Gardo & Podium");
     toast("PADDOCK GARDO LIBERADO, SENHOR ALAN!");
@@ -591,7 +689,57 @@
     gardoTrack("paddock_tab_view", { tab: id });
   }
 
-  /* [BLOCO 3.3] RENDERIZAÇÃO DO PODIUM, PILOTOS, CASHBACK & LANÇAMENTO FIFO */
+  /* [BLOCO 3.3] KILL SWITCH GLOBAL, CONTROLE EM MASSA & PILOTOS */
+  function renderKillSwitch() {
+    const rg = PD_DATA.regras || {};
+    const resgOn = rg.resgateAtivo !== false;
+    const ocultoOn = rg.ocultarSaldoSite === true;
+    const acumOn = rg.ativo !== false;
+
+    const badge = document.getElementById("ks-badge");
+    if (badge) {
+      badge.textContent = resgOn ? (ocultoOn ? "RESGATE ON • SALDO OCULTO" : "RESGATE LIBERADO") : "🚫 RESGATES BLOQUEADOS GLOBALMENTE";
+      badge.className = "badge-pill " + (resgOn ? "cb" : "red");
+    }
+    const bRes = document.getElementById("btn-ks-resgate");
+    if (bRes) {
+      bRes.textContent = resgOn ? "⏸ PAUSAR RESGATES NO SITE" : "▶️ LIBERAR RESGATES NO SITE";
+      bRes.className = resgOn ? "btn-del-fast" : "btn-green";
+    }
+    const bOcu = document.getElementById("btn-ks-ocultar");
+    if (bOcu) {
+      bOcu.textContent = ocultoOn ? "👁️ EXIBIR SALDO NO SITE" : "🙈 OCULTAR SALDO NO SITE";
+      bOcu.className = ocultoOn ? "btn-blue" : "btn-gold";
+    }
+    const bAcu = document.getElementById("btn-ks-acumulo");
+    if (bAcu) {
+      bAcu.textContent = acumOn ? "⚙️ ACÚMULO AUTOMÁTICO: ATIVO" : "⏸ ACÚMULO AUTOMÁTICO: PAUSADO";
+    }
+  }
+
+  async function salvarToggleGlobal(parcial, msgOk) {
+    const r = await apiPost({ action: "paddock_saveRegras", regras: parcial });
+    if (!r?.ok) { toast("ERRO AO APLICAR TRAVA GLOBAL", true); return; }
+    PD_DATA.regras = Object.assign({}, PD_DATA.regras, parcial);
+    recentRegrasUntil = Date.now() + 18000;
+    renderKillSwitch();
+    if (!regrasDirty) renderRegras();
+    broadcastEcossistema();
+    toast(msgOk);
+  }
+  function toggleTravaGlobalResgate() {
+    const next = PD_DATA.regras?.resgateAtivo === false;
+    salvarToggleGlobal({ resgateAtivo: next }, next ? "RESGATES LIBERADOS NO SITE!" : "RESGATES BLOQUEADOS GLOBALMENTE!");
+  }
+  function toggleOcultarGlobalSite() {
+    const next = !(PD_DATA.regras?.ocultarSaldoSite === true);
+    salvarToggleGlobal({ ocultarSaldoSite: next }, next ? "SALDO OCULTO NO SITE!" : "SALDO VISÍVEL NO SITE!");
+  }
+  function toggleAcumuloGlobal() {
+    const next = PD_DATA.regras?.ativo === false;
+    salvarToggleGlobal({ ativo: next }, next ? "ACÚMULO AUTOMÁTICO REATIVADO!" : "ACÚMULO AUTOMÁTICO PAUSADO!");
+  }
+
   function atualizarPlaceholderLancamento() {
     const moeda = document.getElementById("l-moeda")?.value || "PONTOS";
     const lbl = document.getElementById("l-pts-lbl"), inp = document.getElementById("l-pts");
@@ -608,6 +756,71 @@
     else badge.textContent = "⚪ DESATIVADO (PRONTO PARA ATIVAÇÃO)";
   }
 
+  function atualizarCampoValorBulk() {
+    const op = document.getElementById("bulk-op")?.value || "";
+    const precisaVal = ["ADICIONAR_PTS", "DEBITAR_PTS", "DEFINIR_PTS", "ADICIONAR_CB", "DEBITAR_CB", "DEFINIR_CB"].includes(op);
+    const wrap = document.getElementById("bulk-val-wrap");
+    if (wrap) wrap.style.opacity = precisaVal ? "1" : "0.4";
+    const inp = document.getElementById("bulk-val");
+    if (inp) inp.disabled = !precisaVal;
+  }
+
+  function atualizarContadorBulk() {
+    const lbl = document.getElementById("bulk-count-lbl");
+    if (lbl) lbl.textContent = `${selectedPilotos.size} PILOTO(S) SELECIONADO(S)`;
+  }
+
+  function toggleSelectPiloto(tel, checked) {
+    if (checked) selectedPilotos.add(tel); else selectedPilotos.delete(tel);
+    atualizarContadorBulk();
+  }
+
+  function getPilotosFiltrados() {
+    const q = (document.getElementById("filtro-piloto")?.value || "").toLowerCase().trim();
+    const venc = document.getElementById("filtro-venc")?.value || "TODOS";
+    return (PD_DATA.pilotos || []).filter(p => {
+      if (venc === "EXP5" && Number(p.expirando5d || 0) <= 0) return false;
+      if (venc === "SALDO" && Number(p.saldoPontos || 0) <= 0) return false;
+      if (venc === "CASHBACK" && Number(p.saldoCashback || 0) <= 0) return false;
+      if (venc === "PAUSADO" && String(p.status || "ATIVO") !== "PAUSADO") return false;
+      if (venc === "BLOQUEADO" && String(p.status || "ATIVO") !== "BLOQUEADO") return false;
+      if (venc === "OCULTO" && !p.oculto) return false;
+      if (!q) return true;
+      return String(p.nome || "").toLowerCase().includes(q) || String(p.telefone || "").includes(q.replace(/\D/g, ""));
+    });
+  }
+
+  function selecionarTodosFiltrados(marcar) {
+    const list = getPilotosFiltrados();
+    if (marcar) list.forEach(p => selectedPilotos.add(p.telefone));
+    else selectedPilotos.clear();
+    renderPilotos();
+    atualizarContadorBulk();
+  }
+
+  async function executarAcaoEmMassa() {
+    const tels = Array.from(selectedPilotos);
+    if (!tels.length) { toast("MARQUE PELO MENOS 1 PILOTO NO RANKING", true); return; }
+    const op = document.getElementById("bulk-op")?.value || "";
+    const val = Number(document.getElementById("bulk-val")?.value || 0);
+    const obs = (document.getElementById("bulk-obs")?.value || "").trim().toUpperCase();
+    const precisaVal = ["ADICIONAR_PTS", "DEBITAR_PTS", "ADICIONAR_CB", "DEBITAR_CB"].includes(op);
+    if (precisaVal && val <= 0) { toast("INFORME UM VALOR MAIOR QUE ZERO", true); return; }
+    if (!confirm(`Confirmar ação em massa "${op}" para ${tels.length} piloto(s)?`)) return;
+    const btn = document.getElementById("btn-exec-bulk");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ PROCESSANDO LOTE..."; }
+    const r = await apiPost({ action: "paddock_bulkAction", operacao: op, telefones: tels, valor: val, obs });
+    if (btn) { btn.disabled = false; btn.textContent = "⚡ EXECUTAR EM MASSA"; }
+    if (!r?.ok) { toast(r?.error || "ERRO NA AÇÃO EM MASSA", true); return; }
+    if (op === "EXCLUIR") selectedPilotos.clear();
+    document.getElementById("bulk-val").value = "";
+    document.getElementById("bulk-obs").value = "";
+    atualizarContadorBulk();
+    broadcastEcossistema();
+    await carregarPodium(false);
+    toast(`AÇÃO "${op}" APLICADA EM ${r.afetados || tels.length} PILOTO(S)!`);
+  }
+
   function renderAll(forceRegras) {
     const pilotos = PD_DATA.pilotos || [], extrato = PD_DATA.extrato || [];
     const totalPts = pilotos.reduce((a, p) => a + Number(p.saldoPontos || 0), 0);
@@ -617,6 +830,7 @@
     document.getElementById("k-cashback-sub").textContent = `Cashback: ${fmt(totalCb)}`;
     document.getElementById("k-exp5d").textContent = pilotos.reduce((a, p) => a + Number(p.expirando5d || 0), 0);
     document.getElementById("k-resgates").textContent = extrato.filter(e => e.tipo === "RESGATE" || e.tipo === "RESGATE_CASHBACK").length;
+    renderKillSwitch();
     renderPilotos();
     renderCatalogo();
     if (forceRegras || (!regrasDirty && !isEditingSection("tab-regras"))) renderRegras();
@@ -624,22 +838,92 @@
   }
 
   function renderPilotos() {
-    const q = (document.getElementById("filtro-piloto")?.value || "").toLowerCase().trim();
-    const venc = document.getElementById("filtro-venc")?.value || "TODOS";
-    const list = (PD_DATA.pilotos || []).filter(p => {
-      if (venc === "EXP5" && Number(p.expirando5d || 0) <= 0) return false;
-      if (venc === "SALDO" && Number(p.saldoPontos || 0) <= 0) return false;
-      if (venc === "CASHBACK" && Number(p.saldoCashback || 0) <= 0) return false;
-      if (!q) return true;
-      return String(p.nome || "").toLowerCase().includes(q) || String(p.telefone || "").includes(q.replace(/\D/g, ""));
-    });
+    const list = getPilotosFiltrados();
     const box = document.getElementById("pilotos-list");
     if (!list.length) { box.innerHTML = `<div class="op-card" style="text-align:center; color:var(--muted);">Nenhum piloto encontrado.</div>`; return; }
     box.innerHTML = list.map((p, idx) => {
       const expAlerta = Number(p.expirando5d || 0) > 0, cbVal = Number(p.saldoCashback || 0), telFmt = formatWhatsGardo(p.telefone, true);
+      const st = String(p.status || "ATIVO").toUpperCase(), isOculto = !!p.oculto, isChk = selectedPilotos.has(p.telefone);
+      const cardStCls = st === "BLOQUEADO" ? "st-cancelado" : (st === "PAUSADO" || expAlerta ? "st-pendente" : "st-pago");
       const waMsg = encodeURIComponent(`Olá ${p.nome}! Você tem ${p.saldoPontos} pts${cbVal > 0 ? ` e ${fmt(cbVal)} de Cashback` : ""} no Paddock GARDO BURGER${expAlerta ? ` (${p.expirando5d} pts vencendo em até 5 dias!)` : ""}.`);
-      return `<div class="op-card ${expAlerta ? 'st-pendente' : 'st-pago'}"><div class="op-top"><span class="op-id">#${idx + 1} ${esc(p.nome)} • ${esc(telFmt)}</span><div class="op-tags-wrap"><span class="op-tag ${expAlerta ? 'pendente' : 'pago'}">${p.saldoPontos} PTS</span>${cbVal > 0 ? `<span class="op-tag cb">💰 ${fmt(cbVal)}</span>` : ""}</div></div><div style="font-size:12.5px; color:var(--muted);">Pedidos pagos: <strong>${p.qtdPedidos}</strong> • Total gasto: <strong>${fmt(p.totalGasto)}</strong> • Setor: <strong>${esc(p.ultimoBairro || "—")}</strong>${expAlerta ? `<br><span style="color:#fbbf24; font-weight:900;">⚠️ ${p.expirando5d} pts vencendo em até 5 dias (próx: ${fmtDataBr(p.proxVenc)})</span>` : ""}</div><div class="grid-3"><button type="button" class="btn-green" onclick="abrirModalResgate('${escJs(p.telefone)}','${escJs(p.nome)}')">🎁 RESGATAR FIFO</button><a class="btn-sec" href="https://wa.me/55${cleanWhatsDigits(p.telefone, true)}?text=${waMsg}" target="_blank" rel="noopener">💬 AVISAR WHATS</a><button type="button" class="btn-del-fast" onclick="excluirPiloto('${escJs(p.telefone)}','${escJs(p.nome)}')">🗑️ EXCLUIR PILOTO</button></div></div>`;
+      return `<div class="op-card ${cardStCls} ${isOculto ? 'st-oculto' : ''}">
+        <div class="op-top">
+          <label class="op-id-wrap" style="cursor:pointer;">
+            <input type="checkbox" class="bulk-chk" ${isChk ? 'checked' : ''} onchange="toggleSelectPiloto('${escJs(p.telefone)}', this.checked)">
+            <span class="op-id">#${idx + 1} ${esc(p.nome)} • ${esc(telFmt)}</span>
+          </label>
+          <div class="op-tags-wrap">
+            <span class="op-tag ${expAlerta ? 'pendente' : 'pago'}">${p.saldoPontos} PTS</span>
+            ${cbVal > 0 ? `<span class="op-tag cb">💰 ${fmt(cbVal)}</span>` : ""}
+            ${st === "PAUSADO" ? `<span class="op-tag pendente">⏸ PAUSADO</span>` : ""}
+            ${st === "BLOQUEADO" ? `<span class="op-tag cancelado">🚫 BLOQUEADO</span>` : ""}
+            ${isOculto ? `<span class="op-tag info">🙈 OCULTO</span>` : ""}
+          </div>
+        </div>
+        <div style="font-size:12.5px; color:var(--muted);">Pedidos pagos: <strong>${p.qtdPedidos}</strong> • Total gasto: <strong>${fmt(p.totalGasto)}</strong> • Setor: <strong>${esc(p.ultimoBairro || "—")}</strong>${expAlerta ? `<br><span style="color:#fbbf24; font-weight:900;">⚠️ ${p.expirando5d} pts vencendo em até 5 dias (próx: ${fmtDataBr(p.proxVenc)})</span>` : ""}</div>
+        <div class="grid-3">
+          <button type="button" class="btn-orange" onclick="abrirModalEditSaldo('${escJs(p.telefone)}')">✏️ EDITAR SALDO</button>
+          <button type="button" class="btn-green" onclick="abrirModalResgate('${escJs(p.telefone)}','${escJs(p.nome)}')">🎁 RESGATAR FIFO</button>
+          <a class="btn-sec" href="https://wa.me/55${cleanWhatsDigits(p.telefone, true)}?text=${waMsg}" target="_blank" rel="noopener">💬 AVISAR WHATS</a>
+        </div>
+        <div class="grid-4">
+          <button type="button" class="${st === 'PAUSADO' ? 'btn-green' : 'btn-gold'}" onclick="alterarStatusRapido('${escJs(p.telefone)}','${st === 'PAUSADO' ? 'ATIVO' : 'PAUSADO'}', null)">${st === 'PAUSADO' ? '▶️ REATIVAR' : '⏸ PAUSAR'}</button>
+          <button type="button" class="${st === 'BLOQUEADO' ? 'btn-green' : 'btn-del-fast'}" onclick="alterarStatusRapido('${escJs(p.telefone)}','${st === 'BLOQUEADO' ? 'ATIVO' : 'BLOQUEADO'}', null)">${st === 'BLOQUEADO' ? '🔓 DESBLOQUEAR' : '🚫 BLOQUEAR'}</button>
+          <button type="button" class="btn-sec" onclick="alterarStatusRapido('${escJs(p.telefone)}', null, ${!isOculto})">${isOculto ? '👁️ EXIBIR' : '🙈 OCULTAR'}</button>
+          <button type="button" class="btn-del-fast" onclick="excluirPiloto('${escJs(p.telefone)}','${escJs(p.nome)}')">🗑️ EXCLUIR</button>
+        </div>
+      </div>`;
     }).join("");
+    atualizarContadorBulk();
+  }
+
+  function abrirModalEditSaldo(tel) {
+    const p = (PD_DATA.pilotos || []).find(x => x.telefone === tel);
+    if (!p) return;
+    document.getElementById("ed-tel").value = p.telefone;
+    document.getElementById("ed-nome").value = p.nome || "";
+    document.getElementById("ed-piloto-lbl").textContent = `${p.nome} • ${formatWhatsGardo(p.telefone, true)}`;
+    document.getElementById("ed-pts").value = Number(p.saldoPontos || 0);
+    document.getElementById("ed-cb").value = Number(p.saldoCashback || 0).toFixed(2);
+    document.getElementById("ed-status").value = String(p.status || "ATIVO").toUpperCase();
+    document.getElementById("ed-oculto").value = p.oculto ? "true" : "false";
+    document.getElementById("ed-obs").value = p.statusObs || "";
+    document.getElementById("edit-saldo-modal").classList.add("open");
+  }
+  function fecharModalEditSaldo() { document.getElementById("edit-saldo-modal").classList.remove("open"); }
+  function zerarSaldoModal() {
+    document.getElementById("ed-pts").value = "0";
+    document.getElementById("ed-cb").value = "0.00";
+    document.getElementById("ed-obs").value = "SALDO ZERADO PELO ADMIN";
+  }
+  async function confirmarEdicaoPiloto() {
+    const tel = document.getElementById("ed-tel").value, nome = document.getElementById("ed-nome").value;
+    const pontos = Number(document.getElementById("ed-pts").value || 0), cashback = Number(document.getElementById("ed-cb").value || 0);
+    const status = document.getElementById("ed-status").value, oculto = document.getElementById("ed-oculto").value === "true";
+    const obs = (document.getElementById("ed-obs").value || "").trim().toUpperCase();
+    const btn = document.getElementById("btn-save-edit-saldo");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO..."; }
+    const [r1, r2] = await Promise.all([
+      apiPost({ action: "paddock_setSaldo", telefone: tel, nome, pontos, cashback, obs }),
+      apiPost({ action: "paddock_setStatusPiloto", telefone: tel, status, oculto, obs })
+    ]);
+    if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR ALTERAÇÕES"; }
+    if (!r1?.ok || !r2?.ok) { toast("ERRO AO SALVAR PILOTO", true); return; }
+    fecharModalEditSaldo();
+    broadcastEcossistema();
+    await carregarPodium(false);
+    toast("SALDO E STATUS DO PILOTO ATUALIZADOS!");
+  }
+
+  async function alterarStatusRapido(tel, status, oculto) {
+    const payload = { action: "paddock_setStatusPiloto", telefone: tel };
+    if (status !== null) payload.status = status;
+    if (oculto !== null) payload.oculto = oculto;
+    const r = await apiPost(payload);
+    if (!r?.ok) { toast("ERRO AO ATUALIZAR STATUS", true); return; }
+    broadcastEcossistema();
+    await carregarPodium(false);
+    toast("STATUS DO PILOTO ATUALIZADO!");
   }
 
   async function lancarPontosManual() {
@@ -656,13 +940,14 @@
   }
 
   async function excluirPiloto(tel, nome) {
-    if (!confirm(`Excluir piloto ${nome} (${tel}) de LEADS e PADDOCK_EXTRATO?`)) return;
+    if (!confirm(`Excluir piloto ${nome} (${tel}) de LEADS, PADDOCK_EXTRATO e PADDOCK_STATUS?`)) return;
     const r = await apiPost({ action: "paddock_deletePiloto", telefone: tel });
     if (!r?.ok) { toast("ERRO AO EXCLUIR PILOTO", true); return; }
+    selectedPilotos.delete(tel);
     broadcastEcossistema(); await carregarPodium(true);
   }
 
-  /* [BLOCO 3.4] RESGATE FIFO, CATÁLOGO, REGRAS (+ CASHBACK), DESTAQUE & EXTRATO */
+  /* [BLOCO 3.4] RESGATE FIFO, CATÁLOGO, REGRAS (+ TRAVAS & CASHBACK), DESTAQUE & EXTRATO */
   function abrirModalResgate(tel, nome) {
     document.getElementById("res-tel").value = tel;
     document.getElementById("res-piloto-lbl").textContent = `${nome} • ${formatWhatsGardo(tel, true)}`;
@@ -675,7 +960,7 @@
   function fecharModalResgate() { document.getElementById("resgate-modal").classList.remove("open"); }
   async function confirmarResgateFIFO() {
     const tel = document.getElementById("res-tel").value, [ptsStr, titulo] = (document.getElementById("res-premio").value || "0|RESGATE").split("|");
-    const r = await apiPost({ action: "paddock_resgatar", telefone: tel, pontos: Number(ptsStr || 0), titulo });
+    const r = await apiPost({ action: "paddock_resgatar", telefone: tel, pontos: Number(ptsStr || 0), titulo, forceAdmin: true });
     if (!r?.ok) { toast(r?.error || "SALDO INSUFICIENTE", true); return; }
     fecharModalResgate(); broadcastEcossistema(); await carregarPodium(true);
     toast(`RESGATE CONFIRMADO! NOVO SALDO: ${r.novoSaldo} PTS`);
@@ -702,6 +987,8 @@
     document.getElementById("r-ret").value = rg.bonusPor10Retirada ?? 2;
     document.getElementById("r-val").value = rg.validadeDias ?? 30;
     document.getElementById("r-ativo").value = rg.ativo === false ? "false" : "true";
+    document.getElementById("r-resgate-ativo").value = rg.resgateAtivo === false ? "false" : "true";
+    document.getElementById("r-ocultar-site").value = rg.ocultarSaldoSite === true ? "true" : "false";
     document.getElementById("r-bloq").value = rg.canaisBloqueados || "IFOOD";
     document.getElementById("cb-modo").value = rg.cashbackModo || "OFF";
     document.getElementById("cb-pct").value = rg.cashbackPct ?? 5;
@@ -721,6 +1008,8 @@
       bonusPor10Retirada: Number(document.getElementById("r-ret").value || 2),
       validadeDias: Number(document.getElementById("r-val").value || 30),
       ativo: document.getElementById("r-ativo").value === "true",
+      resgateAtivo: document.getElementById("r-resgate-ativo").value === "true",
+      ocultarSaldoSite: document.getElementById("r-ocultar-site").value === "true",
       canaisBloqueados: document.getElementById("r-bloq").value.trim().toUpperCase(),
       cashbackModo: document.getElementById("cb-modo").value || "OFF",
       cashbackPct: Number(document.getElementById("cb-pct").value || 5),
@@ -730,13 +1019,14 @@
       cashbackTetoPct: Number(document.getElementById("cb-teto-pct").value || 30)
     };
     const r = await apiPost({ action: "paddock_saveRegras", regras: novasRegras });
-    if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR REGRAS DE PONTOS & CASHBACK"; }
+    if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR REGRAS DE PONTOS, TRAVAS & CASHBACK"; }
     if (!r?.ok) { toast("ERRO AO SALVAR REGRAS: " + (r?.error || "FALHA"), true); return; }
     PD_DATA.regras = Object.assign({}, PD_DATA.regras, novasRegras);
     recentRegrasUntil = Date.now() + 18000;
     setRegrasDirty(false);
+    renderKillSwitch();
     broadcastEcossistema();
-    toast("REGRAS DE PONTOS E CASHBACK SALVAS NA PLANILHA!");
+    toast("REGRAS, TRAVAS GLOBAIS E CASHBACK SALVOS!");
   }
 
   async function publicarDestaquePaddock() {
@@ -751,8 +1041,17 @@
       const isCb = String(e.moeda || "").toUpperCase() === "CASHBACK" || String(e.tipo || "").includes("CASHBACK");
       const valStr = isCb ? fmt(e.cashback ?? e.pontos ?? 0) : `${e.pontos > 0 ? '+' : ''}${e.pontos} pts`;
       const isDeb = String(e.tipo || "").includes("RESGATE");
-      return `<div class="op-card ${isDeb ? 'st-cancelado' : (e.expirado ? 'st-pendente' : 'st-pago')}"><div class="op-top"><span class="op-id">${esc(formatWhatsGardo(e.telefone, true))} • ${esc(e.origem)}</span><span class="op-tag ${isDeb ? 'cancelado' : (isCb ? 'cb' : (e.expirado ? 'pendente' : 'pago'))}">${esc(e.tipo)}${e.expirado ? ' • EXPIRADO' : ''}</span></div><div style="font-size:12.5px; color:var(--muted);">${fmtDataBr(e.data)} • Val: ${fmtDataBr(e.validade)} • Lançamento: <strong>${valStr}</strong> • Saldo lote: <strong>${e.saldoLote}</strong> • ${esc(e.obs)}</div></div>`;
+      return `<div class="op-card ${isDeb ? 'st-cancelado' : (e.expirado ? 'st-pendente' : 'st-pago')}"><div class="op-top"><span class="op-id">${esc(formatWhatsGardo(e.telefone, true))} • ${esc(e.origem)}</span><div class="op-tags-wrap"><span class="op-tag ${isDeb ? 'cancelado' : (isCb ? 'cb' : (e.expirado ? 'pendente' : 'pago'))}">${esc(e.tipo)}${e.expirado ? ' • EXPIRADO' : ''}</span><button type="button" class="btn-del-fast" style="width:auto; min-height:28px; padding:2px 9px; font-size:10.5px;" onclick="excluirExtratoRow('${escJs(e.id)}')">🗑️ EXCLUIR</button></div></div><div style="font-size:12.5px; color:var(--muted);">${fmtDataBr(e.data)} • Val: ${fmtDataBr(e.validade)} • Lançamento: <strong>${valStr}</strong> • Saldo lote: <strong>${e.saldoLote}</strong> • ${esc(e.obs)}</div></div>`;
     }).join("") : `<div class="op-card" style="text-align:center; color:var(--muted);">Sem movimentações.</div>`;
+  }
+
+  async function excluirExtratoRow(movId) {
+    if (!confirm(`Excluir permanentemente o lançamento ${movId} do extrato?`)) return;
+    const r = await apiPost({ action: "paddock_deleteExtratoRow", movId });
+    if (!r?.ok) { toast(r?.error || "ERRO AO EXCLUIR LANÇAMENTO", true); return; }
+    broadcastEcossistema();
+    await carregarPodium(false);
+    toast("LANÇAMENTO EXCLUÍDO DO EXTRATO!");
   }
 
   /* [BLOCO 3.5] EXPORTAÇÃO EXECUTIVA GARDO_EXPORTER (PDF / XLS / WHATSAPP) */
@@ -783,13 +1082,13 @@
         { label: "Saldo Cashback", value: fmt(pilots.reduce((a, p) => a + Number(p.saldoCashback || 0), 0)) },
         { label: "Resgates", value: String((PD_DATA.extrato || []).filter(e => String(e.tipo || "").includes("RESGATE")).length) }
       ],
-      sections: [{ title: "Ranking de Pilotos", headers: ["#", "Nome", "Telefone", "Pontos", "Cashback", "Venc ≤5d", "Total Gasto"], rows: pilots.map((p, i) => [String(i + 1), p.nome, formatWhatsGardo(p.telefone, true), String(p.saldoPontos), fmt(p.saldoCashback || 0), String(p.expirando5d), fmt(p.totalGasto)]) }]
+      sections: [{ title: "Ranking de Pilotos", headers: ["#", "Nome", "Telefone", "Status", "Pontos", "Cashback", "Total Gasto"], rows: pilots.map((p, i) => [String(i + 1), p.nome, formatWhatsGardo(p.telefone, true), p.status || "ATIVO", String(p.saldoPontos), fmt(p.saldoCashback || 0), fmt(p.totalGasto)]) }]
     });
   }
   function exportarPaddockXLS() {
     const pilots = PD_DATA.pilotos || [];
     GARDO_EXPORTER.downloadXLS("gardo-paddock", [
-      { name: "Pilotos", headers: ["Pos", "Nome", "Telefone", "Pontos", "Cashback", "Venc 5d", "Pedidos", "Gasto"], rows: pilots.map((p, i) => [String(i + 1), p.nome, formatWhatsGardo(p.telefone, true), String(p.saldoPontos), fmt(p.saldoCashback || 0), String(p.expirando5d), String(p.qtdPedidos), fmt(p.totalGasto)]) },
+      { name: "Pilotos", headers: ["Pos", "Nome", "Telefone", "Status", "Oculto", "Pontos", "Cashback", "Pedidos", "Gasto"], rows: pilots.map((p, i) => [String(i + 1), p.nome, formatWhatsGardo(p.telefone, true), p.status || "ATIVO", p.oculto ? "SIM" : "NÃO", String(p.saldoPontos), fmt(p.saldoCashback || 0), String(p.qtdPedidos), fmt(p.totalGasto)]) },
       { name: "Extrato", headers: ["Data", "Validade", "Telefone", "Tipo", "Origem", "Valor/Pts", "Saldo Lote"], rows: (PD_DATA.extrato || []).slice(-120).map(e => [e.data, e.validade, formatWhatsGardo(e.telefone, true), e.tipo, e.origem, String(e.pontos), String(e.saldoLote)]) }
     ]);
   }
