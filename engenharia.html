@@ -1053,6 +1053,21 @@
     recalcAllViews();
     toast(`COMPOSIÇÃO "${nome}" SALVA NO LABORATÓRIO E LIBERADA NO COMPARADOR!`);
   }
+           async function dispararMarcoZero() {
+    if (!confirm("Aplicar Marco Zero oficial nos 37 insumos e nos 5 rendimentos de sub-receitas agora?")) return;
+    const btn = document.getElementById("btn-marco-zero");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ APLICANDO MARCO ZERO..."; }
+    try {
+      const r = await apiPost({ action: "aplicarMarcoZero" });
+      if (!r?.ok) { toast("ERRO AO APLICAR MARCO ZERO: " + (r?.error || "FALHA"), true); }
+      else {
+        toast(`MARCO ZERO APLICADO (${r.atualizados} INSUMOS)! RECARREGANDO...`);
+        await doLogin();
+      }
+    } catch (e) { toast("ERRO DE CONEXÃO", true); }
+    if (btn) { btn.disabled = false; btn.textContent = "🔄 APLICAR MARCO ZERO (PREÇOS BASE & SUB-RECEITAS)"; }
+  }
+
 </script>
 </body>
 </html>
