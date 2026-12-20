@@ -589,7 +589,8 @@
           <!-- ===============================================================
                [BLOCO 2.5] ABA 4 — ESTOQUE & CUSTOS (MANIPULAÇÃO TOTAL)
                =============================================================== -->
-          <div class="card" style="border-color:var(--orange); background:linear-gradient(135deg, #1a0f0a 0%, #111114 100%);">
+          <section id="tab-estoque" class="s-panel">
+            <div class="card" style="border-color:var(--orange); background:linear-gradient(135deg, #1a0f0a 0%, #111114 100%);">
               <div class="card-head">
                 <h3>🧪 ENGENHARIA & LABORATÓRIO DE FICHAS TÉCNICAS</h3>
                 <span class="badge-pill">RAIO-X • PERDAS • SIMULADOR</span>
@@ -599,7 +600,6 @@
               </a>
             </div>
 
-          <section id="tab-estoque" class="s-panel">
             <h2 class="sec-title-outer">CADASTRAR NOVO INSUMO NO ESTOQUE</h2>
             <div class="card">
               <div class="grid-3">
@@ -626,7 +626,6 @@
             <div class="card"><div class="list-stack" id="precif-list"></div></div>
           </section>
 
-
           <!-- ===============================================================
                [BLOCO 2.6] ABA 5 — HORÁRIOS & FRETE
                =============================================================== -->
@@ -652,6 +651,34 @@
             <div class="card">
               <div class="grid-3"><div class="field"><label for="fr-modo">Modo de Frete</label><select id="fr-modo"><option value="FIXO">Faixas Fixas</option><option value="KM">Cálculo por KM</option></select></div><div class="field"><label for="fr-f1l">Faixa 1 Nome</label><input type="text" id="fr-f1l" class="input upper-input"></div><div class="field"><label for="fr-f1v">Faixa 1 Valor (R$)</label><input type="text" inputmode="decimal" id="fr-f1v" class="input"></div></div>
               <div class="grid-2"><div class="field"><label for="fr-f2l">Faixa 2 Nome</label><input type="text" id="fr-f2l" class="input upper-input"></div><div class="field"><label for="fr-f2v">Faixa 2 Valor (R$)</label><input type="text" inputmode="decimal" id="fr-f2v" class="input"></div></div>
+
+              <div class="card" style="background:#09090d; border-color:var(--green); margin-bottom:0;">
+                <div class="card-head">
+                  <h3>🚚 GATILHO DE FRETE GRÁTIS</h3>
+                  <span class="badge-pill" style="border-color:var(--green); color:#4ade80;">CONVERSÃO & TICKET MÉDIO</span>
+                </div>
+                <div class="grid-3">
+                  <div class="field">
+                    <label for="fr-free-on">Status do Frete Grátis</label>
+                    <select id="fr-free-on">
+                      <option value="false">Desabilitado</option>
+                      <option value="true">Habilitado no Site</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="fr-free-min">Liberar a partir de (R$)</label>
+                    <input type="text" inputmode="decimal" id="fr-free-min" class="input" placeholder="Ex: 80,00" value="80,00">
+                  </div>
+                  <div class="field">
+                    <label for="fr-free-scope">Regra de Alcance</label>
+                    <select id="fr-free-scope">
+                      <option value="F1">Somente 1ª Faixa (Até 4 km)</option>
+                      <option value="ALL">Todas as Faixas (Exceto A Consultar)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
               <div class="grid-2"><div class="field"><label for="cfg-pix">Chave Pix</label><input type="text" id="cfg-pix" class="input"></div><div class="field"><label for="cfg-pagbank">Link PagBank</label><input type="text" id="cfg-pagbank" class="input"></div></div>
               <div class="img-box">
                 <label style="font-size:11.5px; color:var(--orange); font-weight:900; text-transform:uppercase;">🖼️ Logo da Marca (Foto Site / Foto Mobile)</label>
@@ -673,7 +700,7 @@
     </main>
   </div>
 
-  <!-- [BLOCO 2.7] MODAIS OPERACIONAIS (CUPOM, COMANDA, EXTRATO & WHATSAPP) -->
+  <!-- [BLOCO 2.7] MODAIS OPERACIONAIS (INSUMO, CUPOM, COMANDA, EXTRATO & WHATSAPP) -->
   <div class="modal-bg" id="edit-insumo-modal" onclick="if(event.target===this) fecharModalInsumo()">
     <div class="modal-box">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalInsumo()">✕</button>
@@ -694,6 +721,61 @@
       </div>
       <button type="button" id="btn-save-edit-ins" class="btn-orange" onclick="salvarEdicaoInsumo()">💾 SALVAR ALTERAÇÕES DO INSUMO</button>
       <button type="button" class="btn-sec" onclick="fecharModalInsumo()">CANCELAR</button>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="edit-cupom-modal" onclick="if(event.target===this) fecharModalCupom()">
+    <div class="modal-box">
+      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalCupom()">✕</button>
+      <div class="card-head"><h3>✏️ EDITAR CUPOM</h3><span class="badge-pill" id="ed-cup-code-lbl">CUPOM</span></div>
+      <input type="hidden" id="ed-cup-old-code">
+      <div class="grid-2">
+        <div class="field"><label for="ed-cup-code">Código *</label><input type="text" id="ed-cup-code" class="input upper-input"></div>
+        <div class="field"><label for="ed-cup-tipo">Tipo</label><select id="ed-cup-tipo"><option value="fixo">Valor Fixo (R$)</option><option value="porcentagem">Porcentagem (%)</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="ed-cup-val">Valor *</label><input type="text" inputmode="decimal" id="ed-cup-val" class="input"></div>
+        <div class="field"><label for="ed-cup-min">Mínimo (R$)</label><input type="text" inputmode="decimal" id="ed-cup-min" class="input"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="ed-cup-dias">Validade (Dias)</label><select id="ed-cup-dias"><option value="1">1 dia</option><option value="2">2 dias</option><option value="3">3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option></select></div>
+        <div class="field"><label for="ed-cup-unico">Uso</label><select id="ed-cup-unico"><option value="false">Recorrente</option><option value="true">Uso Único</option></select></div>
+      </div>
+      <button type="button" id="btn-save-edit-cup" class="btn-orange" onclick="salvarEdicaoCupom()">💾 SALVAR ALTERAÇÕES DO CUPOM</button>
+      <button type="button" class="btn-sec" onclick="fecharModalCupom()">CANCELAR</button>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="comanda-modal" onclick="if(event.target===this) fecharModalComanda()">
+    <div class="modal-box">
+      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalComanda()">✕</button>
+      <div class="card-head"><h3>🧾 COMANDA DO PEDIDO</h3><span class="badge-pill" id="cmd-modal-id">PEDIDO</span></div>
+      <pre class="comanda-pre" id="cmd-texto-box"></pre>
+      <div class="grid-2">
+        <button type="button" class="btn-orange" onclick="copiarComandaModal()">📋 COPIAR COMANDA</button>
+        <a class="btn-green" id="cmd-whats-link" href="#" target="_blank" rel="noopener">💬 ENVIAR WHATSAPP</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="extrato-modal" onclick="if(event.target===this) fecharModalExtrato()">
+    <div class="modal-box">
+      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExtrato()">✕</button>
+      <div class="card-head"><h3>🧾 EXTRATO DO PERÍODO</h3><span class="badge-pill" id="ext-modal-lbl">PERÍODO</span></div>
+      <div class="list-stack" id="ext-modal-list"></div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="export-whats-modal" onclick="if(event.target===this) fecharModalExportWhats()">
+    <div class="modal-box">
+      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExportWhats()">✕</button>
+      <div class="card-head"><h3>💬 ENVIAR RELATÓRIO WHATSAPP</h3><span class="badge-pill" id="exp-wpp-lbl">PERÍODO</span></div>
+      <div class="field"><label for="exp-wpp-num">Número Destino (Opcional)</label><input type="tel" id="exp-wpp-num" class="input" placeholder="Padrão: (62)982851065"></div>
+      <pre class="comanda-pre" id="exp-wpp-preview"></pre>
+      <div class="grid-2">
+        <button type="button" class="btn-sec" onclick="copiarTextoExportWhats()">📋 COPIAR TEXTO</button>
+        <button type="button" class="btn-green" onclick="enviarExportWhats()">💬 ABRIR NO WHATSAPP</button>
+      </div>
     </div>
   </div>
 
@@ -1076,7 +1158,7 @@
   async function toggleCupom(code, ativo) { const r = await apiPost({ action: "updateCoupon", code, ativo }); if (!r?.ok) { toast("ERRO AO ATUALIZAR CUPOM", true); return; } if (PUBLIC_DATA.cupons[code]) { PUBLIC_DATA.cupons[code].ativo = ativo; broadcastEcossistema(); renderCupons(); } toast("CUPOM ATUALIZADO!"); }
   async function excluirCupom(code) { if (!confirm(`Excluir cupom ${code}?`)) return; isSyncing = true; const r = await apiPost({ action: "deleteCoupon", code }); isSyncing = false; if (!r?.ok) { toast("ERRO AO EXCLUIR CUPOM", true); return; } delete PUBLIC_DATA.cupons[code]; broadcastEcossistema(); renderCupons(); toast("CUPOM EXCLUÍDO!"); }
 
-   function renderEstoquePrecif() {
+  function renderEstoquePrecif() {
     const q = (document.getElementById("filtro-insumo")?.value || "").toLowerCase().trim();
     const ins = (TELE_DATA.insumos || []).filter(i => !q || String(i.nome || "").toLowerCase().includes(q) || String(i.cat || "").toLowerCase().includes(q));
     document.getElementById("insumos-list").innerHTML = ins.length ? ins.map(i => {
@@ -1179,8 +1261,10 @@
     if (r?.ok) { toast("ESTOQUE REPOSTO!"); broadcastEcossistema(); await recarregarTudo(false); }
     else toast("ERRO AO REPOR", true);
   }
-       function renderStatusTriButtons(modoAtual) { const modo = String(modoAtual||"AUTO").trim().toUpperCase(); document.querySelectorAll("#status-tri-grid .st-tri-btn").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-mode") === modo)); }
+
+  function renderStatusTriButtons(modoAtual) { const modo = String(modoAtual||"AUTO").trim().toUpperCase(); document.querySelectorAll("#status-tri-grid .st-tri-btn").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-mode") === modo)); }
   async function setModoManualInstantaneo(novoModo) { const prev = PUBLIC_DATA.config.modoManual || "AUTO"; PUBLIC_DATA.config.modoManual = novoModo; recentCfgUntil = Date.now() + 18000; renderStatusTriButtons(novoModo); const r = await apiPost({ action: "updateConfig", key: "modoManual", value: novoModo }); if (!r?.ok) { PUBLIC_DATA.config.modoManual = prev; renderStatusTriButtons(prev); toast("NÃO SALVOU STATUS", true); return; } broadcastEcossistema(); toast(`STATUS: ${novoModo}`); }
+
   function renderHorariosFrete() {
     const c = PUBLIC_DATA.config || {};
     renderStatusTriButtons(c.modoManual || "AUTO");
@@ -1190,7 +1274,7 @@
     document.getElementById("days-grid").innerHTML = DIAS_CURTO.map((lbl, idx) => `<button type="button" class="day-pill ${diasAbertosArr.includes(idx)?'active':''}" onclick="toggleDia(${idx})">${diasAbertosArr.includes(idx)?'✓ ':''}${lbl}</button>`).join("");
     document.getElementById("sched-days-grid").innerHTML = DIAS_SEMANA.map((nomeDia, idx) => { if (!diasAbertosArr.includes(idx)) return ""; const d = horariosPorDiaObj[idx] || horariosPorDiaObj[String(idx)] || {}; return `<div class="sched-day-card"><div class="sched-day-title">${nomeDia}</div><div class="sched-time-pair"><div class="field"><label>Abertura</label><input type="time" id="ab-${idx}" class="input" value="${String(d.abertura||'18:30').slice(0,5)}"></div><div class="field"><label>Fechamento</label><input type="time" id="fe-${idx}" class="input" value="${String(d.fechamento||'23:00').slice(0,5)}"></div></div></div>`; }).join("");
     let fr = { modo: "FIXO", f1Label: "ATÉ 4 KM", f1Val: 5, f2Label: "4 A 8 KM", f2Val: 7, freeOn: false, freeMin: 80, freeScope: "F1" };
-        try { if (c.freteConfig) fr = Object.assign(fr, JSON.parse(c.freteConfig)); } catch (e) {}
+    try { if (c.freteConfig) fr = Object.assign(fr, JSON.parse(c.freteConfig)); } catch (e) {}
     document.getElementById("fr-modo").value = fr.modo || "FIXO";
     document.getElementById("fr-f1l").value = fr.f1Label || "ATÉ 4 KM";
     document.getElementById("fr-f1v").value = fmtNum(fr.f1Val ?? 5);
@@ -1201,17 +1285,30 @@
       document.getElementById("fr-free-min").value = fmtNum(fr.freeMin ?? 80);
       document.getElementById("fr-free-scope").value = fr.freeScope || "F1";
     }
-
-    if (document.getElementById("fr-free-on")) {
-      document.getElementById("fr-free-on").value = fr.freeOn ? "true" : "false";
-      document.getElementById("fr-free-min").value = fmtNum(fr.freeMin ?? 80);
-      document.getElementById("fr-free-scope").value = fr.freeScope || "F1";
-    }
     document.getElementById("cfg-pix").value = c.pixChave || "+5562982851065";
     document.getElementById("cfg-pagbank").value = c.pagbankLink || "";
     document.getElementById("raw-logo").value = parseImgMeta(c.logoUrl||"").cleanUrl;
     loadImgSlot("logo", c.logoUrl||"");
   }
+
+  function toggleDia(idx) {
+    diasAbertosArr = diasAbertosArr.includes(idx) ? diasAbertosArr.filter(d => d !== idx) : diasAbertosArr.concat(idx);
+    PUBLIC_DATA.config.diasAbertos = diasAbertosArr.join(",");
+    renderHorariosFrete();
+  }
+
+  async function salvarHorarios() {
+    const novoMapa = {};
+    diasAbertosArr.forEach(idx => { novoMapa[idx] = { abertura: document.getElementById("ab-"+idx)?.value || "18:30", fechamento: document.getElementById("fe-"+idx)?.value || "23:00" }; });
+    const first = novoMapa[diasAbertosArr[0]] || { abertura: "18:30", fechamento: "23:00" }, textoHor = document.getElementById("cfg-texto-hor").value.trim().toUpperCase();
+    const r = await apiPost({ action: "updateConfigBatch", items: { textoHorario: textoHor, diasAbertos: diasAbertosArr.join(","), abertura: first.abertura, fechamento: first.fechamento, horariosPorDia: JSON.stringify(novoMapa) } });
+    if (!r?.ok) { toast("ERRO AO SALVAR HORÁRIOS", true); return; }
+    Object.assign(PUBLIC_DATA.config, { textoHorario: textoHor, diasAbertos: diasAbertosArr.join(","), abertura: first.abertura, fechamento: first.fechamento, horariosPorDia: JSON.stringify(novoMapa) });
+    recentCfgUntil = Date.now() + 18000;
+    broadcastEcossistema();
+    toast("HORÁRIOS SALVOS!");
+  }
+
   async function salvarOperacaoGeral() {
     const freteObj = {
       modo: document.getElementById("fr-modo").value,
@@ -1232,20 +1329,10 @@
     Object.assign(PUBLIC_DATA.config, { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal, logoUrl: logoVal });
     recentCfgUntil = Date.now() + 18000;
     broadcastEcossistema();
-    toast("FRETE, PIX E LOGO SALVOS!");
+    toast("FRETE, FRETE GRÁTIS, PIX E LOGO SALVOS!");
   }
 
-    const stLogo = IMG_SLOTS_STATE["logo"], logoVal = stLogo ? buildImgUrlDual(stLogo.cleanUrl, stLogo.site, stLogo.mob) : document.getElementById("url-logo").value.trim(), pixVal = document.getElementById("cfg-pix").value.trim(), pagVal = document.getElementById("cfg-pagbank").value.trim();
-    const r = await apiPost({ action: "updateConfigBatch", items: { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal, logoUrl: logoVal } });
-    if (!r?.ok) { toast("ERRO AO SALVAR FRETE/LOGO", true); return; }
-    Object.assign(PUBLIC_DATA.config, { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal, logoUrl: logoVal });
-    recentCfgUntil = Date.now() + 18000;
-    broadcastEcossistema();
-    toast("FRETE, PIX E LOGO SALVOS!");
-  }
-
-  
-     /* [BLOCO 3.9] BOOTSTRAP INICIAL */
+  /* [BLOCO 3.9] BOOTSTRAP INICIAL */
   renderSoundButtons();
 </script>
 </body>
