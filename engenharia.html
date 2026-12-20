@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 
 <!-- =========================================================================
-     MÓDULO 01: CABEÇALHO, PWA, GA4/GTM & DESIGN SYSTEM (CSS)
+     MÓDULO 01: CABEÇALHO, PWA & DESIGN SYSTEM (CSS)
      ========================================================================= -->
 <head>
   <meta charset="UTF-8">
@@ -77,7 +77,6 @@
       display: flex; flex-direction: column; overflow: hidden; background: #000000;
     }
 
-    /* Barra superior simétrica (5 módulos + volta rápida ao Suporte) */
     .frozen-eco-top {
       flex-shrink: 0; width: 100%; background: #000000;
       border-bottom: 1.5px solid var(--border); padding: 7px 10px; z-index: 60;
@@ -106,7 +105,6 @@
     .hero-title span { color: var(--orange); }
     .hero-sub { text-align: center; color: var(--muted); font-size: 13px; margin-top: 3px; font-weight: 500; }
 
-    /* Abas internas congeladas */
     .sticky-eng-nav {
       position: sticky; top: 0; z-index: 55; background: rgba(0, 0, 0, 0.96);
       backdrop-filter: blur(8px); margin: 0 -12px 12px; padding: 8px 12px 10px;
@@ -126,7 +124,6 @@
     .e-panel.active { display: block; animation: engFade 0.16s ease; }
     @keyframes engFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Barra global de perdas & parâmetros */
     .loss-bar {
       background: linear-gradient(135deg, #16100a 0%, #111114 100%);
       border: 1.5px solid rgba(255, 79, 0, 0.55); border-radius: 13px;
@@ -136,10 +133,7 @@
     @media (max-width: 820px) { .loss-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 440px) { .loss-bar { grid-template-columns: 1fr; } }
 
-    /* Layout Mestre: Grade Esquerda (Itens) x Grade Direita (Raio-X Destrinchado) */
-    .split-master {
-      display: grid; grid-template-columns: 340px 1fr; gap: 12px; align-items: start;
-    }
+    .split-master { display: grid; grid-template-columns: 340px 1fr; gap: 12px; align-items: start; }
     @media (max-width: 920px) { .split-master { grid-template-columns: 1fr; } }
 
     .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 13px 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; width: 100%; }
@@ -162,7 +156,6 @@
     .item-pick-name { font-size: 13.5px; font-weight: 900; text-transform: uppercase; }
     .item-pick-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); font-weight: 700; width: 100%; }
 
-    /* Tabela de Composição Destrinchada */
     .bom-table-wrap { width: 100%; overflow-x: auto; }
     .bom-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .bom-table th { background: #07070a; color: var(--muted); text-transform: uppercase; font-size: 10.5px; font-weight: 900; text-align: left; padding: 8px 7px; border-bottom: 1.5px solid var(--border); white-space: nowrap; }
@@ -171,7 +164,6 @@
     .share-bar { width: 100%; height: 6px; background: #1e1e26; border-radius: 999px; overflow: hidden; margin-top: 3px; }
     .share-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--orange)); border-radius: 999px; }
 
-    /* Resumo Custo vs CMV vs Venda */
     .summary-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 720px) { .summary-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .sum-box { background: #07070a; border: 1.5px solid var(--border); border-top: 3px solid var(--orange); border-radius: 11px; padding: 11px 9px; text-align: center; }
@@ -210,7 +202,7 @@
 </head>
 
 <!-- =========================================================================
-     MÓDULO 02: CORPO (RAIO-X, COMPARADOR, VISÃO MACRO & LABORATÓRIO)
+     MÓDULO 02: CORPO (RAIO-X, VISÃO MACRO, COMPARADOR & LABORATÓRIO)
      ========================================================================= -->
 <body>
   <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
@@ -230,12 +222,12 @@
       <div class="wrap">
         <div id="login-screen" class="login-box">
           <h1 class="hero-title" style="font-size:20px;">ENGENHARIA & <span>FICHAS</span></h1>
-          <p style="color:var(--muted); font-size:13.5px;">Cockpit analítico do <strong>Senhor Alan</strong> — composição destrinchada, CMV real com perdas, matriz de foco/válvula de escape e laboratório de novos burgers.</p>
+          <p style="color:var(--muted); font-size:13.5px;">Cockpit analítico do <strong>Senhor Alan</strong> — composição destrinchada, CMV real, matriz de foco/válvula de escape e laboratório de novos burgers.</p>
           <div class="field" style="text-align:left;">
             <label for="pin-input">Senha de Administrador</label>
             <div class="pass-wrap">
               <input type="password" id="pin-input" class="input" autocomplete="current-password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') doLogin()">
-              <button type="button" class="pass-eye" onclick="togglePassEye('pin-input', this)">👁️</button>
+              <button type="button" class="pass-eye" aria-label="Mostrar ou ocultar senha" onclick="togglePassEye('pin-input', this)">👁️</button>
             </div>
           </div>
           <button type="button" id="btn-login" class="btn-orange" onclick="doLogin()">🔓 ACESSAR ENGENHARIA</button>
@@ -244,7 +236,15 @@
         <div id="eng-app" style="display:none;">
           <div class="eng-header">
             <h1 class="hero-title">ENGENHARIA <span>GARDO BURGER</span></h1>
-            <p class="hero-sub">Raio-X de Custo × CMV × Lucro • Perdas Normais & Acidentais • Laboratório de Lançamentos</p>
+            <p class="hero-sub">Raio-X de Custo × CMV × Lucro Líquido Real • Sub-Receitas • Laboratório de Lançamentos</p>
+            <div style="margin-top:8px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btn-marco-zero" class="btn-gold" style="width:auto; padding:0 16px; min-height:36px; font-size:11.5px;" onclick="dispararMarcoZero()">
+                🔄 APLICAR MARCO ZERO (PREÇOS BASE & SUB-RECEITAS)
+              </button>
+              <button type="button" class="btn-sec" style="width:auto; padding:0 14px; min-height:36px; font-size:11.5px;" onclick="carregarDadosEngenharia(true)">
+                ⚡ ATUALIZAR DADOS
+              </button>
+            </div>
           </div>
 
           <div class="sticky-eng-nav">
@@ -256,15 +256,14 @@
             </nav>
           </div>
 
-          <!-- BARRA DINÂMICA DE PERDAS & PARÂMETROS GLOBAIS -->
           <div class="loss-bar">
             <div class="field">
-              <label for="cfg-perda-norm">🔥 Perda Normal Cocção (%)</label>
-              <input type="number" id="cfg-perda-norm" class="input" value="5" min="0" max="50" step="0.5" oninput="recalcAllViews()">
+              <label for="cfg-perda-norm">🔥 Perda Categoria (Já no BD)</label>
+              <input type="number" id="cfg-perda-norm" class="input" value="0" disabled>
             </div>
             <div class="field">
-              <label for="cfg-perda-acid">⚠️ Perda Acidental / Reserva (%)</label>
-              <input type="number" id="cfg-perda-acid" class="input" value="3" min="0" max="30" step="0.5" oninput="recalcAllViews()">
+              <label for="cfg-perda-acid">⚠️ Simular Perda Extra (%)</label>
+              <input type="number" id="cfg-perda-acid" class="input" value="0" min="0" max="30" step="0.5" oninput="recalcAllViews()">
             </div>
             <div class="field">
               <label for="cfg-taxa-pag">💳 Taxa Média Pagamento (%)</label>
@@ -276,12 +275,9 @@
             </div>
           </div>
 
-          <!-- ===============================================================
-               ABA 1 — RAIO-X DESTRINCHADO (ESQUERDA: ITENS | DIREITA: INGREDIENTES)
-               =============================================================== -->
+          <!-- ABA 1 — RAIO-X DESTRINCHADO -->
           <section id="tab-raiox" class="e-panel active">
             <div class="split-master">
-              <!-- GRADE ESQUERDA: LISTA DE ITENS -->
               <div class="card">
                 <div class="card-head">
                   <h3>📋 ITENS MONTADOS</h3>
@@ -291,14 +287,13 @@
                 <select id="rx-cat-filter" class="input" onchange="renderItemList()">
                   <option value="TODOS">Todos os Tipos</option>
                   <option value="BURGER">🍔 Hambúrgueres</option>
-                  <option value="SUB">🥣 Molhos & Geleia</option>
+                  <option value="SUB">🥣 Molhos & Sub-Receitas</option>
                   <option value="ACOMP">🍟 Batatas & Acomp.</option>
                   <option value="LAB">🧪 Rascunhos do Lab</option>
                 </select>
                 <div class="item-list-scroll" id="rx-item-list"></div>
               </div>
 
-              <!-- GRADE DIREITA: COMPOSIÇÃO DESTRINCHADA & CUSTO VS CMV VS VENDA -->
               <div id="rx-detail-col">
                 <div class="card">
                   <div class="card-head">
@@ -306,9 +301,7 @@
                       <h3 id="rx-title">SELECIONE UM ITEM À ESQUERDA</h3>
                       <div id="rx-sub" style="font-size:12px; color:var(--muted); margin-top:2px;">Visualize cada ingrediente e seu peso real no custo.</div>
                     </div>
-                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                      <button type="button" class="btn-orange" style="width:auto; padding:0 12px; min-height:36px; font-size:11.5px;" onclick="clonarAtualParaLab()">🧪 EDITAR / SIMULAR NO LAB</button>
-                    </div>
+                    <button type="button" class="btn-orange" style="width:auto; padding:0 12px; min-height:36px; font-size:11.5px;" onclick="clonarAtualParaLab()">🧪 EDITAR / SIMULAR NO LAB</button>
                   </div>
 
                   <div class="bom-table-wrap">
@@ -333,9 +326,7 @@
             </div>
           </section>
 
-          <!-- ===============================================================
-               ABA 2 — VISÃO MACRO (ESTRELAS, VÁLVULA DE ESCAPE, FOCO & ALERTA)
-               =============================================================== -->
+          <!-- ABA 2 — VISÃO MACRO -->
           <section id="tab-macro" class="e-panel">
             <div class="summary-4" id="macro-kpis" style="margin-bottom:12px;"></div>
             <div class="grid-2">
@@ -358,9 +349,7 @@
             </div>
           </section>
 
-          <!-- ===============================================================
-               ABA 3 — COMPARADOR LADO A LADO (ITEM A × ITEM B)
-               =============================================================== -->
+          <!-- ABA 3 — COMPARADOR A × B -->
           <section id="tab-comparar" class="e-panel">
             <div class="card">
               <div class="card-head"><h3>⚖️ COMPARADOR ESTRATÉGICO LADO A LADO</h3><span class="badge-pill">OFICIAL OU LAB</span></div>
@@ -373,9 +362,7 @@
             </div>
           </section>
 
-          <!-- ===============================================================
-               ABA 4 — LABORATÓRIO DE NOVAS COMPOSIÇÕES & AJUSTE DE RECEITAS
-               =============================================================== -->
+          <!-- ABA 4 — LABORATÓRIO -->
           <section id="tab-lab" class="e-panel">
             <div class="card">
               <div class="card-head">
@@ -390,7 +377,7 @@
               </div>
 
               <div class="grid-3" style="align-items:end; background:#07070a; padding:10px; border-radius:10px; border:1px solid var(--border);">
-                <div class="field"><label for="lab-ins-sel">Insumo do seu BD_INSUMOS</label><select id="lab-ins-sel"></select></div>
+                <div class="field"><label for="lab-ins-sel">Insumo / Sub-Receita do BD</label><select id="lab-ins-sel"></select></div>
                 <div class="field"><label for="lab-ins-qtd">Quantidade Usada (g / ml / un)</label><input type="text" inputmode="decimal" id="lab-ins-qtd" class="input" placeholder="Ex: 130"></div>
                 <button type="button" class="btn-orange" onclick="addIngredienteLab()">➕ ADICIONAR INGREDIENTE</button>
               </div>
@@ -416,7 +403,7 @@
 
               <div class="grid-2">
                 <button type="button" class="btn-green" onclick="salvarReceitaLab()">💾 SALVAR COMPOSIÇÃO NO LABORATÓRIO</button>
-                <button type="button" class="btn-gold" onclick="sugerirPrecoIdealLab()">🎯 APLICAR PREÇO IDEAL (META CMV)</button>
+                <button type="button" class="btn-gold" onclick="sugerirPrecoIdealLab()">🎯 APLICAR PREÇO IDEAL (MARGEM ALVO)</button>
               </div>
             </div>
           </section>
@@ -424,12 +411,11 @@
       </div>
     </main>
   </div>
+
 <!-- =========================================================================
-     MÓDULO 03: SCRIPT ANALÍTICO (RAIO-X, PERDAS, MATRIZ MACRO, A×B & LAB)
+     MÓDULO 03: SCRIPT ANALÍTICO COMPLETO (DRE REAL, MARCO ZERO & LAB)
      ========================================================================= -->
 <script>
-<script>
-  /* [BLOCO 3.1] CONSTANTES & ESTADO GLOBAL */
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const LAB_STORAGE_KEY = "gardo_eng_lab_recipes_v1";
 
@@ -446,16 +432,28 @@
   const escJs = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;").replace(/\r?\n/g, " ");
   const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
-  function togglePassEye(inputId, btn) { const inp = document.getElementById(inputId); if (!inp) return; const isPass = inp.type === "password"; inp.type = isPass ? "text" : "password"; if (btn) btn.textContent = isPass ? "🙈" : "👁️"; }
-  function toast(msg, isErr) { const b = document.getElementById("live-bar"); b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3500 : 2400); }
+  function togglePassEye(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+    const isPass = inp.type === "password";
+    inp.type = isPass ? "text" : "password";
+    if (btn) btn.textContent = isPass ? "🙈" : "👁️";
+  }
 
-  /* Parâmetros alinhados à aba CONFIG_PERDAS / FIN_CONFIG da planilha original */
+  function toast(msg, isErr) {
+    const b = document.getElementById("live-bar");
+    if (!b) return;
+    b.textContent = (isErr ? "❌ " : "✅ ") + msg;
+    b.className = "live-bar show " + (isErr ? "err" : "ok");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3500 : 2400);
+  }
+
   function getGlobalParams() {
     const rateioFixo = Number(PARAMS.rateioFixoPct || 0.141) * 100;
     const imposto = Number(PARAMS.impostoPct || 0.04) * 100;
     const taxaIfood = Number(PARAMS.taxaIfoodPct || 0.23) * 100;
     return {
-      /* Perda normal já vem embutida no custoReal de cada categoria no BD_INSUMOS; o campo serve como simulação extra */
       perdaExtra: Math.max(0, parseDec(document.getElementById("cfg-perda-acid")?.value || 0)),
       taxaPag: Math.max(0, parseDec(document.getElementById("cfg-taxa-pag")?.value || 3.5)),
       cmvMeta: Math.max(10, parseDec(document.getElementById("cfg-cmv-meta")?.value || 32)),
@@ -463,48 +461,76 @@
     };
   }
 
-  /* [BLOCO 3.2] LOGIN & CARREGAMENTO DA PLANILHA */
   async function apiPost(payload) {
-    const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ pin: ADMIN_PIN }, payload)) });
+    const res = await fetch(API_URL, {
+      method: "POST", redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(Object.assign({ pin: ADMIN_PIN }, payload))
+    });
     return res.json();
   }
 
+  async function carregarDadosEngenharia(showToast) {
+    const [pubRes, teleRes] = await Promise.all([
+      fetch(API_URL + "?nocache=1&t=" + Date.now(), { redirect: "follow", cache: "no-store" }).then(r => r.json()).catch(() => null),
+      apiPost({ action: "getTelemetria" })
+    ]);
+    if (!teleRes || !teleRes.ok) return teleRes;
+    INSUMOS = teleRes.insumos || [];
+    TODOS_ING = teleRes.todosIngredientes || INSUMOS;
+    PRECIF = teleRes.precificacao || [];
+    PEDIDOS = teleRes.pedidos || [];
+    PARAMS = teleRes.params || {};
+    MENU_ITEMS = (pubRes && pubRes.menu) ? pubRes.menu : [];
+    FICHAS_MAP = teleRes.fichas || {};
+    loadLabFromStorage();
+    buildAllRecipes();
+    populateLabInsumosSelect();
+    recalcAllViews();
+    if (showToast) toast("DADOS ATUALIZADOS DA PLANILHA!");
+    return teleRes;
+  }
+
   async function doLogin() {
-    const pin = document.getElementById("pin-input").value.trim();
+    const pin = (document.getElementById("pin-input")?.value || "").trim();
     if (!pin) { toast("DIGITE A SENHA DE ADMINISTRADOR", true); return; }
     const btn = document.getElementById("btn-login");
-    btn.disabled = true; btn.textContent = "⏳ CARREGANDO DADOS...";
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ CARREGANDO DADOS..."; }
     ADMIN_PIN = pin;
     try {
-      const [pubRes, teleRes] = await Promise.all([
-        fetch(API_URL + "?nocache=1&t=" + Date.now(), { redirect: "follow", cache: "no-store" }).then(r => r.json()).catch(() => null),
-        apiPost({ action: "getTelemetria" })
-      ]);
-      if (!teleRes || !teleRes.ok) { ADMIN_PIN = ""; btn.disabled = false; btn.textContent = "🔓 ACESSAR ENGENHARIA"; toast(teleRes?.error || "SENHA INCORRETA", true); return; }
-      INSUMOS = teleRes.insumos || [];
-      TODOS_ING = teleRes.todosIngredientes || INSUMOS;
-      PRECIF = teleRes.precificacao || [];
-      PEDIDOS = teleRes.pedidos || [];
-      PARAMS = teleRes.params || {};
-      MENU_ITEMS = (pubRes && pubRes.menu) ? pubRes.menu : [];
-      FICHAS_MAP = teleRes.fichas || {};
-
-      /* Zera perda extra inicial pois a perda por categoria + 2% de segurança já vem no custoReal do BD_INSUMOS */
-      const pNormEl = document.getElementById("cfg-perda-norm"), pAcidEl = document.getElementById("cfg-perda-acid");
-      if (pNormEl) { pNormEl.value = "0"; pNormEl.previousElementSibling.textContent = "🔥 Perda Categoria (Já no BD)"; pNormEl.disabled = true; }
-      if (pAcidEl) { pAcidEl.value = "0"; pAcidEl.previousElementSibling.textContent = "⚠️ Simular Perda Extra (%)"; }
-
-      loadLabFromStorage();
-      buildAllRecipes();
-      populateLabInsumosSelect();
+      const teleRes = await carregarDadosEngenharia(false);
+      if (!teleRes || !teleRes.ok) {
+        ADMIN_PIN = "";
+        if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR ENGENHARIA"; }
+        toast(teleRes?.error || "SENHA INCORRETA", true);
+        return;
+      }
       document.getElementById("login-screen").style.display = "none";
       document.getElementById("eng-app").style.display = "block";
-      recalcAllViews();
       toast("ENGENHARIA GARDO CARREGADA, SENHOR ALAN!");
     } catch (e) {
-      btn.disabled = false; btn.textContent = "🔓 ACESSAR ENGENHARIA";
+      ADMIN_PIN = "";
+      if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR ENGENHARIA"; }
       toast("ERRO DE CONEXÃO COM A PLANILHA", true);
     }
+  }
+
+  async function dispararMarcoZero() {
+    if (!confirm("Aplicar Marco Zero oficial nos 37 insumos e nos 5 rendimentos de sub-receitas agora?")) return;
+    const btn = document.getElementById("btn-marco-zero");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ APLICANDO MARCO ZERO..."; }
+    try {
+      const r = await apiPost({ action: "aplicarMarcoZero" });
+      if (!r || !r.ok) {
+        toast("ERRO AO APLICAR MARCO ZERO: " + (r?.error || "FALHA"), true);
+      } else {
+        await carregarDadosEngenharia(false);
+        toast(`MARCO ZERO APLICADO (${r.atualizados} INSUMOS ATUALIZADOS)!`);
+      }
+    } catch (e) {
+      toast("ERRO DE CONEXÃO", true);
+    }
+    if (btn) { btn.disabled = false; btn.textContent = "🔄 APLICAR MARCO ZERO (PREÇOS BASE & SUB-RECEITAS)"; }
   }
 
   function openEngTab(id, btn) {
@@ -517,25 +543,13 @@
     if (id === "lab") renderLabCalc();
   }
 
-  /* [BLOCO 3.3] MOTOR DE COMPOSIÇÃO (USA custoReal REAL DO BD_INSUMOS + SUB-RECEITAS) */
   function loadLabFromStorage() { try { const raw = localStorage.getItem(LAB_STORAGE_KEY); LAB_RECIPES = raw ? JSON.parse(raw) : []; } catch (e) { LAB_RECIPES = []; } }
   function saveLabToStorage() { try { localStorage.setItem(LAB_STORAGE_KEY, JSON.stringify(LAB_RECIPES)); } catch (e) {} }
-
-  function findInsumoMaster(nome) {
-    const n = norm(nome);
-    return TODOS_ING.find(x => norm(x.nome) === n) || INSUMOS.find(x => norm(x.nome) === n) || null;
-  }
-
-  function classifyRecipeType(name) {
-    const n = norm(name);
-    if (n.includes("sub-receita") || n.includes("molho") || n.includes("geleia") || n.includes("cream") || n.includes("blend") || n.includes("cebola caramelizada")) return "SUB";
-    if (n.includes("batata") || n.includes("frita") || n.includes("porcao")) return "ACOMP";
-    return "BURGER";
-  }
+  function findInsumoMaster(nome) { const n = norm(nome); return TODOS_ING.find(x => norm(x.nome) === n) || INSUMOS.find(x => norm(x.nome) === n) || null; }
+  function classifyRecipeType(name) { const n = norm(name); if (n.includes("sub-receita") || n.includes("molho") || n.includes("geleia") || n.includes("cream") || n.includes("blend") || n.includes("cebola caramelizada")) return "SUB"; if (n.includes("batata") || n.includes("frita") || n.includes("porcao")) return "ACOMP"; return "BURGER"; }
 
   function countSalesInOrders(name) {
-    const target = norm(name);
-    let qty = 0;
+    const target = norm(name); let qty = 0;
     PEDIDOS.forEach(p => {
       if (String(p.status || "").toUpperCase() === "CANCELADO") return;
       const r = norm(p.resumo || "");
@@ -563,7 +577,6 @@
       list.push({ id: "of-" + idx, nome, tipo: classifyRecipeType(nome), source: "OFICIAL", precoVenda: venda, vendas: countSalesInOrders(nome), ingredientes });
     });
 
-    /* Inclui todas as Sub-Receitas da aba SUB_RECEITAS para Raio-X destrinchado */
     Object.keys(FICHAS_MAP).forEach((k, idx) => {
       if (list.some(r => norm(r.nome) === norm(k))) return;
       const ings = (FICHAS_MAP[k] || []).map(ing => {
@@ -579,11 +592,9 @@
     if (!selectedRecipeId && ALL_RECIPES.length) selectedRecipeId = ALL_RECIPES[0].id;
   }
 
-  /* Cálculo DRE Unitário idêntico à planilha original */
   function calcRecipeMetrics(rec) {
     const p = getGlobalParams();
-    let custoBase = 0;
-    const anomalias = [];
+    let custoBase = 0; const anomalias = [];
     (rec.ingredientes || []).forEach(ing => {
       const cLinha = Number(ing.qtd || 0) * Number(ing.custoUnit || 0);
       custoBase += cLinha;
@@ -603,7 +614,6 @@
     return { custoBase, custoExtra, cmvReal, venda, impTaxVal, rateioFixoVal, cmvPct, lucroLiq, margemLiq, precoSugerido, precoIfood, cmvMeta: p.cmvMeta, anomalias };
   }
 
-  /* [BLOCO 3.4] RENDERIZAÇÃO DO RAIO-X, MACRO, COMPARADOR & LABORATÓRIO */
   function recalcAllViews() { renderItemList(); renderSelectedDetail(); renderMacro(); populateComparadorSelects(); renderComparador(); renderLabCalc(); }
 
   function renderItemList() {
@@ -637,7 +647,7 @@
       const cRec = Number(ing.qtd || 0) * Number(ing.custoUnit || 0), pct = m.custoBase > 0 ? (cRec / m.custoBase) * 100 : 0;
       const isAnom = !ing.isFallback && rec.tipo === "BURGER" && cRec > 12;
       return `<tr style="${isAnom ? 'background:rgba(239,68,68,0.16);' : ''}">
-        <td><strong>${esc(ing.nome)}</strong>${isAnom ? ' <span style="color:#f87171; font-size:10.5px;">⚠️ CORRIGIR RENDIMENTO NO SHEETS</span>' : ''}<div class="share-bar"><div class="share-fill" style="width:${Math.min(100, pct).toFixed(0)}%;"></div></div></td>
+        <td><strong>${esc(ing.nome)}</strong>${isAnom ? ' <span style="color:#f87171; font-size:10.5px;">⚠️ CLIQUE EM MARCO ZERO</span>' : ''}<div class="share-bar"><div class="share-fill" style="width:${Math.min(100, pct).toFixed(0)}%;"></div></div></td>
         <td class="r">${ing.qtd} ${esc(ing.unid || "")}</td>
         <td class="r">${ing.custoUnit < 0.1 ? fmt4(ing.custoUnit) : fmt(ing.custoUnit)}</td>
         <td class="r" style="color:${isAnom ? '#f87171' : 'var(--gold)'};">${fmt(cRec)}</td>
@@ -655,7 +665,7 @@
 
     const vBox = document.getElementById("rx-verdict"), topIng = sortedIngs[0], econ10 = topIng ? (topIng.qtd * topIng.custoUnit * 0.10) : 0;
     if (rec.tipo === "SUB") { vBox.className = "verdict-box ok"; vBox.textContent = `🥣 SUB-RECEITA PRONTA: Negociando 10% no insumo líder (${topIng?.nome || '—'}), você reduz ${fmt(econ10)} por lote produzido.`; }
-    else if (m.anomalias.length) { vBox.className = "verdict-box bad"; vBox.textContent = `🚨 ANOMALIA NA PLANILHA SHEETS: ${m.anomalias.join(", ")} está com custo unitário fora do padrão. Corrija o rendimento dessa sub-receita na aba SUB_RECEITAS do Google Sheets (ex: Molho Supremo = 820g).`; }
+    else if (m.anomalias.length) { vBox.className = "verdict-box bad"; vBox.textContent = `🚨 ANOMALIA DETECTADA: ${m.anomalias.join(", ")}. Clique no botão dourado "🔄 APLICAR MARCO ZERO" no topo para corrigir automaticamente os rendimentos e preços.`; }
     else if (m.cmvPct <= m.cmvMeta) { vBox.className = "verdict-box ok"; vBox.textContent = `✅ ESTRELA DE MARGEM (CMV ${m.cmvPct.toFixed(1)}%): Lucro líquido real de ${fmt(m.lucroLiq)}/un já descontando 4% imposto, ${p.taxaPag}% taxa e ${p.rateioFixo.toFixed(1)}% de custos fixos. Negociando 10% em ${topIng?.nome || '—'} ganha +${fmt(econ10)}/un.`; }
     else if (m.cmvPct <= 40.5) { vBox.className = "verdict-box warn"; vBox.textContent = `⚙️ VÁLVULA DE ESCAPE / TRAÇÃO (CMV ${m.cmvPct.toFixed(1)}%): Ainda gera ${fmt(m.lucroLiq)} livres (${m.margemLiq.toFixed(1)}%). Combine com upsell de Bacon/Molho/Batata para puxar o CMV médio do pedido para baixo.`; }
     else { vBox.className = "verdict-box bad"; vBox.textContent = `🚨 ALERTA DE CMV (${m.cmvPct.toFixed(1)}%): Insumo líder é "${topIng?.nome || '—'}". Avalie ajustar a gramatura ou reajustar o preço para proteger a margem líquida.`; }
@@ -684,390 +694,6 @@
   function renderLabCalc() { const mockRec = { nome: document.getElementById("lab-nome")?.value || "RASCUNHO", tipo: document.getElementById("lab-tipo")?.value || "BURGER", precoVenda: parseDec(document.getElementById("lab-preco")?.value), ingredientes: labDraftItems }; const m = calcRecipeMetrics(mockRec); document.getElementById("lab-bom-body").innerHTML = labDraftItems.length ? labDraftItems.map((ing, idx) => { const cRec = ing.qtd * ing.custoUnit, pct = m.custoBase > 0 ? (cRec / m.custoBase) * 100 : 0; return `<tr><td><strong>${esc(ing.nome)}</strong></td><td class="r">${ing.qtd} ${esc(ing.unid)}</td><td class="r">${ing.custoUnit < 0.1 ? fmt4(ing.custoUnit) : fmt(ing.custoUnit)}</td><td class="r" style="color:var(--gold);">${fmt(cRec)}</td><td class="r">${pct.toFixed(1)}%</td><td class="r"><button type="button" class="btn-del" onclick="removerIngLab(${idx})">✕</button></td></tr>`; }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:14px;">Adicione ingredientes acima para simular o custo real.</td></tr>`; const cmvClass = m.cmvPct <= m.cmvMeta ? "green" : (m.cmvPct <= 40 ? "gold" : "red"); document.getElementById("lab-summary-4").innerHTML = `<div class="sum-box gold"><div class="sum-k">CMV Real</div><div class="sum-v">${fmt(m.cmvReal)}</div><div class="sum-s">c/ perdas BD</div></div><div class="sum-box ${cmvClass}"><div class="sum-k">CMV (%)</div><div class="sum-v">${m.cmvPct.toFixed(1)}%</div><div class="sum-s">Meta: ≤ ${m.cmvMeta}%</div></div><div class="sum-box blue"><div class="sum-k">Sugerido / iFood</div><div class="sum-v">${fmt(m.precoSugerido)}</div><div class="sum-s">iFood: ${fmt(m.precoIfood)}</div></div><div class="sum-box ${m.lucroLiq > 0 ? 'green' : 'red'}"><div class="sum-k">Lucro Líquido Real</div><div class="sum-v">${fmt(m.lucroLiq)}</div><div class="sum-s">Margem: ${m.margemLiq.toFixed(1)}%</div></div>`; const vBox = document.getElementById("lab-verdict"); if (!labDraftItems.length) { vBox.className = "verdict-box"; vBox.textContent = "Monte sua receita acima para receber o veredito de viabilidade."; } else if (m.lucroLiq > 0 && m.cmvPct <= m.cmvMeta) { vBox.className = "verdict-box ok"; vBox.textContent = `✅ VALE A PENA LANÇAR! CMV em ${m.cmvPct.toFixed(1)}% com lucro líquido real de ${fmt(m.lucroLiq)}/un (${m.margemLiq.toFixed(1)}%).`; } else { vBox.className = "verdict-box warn"; vBox.textContent = `⚠️ AJUSTAR ANTES DE LANÇAR: CMV em ${m.cmvPct.toFixed(1)}% (Lucro: ${fmt(m.lucroLiq)}). Preço sugerido p/ 20% margem líquida: ${fmt(m.precoSugerido)}.`; } }
   function sugerirPrecoIdealLab() { const m = calcRecipeMetrics({ tipo: document.getElementById("lab-tipo")?.value || "BURGER", precoVenda: 0, ingredientes: labDraftItems }); if (m.precoSugerido <= 0) { toast("ADICIONE INGREDIENTES PRIMEIRO", true); return; } document.getElementById("lab-preco").value = fmtNum(m.precoSugerido); renderLabCalc(); toast("PREÇO IDEAL APLICADO!"); }
   function salvarReceitaLab() { const nome = (document.getElementById("lab-nome")?.value || "").trim().toUpperCase(); if (!nome || !labDraftItems.length) { toast("INFORME NOME E PELO MENOS 1 INGREDIENTE", true); return; } const obj = { id: "lab-" + Date.now(), nome, tipo: document.getElementById("lab-tipo")?.value || "BURGER", precoVenda: parseDec(document.getElementById("lab-preco")?.value), ingredientes: labDraftItems.map(x => Object.assign({}, x)) }; LAB_RECIPES.push(obj); saveLabToStorage(); buildAllRecipes(); selectedRecipeId = obj.id; recalcAllViews(); toast(`COMPOSIÇÃO "${nome}" SALVA NO LABORATÓRIO!`); }
-</script>
-
-
-  /* [BLOCO 3.2] LOGIN & CARREGAMENTO DA PLANILHA */
-  async function apiPost(payload) {
-    const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ pin: ADMIN_PIN }, payload)) });
-    return res.json();
-  }
-
-  async function doLogin() {
-    const pin = document.getElementById("pin-input").value.trim();
-    if (!pin) { toast("DIGITE A SENHA DE ADMINISTRADOR", true); return; }
-    const btn = document.getElementById("btn-login");
-    btn.disabled = true; btn.textContent = "⏳ CARREGANDO DADOS...";
-    ADMIN_PIN = pin;
-    try {
-      const [pubRes, teleRes] = await Promise.all([
-        fetch(API_URL + "?nocache=1&t=" + Date.now(), { redirect: "follow", cache: "no-store" }).then(r => r.json()).catch(() => null),
-        apiPost({ action: "getTelemetria" })
-      ]);
-      if (!teleRes || !teleRes.ok) { ADMIN_PIN = ""; btn.disabled = false; btn.textContent = "🔓 ACESSAR ENGENHARIA"; toast(teleRes?.error || "SENHA INCORRETA", true); return; }
-      INSUMOS = teleRes.insumos || [];
-      PRECIF = teleRes.precificacao || [];
-      PEDIDOS = teleRes.pedidos || [];
-      MENU_ITEMS = (pubRes && pubRes.menu) ? pubRes.menu : [];
-      FICHAS_MAP = teleRes.fichas || {};
-      loadLabFromStorage();
-      buildAllRecipes();
-      populateLabInsumosSelect();
-      document.getElementById("login-screen").style.display = "none";
-      document.getElementById("eng-app").style.display = "block";
-      recalcAllViews();
-      toast("ENGENHARIA GARDO CARREGADA, SENHOR ALAN!");
-    } catch (e) {
-      btn.disabled = false; btn.textContent = "🔓 ACESSAR ENGENHARIA";
-      toast("ERRO DE CONEXÃO COM A PLANILHA", true);
-    }
-  }
-
-  function openEngTab(id, btn) {
-    document.querySelectorAll(".e-panel").forEach(p => p.classList.remove("active"));
-    document.querySelectorAll(".e-tab").forEach(b => b.classList.remove("active"));
-    document.getElementById("tab-" + id)?.classList.add("active");
-    if (btn) btn.classList.add("active");
-    if (id === "macro") renderMacro();
-    if (id === "comparar") renderComparador();
-    if (id === "lab") renderLabCalc();
-  }
-
-  /* [BLOCO 3.3] MOTOR DE COMPOSIÇÃO, SUB-RECEITAS & PERDAS */
-  function loadLabFromStorage() {
-    try { const raw = localStorage.getItem(LAB_STORAGE_KEY); LAB_RECIPES = raw ? JSON.parse(raw) : []; } catch (e) { LAB_RECIPES = []; }
-  }
-  function saveLabToStorage() {
-    try { localStorage.setItem(LAB_STORAGE_KEY, JSON.stringify(LAB_RECIPES)); } catch (e) {}
-  }
-
-  function unitCostOfInsumo(ins) {
-    if (!ins) return 0;
-    const emb = Number(ins.qtdEmb || 1), pr = Number(ins.precoPago || 0);
-    return emb > 0 ? pr / emb : 0;
-  }
-
-  function classifyRecipeType(name) {
-    const n = norm(name);
-    if (n.includes("molho") || n.includes("geleia") || n.includes("maionese") || n.includes("blend")) return "SUB";
-    if (n.includes("batata") || n.includes("frita") || n.includes("anéis") || n.includes("nugget") || n.includes("porcao")) return "ACOMP";
-    return "BURGER";
-  }
-
-  function countSalesInOrders(name) {
-    const target = norm(name);
-    let qty = 0;
-    PEDIDOS.forEach(p => {
-      if (String(p.status || "").toUpperCase() === "CANCELADO") return;
-      const r = norm(p.resumo || "");
-      if (r.includes(target)) {
-        const m = r.match(new RegExp("(\\d+)x\\s+" + target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-        qty += m ? Number(m[1]) : 1;
-      }
-    });
-    return qty;
-  }
-
-  function buildAllRecipes() {
-    const list = [];
-    /* 1. Itens vindos da Precificação / Fichas Técnicas da Planilha */
-    PRECIF.forEach((p, idx) => {
-      const nome = String(p.produto || "").trim();
-      if (!nome) return;
-      const menuMatch = MENU_ITEMS.find(m => norm(m.name) === norm(nome));
-      const venda = Number(p.precoGrid || menuMatch?.price || 0);
-      const tipo = classifyRecipeType(nome);
-      const rawIngs = FICHAS_MAP[nome] || p.ingredientes || [];
-      let ingredientes = [];
-      if (Array.isArray(rawIngs) && rawIngs.length) {
-        ingredientes = rawIngs.map(ing => {
-          const ins = INSUMOS.find(x => norm(x.nome) === norm(ing.nome));
-          const cUnit = ins ? unitCostOfInsumo(ins) : Number(ing.custoUnit || 0);
-          return { nome: ing.nome, unid: ins?.unid || ing.unid || "g", qtd: Number(ing.qtd || 0), custoUnit: cUnit };
-        });
-      } else {
-        /* Fallback inteligente caso FICHAS_TEC ainda não venha expandida no JSON */
-        ingredientes = [{ nome: "Composição Consolidada (FICHAS_TEC)", unid: "un", qtd: 1, custoUnit: Number(p.cmvUnit || 0) }];
-      }
-      list.push({ id: "of-" + idx, nome, tipo, source: "OFICIAL", precoVenda: venda, vendas: countSalesInOrders(nome), ingredientes });
-    });
-
-    /* 2. Sub-receitas (Molho Supremo, Geleia de Bacon, etc.) que estejam em BD_INSUMOS */
-    INSUMOS.filter(i => { const n = norm(i.nome); return n.includes("molho supremo") || n.includes("molho defumado") || n.includes("geleia de bacon"); }).forEach((sub, idx) => {
-      if (list.some(r => norm(r.nome) === norm(sub.nome))) return;
-      list.push({
-        id: "sub-" + idx, nome: sub.nome, tipo: "SUB", source: "OFICIAL",
-        precoVenda: Number(sub.precoPago || 0), vendas: 0,
-        ingredientes: [{ nome: `${sub.nome} (Base ${sub.qtdEmb}${sub.unid})`, unid: sub.unid || "g", qtd: Number(sub.qtdEmb || 1), custoUnit: unitCostOfInsumo(sub) }]
-      });
-    });
-
-    /* 3. Composições salvas no Laboratório */
-    LAB_RECIPES.forEach(lr => {
-      list.push(Object.assign({}, lr, { source: "LAB", vendas: 0 }));
-    });
-
-    ALL_RECIPES = list;
-    if (!selectedRecipeId && ALL_RECIPES.length) selectedRecipeId = ALL_RECIPES[0].id;
-  }
-
-  function calcRecipeMetrics(rec) {
-    const p = getGlobalParams();
-    const fatorPerda = 1 + ((p.perdaNorm + p.perdaAcid) / 100);
-    const custoBase = (rec.ingredientes || []).reduce((acc, ing) => acc + (Number(ing.qtd || 0) * Number(ing.custoUnit || 0)), 0);
-    const custoPerdaNorm = custoBase * (p.perdaNorm / 100);
-    const custoPerdaAcid = custoBase * (p.perdaAcid / 100);
-    const custoReal = custoBase * fatorPerda;
-    const venda = Number(rec.precoVenda || 0);
-    const taxaVal = venda * (p.taxaPag / 100);
-    const cmvPct = venda > 0 ? (custoReal / venda) * 100 : 0;
-    const lucroLiq = venda - custoReal - taxaVal;
-    const margemLiq = venda > 0 ? (lucroLiq / venda) * 100 : 0;
-    const precoSugerido = p.cmvMeta > 0 ? (custoReal / (p.cmvMeta / 100)) : 0;
-    return { custoBase, custoPerdaNorm, custoPerdaAcid, custoReal, venda, taxaVal, cmvPct, lucroLiq, margemLiq, precoSugerido, cmvMeta: p.cmvMeta };
-  }
-
-  /* [BLOCO 3.4] RENDERIZAÇÃO DO RAIO-X (ESQUERDA × DIREITA) */
-  function recalcAllViews() {
-    renderItemList();
-    renderSelectedDetail();
-    renderMacro();
-    populateComparadorSelects();
-    renderComparador();
-    renderLabCalc();
-  }
-
-  function renderItemList() {
-    const q = norm(document.getElementById("rx-search")?.value || "");
-    const cat = document.getElementById("rx-cat-filter")?.value || "TODOS";
-    const filtered = ALL_RECIPES.filter(r => {
-      if (cat === "LAB" && r.source !== "LAB") return false;
-      if (cat !== "TODOS" && cat !== "LAB" && r.tipo !== cat) return false;
-      if (q && !norm(r.nome).includes(q)) return false;
-      return true;
-    });
-    document.getElementById("lbl-qtd-itens").textContent = `${filtered.length} ITENS`;
-    const box = document.getElementById("rx-item-list");
-    if (!filtered.length) { box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:14px; font-size:12.5px;">Nenhum item encontrado.</div>`; return; }
-
-    box.innerHTML = filtered.map(r => {
-      const m = calcRecipeMetrics(r);
-      const cmvCor = m.cmvPct <= m.cmvMeta ? "#4ade80" : (m.cmvPct <= m.cmvMeta + 6 ? "#fbbf24" : "#f87171");
-      return `<button type="button" class="item-pick-btn ${r.id === selectedRecipeId ? 'active' : ''}" onclick="selectRecipe('${escJs(r.id)}')">
-        <div class="item-pick-top">
-          <span class="item-pick-name">${r.source === 'LAB' ? '🧪 ' : ''}${esc(r.nome)}</span>
-          <span style="font-size:11.5px; font-weight:900; color:${cmvCor};">CMV ${m.cmvPct.toFixed(1)}%</span>
-        </div>
-        <div class="item-pick-meta">
-          <span>Custo: ${fmt(m.custoReal)}</span>
-          <span>Venda: ${fmt(m.venda)}</span>
-          <span style="color:#4ade80;">Lucro: ${fmt(m.lucroLiq)}</span>
-        </div>
-      </button>`;
-    }).join("");
-  }
-
-  function selectRecipe(id) { selectedRecipeId = id; renderItemList(); renderSelectedDetail(); }
-
-  function renderSelectedDetail() {
-    const rec = ALL_RECIPES.find(r => r.id === selectedRecipeId) || ALL_RECIPES[0];
-    if (!rec) return;
-    selectedRecipeId = rec.id;
-    const m = calcRecipeMetrics(rec);
-    document.getElementById("rx-title").textContent = `${rec.source === 'LAB' ? '🧪 [LAB] ' : '🍔 '}${rec.nome}`;
-    document.getElementById("rx-sub").textContent = `Custo Base: ${fmt(m.custoBase)} + Perda Normal (${fmt(m.custoPerdaNorm)}) + Perda Acidental (${fmt(m.custoPerdaAcid)}) = Custo Real ${fmt(m.custoReal)}`;
-
-    const tbody = document.getElementById("rx-bom-body");
-    tbody.innerHTML = (rec.ingredientes || []).map(ing => {
-      const cRec = Number(ing.qtd || 0) * Number(ing.custoUnit || 0);
-      const pct = m.custoBase > 0 ? (cRec / m.custoBase) * 100 : 0;
-      return `<tr>
-        <td><strong>${esc(ing.nome)}</strong><div class="share-bar"><div class="share-fill" style="width:${Math.min(100, pct).toFixed(0)}%;"></div></div></td>
-        <td class="r">${ing.qtd} ${esc(ing.unid || "")}</td>
-        <td class="r">${fmt(ing.custoUnit)}</td>
-        <td class="r" style="color:var(--gold);">${fmt(cRec)}</td>
-        <td class="r">${pct.toFixed(1)}%</td>
-      </tr>`;
-    }).join("");
-
-    const cmvClass = m.cmvPct <= m.cmvMeta ? "green" : (m.cmvPct <= m.cmvMeta + 6 ? "gold" : "red");
-    document.getElementById("rx-summary-4").innerHTML = `
-      <div class="sum-box gold"><div class="sum-k">Custo Real (c/ Perdas)</div><div class="sum-v">${fmt(m.custoReal)}</div><div class="sum-s">Base: ${fmt(m.custoBase)}</div></div>
-      <div class="sum-box ${cmvClass}"><div class="sum-k">CMV Real (%)</div><div class="sum-v">${m.cmvPct.toFixed(1)}%</div><div class="sum-s">Meta: ≤ ${m.cmvMeta}%</div></div>
-      <div class="sum-box blue"><div class="sum-k">Valor de Venda</div><div class="sum-v">${fmt(m.venda)}</div><div class="sum-s">Ideal: ${fmt(m.precoSugerido)}</div></div>
-      <div class="sum-box ${m.lucroLiq > 0 ? 'green' : 'red'}"><div class="sum-k">Lucro Líquido Unit.</div><div class="sum-v">${fmt(m.lucroLiq)}</div><div class="sum-s">Margem: ${m.margemLiq.toFixed(1)}%</div></div>
-    `;
-
-    const vBox = document.getElementById("rx-verdict");
-    if (m.cmvPct <= m.cmvMeta) {
-      vBox.className = "verdict-box ok";
-      vBox.textContent = `✅ COMPOSIÇÃO SAUDÁVEL: CMV em ${m.cmvPct.toFixed(1)}% (abaixo da meta de ${m.cmvMeta}%). Cada unidade gera ${fmt(m.lucroLiq)} livres já descontando perdas normais, reserva de perda acidental e taxa de pagamento.`;
-    } else if (m.cmvPct <= m.cmvMeta + 6) {
-      vBox.className = "verdict-box warn";
-      vBox.textContent = `⚠️ ATENÇÃO / VÁLVULA DE ESCAPE: CMV em ${m.cmvPct.toFixed(1)}%. Excelente para atrair tráfego se acompanhado de upsell (Bacon/Molho/Batata) ou ajuste de preço para ${fmt(m.precoSugerido)}.`;
-    } else {
-      vBox.className = "verdict-box bad";
-      vBox.textContent = `🚨 ALERTA DE MARGEM: CMV em ${m.cmvPct.toFixed(1)}% (acima da meta de ${m.cmvMeta}%). Recomendado reduzir custo do ingrediente líder na tabela acima ou reajustar venda para ${fmt(m.precoSugerido)}.`;
-    }
-  }
-
-  /* [BLOCO 3.5] VISÃO MACRO (ESTRELAS, FOCO, VÁLVULA DE ESCAPE & ALERTA) */
-  function renderMacro() {
-    const oficiais = ALL_RECIPES.filter(r => r.source === "OFICIAL" && r.precoVenda > 0);
-    if (!oficiais.length) return;
-    const metrics = oficiais.map(r => Object.assign({ rec: r }, calcRecipeMetrics(r)));
-    const avgCmv = metrics.reduce((a, x) => a + x.cmvPct, 0) / metrics.length;
-    const avgLucro = metrics.reduce((a, x) => a + x.lucroLiq, 0) / metrics.length;
-    const avgVendas = metrics.reduce((a, x) => a + x.rec.vendas, 0) / metrics.length;
-    const best = metrics.slice().sort((a, b) => b.lucroLiq - a.lucroLiq)[0];
-
-    document.getElementById("macro-kpis").innerHTML = `
-      <div class="sum-box gold"><div class="sum-k">CMV Médio Real</div><div class="sum-v">${avgCmv.toFixed(1)}%</div><div class="sum-s">Com perdas aplicadas</div></div>
-      <div class="sum-box green"><div class="sum-k">Lucro Médio / Item</div><div class="sum-v">${fmt(avgLucro)}</div><div class="sum-s">Líquido na chapa</div></div>
-      <div class="sum-box blue"><div class="sum-k">Campeão de Lucro</div><div class="sum-v" style="font-size:15px;">${esc(best.rec.nome)}</div><div class="sum-s">${fmt(best.lucroLiq)} / un</div></div>
-      <div class="sum-box"><div class="sum-k">Itens Analisados</div><div class="sum-v">${oficiais.length}</div><div class="sum-s">+ ${LAB_RECIPES.length} no Lab</div></div>
-    `;
-
-    const estrelas = [], foco = [], valvula = [], alerta = [];
-    metrics.forEach(x => {
-      const altaMargem = x.cmvPct <= x.cmvMeta;
-      const altoGiro = x.rec.vendas >= Math.max(1, avgVendas);
-      if (altaMargem && altoGiro) estrelas.push(x);
-      else if (altaMargem && !altoGiro) foco.push(x);
-      else if (!altaMargem && altoGiro) valvula.push(x);
-      else alerta.push(x);
-    });
-
-    const renderGroup = (elId, arr, emptyTxt) => {
-      const el = document.getElementById(elId); if (!el) return;
-      el.innerHTML = arr.length ? arr.map(x => `<div style="display:flex; justify-content:space-between; align-items:center; background:#07070a; border:1px solid var(--border); border-radius:9px; padding:8px 10px; font-size:12.5px;"><div><strong>${esc(x.rec.nome)}</strong><div style="font-size:11px; color:var(--muted);">CMV ${x.cmvPct.toFixed(1)}% • Giro: ${x.rec.vendas} un</div></div><strong style="color:${x.cmvPct<=x.cmvMeta?'#4ade80':'#fbbf24'};">${fmt(x.lucroLiq)}</strong></div>`).join("") : `<div style="font-size:12px; color:var(--muted);">${emptyTxt}</div>`;
-    };
-    renderGroup("mat-estrelas", estrelas, "Nenhum item neste quadrante ainda.");
-    renderGroup("mat-foco", foco, "Todos os itens de alta margem já têm bom giro.");
-    renderGroup("mat-valvula", valvula, "Nenhum item em válvula de escape.");
-    renderGroup("mat-alerta", alerta, "Nenhum item crítico de CMV! Parabéns.");
-  }
-
-  /* [BLOCO 3.6] COMPARADOR LADO A LADO (A × B) */
-  function populateComparadorSelects() {
-    const sA = document.getElementById("cmp-a"), sB = document.getElementById("cmp-b");
-    if (!sA || !sB) return;
-    const prevA = sA.value, prevB = sB.value;
-    const opts = ALL_RECIPES.map(r => `<option value="${esc(r.id)}">${r.source === 'LAB' ? '🧪 ' : ''}${esc(r.nome)}</option>`).join("");
-    sA.innerHTML = opts; sB.innerHTML = opts;
-    if (prevA && ALL_RECIPES.some(r => r.id === prevA)) sA.value = prevA;
-    if (prevB && ALL_RECIPES.some(r => r.id === prevB)) sB.value = prevB;
-    else if (ALL_RECIPES.length > 1) sB.value = ALL_RECIPES[1].id;
-  }
-
-  function renderComparador() {
-    const rA = ALL_RECIPES.find(r => r.id === document.getElementById("cmp-a")?.value);
-    const rB = ALL_RECIPES.find(r => r.id === document.getElementById("cmp-b")?.value);
-    if (!rA || !rB) return;
-    const mA = calcRecipeMetrics(rA), mB = calcRecipeMetrics(rB);
-    const cardHtml = (r, m, lbl) => `<div class="card" style="margin-bottom:0; background:#07070a;"><div class="card-head"><h3>${lbl}: ${esc(r.nome)}</h3><span class="badge-pill">${r.source}</span></div><div style="font-size:13px; display:flex; flex-direction:column; gap:5px;"><div>Custo Real (c/ perdas): <strong style="color:var(--gold);">${fmt(m.custoReal)}</strong></div><div>CMV Real: <strong>${m.cmvPct.toFixed(1)}%</strong></div><div>Preço Venda: <strong>${fmt(m.venda)}</strong></div><div>Lucro Líquido Unit.: <strong style="color:#4ade80; font-size:16px;">${fmt(m.lucroLiq)} (${m.margemLiq.toFixed(1)}%)</strong></div></div></div>`;
-    document.getElementById("cmp-cards-wrap").innerHTML = cardHtml(rA, mA, "A") + cardHtml(rB, mB, "B");
-    const diff = mA.lucroLiq - mB.lucroLiq;
-    const vBox = document.getElementById("cmp-verdict");
-    vBox.className = "verdict-box ok";
-    vBox.textContent = diff >= 0
-      ? `🏆 VENCEDOR EM RENTABILIDADE: ${rA.nome} entrega ${fmt(Math.abs(diff))} a mais de lucro líquido por unidade em relação a ${rB.nome}.`
-      : `🏆 VENCEDOR EM RENTABILIDADE: ${rB.nome} entrega ${fmt(Math.abs(diff))} a mais de lucro líquido por unidade em relação a ${rA.nome}.`;
-  }
-
-  /* [BLOCO 3.7] LABORATÓRIO DE NOVAS COMPOSIÇÕES */
-  function populateLabInsumosSelect() {
-    const sel = document.getElementById("lab-ins-sel"); if (!sel) return;
-    sel.innerHTML = INSUMOS.map((i, idx) => `<option value="${idx}">${esc(i.nome)} (${fmt(unitCostOfInsumo(i))}/${esc(i.unid)})</option>`).join("");
-  }
-
-  function clonarAtualParaLab() {
-    const rec = ALL_RECIPES.find(r => r.id === selectedRecipeId);
-    if (!rec) return;
-    document.getElementById("lab-nome").value = rec.nome + " (TESTE)";
-    document.getElementById("lab-tipo").value = rec.tipo || "BURGER";
-    document.getElementById("lab-preco").value = fmtNum(rec.precoVenda || 0);
-    labDraftItems = (rec.ingredientes || []).map(x => Object.assign({}, x));
-    openEngTab("lab", document.querySelectorAll(".e-tab")[3]);
-    renderLabCalc();
-    toast("COMPOSIÇÃO CLONADA PARA O LABORATÓRIO!");
-  }
-
-  function limparLab() {
-    document.getElementById("lab-nome").value = "";
-    document.getElementById("lab-preco").value = "34,90";
-    labDraftItems = [];
-    renderLabCalc();
-  }
-
-  function addIngredienteLab() {
-    const idx = Number(document.getElementById("lab-ins-sel")?.value ?? -1);
-    const ins = INSUMOS[idx];
-    const qtd = parseDec(document.getElementById("lab-ins-qtd")?.value);
-    if (!ins || qtd <= 0) { toast("SELECIONE UM INSUMO E INFORME A QUANTIDADE", true); return; }
-    labDraftItems.push({ nome: ins.nome, unid: ins.unid || "g", qtd, custoUnit: unitCostOfInsumo(ins) });
-    document.getElementById("lab-ins-qtd").value = "";
-    renderLabCalc();
-  }
-
-  function removerIngLab(idx) { labDraftItems.splice(idx, 1); renderLabCalc(); }
-
-  function renderLabCalc() {
-    const mockRec = { nome: document.getElementById("lab-nome")?.value || "RASCUNHO", precoVenda: parseDec(document.getElementById("lab-preco")?.value), ingredientes: labDraftItems };
-    const m = calcRecipeMetrics(mockRec);
-    const tbody = document.getElementById("lab-bom-body");
-    tbody.innerHTML = labDraftItems.length ? labDraftItems.map((ing, idx) => {
-      const cRec = ing.qtd * ing.custoUnit, pct = m.custoBase > 0 ? (cRec / m.custoBase) * 100 : 0;
-      return `<tr><td><strong>${esc(ing.nome)}</strong></td><td class="r">${ing.qtd} ${esc(ing.unid)}</td><td class="r">${fmt(ing.custoUnit)}</td><td class="r" style="color:var(--gold);">${fmt(cRec)}</td><td class="r">${pct.toFixed(1)}%</td><td class="r"><button type="button" class="btn-del" onclick="removerIngLab(${idx})">✕</button></td></tr>`;
-    }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:14px;">Adicione ingredientes acima para simular o custo real.</td></tr>`;
-
-    const cmvClass = m.cmvPct <= m.cmvMeta ? "green" : (m.cmvPct <= m.cmvMeta + 6 ? "gold" : "red");
-    document.getElementById("lab-summary-4").innerHTML = `
-      <div class="sum-box gold"><div class="sum-k">Custo Real (c/ Perdas)</div><div class="sum-v">${fmt(m.custoReal)}</div><div class="sum-s">Base: ${fmt(m.custoBase)}</div></div>
-      <div class="sum-box ${cmvClass}"><div class="sum-k">CMV Simulado</div><div class="sum-v">${m.cmvPct.toFixed(1)}%</div><div class="sum-s">Meta: ≤ ${m.cmvMeta}%</div></div>
-      <div class="sum-box blue"><div class="sum-k">Preço Ideal (Meta)</div><div class="sum-v">${fmt(m.precoSugerido)}</div><div class="sum-s">Atual: ${fmt(m.venda)}</div></div>
-      <div class="sum-box ${m.lucroLiq > 0 ? 'green' : 'red'}"><div class="sum-k">Lucro Líquido</div><div class="sum-v">${fmt(m.lucroLiq)}</div><div class="sum-s">Margem: ${m.margemLiq.toFixed(1)}%</div></div>
-    `;
-    const vBox = document.getElementById("lab-verdict");
-    if (!labDraftItems.length) { vBox.className = "verdict-box"; vBox.textContent = "Monte sua receita acima para receber o veredito de viabilidade."; }
-    else if (m.cmvPct <= m.cmvMeta) { vBox.className = "verdict-box ok"; vBox.textContent = `✅ VALE A PENA LANÇAR! CMV em ${m.cmvPct.toFixed(1)}% com lucro líquido de ${fmt(m.lucroLiq)} por unidade.`; }
-    else { vBox.className = "verdict-box bad"; vBox.textContent = `⚠️ AJUSTAR ANTES DE LANÇAR: CMV em ${m.cmvPct.toFixed(1)}%. Para bater sua meta de ${m.cmvMeta}%, venda por ${fmt(m.precoSugerido)} ou reduza o peso dos insumos mais caros.`; }
-  }
-
-  function sugerirPrecoIdealLab() {
-    const m = calcRecipeMetrics({ precoVenda: 0, ingredientes: labDraftItems });
-    if (m.precoSugerido <= 0) { toast("ADICIONE INGREDIENTES PRIMEIRO", true); return; }
-    document.getElementById("lab-preco").value = fmtNum(m.precoSugerido);
-    renderLabCalc();
-    toast("PREÇO IDEAL APLICADO PARA BATER A META DE CMV!");
-  }
-
-  function salvarReceitaLab() {
-    const nome = (document.getElementById("lab-nome")?.value || "").trim().toUpperCase();
-    if (!nome || !labDraftItems.length) { toast("INFORME NOME E PELO MENOS 1 INGREDIENTE", true); return; }
-    const obj = { id: "lab-" + Date.now(), nome, tipo: document.getElementById("lab-tipo")?.value || "BURGER", precoVenda: parseDec(document.getElementById("lab-preco")?.value), ingredientes: labDraftItems.map(x => Object.assign({}, x)) };
-    LAB_RECIPES.push(obj);
-    saveLabToStorage();
-    buildAllRecipes();
-    selectedRecipeId = obj.id;
-    recalcAllViews();
-    toast(`COMPOSIÇÃO "${nome}" SALVA NO LABORATÓRIO E LIBERADA NO COMPARADOR!`);
-  }
-           async function dispararMarcoZero() {
-    if (!confirm("Aplicar Marco Zero oficial nos 37 insumos e nos 5 rendimentos de sub-receitas agora?")) return;
-    const btn = document.getElementById("btn-marco-zero");
-    if (btn) { btn.disabled = true; btn.textContent = "⏳ APLICANDO MARCO ZERO..."; }
-    try {
-      const r = await apiPost({ action: "aplicarMarcoZero" });
-      if (!r?.ok) { toast("ERRO AO APLICAR MARCO ZERO: " + (r?.error || "FALHA"), true); }
-      else {
-        toast(`MARCO ZERO APLICADO (${r.atualizados} INSUMOS)! RECARREGANDO...`);
-        await doLogin();
-      }
-    } catch (e) { toast("ERRO DE CONEXÃO", true); }
-    if (btn) { btn.disabled = false; btn.textContent = "🔄 APLICAR MARCO ZERO (PREÇOS BASE & SUB-RECEITAS)"; }
-  }
-
 </script>
 </body>
 </html>
