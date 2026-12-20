@@ -45,7 +45,6 @@
 
   <!-- [BLOCO 1.4] FOLHA DE ESTILOS (CSS — SIMETRIA ABSOLUTA DESKTOP & MOBILE) -->
   <style>
-    /* [SUB-BLOCO 1.4.1] VARIÁVEIS DE COR, TIPOGRAFIA & RESET GLOBAL */
     :root {
       --bg: #000000;
       --surface: #111114;
@@ -90,7 +89,6 @@
       outline: none !important; border-color: var(--orange) !important; box-shadow: 0 0 0 2px var(--orange-ring) !important;
     }
 
-    /* [SUB-BLOCO 1.4.2] TOAST GLOBAL & SHELL CONGELADO */
     .live-bar {
       position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 9999;
       width: min(94%, 640px); padding: 11px 15px; border-radius: 11px;
@@ -106,7 +104,6 @@
       display: flex; flex-direction: column; overflow: hidden; background: #000000;
     }
 
-    /* [MICRO-BLOCO 1.4.2.1] Barra superior simétrica do ecossistema (5 módulos) */
     .frozen-eco-top {
       flex-shrink: 0; width: 100%; background: #000000;
       border-bottom: 1.5px solid var(--border); padding: 7px 10px; z-index: 60;
@@ -131,7 +128,6 @@
     }
     .wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
 
-    /* [SUB-BLOCO 1.4.3] CABEÇALHO, SYNC PILL & MENU CONGELADO DE 5 CATEGORIAS */
     .des-header-area { padding: 12px 0 6px; text-align: center; }
     .hero-title { font-family: var(--font-title); font-size: clamp(18px, 4vw, 30px); letter-spacing: 1.5px; text-transform: uppercase; text-align: center; line-height: 1.15; font-weight: 900; }
     .hero-title span { color: var(--orange); }
@@ -167,7 +163,6 @@
     .d-panel.active { display: block; animation: desFadeIn 0.16s ease; }
     @keyframes desFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* [SUB-BLOCO 1.4.4] BARRA FIXA INFERIOR (SALVAR + DESFAZER 1X) */
     .floating-action-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 70;
       background: rgba(10, 10, 14, 0.97); backdrop-filter: blur(10px);
@@ -179,7 +174,6 @@
     }
     @media (max-width: 480px) { .floating-action-inner { grid-template-columns: 1fr 1.35fr; gap: 6px; } }
 
-    /* [SUB-BLOCO 1.4.5] LOGIN, CARDS, GRIDS & FORMULÁRIOS */
     .login-box { max-width: 440px; margin: 28px auto 20px; background: var(--surface); border: 2px solid var(--orange); border-radius: 15px; padding: 18px 15px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
     .login-box p { color: var(--muted); font-size: 13.5px; }
     .pass-wrap { position: relative; width: 100%; display: flex; align-items: center; }
@@ -216,52 +210,20 @@
     .btn-del-fast { background: #1f1215; color: #fca5a5; border: 1.5px solid var(--red); padding: 9px 11px; font-size: 12.2px; text-transform: uppercase; width: 100%; min-height: 40px; }
     .btn-del-fast:hover { background: var(--red); color: #ffffff; }
 
-    /* [SUB-BLOCO 1.4.6] SELETOR DE COR PRO (HEX + PICKER + 4 RECENTES EM FILA) */
-    .color-pro-wrap {
-      background: #07070a; border: 1.5px solid var(--border); border-radius: 11px;
-      padding: 8px; display: flex; flex-direction: column; gap: 7px; width: 100%;
-    }
-    .color-pro-top {
-      display: grid; grid-template-columns: 44px 1fr; gap: 7px; align-items: center;
-    }
-    .color-pro-picker {
-      width: 44px; height: 40px; padding: 2px; background: #050506;
-      border: 1.5px solid var(--border); border-radius: 8px; cursor: pointer;
-    }
-    .color-pro-hex {
-      font-family: 'Roboto Mono', monospace, sans-serif; text-transform: uppercase;
-      letter-spacing: 0.8px; text-align: center;
-    }
-    .color-recents-row {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
-    }
-    .color-swatch-btn {
-      height: 28px; min-height: 28px; border-radius: 7px; padding: 0;
-      border: 1.5px solid rgba(255,255,255,0.28); font-size: 9px; color: #fff;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.9);
-    }
+    .color-pro-wrap { background: #07070a; border: 1.5px solid var(--border); border-radius: 11px; padding: 8px; display: flex; flex-direction: column; gap: 7px; width: 100%; }
+    .color-pro-top { display: grid; grid-template-columns: 44px 1fr; gap: 7px; align-items: center; }
+    .color-pro-picker { width: 44px; height: 40px; padding: 2px; background: #050506; border: 1.5px solid var(--border); border-radius: 8px; cursor: pointer; }
+    .color-pro-hex { font-family: 'Roboto Mono', monospace, sans-serif; text-transform: uppercase; letter-spacing: 0.8px; text-align: center; }
+    .color-recents-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .color-swatch-btn { height: 28px; min-height: 28px; border-radius: 7px; padding: 0; border: 1.5px solid rgba(255,255,255,0.28); font-size: 9px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.9); }
     .color-swatch-btn:hover { border-color: #ffffff; transform: scale(1.04); }
 
-    /* [SUB-BLOCO 1.4.7] MATRIZ 9 POSIÇÕES (SUP/CEN/INF × ESQ/CEN/DIR) */
-    .pos9-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
-      background: #07070a; border: 1.5px solid var(--border); border-radius: 10px; padding: 6px;
-    }
-    .pos9-btn {
-      min-height: 32px; height: 32px; padding: 2px 4px; font-size: 10px; border-radius: 7px;
-      background: #111115; color: var(--muted); border: 1.5px solid var(--border); text-transform: uppercase;
-    }
+    .pos9-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; background: #07070a; border: 1.5px solid var(--border); border-radius: 10px; padding: 6px; }
+    .pos9-btn { min-height: 32px; height: 32px; padding: 2px 4px; font-size: 10px; border-radius: 7px; background: #111115; color: var(--muted); border: 1.5px solid var(--border); text-transform: uppercase; }
     .pos9-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); }
 
-    /* [SUB-BLOCO 1.4.8] ORDENAÇÃO 4-VIAS, EDITOR IMGBB DUAL, LISTAS & MODAIS */
-    .order-bar-4 {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; width: 100%;
-      padding: 6px 0; border-top: 1px solid #1e1e26; border-bottom: 1px solid #1e1e26;
-    }
-    .ord-btn {
-      background: #0c0c10; color: #e4e4e7; border: 1.5px solid #2e2e38;
-      padding: 6px 4px; font-size: 10.5px; min-height: 36px; border-radius: 8px; text-transform: uppercase;
-    }
+    .order-bar-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; width: 100%; padding: 6px 0; border-top: 1px solid #1e1e26; border-bottom: 1px solid #1e1e26; }
+    .ord-btn { background: #0c0c10; color: #e4e4e7; border: 1.5px solid #2e2e38; padding: 6px 4px; font-size: 10.5px; min-height: 36px; border-radius: 8px; text-transform: uppercase; }
     .ord-btn:hover:not(:disabled) { border-color: var(--orange); color: #fff; background: #190d08; }
 
     .img-box { background: #050506; border: 1.5px dashed #3f3f46; border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 9px; width: 100%; }
@@ -308,15 +270,14 @@
     .modal-x { position: absolute; top: 9px; right: 9px; z-index: 15; width: 34px; min-width: 34px; height: 34px; min-height: 34px; border-radius: 50%; padding: 0; background: rgba(12, 12, 14, 0.88); border: 1.5px solid var(--orange); color: #ffffff; font-size: 16px; }
   </style>
 </head>
+
 <!-- =========================================================================
-     MÓDULO 02: CORPO DO DESIGNER GARDO EDIT (5 MENUS, BARRA FIXA & MODAIS)
+     MÓDULO 02: CORPO DO DESIGNER GARDO EDIT (5 MENUS, CATEGORIAS & MODAIS)
      ========================================================================= -->
 <body>
-  <!-- [BLOCO 2.1] TOAST GLOBAL & SHELL PRINCIPAL -->
   <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
 
   <div id="des-shell">
-    <!-- [SUB-BLOCO 2.1.1] Barra superior simétrica do ecossistema (5 módulos) -->
     <header class="frozen-eco-top">
       <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
         <a class="eco-btn" href="./">← CARDÁPIO</a>
@@ -327,13 +288,11 @@
       </nav>
     </header>
 
-    <!-- [SUB-BLOCO 2.1.2] Área rolável do Estúdio -->
     <main class="des-scroll-body" id="des-scroll-body">
       <div class="wrap">
-        <!-- [MICRO-BLOCO 2.1.2.1] Login administrativo -->
         <div id="login-screen" class="login-box">
           <h1 class="hero-title" style="font-size:21px;">DESIGNER <span>GARDO EDIT</span></h1>
-          <p>Estúdio de controle total do <strong>Senhor Alan</strong> — manipule 100% dos textos, cores HEX, cards, selos, tags (9 posições), pop-ups, blocos CMS e página institucional.</p>
+          <p>Estúdio de controle total do <strong>Senhor Alan</strong> — manipule 100% dos textos, cores HEX, categorias (incluindo TODOS), cards, selos, tags (9 posições), pop-ups, blocos CMS e página institucional.</p>
           <div class="field" style="text-align:left;">
             <label for="pin-input">Senha de Administrador</label>
             <div class="pass-wrap">
@@ -344,7 +303,6 @@
           <button type="button" id="btn-login" class="btn-orange" onclick="doLogin()">🔓 ACESSAR DESIGNER GARDO</button>
         </div>
 
-        <!-- [MICRO-BLOCO 2.1.2.2] Conteúdo autenticado do Designer -->
         <div id="des-app" style="display:none;">
           <div class="des-header-area">
             <h1 class="hero-title">DESIGNER <span>GARDO EDIT</span></h1>
@@ -355,20 +313,17 @@
             </div>
           </div>
 
-          <!-- [SUB-BLOCO 2.1.3] Menu congelado de 5 categorias -->
           <div class="sticky-des-nav">
             <nav class="des-nav" aria-label="Menus do Designer">
               <button type="button" class="d-tab active" onclick="openDesTab('identidade', this)">🎨 1. Identidade & Cores</button>
-              <button type="button" class="d-tab" onclick="openDesTab('cardapio', this)">🍔 2. Cardápio & Cards</button>
+              <button type="button" class="d-tab" onclick="openDesTab('cardapio', this)">🍔 2. Cardápio & Categorias</button>
               <button type="button" class="d-tab" onclick="openDesTab('destaques', this)">⭐ 3. Destaques & Blocos</button>
               <button type="button" class="d-tab" onclick="openDesTab('popups', this)">🪟 4. Pop-ups & Upsells</button>
               <button type="button" class="d-tab" onclick="openDesTab('institucional', this)">🏁 5. Página GARDO</button>
             </nav>
           </div>
 
-          <!-- ===============================================================
-               [BLOCO 2.2] MENU 1 — IDENTIDADE, CORES GLOBAIS & TEXTOS DO SITE
-               =============================================================== -->
+          <!-- MENU 1 — IDENTIDADE, CORES GLOBAIS & TEXTOS DO SITE -->
           <section id="tab-identidade" class="d-panel active">
             <h2 class="sec-title-outer">TEXTOS DO TOPO, BADGES & RODAPÉ</h2>
             <div class="card">
@@ -409,12 +364,9 @@
             </div>
           </section>
 
-          <!-- ===============================================================
-               [BLOCO 2.3] MENU 2 — CARDÁPIO & CONTROLE INDIVIDUAL DE CARDS
-               =============================================================== -->
+          <!-- MENU 2 — CATEGORIAS, CARDÁPIO & CONTROLE INDIVIDUAL DE CARDS -->
           <section id="tab-cardapio" class="d-panel">
-               
-          <h2 class="sec-title-outer">📂 CATEGORIAS DO CARDÁPIO (ORDENAR / EDITAR / INCLUINDO "TODOS")</h2>
+            <h2 class="sec-title-outer">📂 CATEGORIAS DO CARDÁPIO (INCLUINDO "TODOS")</h2>
             <div class="card">
               <input type="hidden" id="cat-edit-idx">
               <div class="grid-3">
@@ -433,7 +385,7 @@
             <div class="card">
               <div class="grid-3">
                 <div class="field"><label for="n-name">Nome do Item *</label><input type="text" id="n-name" class="input upper-input" placeholder="Ex: X-MONZA"></div>
-                <div class="field"><label for="n-cat">Categoria</label><select id="n-cat"><option>Ofertas</option><option>Os Lendários</option><option selected>Pole Position</option><option>Pit Stop</option><option>Fritas & Adicionais</option><option>Bebidas</option></select></div>
+                <div class="field"><label for="n-cat">Categoria</label><select id="n-cat"></select></div>
                 <div class="field"><label for="n-price">Preço (R$) *</label><input type="text" inputmode="decimal" id="n-price" class="input" placeholder="29,90"></div>
               </div>
               <div class="grid-4">
@@ -468,9 +420,7 @@
             <div class="menu-admin-grid" id="admin-menu-list"></div>
           </section>
 
-          <!-- ===============================================================
-               [BLOCO 2.4] MENU 3 — DESTAQUES, ENQUETE & BLOCOS LIVRES (CMS)
-               =============================================================== -->
+          <!-- MENU 3 — DESTAQUES, ENQUETE & BLOCOS LIVRES (CMS) -->
           <section id="tab-destaques" class="d-panel">
             <h2 class="sec-title-outer">2 CARDS DE DESTAQUE (CONTROLE INDIVIDUAL)</h2>
             <div id="destaques-list"></div>
@@ -514,9 +464,7 @@
             </div>
           </section>
 
-          <!-- ===============================================================
-               [BLOCO 2.5] MENU 4 — POP-UPS, UPSELLS & FAIXAS PADDOCK
-               =============================================================== -->
+          <!-- MENU 4 — POP-UPS, UPSELLS & FAIXAS PADDOCK -->
           <section id="tab-popups" class="d-panel">
             <h2 class="sec-title-outer">UPSELLS DO CARRINHO (ATÉ 3)</h2>
             <div class="card">
@@ -574,9 +522,7 @@
             </div>
           </section>
 
-          <!-- ===============================================================
-               [BLOCO 2.6] MENU 5 — PÁGINA INSTITUCIONAL (GARDO)
-               =============================================================== -->
+          <!-- MENU 5 — PÁGINA INSTITUCIONAL (GARDO) -->
           <section id="tab-institucional" class="d-panel">
             <h2 class="sec-title-outer">TOPO, REDES & AVALIAÇÕES GOOGLE</h2>
             <div class="card">
@@ -612,7 +558,6 @@
       </div>
     </main>
 
-    <!-- [BLOCO 2.7] BARRA FIXA INFERIOR — DESFAZER 1X + SALVAR & PUBLICAR -->
     <div id="floating-action-bar" class="floating-action-bar" style="display:none;">
       <div class="floating-action-inner">
         <button type="button" id="btn-undo-1x" class="btn-sec" onclick="desfazerUltimaAlteracao()">↩️ DESFAZER (1X)</button>
@@ -621,17 +566,16 @@
     </div>
   </div>
 
-  <!-- [BLOCO 2.8] MODAL DE EDIÇÃO INDIVIDUAL DE CARD (SELO, TAG, CORES & 9 POSIÇÕES) -->
+  <!-- MODAL DE EDIÇÃO INDIVIDUAL DE CARD -->
   <div class="modal-bg" id="edit-item-modal" onclick="if(event.target===this) fecharModalItem()">
     <div class="modal-box">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalItem()">✕</button>
       <div class="card-head"><h3>✏️ EDITOR INDIVIDUAL DO CARD</h3><span class="badge-pill" id="ed-item-id-lbl">ID</span></div>
       <input type="hidden" id="ed-id">
-      <div class="grid-2"><div class="field"><label for="ed-name">Nome *</label><input type="text" id="ed-name" class="input upper-input"></div><div class="field"><label for="ed-cat">Categoria</label><select id="ed-cat"><option>Ofertas</option><option>Os Lendários</option><option>Pole Position</option><option>Pit Stop</option><option>Fritas & Adicionais</option><option>Bebidas</option></select></div></div>
+      <div class="grid-2"><div class="field"><label for="ed-name">Nome *</label><input type="text" id="ed-name" class="input upper-input"></div><div class="field"><label for="ed-cat">Categoria</label><select id="ed-cat"></select></div></div>
       <div class="grid-4"><div class="field"><label for="ed-price">Preço *</label><input type="text" inputmode="decimal" id="ed-price" class="input"></div><div class="field"><label for="ed-old">Preço Antigo</label><input type="text" inputmode="decimal" id="ed-old" class="input"></div><div class="field"><label for="ed-flag">Bandeira</label><select id="ed-flag"><option value="">Nenhuma</option><option value="crown">👑 Lendário</option><option value="check">🏁 Pista</option><option value="jp">🇯🇵 Japão</option><option value="it">🇮🇹 Itália</option><option value="us">🇺🇸 EUA</option><option value="br">🇧🇷 Brasil</option></select></div><div class="field"><label for="ed-feat">Borda Destaque</label><select id="ed-feat"><option value="false">Normal</option><option value="true">Destaque</option></select></div></div>
       <div class="field"><label for="ed-desc">Descrição</label><input type="text" id="ed-desc" class="input upper-input"></div>
 
-      <!-- [SUB-BLOCO 2.8.1] Controle individual de Tag (Texto, Cor HEX + 9 Posições) -->
       <div class="card" style="margin-bottom:0; background:#09090d;">
         <div class="card-head"><h3>🏷️ TAG INDIVIDUAL DESTE CARD</h3></div>
         <div class="grid-2">
@@ -644,7 +588,6 @@
         </div>
       </div>
 
-      <!-- [SUB-BLOCO 2.8.2] Controle individual de Selo Ilustrativo (Desktop/Mobile + 9 Posições) -->
       <div class="card" style="margin-bottom:0; background:#09090d;">
         <div class="card-head"><h3>🖼️ SELO ILUSTRATIVO DESTE CARD</h3></div>
         <div class="grid-3">
@@ -655,7 +598,6 @@
         <div class="field"><label>Posição do Selo (9 Posições)</label><div id="pos9-ed-seal"></div></div>
       </div>
 
-      <!-- [SUB-BLOCO 2.8.3] Foto Dual Desktop / Mobile -->
       <div class="img-box">
         <div class="target-toggle-2"><button type="button" class="tgt-btn active" id="tgt-site-ed-img" onclick="switchImgTarget('ed-img','site')">🖥️ FOTO SITE</button><button type="button" class="tgt-btn" id="tgt-mob-ed-img" onclick="switchImgTarget('ed-img','mob')">📱 FOTO MOBILE</button></div>
         <input type="text" id="raw-ed-img" class="input" oninput="handleImgBBInput('ed-img')"><input type="hidden" id="url-ed-img">
@@ -673,7 +615,6 @@
     </div>
   </div>
 
-  <!-- [BLOCO 2.9] MODAL DE PRÉ-VISUALIZAÇÃO DE POP-UP -->
   <div class="modal-bg" id="popup-preview-modal" onclick="if(event.target===this) fecharModalPreviewPopup()">
     <div class="modal-box" id="prev-pop-box" style="max-width:390px; text-align:center; align-items:center;">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalPreviewPopup()">✕</button>
@@ -681,7 +622,7 @@
     </div>
   </div>
 <!-- =========================================================================
-     MÓDULO 03: SCRIPT DO DESIGNER (CORES PRO, 9 POSIÇÕES, SYNC & DESFAZER 1X)
+     MÓDULO 03: SCRIPT DO DESIGNER (CATEGORIAS, CORES PRO, 9 POSIÇÕES & SYNC)
      ========================================================================= -->
 <script>
   /* [BLOCO 3.1] CONSTANTES, PWA, CANAL ÚNICO & ESTADO GLOBAL */
@@ -702,7 +643,7 @@
   let SITE_CFG = {};
   let INST_DATA = {};
   let customBlocksArr = [], customPopupsArr = [];
-       const DEFAULT_MENU_CATS = [
+  const DEFAULT_MENU_CATS = [
     { id: "todos", name: "TODOS", icon: "📋", isTodos: true, active: true },
     { id: "cat-ofertas", name: "Ofertas", icon: "🔥", isTodos: false, active: true },
     { id: "cat-lendarios", name: "Os Lendários", icon: "👑", isTodos: false, active: true },
@@ -712,8 +653,7 @@
     { id: "cat-bebidas", name: "Bebidas", icon: "🥤", isTodos: false, active: true }
   ];
   let menuCatsArr = DEFAULT_MENU_CATS.map(c => Object.assign({}, c));
-
-  let itemStylesMap = {}; // Controle individual por card: { [itemId]: { tagPos, tagBg, tagColor, sealSite, sealMob, sealText, sealPos } }
+  let itemStylesMap = {};
   let recentColors = ["#FF4F00", "#F5A623", "#22C55E", "#FFFFFF"];
   const IMG_SLOTS_STATE = {};
   const COLOR_STATE = {};
@@ -756,12 +696,10 @@
     if (/^#[0-9A-F]{3}$/.test(s)) s = "#" + s[1]+s[1] + s[2]+s[2] + s[3]+s[3];
     return /^#[0-9A-F]{6}$/.test(s) ? s : "";
   }
-  /* Fila crescente de 4 quadradinhos: ao buscar nova cor, entra na próxima posição e substitui em ordem */
   let recentColorCursor = 0;
   function pushRecentColor(hex) {
     const clean = normalizeHex(hex);
-    if (!clean) return;
-    if (recentColors.includes(clean)) return;
+    if (!clean || recentColors.includes(clean)) return;
     recentColors[recentColorCursor] = clean;
     recentColorCursor = (recentColorCursor + 1) % 4;
     try { localStorage.setItem(RECENTS_COLORS_KEY, JSON.stringify(recentColors)); } catch (e) {}
@@ -790,21 +728,11 @@
     if (hx) hx.value = clean;
     if (recordRecent) pushRecentColor(clean);
   }
-  function onHexType(key, raw) {
-    const clean = normalizeHex(raw);
-    if (!clean) return;
-    COLOR_STATE[key] = clean;
-    const pk = document.getElementById("cp-pk-" + key);
-    if (pk) pk.value = clean;
-  }
-  function onHexCommit(key, raw) {
-    const clean = normalizeHex(raw);
-    if (clean) setColorProValue(key, clean, true);
-    else { const hx = document.getElementById("cp-hx-" + key); if (hx) hx.value = COLOR_STATE[key] || "#FF4F00"; }
-  }
+  function onHexType(key, raw) { const clean = normalizeHex(raw); if (!clean) return; COLOR_STATE[key] = clean; const pk = document.getElementById("cp-pk-" + key); if (pk) pk.value = clean; }
+  function onHexCommit(key, raw) { const clean = normalizeHex(raw); if (clean) setColorProValue(key, clean, true); else { const hx = document.getElementById("cp-hx-" + key); if (hx) hx.value = COLOR_STATE[key] || "#FF4F00"; } }
   function getColorPro(key, fallback) { return COLOR_STATE[key] || fallback || "#FF4F00"; }
 
-  /* [BLOCO 3.3] MATRIZ DE 9 POSIÇÕES (SUP/CEN/INF × ESQ/CEN/DIR) */
+  /* [BLOCO 3.3] MATRIZ DE 9 POSIÇÕES */
   const POS9_OPTIONS = [
     { id: "tl", lbl: "↖ SUP ESQ" }, { id: "tc", lbl: "↑ SUP CEN" }, { id: "tr", lbl: "↗ SUP DIR" },
     { id: "ml", lbl: "← CEN ESQ" }, { id: "mc", lbl: "✦ CENTRO" },  { id: "mr", lbl: "→ CEN DIR" },
@@ -817,13 +745,10 @@
     POS9_STATE[key] = pos;
     el.innerHTML = `<div class="pos9-grid" id="pos9-box-${key}">${POS9_OPTIONS.map(o => `<button type="button" class="pos9-btn ${o.id === pos ? 'active' : ''}" data-pos="${o.id}" onclick="setPos9('${escJs(key)}','${o.id}')">${o.lbl}</button>`).join("")}</div>`;
   }
-  function setPos9(key, pos) {
-    POS9_STATE[key] = pos;
-    document.querySelectorAll(`#pos9-box-${key} .pos9-btn`).forEach(b => b.classList.toggle("active", b.getAttribute("data-pos") === pos));
-  }
+  function setPos9(key, pos) { POS9_STATE[key] = pos; document.querySelectorAll(`#pos9-box-${key} .pos9-btn`).forEach(b => b.classList.toggle("active", b.getAttribute("data-pos") === pos)); }
   function getPos9(key, fallback) { return POS9_STATE[key] || fallback || "tr"; }
 
-  /* [BLOCO 3.4] MOTOR IMGBB DUAL, LOGIN, SALVAMENTO BLINDADO & DESFAZER 1X */
+  /* [BLOCO 3.4] MOTOR IMGBB DUAL, LOGIN, SYNC & DESFAZER 1X */
   function parseFramePart(str) { const m = String(str || "").match(/(\d+),(\d+),(\d+)/); return !m ? { x: 50, y: 50, z: 100 } : { x: Math.min(100, Math.max(0, Number(m[1]))), y: Math.min(100, Math.max(0, Number(m[2]))), z: Math.min(300, Math.max(40, Number(m[3]))) }; }
   function parseImgMeta(raw) { const s = String(raw || "").trim(); if (!s) return { cleanUrl: "", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; const mSite = s.match(/#gpos=(\d+,\d+,\d+)/i), mMob = s.match(/#gmob=(\d+,\d+,\d+)/i), cleanUrl = s.replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim(), site = mSite ? parseFramePart(mSite[1]) : { x: 50, y: 50, z: 100 }, mob = mMob ? parseFramePart(mMob[1]) : Object.assign({}, site); return { cleanUrl, site, mob }; }
   function buildImgUrlDual(cleanUrl, site, mob) { const u = String(cleanUrl || "").replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim(); if (!u) return ""; let out = u; if (Number(site.x) !== 50 || Number(site.y) !== 50 || Number(site.z) !== 100) out += `#gpos=${site.x},${site.y},${site.z}`; if (Number(mob.x) !== 50 || Number(mob.y) !== 50 || Number(mob.z) !== 100) out += `#gmob=${mob.x},${mob.y},${mob.z}`; return out; }
@@ -832,8 +757,7 @@
   function extractImgBB(raw) { const s = String(raw || "").trim(); if (!s) return ""; const mHtml = s.match(/<img[^>]+src=["']([^"']+)["']/i); if (mHtml?.[1]) return mHtml[1].trim(); const mBb = s.match(/\[img\](https?:\/\/[^\[]+)\[\/img\]/i); if (mBb?.[1]) return mBb[1].trim(); const mIbb = s.match(/https?:\/\/i\.ibb\.co\/[^\s"'<>)\]]+/i); if (mIbb?.[0]) return mIbb[0].trim(); return s.match(/https?:\/\/[^\s"'<>)\]]+/i)?.[0].trim() || ""; }
 
   function syncSlotInputsFromState(slot) {
-    const st = IMG_SLOTS_STATE[slot] || { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } };
-    const active = st.target === "mob" ? st.mob : st.site;
+    const st = IMG_SLOTS_STATE[slot] || { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }, active = st.target === "mob" ? st.mob : st.site;
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
     set("url-" + slot, buildImgUrlDual(st.cleanUrl, st.site, st.mob));
     set("pos-x-" + slot, active.x); set("pos-y-" + slot, active.y); set("pos-z-" + slot, active.z);
@@ -849,7 +773,12 @@
   function loadImgSlot(slot, fullUrl) { const m = parseImgMeta(fullUrl); IMG_SLOTS_STATE[slot] = { cleanUrl: m.cleanUrl, target: "site", site: Object.assign({}, m.site), mob: Object.assign({}, m.mob) }; syncSlotInputsFromState(slot); }
   function switchImgTarget(slot, target) { if (!IMG_SLOTS_STATE[slot]) loadImgSlot(slot, document.getElementById("url-" + slot)?.value || ""); IMG_SLOTS_STATE[slot].target = target === "mob" ? "mob" : "site"; syncSlotInputsFromState(slot); }
   function handleImgBBInput(slot) { const rawEl = document.getElementById("raw-" + slot); if (!rawEl) return; const ex = extractImgBB(rawEl.value); if (!ex) return; if (!IMG_SLOTS_STATE[slot]) IMG_SLOTS_STATE[slot] = { cleanUrl: ex, target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; else IMG_SLOTS_STATE[slot].cleanUrl = ex; rawEl.value = ex; syncSlotInputsFromState(slot); }
-  function updateImgFrame(slot
+  function updateImgFrame(slot) { if (!IMG_SLOTS_STATE[slot]) loadImgSlot(slot, document.getElementById("url-" + slot)?.value || ""); const st = IMG_SLOTS_STATE[slot], x = Number(document.getElementById("pos-x-" + slot)?.value ?? 50), y = Number(document.getElementById("pos-y-" + slot)?.value ?? 50), z = Number(document.getElementById("pos-z-" + slot)?.value ?? 100); if (st.target === "mob") st.mob = { x, y, z }; else st.site = { x, y, z }; syncSlotInputsFromState(slot); }
+  function resetImgFrame(slot) { if (!IMG_SLOTS_STATE[slot]) return; const st = IMG_SLOTS_STATE[slot]; if (st.target === "mob") st.mob = { x: 50, y: 50, z: 100 }; else st.site = { x: 50, y: 50, z: 100 }; syncSlotInputsFromState(slot); }
+  function removerImgSlot(slot) { const r = document.getElementById("raw-" + slot), u = document.getElementById("url-" + slot); if (r) r.value = ""; if (u) u.value = ""; IMG_SLOTS_STATE[slot] = { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; syncSlotInputsFromState(slot); }
+
+  async function apiPost(payload) {
+    try {
       const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ pin: ADMIN_PIN }, payload)) });
       const txt = await res.text();
       try { return JSON.parse(txt); } catch (e) { return { ok: false, error: "Resposta inválida do Apps Script." }; }
@@ -874,7 +803,6 @@
     toast("DESIGNER GARDO LIBERADO, SENHOR ALAN!");
   }
 
-  /* Carregamento sem cache (?nocache=1) — nunca sobrescreve nada sozinho durante edição */
   async function recarregarDesigner(showToast) {
     setSyncStatus("syncing", "CARREGANDO...");
     try {
@@ -889,10 +817,9 @@
       itemStylesMap = (SITE_CFG.itemStyles && typeof SITE_CFG.itemStyles === "object") ? Object.assign({}, SITE_CFG.itemStyles) : {};
       customBlocksArr = Array.isArray(SITE_CFG.customBlocks) ? SITE_CFG.customBlocks.slice() : [];
       customPopupsArr = Array.isArray(SITE_CFG.customPopups) ? SITE_CFG.customPopups.slice() : [];
-     
-          renderMenuCatsAdmin();
-          syncCategorySelects();
-
+      menuCatsArr = (Array.isArray(SITE_CFG.menuCategories) && SITE_CFG.menuCategories.length)
+        ? SITE_CFG.menuCategories.map(c => Object.assign({}, c))
+        : DEFAULT_MENU_CATS.map(c => Object.assign({}, c));
       renderDesignerAll();
       setSyncStatus("ok");
       if (showToast) toast("DADOS RECARREGADOS DA PLANILHA!");
@@ -908,7 +835,6 @@
     if (sb) sb.scrollTop = 0;
   }
 
-  /* Desfazer 1x — restaura snapshot anterior direto da planilha */
   async function desfazerUltimaAlteracao() {
     if (!confirm("Desfazer a última alteração publicada no site?")) return;
     const btn = document.getElementById("btn-undo-1x");
@@ -920,6 +846,7 @@
     broadcastEcossistema();
     toast("ÚLTIMA ALTERAÇÃO DESFEITA E RESTAURADA NO SITE!");
   }
+
   /* [BLOCO 3.5] RENDERIZAÇÃO DOS 5 MENUS DO DESIGNER */
   const TRIGGER_LABELS = { ON_LOAD: "Abertura do site", ON_CLOSED_CLICK: "Loja fechada", ON_DESTAQUE_CLICK: "Clique em Destaque", ON_ITEM_CLICK: "Clique em Item", ON_ADD_CART: "Após adicionar item", ON_CART_OPEN: "Ao abrir carrinho", ON_CAT_FILTER: "Ao filtrar categoria", ON_COUPON_CLICK: "Ao aplicar cupom", ON_BTN_EMPRESA: "Ao clicar em GARDO", ON_EXIT_INTENT: "Intenção de saída", CUSTOM_SELECTOR: "Seletor específico" };
 
@@ -928,7 +855,6 @@
     const sv = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; };
     const sb = (id, v, def) => { const el = document.getElementById(id); if (el) el.value = (v === undefined ? def : !!v) ? "true" : "false"; };
 
-    /* Menu 1 — Identidade, Cores & Selo Padrão */
     sv("ed-site-slogan", sc.slogan || "POTÊNCIA NO SABOR • VELOCIDADE NO DELIVERY");
     sv("ed-site-sec-dest", sc.secDestTitle || "DESTAQUES DO DIA");
     sv("ed-site-desc", sc.subDesc || "Sanduíches artesanais no pão brioche com Blend bovino suculento e o exclusivo Molho Supremo sem conservantes.");
@@ -944,16 +870,15 @@
     sv("ed-seal-text", sc.sealText || "IMAGEM ILUSTRATIVA");
     mountPos9("pos9-global-seal", "globalSealPos", sc.sealPos || "tr");
 
-    /* Menu 2 — Cardápio */
+    renderMenuCatsAdmin();
+    syncCategorySelects();
     renderAdminMenu();
 
-    /* Menu 3 — Destaques, Blocos Livres & Enquete */
     mountColorPro("cp-wrap-cb-border", "cbBorder", "#FF4F00");
     renderDestaques();
     renderCustomBlocksList();
     renderEnquete();
 
-    /* Menu 4 — Upsells, Faixas Paddock & Pop-ups */
     sb("ed-up1-on", sc.up1On, true); sv("ed-up1-t", sc.up1Title || "TOQUE AGRIDOCE ARTESANAL"); sv("ed-up1-k", sc.up1Key || "GELEIA");
     sb("ed-up2-on", sc.up2On, true); sv("ed-up2-t", sc.up2Title || "TURBINE SEU BURGER"); sv("ed-up2-k", sc.up2Key || "BACON");
     sb("ed-up3-on", sc.up3On, true); sv("ed-up3-t", sc.up3Title || "MAIS SABOR ARTESANAL"); sv("ed-up3-k", sc.up3Key || "MOLHO");
@@ -973,24 +898,10 @@
     mountColorPro("cp-wrap-pop-border", "popBorder", "#FF4F00");
     renderCustomPopupsList();
 
-    /* Menu 5 — Página Institucional (GARDO) */
     renderInstitucional();
   }
 
-  /* [BLOCO 3.6] MENU 2 — CARDÁPIO, ORDENAÇÃO 4-VIAS & EDITOR INDIVIDUAL */
-  function getItemStyle(id) {
-    const sc = SITE_CFG || {}, st = itemStylesMap[id] || {}, oldSeal = (sc.itemSeals && sc.itemSeals[id]) || {};
-    return {
-      tagPos: st.tagPos || "tl",
-      tagBg: st.tagBg || "#F5A623",
-      tagColor: st.tagColor || "#111111",
-      sealSite: st.sealSite !== undefined ? !!st.sealSite : (oldSeal.site !== undefined ? !!oldSeal.site : sc.sealDesk !== false),
-      sealMob: st.sealMob !== undefined ? !!st.sealMob : (oldSeal.mob !== undefined ? !!oldSeal.mob : sc.sealMob !== false),
-      sealText: st.sealText || sc.sealText || "IMAGEM ILUSTRATIVA",
-      sealPos: st.sealPos || sc.sealPos || "tr"
-    };
-  }
-  /* [SUB-BLOCO 3.6.1] MANIPULAÇÃO TOTAL DE CATEGORIAS (INCLUINDO "TODOS") */
+  /* [BLOCO 3.6] CATEGORIAS DO CARDÁPIO (INCLUINDO "TODOS") & CONTROLE INDIVIDUAL DE CARDS */
   function syncCategorySelects() {
     const cats = menuCatsArr.filter(c => !c.isTodos);
     ["n-cat", "ed-cat"].forEach(selId => {
@@ -1000,49 +911,27 @@
       if (prev && cats.some(c => c.name === prev)) sel.value = prev;
     });
   }
-
   function limparFormCategoria() {
     document.getElementById("cat-edit-idx").value = "";
     document.getElementById("cat-name").value = "";
     document.getElementById("cat-icon").value = "🍔";
     document.getElementById("cat-active").value = "true";
   }
-
   function renderMenuCatsAdmin() {
     const box = document.getElementById("menu-cats-list"); if (!box) return;
     const total = menuCatsArr.length;
     box.innerHTML = menuCatsArr.map((c, idx) => {
       const isFirst = idx === 0, isLast = idx === total - 1;
-      return `<div class="op-card ${c.active !== false ? 'st-pago' : 'st-cancelado'}">
-        <div class="op-top">
-          <span class="op-id">#${idx + 1} ${esc(c.icon || "")} ${esc(c.name)} ${c.isTodos ? '(ABA GERAL)' : ''}</span>
-          <span class="op-tag ${c.active !== false ? 'pago' : 'cancelado'}">${c.active !== false ? 'ATIVA' : 'OCULTA'}</span>
-        </div>
-        <div class="order-bar-4">
-          <button type="button" class="ord-btn" ${isFirst ? 'disabled' : ''} onclick="moverCatOrdem(${idx},'top')">⏫ TOPO</button>
-          <button type="button" class="ord-btn" ${isFirst ? 'disabled' : ''} onclick="moverCatOrdem(${idx},'up')">⬆️ SUBIR</button>
-          <button type="button" class="ord-btn" ${isLast ? 'disabled' : ''} onclick="moverCatOrdem(${idx},'down')">⬇️ DESCER</button>
-          <button type="button" class="ord-btn" ${isLast ? 'disabled' : ''} onclick="moverCatOrdem(${idx},'bottom')">⏬ ÚLTIMO</button>
-        </div>
-        <div class="grid-3">
-          <button type="button" class="btn-orange" onclick="editarCategoriaMenu(${idx})">✏️ EDITAR</button>
-          <button type="button" class="${c.active !== false ? 'btn-gold' : 'btn-green'}" onclick="toggleCategoriaMenu(${idx})">${c.active !== false ? '⏸ OCULTAR' : '▶ ATIVAR'}</button>
-          <button type="button" class="btn-del-fast" onclick="removerCategoriaMenu(${idx})">🗑️ REMOVER</button>
-        </div>
-      </div>`;
+      return `<div class="op-card ${c.active !== false ? 'st-pago' : 'st-cancelado'}"><div class="op-top"><span class="op-id">#${idx + 1} ${esc(c.icon || "")} ${esc(c.name)} ${c.isTodos ? '(ABA GERAL)' : ''}</span><span class="op-tag ${c.active !== false ? 'pago' : 'cancelado'}">${c.active !== false ? 'ATIVA' : 'OCULTA'}</span></div><div class="order-bar-4"><button type="button" class="ord-btn" ${isFirst ? 'disabled' : ''} onclick="moverCatOrdem(${idx},'top')">⏫ TOPO</button><button type="button" class="ord-btn" ${isFirst ? 'disabled' : ''} onclick="moverCatOrdem(${idx},'up')">⬆️ SUBIR</button><button type="button" class="ord-btn" ${isLast ? 'disabled' : ''} onclick="moverCatOrdem(${idx},'down')">⬇️ DESCER</button><button type="button" class="ord-btn" ${isLast ? 'disabled' : ''} onclick="moverCatOrdem(${idx},'bottom')">⏬ ÚLTIMO</button></div><div class="grid-3"><button type="button" class="btn-orange" onclick="editarCategoriaMenu(${idx})">✏️ EDITAR</button><button type="button" class="${c.active !== false ? 'btn-gold' : 'btn-green'}" onclick="toggleCategoriaMenu(${idx})">${c.active !== false ? '⏸ OCULTAR' : '▶ ATIVAR'}</button><button type="button" class="btn-del-fast" onclick="removerCategoriaMenu(${idx})">🗑️ REMOVER</button></div></div>`;
     }).join("");
   }
-
   async function moverCatOrdem(idx, dir) {
     let t = dir === "top" ? 0 : (dir === "up" ? Math.max(0, idx - 1) : (dir === "down" ? Math.min(menuCatsArr.length - 1, idx + 1) : menuCatsArr.length - 1));
     if (t === idx) return;
-    const [m] = menuCatsArr.splice(idx, 1);
-    menuCatsArr.splice(t, 0, m);
+    const [m] = menuCatsArr.splice(idx, 1); menuCatsArr.splice(t, 0, m);
     renderMenuCatsAdmin(); syncCategorySelects();
-    await salvarTudoDesigner(true);
-    toast("ORDEM DAS CATEGORIAS ATUALIZADA NO SITE!");
+    await salvarTudoDesigner(true); toast("ORDEM DAS CATEGORIAS ATUALIZADA NO SITE!");
   }
-
   function editarCategoriaMenu(idx) {
     const c = menuCatsArr[idx]; if (!c) return;
     document.getElementById("cat-edit-idx").value = String(idx);
@@ -1051,62 +940,32 @@
     document.getElementById("cat-active").value = c.active !== false ? "true" : "false";
     document.getElementById("cat-name")?.scrollIntoView({ behavior: "smooth", block: "center" });
   }
-
   async function salvarCategoriaMenu() {
     const name = (document.getElementById("cat-name")?.value || "").trim();
     if (!name) { toast("INFORME O NOME DA CATEGORIA", true); return; }
-    const icon = (document.getElementById("cat-icon")?.value || "").trim();
-    const active = document.getElementById("cat-active")?.value === "true";
-    const idxStr = document.getElementById("cat-edit-idx").value;
-
-    if (idxStr !== "") {
-      const idx = Number(idxStr), old = menuCatsArr[idx];
-      if (old) menuCatsArr[idx] = Object.assign({}, old, { name, icon, active });
-    } else {
-      const isTodos = name.toUpperCase() === "TODOS";
-      menuCatsArr.push({ id: isTodos ? "todos" : ("cat-" + Date.now()), name, icon: icon || (isTodos ? "📋" : "🍔"), isTodos, active });
-    }
+    const icon = (document.getElementById("cat-icon")?.value || "").trim(), active = document.getElementById("cat-active")?.value === "true", idxStr = document.getElementById("cat-edit-idx").value;
+    if (idxStr !== "") { const idx = Number(idxStr), old = menuCatsArr[idx]; if (old) menuCatsArr[idx] = Object.assign({}, old, { name, icon, active }); }
+    else { const isTodos = name.toUpperCase() === "TODOS"; menuCatsArr.push({ id: isTodos ? "todos" : ("cat-" + Date.now()), name, icon: icon || (isTodos ? "📋" : "🍔"), isTodos, active }); }
     limparFormCategoria(); renderMenuCatsAdmin(); syncCategorySelects();
-    await salvarTudoDesigner(true);
-    toast("CATEGORIA SALVA E PUBLICADA NO SITE!");
+    await salvarTudoDesigner(true); toast("CATEGORIA SALVA E PUBLICADA NO SITE!");
   }
+  async function toggleCategoriaMenu(idx) { const c = menuCatsArr[idx]; if (!c) return; c.active = c.active === false ? true : false; renderMenuCatsAdmin(); await salvarTudoDesigner(true); toast(c.active ? "CATEGORIA ATIVADA!" : "CATEGORIA OCULTADA!"); }
+  async function removerCategoriaMenu(idx) { const c = menuCatsArr[idx]; if (!c || !confirm(`Remover a categoria "${c.name}" do cardápio?`)) return; menuCatsArr.splice(idx, 1); renderMenuCatsAdmin(); syncCategorySelects(); await salvarTudoDesigner(true); toast("CATEGORIA REMOVIDA!"); }
 
-  async function toggleCategoriaMenu(idx) {
-    const c = menuCatsArr[idx]; if (!c) return;
-    c.active = c.active === false ? true : false;
-    renderMenuCatsAdmin();
-    await salvarTudoDesigner(true);
-    toast(c.active ? "CATEGORIA ATIVADA!" : "CATEGORIA OCULTADA!");
+  function getItemStyle(id) {
+    const sc = SITE_CFG || {}, st = itemStylesMap[id] || {}, oldSeal = (sc.itemSeals && sc.itemSeals[id]) || {};
+    return { tagPos: st.tagPos || "tl", tagBg: st.tagBg || "#F5A623", tagColor: st.tagColor || "#111111", sealSite: st.sealSite !== undefined ? !!st.sealSite : (oldSeal.site !== undefined ? !!oldSeal.site : sc.sealDesk !== false), sealMob: st.sealMob !== undefined ? !!st.sealMob : (oldSeal.mob !== undefined ? !!oldSeal.mob : sc.sealMob !== false), sealText: st.sealText || sc.sealText || "IMAGEM ILUSTRATIVA", sealPos: st.sealPos || sc.sealPos || "tr" };
   }
-
-  async function removerCategoriaMenu(idx) {
-    const c = menuCatsArr[idx]; if (!c) return;
-    if (!confirm(`Remover a categoria "${c.name}" do cardápio?`)) return;
-    menuCatsArr.splice(idx, 1);
-    renderMenuCatsAdmin(); syncCategorySelects();
-    await salvarTudoDesigner(true);
-    toast("CATEGORIA REMOVIDA!");
-  }
-
   async function moverItemOrdem(id, dir) {
-    const arr = PUBLIC_DATA.menu || [], idx = arr.findIndex(x => x.id === id);
-    if (idx === -1) return;
-    let target = idx;
-    if (dir === "top") target = 0;
-    else if (dir === "up") target = Math.max(0, idx - 1);
-    else if (dir === "down") target = Math.min(arr.length - 1, idx + 1);
-    else if (dir === "bottom") target = arr.length - 1;
+    const arr = PUBLIC_DATA.menu || [], idx = arr.findIndex(x => x.id === id); if (idx === -1) return;
+    let target = dir === "top" ? 0 : (dir === "up" ? Math.max(0, idx - 1) : (dir === "down" ? Math.min(arr.length - 1, idx + 1) : arr.length - 1));
     if (target === idx) return;
-    const [moved] = arr.splice(idx, 1);
-    arr.splice(target, 0, moved);
-    arr.forEach((it, i) => { it.ordem = i + 1; });
+    const [moved] = arr.splice(idx, 1); arr.splice(target, 0, moved); arr.forEach((it, i) => { it.ordem = i + 1; });
     renderAdminMenu();
     const r = await apiPost({ action: "reorderMenu", ids: arr.map(x => x.id) });
     if (!r?.ok) { toast("ERRO AO REORDENAR NA PLANILHA", true); return; }
-    broadcastEcossistema();
-    toast("POSIÇÃO ATUALIZADA NO SITE!");
+    broadcastEcossistema(); toast("POSIÇÃO ATUALIZADA NO SITE!");
   }
-
   function renderAdminMenu() {
     const el = document.getElementById("admin-menu-list"); if (!el) return;
     const list = PUBLIC_DATA.menu || [], total = list.length;
@@ -1117,63 +976,40 @@
       return `<div class="m-item-card"><div class="m-item-thumb">${imgHtml}</div><div class="m-item-body"><div style="font-size:11px; color:var(--orange); font-weight:900; text-transform:uppercase;">#${idx+1} • ${esc(item.cat)} • ${item.ativo?'ATIVO':'OCULTO'} ${item.pausado?'• PAUSADO':''}</div><div style="font-size:16px; font-weight:900; color:#fff;">${esc(item.name)}</div><div style="font-size:12px; color:var(--muted);">Tag: <strong>${esc(item.tag||'—')}</strong> (${st.tagPos.toUpperCase()}) • Selo: D:${st.sealSite?'ON':'OFF'} / M:${st.sealMob?'ON':'OFF'} (${st.sealPos.toUpperCase()})</div><div style="font-size:17px; font-weight:900; color:#4ade80;">${fmt(item.price)}</div><div class="order-bar-4"><button type="button" class="ord-btn" ${isFirst?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','top')">⏫ TOPO</button><button type="button" class="ord-btn" ${isFirst?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','up')">⬆️ SUBIR</button><button type="button" class="ord-btn" ${isLast?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','down')">⬇️ DESCER</button><button type="button" class="ord-btn" ${isLast?'disabled':''} onclick="moverItemOrdem('${escJs(item.id)}','bottom')">⏬ ÚLTIMO</button></div><div class="grid-2" style="margin-top:auto;"><button type="button" class="btn-orange" onclick="abrirModalItem('${escJs(item.id)}')">✏️ EDITAR CARD</button><button type="button" class="${item.pausado?'btn-green':'btn-gold'}" onclick="togglePausaItem('${escJs(item.id)}', ${!item.pausado})">${item.pausado?'▶ REATIVAR':'⏸ PAUSAR'}</button></div><div class="grid-2"><button type="button" class="btn-sec" onclick="toggleAtivoItem('${escJs(item.id)}', ${!item.ativo})">${item.ativo?'👁️ OCULTAR':'👁️ EXIBIR'}</button><button type="button" class="btn-del-fast" onclick="excluirItem('${escJs(item.id)}','${escJs(item.name)}')">🗑️ EXCLUIR</button></div></div></div>`;
     }).join("");
   }
-
   async function criarNovoItem() {
     const name = document.getElementById("n-name").value.trim().toUpperCase(), price = parseDec(document.getElementById("n-price").value);
     if (!name || price <= 0) { toast("INFORME NOME E PREÇO VÁLIDO", true); return; }
-    const st = IMG_SLOTS_STATE["n-img"], finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-n-img").value.trim();
-    const oldVal = document.getElementById("n-old").value.trim();
+    const st = IMG_SLOTS_STATE["n-img"], finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-n-img").value.trim(), oldVal = document.getElementById("n-old").value.trim();
     const novoObj = { ativo: true, pausado: false, ordem: (PUBLIC_DATA.menu?.length || 0) + 1, name, cat: document.getElementById("n-cat").value, price, precoAntigo: oldVal ? parseDec(oldVal) : null, tag: document.getElementById("n-tag").value.trim().toUpperCase(), flag: document.getElementById("n-flag").value, featured: document.getElementById("n-feat").value === "true", desc: document.getElementById("n-desc").value.trim().toUpperCase(), img: finalImg };
     const r = await apiPost(Object.assign({ action: "addItem" }, novoObj));
     if (!r?.ok) { toast("ERRO AO CRIAR ITEM", true); return; }
-    novoObj.id = r.id || ("item-" + Date.now());
-    PUBLIC_DATA.menu.push(novoObj);
+    novoObj.id = r.id || ("item-" + Date.now()); PUBLIC_DATA.menu.push(novoObj);
     renderAdminMenu(); broadcastEcossistema();
-    ["n-name","n-price","n-old","n-tag","n-desc"].forEach(id => document.getElementById(id).value = "");
-    removerImgSlot("n-img");
+    ["n-name","n-price","n-old","n-tag","n-desc"].forEach(id => document.getElementById(id).value = ""); removerImgSlot("n-img");
     toast("NOVO ITEM PUBLICADO NO CARDÁPIO!");
   }
-
   function abrirModalItem(id) {
     const it = (PUBLIC_DATA.menu || []).find(x => x.id === id); if (!it) return;
     const st = getItemStyle(id);
-    document.getElementById("ed-id").value = it.id;
-    document.getElementById("ed-item-id-lbl").textContent = it.id;
-    document.getElementById("ed-name").value = it.name;
-    document.getElementById("ed-cat").value = it.cat;
-    document.getElementById("ed-price").value = it.price;
-    document.getElementById("ed-old").value = it.precoAntigo || "";
-    document.getElementById("ed-flag").value = it.flag || "";
-    document.getElementById("ed-feat").value = it.featured ? "true" : "false";
-    document.getElementById("ed-desc").value = it.desc || "";
-    document.getElementById("ed-tag").value = it.tag || "";
-    mountPos9("pos9-ed-tag", "edTagPos", st.tagPos);
-    mountColorPro("cp-wrap-ed-tag-bg", "edTagBg", st.tagBg);
-    mountColorPro("cp-wrap-ed-tag-txt", "edTagTxt", st.tagColor);
-    document.getElementById("ed-selo-site").value = st.sealSite ? "true" : "false";
-    document.getElementById("ed-selo-mob").value = st.sealMob ? "true" : "false";
-    document.getElementById("ed-selo-txt").value = st.sealText;
-    mountPos9("pos9-ed-seal", "edSealPos", st.sealPos);
-    document.getElementById("raw-ed-img").value = parseImgMeta(it.img || "").cleanUrl;
-    loadImgSlot("ed-img", it.img || "");
+    syncCategorySelects();
+    const edCat = document.getElementById("ed-cat");
+    if (edCat && it.cat && !Array.from(edCat.options).some(o => o.value === it.cat)) { const opt = document.createElement("option"); opt.value = it.cat; opt.textContent = it.cat; edCat.appendChild(opt); }
+    document.getElementById("ed-id").value = it.id; document.getElementById("ed-item-id-lbl").textContent = it.id;
+    document.getElementById("ed-name").value = it.name; document.getElementById("ed-cat").value = it.cat;
+    document.getElementById("ed-price").value = it.price; document.getElementById("ed-old").value = it.precoAntigo || "";
+    document.getElementById("ed-flag").value = it.flag || ""; document.getElementById("ed-feat").value = it.featured ? "true" : "false";
+    document.getElementById("ed-desc").value = it.desc || ""; document.getElementById("ed-tag").value = it.tag || "";
+    mountPos9("pos9-ed-tag", "edTagPos", st.tagPos); mountColorPro("cp-wrap-ed-tag-bg", "edTagBg", st.tagBg); mountColorPro("cp-wrap-ed-tag-txt", "edTagTxt", st.tagColor);
+    document.getElementById("ed-selo-site").value = st.sealSite ? "true" : "false"; document.getElementById("ed-selo-mob").value = st.sealMob ? "true" : "false";
+    document.getElementById("ed-selo-txt").value = st.sealText; mountPos9("pos9-ed-seal", "edSealPos", st.sealPos);
+    document.getElementById("raw-ed-img").value = parseImgMeta(it.img || "").cleanUrl; loadImgSlot("ed-img", it.img || "");
     document.getElementById("edit-item-modal").classList.add("open");
   }
   function fecharModalItem() { document.getElementById("edit-item-modal").classList.remove("open"); }
-
   async function salvarEdicaoItem() {
-    const id = document.getElementById("ed-id").value;
-    const stImg = IMG_SLOTS_STATE["ed-img"], finalImg = stImg ? buildImgUrlDual(stImg.cleanUrl, stImg.site, stImg.mob) : document.getElementById("url-ed-img").value.trim();
-    const oldVal = document.getElementById("ed-old").value.trim();
+    const id = document.getElementById("ed-id").value, stImg = IMG_SLOTS_STATE["ed-img"], finalImg = stImg ? buildImgUrlDual(stImg.cleanUrl, stImg.site, stImg.mob) : document.getElementById("url-ed-img").value.trim(), oldVal = document.getElementById("ed-old").value.trim();
     const updated = { id, name: document.getElementById("ed-name").value.trim().toUpperCase(), cat: document.getElementById("ed-cat").value, price: parseDec(document.getElementById("ed-price").value), precoAntigo: oldVal ? parseDec(oldVal) : null, tag: document.getElementById("ed-tag").value.trim().toUpperCase(), flag: document.getElementById("ed-flag").value, featured: document.getElementById("ed-feat").value === "true", desc: document.getElementById("ed-desc").value.trim().toUpperCase(), img: finalImg };
-    itemStylesMap[id] = {
-      tagPos: getPos9("edTagPos", "tl"),
-      tagBg: getColorPro("edTagBg", "#F5A623"),
-      tagColor: getColorPro("edTagTxt", "#111111"),
-      sealSite: document.getElementById("ed-selo-site").value === "true",
-      sealMob: document.getElementById("ed-selo-mob").value === "true",
-      sealText: document.getElementById("ed-selo-txt").value.trim().toUpperCase() || "IMAGEM ILUSTRATIVA",
-      sealPos: getPos9("edSealPos", "tr")
-    };
+    itemStylesMap[id] = { tagPos: getPos9("edTagPos", "tl"), tagBg: getColorPro("edTagBg", "#F5A623"), tagColor: getColorPro("edTagTxt", "#111111"), sealSite: document.getElementById("ed-selo-site").value === "true", sealMob: document.getElementById("ed-selo-mob").value === "true", sealText: document.getElementById("ed-selo-txt").value.trim().toUpperCase() || "IMAGEM ILUSTRATIVA", sealPos: getPos9("edSealPos", "tr") };
     const btn = document.getElementById("btn-save-edit-item");
     if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO CARD..."; }
     const [rItem] = await Promise.all([apiPost(Object.assign({ action: "updateItem" }, updated)), salvarTudoDesigner(true)]);
@@ -1181,18 +1017,15 @@
     if (!rItem?.ok) { toast("ERRO AO SALVAR CARD", true); return; }
     const idx = (PUBLIC_DATA.menu || []).findIndex(x => x.id === id);
     if (idx !== -1) PUBLIC_DATA.menu[idx] = Object.assign({}, PUBLIC_DATA.menu[idx], updated);
-    renderAdminMenu(); fecharModalItem(); broadcastEcossistema();
-    toast("CARD, TAG E SELO SALVOS NO SITE!");
+    renderAdminMenu(); fecharModalItem(); broadcastEcossistema(); toast("CARD, TAG E SELO SALVOS NO SITE!");
   }
-
   async function togglePausaItem(id, pausado) { const it = (PUBLIC_DATA.menu||[]).find(x => x.id === id); if (it) { it.pausado = pausado; renderAdminMenu(); } await apiPost({ action: "updateItem", id, pausado }); broadcastEcossistema(); toast(pausado ? "ITEM PAUSADO!" : "ITEM REATIVADO!"); }
   async function toggleAtivoItem(id, ativo) { const it = (PUBLIC_DATA.menu||[]).find(x => x.id === id); if (it) { it.ativo = ativo; renderAdminMenu(); } await apiPost({ action: "updateItem", id, ativo }); broadcastEcossistema(); toast(ativo ? "ITEM VISÍVEL!" : "ITEM OCULTO!"); }
   async function excluirItem(id, nome) { if (!confirm(`Excluir "${nome}" do cardápio?`)) return; PUBLIC_DATA.menu = (PUBLIC_DATA.menu||[]).filter(x => x.id !== id); renderAdminMenu(); await apiPost({ action: "deleteItem", id }); broadcastEcossistema(); toast("ITEM EXCLUÍDO!"); }
 
-  /* [BLOCO 3.7] MENU 3 & 4 — DESTAQUES, BLOCOS LIVRES (4-VIAS), ENQUETE & POP-UPS */
+  /* [BLOCO 3.7] DESTAQUES, BLOCOS LIVRES, ENQUETE & POP-UPS */
   function renderDestaques() {
-    const destMetaMap = (SITE_CFG.destaquesMeta && typeof SITE_CFG.destaquesMeta === "object") ? SITE_CFG.destaquesMeta : {};
-    const destBase = Array.isArray(PUBLIC_DATA.destaques) ? PUBLIC_DATA.destaques.slice(0, 2) : [];
+    const destMetaMap = (SITE_CFG.destaquesMeta && typeof SITE_CFG.destaquesMeta === "object") ? SITE_CFG.destaquesMeta : {}, destBase = Array.isArray(PUBLIC_DATA.destaques) ? PUBLIC_DATA.destaques.slice(0, 2) : [];
     const dests = [0, 1].map(i => destBase[i] || { id: "destaque-" + (i+1), ativo: false, tipoAcao: "anuncio", tag: "", titulo: "", desc: "", btnTexto: "", valorAcao: "", img: "" });
     document.getElementById("destaques-list").innerHTML = dests.map((d, idx) => {
       const slot = "dest-" + idx, m = parseImgMeta(d.img || ""), meta = destMetaMap[d.id] || {}, seloMode = meta.seloMode || (d.seloIlustrativa === false ? "NONE" : "AMBOS");
@@ -1202,11 +1035,9 @@
     }).join("");
   }
   async function salvarDestaque(id, idx) {
-    const slot = "dest-" + idx, st = IMG_SLOTS_STATE[slot], finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-" + slot).value.trim();
-    const seloMode = document.getElementById("d-selo-" + idx)?.value || "NONE", popOn = document.getElementById("d-pop-on-" + idx)?.value === "true", popTxt = document.getElementById("d-pop-txt-" + idx)?.value.trim() || "";
+    const slot = "dest-" + idx, st = IMG_SLOTS_STATE[slot], finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-" + slot).value.trim(), seloMode = document.getElementById("d-selo-" + idx)?.value || "NONE", popOn = document.getElementById("d-pop-on-" + idx)?.value === "true", popTxt = document.getElementById("d-pop-txt-" + idx)?.value.trim() || "";
     const payload = { action: "updateDestaque", id, ativo: document.getElementById("d-ativo-" + idx).value === "true", tag: document.getElementById("d-tag-" + idx).value.trim().toUpperCase(), titulo: document.getElementById("d-tit-" + idx).value.trim().toUpperCase(), btnTexto: document.getElementById("d-btn-" + idx).value.trim().toUpperCase(), desc: document.getElementById("d-desc-" + idx).value.trim().toUpperCase(), tipoAcao: document.getElementById("d-tipo-" + idx).value, valorAcao: document.getElementById("d-val-" + idx).value.trim(), img: finalImg, seloIlustrativa: seloMode !== "NONE" };
-    SITE_CFG.destaquesMeta = SITE_CFG.destaquesMeta || {};
-    SITE_CFG.destaquesMeta[id] = { seloMode, popOn, popTxt };
+    SITE_CFG.destaquesMeta = SITE_CFG.destaquesMeta || {}; SITE_CFG.destaquesMeta[id] = { seloMode, popOn, popTxt };
     const [r] = await Promise.all([apiPost(payload), salvarTudoDesigner(true)]);
     if (!r?.ok) { toast("ERRO AO SALVAR DESTAQUE", true); return; }
     PUBLIC_DATA.destaques[idx] = Object.assign({}, PUBLIC_DATA.destaques[idx] || {}, payload);
@@ -1240,7 +1071,7 @@
   function previewCustomPopupById(id) { const p = customPopupsArr.find(x => x.id === id); if (p) openPopupPreview(p); }
   function fecharModalPreviewPopup() { document.getElementById("popup-preview-modal").classList.remove("open"); }
 
-  /* [BLOCO 3.8] MENU 5 (INSTITUCIONAL) & SALVAMENTO GLOBAL EM LOTE */
+  /* [BLOCO 3.8] INSTITUCIONAL & SALVAMENTO GLOBAL EM LOTE */
   function renderInstitucional() {
     const d = INST_DATA || {}, rev = i => (d.reviews && d.reviews[i]) || {}, pil = i => (d.pillars && d.pillars[i]) || {};
     const sv = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; };
@@ -1273,7 +1104,7 @@
       popCashOn: gb("ed-pop-cash-on"), popCash: gv("ed-pop-cash"), popDoneOn: gb("ed-pop-done-on"), popDoneTit: gv("ed-pop-done-tit").toUpperCase(), popDone: gv("ed-pop-done"),
       popQuizOn: gb("ed-pop-quiz-on"), popQuizWin: gv("ed-pop-quiz-win"), popQuizLose: gv("ed-pop-quiz-lose"),
       popDestOn: gb("ed-pop-dest-on"), popDestBtn: gv("ed-pop-dest-btn").toUpperCase(),
-      itemStyles: itemStylesMap, menuCategories: menuCatsArr, customBlocks: customBlocksArr, customPopups: customPopupsArr, updatedAt: Date.now()
+      menuCategories: menuCatsArr, itemStyles: itemStylesMap, customBlocks: customBlocksArr, customPopups: customPopupsArr, updatedAt: Date.now()
     });
   }
 
