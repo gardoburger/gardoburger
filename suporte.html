@@ -587,14 +587,35 @@
           </section>
 
           <!-- ===============================================================
-               [BLOCO 2.5] ABA 4 — ESTOQUE & CUSTOS
+               [BLOCO 2.5] ABA 4 — ESTOQUE & CUSTOS (MANIPULAÇÃO TOTAL)
                =============================================================== -->
           <section id="tab-estoque" class="s-panel">
+            <h2 class="sec-title-outer">CADASTRAR NOVO INSUMO NO ESTOQUE</h2>
+            <div class="card">
+              <div class="grid-3">
+                <div class="field"><label for="ins-nome">Nome do Insumo *</label><input type="text" id="ins-nome" class="input" placeholder="Ex: Bacon Fatiado"></div>
+                <div class="field"><label for="ins-cat">Categoria</label><select id="ins-cat"><option>Carnes / Proteínas</option><option>Pães / Massas</option><option>Frios / Queijos</option><option>Hortifruti</option><option>Molhos / Condimentos</option><option>Embalagens</option><option>Bebidas</option><option selected>Secos / Temperos / Açúcar</option></select></div>
+                <div class="field"><label for="ins-unid">Unidade</label><select id="ins-unid"><option value="g">Gramas (g)</option><option value="ml">Mililitros (ml)</option><option value="un">Unidade (un)</option><option value="kg">Quilo (kg)</option><option value="L">Litro (L)</option></select></div>
+              </div>
+              <div class="grid-4">
+                <div class="field"><label for="ins-emb">Qtd Embalagem *</label><input type="text" inputmode="decimal" id="ins-emb" class="input" placeholder="Ex: 1000"></div>
+                <div class="field"><label for="ins-preco">Preço Pago (R$) *</label><input type="text" inputmode="decimal" id="ins-preco" class="input" placeholder="Ex: 45,90"></div>
+                <div class="field"><label for="ins-atual">Saldo Atual</label><input type="text" inputmode="decimal" id="ins-atual" class="input" placeholder="Ex: 2000"></div>
+                <div class="field"><label for="ins-ideal">Estoque Ideal</label><input type="text" inputmode="decimal" id="ins-ideal" class="input" placeholder="Ex: 5000"></div>
+              </div>
+              <button type="button" id="btn-add-insumo" class="btn-orange" onclick="criarNovoInsumo()">➕ ADICIONAR INSUMO AO ESTOQUE</button>
+            </div>
+
             <h2 class="sec-title-outer">ESTOQUE DE INSUMOS (BD_INSUMOS)</h2>
-            <div class="card"><div class="list-stack" id="insumos-list"></div></div>
+            <div class="card">
+              <input type="text" id="filtro-insumo" class="input" placeholder="🔍 Filtrar insumo por nome ou categoria..." oninput="renderEstoquePrecif()">
+              <div class="list-stack" id="insumos-list"></div>
+            </div>
+
             <h2 class="sec-title-outer">PRECIFICAÇÃO & CMV AUTOMÁTICO</h2>
             <div class="card"><div class="list-stack" id="precif-list"></div></div>
           </section>
+
 
           <!-- ===============================================================
                [BLOCO 2.6] ABA 5 — HORÁRIOS & FRETE
@@ -643,10 +664,29 @@
   </div>
 
   <!-- [BLOCO 2.7] MODAIS OPERACIONAIS (CUPOM, COMANDA, EXTRATO & WHATSAPP) -->
-  <div class="modal-bg" id="edit-cupom-modal" onclick="if(event.target===this) fecharModalCupom()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalCupom()">✕</button><div class="card-head"><h3>✏️ EDITAR CUPOM DE DESCONTO</h3><span class="badge-pill" id="ed-cup-code-lbl">CUPOM</span></div><input type="hidden" id="ed-cup-old-code"><div class="grid-2"><div class="field"><label for="ed-cup-code">Nome / Código do Cupom *</label><input type="text" id="ed-cup-code" class="input upper-input"></div><div class="field"><label for="ed-cup-tipo">Tipo</label><select id="ed-cup-tipo"><option value="fixo">Valor Fixo (R$)</option><option value="porcentagem">Porcentagem (%)</option></select></div></div><div class="grid-2"><div class="field"><label for="ed-cup-val">Valor *</label><input type="text" inputmode="decimal" id="ed-cup-val" class="input"></div><div class="field"><label for="ed-cup-min">Pedido Mínimo (R$)</label><input type="text" inputmode="decimal" id="ed-cup-min" class="input"></div></div><div class="grid-2"><div class="field"><label for="ed-cup-dias">Validade (1 a 5 Dias de Operação)</label><select id="ed-cup-dias"><option value="1">1 dia</option><option value="2">2 dias</option><option value="3">3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option></select></div><div class="field"><label for="ed-cup-unico">Modalidade de Uso</label><select id="ed-cup-unico"><option value="false">Recorrente</option><option value="true">Cupom único (1 uso)</option></select></div></div><button type="button" id="btn-save-edit-cup" class="btn-orange" onclick="salvarEdicaoCupom()">💾 SALVAR ALTERAÇÕES DO CUPOM</button><button type="button" class="btn-sec" onclick="fecharModalCupom()">CANCELAR</button></div></div>
-  <div class="modal-bg" id="comanda-modal" onclick="if(event.target===this) fecharModalComanda()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalComanda()">✕</button><div class="card-head"><h3>🧾 COMANDA DO PEDIDO</h3><span class="badge-pill" id="cmd-modal-id">ID</span></div><div class="comanda-pre" id="cmd-texto-box"></div><div class="grid-2"><button type="button" class="btn-orange" onclick="copiarComandaModal()">📋 COPIAR COMANDA</button><a id="cmd-whats-link" class="btn-green" href="#" target="_blank" rel="noopener">💬 ENVIAR WHATSAPP</a></div><button type="button" class="btn-sec" onclick="fecharModalComanda()">FECHAR</button></div></div>
-  <div class="modal-bg" id="extrato-modal" onclick="if(event.target===this) fecharModalExtrato()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExtrato()">✕</button><div class="card-head"><h3>🧾 EXTRATO FINANCEIRO</h3><span class="badge-pill" id="ext-modal-lbl">PERÍODO</span></div><div class="list-stack" id="ext-modal-list"></div><button type="button" class="btn-sec" onclick="fecharModalExtrato()">FECHAR</button></div></div>
-  <div class="modal-bg" id="export-whats-modal" onclick="if(event.target===this) fecharModalExportWhats()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExportWhats()">✕</button><div class="card-head"><h3>💬 ENVIAR RELATÓRIO NO WHATSAPP</h3><span class="badge-pill" id="exp-wpp-lbl">PERÍODO</span></div><div class="field"><label for="exp-wpp-num">Número de Destino (Aceita +55 62...)</label><input type="tel" id="exp-wpp-num" class="input" maxlength="22" value="(62)982851065" oninput="formatWhatsInput(this, false)" onblur="formatWhatsInput(this, true)" onpaste="setTimeout(()=>formatWhatsInput(this, true),0)"></div><div class="comanda-pre" id="exp-wpp-preview"></div><div class="grid-2"><button type="button" class="btn-sec" onclick="copiarTextoExportWhats()">📋 COPIAR TEXTO</button><button type="button" class="btn-green" onclick="enviarExportWhats()">🚀 ABRIR WHATSAPP</button></div><button type="button" class="btn-sec" onclick="fecharModalExportWhats()">FECHAR</button></div></div>
+  <div class="modal-bg" id="edit-insumo-modal" onclick="if(event.target===this) fecharModalInsumo()">
+    <div class="modal-box">
+      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalInsumo()">✕</button>
+      <div class="card-head"><h3>✏️ EDITAR INSUMO DO ESTOQUE</h3><span class="badge-pill" id="ed-ins-row-lbl">LINHA</span></div>
+      <input type="hidden" id="ed-ins-row">
+      <div class="field"><label for="ed-ins-nome">Nome do Insumo *</label><input type="text" id="ed-ins-nome" class="input"></div>
+      <div class="grid-2">
+        <div class="field"><label for="ed-ins-cat">Categoria</label><select id="ed-ins-cat"><option>Carnes / Proteínas</option><option>Pães / Massas</option><option>Frios / Queijos</option><option>Hortifruti</option><option>Molhos / Condimentos</option><option>Embalagens</option><option>Bebidas</option><option>Secos / Temperos / Açúcar</option></select></div>
+        <div class="field"><label for="ed-ins-unid">Unidade</label><select id="ed-ins-unid"><option value="g">Gramas (g)</option><option value="ml">Mililitros (ml)</option><option value="un">Unidade (un)</option><option value="kg">Quilo (kg)</option><option value="L">Litro (L)</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="ed-ins-emb">Qtd Embalagem *</label><input type="text" inputmode="decimal" id="ed-ins-emb" class="input"></div>
+        <div class="field"><label for="ed-ins-preco">Preço Pago (R$) *</label><input type="text" inputmode="decimal" id="ed-ins-preco" class="input"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="ed-ins-atual">Saldo Atual</label><input type="text" inputmode="decimal" id="ed-ins-atual" class="input"></div>
+        <div class="field"><label for="ed-ins-ideal">Estoque Ideal</label><input type="text" inputmode="decimal" id="ed-ins-ideal" class="input"></div>
+      </div>
+      <button type="button" id="btn-save-edit-ins" class="btn-orange" onclick="salvarEdicaoInsumo()">💾 SALVAR ALTERAÇÕES DO INSUMO</button>
+      <button type="button" class="btn-sec" onclick="fecharModalInsumo()">CANCELAR</button>
+    </div>
+  </div>
+
 <!-- =========================================================================
      MÓDULO 03: SCRIPT OPERACIONAL (CRM, ÁUDIO, SYNC ?nocache=1 & FINANCEIRO)
      ========================================================================= -->
@@ -1026,8 +1066,109 @@
   async function toggleCupom(code, ativo) { const r = await apiPost({ action: "updateCoupon", code, ativo }); if (!r?.ok) { toast("ERRO AO ATUALIZAR CUPOM", true); return; } if (PUBLIC_DATA.cupons[code]) { PUBLIC_DATA.cupons[code].ativo = ativo; broadcastEcossistema(); renderCupons(); } toast("CUPOM ATUALIZADO!"); }
   async function excluirCupom(code) { if (!confirm(`Excluir cupom ${code}?`)) return; isSyncing = true; const r = await apiPost({ action: "deleteCoupon", code }); isSyncing = false; if (!r?.ok) { toast("ERRO AO EXCLUIR CUPOM", true); return; } delete PUBLIC_DATA.cupons[code]; broadcastEcossistema(); renderCupons(); toast("CUPOM EXCLUÍDO!"); }
 
-  function renderEstoquePrecif() { const ins = TELE_DATA.insumos || []; document.getElementById("insumos-list").innerHTML = ins.length ? ins.map(i => `<div class="op-card"><div class="op-top"><span class="op-id">${esc(i.nome)}</span><span class="op-tag ${String(i.statusEstoque||'').includes('CRÍTICO')?'cancelado':'pago'}">${esc(i.statusEstoque)}</span></div><div style="font-size:13px; color:var(--muted);">Saldo: <strong style="color:#fff;">${i.estAtual} ${esc(i.unid)}</strong> • Ideal: ${i.estIdeal} ${esc(i.unid)}</div><button type="button" class="btn-green" onclick="reporInsumoPrompt(${i.row}, '${escJs(i.nome)}', '${escJs(i.unid)}')">➕ REPOR ESTOQUE</button></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted);">Nenhum insumo na planilha.</div>`; const prec = TELE_DATA.precificacao || []; document.getElementById("precif-list").innerHTML = prec.length ? prec.map(p => `<div class="op-card"><div class="op-top"><span class="op-id">${esc(p.produto)}</span><span class="op-tag ${p.statusCmv==='SAUDÁVEL'?'pago':'pendente'}">CMV ${(Number(p.cmvPct||0)*100).toFixed(1)}%</span></div><div style="font-size:13px; color:var(--muted);">Preço: <strong>${fmt(p.precoGrid)}</strong> • Lucro: <strong style="color:#4ade80;">${fmt(p.lucroLiq)}</strong></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted);">Sem fichas técnicas.</div>`; }
-  async function reporInsumoPrompt(row, nome, unid) { const qtd = parseDec(prompt(`Quantidade para ${nome} (${unid}):`, "1000")); if (qtd <= 0) return; const val = parseDec(prompt("Valor total pago (R$):", "50")); if (val < 0) return; const r = await apiPost({ action: "reporEstoque", row, qtdEntrada: qtd, valorPago: val, lancarSaida: true }); if (r?.ok) { toast("ESTOQUE REPOSTO!"); broadcastEcossistema(); await recarregarTudo(false); } else toast("ERRO AO REPOR", true); }
+   function renderEstoquePrecif() {
+    const q = (document.getElementById("filtro-insumo")?.value || "").toLowerCase().trim();
+    const ins = (TELE_DATA.insumos || []).filter(i => !q || String(i.nome || "").toLowerCase().includes(q) || String(i.cat || "").toLowerCase().includes(q));
+    document.getElementById("insumos-list").innerHTML = ins.length ? ins.map(i => {
+      const stStr = String(i.statusEstoque || "SEM INVENTÁRIO");
+      const tagCls = stStr.includes("CRÍTICO") ? "cancelado" : (stStr.includes("ALERTA") || stStr.includes("ATENÇÃO") ? "pendente" : "pago");
+      return `<div class="op-card"><div class="op-top"><span class="op-id">${esc(i.nome)}</span><span class="op-tag ${tagCls}">${esc(stStr)}</span></div><div style="font-size:12.5px; color:var(--muted);">Categoria: <strong>${esc(i.cat || "—")}</strong> • Emb: <strong>${i.qtdEmb} ${esc(i.unid)}</strong> (${fmt(i.precoPago)})<br>Saldo Atual: <strong style="color:#fff;">${i.estAtual} ${esc(i.unid)}</strong> • Ideal: <strong>${i.estIdeal} ${esc(i.unid)}</strong> • Valor em Estoque: <strong style="color:#4ade80;">${fmt(i.valorEstoque)}</strong></div><div class="grid-3"><button type="button" class="btn-green" onclick="reporInsumoPrompt(${i.row}, '${escJs(i.nome)}', '${escJs(i.unid)}')">➕ REPOR</button><button type="button" class="btn-orange" onclick="abrirModalInsumo(${i.row})">✏️ EDITAR</button><button type="button" class="btn-del-fast" onclick="excluirInsumo(${i.row}, '${escJs(i.nome)}')">🗑️ EXCLUIR</button></div></div>`;
+    }).join("") : `<div class="op-card" style="text-align:center; color:var(--muted);">Nenhum insumo encontrado.</div>`;
+
+    const prec = TELE_DATA.precificacao || [];
+    document.getElementById("precif-list").innerHTML = prec.length ? prec.map(p => `<div class="op-card"><div class="op-top"><span class="op-id">${esc(p.produto)}</span><span class="op-tag ${p.statusCmv==='SAUDÁVEL'?'pago':'pendente'}">CMV ${(Number(p.cmvPct||0)*100).toFixed(1)}%</span></div><div style="font-size:13px; color:var(--muted);">Preço: <strong>${fmt(p.precoGrid)}</strong> • Lucro: <strong style="color:#4ade80;">${fmt(p.lucroLiq)}</strong></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted);">Sem fichas técnicas.</div>`;
+  }
+
+  async function criarNovoInsumo() {
+    const nome = (document.getElementById("ins-nome")?.value || "").trim();
+    const qtdEmb = parseDec(document.getElementById("ins-emb")?.value);
+    const precoPago = parseDec(document.getElementById("ins-preco")?.value);
+    if (!nome || qtdEmb <= 0) { toast("INFORME NOME E QTD DA EMBALAGEM", true); return; }
+    const btn = document.getElementById("btn-add-insumo");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ CADASTRANDO..."; }
+    const r = await apiPost({
+      action: "addInsumo",
+      nome,
+      cat: document.getElementById("ins-cat")?.value || "Secos / Temperos / Açúcar",
+      unid: document.getElementById("ins-unid")?.value || "g",
+      qtdEmb,
+      precoPago,
+      estAtual: parseDec(document.getElementById("ins-atual")?.value),
+      estIdeal: parseDec(document.getElementById("ins-ideal")?.value)
+    });
+    if (btn) { btn.disabled = false; btn.textContent = "➕ ADICIONAR INSUMO AO ESTOQUE"; }
+    if (!r?.ok) { toast("ERRO AO CADASTRAR INSUMO: " + (r?.error || "FALHA"), true); return; }
+    ["ins-nome", "ins-emb", "ins-preco", "ins-atual", "ins-ideal"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+    toast("INSUMO ADICIONADO AO ESTOQUE!");
+    broadcastEcossistema();
+    await recarregarTudo(false);
+  }
+
+  function abrirModalInsumo(row) {
+    const ins = (TELE_DATA.insumos || []).find(i => Number(i.row) === Number(row));
+    if (!ins) return;
+    document.getElementById("ed-ins-row").value = ins.row;
+    document.getElementById("ed-ins-row-lbl").textContent = "LINHA " + ins.row;
+    document.getElementById("ed-ins-nome").value = ins.nome || "";
+    const catSel = document.getElementById("ed-ins-cat");
+    if (catSel) {
+      if (!Array.from(catSel.options).some(o => o.value === ins.cat) && ins.cat) {
+        const opt = document.createElement("option"); opt.value = ins.cat; opt.textContent = ins.cat; catSel.appendChild(opt);
+      }
+      catSel.value = ins.cat || "Secos / Temperos / Açúcar";
+    }
+    document.getElementById("ed-ins-unid").value = ins.unid || "g";
+    document.getElementById("ed-ins-emb").value = fmtNum(ins.qtdEmb || 0);
+    document.getElementById("ed-ins-preco").value = fmtNum(ins.precoPago || 0);
+    document.getElementById("ed-ins-atual").value = fmtNum(ins.estAtual || 0);
+    document.getElementById("ed-ins-ideal").value = fmtNum(ins.estIdeal || 0);
+    document.getElementById("edit-insumo-modal").classList.add("open");
+  }
+
+  function fecharModalInsumo() { document.getElementById("edit-insumo-modal")?.classList.remove("open"); }
+
+  async function salvarEdicaoInsumo() {
+    const row = Number(document.getElementById("ed-ins-row")?.value || 0);
+    const nome = (document.getElementById("ed-ins-nome")?.value || "").trim();
+    const qtdEmb = parseDec(document.getElementById("ed-ins-emb")?.value);
+    if (!row || !nome || qtdEmb <= 0) { toast("PREENCHA NOME E EMBALAGEM VÁLIDA", true); return; }
+    const btn = document.getElementById("btn-save-edit-ins");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO..."; }
+    const r = await apiPost({
+      action: "updateInsumo",
+      row,
+      nome,
+      cat: document.getElementById("ed-ins-cat")?.value,
+      unid: document.getElementById("ed-ins-unid")?.value,
+      qtdEmb,
+      precoPago: parseDec(document.getElementById("ed-ins-preco")?.value),
+      estAtual: parseDec(document.getElementById("ed-ins-atual")?.value),
+      estIdeal: parseDec(document.getElementById("ed-ins-ideal")?.value)
+    });
+    if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR ALTERAÇÕES DO INSUMO"; }
+    if (!r?.ok) { toast("ERRO AO SALVAR INSUMO: " + (r?.error || "FALHA"), true); return; }
+    fecharModalInsumo();
+    toast("INSUMO E CMV ATUALIZADOS!");
+    broadcastEcossistema();
+    await recarregarTudo(false);
+  }
+
+  async function excluirInsumo(row, nome) {
+    if (!confirm(`Excluir permanentemente o insumo "${nome}" da planilha BD_INSUMOS?`)) return;
+    const r = await apiPost({ action: "deleteInsumo", row });
+    if (!r?.ok) { toast("ERRO AO EXCLUIR INSUMO: " + (r?.error || "FALHA"), true); return; }
+    toast("INSUMO EXCLUÍDO DO ESTOQUE!");
+    broadcastEcossistema();
+    await recarregarTudo(false);
+  }
+
+  async function reporInsumoPrompt(row, nome, unid) {
+    const qtd = parseDec(prompt(`Quantidade para ${nome} (${unid}):`, "1000")); if (qtd <= 0) return;
+    const val = parseDec(prompt("Valor total pago (R$):", "50")); if (val < 0) return;
+    const r = await apiPost({ action: "reporEstoque", row, qtdEntrada: qtd, valorPago: val, lancarSaida: true });
+    if (r?.ok) { toast("ESTOQUE REPOSTO!"); broadcastEcossistema(); await recarregarTudo(false); }
+    else toast("ERRO AO REPOR", true);
+  }
 
   function renderStatusTriButtons(modoAtual) { const modo = String(modoAtual||"AUTO").trim().toUpperCase(); document.querySelectorAll("#status-tri-grid .st-tri-btn").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-mode") === modo)); }
   async function setModoManualInstantaneo(novoModo) { const prev = PUBLIC_DATA.config.modoManual || "AUTO"; PUBLIC_DATA.config.modoManual = novoModo; recentCfgUntil = Date.now() + 18000; renderStatusTriButtons(novoModo); const r = await apiPost({ action: "updateConfig", key: "modoManual", value: novoModo }); if (!r?.ok) { PUBLIC_DATA.config.modoManual = prev; renderStatusTriButtons(prev); toast("NÃO SALVOU STATUS", true); return; } broadcastEcossistema(); toast(`STATUS: ${novoModo}`); }
