@@ -108,7 +108,6 @@
 
   <!-- [BLOCO 1.5] FOLHA DE ESTILOS (CSS — SIMETRIA DESKTOP/MOBILE & MATRIZ 9 POSIÇÕES) -->
   <style>
-    /* [SUB-BLOCO 1.5.1] VARIÁVEIS DE COR (CONTROLADAS PELO DESIGNER), TIPOGRAFIA & RESET */
     :root {
       --bg: #000000;
       --surface: #111111;
@@ -153,7 +152,6 @@
     }
     .btn-tap { box-shadow: 0 0 0 2px var(--orange-ring) !important; }
 
-    /* [SUB-BLOCO 1.5.2] BARRA DE TOAST / NOTIFICAÇÃO AO VIVO */
     .live-bar {
       position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 9999;
       width: min(92%, 640px); padding: 11px 15px; border-radius: 11px;
@@ -164,7 +162,6 @@
     .live-bar.ok { background: #22c55e; color: #052e16; border: 2px solid #86efac; }
     .live-bar.err { background: #ef4444; color: #fff; border: 2px solid #fca5a5; }
 
-    /* [SUB-BLOCO 1.5.3] SHELLS DAS 4 TELAS (CARDÁPIO, EMPRESA, PRIVACIDADE, ADM) */
     #app-cardapio {
       position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%;
       overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
@@ -186,7 +183,6 @@
     .scroll-body { flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; padding: 0 12px 110px; background: #000000; }
     .scroll-inner { max-width: 1180px; margin: 0 auto; width: 100%; }
 
-    /* [SUB-BLOCO 1.5.4] MATRIZ DE 9 POSIÇÕES (SUP/CEN/INF × ESQ/CEN/DIR), SELOS, TAGS & BLOCOS CMS */
     .pos-tl, .seal-pos-tl { top: 6px; left: 6px; right: auto; bottom: auto; transform: none; }
     .pos-tc { top: 6px; left: 50%; right: auto; bottom: auto; transform: translateX(-50%); }
     .pos-tr, .seal-pos-tr { top: 6px; right: 6px; left: auto; bottom: auto; transform: none; }
@@ -230,7 +226,6 @@
     .cms-block-title { font-family: var(--font-title); font-size: clamp(14px, 2.5vw, 18px); color: #fff; text-transform: uppercase; }
     .cms-block-text { font-size: 13px; color: var(--muted); line-height: 1.42; max-width: 680px; }
 
-    /* [SUB-BLOCO 1.5.5] HERO DO CARDÁPIO, STATUS & BOTÃO ANIMADO "GARDO" */
     .hero-gardo-slot { width: 100%; max-width: 440px; margin: 6px auto 0; }
     .tab-gardo-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; padding: 1.5px !important; overflow: hidden; border: none; background: transparent; height: 34px !important; min-height: 34px !important; width: 100%; }
     .tab-gardo-wrap::before { content: ""; position: absolute; top: -600%; left: -100%; width: 300%; height: 1300%; background: conic-gradient(from 0deg, transparent 0deg 298deg, rgba(255, 79, 0, 0.92) 324deg, #ffffff 344deg, rgba(255, 79, 0, 0.92) 354deg, transparent 360deg); animation: gardoSubtleSpin 3.8s linear infinite; z-index: 0; }
@@ -263,7 +258,6 @@
     .mini-hero h2 { font-family: var(--font-title); font-size: clamp(17px, 4vw, 23px); letter-spacing: 1.5px; text-transform: uppercase; color: #fff; }
     .mini-hero h2 span { color: var(--orange); }
 
-    /* [SUB-BLOCO 1.5.6] ABAS STICKY, BARRA DO CARRINHO & RODAPÉ */
     .sticky-top { position: sticky; top: 0; z-index: 45; background: rgba(0,0,0,0.96); backdrop-filter: blur(8px); border-bottom: 1.5px solid var(--border); padding: 7px 10px; box-shadow: 0 6px 16px rgba(0,0,0,0.92); }
     .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; max-width: 1040px; margin: 0 auto; width: 100%; align-items: center; }
     @media (max-width: 560px) {
@@ -291,7 +285,6 @@
     .btn-adm-watermark { background: transparent; color: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.16); padding: 6px 14px; border-radius: 9px; min-height: 36px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; gap: 6px; }
     .btn-adm-watermark:hover { color: rgba(255, 255, 255, 0.95); border-color: var(--orange); background: rgba(255, 79, 0, 0.12); }
 
-    /* [SUB-BLOCO 1.5.7] BOTÃO FLUTUANTE WHATSAPP MOBILE & CAMPO DE SENHA */
     .fab-whats-mobile { display: none; }
     @keyframes whatsSubtlePulse {
       0%, 100% { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7), 0 0 0 0 rgba(37, 211, 102, 0.42); transform: scale(1); }
@@ -302,7 +295,6 @@
     .pass-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 36px; min-width: 36px; height: 34px; min-height: 34px; background: transparent; border: none; color: var(--muted); font-size: 17px; padding: 0; border-radius: 8px; }
     .pass-eye:hover { color: var(--orange); }
 
-    /* [SUB-BLOCO 1.5.8] MODAIS & POP-UPS BLINDADAS */
     .item-modal-bg, .quiz-popup-bg, .adm-login-bg, .dyn-popup-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 980; display: none; pointer-events: none; align-items: center; justify-content: center; padding: 14px 12px; }
     .dyn-popup-bg { z-index: 995; }
     .item-modal-bg.open, .quiz-popup-bg.open, .adm-login-bg.open, .dyn-popup-bg.open { display: flex; pointer-events: auto; }
@@ -321,7 +313,6 @@
     .item-modal-closed { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; border-radius: 9px; padding: 8px 10px; font-size: 11.5px; font-weight: 800; text-align: center; line-height: 1.35; }
     .comanda-pre { width: 100%; background: #050506; color: #f4f4f5; border: 1.5px solid var(--border); border-radius: 10px; padding: 11px; font-family: 'Roboto Mono', monospace, sans-serif; font-size: 12px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; max-height: 280px; overflow-y: auto; text-align: left; }
 
-    /* [SUB-BLOCO 1.5.9] ENQUETE PREMIADA, DESTAQUES & GRID DE ITENS */
     .quiz-card { background: var(--surface); border: 2px solid var(--orange); border-radius: 14px; padding: 13px; margin: 6px 0 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
     .quiz-card.locked { border-color: #3f3f46; }
     .quiz-tag { display: inline-block; background: var(--orange); color: #fff; font-size: 10px; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; font-weight: 900; }
@@ -383,7 +374,6 @@
     .qty-btn { background: transparent; color: var(--orange); border: none; font-size: 20px; width: 26px; min-height: 32px; padding: 0; }
     .qty-val { font-size: 15.5px; min-width: 16px; text-align: center; font-weight: 900; }
 
-    /* [MICRO-BLOCO 1.5.9.1] Layout mobile dos cards, 9 posições & FAB WhatsApp à direita */
     @media (max-width: 680px) {
       .tab-btn { flex: 0 0 auto !important; width: auto !important; min-width: max-content !important; height: 40px !important; min-height: 40px !important; padding: 0 12px !important; }
       .card { display: grid !important; grid-template-columns: 90px 1fr !important; grid-template-rows: auto 1fr auto !important; grid-template-areas: "title title" "img desc" "img footer" !important; column-gap: 10px !important; row-gap: 6px !important; padding: 10px 11px !important; border-radius: 14px !important; align-items: stretch !important; }
@@ -419,12 +409,10 @@
       .dest-card.dest-anuncio .dest-title { grid-area: title; font-size: 14.5px !important; text-align: left !important; width: 100% !important; }
       .dest-card.dest-anuncio .dest-desc { grid-area: desc; font-size: 12px !important; line-height: 1.28 !important; text-align: left !important; align-self: start !important; display: -webkit-box !important; -webkit-line-clamp: 3 !important; -webkit-box-orient: vertical !important; overflow: hidden !important; flex: unset !important; }
       .dest-card.dest-anuncio .dest-btn { grid-area: cta; margin-top: 0 !important; height: 38px !important; min-height: 38px !important; padding: 0 10px !important; font-size: 11px !important; align-self: end !important; }
-      /* FAB WhatsApp posicionado à direita para nunca cobrir fotos/selos dos cards */
       .fab-whats-mobile { position: fixed !important; bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important; right: 12px !important; left: auto !important; width: 42px !important; min-width: 42px !important; height: 42px !important; min-height: 42px !important; border-radius: 50% !important; background: rgba(10, 22, 15, 0.9) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1.5px solid rgba(37, 211, 102, 0.82) !important; z-index: 90 !important; padding: 0 !important; animation: whatsSubtlePulse 2.8s ease-in-out infinite !important; }
       .fab-whats-mobile.show { display: inline-flex !important; }
     }
 
-    /* [SUB-BLOCO 1.5.10] CHECKOUT, CRM CLIENTE, PONTOS PADDOCK & 2 PAGAMENTOS */
     .checkout-view { display: none; max-width: 580px; margin: 8px auto 60px; padding: 0 12px; width: 100%; }
     .checkout-view.open { display: block; }
     .modal { background: var(--surface); width: 100%; border-radius: 15px; border: 1.5px solid var(--orange); display: flex; flex-direction: column; overflow: hidden; }
@@ -503,7 +491,6 @@
     .btn-confirm-back { width: 100%; background: var(--surface-2); color: #ffffff; border: 1.5px solid #52525b; padding: 10px; border-radius: 10px; font-size: 12.5px; text-transform: uppercase; min-height: 40px; }
     .btn-copy-quiz { width: 100%; background: var(--orange); color: #ffffff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; text-transform: uppercase; }
 
-    /* [SUB-BLOCO 1.5.11] INSTITUCIONAL, RADAR 7KM & PRIVACIDADE (LGPD) */
     .hero-title { font-family: var(--font-title); font-size: clamp(20px, 4.4vw, 34px); letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.15; text-align: center; font-weight: 900; }
     .hero-title span { color: var(--orange); }
     .sec-title-outer { font-family: var(--font-title); font-size: clamp(15px, 2.7vw, 20px); letter-spacing: 1.1px; text-transform: uppercase; color: #ffffff; display: flex; align-items: center; justify-content: center; text-align: center; gap: 8px; margin: 20px 0 10px; font-weight: 900; }
@@ -633,7 +620,6 @@
     .adm-login-box h3 { font-family: var(--font-title); font-size: 15.5px; letter-spacing: 1px; text-transform: uppercase; color: #fff; padding: 18px 16px 0; text-align: center; }
     .adm-login-box p { font-size: 13px; color: var(--muted); font-weight: 400; padding: 6px 16px 0; text-align: center; }
 
-    /* [SUB-BLOCO 1.5.12] CENTRAL DE COMANDOS — NAVEGAÇÃO, PERÍODOS & TELEMETRIA */
     .sticky-adm-nav { position: sticky; top: 0; z-index: 45; background: #000000; margin: 0 -12px 12px; padding: 8px 12px 10px; border-bottom: 2px solid var(--border); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.92); }
     .adm-tabs { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
     @media (max-width: 680px) {
@@ -1238,13 +1224,13 @@
             <a class="cmd-module-btn" href="./designer.html" onclick="gardoTrack('admin_open_module',{module:'designer_gardo_edit'})">
               <span class="cmd-mod-tag">01 / DESIGN & CMS TOTAL</span>
               <span class="cmd-mod-title">🎨 DESIGNER GARDO EDIT</span>
-              <span class="cmd-mod-desc">Controle 100% do site: cores HEX, cards individuais (9 posições), selos, tags, pop-ups, blocos CMS e página GARDO com Desfazer 1x.</span>
+              <span class="cmd-mod-desc">Controle 100% do site: cores HEX, categorias (incluindo TODOS), cards individuais (9 posições), selos, tags, pop-ups e blocos CMS.</span>
               <span class="cmd-mod-cta"><span>ABRIR DESIGNER</span><span>↗</span></span>
             </a>
             <a class="cmd-module-btn" href="./suporte.html" onclick="gardoTrack('admin_open_module',{module:'suporte'})">
               <span class="cmd-mod-tag">02 / OPERAÇÃO</span>
               <span class="cmd-mod-title">🛠️ PAINEL DE SUPORTE</span>
-              <span class="cmd-mod-desc">Gerencie pedidos, CRM, financeiro XP Invest, cupons, estoque, custos, horários e frete em tempo real.</span>
+              <span class="cmd-mod-desc">Gerencie pedidos, CRM, financeiro XP Invest, cupons, estoque total, custos, horários e frete em tempo real.</span>
               <span class="cmd-mod-cta"><span>ABRIR SUPORTE</span><span>↗</span></span>
             </a>
             <a class="cmd-module-btn" href="./motor.html" onclick="gardoTrack('admin_open_module',{module:'motor_de_tracao'})">
@@ -1416,7 +1402,7 @@
       { pts: 100, pct: 10, label: "10% OFF" },
       { pts: 200, pct: 15, label: "15% OFF" }
     ],
-    itemStyles: {}, itemSeals: {}, customTags: [], customPopups: [], customBlocks: [], destaquesMeta: {}
+    menuCategories: [], itemStyles: {}, itemSeals: {}, customTags: [], customPopups: [], customBlocks: [], destaquesMeta: {}
   };
 
   /* [SUB-BLOCO 3.1.2] Estado reativo em memória */
@@ -1724,7 +1710,7 @@
   function copiarAdmExportWhats() { if (lastAdmExportWhatsText) navigator.clipboard.writeText(lastAdmExportWhatsText).then(() => toast("RELATÓRIO COPIADO!")); }
   function enviarAdmExportWhats() { const d = cleanWhatsDigits(document.getElementById("adm-exp-wpp-num")?.value || "", true) || cleanWhatsDigits(WHATSAPP_NUM, true); window.open(`https://wa.me/55${d}?text=${encodeURIComponent(lastAdmExportWhatsText)}`, "_blank", "noopener"); }
 
-  /* [BLOCO 3.6] NAVEGAÇÃO PRINCIPAL (openAppView), AUTH ADM, TELEMETRIA F1 & CRONÔMETROS */
+  /* [BLOCO 3.6] NAVEGAÇÃO PRINCIPAL (openAppView), AUTH ADM, TELEMETRIA F1 COMPLETA & CRONÔMETROS */
   function openAppView(view) {
     const v = String(view || "cardapio").toLowerCase();
     const elCard = document.getElementById("app-cardapio"), elEmp = document.getElementById("app-empresa"), elPriv = document.getElementById("app-privacy"), elAdm = document.getElementById("app-adm"), fabW = document.getElementById("fab-whats-mobile");
@@ -1878,7 +1864,7 @@
       setTxt("tv-cmv-proj", "Cadastre fichas técnicas em FICHAS_TEC para ver o CMV.");
     }
 
-    /* RENTABILIDADE DO GRID (MAIOR E MENOR MARGEM) */
+    /* RENTABILIDADE DO GRID */
     if (precValid.length) {
       const byMarg = precValid.slice().sort((a, b) => Number(b.lucroLiq || 0) - Number(a.lucroLiq || 0));
       const best = byMarg[0], worst = byMarg[byMarg.length - 1];
@@ -1937,7 +1923,6 @@
       fgEl.innerHTML = rows.map(([lbl, val], idx) => `<div class="f1-grid-row"><span class="f1-grid-pos">${idx+1}</span><span class="f1-grid-lbl">${lbl}</span><span class="f1-grid-val">${val}</span></div>`).join("");
     }
   }
-
 
   function swToggle() {
     const btn = document.getElementById("sw-toggle-btn");
@@ -2089,7 +2074,7 @@
     document.addEventListener("mouseleave", ev => { if (exitIntentTriggered || isMobileViewport()) return; if (ev.clientY <= 0 && document.getElementById("app-cardapio").style.display !== "none" && !document.getElementById("app-adm").classList.contains("active-view")) { if (triggerCustomPopup("ON_EXIT_INTENT", ["exit", "topo"], false)) exitIntentTriggered = true; } });
   }
 
-  /* [BLOCO 3.10] ENQUETE, CARDÁPIO (9 POSIÇÕES + CORES HEX), CRM, PONTOS & 2 PAGAMENTOS */
+  /* [BLOCO 3.10] ENQUETE, CATEGORIAS DINÂMICAS, CARDÁPIO, CRM, PONTOS & 2 PAGAMENTOS */
   function getNextOpenMessage() { const now = new Date(), dia = now.getDay(), minAtual = now.getHours() * 60 + now.getMinutes(), dias = HORARIO.diasAbertos || [], hojeH = getDaySchedule(dia); if (dias.includes(dia) && minAtual < toMin(hojeH.abertura)) return `NOSSO GRID ABRE LOGO MAIS A PARTIR DAS ${fmtHora(hojeH.abertura)}`; for (let offset = 1; offset <= 7; offset++) { const p = (dia + offset) % 7; if (dias.includes(p)) { const ph = getDaySchedule(p); return offset === 1 ? `NOSSO GRID ABRE AMANHÃ A PARTIR DAS ${fmtHora(ph.abertura)}` : `NOSSO GRID ABRE ${DIAS_EXTENSO[p]} A PARTIR DAS ${fmtHora(ph.abertura)}`; } } return `NOSSO GRID ABRE A PARTIR DAS ${fmtHora(HORARIO.abertura)}`; }
   function updateStoreStatusUI() { lojaAberta = checkStoreOpen(); const badge = document.getElementById("status-badge"); badge.classList.remove("loading"); if (lojaAberta) { badge.classList.remove("closed"); badge.innerHTML = `<span class="status-lines"><span class="status-main">${esc(SITE_CFG.badgeOpen || DEFAULT_SITE_CFG.badgeOpen)}</span><span class="status-sub">PISTA LIBERADA ${esc(String(HORARIO.textoHorario || "QUA A DOM 18H30 ÀS 23H00").toUpperCase())}</span></span>`; } else { badge.classList.add("closed"); badge.innerHTML = `<span class="status-lines"><span class="status-main">${esc(SITE_CFG.badgeClosed || DEFAULT_SITE_CFG.badgeClosed)}</span><span class="status-sub">${esc(getNextOpenMessage())}</span></span>`; } }
   function getQuizKey() { return "gardo_quiz_" + (ENQUETE ? ENQUETE.id : "1"); }
@@ -2122,7 +2107,6 @@
   function copiarCupomEnquete() { if (!lastWonCoupon) return; const c = lastWonCoupon.code; if (navigator.clipboard) navigator.clipboard.writeText(c).then(() => toast("CUPOM COPIADO!")).catch(() => prompt("Copie:", c)); else prompt("Copie:", c); }
   function closeQuizPopup() { document.getElementById("quiz-popup-bg").classList.remove("open"); }
 
-  /* [SUB-BLOCO 3.10.1] Identificação CRM pelo WhatsApp (1º campo) & Pontos Paddock */
   function aplicarClienteNoCheckout(cli) {
     activeCliente = cli || null;
     const pill = document.getElementById("crm-status-pill");
@@ -2189,7 +2173,33 @@
   function generatePixPayload(chave, nome, cidade, valor) { const mai = emvField("26", emvField("00", "br.gov.bcb.pix") + emvField("01", chave.trim())); let p = "000201" + mai + "520400005303986"; if (valor && valor > 0) p += emvField("54", valor.toFixed(2)); p += "5802BR" + emvField("59", cleanPixText(nome || "GARDO BURGER", 25)) + emvField("60", cleanPixText(cidade || "GOIANIA", 15)) + emvField("62", emvField("05", "***")) + "6304"; return p + crc16(p); }
   function copyPix() { if (!currentPixCode) return; navigator.clipboard.writeText(currentPixCode).then(() => { gardoTrack("copy_pix_code"); const b = document.getElementById("btn-copy-pix"); if (b) { b.textContent = "✅ CÓDIGO PIX COPIADO!"; setTimeout(() => b.textContent = "📋 COPIAR CÓDIGO PIX", 2500); } }).catch(() => prompt("Copie:", currentPixCode)); }
   function renderFlag(code) { if (!code) return ""; if (code === "crown") return `<span style="font-size:17px;">👑</span>`; if (code === "check") return `<span style="font-size:16px;">🏁</span>`; return `<img class="flag-img" src="https://flagcdn.com/40x30/${code}.png" alt="${code.toUpperCase()}">`; }
-  function renderTabs() { const activeCats = ORDEM_CATS.filter(c => activeMenu().some(i => i.cat === c)); let html = `<button type="button" class="tab-btn ${currentCat === 'todos' ? 'active' : ''}" onclick="filterCat('todos')">📋 TODOS</button>`; activeCats.forEach(c => { html += `<button type="button" class="tab-btn ${currentCat === c ? 'active' : ''}" onclick="filterCat('${escJs(c)}')">${CAT_ICONS[c] || "🍔"} ${esc(c)}</button>`; }); document.getElementById("tabs").innerHTML = html; }
+
+  function getConfiguredMenuCats() {
+    if (Array.isArray(SITE_CFG.menuCategories) && SITE_CFG.menuCategories.length) {
+      return SITE_CFG.menuCategories.filter(c => c && c.active !== false);
+    }
+    return [{ id: "todos", name: "TODOS", icon: "📋", isTodos: true, active: true }]
+      .concat(ORDEM_CATS.map(name => ({ id: name, name, icon: CAT_ICONS[name] || "🍔", isTodos: false, active: true })));
+  }
+
+  function renderTabs() {
+    const ativos = activeMenu(), cfgCats = getConfiguredMenuCats();
+    let html = "";
+    cfgCats.forEach(c => {
+      if (c.isTodos) {
+        html += `<button type="button" class="tab-btn ${currentCat === 'todos' ? 'active' : ''}" onclick="filterCat('todos')">${esc(c.icon || "📋")} ${esc(c.name || "TODOS")}</button>`;
+      } else if (ativos.some(i => i.cat === c.name)) {
+        html += `<button type="button" class="tab-btn ${currentCat === c.name ? 'active' : ''}" onclick="filterCat('${escJs(c.name)}')">${esc(c.icon || "🍔")} ${esc(c.name)}</button>`;
+      }
+    });
+    ativos.forEach(i => {
+      if (i.cat && !cfgCats.some(c => !c.isTodos && c.name === i.cat) && !html.includes(`filterCat('${escJs(i.cat)}')`)) {
+        html += `<button type="button" class="tab-btn ${currentCat === i.cat ? 'active' : ''}" onclick="filterCat('${escJs(i.cat)}')">🍔 ${esc(i.cat)}</button>`;
+      }
+    });
+    document.getElementById("tabs").innerHTML = html;
+  }
+
   function ativarCupomDireto(code) { const c = String(code || "").trim().toUpperCase(); if (!c) return; activeCoupon = c; const inp = document.getElementById("coupon-input"); if (inp) inp.value = c; saveState(); toast(`CUPOM ${c} SELECIONADO!`); }
   function copiarCodigoDireto(code) { const c = String(code || "").trim().toUpperCase(); if (!c) return; if (navigator.clipboard) navigator.clipboard.writeText(c).then(() => toast(`CUPOM ${c} COPIADO!`)).catch(() => prompt("Copie:", c)); else prompt("Copie:", c); }
 
@@ -2211,7 +2221,11 @@
 
   function renderMenu() {
     updateStoreStatusUI(); renderTabs();
-    const container = document.getElementById("menu-container"), itemsAtivos = activeMenu(), cats = currentCat === "todos" ? ORDEM_CATS.filter(c => itemsAtivos.some(i => i.cat === c)) : [currentCat], totalCount = Object.values(cart).reduce((a, b) => a + b, 0), totalVal = fmt(getSubtotal());
+    const container = document.getElementById("menu-container"), itemsAtivos = activeMenu();
+    const orderedCatNames = getConfiguredMenuCats().filter(c => !c.isTodos).map(c => c.name);
+    itemsAtivos.forEach(i => { if (i.cat && !orderedCatNames.includes(i.cat)) orderedCatNames.push(i.cat); });
+    const cats = currentCat === "todos" ? orderedCatNames.filter(c => itemsAtivos.some(i => i.cat === c)) : [currentCat];
+    const totalCount = Object.values(cart).reduce((a, b) => a + b, 0), totalVal = fmt(getSubtotal());
     let html = renderEnqueteHtml() + renderDestaquesHtml();
     cats.forEach(cat => {
       const items = itemsAtivos.filter(i => i.cat === cat); if (!items.length) return;
