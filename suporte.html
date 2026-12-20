@@ -1179,15 +1179,73 @@
     if (r?.ok) { toast("ESTOQUE REPOSTO!"); broadcastEcossistema(); await recarregarTudo(false); }
     else toast("ERRO AO REPOR", true);
   }
-
-  function renderStatusTriButtons(modoAtual) { const modo = String(modoAtual||"AUTO").trim().toUpperCase(); document.querySelectorAll("#status-tri-grid .st-tri-btn").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-mode") === modo)); }
+       function renderStatusTriButtons(modoAtual) { const modo = String(modoAtual||"AUTO").trim().toUpperCase(); document.querySelectorAll("#status-tri-grid .st-tri-btn").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-mode") === modo)); }
   async function setModoManualInstantaneo(novoModo) { const prev = PUBLIC_DATA.config.modoManual || "AUTO"; PUBLIC_DATA.config.modoManual = novoModo; recentCfgUntil = Date.now() + 18000; renderStatusTriButtons(novoModo); const r = await apiPost({ action: "updateConfig", key: "modoManual", value: novoModo }); if (!r?.ok) { PUBLIC_DATA.config.modoManual = prev; renderStatusTriButtons(prev); toast("NÃO SALVOU STATUS", true); return; } broadcastEcossistema(); toast(`STATUS: ${novoModo}`); }
-  function renderHorariosFrete() { const c = PUBLIC_DATA.config || {}; renderStatusTriButtons(c.modoManual || "AUTO"); document.getElementById("cfg-texto-hor").value = c.textoHorario || "QUA A DOM 18H30 ÀS 23H00"; diasAbertosArr = String(c.diasAbertos||"0,3,4,5,6").split(",").map(s=>s.trim()).filter(Boolean).map(Number); try { horariosPorDiaObj = c.horariosPorDia ? JSON.parse(c.horariosPorDia) : {}; } catch (e) { horariosPorDiaObj = {}; } document.getElementById("days-grid").innerHTML = DIAS_CURTO.map((lbl, idx) => `<button type="button" class="day-pill ${diasAbertosArr.includes(idx)?'active':''}" onclick="toggleDia(${idx})">${diasAbertosArr.includes(idx)?'✓ ':''}${lbl}</button>`).join(""); document.getElementById("sched-days-grid").innerHTML = DIAS_SEMANA.map((nomeDia, idx) => { if (!diasAbertosArr.includes(idx)) return ""; const d = horariosPorDiaObj[idx] || horariosPorDiaObj[String(idx)] || {}; return `<div class="sched-day-card"><div class="sched-day-title">${nomeDia}</div><div class="sched-time-pair"><div class="field"><label>Abertura</label><input type="time" id="ab-${idx}" class="input" value="${String(d.abertura||'18:30').slice(0,5)}"></div><div class="field"><label>Fechamento</label><input type="time" id="fe-${idx}" class="input" value="${String(d.fechamento||'23:00').slice(0,5)}"></div></div></div>`; }).join(""); let fr = { modo: "FIXO", f1Label: "ATÉ 4 KM", f1Val: 5, f2Label: "4 A 8 KM", f2Val: 7 }; try { if (c.freteConfig) fr = Object.assign(fr, JSON.parse(c.freteConfig)); } catch (e) {} document.getElementById("fr-modo").value = fr.modo || "FIXO"; document.getElementById("fr-f1l").value = fr.f1Label || "ATÉ 4 KM"; document.getElementById("fr-f1v").value = fmtNum(fr.f1Val ?? 5); document.getElementById("fr-f2l").value = fr.f2Label || "4 A 8 KM"; document.getElementById("fr-f2v").value = fmtNum(fr.f2Val ?? 7); document.getElementById("cfg-pix").value = c.pixChave || "+5562982851065"; document.getElementById("cfg-pagbank").value = c.pagbankLink || ""; document.getElementById("raw-logo").value = parseImgMeta(c.logoUrl||"").cleanUrl; loadImgSlot("logo", c.logoUrl||""); }
-  function toggleDia(idx) { diasAbertosArr = diasAbertosArr.includes(idx) ? diasAbertosArr.filter(d => d !== idx) : diasAbertosArr.concat(idx); PUBLIC_DATA.config.diasAbertos = diasAbertosArr.join(","); renderHorariosFrete(); }
-  async function salvarHorarios() { const novoMapa = {}; diasAbertosArr.forEach(idx => { novoMapa[idx] = { abertura: document.getElementById("ab-"+idx)?.value || "18:30", fechamento: document.getElementById("fe-"+idx)?.value || "23:00" }; }); const first = novoMapa[diasAbertosArr[0]] || { abertura: "18:30", fechamento: "23:00" }, textoHor = document.getElementById("cfg-texto-hor").value.trim().toUpperCase(); const r = await apiPost({ action: "updateConfigBatch", items: { textoHorario: textoHor, diasAbertos: diasAbertosArr.join(","), abertura: first.abertura, fechamento: first.fechamento, horariosPorDia: JSON.stringify(novoMapa) } }); if (!r?.ok) { toast("ERRO AO SALVAR HORÁRIOS", true); return; } Object.assign(PUBLIC_DATA.config, { textoHorario: textoHor, diasAbertos: diasAbertosArr.join(","), abertura: first.abertura, fechamento: first.fechamento, horariosPorDia: JSON.stringify(novoMapa) }); recentCfgUntil = Date.now() + 18000; broadcastEcossistema(); toast("HORÁRIOS SALVOS!"); }
-  async function salvarOperacaoGeral() { const freteObj = { modo: document.getElementById("fr-modo").value, f1Label: document.getElementById("fr-f1l").value.trim().toUpperCase(), f1Val: parseDec(document.getElementById("fr-f1v").value), f2Label: document.getElementById("fr-f2l").value.trim().toUpperCase(), f2Val: parseDec(document.getElementById("fr-f2v").value), f3Label: "Acima de 8 km (Consultar Uber Envios)", kmBase: 3, kmValor: 1.5 }, stLogo = IMG_SLOTS_STATE["logo"], logoVal = stLogo ? buildImgUrlDual(stLogo.cleanUrl, stLogo.site, stLogo.mob) : document.getElementById("url-logo").value.trim(), pixVal = document.getElementById("cfg-pix").value.trim(), pagVal = document.getElementById("cfg-pagbank").value.trim(); const r = await apiPost({ action: "updateConfigBatch", items: { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal, logoUrl: logoVal } }); if (!r?.ok) { toast("ERRO AO SALVAR FRETE/LOGO", true); return; } Object.assign(PUBLIC_DATA.config, { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal, logoUrl: logoVal }); recentCfgUntil = Date.now() + 18000; broadcastEcossistema(); toast("FRETE, PIX E LOGO SALVOS!"); }
+  function renderHorariosFrete() {
+    const c = PUBLIC_DATA.config || {};
+    renderStatusTriButtons(c.modoManual || "AUTO");
+    document.getElementById("cfg-texto-hor").value = c.textoHorario || "QUA A DOM 18H30 ÀS 23H00";
+    diasAbertosArr = String(c.diasAbertos||"0,3,4,5,6").split(",").map(s=>s.trim()).filter(Boolean).map(Number);
+    try { horariosPorDiaObj = c.horariosPorDia ? JSON.parse(c.horariosPorDia) : {}; } catch (e) { horariosPorDiaObj = {}; }
+    document.getElementById("days-grid").innerHTML = DIAS_CURTO.map((lbl, idx) => `<button type="button" class="day-pill ${diasAbertosArr.includes(idx)?'active':''}" onclick="toggleDia(${idx})">${diasAbertosArr.includes(idx)?'✓ ':''}${lbl}</button>`).join("");
+    document.getElementById("sched-days-grid").innerHTML = DIAS_SEMANA.map((nomeDia, idx) => { if (!diasAbertosArr.includes(idx)) return ""; const d = horariosPorDiaObj[idx] || horariosPorDiaObj[String(idx)] || {}; return `<div class="sched-day-card"><div class="sched-day-title">${nomeDia}</div><div class="sched-time-pair"><div class="field"><label>Abertura</label><input type="time" id="ab-${idx}" class="input" value="${String(d.abertura||'18:30').slice(0,5)}"></div><div class="field"><label>Fechamento</label><input type="time" id="fe-${idx}" class="input" value="${String(d.fechamento||'23:00').slice(0,5)}"></div></div></div>`; }).join("");
+    let fr = { modo: "FIXO", f1Label: "ATÉ 4 KM", f1Val: 5, f2Label: "4 A 8 KM", f2Val: 7, freeOn: false, freeMin: 80, freeScope: "F1" };
+        try { if (c.freteConfig) fr = Object.assign(fr, JSON.parse(c.freteConfig)); } catch (e) {}
+    document.getElementById("fr-modo").value = fr.modo || "FIXO";
+    document.getElementById("fr-f1l").value = fr.f1Label || "ATÉ 4 KM";
+    document.getElementById("fr-f1v").value = fmtNum(fr.f1Val ?? 5);
+    document.getElementById("fr-f2l").value = fr.f2Label || "4 A 8 KM";
+    document.getElementById("fr-f2v").value = fmtNum(fr.f2Val ?? 7);
+    if (document.getElementById("fr-free-on")) {
+      document.getElementById("fr-free-on").value = fr.freeOn ? "true" : "false";
+      document.getElementById("fr-free-min").value = fmtNum(fr.freeMin ?? 80);
+      document.getElementById("fr-free-scope").value = fr.freeScope || "F1";
+    }
 
-  /* [BLOCO 3.9] BOOTSTRAP INICIAL */
+    if (document.getElementById("fr-free-on")) {
+      document.getElementById("fr-free-on").value = fr.freeOn ? "true" : "false";
+      document.getElementById("fr-free-min").value = fmtNum(fr.freeMin ?? 80);
+      document.getElementById("fr-free-scope").value = fr.freeScope || "F1";
+    }
+    document.getElementById("cfg-pix").value = c.pixChave || "+5562982851065";
+    document.getElementById("cfg-pagbank").value = c.pagbankLink || "";
+    document.getElementById("raw-logo").value = parseImgMeta(c.logoUrl||"").cleanUrl;
+    loadImgSlot("logo", c.logoUrl||"");
+  }
+  async function salvarOperacaoGeral() {
+    const freteObj = {
+      modo: document.getElementById("fr-modo").value,
+      f1Label: document.getElementById("fr-f1l").value.trim().toUpperCase(),
+      f1Val: parseDec(document.getElementById("fr-f1v").value),
+      f2Label: document.getElementById("fr-f2l").value.trim().toUpperCase(),
+      f2Val: parseDec(document.getElementById("fr-f2v").value),
+      f3Label: "Acima de 8 km (Consultar Uber Envios)",
+      kmBase: 3,
+      kmValor: 1.5,
+      freeOn: document.getElementById("fr-free-on")?.value === "true",
+      freeMin: Math.max(0, parseDec(document.getElementById("fr-free-min")?.value || 80)),
+      freeScope: document.getElementById("fr-free-scope")?.value || "F1"
+    };
+    const stLogo = IMG_SLOTS_STATE["logo"], logoVal = stLogo ? buildImgUrlDual(stLogo.cleanUrl, stLogo.site, stLogo.mob) : document.getElementById("url-logo").value.trim(), pixVal = document.getElementById("cfg-pix").value.trim(), pagVal = document.getElementById("cfg-pagbank").value.trim();
+    const r = await apiPost({ action: "updateConfigBatch", items: { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal, logoUrl: logoVal } });
+    if (!r?.ok) { toast("ERRO AO SALVAR FRETE/LOGO", true); return; }
+    Object.assign(PUBLIC_DATA.config, { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal, logoUrl: logoVal });
+    recentCfgUntil = Date.now() + 18000;
+    broadcastEcossistema();
+    toast("FRETE, PIX E LOGO SALVOS!");
+  }
+
+    const stLogo = IMG_SLOTS_STATE["logo"], logoVal = stLogo ? buildImgUrlDual(stLogo.cleanUrl, stLogo.site, stLogo.mob) : document.getElementById("url-logo").value.trim(), pixVal = document.getElementById("cfg-pix").value.trim(), pagVal = document.getElementById("cfg-pagbank").value.trim();
+    const r = await apiPost({ action: "updateConfigBatch", items: { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal, logoUrl: logoVal } });
+    if (!r?.ok) { toast("ERRO AO SALVAR FRETE/LOGO", true); return; }
+    Object.assign(PUBLIC_DATA.config, { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal, logoUrl: logoVal });
+    recentCfgUntil = Date.now() + 18000;
+    broadcastEcossistema();
+    toast("FRETE, PIX E LOGO SALVOS!");
+  }
+
+  
+     /* [BLOCO 3.9] BOOTSTRAP INICIAL */
   renderSoundButtons();
 </script>
 </body>
