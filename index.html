@@ -1957,7 +1957,7 @@
   function cleanHHMM(val, fallback) { const m = String(val || "").trim().match(/(?:T|^)(\d{1,2}):(\d{2})/); return m ? m[1].padStart(2, "0") + ":" + m[2] : (fallback || "18:30"); }
   function fmtHora(val) { return cleanHHMM(val, "18:30").replace(":", "H"); }
   function getDaySchedule(diaIdx) { const mapa = HORARIO.horariosPorDia || {}, d = mapa[diaIdx] || mapa[String(diaIdx)] || {}; return { abertura: cleanHHMM(d.abertura, HORARIO.abertura), fechamento: cleanHHMM(d.fechamento, HORARIO.fechamento) }; }
-  function renderFreteUI() {
+    function renderFreteUI() {
     const f = FRETE_CFG, pEl = document.getElementById("freight-pills"), sEl = document.getElementById("freight-select"), lEl = document.getElementById("freight-select-label"), prev = sEl ? sEl.value : "";
     if (f.modo === "KM") {
       const v4 = Number(f.kmBase || 0) + 4 * Number(f.kmValor || 0), v8 = Number(f.kmBase || 0) + 8 * Number(f.kmValor || 0);
@@ -1971,11 +1971,11 @@
       if (sEl) sEl.innerHTML = `<option value="${v1}|${escAttr(f.f1Label)} (${v1 === 0 ? 'Grátis' : fmt(v1)})">${esc(f.f1Label)} — ${v1 === 0 ? 'Grátis' : fmt(v1)}</option><option value="${v2}|${escAttr(f.f2Label)} (${v2 === 0 ? 'Grátis' : fmt(v2)})">${esc(f.f2Label)} — ${v2 === 0 ? 'Grátis' : fmt(v2)}</option><option value="consultar|${escAttr(f.f3Label)}">${esc(f.f3Label)}</option>`;
     }
     if (sEl && prev && Array.from(sEl.options).some(o => o.value === prev)) sEl.value = prev;
-      if (pEl && f.freeOn && Number(f.freeMin || 0) > 0) {
+    if (pEl && f.freeOn && Number(f.freeMin || 0) > 0) {
       pEl.innerHTML += `<span class="info-pill" style="grid-column:1/-1; border-color:var(--green); color:#4ade80;">🚚 FRETE GRÁTIS ACIMA DE ${fmt(f.freeMin)}${f.freeScope === "F1" ? " (" + esc(f.f1Label) + ")" : ""}</span>`;
     }
-
   }
+
        function checkFreeFreight(sub, selValue) {
     if (!FRETE_CFG.freeOn || orderMode !== "delivery") return { active: false, eligible: false, missing: 0, min: 0 };
     const min = Number(FRETE_CFG.freeMin || 0);
