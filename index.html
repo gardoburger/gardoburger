@@ -2054,12 +2054,20 @@
     MENU = (data.menu || []).slice().sort((a, b) => (Number(a.ordem ?? 9999) - Number(b.ordem ?? 9999)));
     DESTAQUES = data.destaques || []; ENQUETE = data.enquete || null;
     let removedAny = false;
-    Object.keys(cart).forEach(id => { const it = MENU.find(x => x.id === id && x.ativo && !x.pausado); if (!it) { delete cart[id]; removedAny = true; } });
+        Object.keys(cart).forEach(id => { const it = MENU.find(x => x.id === id && x.ativo && !x.pausado); if (!it) { delete cart[id]; removedAny = true; } });
     if (removedAny) { saveState(); toast("UM ITEM DO CARRINHO ESGOTOU E FOI REMOVIDO", true); }
     applySiteCustomConfigUI(); renderFreteUI(); renderEmpresa(); if (isFirstLoad) loadState(); renderMenu();
+    const pdCfgLive = (typeof data !== "undefined" && data?.paddockRegras) || (typeof d !== "undefined" && d?.paddockRegras) || { ativo: true, resgateAtivo: true, ocultarSaldoSite: false };
+    window.PADDOCK_REGRAS_SITE = pdCfgLive;
+    if (pdCfgLive.ocultarSaldoSite || !pdCfgLive.resgateAtivo) {
+      if (typeof selectedLoyaltyTier !== "undefined") selectedLoyaltyTier = null;
+      const loyBox = document.getElementById("loyalty-box") || document.getElementById("paddock-box");
+      if (loyBox) loyBox.style.display = "none";
+    }
     if (document.getElementById("checkout-view").classList.contains("open")) { if (!lojaAberta || Object.keys(cart).length === 0) closeCart(); else renderCart(); }
     if (!onLoadPopupChecked && Array.isArray(SITE_CFG.customPopups) && SITE_CFG.customPopups.length) { onLoadPopupChecked = true; setTimeout(() => { if (document.getElementById("app-cardapio").style.display !== "none" && currentScreen === "grid") triggerCustomPopup("ON_LOAD", ["cardapio", "home"], false); }, 450); }
   }
+
 
   async function syncSheetRealtime(forceNoCache) {
     if (isSyncingSheet) return;
