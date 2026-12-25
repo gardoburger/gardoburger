@@ -58,7 +58,6 @@
     #app-empresa, #app-privacy, #app-adm { display: none; position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%; flex-direction: column; overflow: hidden; background: #000; z-index: 100; }
     #app-empresa.active-view, #app-privacy.active-view, #app-adm.active-view { display: flex; }
 
-    /* BOTTOM BAR (5 ABAS) */
     .app-bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 85; background: rgba(10,10,12,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1.5px solid var(--border); padding: 5px 6px calc(6px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
     .bnav-btn { position: relative; background: transparent; border: none; color: #9ca3af; flex-direction: column; gap: 2px; min-height: 46px; padding: 3px 2px; border-radius: 10px; font-size: 9.5px; text-transform: uppercase; }
     .bnav-btn .bnav-ico { font-size: 18px; line-height: 1; }
@@ -70,13 +69,7 @@
     .fab-whats-mobile.show { display: inline-flex; }
     .fab-whats-mobile:active { opacity: 1; }
 
-    /* PADRÃO UNIVERSAL DE BOTÃO SIMÉTRICO (ÍCONE EM CIMA + TEXTO EMBAIXO) */
-    .btn-tile {
-      display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
-      gap: 3px !important; min-height: 50px !important; height: 100%; padding: 6px 4px !important;
-      border-radius: 10px !important; font-size: 10px !important; line-height: 1.12 !important;
-      text-transform: uppercase; width: 100%; letter-spacing: 0.2px;
-    }
+    .btn-tile { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 3px !important; min-height: 50px !important; height: 100%; padding: 6px 4px !important; border-radius: 10px !important; font-size: 10px !important; line-height: 1.12 !important; text-transform: uppercase; width: 100%; letter-spacing: 0.2px; }
     .btn-tile .t-ico { font-size: 16px; line-height: 1; display: block; }
     .btn-tile .t-lbl { display: block; }
 
@@ -124,7 +117,6 @@
     .section-title { font-family: var(--font-title); font-size: clamp(13.5px, 2.5vw, 17px); letter-spacing: 1px; text-transform: uppercase; color: #fff; margin: 12px 0 8px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; font-weight: 900; text-align: center; }
     .section-title::before, .section-title::after { content: ""; flex: 1; max-width: 28px; height: 2px; background: var(--orange); border-radius: 2px; }
 
-    /* CARDS HORIZONTAIS COMPACTOS */
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 720px) { .grid { grid-template-columns: 1fr; gap: 7px; } }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 9px; display: grid; grid-template-columns: 78px minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "img title" "img desc" "img footer"; column-gap: 9px; row-gap: 3px; cursor: pointer; position: relative; align-items: center; overflow: hidden; width: 100%; }
@@ -152,7 +144,6 @@
     .qty-btn { background: transparent; color: var(--orange); border: none; font-size: 17px; width: 24px; min-height: 28px; padding: 0; }
     .qty-val { font-size: 13.5px; min-width: 14px; text-align: center; font-weight: 900; }
 
-    /* DESTAQUES */
     .destaques-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 6px 0; }
     .destaques-grid.single { grid-template-columns: 1fr; }
     @media (max-width: 680px) { .destaques-grid { grid-template-columns: 1fr; } }
@@ -165,7 +156,6 @@
     .dest-desc { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
     .dest-btn { width: 100%; background: var(--orange); color: #fff; border: none; padding: 8px 12px; border-radius: 9px; font-size: 12px; text-transform: uppercase; min-height: 38px; }
 
-    /* SACOLA PREMIUM ESTILO APP NATIVO (BLOCOS & DIVISORES) */
     .checkout-view { display: none; max-width: 580px; margin: 0 auto 24px; padding: 0 10px; width: 100%; }
     .checkout-view.open { display: block; }
     .sacola-topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 2px 8px; border-bottom: 1px solid var(--border); margin-bottom: 2px; }
@@ -182,7 +172,6 @@
     .pickup-store-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #09090c; border: 1px solid #262630; border-left: 4px solid var(--orange); border-radius: 11px; padding: 11px; }
     .pickup-badge-free { background: rgba(34,197,94,0.16); border: 1px solid var(--green); color: #4ade80; font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
 
-    /* ABAS & CLUSTERS */
     .app-tab-view { display: none; max-width: 680px; margin: 8px auto 24px; padding: 0 12px; width: 100%; }
     .app-tab-view.open { display: block; }
     .app-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 13px 12px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; }
@@ -243,7 +232,6 @@
     .split-pay-box { background: #08080c; border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
     .split-rest-pill { background: #141418; border: 1px dashed var(--orange); border-radius: 8px; padding: 6px; font-size: 11.5px; color: #ff9d6e; text-align: center; }
 
-    /* MODAIS */
     .item-modal-bg, .adm-login-bg, .dyn-popup-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 980; display: none; pointer-events: none; align-items: center; justify-content: center; padding: 14px 12px; }
     .item-modal-bg.open, .adm-login-bg.open, .dyn-popup-bg.open { display: flex; pointer-events: auto; }
     .item-modal-card, .adm-login-box, .dyn-popup-card { position: relative; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; max-width: 410px; width: 100%; max-height: 88vh; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
@@ -257,7 +245,6 @@
     .cs-item-info { flex: 1; min-width: 0; text-align: left; }
     .cs-add-btn { flex-shrink: 0; width: auto !important; min-width: 96px; height: 34px; min-height: 34px; padding: 0 10px !important; font-size: 11px !important; white-space: nowrap !important; }
 
-    /* RODAPÉ & CENTRAL ADM */
     .cardapio-footer { max-width: 1040px; margin: 14px auto 0; padding: 10px 12px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
     .footer-bottom-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
     .btn-footer-gardo { background: var(--surface); color: #fff; border: 1.5px solid var(--orange); padding: 5px 12px; border-radius: 9px; min-height: 34px; font-size: 11px; }
@@ -307,16 +294,21 @@
     </div>
   </div>
 
-  <!-- POP-UP PEDIDO CONFIRMADO + ENVIO WHATSAPP -->
+  <!-- POP-UP PEDIDO CONFIRMADO + ENVIO WHATSAPP + CADASTRO OPCIONAL (CADASTRAR DEPOIS) -->
   <div class="dyn-popup-bg" id="order-done-popup-bg" onclick="if(event.target===this) closeOrderDonePopup()">
     <div class="dyn-popup-card" style="border-color:var(--green);">
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeOrderDonePopup()">✕</button>
       <div class="item-modal-body" style="text-align:center; padding-top:18px; gap:10px;">
         <span class="confirm-badge done">✅ PEDIDO REGISTRADO NA CHAPA!</span>
         <h3 style="font-family:var(--font-title); font-size:15.5px; color:#fff;" id="done-pop-id">PEDIDO #G-000000</h3>
-        <p style="font-size:13px; color:var(--muted); line-height:1.4;">Seu pedido já foi recebido no nosso sistema! Clique abaixo para enviar a comanda no WhatsApp (e o comprovante do Pix, se for o caso):</p>
+        <p style="font-size:13px; color:var(--muted); line-height:1.4;">Seu pedido já foi recebido no nosso sistema! Clique abaixo para enviar a comanda no WhatsApp:</p>
         <button type="button" class="btn-whatsapp" onclick="openWhatsAppFromDonePopup()">💬 ENVIAR COMANDA NO WHATSAPP</button>
-        <button type="button" class="btn-orange" onclick="closeOrderDonePopup()">🧾 ACOMPANHAR MEU PEDIDO AO VIVO</button>
+        <div id="done-pop-cad-slot" style="display:none; flex-direction:column; gap:6px; border-top:1px solid var(--border); padding-top:10px; margin-top:2px;">
+          <p style="font-size:11.5px; color:var(--gold); font-weight:800;">🏆 Quer acumular pontos e ganhar até 12% OFF fixo no mês?</p>
+          <button type="button" class="btn-orange" onclick="irParaCadastroPosPedido()">🏆 CADASTRAR NO PADDOCK AGORA</button>
+          <button type="button" class="btn-link-subtle" onclick="closeOrderDonePopup()">Cadastrar depois • Acompanhar pedido</button>
+        </div>
+        <button type="button" id="done-pop-track-btn" class="btn-orange" onclick="closeOrderDonePopup()">🧾 ACOMPANHAR MEU PEDIDO AO VIVO</button>
       </div>
     </div>
   </div>
@@ -372,7 +364,7 @@
       </div>
     </div>
 
-    <!-- ABA 3: SACOLA PREMIUM (BLOCOS & DIVISORES ESTILO APP NATIVO) -->
+    <!-- ABA 3: SACOLA PREMIUM (BLOCOS & DIVISORES) -->
     <div class="checkout-view" id="checkout-view">
       <div class="sacola-topbar">
         <button type="button" class="sacola-back" aria-label="Voltar" onclick="openBottomTab('inicio')">‹</button>
@@ -385,11 +377,8 @@
         <button type="button" class="mode-utab" id="btn-retirada" onclick="setMode('retirada')">Retirada</button>
       </div>
 
-      <!-- BLOCO 1: ENTREGA OU RETIRADA -->
       <div class="cart-block" id="delivery-fields">
-        <div class="cart-block-head">
-          <span class="cart-block-title">📍 Entregar no endereço</span>
-        </div>
+        <div class="cart-block-head"><span class="cart-block-title">📍 Entregar no endereço</span></div>
         <div class="field">
           <label for="addr-search">BUSCAR ENDEREÇO</label>
           <input type="text" id="addr-search" placeholder="CEP ou nome da rua / setor..." oninput="buscarEnderecoDinamico('cart')">
@@ -421,7 +410,6 @@
         </div>
       </div>
 
-      <!-- BLOCO 2: ITENS DA SACOLA -->
       <div class="cart-block">
         <div class="cart-block-head">
           <span class="cart-block-title">🍔 Itens da sacola</span>
@@ -430,7 +418,6 @@
         <div id="cart-items-list"></div>
       </div>
 
-      <!-- BLOCO 3: SEUS DADOS (RÓTULOS LIMPOS) -->
       <div class="cart-block">
         <div class="cart-block-head"><span class="cart-block-title">👤 Seus dados</span></div>
         <div class="field">
@@ -449,7 +436,6 @@
         </div>
       </div>
 
-      <!-- BLOCO 4: CUPOM -->
       <div class="cart-block">
         <div class="cart-block-head"><span class="cart-block-title">🎟️ Cupom</span></div>
         <div class="two-col" style="grid-template-columns:1.35fr 0.65fr;">
@@ -459,7 +445,6 @@
         <div id="coupon-msg" style="font-size:11.5px; font-weight:800;"></div>
       </div>
 
-      <!-- BLOCO 5: PAGAMENTO & OBSERVAÇÕES -->
       <div class="cart-block">
         <div class="cart-block-head"><span class="cart-block-title">💳 Pagamento</span></div>
         <div class="field">
@@ -486,7 +471,6 @@
         <div class="field"><label for="cust-obs">OBSERVAÇÕES</label><textarea id="cust-obs" class="input" placeholder="Sem cebola, molho à parte..." oninput="saveState()"></textarea></div>
       </div>
 
-      <!-- BLOCO 6: RESUMO DE VALORES + CTA -->
       <div class="cart-block">
         <div class="cart-block-head"><span class="cart-block-title">🧾 Resumo de valores</span></div>
         <div class="totals" id="totals-box"></div>
@@ -495,7 +479,7 @@
       </div>
     </div>
 
-    <!-- ABA 4: PADDOCK (CPF + SENHA + EDITAR PERFIL) -->
+    <!-- ABA 4: PADDOCK -->
     <div class="app-tab-view" id="paddock-view">
       <div class="section-title">🏆 PADDOCK & MINHA CONTA</div>
       <div id="paddock-auth-wrap">
@@ -587,7 +571,7 @@
     <div class="scroll-body"><div class="scroll-inner" style="padding-top:12px;"><div class="app-card"><h3>POLÍTICA DE PRIVACIDADE</h3><p style="font-size:13px; color:var(--muted);">Coletamos apenas os dados necessários para entrega, atendimento via WhatsApp e programa de pontos Paddock Gardo. Contato: (62) 98285-1065.</p></div></div></div>
   </div>
 
-  <!-- CENTRAL GERENCIAL ADM (100% SIMÉTRICA: ÍCONE EM CIMA + TEXTO EMBAIXO EM TODOS OS BOTÕES) -->
+  <!-- CENTRAL GERENCIAL ADM -->
   <div id="app-adm">
     <div class="frozen-header">
       <div class="adm-top-grid">
@@ -661,7 +645,6 @@
       </div>
     </div>
   </div>
-
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const WHATSAPP_NUM = "5562982851065";
@@ -1139,12 +1122,23 @@
     fetch(API_URL, { method: "POST", redirect: "follow", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
       .then(() => { broadcastEcossistema("cardapio"); carregarMeusPedidos(); }).catch(() => {}).finally(() => { isSubmittingOrder = false; });
 
+    const logged = isClientLoggedIn();
     document.getElementById("done-pop-id").textContent = `PEDIDO ${pedidoId}`;
+    document.getElementById("done-pop-cad-slot").style.display = logged ? "none" : "flex";
+    document.getElementById("done-pop-track-btn").style.display = logged ? "inline-flex" : "none";
     document.getElementById("order-done-popup-bg").classList.add("open");
     openBottomTab("pedidos");
   }
   function openWhatsAppFromDonePopup() { if (lastOrderWaUrl) window.open(lastOrderWaUrl, "_blank", "noopener"); closeOrderDonePopup(); }
   function closeOrderDonePopup() { document.getElementById("order-done-popup-bg").classList.remove("open"); }
+  function irParaCadastroPosPedido() {
+    closeOrderDonePopup();
+    const p = document.getElementById("cust-phone").value.trim(), n = document.getElementById("cust-name").value.trim(), c = document.getElementById("cust-cpf").value.trim();
+    if (p) document.getElementById("pd-cli-phone").value = p;
+    if (n) document.getElementById("pd-cli-name").value = n;
+    if (c) document.getElementById("pd-cli-cpf").value = c;
+    openBottomTab("paddock");
+  }
 
   /* ABA 4: PADDOCK (CPF + SENHA + RESET + EDITAR PERFIL) */
   function openResetPassModal() { document.getElementById("reset-pass-modal").classList.add("open"); }
@@ -1243,7 +1237,7 @@
   }
   function pedirNovamente(pedidoId) { const p = myOrdersCache.find(x => x.id === pedidoId); if (!p || !Array.isArray(p.itens)) return; p.itens.forEach(it => { const m = MENU.find(x => x.id === it.id && x.ativo && !x.pausado); if (m) cart[m.id] = (cart[m.id] || 0) + Number(it.qty || 1); }); saveState(); renderMenu(); openBottomTab("sacola"); }
 
-  /* CENTRAL GERENCIAL ADM (100% PADRONIZADA: ÍCONE EM CIMA + TEXTO EMBAIXO) */
+  /* CENTRAL GERENCIAL ADM (100% PADRONIZADA) */
   function openAdmAuth() {
     if (!ADMIN_PIN) { try { ADMIN_PIN = localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) {} }
     if (ADMIN_PIN) { openAppView("adm"); return; }
