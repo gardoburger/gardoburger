@@ -79,7 +79,7 @@
 
     #sup-shell { position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%; display: flex; flex-direction: column; overflow: hidden; background: #000; }
 
-    /* BARRA SUPERIOR DO ECOSSISTEMA (ALINHAMENTO VERTICAL PERFEITO EM TODOS OS 5) */
+    /* BARRA SUPERIOR DO ECOSSISTEMA */
     .frozen-eco-top {
       flex-shrink: 0; width: 100%; background: rgba(10,10,13,0.98);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -105,15 +105,16 @@
     }
     .wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
 
-    .sup-status-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 2px 6px; }
-    .sup-strip-title { font-family: var(--font-title); font-size: 12.5px; letter-spacing: 0.8px; color: #fff; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* FAIXA DE TÍTULO SEM CORTE */
+    .sup-status-strip { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 2px 5px; }
+    .sup-strip-title { font-family: var(--font-title); font-size: 11px; letter-spacing: 0.6px; color: #fff; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
     .sup-strip-title span { color: var(--orange); }
-    .sup-strip-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .sync-pill { display: inline-flex; align-items: center; gap: 5px; background: #0c0c10; border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; font-size: 9px; font-weight: 900; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+    .sup-strip-right { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .sync-pill { display: inline-flex; align-items: center; gap: 4px; background: #0c0c10; border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px; font-size: 8.5px; font-weight: 900; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
     .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
     .sync-pill.syncing .sync-dot { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
     .sync-pill.err .sync-dot { background: var(--red); box-shadow: 0 0 6px var(--red); }
-    .btn-sso-exit { background: rgba(239,68,68,0.11); color: #fca5a5; border: 1px solid rgba(239,68,68,0.32); height: 26px; min-height: 26px; padding: 0 8px; border-radius: 7px; font-size: 9px; text-transform: uppercase; white-space: nowrap; }
+    .btn-sso-exit { background: rgba(239,68,68,0.11); color: #fca5a5; border: 1px solid rgba(239,68,68,0.32); height: 26px; min-height: 26px; padding: 0 8px; border-radius: 7px; font-size: 8.5px; text-transform: uppercase; white-space: nowrap; }
 
     /* ABAS CONGELADAS GLASS (4 ABAS) */
     .sticky-sup-nav {
@@ -139,7 +140,7 @@
 
     /* BOTÕES GLASS COMPACTOS */
     .sup-act { flex-direction: column; gap: 2px; min-height: 36px; height: 36px; padding: 2px 4px; border-radius: 8px; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; width: 100%; }
-    .sup-act.row { flex-direction: row; gap: 5px; font-size: 10px; min-height: 36px; height: 36px; padding: 0 8px; }
+    .sup-act.row { flex-direction: row; gap: 5px; font-size: 10px; min-height: 36px; height: 36px; padding: 0 9px; }
     .sup-act .t-ico { font-size: 13.5px; line-height: 1; }
     .sup-act .t-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .sup-act.orange { background: rgba(255, 79, 0, 0.14); color: #ff8c52; border: 1px solid rgba(255, 79, 0, 0.42); }
@@ -161,8 +162,8 @@
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 9px; width: 100%; }
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid #1e1e26; }
-    .card-head h3 { font-size: 12px; text-transform: uppercase; color: #ffffff; font-weight: 900; text-align: left; }
-    .badge-pill { font-size: 9px; font-weight: 900; background: #07070a; border: 1px solid rgba(255,79,0,0.5); color: var(--orange); padding: 2px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
+    .card-head h3 { font-size: 11.5px; text-transform: uppercase; color: #ffffff; font-weight: 900; text-align: left; flex: 1; min-width: 0; }
+    .badge-pill { font-size: 9px; font-weight: 900; background: #07070a; border: 1px solid rgba(255,79,0,0.5); color: var(--orange); padding: 2px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
 
     .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; align-items: end; }
     .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: end; }
@@ -176,43 +177,37 @@
     .input-compact { font-size: 11.5px !important; padding: 5px 7px !important; }
     input[type="time"], input[type="date"] { appearance: none; -webkit-appearance: none; padding: 5px 6px; font-size: 12.5px; text-align: center; }
 
-    /* TERMINAL FINANCEIRO — BOLSA DE VALORES COMPACTA */
-    .xp-ticker-bar {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px;
-    }
-    .xp-tick {
-      background: linear-gradient(155deg, #13131a 0%, #08080b 100%);
-      border: 1px solid #262630; border-radius: 10px; padding: 8px 7px;
-      display: flex; flex-direction: column; gap: 2px; text-align: left;
-    }
+    /* TERMINAL FINANCEIRO — BOLSA DE VALORES COMPACTA (SEM QUEBRAS) */
+    .xp-ticker-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+    .xp-tick { background: linear-gradient(155deg, #13131a 0%, #08080b 100%); border: 1px solid #262630; border-radius: 10px; padding: 8px 7px; display: flex; flex-direction: column; gap: 2px; text-align: left; }
     .xp-tick.caixa { border-left: 3px solid var(--green); }
     .xp-tick.reserva { border-left: 3px solid var(--blue); }
     .xp-tick.trend { border-left: 3px solid var(--gold); }
     .xp-tick-l { font-size: 8.5px; font-weight: 900; color: var(--muted); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .xp-tick-v { font-size: 14px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .xp-tick-s { font-size: 9px; font-weight: 800; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .xp-tick-v { font-size: clamp(12px, 3.2vw, 14.5px); font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .xp-tick-s { font-size: 8.5px; font-weight: 800; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .xp-meta-card {
       background: linear-gradient(160deg, #141008 0%, #0a0a0e 70%);
       border: 1px solid rgba(245, 166, 35, 0.45); border-radius: 12px;
-      padding: 10px 11px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px;
+      padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px;
     }
     .xp-prog-wrap { display: flex; flex-direction: column; gap: 4px; }
-    .xp-prog-head { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 900; text-transform: uppercase; }
+    .xp-prog-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10px; font-weight: 900; text-transform: uppercase; }
     .xp-prog-bar { width: 100%; height: 7px; background: #1e1e26; border-radius: 999px; overflow: hidden; }
     .xp-prog-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
     .xp-prog-fill.meta { background: linear-gradient(90deg, var(--orange), var(--gold)); }
     .xp-prog-fill.be { background: linear-gradient(90deg, #ef4444, #22c55e); }
-    .xp-meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-    .xp-mini-stat { background: rgba(0,0,0,0.45); border: 1px solid #262630; border-radius: 8px; padding: 6px 7px; display: flex; flex-direction: column; gap: 1px; }
-    .xp-mini-stat span:first-child { font-size: 8.5px; color: var(--muted); font-weight: 800; text-transform: uppercase; }
-    .xp-mini-stat strong { font-size: 12.5px; color: #fff; font-variant-numeric: tabular-nums; }
-    .xp-mini-stat small { font-size: 9px; color: var(--gold); font-weight: 800; }
+    .xp-meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .xp-mini-stat { background: rgba(0,0,0,0.45); border: 1px solid #262630; border-radius: 8px; padding: 6px 5px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .xp-mini-stat span:first-child { font-size: 8px; color: var(--muted); font-weight: 800; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .xp-mini-stat strong { font-size: clamp(10.5px, 2.8vw, 12.5px); color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .xp-mini-stat small { font-size: 8.5px; color: var(--gold); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .xp-pay-mix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
-    .xp-mix-pill { background: #0a0a0e; border: 1px solid var(--border); border-radius: 9px; padding: 7px 8px; display: flex; flex-direction: column; gap: 1px; }
-    .xp-mix-pill span { font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
-    .xp-mix-pill strong { font-size: 12.5px; color: #fff; font-variant-numeric: tabular-nums; }
+    .xp-mix-pill { background: #0a0a0e; border: 1px solid var(--border); border-radius: 9px; padding: 7px 7px; display: flex; flex-direction: column; gap: 1px; }
+    .xp-mix-pill span { font-size: 8.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .xp-mix-pill strong { font-size: clamp(11px, 3vw, 13px); color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     .xp-period-bar { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--orange); border-radius: 12px; padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 7px; }
     .xp-period-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
@@ -234,7 +229,7 @@
     .xp-kpi.neg { border-top-color: var(--red); }
     .xp-kpi.neu { border-top-color: var(--blue); }
     .xp-kpi-lbl { font-size: 9.5px; color: var(--muted); text-transform: uppercase; font-weight: 800; }
-    .xp-kpi-val { font-size: clamp(17px, 3vw, 22px); font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .xp-kpi-val { font-size: clamp(16px, 3.2vw, 22px); font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.1; white-space: nowrap; }
     .xp-kpi-sub { font-size: 10px; font-weight: 700; color: var(--muted); }
     .delta-up { color: #4ade80; font-weight: 900; } .delta-down { color: #f87171; font-weight: 900; }
 
@@ -319,7 +314,7 @@
   <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
 
   <div id="sup-shell">
-    <!-- BARRA SUPERIOR DO ECOSSISTEMA (5 MÓDULOS ALINHADOS) -->
+    <!-- BARRA SUPERIOR DO ECOSSISTEMA -->
     <header class="frozen-eco-top">
       <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
         <a class="eco-btn back" href="./"><span class="e-ico">🍔</span><span class="e-lbl">CARDÁPIO</span></a>
@@ -351,7 +346,7 @@
           <div class="sup-status-strip">
             <div class="sup-strip-title">SUPORTE <span>GARDO</span></div>
             <div class="sup-strip-right">
-              <div class="sync-pill" id="sync-pill"><span class="sync-dot"></span><span id="sync-label">SYNC AO VIVO</span></div>
+              <div class="sync-pill" id="sync-pill"><span class="sync-dot"></span><span id="sync-label">SYNC</span></div>
               <button type="button" class="btn-sso-exit" onclick="logoutSupSession()">🚪 SAIR</button>
             </div>
           </div>
@@ -367,10 +362,9 @@
           </div>
 
           <!-- ===============================================================
-               ABA 1 — TERMINAL FINANCEIRO COMPLETO (BOLSA DE VALORES GARDO)
+               ABA 1 — TERMINAL FINANCEIRO COMPLETO
                =============================================================== -->
           <section id="tab-financeiro" class="s-panel active">
-            <!-- 1. FITA DE SAÚDE (CAIXA REAL, RESERVA/APLICAÇÃO, TENDÊNCIA) -->
             <div class="xp-ticker-bar">
               <div class="xp-tick caixa">
                 <span class="xp-tick-l">💵 CAIXA REAL</span>
@@ -389,14 +383,13 @@
               </div>
             </div>
 
-            <!-- 2. META DO MÊS, PROJEÇÃO, RITMO DIÁRIO & BREAK-EVEN (CUSTO FIXO) -->
             <div class="xp-meta-card">
               <div class="card-head" style="padding-bottom:5px;">
-                <h3>🎯 META DO MÊS, PROJEÇÃO & CUSTO FIXO</h3>
-                <button type="button" class="sup-act row gold" style="width:auto; height:28px; min-height:28px; font-size:9.5px;" onclick="abrirModalMetaFin()">⚙️ EDITAR METAS</button>
+                <h3>🎯 METAS & CUSTO FIXO</h3>
+                <button type="button" class="sup-act row gold" style="width:auto; flex-shrink:0; height:28px; min-height:28px; padding:0 9px; font-size:9.5px;" onclick="abrirModalMetaFin()">⚙️ METAS</button>
               </div>
               <div class="xp-prog-wrap">
-                <div class="xp-prog-head"><span id="fin-meta-lbl" style="color:var(--gold);">META MENSAL: R$ 0,00</span><span id="fin-meta-pct" style="color:#fff;">0%</span></div>
+                <div class="xp-prog-head"><span id="fin-meta-lbl" style="color:var(--gold);">META MÊS: R$ 0,00</span><span id="fin-meta-pct" style="color:#fff;">0%</span></div>
                 <div class="xp-prog-bar"><div class="xp-prog-fill meta" id="fin-meta-bar" style="width:0%;"></div></div>
               </div>
               <div class="xp-prog-wrap">
@@ -404,13 +397,12 @@
                 <div class="xp-prog-bar"><div class="xp-prog-fill be" id="fin-be-bar" style="width:0%;"></div></div>
               </div>
               <div class="xp-meta-grid">
-                <div class="xp-mini-stat"><span>NECESSÁRIO / DIA</span><strong id="fin-need-day">R$ 0,00</strong><small id="fin-need-ord">0 ped/dia</small></div>
-                <div class="xp-mini-stat"><span>PROJEÇÃO MÊS</span><strong id="fin-proj-mes">R$ 0,00</strong><small id="fin-proj-sub">ritmo atual</small></div>
-                <div class="xp-mini-stat"><span>MÉDIA / DIA</span><strong id="fin-avg-day">R$ 0,00</strong><small id="fin-days-rem">0 dias rest.</small></div>
+                <div class="xp-mini-stat"><span>META / DIA</span><strong id="fin-need-day">R$ 0,00</strong><small id="fin-need-ord">0 ped/dia</small></div>
+                <div class="xp-mini-stat"><span>PROJEÇÃO</span><strong id="fin-proj-mes">R$ 0,00</strong><small id="fin-proj-sub">ritmo atual</small></div>
+                <div class="xp-mini-stat"><span>MÉDIA / DIA</span><strong id="fin-avg-day">R$ 0,00</strong><small id="fin-days-rem">0d rest.</small></div>
               </div>
             </div>
 
-            <!-- 3. FILTRO DE PERÍODOS & EXPORTAÇÃO -->
             <div class="xp-period-bar">
               <div class="xp-period-pills" id="fin-period-pills">
                 <button type="button" class="xp-p-btn" data-p="1d" onclick="setFinPeriod('1d')">📅 1 DIA</button>
@@ -435,7 +427,6 @@
               </div>
             </div>
 
-            <!-- 4. KPIS DO PERÍODO + MIX DE PAGAMENTOS -->
             <div class="xp-kpi-grid">
               <div class="xp-kpi pos"><div class="xp-kpi-lbl">Receita Bruta</div><div class="xp-kpi-val" id="fin-bruta">R$ 0,00</div><div class="xp-kpi-sub" id="fin-bruta-sub">0 pedidos</div></div>
               <div class="xp-kpi neg"><div class="xp-kpi-lbl">Saídas & Retiradas</div><div class="xp-kpi-val" id="fin-saidas" style="color:#f87171;">R$ 0,00</div><div class="xp-kpi-sub" id="fin-saidas-sub">0 saídas</div></div>
@@ -449,7 +440,6 @@
               <div class="xp-mix-pill"><span>💵 DINHEIRO</span><strong id="fin-mix-cash" style="color:var(--gold);">R$ 0,00</strong></div>
             </div>
 
-            <!-- 5. GRÁFICO + MOTOR DE LUCRO & CUSTOS -->
             <div class="xp-chart-card">
               <div class="xp-chart-head"><span class="xp-chart-title">📈 ENTRADAS VS SAÍDAS</span><div class="xp-legend"><span><i class="xp-dot" style="background:#22c55e;"></i>Entradas</span><span><i class="xp-dot" style="background:#ef4444;"></i>Saídas</span><span><i class="xp-dot" style="background:#F5A623;"></i>Líquido</span></div></div>
               <div class="xp-svg-wrap" id="fin-chart-svg"></div>
@@ -460,7 +450,6 @@
               <div class="xp-thermo-card down"><div class="xp-thermo-head" style="color:#f87171;">▼ CUSTOS & RETIRADAS</div><div id="fin-pull-down"></div></div>
             </div>
 
-            <!-- 6. MOVIMENTAÇÃO DE CAIXA (3 MODOS: SAÍDA / APORTE / APLICAÇÃO) -->
             <div class="card">
               <div class="card-head"><h3>💼 MOVIMENTAR CAIXA</h3><span class="badge-pill">FLUXO REAL</span></div>
               <div class="three-col">
@@ -494,19 +483,16 @@
               <button type="button" id="btn-save-ret" class="sup-act row orange" onclick="registrarMovimentacaoCaixa()">💸 REGISTRAR SAÍDA NO CAIXA</button>
             </div>
 
-            <!-- 7. APORTES & APLICAÇÕES (COM EXCLUSÃO INDIVIDUAL) -->
             <div class="card" id="fin-movs-card" style="display:none;">
               <div class="card-head"><h3>🏦 APORTES & RESERVA</h3><span class="badge-pill" style="border-color:var(--blue); color:#7dd3fc;">EDITÁVEL</span></div>
               <div class="list-stack" id="fin-movs-list"></div>
             </div>
 
-            <!-- 8. ÚLTIMAS COMPRAS & RETIRADAS (COM EDITAR & EXCLUIR INDIVIDUAL) -->
             <div class="card">
               <div class="card-head"><h3>🧾 SAÍDAS DE CAIXA</h3><span class="badge-pill">EDITAR / EXCLUIR</span></div>
               <div class="list-stack" id="fin-compras-list"></div>
             </div>
 
-            <!-- 9. ZONA DE ZERAMENTO TOTAL (LIMPEZA DE TESTES PRÉ-JANEIRO) -->
             <div class="card" style="border-color:rgba(239,68,68,0.45); background:linear-gradient(160deg, #16090b 0%, #0a0a0e 70%); margin-bottom:0;">
               <div class="card-head"><h3>🧹 ZERAR OPERAÇÃO (TESTES → REAL)</h3><span class="badge-pill" style="border-color:var(--red); color:#fca5a5;">CONFIRMAÇÃO DUPLA</span></div>
               <p style="font-size:11px; color:var(--muted); line-height:1.35;">Use para limpar os lançamentos de teste antes de iniciar o fluxo 100% real de janeiro.</p>
@@ -529,7 +515,7 @@
             </div>
 
             <div class="card">
-              <div class="card-head"><h3>➕ NOVO INSUMO NO ESTOQUE</h3><a class="sup-act row orange" style="width:auto;" href="./engenharia.html">🧪 ENGENHARIA →</a></div>
+              <div class="card-head"><h3>➕ NOVO INSUMO NO ESTOQUE</h3><a class="sup-act row orange" style="width:auto; flex-shrink:0;" href="./engenharia.html">🧪 ENGENHARIA →</a></div>
               <div class="field"><label for="ins-nome">NOME DO INSUMO *</label><input type="text" id="ins-nome" class="input" placeholder="Ex: Bacon Fatiado"></div>
               <div class="two-col">
                 <div class="field"><label for="ins-cat">CATEGORIA</label><select id="ins-cat" class="input-compact"><option>Carnes / Proteínas</option><option>Pães / Massas</option><option>Frios / Queijos</option><option>Hortifruti</option><option>Molhos / Condimentos</option><option>Embalagens</option><option>Bebidas</option><option selected>Secos / Temperos</option></select></div>
@@ -666,7 +652,7 @@
     </main>
   </div>
 
-  <!-- MODAL CONFIGURAR METAS, CUSTO FIXO & CAIXA INICIAL -->
+  <!-- MODAIS -->
   <div class="modal-bg" id="meta-fin-modal" onclick="if(event.target===this) fecharModalMetaFin()">
     <div class="modal-box">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalMetaFin()">✕</button>
@@ -686,7 +672,6 @@
     </div>
   </div>
 
-  <!-- MODAL EDITAR SAÍDA DE CAIXA -->
   <div class="modal-bg" id="edit-saida-modal" onclick="if(event.target===this) fecharModalSaida()">
     <div class="modal-box">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalSaida()">✕</button>
@@ -706,7 +691,6 @@
     </div>
   </div>
 
-  <!-- MODAL EDITAR INSUMO -->
   <div class="modal-bg" id="edit-insumo-modal" onclick="if(event.target===this) fecharModalInsumo()">
     <div class="modal-box">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalInsumo()">✕</button>
@@ -732,7 +716,6 @@
     </div>
   </div>
 
-  <!-- MODAL EXTRATO -->
   <div class="modal-bg" id="extrato-modal" onclick="if(event.target===this) fecharModalExtrato()">
     <div class="modal-box">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExtrato()">✕</button>
@@ -741,7 +724,6 @@
     </div>
   </div>
 
-  <!-- MODAL EXPORT WHATSAPP -->
   <div class="modal-bg" id="export-whats-modal" onclick="if(event.target===this) fecharModalExportWhats()">
     <div class="modal-box">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExportWhats()">✕</button>
@@ -755,12 +737,13 @@
     </div>
   </div>
 <!-- =========================================================================
-     MÓDULO 02: SCRIPT OPERACIONAL (SSO, TERMINAL FINANCEIRO, ESTOQUE & FRETE)
+     MÓDULO 02: SCRIPT OPERACIONAL (SSO 0MS VIA CACHE, TERMINAL FINANCEIRO & OPS)
      ========================================================================= -->
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const WHATSAPP_NUM = "5562982851065";
   const CACHE_KEY = "gardo_sheet_cache_v1";
+  const TELE_CACHE_KEY = "gardo_tele_cache_v1";
   const SYNC_PULSE_KEY = "gardo_sync_ts";
   const SOUND_KEY = "gardo_order_sound_v1";
   const ADM_SSO_KEY = "gardo_admin_pin_v1";
@@ -902,10 +885,11 @@
   function resetImgFrame(slot) { if (!IMG_SLOTS_STATE[slot]) return; const st = IMG_SLOTS_STATE[slot]; if (st.target === "mob") st.mob = { x: 50, y: 50, z: 100 }; else st.site = { x: 50, y: 50, z: 100 }; syncSlotInputsFromState(slot); }
   function removerImgSlot(slot) { const r = document.getElementById("raw-" + slot), u = document.getElementById("url-" + slot); if (r) r.value = ""; if (u) u.value = ""; IMG_SLOTS_STATE[slot] = { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; syncSlotInputsFromState(slot); }
 
-  /* AUTENTICAÇÃO SSO, BROADCAST & POLLING (?nocache=1) */
+  /* AUTENTICAÇÃO SSO INSTANTÂNEA (0MS VIA CACHE), BROADCAST & POLLING (4S) */
   function broadcastEcossistema() {
     const ts = String(Date.now());
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(PUBLIC_DATA)); } catch (e) {}
+    try { localStorage.setItem(TELE_CACHE_KEY, JSON.stringify(TELE_DATA)); } catch (e) {}
     try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {}
     try { if (syncChannel) syncChannel.postMessage({ ts, source: "suporte" }); } catch (e) {}
   }
@@ -935,41 +919,56 @@
     return r;
   }
 
-  async function autenticarComPin(pin, isAutoSso) {
-    const btn = document.getElementById("btn-login");
-    if (btn && !isAutoSso) { btn.disabled = true; btn.textContent = "⏳ VALIDANDO..."; }
-    ADMIN_PIN = pin;
-    const [pubRes, teleRes] = await Promise.all([
-      fetch(API_URL + "?nocache=1&t=" + Date.now(), { redirect: "follow", cache: "no-store" }).then(r => r.json()).catch(() => null),
-      apiPost({ action: "getTelemetria" })
-    ]);
-    if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR SUPORTE"; }
-    if (!teleRes || !teleRes.ok) {
-      ADMIN_PIN = "";
-      try { localStorage.removeItem(ADM_SSO_KEY); } catch (e) {}
-      if (!isAutoSso) toast(teleRes?.error || "SENHA INCORRETA", true);
-      return;
-    }
-    try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {}
-    if (pubRes?.ok) {
-      PUBLIC_DATA = pubRes;
-      loadFinCfgFromConfig(PUBLIC_DATA.config);
-      if (PUBLIC_DATA.config?.somPedido) { selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase(); try { localStorage.setItem(SOUND_KEY, selectedSoundMode); } catch (e) {} }
-    }
-    TELE_DATA = teleRes;
-    if (Array.isArray(teleRes.pedidos)) { knownOrderIds = new Set(teleRes.pedidos.map(p => String(p.id || "").trim()).filter(Boolean)); firstTeleLoad = false; }
+  function hydrateFromCacheInstant() {
+    try {
+      const pubRaw = localStorage.getItem(CACHE_KEY);
+      if (pubRaw) {
+        const p = JSON.parse(pubRaw);
+        if (p && p.ok) {
+          PUBLIC_DATA = p;
+          loadFinCfgFromConfig(PUBLIC_DATA.config);
+          if (PUBLIC_DATA.config?.somPedido) selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase();
+        }
+      }
+      const teleRaw = localStorage.getItem(TELE_CACHE_KEY);
+      if (teleRaw) {
+        const t = JSON.parse(teleRaw);
+        if (t && (Array.isArray(t.pedidos) || Array.isArray(t.saidas))) {
+          TELE_DATA = t;
+          if (Array.isArray(t.pedidos)) { knownOrderIds = new Set(t.pedidos.map(p => String(p.id || "").trim()).filter(Boolean)); firstTeleLoad = false; }
+        }
+      }
+    } catch (e) {}
+  }
+
+  function openSupAppInstant() {
     document.getElementById("login-screen").style.display = "none";
     document.getElementById("sup-app").style.display = "block";
-    renderSoundButtons(); broadcastEcossistema(); renderAll(true); setSyncStatus("ok");
+    renderSoundButtons();
+    renderAll(true);
+    setSyncStatus("syncing", "SYNC...");
     gardoPageView("/suporte", "GARDO BURGER — Suporte");
-    if (!isAutoSso) toast("ACESSO LIBERADO!");
-    if (!syncInterval) syncInterval = setInterval(() => { if (!isSyncing && !document.hidden) recarregarTudo(false); }, 5000);
+    if (!syncInterval) syncInterval = setInterval(() => { if (!isSyncing && !document.hidden) recarregarTudo(false); }, 4000);
   }
-  function doLogin() {
+
+  async function doLogin() {
     const pin = document.getElementById("pin-input").value.trim();
     if (!pin) { toast("DIGITE A SENHA", true); return; }
-    autenticarComPin(pin, false);
+    const btn = document.getElementById("btn-login");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ VALIDANDO..."; }
+    ADMIN_PIN = pin;
+    const teleRes = await apiPost({ action: "getTelemetria" });
+    if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR SUPORTE"; }
+    if (!teleRes || !teleRes.ok) { ADMIN_PIN = ""; toast(teleRes?.error || "SENHA INCORRETA", true); return; }
+    try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {}
+    TELE_DATA = teleRes;
+    try { localStorage.setItem(TELE_CACHE_KEY, JSON.stringify(TELE_DATA)); } catch (e) {}
+    if (Array.isArray(teleRes.pedidos)) { knownOrderIds = new Set(teleRes.pedidos.map(p => String(p.id || "").trim()).filter(Boolean)); firstTeleLoad = false; }
+    openSupAppInstant();
+    toast("ACESSO LIBERADO!");
+    recarregarTudo(false);
   }
+
   function logoutSupSession() {
     ADMIN_PIN = "";
     try { localStorage.removeItem(ADM_SSO_KEY); } catch (e) {}
@@ -987,6 +986,10 @@
         fetch(API_URL + "?nocache=1&t=" + Date.now(), { redirect: "follow", cache: "no-store" }).then(r => r.json()).catch(() => null),
         apiPost({ action: "getTelemetria" })
       ]);
+      if (teleRes && !teleRes.ok && String(teleRes.error || "").toLowerCase().includes("senha")) {
+        logoutSupSession();
+        return;
+      }
       if (pubRes?.ok) {
         if (Date.now() < recentCfgUntil && PUBLIC_DATA.config) pubRes.config = Object.assign({}, pubRes.config, PUBLIC_DATA.config);
         PUBLIC_DATA = pubRes;
@@ -994,9 +997,11 @@
           loadFinCfgFromConfig(PUBLIC_DATA.config);
           if (PUBLIC_DATA.config?.somPedido) { selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase(); try { localStorage.setItem(SOUND_KEY, selectedSoundMode); } catch (e) {} renderSoundButtons(); }
         }
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(PUBLIC_DATA)); } catch (e) {}
       }
       if (teleRes?.ok) {
         TELE_DATA = teleRes;
+        try { localStorage.setItem(TELE_CACHE_KEY, JSON.stringify(TELE_DATA)); } catch (e) {}
         if (Array.isArray(teleRes.pedidos)) {
           const ids = teleRes.pedidos.map(p => String(p.id || "").trim()).filter(Boolean);
           if (firstTeleLoad) { knownOrderIds = new Set(ids); firstTeleLoad = false; }
@@ -1004,7 +1009,6 @@
         }
         setSyncStatus("ok");
       } else { setSyncStatus("err"); }
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify(PUBLIC_DATA)); } catch (e) {}
       renderAll(showToast);
       if (showToast && teleRes?.ok) toast("SINCRONIZADO!");
     } catch (e) { setSyncStatus("err"); } finally { isSyncing = false; }
@@ -1033,7 +1037,7 @@
   }
 
   /* =========================================================================
-     ABA 1: TERMINAL FINANCEIRO COMPLETO (BOLSA DE VALORES + MANIPULAÇÃO TOTAL)
+     ABA 1: TERMINAL FINANCEIRO COMPLETO
      ========================================================================= */
   function isoTodaySp() { return new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); }
   function shiftIso(iso, delta) { const [y, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d + delta)).toISOString().slice(0, 10); }
@@ -1093,7 +1097,6 @@
     const margemPct = recBruta > 0 ? (recLiquida / recBruta) * 100 : 0;
     const ticketMedio = peds.length > 0 ? recBruta / peds.length : 0;
 
-    // Mix de Pagamentos (Pix / Cartão / Dinheiro)
     let mixPix = 0, mixCard = 0, mixCash = 0;
     peds.forEach(p => {
       const pg = String(p.pagamento || "").toUpperCase(), tot = parseDec(p.total || p.valor);
@@ -1103,7 +1106,6 @@
       else mixPix += tot;
     });
 
-    // Caixa Real Global & Reserva/Aplicação
     const totalEntradasAll = allValidPeds.reduce((a, p) => a + parseDec(p.total || p.valor), 0);
     const totalSaidasAll = allSaidas.reduce((a, s) => a + parseDec(s.valor), 0);
     let totalAportes = 0, totalReserva = 0;
@@ -1115,7 +1117,6 @@
     });
     const caixaReal = Number(FIN_CFG.caixaInicial || 0) + totalEntradasAll + totalAportes - totalSaidasAll - totalReserva;
 
-    // Mês Atual: Meta, Custo Fixo (Break-Even), Projeção e Necessário/Dia
     const hoje = isoTodaySp(), ym = hoje.slice(0, 7), diaHoje = Number(hoje.slice(8, 10));
     const totalDiasMes = new Date(Number(hoje.slice(0, 4)), Number(hoje.slice(5, 7)), 0).getDate();
     const pedsMes = allValidPeds.filter(p => normAnyDate(p.data || p.dataHora).startsWith(ym));
@@ -1135,7 +1136,6 @@
     const needOrdDay = tkMes > 0 ? Math.ceil(needDay / tkMes) : 0;
     const projMes = avgDiaMes > 0 ? fatMes + (avgDiaMes * diasOpRest) : fatMes;
 
-    // Tendência (7 dias atuais vs 7 dias anteriores)
     const ini7 = shiftIso(hoje, -6), fimPrev7 = shiftIso(ini7, -1), iniPrev7 = shiftIso(fimPrev7, -6);
     const rev7 = allValidPeds.filter(p => { const d = normAnyDate(p.data || p.dataHora); return d >= ini7 && d <= hoje; }).reduce((a, p) => a + parseDec(p.total || p.valor), 0);
     const revPrev7 = allValidPeds.filter(p => { const d = normAnyDate(p.data || p.dataHora); return d >= iniPrev7 && d <= fimPrev7; }).reduce((a, p) => a + parseDec(p.total || p.valor), 0);
@@ -1162,7 +1162,6 @@
   function renderFinanceiro() {
     const s = buildFinancialSnapshot(), dHtml = pct => pct >= 0 ? `<span class="delta-up">▲ +${pct.toFixed(1)}%</span>` : `<span class="delta-down">▼ ${pct.toFixed(1)}%</span>`;
 
-    // 1. Ticker Superior
     const cxEl = document.getElementById("fin-caixa-real");
     cxEl.textContent = fmt(s.caixaReal); cxEl.style.color = s.caixaReal >= 0 ? "#4ade80" : "#f87171";
     document.getElementById("fin-reserva-val").textContent = fmt(s.totalReserva);
@@ -1171,7 +1170,6 @@
     else if (s.trendPct < -1) { trEl.style.color = "#f87171"; trEl.textContent = `▼ ${s.trendPct.toFixed(0)}%`; }
     else { trEl.style.color = "#fbbf24"; trEl.textContent = "▬ 0%"; }
 
-    // 2. Meta Mensal & Break-Even (Custo Fixo)
     const metaPct = s.metaMes > 0 ? Math.min(100, (s.fatMes / s.metaMes) * 100) : 0;
     document.getElementById("fin-meta-lbl").textContent = `META MÊS: ${fmt(s.fatMes)} / ${fmt(s.metaMes)}`;
     document.getElementById("fin-meta-pct").textContent = `${metaPct.toFixed(1)}%`;
@@ -1182,7 +1180,7 @@
     const faltaBe = Math.max(0, cf - s.liqMes);
     document.getElementById("fin-be-lbl").textContent = `CUSTO FIXO: ${fmt(cf)}`;
     const beSt = document.getElementById("fin-be-st");
-    if (faltaBe <= 0) { beSt.style.color = "#4ade80"; beSt.textContent = `✓ PAGO (+${fmt(s.liqMes - cf)} LUCRO)`; }
+    if (faltaBe <= 0) { beSt.style.color = "#4ade80"; beSt.textContent = `✓ PAGO (+${fmt(s.liqMes - cf)})`; }
     else { beSt.style.color = "#fbbf24"; beSt.textContent = `FALTAM ${fmt(faltaBe)}`; }
     document.getElementById("fin-be-bar").style.width = `${bePct.toFixed(1)}%`;
 
@@ -1191,9 +1189,8 @@
     document.getElementById("fin-proj-mes").textContent = fmt(s.projMes);
     document.getElementById("fin-proj-sub").textContent = s.projMes >= s.metaMes ? "🟢 Bate a meta" : "🟡 Acelerar";
     document.getElementById("fin-avg-day").textContent = fmt(s.avgDiaMes);
-    document.getElementById("fin-days-rem").textContent = `${s.diasOpRest}d op. rest.`;
+    document.getElementById("fin-days-rem").textContent = `${s.diasOpRest}d rest.`;
 
-    // 3. KPIs do Período & Mix
     document.getElementById("fin-bruta").textContent = fmt(s.recBruta); document.getElementById("fin-bruta-sub").innerHTML = `${s.peds.length} pedidos${s.cmp ? " • " + dHtml(s.cmp.dB) : ""}`;
     document.getElementById("fin-saidas").textContent = fmt(s.totSaidas); document.getElementById("fin-saidas-sub").innerHTML = `${s.saidas.length} saídas${s.cmp ? " • " + dHtml(s.cmp.dS) : ""}`;
     const liqEl = document.getElementById("fin-liquida"); liqEl.textContent = fmt(s.recLiquida); liqEl.style.color = s.recLiquida >= 0 ? "#F5A623" : "#ef4444";
@@ -1205,7 +1202,6 @@
     document.getElementById("fin-mix-card").textContent = fmt(s.mixCard);
     document.getElementById("fin-mix-cash").textContent = fmt(s.mixCash);
 
-    // 4. Gráfico & Termômetros
     const days = s.dailyRows.slice(-14), chartBox = document.getElementById("fin-chart-svg");
     if (!days.length) chartBox.innerHTML = `<div style="text-align:center; color:var(--muted); padding:18px; font-size:12px;">Sem movimentações neste período.</div>`;
     else {
@@ -1217,7 +1213,6 @@
     document.getElementById("fin-pull-up").innerHTML = s.topUp.length ? s.topUp.slice(0,4).map(([n,v]) => `<div class="xp-thermo-item"><span>🍔 ${esc(n)}</span><span style="color:#4ade80;">+${fmt(v)}</span></div>`).join("") : `<div style="font-size:11.5px; color:var(--muted);">Aguardando vendas.</div>`;
     document.getElementById("fin-pull-down").innerHTML = s.topDown.length ? s.topDown.slice(0,4).map(([c,v]) => `<div class="xp-thermo-item"><span>💸 ${esc(c)}</span><span style="color:#f87171;">-${fmt(v)}</span></div>`).join("") : `<div style="font-size:11.5px; color:var(--muted);">Nenhuma saída lançada.</div>`;
 
-    // 5. Aportes & Aplicações
     const movs = Array.isArray(FIN_CFG.movs) ? FIN_CFG.movs : [];
     const movsCard = document.getElementById("fin-movs-card"), movsList = document.getElementById("fin-movs-list");
     if (movs.length) {
@@ -1231,7 +1226,6 @@
       }).join("");
     } else { movsCard.style.display = "none"; }
 
-    // 6. Lista de Saídas com EDITAR & EXCLUIR individual
     const recCompras = s.saidas.slice().reverse().slice(0, 30);
     document.getElementById("fin-compras-list").innerHTML = recCompras.length ? recCompras.map(x => `<div class="op-card st-cancelado"><div class="op-top"><span class="op-id">${esc(x.descricao || "SAÍDA")}</span><span class="op-tag cancelado">${esc(x.categoria || "OUTROS")}</span></div><div style="font-size:11.5px; color:var(--muted); display:flex; justify-content:space-between;"><span>📅 ${esc(normAnyDate(x.data || x.dataHora).split("-").reverse().join("/") || "HOJE")}</span><strong style="color:#f87171;">- ${fmt(x.valor)}</strong></div><div class="two-col"><button type="button" class="sup-act row orange" onclick="abrirModalSaida(${x._idx})">✏️ EDITAR</button><button type="button" class="sup-act row red" onclick="excluirSaida(${x._idx})">🗑️ EXCLUIR</button></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12px;">Nenhuma saída registrada neste período.</div>`;
   }
@@ -1506,9 +1500,13 @@
     recentCfgUntil = Date.now() + 18000; broadcastEcossistema(); toast("FRETE (3 FAIXAS), PIX E LOGO SALVOS!");
   }
 
-  /* BOOTSTRAP COM LOGIN ÚNICO (SSO) */
+  /* BOOTSTRAP INSTANTÂNEO (0MS VIA CACHE + SYNC EM SEGUNDO PLANO) */
   renderSoundButtons();
-  if (ADMIN_PIN) autenticarComPin(ADMIN_PIN, true);
+  if (ADMIN_PIN) {
+    hydrateFromCacheInstant();
+    openSupAppInstant();
+    recarregarTudo(false);
+  }
 </script>
 </body>
 </html>
