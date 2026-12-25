@@ -44,7 +44,7 @@
     html, body { width: 100%; max-width: 100vw; height: 100%; overflow: hidden; overflow-x: hidden; overscroll-behavior: none; font-family: var(--font-body); background: #000; color: var(--text); font-size: 15px; -webkit-font-smoothing: antialiased; }
     img, svg, iframe { max-width: 100%; }
     input, select, textarea, button, a { min-width: 0; max-width: 100%; }
-    button, a { font-family: var(--font-body); font-weight: 900; text-decoration: none; cursor: pointer; min-height: 38px; display: inline-flex; align-items: center; justify-content: center; text-align: center; white-space: normal; overflow-wrap: break-word; line-height: 1.2; transition: transform 0.1s ease, border-color 0.16s ease, background 0.16s ease; user-select: none; -webkit-tap-highlight-color: transparent; }
+    button, a { font-family: var(--font-body); font-weight: 900; text-decoration: none; cursor: pointer; min-height: 38px; display: inline-flex; align-items: center; justify-content: center; text-align: center; white-space: normal; overflow-wrap: break-word; line-height: 1.2; transition: transform 0.1s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease; user-select: none; -webkit-tap-highlight-color: transparent; }
     button:active:not(:disabled), a:active { transform: scale(0.97); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
     a:focus-visible, button:focus-visible, input:focus, select:focus, textarea:focus { outline: none !important; border-color: var(--orange) !important; box-shadow: 0 0 0 2px var(--orange-ring) !important; }
@@ -71,13 +71,12 @@
     .fab-whats-mobile.show { display: inline-flex; }
     .fab-whats-mobile:active { opacity: 1; }
 
-    .btn-tile { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 3px !important; min-height: 50px !important; height: 100%; padding: 6px 4px !important; border-radius: 10px !important; font-size: 10px !important; line-height: 1.12 !important; text-transform: uppercase; width: 100%; letter-spacing: 0.2px; }
-    .btn-tile .t-ico { font-size: 16px; line-height: 1; display: block; }
-    .btn-tile .t-lbl { display: block; }
+    .btn-tile { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 2px !important; min-height: 44px !important; height: 100%; padding: 5px 4px !important; border-radius: 9px !important; font-size: 9.5px !important; line-height: 1.1 !important; text-transform: uppercase; width: 100%; letter-spacing: 0.2px; white-space: nowrap !important; }
+    .btn-tile .t-ico { font-size: 15px; line-height: 1; display: block; }
+    .btn-tile .t-lbl { display: block; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
-    .frozen-header { flex-shrink: 0; width: 100%; background: #000; border-bottom: 2px solid var(--orange); padding: 6px 10px; z-index: 50; }
+    .frozen-header { flex-shrink: 0; width: 100%; background: rgba(8,8,10,0.98); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1.5px solid var(--orange); padding: 6px 10px; z-index: 50; }
     .frozen-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .adm-top-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
     .emp-cmd-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; text-align: left; }
     .emp-cmd-tag { font-size: 9px; color: var(--orange); letter-spacing: 0.8px; text-transform: uppercase; font-weight: 900; white-space: nowrap; }
     .emp-cmd-title { font-size: 12px; color: #fff; text-transform: uppercase; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -85,6 +84,28 @@
     .scroll-body { flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 12px 96px; background: #000; }
     #app-empresa .scroll-body, #app-privacy .scroll-body { padding: 0 12px calc(16px + env(safe-area-inset-bottom, 0px)); }
     .scroll-inner { max-width: 1180px; margin: 0 auto; width: 100%; }
+
+    /* CABEÇALHO & ABAS ADM REFINADOS (ESTILO COMPACTO DO RODAPÉ) */
+    #app-adm .frozen-header { padding: 4px 6px; border-bottom: 1px solid rgba(255, 79, 0, 0.35); background: rgba(10,10,13,0.98); }
+    .adm-top-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; }
+    .adm-hdr-btn { flex-direction: column; gap: 2px; min-height: 40px; height: 40px; padding: 3px 2px; border-radius: 9px; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; width: 100%; }
+    .adm-hdr-btn .h-ico { font-size: 15px; line-height: 1; }
+    .adm-hdr-btn .h-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .adm-hdr-btn.cardapio { background: rgba(255, 79, 0, 0.13); color: #ff8547; border: 1px solid rgba(255, 79, 0, 0.36); }
+    .adm-hdr-btn.sync { background: rgba(34, 197, 94, 0.12); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.34); }
+    .adm-hdr-btn.exit { background: rgba(239, 68, 68, 0.10); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.30); }
+
+    .sticky-adm-nav { position: sticky; top: 0; z-index: 45; background: rgba(10,10,13,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); margin: 0 -12px 10px; padding: 5px 8px 6px; border-bottom: 1.5px solid var(--border); box-shadow: 0 6px 16px rgba(0,0,0,0.85); }
+    .adm-tabs { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #070709; padding: 3px; border-radius: 11px; border: 1px solid #1e1e26; }
+    .adm-tab-btn { position: relative; background: transparent; color: #9ca3af; border: 1px solid transparent; flex-direction: column; gap: 2px; min-height: 40px; height: 40px; padding: 3px 2px; border-radius: 8px; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; width: 100%; }
+    .adm-tab-btn .t-ico { font-size: 15px; line-height: 1; }
+    .adm-tab-btn .t-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .adm-tab-btn.active { background: rgba(255, 79, 0, 0.16); color: #ffffff; border-color: rgba(255, 79, 0, 0.48); box-shadow: inset 0 -2px 0 var(--orange); }
+    .adm-tab-btn.active .t-lbl { color: #ff8547; }
+    .adm-subpanel { display: none; } .adm-subpanel.active { display: block; }
+    .adm-order-card { background: #08080b; border: 1.5px solid var(--border); border-left: 5px solid var(--gold); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .adm-order-card.st-pago { border-left-color: var(--green); }
+    .adm-order-card.st-cancelado { border-left-color: var(--red); opacity: 0.65; }
 
     .pos-tl { top: 4px; left: 4px; } .pos-bc { bottom: 4px; left: 50%; transform: translateX(-50%); }
     .gardo-selo-ilustrativa { position: absolute; background: rgba(10,10,12,0.9); color: #fff; border: 1px solid rgba(255,79,0,0.72); font-size: 6.5px; font-weight: 900; text-transform: uppercase; padding: 2px 4px; border-radius: 4px; z-index: 6; pointer-events: none; line-height: 1; white-space: nowrap; }
@@ -214,7 +235,7 @@
     .field label { font-size: 10px; color: #d4d4de; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
     .field input, .field select, .field textarea, .input { width: 100%; background: #07070a; border: 1.5px solid var(--border); color: #fff; padding: 7px 10px; border-radius: 9px; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; min-height: 38px; height: 38px; }
     .upper-input { text-transform: uppercase !important; }
-    .input-compact { font-size: 12.5px !important; padding: 6px 8px !important; }
+    .input-compact { font-size: 11.5px !important; padding: 6px 7px !important; }
     textarea.input { resize: none; height: 66px; text-transform: none !important; }
     .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; align-items: end; }
     .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
@@ -264,14 +285,6 @@
     .btn-footer-gardo { background: var(--surface); color: #fff; border: 1.5px solid var(--orange); padding: 5px 12px; border-radius: 9px; min-height: 34px; font-size: 11px; }
     .btn-adm-watermark { background: transparent; color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.18); padding: 5px 12px; border-radius: 9px; min-height: 34px; font-size: 11px; }
 
-    .sticky-adm-nav { position: sticky; top: 0; z-index: 45; background: #000; margin: 0 -12px 10px; padding: 7px 12px 9px; border-bottom: 2px solid var(--border); }
-    .adm-tabs { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-    .adm-tab-btn { background: var(--surface); color: var(--muted); border: 1.5px solid var(--border); }
-    .adm-tab-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); }
-    .adm-subpanel { display: none; } .adm-subpanel.active { display: block; }
-    .adm-order-card { background: #08080b; border: 1.5px solid var(--border); border-left: 5px solid var(--gold); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .adm-order-card.st-pago { border-left-color: var(--green); }
-    .adm-order-card.st-cancelado { border-left-color: var(--red); opacity: 0.65; }
     .pass-wrap { position: relative; width: 100%; display: flex; align-items: center; }
     .pass-wrap .input { padding-right: 44px; }
     .pass-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 34px; min-width: 34px; height: 32px; min-height: 32px; background: transparent; border: none; color: var(--muted); font-size: 16px; padding: 0; }
@@ -282,7 +295,7 @@
     .cmd-module-btn { background: var(--surface); border: 1.5px solid var(--border); border-top: 4px solid var(--orange); border-radius: 13px; padding: 14px; text-align: center; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
 
     /* =========================================================================
-       PÁGINA INSTITUCIONAL GARDO & POLÍTICA DE PRIVACIDADE (SUSPIRO CALIBRADO)
+       PÁGINA INSTITUCIONAL GARDO & POLÍTICA DE PRIVACIDADE
        ========================================================================= */
     .emp-wrap { max-width: 1040px; margin: 0 auto; padding: 10px 4px 6px; }
     .emp-hero-title { font-family: var(--font-title); font-size: clamp(22px, 5vw, 36px); letter-spacing: 2px; text-transform: uppercase; line-height: 1.08; text-align: center; color: #fff; }
@@ -937,22 +950,22 @@
     </div>
   </div>
 
-  <!-- CENTRAL GERENCIAL ADM -->
+  <!-- CENTRAL GERENCIAL ADM (CABEÇALHO & ABAS COMPACTAS NO PADRÃO DO RODAPÉ) -->
   <div id="app-adm">
     <div class="frozen-header">
       <div class="adm-top-grid">
-        <button type="button" class="btn-orange btn-tile" onclick="openAppView('cardapio')"><span class="t-ico">🍔</span><span class="t-lbl">CARDÁPIO</span></button>
-        <button type="button" class="btn-green btn-tile" onclick="atualizarTudoAdmOnline()"><span class="t-ico">🔄</span><span class="t-lbl">ATUALIZAR</span></button>
-        <button type="button" class="btn-del-fast btn-tile" onclick="logoutAdmSession()"><span class="t-ico">🚪</span><span class="t-lbl">SAIR</span></button>
+        <button type="button" class="adm-hdr-btn cardapio" onclick="openAppView('cardapio')"><span class="h-ico">🍔</span><span class="h-lbl">CARDÁPIO</span></button>
+        <button type="button" class="adm-hdr-btn sync" onclick="atualizarTudoAdmOnline()"><span class="h-ico">🔄</span><span class="h-lbl">ATUALIZAR</span></button>
+        <button type="button" class="adm-hdr-btn exit" onclick="logoutAdmSession()"><span class="h-ico">🚪</span><span class="h-lbl">SAIR</span></button>
       </div>
     </div>
     <div class="scroll-body" id="adm-scroll">
       <div class="scroll-inner">
         <div class="sticky-adm-nav">
           <nav class="adm-tabs">
-            <button type="button" class="adm-tab-btn btn-tile active" id="adm-tab-live" onclick="switchAdmTab('live')"><span class="t-ico">⚡</span><span class="t-lbl">PEDIDOS</span></button>
-            <button type="button" class="adm-tab-btn btn-tile" id="adm-tab-msgs" onclick="switchAdmTab('msgs')"><span class="t-ico">💬</span><span class="t-lbl">MSGS & POP-UP</span></button>
-            <button type="button" class="adm-tab-btn btn-tile" id="adm-tab-modulos" onclick="switchAdmTab('modulos')"><span class="t-ico">🛠️</span><span class="t-lbl">PAINÉIS</span></button>
+            <button type="button" class="adm-tab-btn active" id="adm-tab-live" onclick="switchAdmTab('live')"><span class="t-ico">⚡</span><span class="t-lbl">PEDIDOS</span></button>
+            <button type="button" class="adm-tab-btn" id="adm-tab-msgs" onclick="switchAdmTab('msgs')"><span class="t-ico">💬</span><span class="t-lbl">MSGS & POP-UP</span></button>
+            <button type="button" class="adm-tab-btn" id="adm-tab-modulos" onclick="switchAdmTab('modulos')"><span class="t-ico">🛠️</span><span class="t-lbl">PAINÉIS</span></button>
           </nav>
         </div>
 
