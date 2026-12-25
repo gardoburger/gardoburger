@@ -215,20 +215,20 @@
     .cart-block-title { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: #fff; }
     .cart-block-action { background: transparent; border: none; color: var(--orange); font-size: 11.5px; min-height: 28px; padding: 0 4px; text-transform: uppercase; }
 
-    /* RETIRADA COM SELO GRÁTIS + BOTÃO COMPACTO OBTER ROTA */
-    .pickup-store-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #09090c; border: 1px solid #262630; border-left: 4px solid var(--orange); border-radius: 11px; padding: 11px; }
-    .pickup-right-col { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
-    .pickup-badge-free { background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.55); color: #4ade80; font-size: 10px; font-weight: 900; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-    .pickup-route-btn { background: rgba(255, 79, 0, 0.13); color: #ff8c52; border: 1px solid rgba(255, 79, 0, 0.42); border-radius: 8px; height: 30px; min-height: 30px; padding: 0 9px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; gap: 4px; }
+    /* RETIRADA: ENDEREÇO LIMPO + BOTÃO OBTER ROTA ABAIXO DO TEXTO */
+    .pickup-store-card { display: flex; flex-direction: column; gap: 9px; background: #09090c; border: 1px solid #262630; border-left: 4px solid var(--orange); border-radius: 11px; padding: 11px; text-align: left; }
+    .pickup-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pickup-badge-free { background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.55); color: #4ade80; font-size: 10px; font-weight: 900; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+    .pickup-route-btn { width: 100%; background: rgba(255, 79, 0, 0.13); color: #ff8c52; border: 1px solid rgba(255, 79, 0, 0.42); border-radius: 8px; height: 34px; min-height: 34px; padding: 0 10px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; gap: 5px; }
 
-    /* CARTÃO DINÂMICO DE FRETE (INFORMATIVO -> VALOR PELA DISTÂNCIA) */
-    .freight-auto-card { background: #09090c; border: 1.5px solid var(--orange); border-radius: 11px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; transition: border-color 0.2s ease, background 0.2s ease; }
+    /* CARTÃO DINÂMICO DE FRETE (TOPO: TÍTULO + VALOR | BASE: SUBTÍTULO LARGURA TOTAL) */
+    .freight-auto-card { background: #09090c; border: 1.5px solid var(--orange); border-radius: 11px; padding: 10px 11px; display: flex; flex-direction: column; gap: 4px; text-align: left; transition: border-color 0.2s ease, background 0.2s ease; }
     .freight-auto-card.info { border: 1px dashed rgba(255, 79, 0, 0.55); background: rgba(255, 79, 0, 0.05); }
     .freight-auto-card.free { border-color: var(--green); background: #07190e; }
-    .freight-auto-left { display: flex; flex-direction: column; gap: 2px; text-align: left; flex: 1; min-width: 0; }
+    .freight-auto-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .freight-auto-title { font-size: 11.5px; font-weight: 900; color: #fff; text-transform: uppercase; }
-    .freight-auto-sub { font-size: 11px; color: var(--muted); line-height: 1.3; }
-    .freight-auto-val { font-size: 14.5px; font-weight: 900; color: var(--gold); white-space: nowrap; flex-shrink: 0; }
+    .freight-auto-sub { font-size: 11px; color: var(--muted); line-height: 1.32; }
+    .freight-auto-val { font-size: 13.5px; font-weight: 900; color: var(--gold); white-space: nowrap; flex-shrink: 0; }
     .freight-auto-val.hide { display: none; }
 
     .pay-rule-note { background: #09090c; border-left: 3px solid var(--gold); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
@@ -647,15 +647,15 @@
         </div>
         <input type="hidden" id="cust-lat"><input type="hidden" id="cust-lng"><input type="hidden" id="freight-select" value="">
         <div class="freight-auto-card info" id="freight-auto-card">
-          <div class="freight-auto-left">
+          <div class="freight-auto-top">
             <span class="freight-auto-title" id="freight-auto-title">🔎 CALCULE SEU FRETE</span>
-            <span class="freight-auto-sub" id="freight-auto-sub">Digite seu CEP ou endereço acima para calcular a taxa de entrega pela distância.</span>
+            <span class="freight-auto-val hide" id="freight-auto-val"></span>
           </div>
-          <span class="freight-auto-val hide" id="freight-auto-val"></span>
+          <span class="freight-auto-sub" id="freight-auto-sub">Digite seu CEP ou endereço acima para calcular a taxa de entrega pela distância.</span>
         </div>
-        <div class="field"><label for="cust-cep">CEP</label><input type="tel" id="cust-cep" maxlength="9" placeholder="00000-000" oninput="saveState()"></div>
-        <div class="field"><label for="cust-rua">RUA / AVENIDA *</label><input type="text" id="cust-rua" class="upper-input" placeholder="NOME DA RUA" oninput="saveState()"></div>
-        <div class="field"><label for="cust-bairro">BAIRRO / SETOR *</label><input type="text" id="cust-bairro" class="upper-input" placeholder="SETOR / BAIRRO" oninput="saveState()"></div>
+        <div class="field"><label for="cust-cep">CEP</label><input type="tel" id="cust-cep" maxlength="9" placeholder="00000-000" oninput="onManualAddrEdit()"></div>
+        <div class="field"><label for="cust-rua">RUA / AVENIDA *</label><input type="text" id="cust-rua" class="upper-input" placeholder="NOME DA RUA" oninput="onManualAddrEdit()"></div>
+        <div class="field"><label for="cust-bairro">BAIRRO / SETOR *</label><input type="text" id="cust-bairro" class="upper-input" placeholder="SETOR / BAIRRO" oninput="onManualAddrEdit()"></div>
         <div class="two-col">
           <div class="field"><label for="cust-num">NÚMERO</label><input type="text" id="cust-num" class="upper-input" placeholder="OPCIONAL / S/N" oninput="saveState()"></div>
           <div class="field"><label for="cust-comp">COMPLEMENTO</label><input type="text" id="cust-comp" class="upper-input" placeholder="QD, LT, APTO" oninput="saveState()"></div>
@@ -666,14 +666,12 @@
       <div class="cart-block" id="pickup-fields" style="display:none;">
         <div class="cart-block-head"><span class="cart-block-title">🏪 Endereço de retirada</span></div>
         <div class="pickup-store-card">
-          <div style="text-align:left;">
+          <div class="pickup-head-row">
             <strong style="font-size:13.5px; color:#fff;">GARDO BURGER</strong>
-            <div style="font-size:12px; color:var(--muted); margin-top:2px;">Rua Tupi, Qd 27 - Lt 23<br>Setor Urias Magalhães, Goiânia - GO</div>
-          </div>
-          <div class="pickup-right-col">
             <span class="pickup-badge-free">Grátis</span>
-            <a class="pickup-route-btn" href="https://www.google.com/maps/dir/?api=1&destination=-16.6432,-49.2869" target="_blank" rel="noopener">📍 OBTER ROTA</a>
           </div>
+          <div style="font-size:12px; color:var(--muted); line-height:1.38;">Rua Tupi, Qd 27 - Lt 23<br>Setor Urias Magalhães, Goiânia - GO</div>
+          <a class="pickup-route-btn" href="https://www.google.com/maps/dir/?api=1&destination=-16.6432,-49.2869" target="_blank" rel="noopener">📍 OBTER ROTA</a>
         </div>
       </div>
 
@@ -1050,7 +1048,7 @@
           <div id="adm-live-list"></div>
         </div>
 
-        <!-- ABA ADM 2: PEDIDO ADM (MANUAL WHATSAPP / BALCÃO + CRM) -->
+        <!-- ABA ADM 2: PEDIDO ADM -->
         <div id="adm-panel-manual" class="adm-subpanel">
           <div class="app-card" style="margin-bottom:0;">
             <h3 style="font-size:12.5px; text-transform:uppercase; color:var(--gold); text-align:center;">📝 LANÇAR PEDIDO MANUAL (WHATSAPP / BALCÃO)</h3>
@@ -1104,7 +1102,7 @@
           </div>
         </div>
 
-        <!-- ABA ADM 3: CUPONS DE DESCONTO -->
+        <!-- ABA ADM 3: CUPONS -->
         <div id="adm-panel-cupons" class="adm-subpanel">
           <div class="app-card">
             <h3 style="font-size:12.5px; text-transform:uppercase; color:var(--gold); text-align:center;">🎟️ CRIAR CUPOM DE DESCONTO</h3>
@@ -1191,8 +1189,7 @@
     </div>
   </div>
 
-
-     <script>
+<script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const WHATSAPP_NUM = "5562982851065";
   const LOJA_GEO = { lat: -16.6432, lng: -49.2869, nome: "GARDO BURGER", end: "Rua Tupi, Qd 27 Lt 23, Setor Urias Magalhaes, Goiania - GO" };
@@ -1437,6 +1434,18 @@
     const dLat = rad(lat2 - lat1), dLng = rad(lng2 - lng1);
     const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
     return Number((R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.25).toFixed(1));
+  }
+  function onManualAddrEdit() {
+    const cepVal = (document.getElementById("cust-cep")?.value || "").replace(/\D/g, "");
+    const ruaVal = (document.getElementById("cust-rua")?.value || "").trim();
+    const baiVal = (document.getElementById("cust-bairro")?.value || "").trim();
+    if (!cepVal && !ruaVal && !baiVal) {
+      document.getElementById("cust-lat").value = "";
+      document.getElementById("cust-lng").value = "";
+      atualizarFreteAutomaticoPorCoords("", "");
+      return;
+    }
+    saveState();
   }
   function atualizarFreteAutomaticoPorCoords(latRaw, lngRaw) {
     const lat = parseFloat(latRaw), lng = parseFloat(lngRaw), f = FRETE_CFG;
@@ -2534,8 +2543,57 @@
   function generatePixPayload(chave, nome, cidade, valor) { const mai = emvField("26", emvField("00", "br.gov.bcb.pix") + emvField("01", chave.trim())); let p = "000201" + mai + "520400005303986"; if (valor > 0) p += emvField("54", valor.toFixed(2)); p += "5802BR" + emvField("59", (nome || "GARDO BURGER").slice(0, 25)) + emvField("60", (cidade || "GOIANIA").slice(0, 15)) + emvField("62", emvField("05", "***")) + "6304"; return p + crc16(p); }
   function copyPix() { if (currentPixCode) navigator.clipboard.writeText(currentPixCode).then(() => toast("CÓDIGO PIX COPIADO!")); }
 
-  function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, orderMode, activeCoupon, name: document.getElementById("cust-name").value, cpf: document.getElementById("cust-cpf").value, phone: document.getElementById("cust-phone").value, freight: document.getElementById("freight-select").value, cep: document.getElementById("cust-cep").value, rua: document.getElementById("cust-rua").value, bairro: document.getElementById("cust-bairro").value, num: document.getElementById("cust-num").value, comp: document.getElementById("cust-comp").value, ref: document.getElementById("cust-ref").value, lat: document.getElementById("cust-lat").value, lng: document.getElementById("cust-lng").value, pay: document.getElementById("pay-method").value, troco: document.getElementById("cust-troco").value, obs: document.getElementById("cust-obs").value })); } catch (e) {} }
-  function loadState() { try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (!d) return; if (d.cart) cart = d.cart; if (d.orderMode) orderMode = d.orderMode; activeCoupon = (d.activeCoupon && isCouponEligible(d.activeCoupon)) ? d.activeCoupon : null; syncCouponInputUI(); ["name","cpf","phone","cep","rua","bairro","num","comp","ref","lat","lng","troco","obs"].forEach(k => { const el = document.getElementById("cust-" + k); if (el && d[k]) el.value = d[k]; }); setMode(orderMode, true); if (d.pay) { const pEl = document.getElementById("pay-method"); if (pEl && Array.from(pEl.options).some(o => o.value === d.pay)) pEl.value = d.pay; } if (d.lat && d.lng) atualizarFreteAutomaticoPorCoords(d.lat, d.lng); } catch (e) {} }
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        freightVer: 2,
+        addrSearched: (document.getElementById("addr-search")?.value || "").trim(),
+        cart, orderMode, activeCoupon,
+        name: document.getElementById("cust-name").value,
+        cpf: document.getElementById("cust-cpf").value,
+        phone: document.getElementById("cust-phone").value,
+        freight: document.getElementById("freight-select").value,
+        cep: document.getElementById("cust-cep").value,
+        rua: document.getElementById("cust-rua").value,
+        bairro: document.getElementById("cust-bairro").value,
+        num: document.getElementById("cust-num").value,
+        comp: document.getElementById("cust-comp").value,
+        ref: document.getElementById("cust-ref").value,
+        lat: document.getElementById("cust-lat").value,
+        lng: document.getElementById("cust-lng").value,
+        pay: document.getElementById("pay-method").value,
+        troco: document.getElementById("cust-troco").value,
+        obs: document.getElementById("cust-obs").value
+      }));
+    } catch (e) {}
+  }
+  function loadState() {
+    try {
+      const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (!d) return;
+      if (d.cart) cart = d.cart;
+      if (d.orderMode) orderMode = d.orderMode;
+      activeCoupon = (d.activeCoupon && isCouponEligible(d.activeCoupon)) ? d.activeCoupon : null;
+      syncCouponInputUI();
+      ["name","cpf","phone","cep","rua","bairro","num","comp","ref","troco","obs"].forEach(k => {
+        const el = document.getElementById("cust-" + k); if (el && d[k]) el.value = d[k];
+      });
+      setMode(orderMode, true);
+      if (d.pay) { const pEl = document.getElementById("pay-method"); if (pEl && Array.from(pEl.options).some(o => o.value === d.pay)) pEl.value = d.pay; }
+      if (d.freightVer === 2 && d.addrSearched && d.lat && d.lng) {
+        const sEl = document.getElementById("addr-search"); if (sEl) sEl.value = d.addrSearched;
+        document.getElementById("cust-lat").value = d.lat;
+        document.getElementById("cust-lng").value = d.lng;
+        atualizarFreteAutomaticoPorCoords(d.lat, d.lng);
+      } else {
+        document.getElementById("cust-lat").value = "";
+        document.getElementById("cust-lng").value = "";
+        document.getElementById("freight-select").value = "";
+        lastCalcDistKm = null;
+        isFreightTier3 = false;
+        updateFreightAutoCardUI();
+      }
+    } catch (e) {}
+  }
 
   async function syncSheetRealtime(noCache) {
     if (isSyncingSheet) return; isSyncingSheet = true;
@@ -2555,3 +2613,5 @@
 </script>
 </body>
 </html>
+
+     
