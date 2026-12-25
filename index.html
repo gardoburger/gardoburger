@@ -5,7 +5,6 @@
      MÓDULO 01: CABEÇALHO, PWA, METADADOS, ANALYTICS, SEO & DESIGN SYSTEM (CSS)
      ========================================================================= -->
 <head>
-  <!-- [BLOCO 1.1] METADADOS, VIEWPORT, PWA & SEO BÁSICO -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="theme-color" content="#111111">
@@ -16,10 +15,8 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./icon-192.png">
   <title>GARDO BURGER — Melhor Hambúrguer Artesanal Delivery em Goiânia | Setor Urias Magalhães</title>
-  <meta name="description" content="Peça na GARDO BURGER: hambúrguer artesanal em Goiânia com delivery expresso no Setor Urias Magalhães, Região Norte e Noroeste. Blend bovino suculento no pão brioche, X-SUZUKA, X-DAYTONA, X-INTERLAGOS e Molho Supremo sem conservantes. Aberto de quarta a domingo a partir das 18h30.">
-  <meta name="keywords" content="gardo burger, hamburgueria goiania, hamburguer artesanal goiania, melhor hamburguer goiania, hamburguer delivery aberto agora goiania, pedir hamburguer online goiania, blend bovino artesanal, geleia de bacon artesanal, molho supremo gardo, x-suzuka, x-daytona, x-interlagos, x-monza, delivery setor urias magalhaes, jardim balneario meia ponte, goiania 2, jardim guanabara, crimeia oeste, crimeia leste, gentil meirelles, candida de morais, morada do sol, vila finsocial, recanto do bosque, jardim curitiba">
+  <meta name="description" content="Peça na GARDO BURGER: hambúrguer artesanal em Goiânia com delivery expresso no Setor Urias Magalhães, Região Norte e Noroeste. Blend bovino suculento no pão brioche, X-SUZUKA, X-DAYTONA, X-INTERLAGOS e Molho Supremo sem conservantes.">
 
-  <!-- [BLOCO 1.2] GOOGLE ANALYTICS 4 (G-NNYPDQ2C7V) & GTM (GTM-NZ6L95PM) + ESPELHO TELEMETRIA -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNYPDQ2C7V"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -28,22 +25,15 @@
     gtag('config', 'G-NNYPDQ2C7V', { send_page_view: false });
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js', gtm_id: 'GTM-NZ6L95PM' });
     const GARDO_SESSION_ID = (function(){ try { let s = sessionStorage.getItem("gardo_sid"); if (!s) { s = "S-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6); sessionStorage.setItem("gardo_sid", s); } return s; } catch (e) { return "S-" + Date.now(); } })();
-    function gardoTrack(eventName, params) { try { const payload = Object.assign({ gtm_container: 'GTM-NZ6L95PM' }, params || {}); if (typeof gtag === 'function') gtag('event', eventName, payload); if (Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({ event: eventName }, payload)); if (typeof window._gardoMirrorAnalytics === 'function') window._gardoMirrorAnalytics(eventName, payload); } catch (e) {} }
+    function gardoTrack(eventName, params) { try { const payload = Object.assign({ gtm_container: 'GTM-NZ6L95PM' }, params || {}); if (typeof gtag === 'function') gtag('event', eventName, payload); if (Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({ event: eventName }, payload)); } catch (e) {} }
     function gardoPageView(viewPath, viewTitle) { gardoTrack('page_view', { page_path: viewPath, page_title: viewTitle, page_location: window.location.href }); }
   </script>
 
-  <!-- [BLOCO 1.3] SEO ESTRUTURADO GOOGLE (SCHEMA.ORG RESTAURANT) -->
-  <script type="application/ld+json" id="gardo-schema-json">
-  {"@context":"https://schema.org","@type":"Restaurant","name":"GARDO BURGER","url":"https://gardoburger.com.br/","telephone":"+55-62-98285-1065","servesCuisine":["Hambúrguer Artesanal","Delivery Express"],"priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"Rua Tupi, Qd 27 - Lt 23, Setor Urias Magalhães","addressLocality":"Goiânia","addressRegion":"GO","postalCode":"74565-650","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-16.6432,"longitude":-49.2869},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"18:30","closes":"23:00"}],"sameAs":["https://www.instagram.com/gardoburger/"]}
-  </script>
-
-  <!-- [BLOCO 1.4] FONTES & PRECONNECT -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://wsrv.nl">
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@600;700;800;900&family=Orbitron:wght@700;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-  <!-- [BLOCO 1.5] FOLHA DE ESTILOS (CSS — APP PWA PREMIUM + CARDS COMPACTOS + BOTTOM BAR) -->
   <style>
     :root {
       --bg: #000000; --surface: #111111; --surface-2: #18181c; --border: #26262c;
@@ -56,7 +46,7 @@
     html, body { width: 100%; max-width: 100vw; height: 100%; overflow: hidden; overflow-x: hidden; overscroll-behavior: none; font-family: var(--font-body); background: #000; color: var(--text); font-size: 15px; -webkit-font-smoothing: antialiased; }
     img, svg, iframe, video { max-width: 100%; }
     input, select, textarea, button, a { min-width: 0; max-width: 100%; }
-    button, a { font-family: var(--font-body); font-weight: 900; text-decoration: none; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; text-align: center; white-space: normal; overflow-wrap: break-word; line-height: 1.2; transition: transform 0.1s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease; user-select: none; -webkit-tap-highlight-color: transparent; }
+    button, a { font-family: var(--font-body); font-weight: 900; text-decoration: none; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; text-align: center; white-space: normal; overflow-wrap: break-word; line-height: 1.2; transition: transform 0.1s ease, border-color 0.16s ease, background 0.16s ease; user-select: none; -webkit-tap-highlight-color: transparent; }
     button:active:not(:disabled), a:active { transform: scale(0.97); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
     a:focus-visible, button:focus-visible, input:focus, select:focus, textarea:focus { outline: none !important; border-color: var(--orange) !important; box-shadow: 0 0 0 2px var(--orange-ring) !important; }
@@ -70,7 +60,7 @@
     #app-empresa, #app-privacy, #app-adm { display: none; position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%; flex-direction: column; overflow: hidden; background: #000; z-index: 100; }
     #app-empresa.active-view, #app-privacy.active-view, #app-adm.active-view { display: flex; }
 
-    /* BOTTOM NAVIGATION BAR (5 ABAS — ESTILO APP PREMIUM) */
+    /* BOTTOM NAVIGATION BAR (5 ABAS) */
     .app-bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 85; background: rgba(10,10,12,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1.5px solid var(--border); padding: 5px 6px calc(6px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; box-shadow: 0 -8px 24px rgba(0,0,0,0.85); }
     .bnav-btn { position: relative; background: transparent; border: none; color: #9ca3af; flex-direction: column; gap: 2px; min-height: 46px; padding: 3px 2px; border-radius: 10px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.2px; }
     .bnav-btn .bnav-ico { font-size: 18px; line-height: 1; }
@@ -78,10 +68,8 @@
     .bnav-badge { position: absolute; top: 2px; right: 18%; background: var(--orange); color: #fff; font-size: 9.5px; font-weight: 900; min-width: 17px; height: 17px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px; border: 1.5px solid #000; }
     .bnav-badge.show { display: inline-flex; }
 
-    /* FAB WHATSAPP MANTIDO ACIMA DA BOTTOM BAR */
-    .fab-whats-mobile { position: fixed; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); right: 12px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; border-radius: 50%; background: rgba(10, 22, 15, 0.92); backdrop-filter: blur(6px); border: 1.5px solid rgba(37, 211, 102, 0.85); z-index: 88; padding: 0; display: none; animation: whatsSubtlePulse 2.8s ease-in-out infinite; }
+    .fab-whats-mobile { position: fixed; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); right: 12px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; border-radius: 50%; background: rgba(10, 22, 15, 0.92); backdrop-filter: blur(6px); border: 1.5px solid rgba(37, 211, 102, 0.85); z-index: 88; padding: 0; display: none; }
     .fab-whats-mobile.show { display: inline-flex; }
-    @keyframes whatsSubtlePulse { 0%, 100% { box-shadow: 0 4px 14px rgba(0,0,0,0.7), 0 0 0 0 rgba(37,211,102,0.42); transform: scale(1); } 50% { box-shadow: 0 4px 14px rgba(0,0,0,0.7), 0 0 10px 4px rgba(37,211,102,0.14); transform: scale(1.04); } }
 
     .frozen-header { flex-shrink: 0; width: 100%; background: #000; border-bottom: 2px solid var(--orange); padding: 7px 12px; z-index: 50; }
     .frozen-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -92,20 +80,12 @@
     .scroll-body { flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 12px 96px; background: #000; }
     .scroll-inner { max-width: 1180px; margin: 0 auto; width: 100%; }
 
-    .pos-tl, .seal-pos-tl { top: 4px; left: 4px; } .pos-tc { top: 4px; left: 50%; transform: translateX(-50%); } .pos-tr, .seal-pos-tr { top: 4px; right: 4px; }
-    .pos-ml { top: 50%; left: 4px; transform: translateY(-50%); } .pos-mc { top: 50%; left: 50%; transform: translate(-50%,-50%); } .pos-mr { top: 50%; right: 4px; transform: translateY(-50%); }
-    .pos-bl, .seal-pos-bl { bottom: 4px; left: 4px; } .pos-bc { bottom: 4px; left: 50%; transform: translateX(-50%); } .pos-br, .seal-pos-br { bottom: 4px; right: 4px; }
+    .pos-tl { top: 4px; left: 4px; } .pos-bc { bottom: 4px; left: 50%; transform: translateX(-50%); }
     .gardo-selo-ilustrativa { position: absolute; background: rgba(10,10,12,0.9); color: #fff; border: 1px solid rgba(255,79,0,0.72); font-size: 6.5px; font-weight: 900; text-transform: uppercase; padding: 2px 4px; border-radius: 4px; z-index: 6; pointer-events: none; line-height: 1; white-space: nowrap; }
-    .custom-tag-badge { position: absolute; z-index: 7; pointer-events: none; font-size: 8px; font-weight: 900; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; line-height: 1.1; border: 1px solid rgba(255,255,255,0.22); }
-    .custom-tag-inline { display: inline-flex; align-items: center; font-size: 10px; font-weight: 900; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
-    .custom-tags-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 4px auto; width: 100%; }
-    .cms-custom-slot { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; width: 100%; }
-    .cms-block-card { background: linear-gradient(135deg, #16161b 0%, #0d0d10 100%); border: 1.5px solid var(--orange); border-radius: 14px; padding: 13px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; }
-    .cms-block-card img { width: 100%; max-height: 170px; object-fit: contain; border-radius: 9px; background: #050506; }
 
     .hero { background: #000; border-bottom: 1px solid var(--border); padding: 6px 12px 9px; text-align: center; display: flex; flex-direction: column; align-items: center; }
     .badge-status { display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: rgba(34,197,94,0.12); color: #4ade80; border: 1.5px solid rgba(34,197,94,0.45); padding: 4px 12px; border-radius: 999px; text-transform: uppercase; margin-bottom: 5px; font-weight: 900; }
-    .badge-status::before { content: ""; width: 7px; height: 7px; flex-shrink: 0; background: var(--green); border-radius: 50%; box-shadow: 0 0 8px var(--green); }
+    .badge-status::before { content: ""; width: 7px; height: 7px; flex-shrink: 0; background: var(--green); border-radius: 50%; }
     .badge-status.loading { background: rgba(245,166,35,0.14); color: #fbbf24; border-color: rgba(245,166,35,0.5); }
     .badge-status.loading::before { background: var(--gold); }
     .badge-status.closed { background: rgba(239,68,68,0.12); color: #f87171; border-color: rgba(239,68,68,0.45); }
@@ -118,7 +98,7 @@
     .brand-logo.show { display: block; }
     .hero h1 { font-family: var(--font-title); font-size: clamp(18px, 4.2vw, 29px); letter-spacing: 1.5px; text-transform: uppercase; color: #fff; font-weight: 900; line-height: 1.1; }
     .hero h1 span { color: var(--orange); }
-    .hero .slogan { font-family: var(--font-accent); font-size: clamp(10.5px, 2.2vw, 13.5px); color: var(--gold); margin-top: 2px; letter-spacing: 0.7px; text-transform: uppercase; font-weight: 800; }
+    .hero .slogan { font-family: var(--font-accent); font-size: clamp(10.5px, 2.2vw, 13.5px); color: var(--gold); margin-top: 2px; text-transform: uppercase; font-weight: 800; }
     .hero .sub-desc { font-size: clamp(11px, 2vw, 12.5px); color: var(--muted); margin: 3px auto 6px; max-width: 660px; line-height: 1.32; }
     .info-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; width: 100%; max-width: 440px; margin: 0 auto; }
     .info-pill { font-size: 11px; background: var(--surface); border: 1px solid var(--border); color: #f4f4f5; padding: 4px 7px; border-radius: 8px; font-weight: 800; text-align: center; display: flex; align-items: center; justify-content: center; }
@@ -134,53 +114,35 @@
     .section-title { font-family: var(--font-title); font-size: clamp(13.5px, 2.5vw, 17px); letter-spacing: 1px; text-transform: uppercase; color: #fff; margin: 12px 0 8px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; font-weight: 900; text-align: center; }
     .section-title::before, .section-title::after { content: ""; flex: 1; max-width: 28px; height: 2px; background: var(--orange); border-radius: 2px; }
 
-    /* CARDS HORIZONTAIS ULTRA-COMPACTOS (ESTILO IFOOD • FOTO À ESQUERDA) */
+    /* CARDS HORIZONTAIS ULTRA-COMPACTOS (FOTO À ESQUERDA) */
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 720px) { .grid { grid-template-columns: 1fr; gap: 7px; } }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px 9px; display: grid;
-      grid-template-columns: 78px minmax(0, 1fr);
-      grid-template-rows: auto auto auto;
-      grid-template-areas: "img title" "img desc" "img footer";
-      column-gap: 9px; row-gap: 3px; cursor: pointer; position: relative;
-      align-items: center; overflow: hidden; width: 100%;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 9px; display: grid; grid-template-columns: 78px minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "img title" "img desc" "img footer"; column-gap: 9px; row-gap: 3px; cursor: pointer; position: relative; align-items: center; overflow: hidden; width: 100%; }
     .card.no-img { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "desc" "footer"; }
     .card.featured { border: 1.5px solid var(--gold); }
     .card.paused { opacity: 0.55; filter: grayscale(40%); }
-    .card-img-wrap {
-      grid-area: img; position: relative; width: 78px; min-width: 78px; height: 78px;
-      padding: 2px; background: #050506; border-radius: 9px; border: 1px solid #1e1e24;
-      display: flex; align-items: center; justify-content: center; overflow: hidden; align-self: center;
-    }
+    .card-img-wrap { grid-area: img; position: relative; width: 78px; min-width: 78px; height: 78px; padding: 2px; background: #050506; border-radius: 9px; border: 1px solid #1e1e24; display: flex; align-items: center; justify-content: center; overflow: hidden; align-self: center; }
     .card-img-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 7px; display: block; }
     .tag { position: absolute; background: var(--orange); color: #fff; font-size: 6.8px; padding: 2px 4px; border-radius: 4px; text-transform: uppercase; font-weight: 900; z-index: 4; max-width: calc(100% - 4px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .tag.gold { background: var(--gold); color: #111; }
-    .tag.paused-tag { background: #3f3f46; color: #f4f4f5; }
     .card-body { display: contents; }
     .card-title { grid-area: title; font-size: 13.5px; color: #fff; text-transform: uppercase; line-height: 1.15; display: flex; align-items: center; gap: 5px; font-weight: 900; text-align: left; min-width: 0; overflow: hidden; }
     .card-title span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .flag-img { width: 17px; height: 12px; object-fit: cover; border-radius: 2px; border: 1px solid rgba(255,255,255,0.25); flex-shrink: 0; }
+    .flag-img { width: 17px; height: 12px; object-fit: cover; border-radius: 2px; flex-shrink: 0; }
     .card-desc { grid-area: desc; font-size: 11.5px; color: var(--muted); line-height: 1.24; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-align: left; min-width: 0; }
     .card-footer { grid-area: footer; display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-width: 0; margin-top: 2px; }
     .price-wrap { display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; gap: 1px; min-width: 0; }
     .old-price { font-size: 9.5px; color: #8b8b99; text-decoration: line-through; font-weight: 700; line-height: 1; }
     .price { font-size: 15px; color: var(--orange); font-weight: 900; line-height: 1.05; white-space: nowrap; }
     .pts-chip { display: inline-flex; align-items: center; gap: 2px; font-size: 9px; font-weight: 900; color: #fbbf24; background: rgba(245,166,35,0.12); border: 1px solid rgba(245,166,35,0.4); border-radius: 999px; padding: 1px 5px; white-space: nowrap; }
-    .btn-add, .btn-paused {
-      flex: 0 1 auto; min-width: 0; max-width: 116px; width: auto;
-      height: 32px; min-height: 32px; padding: 0 10px; border-radius: 8px;
-      font-size: 10.5px; text-transform: uppercase; white-space: nowrap;
-      overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.2px;
-    }
+    .btn-add, .btn-paused { flex: 0 1 auto; min-width: 0; max-width: 116px; width: auto; height: 32px; min-height: 32px; padding: 0 10px; border-radius: 8px; font-size: 10.5px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .btn-add { background: var(--orange); color: #fff; border: none; }
     .btn-paused { background: #27272a; color: #a1a1aa; border: 1px solid #3f3f46; }
     .qty-ctrl { display: inline-flex; align-items: center; justify-content: space-between; gap: 2px; background: var(--surface-2); border: 1.5px solid var(--orange); border-radius: 8px; padding: 0 4px; height: 32px; min-height: 32px; min-width: 84px; flex-shrink: 0; }
     .qty-btn { background: transparent; color: var(--orange); border: none; font-size: 17px; width: 24px; min-height: 28px; padding: 0; }
     .qty-val { font-size: 13.5px; min-width: 14px; text-align: center; font-weight: 900; }
 
-    /* DESTAQUES & ENQUETE */
+    /* DESTAQUES */
     .destaques-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 6px 0; }
     .destaques-grid.single { grid-template-columns: 1fr; }
     @media (max-width: 680px) { .destaques-grid { grid-template-columns: 1fr; } }
@@ -193,30 +155,29 @@
     .dest-desc { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
     .dest-btn { width: 100%; background: var(--orange); color: #fff; border: none; padding: 8px 12px; border-radius: 9px; font-size: 12px; text-transform: uppercase; min-height: 38px; }
 
-    /* TELAS DE ABAS DO APP (CUPONS, PADDOCK CLIENTE, MEUS PEDIDOS) */
+    /* ABAS & CLUSTERS */
     .app-tab-view { display: none; max-width: 680px; margin: 8px auto 24px; padding: 0 12px; width: 100%; }
     .app-tab-view.open { display: block; }
     .app-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 13px 12px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; }
     .app-card.gold { border-color: var(--gold); background: linear-gradient(155deg, #1a1306 0%, #111 65%); }
     .coupon-ticket { background: #08080b; border: 1.5px dashed var(--orange); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 7px; }
     .coupon-code-pill { font-family: var(--font-title); font-size: 15px; color: var(--gold); letter-spacing: 1px; }
+    .cluster-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+    .cluster-pill { background: #07070a; border: 1px solid var(--border); border-radius: 8px; padding: 6px 2px; text-align: center; font-size: 9px; font-weight: 900; color: #9ca3af; display: flex; flex-direction: column; gap: 2px; }
+    .cluster-pill.active { border-color: var(--gold); color: #fff; background: rgba(245,166,35,0.18); box-shadow: 0 0 10px rgba(245,166,35,0.25); }
 
-    /* BARRA DE PROGRESSO DO PEDIDO (ENTREGA & RETIRADA) */
     .track-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 6px 0; }
     .track-step { background: #070709; border: 1px solid var(--border); border-radius: 8px; padding: 6px 3px; text-align: center; font-size: 9.5px; font-weight: 800; color: #71717a; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .track-step.done { border-color: var(--green); color: #4ade80; background: rgba(34,197,94,0.1); }
-    .track-step.now { border-color: var(--orange); color: #fff; background: rgba(255,79,0,0.2); box-shadow: 0 0 10px rgba(255,79,0,0.25); }
+    .track-step.now { border-color: var(--orange); color: #fff; background: rgba(255,79,0,0.2); }
     .sub-pill-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
 
-    /* BUSCA DINÂMICA ESTILO MAPS */
     .addr-suggest-list { background: #07070a; border: 1.5px solid var(--orange); border-radius: 10px; overflow: hidden; display: none; flex-direction: column; margin-top: 4px; max-height: 210px; overflow-y: auto; }
     .addr-suggest-list.show { display: flex; }
     .addr-suggest-item { background: transparent; border: none; border-bottom: 1px solid #22222a; color: #f4f4f5; padding: 9px 11px; text-align: left; justify-content: flex-start; font-size: 12.5px; font-weight: 700; min-height: 38px; border-radius: 0; }
-    .addr-suggest-item:hover { background: rgba(255,79,0,0.16); color: #fff; }
 
-    /* CHECKOUT & MODAIS */
-    .checkout-view, .confirm-view { display: none; max-width: 580px; margin: 8px auto 24px; padding: 0 12px; width: 100%; }
-    .checkout-view.open, .confirm-view.open { display: block; }
+    .checkout-view { display: none; max-width: 580px; margin: 8px auto 24px; padding: 0 12px; width: 100%; }
+    .checkout-view.open { display: block; }
     .modal { background: var(--surface); width: 100%; border-radius: 15px; border: 1.5px solid var(--orange); display: flex; flex-direction: column; overflow: hidden; }
     .modal-header { padding: 11px 13px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
     .modal-header h2 { font-family: var(--font-title); font-size: 16px; text-transform: uppercase; }
@@ -225,7 +186,7 @@
     .cart-item-name { font-size: 13.5px; text-transform: uppercase; }
     .cart-item-price { font-size: 12.5px; color: var(--muted); }
     .field { display: flex; flex-direction: column; gap: 4px; width: 100%; }
-    .field label { font-size: 11.5px; color: #f4f4f5; font-weight: 700; text-transform: uppercase; }
+    .field label { font-size: 11px; color: #f4f4f5; font-weight: 700; text-transform: uppercase; }
     .field input, .field select, .field textarea, .input { width: 100%; background: #050506; border: 1.5px solid var(--border); color: #fff; padding: 9px 11px; border-radius: 10px; font-family: var(--font-body); font-size: 14px; font-weight: 600; min-height: 40px; }
     textarea.input { resize: none; height: 70px; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -260,19 +221,21 @@
     .split-pay-box { background: #0a0a0e; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
     .split-rest-pill { background: #141418; border: 1px dashed var(--orange); border-radius: 8px; padding: 6px; font-size: 11.5px; color: #ff9d6e; text-align: center; }
 
-    /* POP-UP CROSS-SELL 5S + MODAIS */
-    .item-modal-bg, .quiz-popup-bg, .adm-login-bg, .dyn-popup-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 980; display: none; pointer-events: none; align-items: center; justify-content: center; padding: 14px 12px; }
-    .item-modal-bg.open, .quiz-popup-bg.open, .adm-login-bg.open, .dyn-popup-bg.open { display: flex; pointer-events: auto; }
-    .item-modal-card, .quiz-popup, .adm-login-box, .dyn-popup-card { position: relative; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; max-width: 400px; width: 100%; max-height: 88vh; overflow-y: auto; display: flex; flex-direction: column; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
+    /* MODAIS (ANEXO 1 CORRIGIDO: OVERFLOW HIDDEN NA IMAGEM) & CROSS-SELL 10S (ANEXO 3 CORRIGIDO) */
+    .item-modal-bg, .adm-login-bg, .dyn-popup-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 980; display: none; pointer-events: none; align-items: center; justify-content: center; padding: 14px 12px; }
+    .item-modal-bg.open, .adm-login-bg.open, .dyn-popup-bg.open { display: flex; pointer-events: auto; }
+    .item-modal-card, .adm-login-box, .dyn-popup-card { position: relative; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; max-width: 400px; width: 100%; max-height: 88vh; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
     .item-modal-x { position: absolute; top: 8px; right: 8px; z-index: 15; width: 32px; min-width: 32px; height: 32px; min-height: 32px; border-radius: 50%; padding: 0; background: rgba(12,12,14,0.9); border: 1.5px solid var(--orange); color: #fff; font-size: 15px; }
-    .item-modal-img { position: relative; width: 100%; height: 155px; background: #050506; padding: 6px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); }
-    .item-modal-img img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
-    .item-modal-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
-    .cs-timer-bar { width: 100%; height: 5px; background: #26262c; overflow: hidden; }
+    .item-modal-img { position: relative; width: 100%; height: 175px; background: #050506; padding: 8px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); overflow: hidden; flex-shrink: 0; }
+    .item-modal-img img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; }
+    .item-modal-body { position: relative; z-index: 2; background: var(--surface); padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .cs-timer-bar { width: 100%; height: 5px; background: #26262c; overflow: hidden; flex-shrink: 0; }
     .cs-timer-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--orange)); width: 100%; transition: width 0.1s linear; }
-    .cs-item-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #07070a; border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; }
+    .cs-item-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #07070a; border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; width: 100%; overflow: hidden; }
+    .cs-item-info { flex: 1; min-width: 0; text-align: left; }
+    .cs-add-btn { flex-shrink: 0; width: auto !important; min-width: 96px; height: 34px; min-height: 34px; padding: 0 10px !important; font-size: 11px !important; white-space: nowrap !important; }
 
-    /* RODAPÉ & CENTRAL ADM */
+    /* RODAPÉ & CENTRAL ADM GERENCIAL */
     .cardapio-footer { max-width: 1040px; margin: 14px auto 0; padding: 10px 12px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
     .footer-bottom-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
     .btn-footer-gardo { background: var(--surface); color: #fff; border: 1.5px solid var(--orange); padding: 5px 12px; border-radius: 9px; min-height: 34px; font-size: 11px; }
@@ -290,52 +253,39 @@
     .pass-wrap { position: relative; width: 100%; display: flex; align-items: center; }
     .pass-wrap .input { padding-right: 44px; }
     .pass-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 34px; min-width: 34px; height: 32px; min-height: 32px; background: transparent; border: none; color: var(--muted); font-size: 16px; padding: 0; }
-    .confirm-card { background: var(--surface); border: 2px solid var(--gold); border-radius: 15px; width: 100%; padding: 15px 13px; text-align: center; display: flex; flex-direction: column; gap: 9px; }
     .confirm-badge { display: inline-block; margin: 0 auto; background: rgba(245,166,35,0.2); border: 1.5px solid var(--gold); color: #fbbf24; padding: 3px 10px; border-radius: 999px; font-size: 10px; font-weight: 900; }
-    .confirm-badge.done { background: rgba(34,197,94,0.18); border-color: var(--green); color: #4ade80; }
     .cmd-grid-3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     @media (max-width: 720px) { .cmd-grid-3 { grid-template-columns: 1fr; } }
     .cmd-module-btn { background: var(--surface); border: 1.5px solid var(--border); border-top: 4px solid var(--orange); border-radius: 13px; padding: 14px; text-align: center; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
   </style>
 </head>
 
-<!-- =========================================================================
-     MÓDULO 02: CORPO DO APP (5 ABAS BOTTOM BAR, CHECKOUT, CROSS-SELL & ADM)
-     ========================================================================= -->
 <body>
   <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
 
-  <!-- FAB WHATSAPP MANTIDO ACIMA DA BOTTOM BAR -->
-  <a id="fab-whats-mobile" class="fab-whats-mobile show" href="https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" onclick="gardoTrack('outbound_click',{destination:'whatsapp_direct'})">
+  <a id="fab-whats-mobile" class="fab-whats-mobile show" href="https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="#25D366"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.359-5.141-4.563-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .594.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.344-.313.516-.156.188-.328.406-.469.547-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.219.797-.922 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.875.891 2.203 1.047.313.156.531.234.609.375.078.125.078.75-.172 1.453z"/></svg>
   </a>
 
-  <!-- MODAIS GLOBAIS -->
   <div class="item-modal-bg" id="item-modal-bg" onclick="if(event.target===this) closeItemModal()"><div class="item-modal-card" id="item-modal-card"></div></div>
-  <div class="dyn-popup-bg" id="dyn-popup-bg" onclick="if(event.target===this) closeDynPopup()">
-    <div class="dyn-popup-card" id="dyn-popup-card">
-      <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeDynPopup()">✕</button>
-      <div id="dyn-popup-content" class="item-modal-body" style="text-align:center; align-items:center; padding-top:16px;"></div>
-    </div>
-  </div>
 
-  <!-- POP-UP CROSS-SELL (5 SEGUNDOS — ATÉ 2 ITENS) -->
+  <!-- POP-UP CROSS-SELL (10 SEGUNDOS — ANEXO 3 CORRIGIDO) -->
   <div class="dyn-popup-bg" id="crosssell-popup-bg" onclick="if(event.target===this) proceedAfterCrossSell()">
     <div class="dyn-popup-card" id="crosssell-popup-card" onpointerdown="pauseCrossSellTimer()">
       <div class="cs-timer-bar"><div class="cs-timer-fill" id="cs-timer-fill"></div></div>
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="proceedAfterCrossSell()">✕</button>
       <div class="item-modal-body" style="text-align:center; padding-top:14px;">
-        <span class="confirm-badge" id="cs-badge">🔥 TURBINE SEU PEDIDO • <span id="cs-sec-lbl">5s</span></span>
-        <h3 style="font-family:var(--font-title); font-size:15px; color:#fff;" id="cs-title">ANTES DE IR PRA CHAPA!</h3>
-        <p style="font-size:12.5px; color:var(--muted);" id="cs-sub">Adicione em 1 toque e leve seu Gardo para outro nível:</p>
+        <span class="confirm-badge" id="cs-badge">🔥 TURBINE SEU PEDIDO • <span id="cs-sec-lbl">10s</span></span>
+        <h3 style="font-family:var(--font-title); font-size:15px; color:#fff;" id="cs-title">TURBINE SEU GARDO!</h3>
+        <p style="font-size:12.5px; color:var(--muted);" id="cs-sub">Adicione em 1 toque antes de ir pra chapa:</p>
         <div id="cs-items-box" style="display:flex; flex-direction:column; gap:7px; width:100%;"></div>
-        <button type="button" class="btn-green" id="cs-btn-go" onclick="proceedAfterCrossSell()">FINALIZAR AGORA →</button>
+        <button type="button" class="btn-green" onclick="proceedAfterCrossSell()">FINALIZAR AGORA →</button>
         <button type="button" class="btn-sec" onclick="proceedAfterCrossSell()">NÃO, OBRIGADO — SEGUIR</button>
       </div>
     </div>
   </div>
 
-  <!-- TELA 1: APP DO CLIENTE (CARDÁPIO + CUPONS + SACOLA + PADDOCK + PEDIDOS) -->
+  <!-- APP DO CLIENTE -->
   <div id="app-cardapio">
     <div class="hero" id="hero-header">
       <div id="status-badge" class="badge-status loading">CARREGANDO HORÁRIO...</div>
@@ -345,20 +295,14 @@
       </div>
       <p class="slogan" id="hero-slogan">POTÊNCIA NO SABOR • VELOCIDADE NO DELIVERY</p>
       <p class="sub-desc" id="hero-sub-desc">Hambúrguer artesanal no pão brioche com Blend bovino suculento e Molho Supremo sem conservantes.</p>
-      <div class="custom-tags-row" id="hero-custom-tags" style="display:none;"></div>
       <div class="info-pills" id="freight-pills"><span class="info-pill">Até 4 km: R$ 5,00</span><span class="info-pill">4 a 8 km: R$ 7,00</span></div>
     </div>
 
-    <!-- ABA 1: INÍCIO (CARDÁPIO COMPACTO) -->
+    <!-- ABA 1: INÍCIO -->
     <div id="grid-view">
       <div class="sticky-top"><div class="tabs" id="tabs"></div></div>
-      <div class="container">
-        <div id="cms-slot-topo" class="cms-custom-slot" style="display:none;"></div>
-        <div id="menu-container"><div class="loading-box">🏁 CARREGANDO GRID GARDO BURGER...</div></div>
-        <div id="cms-slot-rodape" class="cms-custom-slot" style="display:none;"></div>
-      </div>
+      <div class="container"><div id="menu-container"><div class="loading-box">🏁 CARREGANDO GRID GARDO BURGER...</div></div></div>
       <footer class="cardapio-footer">
-        <div class="custom-tags-row" id="footer-custom-tags" style="display:none;"></div>
         <span id="cardapio-footer-text">GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00</span>
         <div class="footer-bottom-actions">
           <button type="button" class="btn-footer-gardo" onclick="openAppView('empresa')">🏁 SOBRE A GARDO</button>
@@ -367,7 +311,7 @@
       </footer>
     </div>
 
-    <!-- ABA 2: CUPONS (VITRINE DEDICADA) -->
+    <!-- ABA 2: CUPONS -->
     <div class="app-tab-view" id="cupons-view">
       <div class="section-title">🎟️ CUPONS GARDO BURGER</div>
       <div class="app-card">
@@ -376,7 +320,7 @@
       </div>
     </div>
 
-    <!-- ABA 3: SACOLA / CHECKOUT ULTRA-FLUIDO -->
+    <!-- ABA 3: SACOLA / CHECKOUT -->
     <div class="checkout-view" id="checkout-view">
       <div class="modal">
         <div class="modal-header">
@@ -386,17 +330,17 @@
             <button type="button" class="btn-del-fast" onclick="limparCarrinho()">🗑️ LIMPAR CARRINHO</button>
           </div>
         </div>
-        <div class="modal-body" id="checkout-body">
+        <div class="modal-body">
           <div id="cart-items-list"></div>
 
           <div class="field">
-            <label for="cust-phone">1. Seu WhatsApp (Identificação & Pontos) *</label>
+            <label for="cust-phone">1. Seu WhatsApp (Identificação & Cluster) *</label>
             <input type="tel" id="cust-phone" maxlength="22" placeholder="Ex: (62)993080815" oninput="handleCheckoutPhone(false)" onblur="handleCheckoutPhone(true)" onpaste="setTimeout(()=>handleCheckoutPhone(true),0)">
             <div id="crm-status-pill" style="font-size:11.5px; font-weight:800;"></div>
           </div>
 
           <div id="loyalty-box" class="loyalty-box" style="display:none;">
-            <div class="loyalty-head"><span class="loyalty-title">🏆 SEUS PONTOS PADDOCK</span><span class="loyalty-pts" id="loyalty-pts-val">0 PTS</span></div>
+            <div class="loyalty-head"><span class="loyalty-title" id="loyalty-cluster-title">🏆 PADDOCK GARDO</span><span class="loyalty-pts" id="loyalty-pts-val">0 PTS</span></div>
             <div class="loyalty-progress"><div class="loyalty-progress-fill" id="loyalty-progress-fill" style="width:0%;"></div></div>
             <div id="loyalty-meta-txt" style="font-size:11.5px; color:var(--muted);"></div>
             <div class="loyalty-tiers" id="loyalty-tiers"></div>
@@ -416,22 +360,20 @@
             <button type="button" class="toggle-btn" id="btn-retirada" onclick="setMode('retirada')">🛍️ RETIRAR NA LOJA</button>
           </div>
 
-          <div class="field"><label for="cust-name">Seu Nome *</label><input type="text" id="cust-name" placeholder="Ex: João Silva" oninput="saveState()"></div>
+          <div class="two-col">
+            <div class="field"><label for="cust-name">Seu Nome *</label><input type="text" id="cust-name" placeholder="Ex: João Silva" oninput="saveState()"></div>
+            <div class="field"><label for="cust-cpf">CPF (Opcional)</label><input type="tel" id="cust-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this); saveState()"></div>
+          </div>
 
           <div id="delivery-fields" style="display:flex; flex-direction:column; gap:8px;">
-            <div class="field"><label id="freight-select-label" for="freight-select">Região de Entrega (Taxa) *</label><select id="freight-select" onchange="saveState(); renderCart();"></select></div>
-
-            <!-- BUSCA DINÂMICA ESTILO MAPS (CEP OU NOME DA RUA/SETOR) -->
+            <div class="field"><label for="freight-select">Região de Entrega (Taxa) *</label><select id="freight-select" onchange="saveState(); renderCart();"></select></div>
             <div class="field">
               <label for="addr-search">📍 Buscar Endereço (CEP, Rua ou Setor)</label>
               <input type="text" id="addr-search" placeholder="Digite o CEP ou nome da rua/setor em Goiânia..." oninput="buscarEnderecoDinamico()">
               <div id="addr-suggest-list" class="addr-suggest-list"></div>
               <div id="cep-msg" style="font-size:11.5px; font-weight:700; color:var(--muted);"></div>
             </div>
-
-            <input type="hidden" id="cust-cep">
-            <input type="hidden" id="cust-lat">
-            <input type="hidden" id="cust-lng">
+            <input type="hidden" id="cust-cep"><input type="hidden" id="cust-lat"><input type="hidden" id="cust-lng">
             <div class="field"><label for="cust-rua">Rua / Avenida *</label><input type="text" id="cust-rua" placeholder="Preenchido pela busca ou digite aqui" oninput="saveState()"></div>
             <div class="field"><label for="cust-bairro">Bairro / Setor *</label><input type="text" id="cust-bairro" placeholder="Ex: Setor Urias Magalhães" oninput="saveState()"></div>
             <div class="two-col">
@@ -442,7 +384,7 @@
           </div>
 
           <div id="pickup-fields" style="display:none;">
-            <div class="pickup-info"><strong>Retirada na Loja:</strong><br>Rua Tupi, Qd 27 - Lt 23, Setor Urias Magalhães, Goiânia - GO.<br>Avisaremos no WhatsApp assim que estiver pronto!</div>
+            <div class="pickup-info"><strong>Retirada na Loja:</strong><br>Rua Tupi, Qd 27 - Lt 23, Setor Urias Magalhães, Goiânia - GO.</div>
           </div>
 
           <div class="field">
@@ -470,37 +412,30 @@
           <div id="payment-details-slot"></div>
           <div class="field"><label for="cust-obs">Observações</label><textarea id="cust-obs" class="input" placeholder="Ex: Sem cebola, molho à parte..." oninput="saveState()"></textarea></div>
           <div class="totals" id="totals-box"></div>
-          <button type="button" class="btn-whatsapp" onclick="triggerFinishFlow()">✅ FAZER MEU PEDIDO</button>
+          <button type="button" class="btn-whatsapp" onclick="triggerFinishFlow()">✅ CONFIRMAR & ENVIAR PEDIDO</button>
           <button type="button" class="btn-del-fast" onclick="excluirPedidoRascunho()">❌ EXCLUIR PEDIDO</button>
         </div>
       </div>
     </div>
 
-    <!-- CONFIRMAÇÃO ANTES DO WHATSAPP -->
-    <div class="confirm-view" id="confirm-view">
-      <div class="confirm-card">
-        <span class="confirm-badge">⚠️ CONFIRME SEU PEDIDO</span>
-        <h3 id="confirm-title">PAGAMENTO PENDENTE</h3>
-        <p id="confirm-text" style="font-size:13px; color:var(--muted);"></p>
-        <button type="button" id="btn-confirm-send" class="btn-whatsapp" onclick="confirmAndSendWhatsApp()">🚀 ENVIAR NO WHATSAPP & ACOMPANHAR</button>
-        <button type="button" class="btn-sec" onclick="openBottomTab('sacola')">← VOLTAR À SACOLA</button>
-      </div>
-    </div>
-
-    <!-- ABA 4: PADDOCK GARDO (PERFIL DO CLIENTE — LOGIN OPCIONAL) -->
+    <!-- ABA 4: PADDOCK / CADASTRO DO CLIENTE + CLUSTER 5 NÍVEIS -->
     <div class="app-tab-view" id="paddock-view">
-      <div class="section-title">🏆 PADDOCK GARDO</div>
+      <div class="section-title">🏆 PADDOCK & MEU CADASTRO</div>
       <div id="paddock-login-card" class="app-card gold">
-        <h3 style="font-family:var(--font-title); font-size:14.5px; text-align:center;">ENTRE OU CADASTRE-SE NO CLUBE</h3>
-        <p style="font-size:12.5px; color:var(--muted); text-align:center;">Login opcional: acompanhe seus pontos, cashback e recompensas em tempo real.</p>
-        <div class="field"><label for="pd-cli-phone">Seu WhatsApp *</label><input type="tel" id="pd-cli-phone" maxlength="22" placeholder="(62)993080815" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div>
-        <div class="field"><label for="pd-cli-name">Seu Nome (para cadastro)</label><input type="text" id="pd-cli-name" placeholder="Ex: João Silva"></div>
-        <button type="button" class="btn-orange" onclick="entrarPaddockCliente()">🏁 ACESSAR MEU PADDOCK</button>
+        <h3 style="font-family:var(--font-title); font-size:14px; text-align:center;">CADASTRO / ACESSO DO CLIENTE</h3>
+        <p style="font-size:12px; color:var(--muted); text-align:center;">Cadastre seus dados para agilizar seus pedidos e subir nos 5 níveis mensais do Paddock (Cobre → Rubi).</p>
+        <div class="field"><label for="pd-cli-phone">WhatsApp *</label><input type="tel" id="pd-cli-phone" maxlength="22" placeholder="(62)993080815" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div>
+        <div class="two-col">
+          <div class="field"><label for="pd-cli-name">Nome Completo *</label><input type="text" id="pd-cli-name" placeholder="Seu nome"></div>
+          <div class="field"><label for="pd-cli-cpf">CPF</label><input type="tel" id="pd-cli-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div>
+        </div>
+        <div class="field"><label for="pd-cli-end">Endereço Completo (Rua, Nº, Bairro)</label><input type="text" id="pd-cli-end" placeholder="Ex: Rua Tupi, Qd 27 Lt 23, Urias Magalhães"></div>
+        <button type="button" class="btn-orange" onclick="entrarPaddockCliente()">🏁 SALVAR / ENTRAR NO PADDOCK</button>
       </div>
       <div id="paddock-profile-box" style="display:none;"></div>
     </div>
 
-    <!-- ABA 5: MEUS PEDIDOS (AGORA AO VIVO & HISTÓRICO) -->
+    <!-- ABA 5: MEUS PEDIDOS (CLIENTE) -->
     <div class="app-tab-view" id="pedidos-view">
       <div class="section-title">🧾 MEUS PEDIDOS</div>
       <div class="sub-pill-tabs">
@@ -510,22 +445,7 @@
       <div id="my-orders-list" style="display:flex; flex-direction:column; gap:9px;"></div>
     </div>
 
-    <!-- ENQUETE RESULT POPUP -->
-    <div class="quiz-popup-bg" id="quiz-popup-bg" onclick="if(event.target===this) closeQuizPopup()">
-      <div class="quiz-popup" id="quiz-popup-card">
-        <button type="button" class="item-modal-x" onclick="closeQuizPopup()">✕</button>
-        <div class="item-modal-body" style="text-align:center; padding-top:18px;">
-          <span class="confirm-badge done" id="quiz-pop-badge">🏆 VOCÊ ACERTOU!</span>
-          <h3 style="font-family:var(--font-title); font-size:15px;" id="quiz-pop-title">CUPOM LIBERADO</h3>
-          <p id="quiz-pop-desc" style="font-size:13px; color:var(--muted);"></p>
-          <div id="quiz-pop-code" style="font-family:var(--font-title); font-size:18px; color:var(--gold); border:2px dashed var(--gold); padding:8px; border-radius:9px;"></div>
-          <button type="button" id="btn-apply-quiz" class="btn-green" onclick="aplicarCupomEnquete()">✅ APLICAR CUPOM</button>
-          <button type="button" class="btn-sec" onclick="closeQuizPopup()">FECHAR</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- BOTTOM NAVIGATION BAR FIXA (5 ABAS) -->
+    <!-- BOTTOM BAR (5 ABAS) -->
     <nav class="app-bottom-nav" id="app-bottom-nav" aria-label="Menu do App GARDO">
       <button type="button" class="bnav-btn active" id="bnav-inicio" onclick="openBottomTab('inicio')"><span class="bnav-ico">🍔</span><span>Início</span></button>
       <button type="button" class="bnav-btn" id="bnav-cupons" onclick="openBottomTab('cupons')"><span class="bnav-ico">🎟️</span><span>Cupons</span></button>
@@ -535,87 +455,78 @@
     </nav>
   </div>
 
-  <!-- TELA 2: INSTITUCIONAL GARDO BURGER -->
+  <!-- INSTITUCIONAL & LGPD -->
   <div id="app-empresa">
     <div class="frozen-header"><div class="frozen-inner"><div class="emp-cmd-left"><span class="emp-cmd-tag">🏁 GARDO BURGER</span><span class="emp-cmd-title">SOBRE A NOSSA CHAPA</span></div><button type="button" class="emp-cmd-btn" onclick="openAppView('cardapio')">🍔 CARDÁPIO →</button></div></div>
-    <div class="scroll-body" id="emp-scroll"><div class="scroll-inner" style="padding-top:12px;">
-      <div class="app-card">
-        <h2 style="font-family:var(--font-title); font-size:17px; color:var(--orange);">GARDO BURGER — GOIÂNIA</h2>
-        <p id="v-slogan" style="font-size:13.5px; color:var(--muted);">Potência no Sabor • Velocidade no Delivery. Rua Tupi, Qd 27 - Lt 23, Setor Urias Magalhães, Goiânia - GO.</p>
-        <div class="two-col">
-          <a class="btn-orange" href="https://www.instagram.com/gardoburger/" target="_blank" rel="noopener">📸 @GARDOBURGER</a>
-          <a class="btn-green" href="https://wa.me/5562982851065" target="_blank" rel="noopener">💬 WHATSAPP</a>
-        </div>
-        <button type="button" class="btn-sec" onclick="openAppView('privacy')">🔒 POLÍTICA DE PRIVACIDADE (LGPD)</button>
-      </div>
-    </div></div>
+    <div class="scroll-body"><div class="scroll-inner" style="padding-top:12px;"><div class="app-card"><h2 style="font-family:var(--font-title); font-size:17px; color:var(--orange);">GARDO BURGER — GOIÂNIA</h2><p style="font-size:13.5px; color:var(--muted);">Potência no Sabor • Velocidade no Delivery. Rua Tupi, Qd 27 - Lt 23, Setor Urias Magalhães, Goiânia - GO.</p><div class="two-col"><a class="btn-orange" href="https://www.instagram.com/gardoburger/" target="_blank" rel="noopener">📸 @GARDOBURGER</a><a class="btn-green" href="https://wa.me/5562982851065" target="_blank" rel="noopener">💬 WHATSAPP</a></div><button type="button" class="btn-sec" onclick="openAppView('privacy')">🔒 POLÍTICA DE PRIVACIDADE (LGPD)</button></div></div></div>
   </div>
-
-  <!-- TELA 3: PRIVACIDADE (LGPD) -->
   <div id="app-privacy">
     <div class="frozen-header"><div class="frozen-inner"><button type="button" class="btn-back-priv" onclick="openAppView('empresa')">← VOLTAR</button><span style="font-size:11px; font-weight:900; color:var(--muted);">LGPD • LEI 13.709/2018</span></div></div>
     <div class="scroll-body"><div class="scroll-inner" style="padding-top:12px;"><div class="app-card"><h3>POLÍTICA DE PRIVACIDADE</h3><p style="font-size:13px; color:var(--muted);">Coletamos apenas os dados necessários para entrega, atendimento via WhatsApp e programa de pontos Paddock Gardo. Contato: (62) 98285-1065.</p></div></div></div>
   </div>
 
-  <!-- TELA 4: CENTRAL ADM + MODO CHAPA (PEDIDOS AO VIVO + UBER ENVIOS + COMANDA) -->
+  <!-- CENTRAL ADM GERENCIAL (EXCLUSIVA DO ADM — ANEXO 6) -->
   <div id="app-adm">
-    <div class="frozen-header"><div class="frozen-inner"><button type="button" class="btn-back-priv" onclick="openAppView('cardapio')">← CARDÁPIO</button><span style="font-size:11px; font-weight:900; color:var(--orange);" id="adm-sync-label">⚡ MODO CHAPA AO VIVO</span></div></div>
+    <div class="frozen-header"><div class="frozen-inner"><button type="button" class="btn-back-priv" onclick="openAppView('cardapio')">← CARDÁPIO</button><span style="font-size:11px; font-weight:900; color:var(--orange);">⚡ CENTRAL GERENCIAL ADM</span></div></div>
     <div class="scroll-body" id="adm-scroll">
       <div class="scroll-inner">
         <div class="sticky-adm-nav">
           <nav class="adm-tabs">
-            <button type="button" class="adm-tab-btn active" id="adm-tab-live" onclick="switchAdmTab('live')">⚡ PEDIDOS AO VIVO</button>
-            <button type="button" class="adm-tab-btn" id="adm-tab-modulos" onclick="switchAdmTab('modulos')">🛠️ PAINÉIS & MÓDULOS</button>
-            <button type="button" class="adm-tab-btn" id="adm-tab-resumo" onclick="switchAdmTab('resumo')">📊 RESUMO HOJE</button>
+            <button type="button" class="adm-tab-btn active" id="adm-tab-live" onclick="switchAdmTab('live')">⚡ PEDIDOS (ADM)</button>
+            <button type="button" class="adm-tab-btn" id="adm-tab-modulos" onclick="switchAdmTab('modulos')">🛠️ PAINÉIS</button>
+            <button type="button" class="adm-tab-btn" id="adm-tab-resumo" onclick="switchAdmTab('resumo')">📊 RESUMO</button>
           </nav>
         </div>
 
-        <!-- ABA ADM 1: PEDIDOS AO VIVO (UBER ENVIOS + MENSAGENS + COMANDA TÉRMICA) -->
+        <!-- ABA GERENCIAL DE PEDIDOS (BUSCA NOME/+55 WHATS + DATA + MÊS) -->
         <div id="adm-panel-live" class="adm-subpanel active">
-          <div class="app-card" style="flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <select id="adm-live-filter" class="input" style="width:auto; flex:1;" onchange="renderAdmLiveOrders()">
-              <option value="ATIVOS">🔥 Pedidos Ativos (Hoje)</option>
-              <option value="PENDENTE">⏳ Apenas Pendentes</option>
-              <option value="TODOS">📋 Últimos 40 Pedidos</option>
-            </select>
-            <button type="button" class="btn-orange" style="width:auto; padding:0 14px;" onclick="refreshAdmLive(true)">🔄 ATUALIZAR</button>
+          <div class="app-card" style="gap:8px;">
+            <div class="field">
+              <label for="adm-search-q">🔍 Buscar por Nome ou WhatsApp (aceita +55 62...)</label>
+              <input type="text" id="adm-search-q" class="input" placeholder="Cole +55 62 8319-8878 ou digite o nome..." oninput="handleAdmSearchInput(this)" onpaste="setTimeout(()=>handleAdmSearchInput(document.getElementById('adm-search-q')),0)">
+            </div>
+            <div class="two-col">
+              <div class="field"><label for="adm-filter-date">📅 Filtrar por Data</label><input type="date" id="adm-filter-date" class="input" onchange="document.getElementById('adm-filter-month').value=''; renderAdmLiveOrders()"></div>
+              <div class="field"><label for="adm-filter-month">🗓️ Filtrar por Mês</label><input type="month" id="adm-filter-month" class="input" onchange="document.getElementById('adm-filter-date').value=''; renderAdmLiveOrders()"></div>
+            </div>
+            <div class="two-col">
+              <select id="adm-live-filter" class="input" onchange="renderAdmLiveOrders()">
+                <option value="ATIVOS">🔥 Ativos Hoje</option>
+                <option value="PENDENTE">⏳ Apenas Pendentes</option>
+                <option value="TODOS">📋 Todos os Pedidos</option>
+              </select>
+              <button type="button" class="btn-orange" onclick="refreshAdmLive(true)">🔄 ATUALIZAR</button>
+            </div>
           </div>
           <div id="adm-live-list"></div>
         </div>
 
-        <!-- ABA ADM 2: MÓDULOS DO ECOSSISTEMA -->
         <div id="adm-panel-modulos" class="adm-subpanel">
           <div class="cmd-grid-3">
-            <a class="cmd-module-btn" href="./suporte.html"><strong>🛠️ PAINEL DE SUPORTE</strong><span style="font-size:12px; color:var(--muted);">Horários, Frete Grátis, Financeiro & Estoque</span></a>
-            <a class="cmd-module-btn" href="./designer.html"><strong>🎨 DESIGNER GARDO EDIT</strong><span style="font-size:12px; color:var(--muted);">Cardápio, Cores, Pop-ups & Cross-Sell</span></a>
-            <a class="cmd-module-btn" href="./paddock.html"><strong>🏆 PADDOCK GARDO</strong><span style="font-size:12px; color:var(--muted);">Controle Absoluto de Saldos & Kill Switch</span></a>
-            <a class="cmd-module-btn" href="./engenharia.html"><strong>🧪 ENGENHARIA & CMV</strong><span style="font-size:12px; color:var(--muted);">Fichas Técnicas, Custos & Combos</span></a>
+            <a class="cmd-module-btn" href="./suporte.html"><strong>🛠️ SUPORTE</strong><span style="font-size:12px; color:var(--muted);">Horários, Frete Grátis, Financeiro & Estoque</span></a>
+            <a class="cmd-module-btn" href="./designer.html"><strong>🎨 DESIGNER</strong><span style="font-size:12px; color:var(--muted);">Cardápio, Cores, Pop-ups & Cross-Sell</span></a>
+            <a class="cmd-module-btn" href="./paddock.html"><strong>🏆 PADDOCK</strong><span style="font-size:12px; color:var(--muted);">Controle Absoluto de Saldos & Kill Switch</span></a>
+            <a class="cmd-module-btn" href="./engenharia.html"><strong>🧪 ENGENHARIA</strong><span style="font-size:12px; color:var(--muted);">Fichas Técnicas, Custos & Combos</span></a>
           </div>
         </div>
 
-        <!-- ABA ADM 3: RESUMO RÁPIDO -->
-        <div id="adm-panel-resumo" class="adm-subpanel">
-          <div class="app-card" id="adm-resumo-box">Carregando resumo...</div>
-        </div>
+        <div id="adm-panel-resumo" class="adm-subpanel"><div class="app-card" id="adm-resumo-box">Carregando...</div></div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL LOGIN ADM -->
+  <!-- LOGIN ADM -->
   <div class="adm-login-bg" id="adm-login-bg" onclick="if(event.target===this) closeAdmAuth()">
     <div class="adm-login-box">
       <button type="button" class="item-modal-x" onclick="closeAdmAuth()">✕</button>
       <div class="item-modal-body" style="padding-top:18px;">
-        <h3 style="font-family:var(--font-title); font-size:15px; text-align:center;">🔐 ACESSO ADM — MODO CHAPA</h3>
+        <h3 style="font-family:var(--font-title); font-size:15px; text-align:center;">🔐 ACESSO GERENCIAL — ADM</h3>
         <div class="field"><label for="adm-pin-input">Senha de Administrador</label><div class="pass-wrap"><input type="password" id="adm-pin-input" class="input" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') unlockAdmCentral()"><button type="button" class="pass-eye" onclick="togglePassEye('adm-pin-input', this)">👁️</button></div></div>
-        <button type="button" id="btn-adm-unlock" class="btn-orange" onclick="unlockAdmCentral()">🔓 ENTRAR NO MODO CHAPA</button>
+        <button type="button" class="btn-orange" onclick="unlockAdmCentral()">🔓 ENTRAR NO PAINEL ADM</button>
       </div>
     </div>
   </div>
 
-<!-- =========================================================================
-     MÓDULO 03: SCRIPT PRINCIPAL (APP PWA, BUSCA MAPS, CROSS-SELL 5S & UBER)
-     ========================================================================= -->
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const WHATSAPP_NUM = "5562982851065";
@@ -625,6 +536,21 @@
   const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", MY_ORDERS_KEY = "gardo_my_orders_v1", PADDOCK_CLI_KEY = "gardo_paddock_cli_v1";
   const DIAS_EXTENSO = ["DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"];
 
+  /* CLUSTER MENSAL EM 5 NÍVEIS (ZERA TODO DIA 1º DO MÊS) */
+  const CLUSTERS_5 = [
+    { nome: "COBRE", ico: "🥉", minPts: 0, pct: 0, cor: "#b45309" },
+    { nome: "BRONZE", ico: "🟠", minPts: 50, pct: 3, cor: "#d97706" },
+    { nome: "PRATA", ico: "🥈", minPts: 120, pct: 5, cor: "#94a3b8" },
+    { nome: "OURO", ico: "🥇", minPts: 220, pct: 8, cor: "#f59e0b" },
+    { nome: "RUBI", ico: "💎", minPts: 350, pct: 12, cor: "#ef4444" }
+  ];
+  function getClusterByMonthPts(ptsMes) {
+    const p = Number(ptsMes || 0);
+    let cur = CLUSTERS_5[0];
+    CLUSTERS_5.forEach(c => { if (p >= c.minPts) cur = c; });
+    return cur;
+  }
+
   let syncChannel = null; try { syncChannel = new BroadcastChannel("gardo_sync"); } catch (e) {}
   if ("serviceWorker" in navigator) window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
 
@@ -632,32 +558,24 @@
     slogan: "POTÊNCIA NO SABOR • VELOCIDADE NO DELIVERY", footer: "GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00",
     subDesc: "Hambúrguer artesanal no pão brioche com Blend bovino suculento e Molho Supremo sem conservantes.",
     badgeOpen: "GRID ABERTO AGORA", badgeClosed: "ESTAMOS NO BOX AJUSTANDO A COZINHA", secDestTitle: "DESTAQUES DO DIA",
-    themePrimary: "#FF4F00", themeGold: "#F5A623", themeSurface: "#111111",
-    crossSellOn: true, crossSellSec: 5, crossSellTitle: "TURBINE SEU GARDO!", crossSellSub: "Adicione em 1 toque antes de ir pra chapa:",
-    crossSellItem1: "", crossSellItem2: "", up2Key: "BACON", up3Key: "MOLHO",
-    sealDesk: true, sealMob: true, sealDest: true, sealModal: true, sealText: "IMAGEM ILUSTRATIVA", sealPos: "tr",
-    popClosedOn: true, popClosedTit: "ESTAMOS NO BOX AGORA!", popClosedBtn: "ENTENDI • VER CARDÁPIO",
-    popClosedTxt: "Abrimos de quarta a domingo a partir das 18h30! Escolha seus favoritos para mais tarde.",
-    popPixOn: true, popPix: "Seu pedido entra na chapa assim que você enviar o comprovante do Pix no WhatsApp.",
-    popCardOn: true, popCard: "Seu pedido entra na chapa após a confirmação do pagamento no link PagBank.",
-    popCashOn: true, popCash: "Seu pedido será confirmado agora no WhatsApp.",
-    loyaltyOn: true, loyaltyMinPts: 50, loyaltyTiers: [{ pts: 50, pct: 5, label: "5% OFF" }, { pts: 100, pct: 10, label: "10% OFF" }, { pts: 200, pct: 15, label: "15% OFF" }],
-    menuCategories: [], itemStyles: {}, customTags: [], customPopups: [], customBlocks: [], destaquesMeta: {}
+    themePrimary: "#FF4F00", themeGold: "#F5A623", crossSellOn: true, crossSellSec: 10,
+    crossSellTitle: "TURBINE SEU GARDO!", crossSellSub: "Adicione em 1 toque antes de ir pra chapa:",
+    crossSellItem1: "", crossSellItem2: "", up2Key: "BACON", up3Key: "MOLHO", sealMob: true, sealText: "IMAGEM ILUSTRATIVA",
+    loyaltyOn: true, loyaltyMinPts: 50, loyaltyTiers: [{ pts: 50, pct: 5, label: "5% OFF" }, { pts: 100, pct: 10, label: "10% OFF" }, { pts: 200, pct: 15, label: "15% OFF" }]
   };
 
   let SITE_CFG = Object.assign({}, DEFAULT_SITE_CFG);
   let HORARIO = { modoManual: "AUTO", diasAbertos: [0,3,4,5,6], abertura: "18:30", fechamento: "23:00", horariosPorDia: {}, textoHorario: "QUA A DOM 18H30 ÀS 23H00" };
   let PAGAMENTO = { pixChave: "+5562982851065", pixNome: "ALAN CLEI PAIVA LIZARDO", pixCidade: "GOIANIA", pagbankLink: "" };
-  let FRETE_CFG = { modo: "FIXO", f1Label: "Até 4 km", f1Val: 5, f2Label: "4 a 8 km", f2Val: 7, f3Label: "Acima de 8 km (Consultar Uber Envios)", kmBase: 3, kmValor: 1.5, freeOn: false, freeMin: 80, freeScope: "F1" };
-  window.PADDOCK_REGRAS_SITE = { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10, bonusPor10Retirada: 2 };
+  let FRETE_CFG = { modo: "FIXO", f1Label: "Até 4 km", f1Val: 5, f2Label: "4 a 8 km", f2Val: 7, f3Label: "Acima de 8 km (Consultar Uber Envios)", freeOn: false, freeMin: 80, freeScope: "F1" };
+  window.PADDOCK_REGRAS_SITE = { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10 };
 
-  let CUPONS = {}, MENU = [], DESTAQUES = [], ENQUETE = null, ADMIN_PIN = "", toastTimer = null, LAST_SNAPSHOT = "", isSyncingSheet = false;
+  let CUPONS = {}, MENU = [], DESTAQUES = [], ADMIN_PIN = "", toastTimer = null, LAST_SNAPSHOT = "", isSyncingSheet = false;
   let cart = {}, currentCat = "todos", activeBottomTab = "inicio", orderMode = "delivery", activeCoupon = null, lojaAberta = true;
-  let currentPixCode = "", pendingWhatsAppUrl = "", pendingOrderPayload = null, isSubmittingOrder = false;
-  let activeCliente = null, selectedLoyaltyTier = null, lastCrmLookupPhone = "", lastWonCoupon = null;
+  let currentPixCode = "", isSubmittingOrder = false, activeCliente = null, selectedLoyaltyTier = null, lastCrmLookupPhone = "";
   let myOrdersTab = "agora", myOrdersCache = [], addrSearchTimer = null, addrSuggestions = [];
-  let csTimer = null, csRemainingMs = 5000, csPaused = false, csShownForOrder = false;
-  let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), firstAdmLoad = true, dynPopupActionCtx = null;
+  let csTimer = null, csRemainingMs = 10000, csPaused = false, csShownForOrder = false;
+  let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), firstAdmLoad = true;
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -667,32 +585,30 @@
   const escAttr = esc;
   const escJs = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;").replace(/\r?\n/g, " ");
   const normStr = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-  const isMobileViewport = () => window.matchMedia && window.matchMedia("(max-width: 680px)").matches;
   const cleanHHMM = (val, fb) => { const m = String(val || "").trim().match(/(?:T|^)(\d{1,2}):(\d{2})/); return m ? m[1].padStart(2, "0") + ":" + m[2] : (fb || "18:30"); };
   const fmtHora = val => cleanHHMM(val, "18:30").replace(":", "H");
   const toMin = hhmm => { const [h, m] = cleanHHMM(hhmm, "18:30").split(":").map(Number); return h * 60 + m; };
   const isoToday = () => new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
+  const fmtDataBr = iso => (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) ? iso.split("-").reverse().join("/") : (iso || "—");
   const shiftIsoDate = (iso, d) => { const [y, m, day] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, day + d)).toISOString().slice(0, 10); };
   const getExpedienteBaseIsoSite = () => { const n = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" })); const h = isoToday(); return n.getHours() < 6 ? shiftIsoDate(h, -1) : h; };
 
   function cleanWhatsDigits(raw, fix9) { let d = String(raw || "").replace(/\D/g, ""); if (d.startsWith("55") && d.length >= 12) d = d.slice(2); if (fix9 && d.length === 10 && /^[6-9]/.test(d.charAt(2))) d = d.slice(0, 2) + "9" + d.slice(2); return d.slice(0, 11); }
   function formatWhatsGardo(raw, fix9) { const d = cleanWhatsDigits(raw, fix9); return d.length > 2 ? `(${d.slice(0, 2)})${d.slice(2)}` : d; }
   function formatWhatsInputEl(el, fix9) { if (!el) return ""; const f = formatWhatsGardo(el.value, !!fix9); el.value = f; return cleanWhatsDigits(f, !!fix9); }
+  function maskCpf(el) { let d = String(el.value || "").replace(/\D/g, "").slice(0, 11); if (d.length > 9) el.value = `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6,9)}-${d.slice(9)}`; else if (d.length > 6) el.value = `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6)}`; else if (d.length > 3) el.value = `${d.slice(0,3)}.${d.slice(3)}`; else el.value = d; }
   function togglePassEye(id, btn) { const inp = document.getElementById(id); if (!inp) return; const p = inp.type === "password"; inp.type = p ? "text" : "password"; if (btn) btn.textContent = p ? "🙈" : "👁️"; }
   function toast(msg, isErr) { const b = document.getElementById("live-bar"); b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3400 : 2200); }
   function broadcastEcossistema(src) { const ts = String(Date.now()); try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {} try { if (syncChannel) syncChannel.postMessage({ ts, source: src || "cardapio" }); } catch (e) {} }
 
-  function parseFramePart(str) { const m = String(str || "").match(/(\d+),(\d+),(\d+)/); return !m ? { x: 50, y: 50, z: 100 } : { x: Number(m[1]), y: Number(m[2]), z: Number(m[3]) }; }
-  function parseImgMeta(raw) { const s = String(raw || "").trim(); if (!s) return { cleanUrl: "", x: 50, y: 50, z: 100 }; const mS = s.match(/#gpos=(\d+,\d+,\d+)/i), mM = s.match(/#gmob=(\d+,\d+,\d+)/i), cleanUrl = s.replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim(), site = mS ? parseFramePart(mS[1]) : { x: 50, y: 50, z: 100 }, mob = mM ? parseFramePart(mM[1]) : site, a = isMobileViewport() ? mob : site; return { cleanUrl, x: a.x, y: a.y, z: a.z }; }
+  function parseImgMeta(raw) { const s = String(raw || "").trim(); if (!s) return { cleanUrl: "" }; return { cleanUrl: s.replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim() }; }
   function cdnImg(url, w) { const { cleanUrl } = parseImgMeta(url); if (!cleanUrl) return ""; if (cleanUrl.startsWith("data:") || cleanUrl.startsWith("https://wsrv.nl/")) return cleanUrl; return `https://wsrv.nl/?url=${encodeURIComponent(cleanUrl)}&w=${w || 480}&output=webp&q=85`; }
-  function imgFrameStyle(x, y, z) { return `object-fit:contain; object-position:center; transform:translate(${((x-50)*1.2).toFixed(1)}%,${((y-50)*1.2).toFixed(1)}%) scale(${(z/100).toFixed(2)});`; }
-  function renderSmartImg(rawUrl, alt, w) { const m = parseImgMeta(rawUrl); if (!m.cleanUrl) return ""; return `<img src="${cdnImg(m.cleanUrl, w || 480)}" data-orig="${escAttr(m.cleanUrl)}" alt="${escAttr(alt)}" style="${imgFrameStyle(m.x, m.y, m.z)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">`; }
+  function renderSmartImg(rawUrl, alt, w) { const m = parseImgMeta(rawUrl); if (!m.cleanUrl) return ""; return `<img src="${cdnImg(m.cleanUrl, w || 480)}" data-orig="${escAttr(m.cleanUrl)}" alt="${escAttr(alt)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">`; }
   function renderFlag(code) { if (!code) return ""; if (code === "crown") return `<span>👑</span>`; if (code === "check") return `<span>🏁</span>`; return `<img class="flag-img" src="https://flagcdn.com/40x30/${code}.png" alt="${code.toUpperCase()}">`; }
 
-  /* NAVEGAÇÃO BOTTOM BAR (5 ABAS) & VIEWS */
   function openBottomTab(tab) {
     activeBottomTab = tab;
-    ["grid-view", "cupons-view", "checkout-view", "confirm-view", "paddock-view", "pedidos-view"].forEach(id => {
+    ["grid-view", "cupons-view", "checkout-view", "paddock-view", "pedidos-view"].forEach(id => {
       const el = document.getElementById(id); if (!el) return;
       if (id === "grid-view") el.style.display = tab === "inicio" ? "block" : "none";
       else el.classList.toggle("open", (id === "cupons-view" && tab === "cupons") || (id === "checkout-view" && tab === "sacola") || (id === "paddock-view" && tab === "paddock") || (id === "pedidos-view" && tab === "pedidos"));
@@ -701,7 +617,6 @@
     document.querySelectorAll(".bnav-btn").forEach(b => b.classList.remove("active"));
     document.getElementById("bnav-" + tab)?.classList.add("active");
     const appEl = document.getElementById("app-cardapio"); if (appEl) appEl.scrollTop = 0;
-
     if (tab === "cupons") renderCuponsVitrine();
     else if (tab === "sacola") { renderLoyaltyBox(); renderCart(); }
     else if (tab === "paddock") loadPaddockClienteAuto();
@@ -718,7 +633,6 @@
     else if (v === "adm") { if (!ADMIN_PIN) { openAdmAuth(); return; } elCard.style.display = "none"; elAdm.classList.add("active-view"); fabW?.classList.remove("show"); startAdmLive(); }
   }
 
-  /* SINCRONIZAÇÃO EM TEMPO REAL COM A PLANILHA */
   function isCouponValidNow(c) { if (!c || !c.ativo) return false; const exp = c.expiraExpediente ? String(c.expiraExpediente).slice(0, 10) : ""; return !(exp && exp < getExpedienteBaseIsoSite()); }
   function getDaySchedule(diaIdx) { const d = (HORARIO.horariosPorDia || {})[diaIdx] || (HORARIO.horariosPorDia || {})[String(diaIdx)] || {}; return { abertura: cleanHHMM(d.abertura, HORARIO.abertura), fechamento: cleanHHMM(d.fechamento, HORARIO.fechamento) }; }
   function checkStoreOpen() { if (HORARIO.modoManual === "ABERTO") return true; if (HORARIO.modoManual === "FECHADO") return false; const n = new Date(), dia = n.getDay(), m = n.getHours() * 60 + n.getMinutes(); if (!HORARIO.diasAbertos.includes(dia)) return false; const h = getDaySchedule(dia); return m >= toMin(h.abertura) && m < toMin(h.fechamento); }
@@ -726,7 +640,7 @@
 
   function applySheetPayload(data, isFirstLoad) {
     if (!data || !data.ok) return;
-    const snap = JSON.stringify({ v: data.versaoDados || "", c: data.config, m: data.menu, d: data.destaques, q: data.enquete, cp: data.cupons, pd: data.paddockRegras });
+    const snap = JSON.stringify({ v: data.versaoDados || "", c: data.config, m: data.menu, d: data.destaques, cp: data.cupons, pd: data.paddockRegras });
     if (!isFirstLoad && snap === LAST_SNAPSHOT) return;
     LAST_SNAPSHOT = snap;
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
@@ -739,21 +653,12 @@
     if (c.logoUrl) { const m = parseImgMeta(c.logoUrl), el = document.getElementById("brand-logo"); el.src = cdnImg(m.cleanUrl, 200); el.classList.add("show"); }
     CUPONS = data.cupons || {};
     MENU = (data.menu || []).slice().sort((a, b) => Number(a.ordem ?? 9999) - Number(b.ordem ?? 9999));
-    DESTAQUES = data.destaques || []; ENQUETE = data.enquete || null;
-    window.PADDOCK_REGRAS_SITE = data.paddockRegras || { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10, bonusPor10Retirada: 2 };
-    if (window.PADDOCK_REGRAS_SITE.ocultarSaldoSite || !window.PADDOCK_REGRAS_SITE.resgateAtivo) { selectedLoyaltyTier = null; const lb = document.getElementById("loyalty-box"); if (lb) lb.style.display = "none"; }
+    DESTAQUES = data.destaques || [];
+    window.PADDOCK_REGRAS_SITE = data.paddockRegras || { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10 };
     if (isFirstLoad) loadState();
-    applySiteCustomConfigUI(); renderFreteUI(); renderMenu();
+    renderFreteUI(); renderMenu();
     if (activeBottomTab === "cupons") renderCuponsVitrine();
     if (activeBottomTab === "sacola") renderCart();
-  }
-
-  function applySiteCustomConfigUI() {
-    if (SITE_CFG.themePrimary && /^#[0-9A-Fa-f]{6}$/.test(SITE_CFG.themePrimary)) document.documentElement.style.setProperty("--orange", SITE_CFG.themePrimary);
-    if (SITE_CFG.themeGold && /^#[0-9A-Fa-f]{6}$/.test(SITE_CFG.themeGold)) document.documentElement.style.setProperty("--gold", SITE_CFG.themeGold);
-    document.getElementById("hero-slogan").textContent = SITE_CFG.slogan || DEFAULT_SITE_CFG.slogan;
-    document.getElementById("hero-sub-desc").textContent = SITE_CFG.subDesc || DEFAULT_SITE_CFG.subDesc;
-    document.getElementById("cardapio-footer-text").textContent = SITE_CFG.footer || DEFAULT_SITE_CFG.footer;
   }
 
   function renderFreteUI() {
@@ -779,7 +684,6 @@
     return { active: true, eligible: sub >= min, missing: Math.max(0, min - sub), min, blockedScope: false };
   }
 
-  /* CARDÁPIO COMPACTO + DESTAQUES + PONTOS NO CARD */
   function updateStoreStatusUI() {
     lojaAberta = checkStoreOpen();
     const b = document.getElementById("status-badge"); b.classList.remove("loading");
@@ -807,21 +711,12 @@
     if (!ativos.length) return "";
     let html = `${SITE_CFG.secDestTitle ? `<div class="section-title">${esc(SITE_CFG.secDestTitle)}</div>` : ""}<div class="destaques-grid ${ativos.length === 1 ? 'single' : ''}">`;
     ativos.forEach(d => {
-      const tipo = String(d.tipoAcao || "anuncio").toLowerCase();
-      const linkedItem = (tipo === "item" && d.valorAcao) ? MENU.find(x => x.id === d.valorAcao) : null;
-      const finalImg = d.img || (linkedItem ? linkedItem.img : "");
-      const imgHtml = finalImg ? `<div class="dest-img-wrap">${renderSmartImg(finalImg, d.titulo, 640)}</div>` : "";
+      const tipo = String(d.tipoAcao || "anuncio").toLowerCase(), linkedItem = (tipo === "item" && d.valorAcao) ? MENU.find(x => x.id === d.valorAcao) : null;
+      const finalImg = d.img || (linkedItem ? linkedItem.img : ""), imgHtml = finalImg ? `<div class="dest-img-wrap">${renderSmartImg(finalImg, d.titulo, 640)}</div>` : "";
       let ctaHtml = "";
-      if (tipo === "cupom") {
-        const cupCode = String(d.valorAcao || d.titulo || "GARDO10").trim().toUpperCase();
-        ctaHtml = `<button type="button" class="dest-btn" onclick="aplicarCupomVitrine('${escJs(cupCode)}')">${esc(d.btnTexto || 'USAR CUPOM')} • ${esc(cupCode)}</button>`;
-      } else if (tipo === "item" && linkedItem) {
-        ctaHtml = !lojaAberta
-          ? `<button type="button" class="btn-paused" style="width:100%; max-width:none;" onclick="toast('${escJs(getNextOpenMessage())}', true)">LOJA FECHADA</button>`
-          : `<button type="button" class="dest-btn" onclick="addItem('${escJs(linkedItem.id)}'); toast('ADICIONADO À SACOLA!')">${esc(d.btnTexto || '+ ADICIONAR')} • ${fmt(linkedItem.price)}</button>`;
-      } else if (d.valorAcao) {
-        ctaHtml = `<button type="button" class="dest-btn" onclick="window.open('${escJs(d.valorAcao)}','_blank','noopener')">${esc(d.btnTexto || 'ACESSAR AGORA')}</button>`;
-      }
+      if (tipo === "cupom") { const cupCode = String(d.valorAcao || d.titulo || "GARDO10").trim().toUpperCase(); ctaHtml = `<button type="button" class="dest-btn" onclick="aplicarCupomVitrine('${escJs(cupCode)}')">${esc(d.btnTexto || 'USAR CUPOM')} • ${esc(cupCode)}</button>`; }
+      else if (tipo === "item" && linkedItem) { ctaHtml = !lojaAberta ? `<button type="button" class="btn-paused" style="width:100%; max-width:none;" onclick="toast('${escJs(getNextOpenMessage())}', true)">LOJA FECHADA</button>` : `<button type="button" class="dest-btn" onclick="addItem('${escJs(linkedItem.id)}'); toast('ADICIONADO À SACOLA!')">${esc(d.btnTexto || '+ ADICIONAR')} • ${fmt(linkedItem.price)}</button>`; }
+      else if (d.valorAcao) ctaHtml = `<button type="button" class="dest-btn" onclick="window.open('${escJs(d.valorAcao)}','_blank','noopener')">${esc(d.btnTexto || 'ACESSAR AGORA')}</button>`;
       html += `<div class="dest-card">${imgHtml}<div class="dest-body">${d.tag ? `<span class="dest-tag">${esc(d.tag)}</span>` : ""}<div class="dest-title">${esc(d.titulo || "DESTAQUE")}</div>${d.desc ? `<div class="dest-desc">${esc(d.desc)}</div>` : ""}${ctaHtml}</div></div>`;
     });
     return html + `</div>`;
@@ -858,29 +753,25 @@
   function updateCartBadge() { const c = Object.values(cart).reduce((a, b) => a + b, 0), el = document.getElementById("bnav-cart-badge"); if (el) { el.textContent = c; el.classList.toggle("show", c > 0); } }
   function getSubtotal() { return Object.entries(cart).reduce((a, [id, q]) => { const it = MENU.find(x => x.id === id); return a + (it ? it.price * q : 0); }, 0); }
   function getDiscount(sub) { if (!activeCoupon) return 0; const c = CUPONS[activeCoupon]; if (!isCouponValidNow(c) || sub < Number(c.minimo || 0)) return 0; return c.tipo === "porcentagem" ? (sub * c.valor) / 100 : Math.min(c.valor, sub); }
+  function getClusterDiscount(sub) { const cl = getClusterByMonthPts(activeCliente?.pontosMes ?? activeCliente?.pontos ?? 0); return cl.pct > 0 ? Number(((sub * cl.pct) / 100).toFixed(2)) : 0; }
   function getLoyaltyDiscount(sub) { return selectedLoyaltyTier ? Number(((sub * Number(selectedLoyaltyTier.pct || 0)) / 100).toFixed(2)) : 0; }
 
   function openItemModal(id) {
     const it = MENU.find(i => i.id === id); if (!it) return;
     const pts = calcItemPoints(it.price);
-    document.getElementById("item-modal-card").innerHTML = `<button type="button" class="item-modal-x" onclick="closeItemModal()">✕</button>${it.img ? `<div class="item-modal-img">${renderSmartImg(it.img, it.name, 640)}</div>` : ""}<div class="item-modal-body"><div style="font-family:var(--font-title); font-size:15.5px;">${esc(it.name)}</div><div style="font-size:13px; color:var(--muted);">${esc(it.desc || "")}</div><div style="display:flex; align-items:center; gap:8px;"><strong style="font-size:20px; color:var(--orange);">${fmt(it.price)}</strong>${pts > 0 ? `<span class="pts-chip">🏆 Ganhe +${pts} pts</span>` : ""}</div>${lojaAberta && !it.pausado ? `<button type="button" class="btn-orange" onclick="addItem('${escJs(it.id)}'); closeItemModal(); toast('ADICIONADO À SACOLA!')">+ ADICIONAR À SACOLA</button>` : `<button type="button" class="btn-paused" style="width:100%; max-width:none;" disabled>${it.pausado ? "ESGOTADO" : "LOJA FECHADA"}</button>`}</div>`;
+    document.getElementById("item-modal-card").innerHTML = `<button type="button" class="item-modal-x" onclick="closeItemModal()">✕</button>${it.img ? `<div class="item-modal-img">${renderSmartImg(it.img, it.name, 520)}</div>` : ""}<div class="item-modal-body"><div style="font-family:var(--font-title); font-size:15.5px;">${esc(it.name)}</div><div style="font-size:13px; color:var(--muted);">${esc(it.desc || "")}</div><div style="display:flex; align-items:center; gap:8px;"><strong style="font-size:20px; color:var(--orange);">${fmt(it.price)}</strong>${pts > 0 ? `<span class="pts-chip">🏆 +${pts} pts</span>` : ""}</div>${lojaAberta && !it.pausado ? `<button type="button" class="btn-orange" onclick="addItem('${escJs(it.id)}'); closeItemModal(); toast('ADICIONADO À SACOLA!')">+ ADICIONAR À SACOLA</button>` : `<button type="button" class="btn-paused" style="width:100%; max-width:none;" disabled>${it.pausado ? "ESGOTADO" : "LOJA FECHADA"}</button>`}</div>`;
     document.getElementById("item-modal-bg").classList.add("open");
   }
   function closeItemModal() { document.getElementById("item-modal-bg").classList.remove("open"); }
-  function closeDynPopup() { document.getElementById("dyn-popup-bg").classList.remove("open"); dynPopupActionCtx = null; }
 
-  /* ABA 2: CUPONS DEDICADA */
   function renderCuponsVitrine() {
     const box = document.getElementById("cupons-vitrine-list"), keys = Object.keys(CUPONS).filter(k => isCouponValidNow(CUPONS[k]));
-    if (!keys.length) { box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:18px; font-size:13px;">Nenhum cupom ativo no momento. Fique de olho no @gardoburger!</div>`; return; }
-    box.innerHTML = keys.map(k => {
-      const c = CUPONS[k];
-      return `<div class="coupon-ticket"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="coupon-code-pill">🎟️ ${esc(k)}</span><strong style="color:#4ade80;">${esc(c.desc)}</strong></div><div style="font-size:12px; color:var(--muted);">Pedido mínimo: <strong>${fmt(c.minimo || 0)}</strong>${c.usoUnico ? " • Uso único" : ""}</div><button type="button" class="btn-orange" onclick="aplicarCupomVitrine('${escJs(k)}')">✅ USAR CUPOM NA SACOLA</button></div>`;
-    }).join("");
+    if (!keys.length) { box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:18px; font-size:13px;">Nenhum cupom ativo no momento.</div>`; return; }
+    box.innerHTML = keys.map(k => { const c = CUPONS[k]; return `<div class="coupon-ticket"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="coupon-code-pill">🎟️ ${esc(k)}</span><strong style="color:#4ade80;">${esc(c.desc)}</strong></div><div style="font-size:12px; color:var(--muted);">Pedido mínimo: <strong>${fmt(c.minimo || 0)}</strong></div><button type="button" class="btn-orange" onclick="aplicarCupomVitrine('${escJs(k)}')">✅ USAR CUPOM NA SACOLA</button></div>`; }).join("");
   }
   function aplicarCupomVitrine(code) { activeCoupon = code; document.getElementById("coupon-input").value = code; saveState(); toast(`CUPOM ${code} APLICADO!`); openBottomTab(Object.keys(cart).length ? "sacola" : "inicio"); }
 
-  /* BUSCA DINÂMICA DE ENDEREÇO ESTILO MAPS (VIACEP + OPENSTREETMAP GOIÂNIA) */
+  /* BUSCA DINÂMICA DE ENDEREÇO */
   function buscarEnderecoDinamico() {
     const q = (document.getElementById("addr-search")?.value || "").trim(), listEl = document.getElementById("addr-suggest-list"), msg = document.getElementById("cep-msg");
     clearTimeout(addrSearchTimer);
@@ -889,13 +780,11 @@
     if (digits.length === 8 && /^\d+$/.test(q.replace(/[-\s]/g, ""))) {
       msg.textContent = "🔎 Buscando CEP...";
       fetch(`https://viacep.com.br/ws/${digits}/json/`).then(r => r.json()).then(d => {
-        if (d.erro) { msg.textContent = "CEP não encontrado. Tente digitar o nome da rua."; return; }
+        if (d.erro) { msg.textContent = "CEP não encontrado."; return; }
         document.getElementById("cust-cep").value = d.cep || digits;
         if (d.logradouro) document.getElementById("cust-rua").value = d.logradouro;
         if (d.bairro) document.getElementById("cust-bairro").value = d.bairro;
-        listEl.classList.remove("show"); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço preenchido pelo CEP!";
-        saveState();
-        fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent((d.logradouro || "") + ", " + (d.bairro || "") + ", Goiania, GO, Brasil")}`).then(r => r.json()).then(g => { if (g && g[0]) { document.getElementById("cust-lat").value = g[0].lat; document.getElementById("cust-lng").value = g[0].lon; saveState(); } }).catch(() => {});
+        listEl.classList.remove("show"); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço preenchido!"; saveState();
       }).catch(() => {});
       return;
     }
@@ -904,41 +793,25 @@
       fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=br&q=${encodeURIComponent(q + ", Goiania, GO")}`)
         .then(r => r.json()).then(arr => {
           addrSuggestions = Array.isArray(arr) ? arr : [];
-          if (!addrSuggestions.length) { listEl.classList.remove("show"); msg.textContent = "Nenhum resultado exato. Você pode digitar a rua e o bairro abaixo."; return; }
-          listEl.innerHTML = addrSuggestions.map((a, i) => {
-            const road = a.address?.road || a.display_name.split(",")[0];
-            const sub = a.address?.suburb || a.address?.neighbourhood || a.address?.city_district || "Goiânia";
-            return `<button type="button" class="addr-suggest-item" onclick="selecionarEnderecoSugestao(${i})">📍 ${esc(road)} — <span style="color:var(--gold);">${esc(sub)}</span></button>`;
-          }).join("");
-          listEl.classList.add("show"); msg.textContent = "Toque no seu endereço abaixo:";
+          if (!addrSuggestions.length) { listEl.classList.remove("show"); msg.textContent = "Digite a rua e o bairro abaixo."; return; }
+          listEl.innerHTML = addrSuggestions.map((a, i) => `<button type="button" class="addr-suggest-item" onclick="selecionarEnderecoSugestao(${i})">📍 ${esc(a.address?.road || a.display_name.split(",")[0])} — <span style="color:var(--gold);">${esc(a.address?.suburb || a.address?.neighbourhood || "Goiânia")}</span></button>`).join("");
+          listEl.classList.add("show"); msg.textContent = "Toque no seu endereço:";
         }).catch(() => { msg.textContent = ""; });
     }, 400);
   }
   function selecionarEnderecoSugestao(idx) {
     const a = addrSuggestions[idx]; if (!a) return;
-    const road = a.address?.road || a.display_name.split(",")[0];
-    const sub = a.address?.suburb || a.address?.neighbourhood || a.address?.city_district || "";
-    document.getElementById("cust-rua").value = road;
-    if (sub) document.getElementById("cust-bairro").value = sub;
+    const road = a.address?.road || a.display_name.split(",")[0], sub = a.address?.suburb || a.address?.neighbourhood || "";
+    document.getElementById("cust-rua").value = road; if (sub) document.getElementById("cust-bairro").value = sub;
     if (a.address?.postcode) document.getElementById("cust-cep").value = a.address.postcode;
-    document.getElementById("cust-lat").value = a.lat || "";
-    document.getElementById("cust-lng").value = a.lon || "";
+    document.getElementById("cust-lat").value = a.lat || ""; document.getElementById("cust-lng").value = a.lon || "";
     document.getElementById("addr-search").value = `${road}${sub ? " - " + sub : ""}`;
     document.getElementById("addr-suggest-list").classList.remove("show");
-    const msg = document.getElementById("cep-msg"); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço e localização GPS capturados!";
-    saveState();
+    const msg = document.getElementById("cep-msg"); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço e GPS capturados!"; saveState();
   }
 
-  /* CARRINHO, LIMPAR/EXCLUIR, CRM & PONTOS */
-  function limparCarrinho() {
-    if (!Object.keys(cart).length) { toast("SUA SACOLA JÁ ESTÁ VAZIA"); return; }
-    if (!confirm("Deseja limpar todos os itens da sacola?")) return;
-    cart = {}; activeCoupon = null; selectedLoyaltyTier = null; saveState(); renderMenu(); renderCart(); toast("SACOLA LIMPA!"); openBottomTab("inicio");
-  }
-  function excluirPedidoRascunho() {
-    if (!confirm("Excluir este pedido e voltar ao cardápio?")) return;
-    cart = {}; activeCoupon = null; selectedLoyaltyTier = null; pendingOrderPayload = null; saveState(); renderMenu(); toast("PEDIDO EXCLUÍDO!"); openBottomTab("inicio");
-  }
+  function limparCarrinho() { if (!Object.keys(cart).length) return; if (!confirm("Limpar toda a sacola?")) return; cart = {}; activeCoupon = null; selectedLoyaltyTier = null; saveState(); renderMenu(); renderCart(); openBottomTab("inicio"); }
+  function excluirPedidoRascunho() { if (!confirm("Excluir este pedido?")) return; cart = {}; activeCoupon = null; selectedLoyaltyTier = null; saveState(); renderMenu(); openBottomTab("inicio"); }
   function setMode(mode, skipSave) { orderMode = mode; document.getElementById("btn-delivery").classList.toggle("active", mode === "delivery"); document.getElementById("btn-retirada").classList.toggle("active", mode === "retirada"); document.getElementById("delivery-fields").style.display = mode === "delivery" ? "flex" : "none"; document.getElementById("pickup-fields").style.display = mode === "retirada" ? "block" : "none"; if (!skipSave) { saveState(); renderCart(); } }
   function toggleSplitPay() { const on = !!document.getElementById("pay-split-toggle")?.checked; document.getElementById("pay-split-fields").style.display = on ? "flex" : "none"; saveState(); renderCart(); }
 
@@ -947,8 +820,8 @@
     if (!code) { activeCoupon = null; msg.textContent = ""; saveState(); renderCart(); return; }
     const c = CUPONS[code];
     if (!c || !isCouponValidNow(c)) { activeCoupon = null; msg.style.color = "#f87171"; msg.textContent = "Cupom inválido ou expirado."; }
-    else if (sub < Number(c.minimo || 0)) { activeCoupon = null; msg.style.color = "#f87171"; msg.textContent = `Pedido mínimo: ${fmt(c.minimo)}.`; }
-    else { activeCoupon = code; msg.style.color = "#4ade80"; msg.textContent = `✓ Cupom ${code} aplicado (${c.desc})!`; }
+    else if (sub < Number(c.minimo || 0)) { activeCoupon = null; msg.style.color = "#f87171"; msg.textContent = `Mínimo: ${fmt(c.minimo)}.`; }
+    else { activeCoupon = code; msg.style.color = "#4ade80"; msg.textContent = `✓ Cupom ${code} aplicado!`; }
     saveState(); renderCart();
   }
 
@@ -965,8 +838,9 @@
             if (activeCliente.nome && !document.getElementById("cust-name").value.trim()) document.getElementById("cust-name").value = activeCliente.nome;
             if (activeCliente.rua && !document.getElementById("cust-rua").value.trim()) document.getElementById("cust-rua").value = activeCliente.rua;
             if (activeCliente.bairro && !document.getElementById("cust-bairro").value.trim()) document.getElementById("cust-bairro").value = activeCliente.bairro;
-            if (p) { p.style.color = "#4ade80"; p.textContent = `✓ Bem-vindo de volta, ${activeCliente.nome}!`; }
-          } else if (p) { p.style.color = "#fbbf24"; p.textContent = "🆕 Cadastro automático no Paddock ao finalizar!"; }
+            const cl = getClusterByMonthPts(activeCliente.pontosMes ?? activeCliente.pontos ?? 0);
+            if (p) { p.style.color = "#4ade80"; p.textContent = `✓ ${activeCliente.nome} • Nível ${cl.ico} ${cl.nome}${cl.pct > 0 ? ` (${cl.pct}% OFF fixo)` : ""}`; }
+          } else if (p) { p.style.color = "#fbbf24"; p.textContent = "🆕 Cadastro automático no Paddock!"; }
           renderLoyaltyBox(); renderCart();
         }).catch(() => {});
     }
@@ -979,27 +853,21 @@
     const digits = cleanWhatsDigits(document.getElementById("cust-phone")?.value || "", true);
     if (digits.length < 10) { box.style.display = "none"; return; }
     box.style.display = "flex";
-    const pts = Number(activeCliente?.pontos || 0), tiers = SITE_CFG.loyaltyTiers || DEFAULT_SITE_CFG.loyaltyTiers, minPts = Number(SITE_CFG.loyaltyMinPts || 50);
+    const pts = Number(activeCliente?.pontos || 0), cl = getClusterByMonthPts(activeCliente?.pontosMes ?? pts);
+    document.getElementById("loyalty-cluster-title").textContent = `${cl.ico} CLUSTER ${cl.nome} (${cl.pct}% OFF FIXO)`;
     document.getElementById("loyalty-pts-val").textContent = `${pts} PTS`;
-    document.getElementById("loyalty-progress-fill").style.width = `${Math.min(100, Math.round((pts / Math.max(1, minPts)) * 100))}%`;
-    document.getElementById("loyalty-meta-txt").textContent = pts >= minPts ? "🎉 Escolha um desconto Paddock abaixo:" : `Faltam ${minPts - pts} pts para liberar desconto.`;
-    document.getElementById("loyalty-tiers").innerHTML = tiers.map((t, idx) => { const ok = pts >= t.pts, sel = selectedLoyaltyTier?.pts === t.pts; return `<button type="button" class="tier-btn ${sel ? 'active' : ''} ${ok ? '' : 'locked'}" ${ok ? '' : 'disabled'} onclick="selectLoyaltyTier(${idx})"><strong>${esc(t.label)}</strong><span>${t.pts} PTS</span></button>`; }).join("");
+    document.getElementById("loyalty-progress-fill").style.width = `${Math.min(100, Math.round((pts / 350) * 100))}%`;
+    document.getElementById("loyalty-meta-txt").textContent = cl.pct > 0 ? `🎉 Seu desconto fixo mensal de ${cl.pct}% já está ativo abaixo!` : "Acumule 50 pts no mês para subir ao nível Bronze (3% OFF fixo).";
+    document.getElementById("loyalty-tiers").innerHTML = "";
   }
-  function selectLoyaltyTier(idx) { const t = (SITE_CFG.loyaltyTiers || DEFAULT_SITE_CFG.loyaltyTiers)[idx]; selectedLoyaltyTier = selectedLoyaltyTier?.pts === t.pts ? null : t; renderLoyaltyBox(); renderCart(); }
 
   function renderCart() {
     const list = document.getElementById("cart-items-list"), entries = Object.entries(cart);
-    if (!entries.length) {
-      list.innerHTML = `<div style="text-align:center; padding:24px 10px; color:var(--muted);">🛒 Sua sacola está vazia.<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">VER CARDÁPIO</button></div>`;
-      document.getElementById("totals-box").innerHTML = "";
-      return;
-    }
-    list.innerHTML = entries.map(([id, q]) => {
-      const it = MENU.find(x => x.id === id); if (!it) return "";
-      return `<div class="cart-item"><div><div class="cart-item-name">${q}x ${esc(it.name)}</div><div class="cart-item-price">${fmt(it.price * q)}</div></div><div class="qty-ctrl"><button type="button" class="qty-btn" onclick="remItem('${escJs(id)}')">−</button><span class="qty-val">${q}</span><button type="button" class="qty-btn" onclick="addItem('${escJs(id)}')">+</button></div></div>`;
-    }).join("");
+    if (!entries.length) { list.innerHTML = `<div style="text-align:center; padding:24px 10px; color:var(--muted);">🛒 Sacola vazia.<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">VER CARDÁPIO</button></div>`; document.getElementById("totals-box").innerHTML = ""; return; }
+    list.innerHTML = entries.map(([id, q]) => { const it = MENU.find(x => x.id === id); if (!it) return ""; return `<div class="cart-item"><div><div class="cart-item-name">${q}x ${esc(it.name)}</div><div class="cart-item-price">${fmt(it.price * q)}</div></div><div class="qty-ctrl"><button type="button" class="qty-btn" onclick="remItem('${escJs(id)}')">−</button><span class="qty-val">${q}</span><button type="button" class="qty-btn" onclick="addItem('${escJs(id)}')">+</button></div></div>`; }).join("");
 
-    const sub = getSubtotal(), discCupom = getDiscount(sub), discPts = getLoyaltyDiscount(sub), discTotal = Math.min(sub, discCupom + discPts);
+    const sub = getSubtotal(), discCupom = getDiscount(sub), discCluster = getClusterDiscount(sub), discTotal = Math.min(sub, discCupom + discCluster);
+    const cl = getClusterByMonthPts(activeCliente?.pontosMes ?? activeCliente?.pontos ?? 0);
     const selFull = document.getElementById("freight-select").value || "0|", freeInfo = checkFreeFreight(sub, selFull);
     let freightVal = 0, freightText = "Grátis", isConsult = false;
     if (orderMode === "delivery") {
@@ -1011,7 +879,7 @@
 
     const freeBanner = (freeInfo.active && !freeInfo.blockedScope) ? (freeInfo.eligible ? `<div style="background:#07190e; border:1px solid var(--green); color:#4ade80; border-radius:8px; padding:6px; font-size:11.5px; text-align:center;">🎉 VOCÊ LIBEROU FRETE GRÁTIS!</div>` : `<div style="background:#191206; border:1px dashed var(--gold); color:#fde68a; border-radius:8px; padding:6px; font-size:11.5px; text-align:center;">🚚 Faltam <strong>${fmt(freeInfo.missing)}</strong> para FRETE GRÁTIS!</div>`) : "";
     const finalVal = Math.max(0, sub - discTotal) + freightVal, totalText = isConsult ? `${fmt(Math.max(0, sub - discTotal))} + Frete` : fmt(finalVal);
-    document.getElementById("totals-box").innerHTML = `${freeBanner}<div class="totals-row"><span>Subtotal</span><span>${fmt(sub)}</span></div>${discCupom > 0 ? `<div class="totals-row discount"><span>Cupom (${esc(activeCoupon)})</span><span>− ${fmt(discCupom)}</span></div>` : ""}${discPts > 0 ? `<div class="totals-row discount"><span>Resgate Paddock</span><span>− ${fmt(discPts)}</span></div>` : ""}<div class="totals-row"><span>Delivery</span><span>${esc(freightText)}</span></div><div class="totals-row grand"><span>TOTAL</span><span>${totalText}</span></div>`;
+    document.getElementById("totals-box").innerHTML = `${freeBanner}<div class="totals-row"><span>Subtotal</span><span>${fmt(sub)}</span></div>${discCluster > 0 ? `<div class="totals-row discount"><span>Cluster ${cl.nome} (${cl.pct}% OFF)</span><span>− ${fmt(discCluster)}</span></div>` : ""}${discCupom > 0 ? `<div class="totals-row discount"><span>Cupom (${esc(activeCoupon)})</span><span>− ${fmt(discCupom)}</span></div>` : ""}<div class="totals-row"><span>Delivery</span><span>${esc(freightText)}</span></div><div class="totals-row grand"><span>TOTAL</span><span>${totalText}</span></div>`;
 
     const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Dinheiro";
     const val1 = Math.max(0, Math.min(finalVal, parseDec(document.getElementById("pay-val-1")?.value || 0))), val2 = Math.max(0, Number((finalVal - val1).toFixed(2)));
@@ -1027,12 +895,12 @@
     } else paySlot.innerHTML = "";
   }
 
-  /* POP-UP CROSS-SELL 5 SEGUNDOS (ATÉ 2 ITENS) */
+  /* POP-UP CROSS-SELL 10 SEGUNDOS (ANEXO 3) */
   function getCrossSellItems() {
     const out = [];
-    const pick = (idOrKey, fallbackKey) => {
+    const pick = (idOrKey, fb) => {
       let it = idOrKey ? MENU.find(m => m.ativo && !m.pausado && (m.id === idOrKey || normStr(m.name).includes(normStr(idOrKey)))) : null;
-      if (!it && fallbackKey) it = MENU.find(m => m.ativo && !m.pausado && !out.some(x => x.id === m.id) && normStr(m.name).includes(normStr(fallbackKey)) && !normStr(m.name).includes("x-"));
+      if (!it && fb) it = MENU.find(m => m.ativo && !m.pausado && !out.some(x => x.id === m.id) && normStr(m.name).includes(normStr(fb)) && !normStr(m.name).includes("x-") && !normStr(m.name).includes("combo"));
       if (it && !cart[it.id] && !out.some(x => x.id === it.id)) out.push(it);
     };
     pick(SITE_CFG.crossSellItem1, SITE_CFG.up2Key || "BACON");
@@ -1043,45 +911,49 @@
   function triggerFinishFlow() {
     if (!Object.keys(cart).length) { toast("ADICIONE PELO MENOS 1 ITEM", true); return; }
     if (!checkStoreOpen()) { toast(getNextOpenMessage(), true); return; }
-    const phoneEl = document.getElementById("cust-phone"), digits = formatWhatsInputEl(phoneEl, true), name = document.getElementById("cust-name").value.trim();
+    const digits = formatWhatsInputEl(document.getElementById("cust-phone"), true), name = document.getElementById("cust-name").value.trim();
     if (digits.length < 10 || !name) { toast("PREENCHA SEU WHATSAPP E NOME", true); return; }
-    if (orderMode === "delivery" && (!document.getElementById("cust-rua").value.trim() || !document.getElementById("cust-bairro").value.trim())) { toast("INFORME A RUA E O BAIRRO PARA ENTREGA", true); return; }
-
+    if (orderMode === "delivery" && (!document.getElementById("cust-rua").value.trim() || !document.getElementById("cust-bairro").value.trim())) { toast("INFORME RUA E BAIRRO PARA ENTREGA", true); return; }
     const csItems = (SITE_CFG.crossSellOn !== false && !csShownForOrder) ? getCrossSellItems() : [];
     if (csItems.length) { openCrossSellPopup(csItems); return; }
-    preConfirmOrder();
+    finalizeAndDispatchOrder();
   }
 
   function openCrossSellPopup(items) {
     csShownForOrder = true; csPaused = false;
-    const totalSec = Math.max(3, Number(SITE_CFG.crossSellSec || 5));
+    const totalSec = Math.max(5, Number(SITE_CFG.crossSellSec || 10));
     csRemainingMs = totalSec * 1000;
-    document.getElementById("cs-title").textContent = SITE_CFG.crossSellTitle || "TURBINE SEU GARDO!";
-    document.getElementById("cs-sub").textContent = SITE_CFG.crossSellSub || "Adicione em 1 toque antes de ir pra chapa:";
-    document.getElementById("cs-items-box").innerHTML = items.map(it => `<div class="cs-item-row"><div style="text-align:left;"><strong style="font-size:13px;">${esc(it.name)}</strong><div style="font-size:12px; color:var(--gold); font-weight:900;">+ ${fmt(it.price)}</div></div><button type="button" class="btn-orange" style="width:auto; padding:0 12px; min-height:36px;" onclick="addCrossSellItem('${escJs(it.id)}', this)">+ ADICIONAR</button></div>`).join("");
+    document.getElementById("cs-items-box").innerHTML = items.map(it => `<div class="cs-item-row"><div class="cs-item-info"><strong style="font-size:12.5px; display:block;">${esc(it.name)}</strong><div style="font-size:12px; color:var(--gold); font-weight:900;">+ ${fmt(it.price)}</div></div><button type="button" class="btn-orange cs-add-btn" onclick="addCrossSellItem('${escJs(it.id)}', this)">+ ADICIONAR</button></div>`).join("");
     document.getElementById("crosssell-popup-bg").classList.add("open");
     clearInterval(csTimer);
     csTimer = setInterval(() => {
       if (csPaused) return;
       csRemainingMs -= 100;
-      const pct = Math.max(0, (csRemainingMs / (totalSec * 1000)) * 100);
-      document.getElementById("cs-timer-fill").style.width = pct + "%";
+      document.getElementById("cs-timer-fill").style.width = Math.max(0, (csRemainingMs / (totalSec * 1000)) * 100) + "%";
       document.getElementById("cs-sec-lbl").textContent = Math.ceil(csRemainingMs / 1000) + "s";
       if (csRemainingMs <= 0) proceedAfterCrossSell();
     }, 100);
   }
   function pauseCrossSellTimer() { csPaused = true; document.getElementById("cs-sec-lbl").textContent = "PAUSADO"; }
-  function addCrossSellItem(id, btn) { pauseCrossSellTimer(); addItem(id); if (btn) { btn.textContent = "✓ ADICIONADO"; btn.disabled = true; btn.className = "btn-green"; } }
-  function proceedAfterCrossSell() { clearInterval(csTimer); document.getElementById("crosssell-popup-bg").classList.remove("open"); preConfirmOrder(); }
+  function addCrossSellItem(id, btn) { pauseCrossSellTimer(); addItem(id); if (btn) { btn.textContent = "✓ ADICIONADO"; btn.disabled = true; btn.className = "btn-green cs-add-btn"; } }
+  function proceedAfterCrossSell() { clearInterval(csTimer); document.getElementById("crosssell-popup-bg").classList.remove("open"); finalizeAndDispatchOrder(); }
 
-  /* FINALIZAÇÃO + REDIRECIONAMENTO FLUIDO PARA MEUS PEDIDOS */
-  function preConfirmOrder() {
-    csShownForOrder = false;
-    const phone = document.getElementById("cust-phone").value.trim(), name = document.getElementById("cust-name").value.trim();
+  /* CONFIRMAÇÃO IMEDIATA + COMANDA OFICIAL (ANEXO 4 & ANEXO 5) */
+  function montarComandaOficial(d) {
+    const isRet = String(d.servico || "").toUpperCase().includes("RETIRAR");
+    const endBlock = isRet ? "" : `Região: ${d.regiao}\n${d.cep ? "CEP: " + d.cep + "\n" : ""}Endereço: ${d.rua}, Nº ${d.numero || "S/N"}${d.complemento ? " - " + d.complemento : ""}\nBairro: ${d.bairro}\n${d.referencia ? "Referência: " + d.referencia + "\n" : ""}`;
+    const stPag = String(d.status || "").toUpperCase() === "PAGO" ? "PAGAMENTO CONFIRMADO — Liberado para produção" : "PAGAMENTO PENDENTE — Aguardando confirmação para entrar em produção";
+    return `==============================\nGARDO BURGER\nPOTENCIA NO SABOR\nVELOCIDADE NO DELIVERY\n(62) 98285-1065\n==============================\nPEDIDO ${d.pedidoId}\n==============================\n📅 ${d.dataStr} 🕒 ${d.horaStr}\n\nTipo de serviço: ${d.servico}\n\nNome: ${d.cliente}\nTelefone: ${d.whatsapp}\n${endBlock}Pagamento: ${d.pagamento}${d.troco ? " (Troco: " + d.troco + ")" : ""}\n\nStatus: ${stPag}\n${d.obs ? "\nObs: " + d.obs + "\n" : ""}\n📝 Produtos\n${d.prodBlock}\nSubtotal: R$ ${fmtNum(d.subtotal)}${d.desconto > 0 ? "\nDesconto: -R$ " + fmtNum(d.desconto) : ""}\nDelivery: R$ ${d.deliveryStr}\nTotal: R$ ${d.totalStr}\n==============================\nOBRIGADO PELA PREFERENCIA!\n==============================`;
+  }
+
+  function finalizeAndDispatchOrder() {
+    if (isSubmittingOrder) return;
+    isSubmittingOrder = true; csShownForOrder = false;
+    const phone = document.getElementById("cust-phone").value.trim(), name = document.getElementById("cust-name").value.trim().toUpperCase(), cpf = document.getElementById("cust-cpf").value.trim();
     const now = new Date(), dataStr = now.toLocaleDateString("pt-BR"), horaStr = now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
     const pedidoId = "G-" + String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0") + String(now.getSeconds()).padStart(2, "0");
-    let servicoStr = orderMode === "delivery" ? "Entrega" : "Retirar na loja", endBlock = "", freightVal = 0, consultFreight = false;
-    let bairroGeo = "RETIRADA NA LOJA", cepGeo = "", regiaoGeo = "RETIRADA NA LOJA", ruaGeo = "", numGeo = "", compGeo = "", refGeo = "", latGeo = "", lngGeo = "";
+    let servicoStr = orderMode === "delivery" ? "Entrega" : "Retirar na loja", freightVal = 0, consultFreight = false;
+    let bairroGeo = "RETIRADA NA LOJA", cepGeo = "", regiaoGeo = "RETIRADA NA LOJA", ruaGeo = "", numGeo = "S/N", compGeo = "", refGeo = "", latGeo = "", lngGeo = "";
     if (orderMode === "delivery") {
       cepGeo = document.getElementById("cust-cep").value.trim(); ruaGeo = document.getElementById("cust-rua").value.trim(); bairroGeo = document.getElementById("cust-bairro").value.trim();
       numGeo = document.getElementById("cust-num").value.trim() || "S/N"; compGeo = document.getElementById("cust-comp").value.trim(); refGeo = document.getElementById("cust-ref").value.trim();
@@ -1090,9 +962,8 @@
       if (fVal === "consultar") consultFreight = true; else freightVal = parseFloat(fVal) || 0;
       const freeOrder = checkFreeFreight(getSubtotal(), document.getElementById("freight-select").value || "");
       if (freeOrder.eligible) { freightVal = 0; regiaoGeo = fLabel + " — FRETE GRÁTIS"; } else regiaoGeo = fLabel;
-      endBlock += `Região: ${regiaoGeo}\n${cepGeo ? "CEP: " + cepGeo + "\n" : ""}Endereço: ${ruaGeo}, Nº ${numGeo}${compGeo ? " - " + compGeo : ""}\nBairro: ${bairroGeo}\n${refGeo ? "Ref: " + refGeo + "\n" : ""}`;
     }
-    const sub = getSubtotal(), discCupom = getDiscount(sub), discPts = getLoyaltyDiscount(sub), discTotal = Math.min(sub, discCupom + discPts), totalVal = Math.max(0, sub - discTotal) + freightVal;
+    const sub = getSubtotal(), discCupom = getDiscount(sub), discCluster = getClusterDiscount(sub), discTotal = Math.min(sub, discCupom + discCluster), totalVal = Math.max(0, sub - discTotal) + freightVal;
     const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Dinheiro";
     const val1 = isSplit ? Math.max(0, Math.min(totalVal, parseDec(document.getElementById("pay-val-1")?.value || 0))) : totalVal, val2 = isSplit ? Math.max(0, Number((totalVal - val1).toFixed(2))) : 0;
     const troco = document.getElementById("cust-troco").value.trim(), obs = document.getElementById("cust-obs").value.trim();
@@ -1101,42 +972,36 @@
     Object.entries(cart).forEach(([id, q]) => { const it = MENU.find(x => x.id === id); if (!it) return; prodBlock += `${q}x ${it.name} - R$ ${fmtNum(it.price * q)}\n`; itensTele.push({ id: it.id, name: it.name, cat: it.cat, price: it.price, qty: q }); });
     const deliveryStr = orderMode === "retirada" ? "0,00" : (consultFreight ? "A consultar" : fmtNum(freightVal)), totalStr = consultFreight ? `${fmtNum(Math.max(0, sub - discTotal))} + Frete` : fmtNum(totalVal);
 
-    pendingOrderPayload = { action: "registrarPedido", pedidoId, cliente: name, whatsapp: phone, servico: servicoStr, itens: itensTele, cupom: activeCoupon || "", pontosResgatados: selectedLoyaltyTier ? Number(selectedLoyaltyTier.pts) : 0, subtotal: Number(sub.toFixed(2)), desconto: Number(discTotal.toFixed(2)), frete: Number(freightVal.toFixed(2)), total: Number(totalVal.toFixed(2)), pagamento: paySummary, bairro: bairroGeo, cep: cepGeo, rua: ruaGeo, numero: numGeo, complemento: compGeo, referencia: refGeo, lat: latGeo, lng: lngGeo };
-    const comanda = `==============================\nGARDO BURGER\n(62) 98285-1065\n==============================\nPEDIDO ${pedidoId}\n📅 ${dataStr} 🕒 ${horaStr}\nServiço: ${servicoStr}\nNome: ${name}\nTel: ${phone}\n${endBlock}Pagamento: ${paySummary}${troco ? " (Troco: " + troco + ")" : ""}\n${obs ? "Obs: " + obs + "\n" : ""}\n📝 Produtos\n${prodBlock}\nSubtotal: R$ ${fmtNum(sub)}${discCupom > 0 ? "\nCupom (" + activeCoupon + "): -R$ " + fmtNum(discCupom) : ""}${discPts > 0 ? "\nPaddock: -R$ " + fmtNum(discPts) : ""}\nDelivery: R$ ${deliveryStr}\nTOTAL: R$ ${totalStr}\n==============================`;
-    pendingWhatsAppUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(comanda)}`;
+    const payload = { action: "registrarPedido", pedidoId, cliente: name, whatsapp: phone, cpf, servico: servicoStr, itens: itensTele, cupom: activeCoupon || "", subtotal: Number(sub.toFixed(2)), desconto: Number(discTotal.toFixed(2)), frete: Number(freightVal.toFixed(2)), total: Number(totalVal.toFixed(2)), pagamento: paySummary, bairro: bairroGeo, cep: cepGeo, rua: ruaGeo, numero: numGeo, complemento: compGeo, referencia: refGeo, lat: latGeo, lng: lngGeo };
+    const comanda = montarComandaOficial({ pedidoId, dataStr, horaStr, servico: servicoStr, cliente: name, whatsapp: phone, regiao: regiaoGeo, cep: cepGeo, rua: ruaGeo, numero: numGeo, complemento: compGeo, bairro: bairroGeo, referencia: refGeo, pagamento: paySummary, troco, status: "PENDENTE", obs, prodBlock, subtotal: sub, desconto: discTotal, deliveryStr, totalStr });
 
-    document.getElementById("confirm-title").textContent = pay === "Dinheiro" && !isSplit ? "CONFIRMAR ENVIO" : "PAGAMENTO PENDENTE";
-    document.getElementById("confirm-text").textContent = pay === "Pix" ? (SITE_CFG.popPix || DEFAULT_SITE_CFG.popPix) : (pay.includes("Cartão") ? (SITE_CFG.popCard || DEFAULT_SITE_CFG.popCard) : (SITE_CFG.popCash || DEFAULT_SITE_CFG.popCash));
-    document.getElementById("checkout-view").classList.remove("open");
-    document.getElementById("confirm-view").classList.add("open");
-  }
+    try { const arr = JSON.parse(localStorage.getItem(MY_ORDERS_KEY) || "[]"); arr.unshift(pedidoId); localStorage.setItem(MY_ORDERS_KEY, JSON.stringify([...new Set(arr)].slice(0, 20))); } catch (e) {}
+    cart = {}; activeCoupon = null; saveState(); renderMenu();
 
-  function confirmAndSendWhatsApp() {
-    if (isSubmittingOrder || !pendingOrderPayload) return;
-    isSubmittingOrder = true;
-    const payload = pendingOrderPayload, url = pendingWhatsAppUrl;
-    pendingOrderPayload = null; pendingWhatsAppUrl = "";
-    try { const arr = JSON.parse(localStorage.getItem(MY_ORDERS_KEY) || "[]"); arr.unshift(payload.pedidoId); localStorage.setItem(MY_ORDERS_KEY, JSON.stringify([...new Set(arr)].slice(0, 20))); } catch (e) {}
-    cart = {}; activeCoupon = null; selectedLoyaltyTier = null; saveState(); renderMenu();
     fetch(API_URL, { method: "POST", redirect: "follow", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
       .then(() => { broadcastEcossistema("cardapio"); carregarMeusPedidos(); }).catch(() => {}).finally(() => { isSubmittingOrder = false; });
-    if (url) { try { window.open(url, "_blank", "noopener"); } catch (e) {} }
-    toast("PEDIDO ENVIADO! ACOMPANHE AQUI AO VIVO.");
+
+    window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(comanda)}`, "_blank", "noopener");
+    toast(`PEDIDO ${pedidoId} CONFIRMADO! ACOMPANHE AQUI.`);
     openBottomTab("pedidos");
   }
 
-  /* ABA 4: PADDOCK GARDO (ÁREA DO CLIENTE) */
+  /* ABA 4: PADDOCK + CADASTRO COMPLETO + 5 CLUSTERS */
   function loadPaddockClienteAuto() {
     let saved = null; try { saved = JSON.parse(localStorage.getItem(PADDOCK_CLI_KEY) || "null"); } catch (e) {}
     if (!saved) { const p = cleanWhatsDigits(document.getElementById("cust-phone")?.value || "", true); if (p.length >= 10) saved = { whatsapp: p }; }
     if (saved && saved.whatsapp) consultarPaddockCliente(saved.whatsapp);
   }
   async function entrarPaddockCliente() {
-    const tel = formatWhatsInputEl(document.getElementById("pd-cli-phone"), true), nome = document.getElementById("pd-cli-name").value.trim();
-    if (tel.length < 10) { toast("INFORME SEU WHATSAPP COMPLETO", true); return; }
-    if (nome) await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockCadastrarCliente", whatsapp: tel, nome }) }).catch(() => {});
-    try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ whatsapp: tel, nome })); } catch (e) {}
-    consultarPaddockCliente(tel);
+    const tel = formatWhatsInputEl(document.getElementById("pd-cli-phone"), true), nome = document.getElementById("pd-cli-name").value.trim(), cpf = document.getElementById("pd-cli-cpf").value.trim(), end = document.getElementById("pd-cli-end").value.trim();
+    if (tel.length < 10) { toast("INFORME SEU WHATSAPP", true); return; }
+    await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockCadastrarCliente", whatsapp: tel, nome, cpf, rua: end }) }).catch(() => {});
+    try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ whatsapp: tel, nome, cpf, end })); } catch (e) {}
+    document.getElementById("cust-phone").value = formatWhatsGardo(tel, true);
+    if (nome) document.getElementById("cust-name").value = nome;
+    if (cpf) document.getElementById("cust-cpf").value = cpf;
+    if (end && !document.getElementById("cust-rua").value) document.getElementById("cust-rua").value = end;
+    saveState(); consultarPaddockCliente(tel);
   }
   async function consultarPaddockCliente(tel) {
     const box = document.getElementById("paddock-profile-box");
@@ -1144,16 +1009,16 @@
     try {
       const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockConsultaCliente", whatsapp: tel }) })).json();
       document.getElementById("paddock-login-card").style.display = "none";
-      if (r.bloqueado) { box.innerHTML = `<div class="app-card" style="text-align:center;"><h3>🔒 Paddock Temporariamente Pausado</h3><p style="font-size:12.5px; color:var(--muted);">Seus pontos continuam seguros e serão liberados em breve.</p><button type="button" class="btn-sec" onclick="sairPaddockCliente()">TROCAR CONTA</button></div>`; return; }
-      const cli = r.cliente || { nome: "PILOTO", pontos: 0, cashback: 0 }, pts = Number(cli.pontos || 0), pct = Math.min(100, Math.round((pts / 250) * 100));
-      const catHtml = (r.catalogo || []).map(c => `<div class="cs-item-row"><div style="text-align:left;"><strong style="font-size:12.5px;">${esc(c.titulo)}</strong><div style="font-size:11.5px; color:var(--muted);">${esc(c.desc)}</div></div><span class="pts-chip">${c.pontos} PTS</span></div>`).join("");
-      const extHtml = (r.extrato || []).slice(0, 8).map(e => `<div style="display:flex; justify-content:space-between; font-size:12px; padding:5px 0; border-bottom:1px solid #222;"><span>${esc(e.data)} • ${esc(e.obs || e.origem)}</span><strong style="color:${e.pontos >= 0 ? '#4ade80' : '#f87171'};">${e.pontos >= 0 ? '+' : ''}${e.pontos}</strong></div>`).join("");
-      box.innerHTML = `<div class="app-card gold"><div style="display:flex; justify-content:space-between; align-items:center;"><div><div style="font-size:11px; color:var(--gold); font-weight:900;">PILOTO PADDOCK</div><strong style="font-size:16px;">${esc(cli.nome)}</strong></div><button type="button" class="btn-sec" style="width:auto; padding:0 10px; min-height:32px; font-size:10.5px;" onclick="sairPaddockCliente()">SAIR</button></div><div style="font-family:var(--font-f1); font-size:30px; color:#fff;">${pts} <span style="font-size:14px; color:var(--gold);">PONTOS</span></div>${cli.cashback > 0 ? `<div style="color:#4ade80; font-weight:900; font-size:13px;">💰 Cashback: ${fmt(cli.cashback)}</div>` : ""}<div class="loyalty-progress"><div class="loyalty-progress-fill" style="width:${pct}%;"></div></div><div style="display:flex; justify-content:space-between; font-size:10px; color:var(--muted);"><span>0</span><span>90 Pit Stop</span><span>160 Pódio</span><span>250 Pole</span></div></div><div class="app-card"><h4 style="font-size:13px; text-transform:uppercase;">🎁 Recompensas & Missões</h4>${catHtml || '<div style="font-size:12px; color:var(--muted);">Nenhuma recompensa ativa.</div>'}</div><div class="app-card"><h4 style="font-size:13px; text-transform:uppercase;">🧾 Últimos Lançamentos</h4>${extHtml || '<div style="font-size:12px; color:var(--muted);">Sem movimentações ainda.</div>'}</div>`;
+      if (r.bloqueado) { box.innerHTML = `<div class="app-card" style="text-align:center;"><h3>🔒 Paddock Temporariamente Pausado</h3><button type="button" class="btn-sec" onclick="sairPaddockCliente()">TROCAR CONTA</button></div>`; return; }
+      const cli = r.cliente || { nome: "PILOTO", pontos: 0, cashback: 0 }, pts = Number(cli.pontos || 0), ptsMes = Number(cli.pontosMes ?? pts), cl = getClusterByMonthPts(ptsMes);
+      const clustersHtml = `<div class="cluster-grid">${CLUSTERS_5.map(c => `<div class="cluster-pill ${c.nome === cl.nome ? 'active' : ''}"><span>${c.ico} ${c.nome}</span><span>${c.pct}% OFF</span><span>${c.minPts}+</span></div>`).join("")}</div>`;
+      const extHtml = (r.extrato || []).slice(0, 8).map(e => `<div style="display:flex; justify-content:space-between; font-size:12px; padding:5px 0; border-bottom:1px solid #222;"><span>${fmtDataBr(e.data)} • ${esc(e.obs || e.origem)}</span><strong style="color:${e.pontos >= 0 ? '#4ade80' : '#f87171'};">${e.pontos >= 0 ? '+' : ''}${e.pontos}</strong></div>`).join("");
+      box.innerHTML = `<div class="app-card gold"><div style="display:flex; justify-content:space-between; align-items:center;"><div><div style="font-size:11px; color:var(--gold); font-weight:900;">${cl.ico} CLUSTER ${cl.nome} • ${cl.pct}% OFF NO MÊS</div><strong style="font-size:16px;">${esc(cli.nome)}</strong></div><button type="button" class="btn-sec" style="width:auto; padding:0 10px; min-height:32px; font-size:10.5px;" onclick="sairPaddockCliente()">EDITAR</button></div><div style="font-family:var(--font-f1); font-size:28px; color:#fff;">${pts} <span style="font-size:13px; color:var(--gold);">PONTOS (30D)</span></div><div style="font-size:11.5px; color:var(--muted);">Pontos acumulados no mês atual: <strong>${ptsMes} pts</strong> (zera todo dia 1º)</div>${clustersHtml}</div><div class="app-card"><h4 style="font-size:13px; text-transform:uppercase;">🧾 Últimos Lançamentos</h4>${extHtml || '<div style="font-size:12px; color:var(--muted);">Sem movimentações.</div>'}</div>`;
     } catch (e) { box.innerHTML = `<div class="app-card">Erro ao consultar Paddock.</div>`; }
   }
-  function sairPaddockCliente() { try { localStorage.removeItem(PADDOCK_CLI_KEY); } catch (e) {} document.getElementById("paddock-profile-box").style.display = "none"; document.getElementById("paddock-login-card").style.display = "flex"; }
+  function sairPaddockCliente() { document.getElementById("paddock-profile-box").style.display = "none"; document.getElementById("paddock-login-card").style.display = "flex"; }
 
-  /* ABA 5: MEUS PEDIDOS (AGORA AO VIVO + HISTÓRICO + PEDIR NOVAMENTE) */
+  /* ABA 5: MEUS PEDIDOS (CLIENTE) */
   function switchMyOrdersTab(t) { myOrdersTab = t; document.getElementById("ped-sub-agora").classList.toggle("active", t === "agora"); document.getElementById("ped-sub-hist").classList.toggle("active", t === "hist"); renderMyOrders(); }
   async function carregarMeusPedidos() {
     let ids = []; try { ids = JSON.parse(localStorage.getItem(MY_ORDERS_KEY) || "[]"); } catch (e) {}
@@ -1168,34 +1033,39 @@
     const box = document.getElementById("my-orders-list");
     const isFinal = p => ["ENTREGUE", "RETIRADO"].includes(p.etapa) || p.status === "CANCELADO";
     const list = myOrdersCache.filter(p => myOrdersTab === "agora" ? !isFinal(p) : isFinal(p));
-    if (!list.length) { box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted); padding:22px;">${myOrdersTab === "agora" ? "Nenhum pedido em andamento agora." : "Seu histórico de pedidos está vazio."}<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">🍔 FAZER UM PEDIDO</button></div>`; return; }
+    if (!list.length) { box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted); padding:22px;">${myOrdersTab === "agora" ? "Nenhum pedido em andamento agora." : "Seu histórico está vazio."}<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">🍔 FAZER PEDIDO</button></div>`; return; }
     box.innerHTML = list.map(p => {
       const isRet = String(p.servico || "").includes("RETIRAR");
       const steps = isRet ? [["RECEBIDO","⏳ Recebido"],["NA_CHAPA","🔥 Na Chapa"],["PRONTO_RETIRADA","🛍️ Pronto"],["RETIRADO","✅ Retirado"]] : [["RECEBIDO","⏳ Recebido"],["NA_CHAPA","🔥 Na Chapa"],["SAIU_ENTREGA","🛵 Saiu Uber"],["ENTREGUE","✅ Entregue"]];
       const curIdx = Math.max(0, steps.findIndex(s => s[0] === p.etapa));
-      const barHtml = `<div class="track-steps">${steps.map((s, i) => `<div class="track-step ${i < curIdx ? 'done' : (i === curIdx ? 'now' : '')}">${s[1]}</div>`).join("")}</div>`;
-      return `<div class="app-card"><div style="display:flex; justify-content:space-between; align-items:center;"><strong>${esc(p.id)} • ${esc(p.hora)}</strong><strong style="color:var(--gold);">${fmt(p.total)}</strong></div><div style="font-size:12px; color:var(--muted);">${esc(p.resumo)}</div>${barHtml}<div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px;"><span style="color:${p.status === 'PAGO' ? '#4ade80' : '#fbbf24'}; font-weight:900;">Pagamento: ${esc(p.status)}</span><button type="button" class="btn-sec" style="width:auto; min-height:32px; padding:0 10px; font-size:11px;" onclick="pedirNovamente('${escJs(p.id)}')">🔁 PEDIR NOVAMENTE</button></div></div>`;
+      return `<div class="app-card"><div style="display:flex; justify-content:space-between; align-items:center;"><strong>${esc(p.id)} • ${fmtDataBr(p.data)} ${esc(p.hora)}</strong><strong style="color:var(--gold);">${fmt(p.total)}</strong></div><div style="font-size:12px; color:var(--muted);">${esc(p.resumo)}</div><div class="track-steps">${steps.map((s, i) => `<div class="track-step ${i < curIdx ? 'done' : (i === curIdx ? 'now' : '')}">${s[1]}</div>`).join("")}</div><div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px;"><span style="color:${p.status === 'PAGO' ? '#4ade80' : '#fbbf24'}; font-weight:900;">Pagamento: ${esc(p.status)}</span><button type="button" class="btn-sec" style="width:auto; min-height:32px; padding:0 10px; font-size:11px;" onclick="pedirNovamente('${escJs(p.id)}')">🔁 PEDIR NOVAMENTE</button></div></div>`;
     }).join("");
   }
   function pedirNovamente(pedidoId) {
     const p = myOrdersCache.find(x => x.id === pedidoId); if (!p || !Array.isArray(p.itens)) return;
-    let added = 0; p.itens.forEach(it => { const m = MENU.find(x => x.id === it.id && x.ativo && !x.pausado); if (m) { cart[m.id] = (cart[m.id] || 0) + Number(it.qty || 1); added++; } });
-    if (!added) { toast("ITENS INDISPONÍVEIS NO MOMENTO", true); return; }
-    saveState(); renderMenu(); toast("ITENS ADICIONADOS À SACOLA!"); openBottomTab("sacola");
+    p.itens.forEach(it => { const m = MENU.find(x => x.id === it.id && x.ativo && !x.pausado); if (m) cart[m.id] = (cart[m.id] || 0) + Number(it.qty || 1); });
+    saveState(); renderMenu(); openBottomTab("sacola");
   }
 
-  /* MODO ADM — PEDIDOS AO VIVO + UBER ENVIOS + MENSAGENS + COMANDA TÉRMICA */
+  /* CENTRAL GERENCIAL ADM (ANEXO 6 — BUSCA +55, DATA/MÊS, DATA+HORA EM CADA PEDIDO) */
   function openAdmAuth() { if (ADMIN_PIN) { openAppView("adm"); return; } document.getElementById("adm-login-bg").classList.add("open"); setTimeout(() => document.getElementById("adm-pin-input")?.focus(), 80); }
   function closeAdmAuth() { document.getElementById("adm-login-bg").classList.remove("open"); }
   async function unlockAdmCentral() {
     const pin = (document.getElementById("adm-pin-input")?.value || "").trim(); if (!pin) { toast("DIGITE A SENHA", true); return; }
     const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "login", pin }) })).json().catch(() => null);
     if (!r?.ok) { toast("SENHA INCORRETA", true); return; }
-    ADMIN_PIN = pin; closeAdmAuth(); openAppView("adm"); toast("MODO CHAPA LIBERADO, SENHOR ALAN!");
+    ADMIN_PIN = pin; closeAdmAuth(); openAppView("adm"); toast("CENTRAL GERENCIAL LIBERADA!");
   }
   function switchAdmTab(t) { document.querySelectorAll(".adm-tab-btn").forEach(b => b.classList.remove("active")); document.querySelectorAll(".adm-subpanel").forEach(p => p.classList.remove("active")); document.getElementById("adm-tab-" + t)?.classList.add("active"); document.getElementById("adm-panel-" + t)?.classList.add("active"); }
   function startAdmLive() { stopAdmLive(); refreshAdmLive(true); admLiveTimer = setInterval(() => { if (!document.hidden) refreshAdmLive(false); }, 4000); }
   function stopAdmLive() { if (admLiveTimer) { clearInterval(admLiveTimer); admLiveTimer = null; } }
+
+  function handleAdmSearchInput(el) {
+    if (!el) return;
+    const raw = el.value.trim();
+    if (/^\+?55[\s\d()-]{8,}$/.test(raw)) el.value = formatWhatsGardo(raw, true);
+    renderAdmLiveOrders();
+  }
 
   async function refreshAdmLive(showToast) {
     if (!ADMIN_PIN) return;
@@ -1208,38 +1078,49 @@
       else { if (ids.some(id => !knownAdmIds.has(id))) toast("🚨 NOVO PEDIDO NA CHAPA!"); ids.forEach(id => knownAdmIds.add(id)); }
       renderAdmLiveOrders();
       const hoje = isoToday(), pHoje = admOrdersCache.filter(p => p.data === hoje && p.status !== "CANCELADO");
-      document.getElementById("adm-resumo-box").innerHTML = `<strong>HOJE (${hoje.split("-").reverse().join("/")})</strong><br>Pedidos válidos: <strong>${pHoje.length}</strong><br>Faturamento: <strong style="color:#4ade80;">${fmt(pHoje.reduce((a, p) => a + Number(p.total || 0), 0))}</strong>`;
+      document.getElementById("adm-resumo-box").innerHTML = `<strong>HOJE (${fmtDataBr(hoje)})</strong><br>Pedidos válidos: <strong>${pHoje.length}</strong><br>Faturamento: <strong style="color:#4ade80;">${fmt(pHoje.reduce((a, p) => a + Number(p.total || 0), 0))}</strong>`;
       if (showToast) toast("FILA ATUALIZADA!");
     } catch (e) {}
   }
 
   function renderAdmLiveOrders() {
     const f = document.getElementById("adm-live-filter")?.value || "ATIVOS", hoje = isoToday();
+    const qRaw = (document.getElementById("adm-search-q")?.value || "").trim(), qNorm = normStr(qRaw), qDigits = cleanWhatsDigits(qRaw, true);
+    const fDate = document.getElementById("adm-filter-date")?.value || "", fMonth = document.getElementById("adm-filter-month")?.value || "";
     const list = admOrdersCache.slice().reverse().filter(p => {
-      if (f === "PENDENTE") return p.status === "PENDENTE";
-      if (f === "ATIVOS") return p.data === hoje && p.status !== "CANCELADO" && !["ENTREGUE", "RETIRADO"].includes(p.etapa);
+      if (fDate && p.data !== fDate) return false;
+      if (fMonth && !String(p.data || "").startsWith(fMonth)) return false;
+      if (qRaw) {
+        const matchNome = normStr(p.cliente).includes(qNorm) || normStr(p.id).includes(qNorm);
+        const matchZap = qDigits.length >= 4 && cleanWhatsDigits(p.whatsapp, true).includes(qDigits);
+        if (!matchNome && !matchZap) return false;
+      } else if (!fDate && !fMonth) {
+        if (f === "PENDENTE") return p.status === "PENDENTE";
+        if (f === "ATIVOS") return p.data === hoje && p.status !== "CANCELADO" && !["ENTREGUE", "RETIRADO"].includes(p.etapa);
+      }
       return true;
-    }).slice(0, 40);
+    }).slice(0, 60);
+
     const box = document.getElementById("adm-live-list");
-    if (!list.length) { box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted);">Nenhum pedido neste filtro.</div>`; return; }
+    if (!list.length) { box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted);">Nenhum pedido encontrado neste filtro.</div>`; return; }
     box.innerHTML = list.map(p => {
       const isRet = String(p.servico || "").includes("RETIRAR"), stCls = p.status === "PAGO" ? "st-pago" : (p.status === "CANCELADO" ? "st-cancelado" : "");
       const etapasBtns = isRet
-        ? `<button type="button" class="btn-orange" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')">🔥 NA CHAPA</button><button type="button" class="btn-blue" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','PRONTO_RETIRADA')">🛍️ PRONTO RETIRADA</button><button type="button" class="btn-green" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','RETIRADO')">🏁 RETIRADO</button>`
+        ? `<button type="button" class="btn-orange" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')">🔥 NA CHAPA</button><button type="button" class="btn-blue" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','PRONTO_RETIRADA')">🛍️ PRONTO</button><button type="button" class="btn-green" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','RETIRADO')">🏁 RETIRADO</button>`
         : `<button type="button" class="btn-orange" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')">🔥 NA CHAPA</button><button type="button" class="btn-blue" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','SAIU_ENTREGA')">🛵 SAIU UBER</button><button type="button" class="btn-green" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','ENTREGUE')">🏁 ENTREGUE</button>`;
       return `<div class="adm-order-card ${stCls}">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
           <strong>${esc(p.id)} • ${esc(p.cliente)}</strong>
-          <span style="font-size:11px; font-weight:900; color:var(--gold);">${esc(p.status)} • ${esc(p.etapa)}</span>
+          <span style="font-size:11px; font-weight:900; color:var(--gold);">📅 ${fmtDataBr(p.data)} 🕒 ${esc(p.hora)}</span>
         </div>
-        <div style="font-size:12.5px; color:var(--muted);">🕒 ${esc(p.hora)} • <strong>${esc(p.servico)}</strong> • ${esc(p.enderecoCompleto || p.bairro)}<br>🍔 <strong style="color:#fff;">${esc(p.resumo)}</strong><br>💳 ${esc(p.pagamento)} • <strong style="color:#4ade80;">${fmt(p.total)}</strong></div>
+        <div style="font-size:12.5px; color:var(--muted);">📱 ${esc(p.whatsapp)} • <strong>${esc(p.servico)}</strong> • ${esc(p.enderecoCompleto || p.bairro)}<br>🍔 <strong style="color:#fff;">${esc(p.resumo)}</strong><br>💳 ${esc(p.pagamento)} • <strong style="color:#4ade80;">${fmt(p.total)}</strong> • <span style="color:var(--orange);">${esc(p.status)} / ${esc(p.etapa)}</span></div>
         <div class="two-col" style="grid-template-columns:repeat(3,1fr);">${etapasBtns}</div>
         <div class="two-col">
           ${p.status !== "PAGO" ? `<button type="button" class="btn-green" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PAGO')">✅ MARCAR PAGO</button>` : `<button type="button" class="btn-gold" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PENDENTE')">⏳ PENDENTE</button>`}
-          <button type="button" class="btn-sec" onclick="copiarComandaTermica('${escJs(p.id)}')">📋 COPIAR COMANDA</button>
+          <button type="button" class="btn-sec" onclick="copiarComandaOficialAdm('${escJs(p.id)}')">📋 COPIAR COMANDA</button>
         </div>
         <div class="two-col">
-          ${!isRet ? `<button type="button" class="btn-orange" onclick="abrirUberEnvios('${escJs(p.id)}')">🛵 ABRIR UBER ENVIOS</button>` : `<button type="button" class="btn-blue" onclick="enviarMsgPreDefinida('${escJs(p.id)}','PRONTO')">🛍️ AVISAR: PRONTO</button>`}
+          ${!isRet ? `<button type="button" class="btn-orange" onclick="abrirUberEnvios('${escJs(p.id)}')">🛵 UBER ENVIOS</button>` : `<button type="button" class="btn-blue" onclick="enviarMsgPreDefinida('${escJs(p.id)}','PRONTO')">🛍️ AVISAR PRONTO</button>`}
           <button type="button" class="btn-sec" onclick="enviarMsgPreDefinida('${escJs(p.id)}','CHAPA')">💬 MSG: NA CHAPA</button>
         </div>
         <div class="adm-msg-grid">
@@ -1250,55 +1131,29 @@
     }).join("");
   }
 
-  async function mudarEtapaPedidoAdm(pedidoId, etapa) {
-    const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateOrderEtapa", pin: ADMIN_PIN, pedidoId, etapa }) })).json();
-    if (r?.ok) { toast(`ETAPA: ${etapa}`); broadcastEcossistema("adm"); refreshAdmLive(false); }
-  }
-  async function mudarStatusPedidoAdm(pedidoId, status) {
-    const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateOrderStatus", pin: ADMIN_PIN, pedidoId, status }) })).json();
-    if (r?.ok) { toast(`STATUS: ${status}`); broadcastEcossistema("adm"); refreshAdmLive(false); }
-  }
-  function abrirUberEnvios(pedidoId) {
+  async function mudarEtapaPedidoAdm(pedidoId, etapa) { const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateOrderEtapa", pin: ADMIN_PIN, pedidoId, etapa }) })).json(); if (r?.ok) { toast(`ETAPA: ${etapa}`); broadcastEcossistema("adm"); refreshAdmLive(false); } }
+  async function mudarStatusPedidoAdm(pedidoId, status) { const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateOrderStatus", pin: ADMIN_PIN, pedidoId, status }) })).json(); if (r?.ok) { toast(`STATUS: ${status}`); broadcastEcossistema("adm"); refreshAdmLive(false); } }
+  function abrirUberEnvios(pedidoId) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const addr = p.enderecoCompleto || `${p.bairro}, Goiania, GO`; let url = `https://m.uber.com/ul/?action=setPickup&pickup[latitude]=${LOJA_GEO.lat}&pickup[longitude]=${LOJA_GEO.lng}&pickup[nickname]=${encodeURIComponent(LOJA_GEO.nome)}&pickup[formatted_address]=${encodeURIComponent(LOJA_GEO.end)}&dropoff[nickname]=${encodeURIComponent(p.cliente || "Cliente Gardo")}&dropoff[formatted_address]=${encodeURIComponent(addr)}`; if (p.lat && p.lng) url += `&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lng}`; window.open(url, "_blank", "noopener"); }
+  function enviarMsgPreDefinida(pedidoId, tipo) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const tel = cleanWhatsDigits(p.whatsapp, true); if (tel.length < 10) { toast("TELEFONE INVÁLIDO", true); return; } const msgs = { CHAPA: `Olá ${p.cliente}! 🔥 Seu pedido *${p.id}* na GARDO BURGER foi confirmado e já está indo pra chapa!`, PIX: `Olá ${p.cliente}! 💳 Seu pedido *${p.id}* (${fmt(p.total)}) está aguardando o Pix para ir pra chapa. Chave Pix: *${PAGAMENTO.pixChave}*`, SAIU: `Olá ${p.cliente}! 🛵 Seu pedido *${p.id}* acabou de sair via Uber Envios! Fique atento(a) ao portão.`, PRONTO: `Olá ${p.cliente}! 🛍️ Seu pedido *${p.id}* está prontinho no balcão da GARDO BURGER aguardando retirada!`, ENTREGUE: `Olá ${p.cliente}! ⭐ Esperamos que tenha amado seu GARDO BURGER!` }; window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(msgs[tipo] || msgs.CHAPA)}`, "_blank", "noopener"); }
+  function copiarComandaOficialAdm(pedidoId) {
     const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return;
-    const addr = p.enderecoCompleto || `${p.bairro}, Goiania, GO`;
-    let url = `https://m.uber.com/ul/?action=setPickup&pickup[latitude]=${LOJA_GEO.lat}&pickup[longitude]=${LOJA_GEO.lng}&pickup[nickname]=${encodeURIComponent(LOJA_GEO.nome)}&pickup[formatted_address]=${encodeURIComponent(LOJA_GEO.end)}&dropoff[nickname]=${encodeURIComponent(p.cliente || "Cliente Gardo")}&dropoff[formatted_address]=${encodeURIComponent(addr)}`;
-    if (p.lat && p.lng) url += `&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lng}`;
-    window.open(url, "_blank", "noopener");
-  }
-  function enviarMsgPreDefinida(pedidoId, tipo) {
-    const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return;
-    const tel = cleanWhatsDigits(p.whatsapp, true); if (tel.length < 10) { toast("TELEFONE INVÁLIDO", true); return; }
-    const msgs = {
-      CHAPA: `Olá ${p.cliente}! 🔥 Seu pedido *${p.id}* na GARDO BURGER foi confirmado e já está indo pra chapa!`,
-      PIX: `Olá ${p.cliente}! 💳 Seu pedido *${p.id}* (${fmt(p.total)}) está aguardando o Pix para ir pra chapa. Chave Pix: *${PAGAMENTO.pixChave}*`,
-      SAIU: `Olá ${p.cliente}! 🛵 Seu pedido *${p.id}* acabou de sair via Uber Envios! Fique atento(a) ao portão.`,
-      PRONTO: `Olá ${p.cliente}! 🛍️ Seu pedido *${p.id}* está prontinho no balcão da GARDO BURGER aguardando retirada!`,
-      ENTREGUE: `Olá ${p.cliente}! ⭐ Esperamos que tenha amado seu GARDO BURGER! Se puder, avalie a gente no Google: https://g.page/r/gardo`
-    };
-    window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(msgs[tipo] || msgs.CHAPA)}`, "_blank", "noopener");
-  }
-  function copiarComandaTermica(pedidoId) {
-    const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return;
-    const txt = `================================\n      GARDO BURGER GOIANIA\n================================\nPEDIDO: ${p.id}  HORA: ${p.hora}\nCLIENTE: ${p.cliente}\nFONE: ${p.whatsapp}\nSERVICO: ${p.servico}\nEND: ${p.enderecoCompleto || p.bairro}\n--------------------------------\n${String(p.resumo || "").replace(/\s*\|\s*/g, "\n")}\n--------------------------------\nPAGAMENTO: ${p.pagamento}\nSTATUS: ${p.status}\nTOTAL: ${fmt(p.total)}\n================================`;
-    navigator.clipboard.writeText(txt).then(() => toast("COMANDA TÉRMICA COPIADA!"));
+    const prodBlock = Array.isArray(p.itens) && p.itens.length ? p.itens.map(it => `${it.qty}x ${it.name} - R$ ${fmtNum(Number(it.price || 0) * Number(it.qty || 1))}`).join("\n") + "\n" : String(p.resumo || "").replace(/\s*\|\s*/g, "\n") + "\n";
+    const txt = montarComandaOficial({ pedidoId: p.id, dataStr: fmtDataBr(p.data), horaStr: p.hora, servico: p.servico, cliente: p.cliente, whatsapp: p.whatsapp, regiao: p.bairro, cep: p.cep, rua: p.enderecoCompleto || p.bairro, numero: "", complemento: "", bairro: p.bairro, referencia: "", pagamento: p.pagamento, troco: "", status: p.status, obs: "", prodBlock, subtotal: p.subtotal || p.total, desconto: p.desconto || 0, deliveryStr: fmtNum(p.frete || 0), totalStr: fmtNum(p.total || 0) });
+    navigator.clipboard.writeText(txt).then(() => toast("COMANDA OFICIAL COPIADA!"));
   }
 
-  /* PIX EMV + STORAGE */
   function crc16(str) { let c = 0xFFFF; for (let i = 0; i < str.length; i++) { c ^= str.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) : (c << 1); } return (c & 0xFFFF).toString(16).toUpperCase().padStart(4, "0"); }
   function emvField(id, v) { return id + String(v.length).padStart(2, "0") + v; }
   function generatePixPayload(chave, nome, cidade, valor) { const mai = emvField("26", emvField("00", "br.gov.bcb.pix") + emvField("01", chave.trim())); let p = "000201" + mai + "520400005303986"; if (valor > 0) p += emvField("54", valor.toFixed(2)); p += "5802BR" + emvField("59", (nome || "GARDO BURGER").slice(0, 25)) + emvField("60", (cidade || "GOIANIA").slice(0, 15)) + emvField("62", emvField("05", "***")) + "6304"; return p + crc16(p); }
   function copyPix() { if (currentPixCode) navigator.clipboard.writeText(currentPixCode).then(() => toast("CÓDIGO PIX COPIADO!")); }
-  function closeQuizPopup() { document.getElementById("quiz-popup-bg").classList.remove("open"); }
-  function aplicarCupomEnquete() { if (lastWonCoupon) { aplicarCupomVitrine(lastWonCoupon.code); closeQuizPopup(); } }
 
-  function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, orderMode, activeCoupon, name: document.getElementById("cust-name").value, phone: document.getElementById("cust-phone").value, freight: document.getElementById("freight-select").value, cep: document.getElementById("cust-cep").value, rua: document.getElementById("cust-rua").value, bairro: document.getElementById("cust-bairro").value, num: document.getElementById("cust-num").value, comp: document.getElementById("cust-comp").value, ref: document.getElementById("cust-ref").value, lat: document.getElementById("cust-lat").value, lng: document.getElementById("cust-lng").value, pay: document.getElementById("pay-method").value, troco: document.getElementById("cust-troco").value, obs: document.getElementById("cust-obs").value })); } catch (e) {} }
-  function loadState() { try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (!d) return; if (d.cart) cart = d.cart; if (d.orderMode) orderMode = d.orderMode; if (d.activeCoupon) { activeCoupon = d.activeCoupon; document.getElementById("coupon-input").value = d.activeCoupon; } ["name","phone","cep","rua","bairro","num","comp","ref","lat","lng","pay","troco","obs"].forEach(k => { const el = document.getElementById(k === "pay" ? "pay-method" : "cust-" + k); if (el && d[k]) el.value = d[k]; }); setMode(orderMode, true); } catch (e) {} }
+  function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, orderMode, activeCoupon, name: document.getElementById("cust-name").value, cpf: document.getElementById("cust-cpf").value, phone: document.getElementById("cust-phone").value, freight: document.getElementById("freight-select").value, cep: document.getElementById("cust-cep").value, rua: document.getElementById("cust-rua").value, bairro: document.getElementById("cust-bairro").value, num: document.getElementById("cust-num").value, comp: document.getElementById("cust-comp").value, ref: document.getElementById("cust-ref").value, lat: document.getElementById("cust-lat").value, lng: document.getElementById("cust-lng").value, pay: document.getElementById("pay-method").value, troco: document.getElementById("cust-troco").value, obs: document.getElementById("cust-obs").value })); } catch (e) {} }
+  function loadState() { try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (!d) return; if (d.cart) cart = d.cart; if (d.orderMode) orderMode = d.orderMode; if (d.activeCoupon) { activeCoupon = d.activeCoupon; document.getElementById("coupon-input").value = d.activeCoupon; } ["name","cpf","phone","cep","rua","bairro","num","comp","ref","lat","lng","pay","troco","obs"].forEach(k => { const el = document.getElementById(k === "pay" ? "pay-method" : "cust-" + k); if (el && d[k]) el.value = d[k]; }); setMode(orderMode, true); } catch (e) {} }
 
   async function syncSheetRealtime(noCache) {
     if (isSyncingSheet) return; isSyncingSheet = true;
     try { const d = await (await fetch(API_URL + (noCache ? "?nocache=1&t=" : "?t=") + Date.now(), { redirect: "follow", cache: "no-store" })).json(); if (d?.ok) applySheetPayload(d, false); } catch (e) {} finally { isSyncingSheet = false; }
   }
-
   async function initFromSheet() {
     let hasCache = false;
     try { const raw = localStorage.getItem(CACHE_KEY); if (raw) { const d = JSON.parse(raw); if (d?.ok) { applySheetPayload(d, true); hasCache = true; } } } catch (e) {}
