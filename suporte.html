@@ -47,7 +47,7 @@
     html, body {
       width: 100%; max-width: 100vw; height: 100%;
       overflow: hidden; overflow-x: hidden; overscroll-behavior: none;
-      background: #000; color: var(--text);
+      background: #000; color: var(--text); color-scheme: dark;
       font-family: var(--font-body); font-size: 14.5px; line-height: 1.38;
       -webkit-font-smoothing: antialiased;
     }
@@ -65,6 +65,16 @@
     button:disabled { opacity: 0.55; cursor: not-allowed; }
     button:focus-visible, a:focus-visible, input:focus, select:focus, textarea:focus {
       outline: none !important; border-color: var(--orange) !important; box-shadow: 0 0 0 2px var(--orange-ring) !important;
+    }
+
+    /* ÍCONE DO RELÓGIO & CALENDÁRIO EM LARANJA DA MARCA (#FF4F00) */
+    input[type="time"]::-webkit-calendar-picker-indicator,
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: brightness(0) saturate(100%) invert(36%) sepia(93%) saturate(3862%) hue-rotate(11deg) brightness(103%) contrast(106%);
+      opacity: 1 !important;
+      cursor: pointer;
+      width: 18px;
+      height: 18px;
     }
 
     .live-bar {
@@ -105,7 +115,6 @@
     }
     .wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
 
-    /* FAIXA DE TÍTULO SEM CORTE */
     .sup-status-strip { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 2px 5px; }
     .sup-strip-title { font-family: var(--font-title); font-size: 11px; letter-spacing: 0.6px; color: #fff; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
     .sup-strip-title span { color: var(--orange); }
@@ -176,7 +185,7 @@
     .input, textarea, select { width: 100%; min-width: 0; max-width: 100%; background: #07070a; border: 1.5px solid var(--border); color: #ffffff; padding: 6px 9px; border-radius: 9px; font-family: var(--font-body); font-size: 13px; font-weight: 600; min-height: 36px; height: 36px; }
     .upper-input { text-transform: uppercase; }
     .input-compact { font-size: 11.2px !important; padding: 5px 6px !important; }
-    input[type="time"], input[type="date"] { appearance: none; -webkit-appearance: none; padding: 5px 6px; font-size: 12.5px; text-align: center; }
+    input[type="time"], input[type="date"] { padding: 5px 8px; font-size: 13px; font-weight: 800; text-align: center; }
 
     /* TERMINAL FINANCEIRO & ESTOQUE KPIS */
     .xp-ticker-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
@@ -232,16 +241,9 @@
     .delta-up { color: #4ade80; font-weight: 900; } .delta-down { color: #f87171; font-weight: 900; }
 
     /* INVENTÁRIO RÁPIDO NO ESTOQUE */
-    .inv-panel {
-      background: linear-gradient(160deg, #0b131e 0%, #09090d 75%);
-      border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 12px;
-      padding: 10px; margin-bottom: 9px; display: none; flex-direction: column; gap: 8px;
-    }
+    .inv-panel { background: linear-gradient(160deg, #0b131e 0%, #09090d 75%); border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 12px; padding: 10px; margin-bottom: 9px; display: none; flex-direction: column; gap: 8px; }
     .inv-panel.open { display: flex; }
-    .inv-row {
-      background: #07070a; border: 1px solid var(--border); border-radius: 9px;
-      padding: 8px; display: flex; flex-direction: column; gap: 5px;
-    }
+    .inv-row { background: #07070a; border: 1px solid var(--border); border-radius: 9px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
     .inv-row-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; font-weight: 900; }
     .inv-row-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; align-items: center; }
     .inv-sys { font-size: 10.5px; color: var(--muted); }
@@ -263,7 +265,7 @@
     .xp-thermo-head { font-size: 10.5px; font-weight: 900; text-transform: uppercase; }
     .xp-thermo-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #121218; border: 1px solid #22222b; border-radius: 8px; padding: 7px 9px; font-size: 11.5px; font-weight: 800; }
 
-    /* SEMÁFORO, DIAS, FRETE & LOGO DUAL */
+    /* SEMÁFORO, VOLUME, DIAS, FRETE & LOGO DUAL */
     .status-tri-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; }
     .st-tri-btn { width: 100%; background: #07070a; color: var(--muted); border: 1.5px solid var(--border); border-radius: 9px; padding: 0 4px; font-size: 10.5px; font-weight: 900; text-transform: uppercase; white-space: nowrap; gap: 5px; min-height: 38px; height: 38px; }
     .st-tri-btn.active { border-color: var(--orange); color: #ffffff; background: rgba(255,79,0,0.16); box-shadow: inset 0 -2px 0 var(--orange); }
@@ -271,6 +273,7 @@
     .sem-dot.green { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
     .sem-dot.yellow { background: #F5A623; box-shadow: 0 0 6px #F5A623; }
     .sem-dot.red { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+    .vol-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; background: #07070a; border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; }
 
     .days-toggle-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
     @media (max-width: 600px) { .days-toggle-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -523,21 +526,18 @@
                ABA 2 — ESTOQUE, INVENTÁRIO, LISTA DE COMPRAS & CMV
                =============================================================== -->
           <section id="tab-estoque" class="s-panel">
-            <!-- KPIS DE ESTOQUE CALIBRADOS -->
             <div class="xp-kpi-grid cols-3">
               <div class="xp-kpi neu"><div class="xp-kpi-lbl">Insumos</div><div class="xp-kpi-val" id="k-est-tot">0</div></div>
               <div class="xp-kpi neg"><div class="xp-kpi-lbl">Críticos</div><div class="xp-kpi-val" id="k-est-crit" style="color:#f87171;">0</div></div>
               <div class="xp-kpi pos"><div class="xp-kpi-lbl">Em Estoque</div><div class="xp-kpi-val" id="k-est-val" style="color:#4ade80;">R$ 0,00</div></div>
             </div>
 
-            <!-- BARRA DE COMANDO DO ESTOQUE (INVENTÁRIO + LISTA DE COMPRAS + ENGENHARIA) -->
             <div class="three-col" style="margin-bottom:8px;">
               <button type="button" class="sup-act blue" id="btn-toggle-inv" onclick="toggleInventarioPanel()"><span class="t-ico">📋</span><span class="t-lbl">INVENTÁRIO</span></button>
               <button type="button" class="sup-act green" onclick="abrirListaCompras()"><span class="t-ico">🛒</span><span class="t-lbl">COMPRAS</span></button>
               <a class="sup-act orange" href="./engenharia.html"><span class="t-ico">🧪</span><span class="t-lbl">ENGENHARIA</span></a>
             </div>
 
-            <!-- MODO INVENTÁRIO FÍSICO (CONFERÊNCIA EM LOTE + DIVERGÊNCIA) -->
             <div class="inv-panel" id="inv-panel">
               <div class="card-head" style="padding-bottom:5px;">
                 <h3 style="color:#7dd3fc;">📋 INVENTÁRIO FÍSICO (CONFERÊNCIA)</h3>
@@ -551,7 +551,6 @@
               </div>
             </div>
 
-            <!-- CADASTRAR NOVO INSUMO -->
             <div class="card">
               <div class="card-head"><h3>➕ NOVO INSUMO NO ESTOQUE</h3><span class="badge-pill">BD_INSUMOS</span></div>
               <div class="field"><label for="ins-nome">NOME DO INSUMO *</label><input type="text" id="ins-nome" class="input" placeholder="Ex: Bacon Fatiado"></div>
@@ -568,7 +567,6 @@
               <button type="button" id="btn-add-insumo" class="sup-act row orange" onclick="criarNovoInsumo()">➕ ADICIONAR INSUMO</button>
             </div>
 
-            <!-- LISTA DE INSUMOS COM FILTROS RÁPIDOS, CUSTO UNITÁRIO & BAIXA -->
             <div class="card">
               <div class="card-head"><h3>📦 ESTOQUE (BD_INSUMOS)</h3><span class="badge-pill">REPOR / BAIXA</span></div>
               <div class="four-col" id="est-status-pills">
@@ -586,7 +584,6 @@
               <div class="list-stack" id="precif-list"></div>
             </div>
 
-            <!-- ZONA DE ZERAMENTO TOTAL DO ESTOQUE -->
             <div class="card" style="border-color:rgba(239,68,68,0.45); background:linear-gradient(160deg, #16090b 0%, #0a0a0e 70%); margin-bottom:0;">
               <div class="card-head"><h3>🧹 ZERAR ESTOQUE (PRÉ-INVENTÁRIO)</h3><span class="badge-pill" style="border-color:var(--red); color:#fca5a5;">CONFIRMAÇÃO DUPLA</span></div>
               <p style="font-size:11px; color:var(--muted); line-height:1.35;"><strong>Zerar Saldos</strong> mantém seus insumos cadastrados com saldo 0 para começar a contagem real. <strong>Apagar Insumos</strong> limpa toda a tabela.</p>
@@ -598,7 +595,7 @@
           </section>
 
           <!-- ===============================================================
-               ABA 3 — HORÁRIOS, SEMÁFORO & ALERTA SONORO
+               ABA 3 — HORÁRIOS, SEMÁFORO & ÁUDIO PROFISSIONAL
                =============================================================== -->
           <section id="tab-horarios" class="s-panel">
             <div class="card">
@@ -611,17 +608,30 @@
             </div>
 
             <div class="card">
-              <div class="card-head"><h3>🔊 ALERTA SONORO DE PEDIDO</h3><span class="badge-pill">3 OPÇÕES</span></div>
+              <div class="card-head"><h3>🔊 ALERTA SONORO DE PEDIDO</h3><span class="badge-pill">ALTA POTÊNCIA</span></div>
               <div class="three-col" id="sound-tri-grid">
                 <button type="button" class="sup-act sec" data-snd="coin" onclick="selectOrderSound('coin')"><span class="t-ico">🪙</span><span class="t-lbl">MOEDA</span></button>
                 <button type="button" class="sup-act orange active" data-snd="siren" onclick="selectOrderSound('siren')"><span class="t-ico">🚨</span><span class="t-lbl">SIRENE</span></button>
                 <button type="button" class="sup-act sec" data-snd="levelup" onclick="selectOrderSound('levelup')"><span class="t-ico">🔔</span><span class="t-lbl">CAMPAINHA</span></button>
               </div>
+              <div class="vol-row">
+                <div style="display:flex; flex-direction:column; gap:3px;">
+                  <div class="ctrl-head"><span>🔊 VOLUME DO ALERTA</span><span id="lbl-snd-vol">100%</span></div>
+                  <input type="range" min="20" max="150" value="100" id="snd-vol-range" class="gardo-range" oninput="onSoundVolChange(this.value)">
+                </div>
+                <button type="button" class="sup-act row green" style="width:auto; flex-shrink:0;" onclick="playOrderSound(selectedSoundMode)">🔊 TESTAR</button>
+              </div>
             </div>
 
             <div class="card" style="margin-bottom:0;">
-              <div class="card-head"><h3>🕒 HORÁRIOS DE FUNCIONAMENTO</h3></div>
-              <div class="field"><label for="cfg-texto-hor">TEXTO NO SELO DO SITE</label><input type="text" id="cfg-texto-hor" class="input upper-input"></div>
+              <div class="card-head"><h3>🕒 HORÁRIOS DE FUNCIONAMENTO</h3><button type="button" class="sup-act row gold" style="width:auto; flex-shrink:0; height:28px; min-height:28px; font-size:9px;" onclick="replicarPrimeiroHorario()">⚡ REPLICAR 1º</button></div>
+              <div class="field">
+                <label for="cfg-texto-hor">TEXTO NO SELO DO SITE</label>
+                <div style="display:grid; grid-template-columns:1fr auto; gap:6px;">
+                  <input type="text" id="cfg-texto-hor" class="input upper-input">
+                  <button type="button" class="sup-act row orange" style="width:auto;" onclick="autoGerarTextoSelo()">✨ AUTO</button>
+                </div>
+              </div>
               <div class="field"><label>DIAS DE OPERAÇÃO</label><div class="days-toggle-grid" id="days-grid"></div></div>
               <div class="sched-days-grid" id="sched-days-grid"></div>
               <button type="button" id="btn-save-hor" class="sup-act row green" onclick="salvarHorarios()">💾 SALVAR HORÁRIOS</button>
@@ -771,7 +781,6 @@
     </div>
   </div>
 
-  <!-- MODAL LISTA DE COMPRAS AUTOMÁTICA -->
   <div class="modal-bg" id="compras-modal" onclick="if(event.target===this) fecharListaCompras()">
     <div class="modal-box">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharListaCompras()">✕</button>
@@ -805,7 +814,7 @@
     </div>
   </div>
 <!-- =========================================================================
-     MÓDULO 02: SCRIPT OPERACIONAL (SSO 0MS, FINANCEIRO, INVENTÁRIO & FRETE)
+     MÓDULO 02: SCRIPT OPERACIONAL (SSO 0MS, ÁUDIO REALISTA, FINANCEIRO & OPS)
      ========================================================================= -->
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
@@ -814,6 +823,7 @@
   const TELE_CACHE_KEY = "gardo_tele_cache_v1";
   const SYNC_PULSE_KEY = "gardo_sync_ts";
   const SOUND_KEY = "gardo_order_sound_v1";
+  const SOUND_VOL_KEY = "gardo_order_sound_vol_v1";
   const ADM_SSO_KEY = "gardo_admin_pin_v1";
   const DIAS_SEMANA = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
   const DIAS_CURTO = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
@@ -832,6 +842,7 @@
   let diasAbertosArr = [0, 3, 4, 5, 6], horariosPorDiaObj = {};
   let lastExportWhatsText = "", lastComprasText = "", knownOrderIds = new Set(), firstTeleLoad = true, sirenCtx = null;
   let selectedSoundMode = (function(){ try { return localStorage.getItem(SOUND_KEY) || "siren"; } catch (e) { return "siren"; } })();
+  let soundVolumePct = (function(){ try { return Math.min(150, Math.max(20, Number(localStorage.getItem(SOUND_VOL_KEY) || 100))); } catch (e) { return 100; } })();
 
   let finPeriod = "30d", finCustomIni = "", finCustomFim = "", finCompareMode = false, movMode = "saida";
   let estStatusFilter = "TODOS", invDraftMap = {};
@@ -874,47 +885,115 @@
     }
   });
 
-  /* ALERTAS SONOROS (3 OPÇÕES) */
+  /* =========================================================================
+     MOTOR DE ÁUDIO PROFISSIONAL (MOEDA KA-CHING, CAMPAINHA REAL & SIRENE)
+     ========================================================================= */
   function ensureAudioCtx() { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; if (!sirenCtx) sirenCtx = new AC(); if (sirenCtx.state === "suspended") sirenCtx.resume(); return sirenCtx; }
+  function onSoundVolChange(val) {
+    soundVolumePct = Math.min(150, Math.max(20, Number(val || 100)));
+    try { localStorage.setItem(SOUND_VOL_KEY, String(soundVolumePct)); } catch (e) {}
+    const lbl = document.getElementById("lbl-snd-vol");
+    if (lbl) lbl.textContent = soundVolumePct + "%";
+  }
   function playOrderSound(mode) {
     const m = mode || selectedSoundMode || "siren";
+    const volScale = Math.max(0.2, Math.min(1.5, soundVolumePct / 100));
     try {
-      const ctx = ensureAudioCtx(); if (!ctx) return; const now = ctx.currentTime;
+      const ctx = ensureAudioCtx(); if (!ctx) return;
+      const now = ctx.currentTime;
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.setValueAtTime(-12, now);
+      comp.ratio.setValueAtTime(6, now);
+      const outGain = ctx.createGain();
+      outGain.gain.setValueAtTime(volScale, now);
+      outGain.connect(comp);
+      comp.connect(ctx.destination);
+
       if (m === "coin") {
-        [{ f: 987.77, t: 0, d: 0.08 }, { f: 1318.51, t: 0.08, d: 0.24 }].forEach(n => {
-          const o = ctx.createOscillator(), g = ctx.createGain();
-          o.type = "square"; o.frequency.setValueAtTime(n.f, now + n.t);
-          g.gain.setValueAtTime(0.18, now + n.t); g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
-          o.connect(g).connect(ctx.destination); o.start(now + n.t); o.stop(now + n.t + n.d + 0.02);
+        // KA-CHING INTENSO: Impacto mecânico + tilintar metálico de moedas com ressonância
+        const noiseLen = Math.floor(ctx.sampleRate * 0.08);
+        const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
+        const nd = noiseBuf.getChannelData(0);
+        for (let i = 0; i < noiseLen; i++) nd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (noiseLen * 0.28));
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuf;
+        const hp = ctx.createBiquadFilter();
+        hp.type = "bandpass"; hp.frequency.setValueAtTime(3400, now); hp.Q.setValueAtTime(2.0, now);
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.55, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        noise.connect(hp).connect(ng).connect(outGain);
+        noise.start(now);
+
+        const strikes = [
+          { t: 0.00, base: 1318.5, dur: 0.32, amp: 0.42 },
+          { t: 0.09, base: 1975.5, dur: 0.48, amp: 0.48 },
+          { t: 0.19, base: 2637.0, dur: 0.72, amp: 0.52 },
+          { t: 0.30, base: 3135.9, dur: 0.65, amp: 0.36 }
+        ];
+        strikes.forEach(st => {
+          [1, 2.01, 2.98, 4.12].forEach((mult, idx) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = idx === 0 ? "triangle" : "sine";
+            o.frequency.setValueAtTime(st.base * mult, now + st.t);
+            const a = st.amp / (idx * 1.4 + 1);
+            g.gain.setValueAtTime(0.001, now + st.t);
+            g.gain.linearRampToValueAtTime(a, now + st.t + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + st.t + st.dur / (idx * 0.45 + 1));
+            o.connect(g).connect(outGain);
+            o.start(now + st.t);
+            o.stop(now + st.t + st.dur + 0.05);
+          });
         });
       } else if (m === "levelup") {
-        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-          const o = ctx.createOscillator(), g = ctx.createGain();
-          o.type = "triangle"; const s = now + idx * 0.09;
-          o.frequency.setValueAtTime(freq, s); g.gain.setValueAtTime(0.28, s); g.gain.exponentialRampToValueAtTime(0.001, s + 0.16);
-          o.connect(g).connect(ctx.destination); o.start(s); o.stop(s + 0.18);
-        });
+        // CAMPAINHA REAL DE BALCÃO ("DING-DING!" metálico com harmônicos de bronze)
+        const hitBell = (t0, baseFreq, amp, decay) => {
+          const partials = [
+            { r: 1.00, a: 1.00, d: 1.00 },
+            { r: 2.00, a: 0.55, d: 0.78 },
+            { r: 2.756, a: 0.45, d: 0.62 },
+            { r: 4.07, a: 0.28, d: 0.44 },
+            { r: 5.404, a: 0.18, d: 0.30 }
+          ];
+          partials.forEach(p => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = "sine";
+            o.frequency.setValueAtTime(baseFreq * p.r, now + t0);
+            g.gain.setValueAtTime(0.001, now + t0);
+            g.gain.linearRampToValueAtTime(amp * p.a, now + t0 + 0.004);
+            g.gain.exponentialRampToValueAtTime(0.0006, now + t0 + decay * p.d);
+            o.connect(g).connect(outGain);
+            o.start(now + t0);
+            o.stop(now + t0 + decay * p.d + 0.05);
+          });
+        };
+        hitBell(0.00, 1046.5, 0.52, 1.35);
+        hitBell(0.32, 1318.5, 0.58, 1.65);
       } else {
-        const dur = 3.2, comp = ctx.createDynamicsCompressor(), filter = ctx.createBiquadFilter(), shaper = ctx.createWaveShaper(), curve = new Float32Array(256), master = ctx.createGain();
-        comp.threshold.setValueAtTime(-14, now); comp.ratio.setValueAtTime(6, now); filter.type = "bandpass"; filter.frequency.setValueAtTime(900, now); filter.Q.setValueAtTime(1.1, now);
+        // SIRENE FORTE (2.8s)
+        const dur = 2.8, filter = ctx.createBiquadFilter(), shaper = ctx.createWaveShaper(), curve = new Float32Array(256), master = ctx.createGain();
+        filter.type = "bandpass"; filter.frequency.setValueAtTime(900, now); filter.Q.setValueAtTime(1.1, now);
         for (let i = 0; i < 256; i++) { const x = (i * 2) / 256 - 1; curve[i] = Math.tanh(x * 2.4); } shaper.curve = curve;
-        master.gain.setValueAtTime(0.001, now); master.gain.linearRampToValueAtTime(0.45, now + 0.35); master.gain.setValueAtTime(0.45, now + 2.45); master.gain.exponentialRampToValueAtTime(0.001, now + dur);
-        filter.connect(shaper); shaper.connect(master); master.connect(comp); comp.connect(ctx.destination);
+        master.gain.setValueAtTime(0.001, now); master.gain.linearRampToValueAtTime(0.45, now + 0.3); master.gain.setValueAtTime(0.45, now + 2.15); master.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        filter.connect(shaper); shaper.connect(master); master.connect(outGain);
         [{ type: "sawtooth", fStart: 155, fPeak: 510, fEnd: 210, vol: 0.45 }, { type: "sawtooth", fStart: 158, fPeak: 517, fEnd: 213, vol: 0.40 }, { type: "square", fStart: 310, fPeak: 1020, fEnd: 420, vol: 0.18 }].forEach(l => {
           const o = ctx.createOscillator(), g = ctx.createGain();
           o.type = l.type; g.gain.setValueAtTime(l.vol, now);
-          o.frequency.setValueAtTime(l.fStart, now); o.frequency.exponentialRampToValueAtTime(l.fPeak, now + 1.35);
-          o.frequency.setValueAtTime(l.fPeak, now + 1.95); o.frequency.exponentialRampToValueAtTime(l.fEnd, now + dur);
+          o.frequency.setValueAtTime(l.fStart, now); o.frequency.exponentialRampToValueAtTime(l.fPeak, now + 1.2);
+          o.frequency.setValueAtTime(l.fPeak, now + 1.75); o.frequency.exponentialRampToValueAtTime(l.fEnd, now + dur);
           o.connect(g); g.connect(filter); o.start(now); o.stop(now + dur + 0.05);
         });
       }
     } catch (e) {}
   }
+
   function renderSoundButtons() {
     document.querySelectorAll("#sound-tri-grid button[data-snd]").forEach(btn => {
       const on = btn.getAttribute("data-snd") === selectedSoundMode;
       btn.className = "sup-act " + (on ? "orange active" : "sec");
     });
+    const vr = document.getElementById("snd-vol-range"), vl = document.getElementById("lbl-snd-vol");
+    if (vr) vr.value = soundVolumePct;
+    if (vl) vl.textContent = soundVolumePct + "%";
   }
   async function selectOrderSound(mode) {
     selectedSoundMode = mode; try { localStorage.setItem(SOUND_KEY, mode); } catch (e) {}
@@ -1465,7 +1544,6 @@
     document.getElementById("precif-list").innerHTML = prec.length ? prec.map(p => `<div class="op-card ${p.statusCmv==='SAUDÁVEL'?'st-pago':'st-pendente'}"><div class="op-top"><span class="op-id">${esc(p.produto)}</span><span class="op-tag ${p.statusCmv==='SAUDÁVEL'?'pago':'pendente'}">CMV ${(Number(p.cmvPct||0)*100).toFixed(1)}%</span></div><div style="font-size:12px; color:var(--muted);">Preço: <strong>${fmt(p.precoGrid)}</strong> • Lucro: <strong style="color:#4ade80;">${fmt(p.lucroLiq)}</strong></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12px;">Sem fichas técnicas.</div>`;
   }
 
-  /* MODO INVENTÁRIO FÍSICO */
   function toggleInventarioPanel() {
     const p = document.getElementById("inv-panel"), btn = document.getElementById("btn-toggle-inv");
     const open = !p.classList.contains("open");
@@ -1522,7 +1600,6 @@
       toggleInventarioPanel(); toast(`INVENTÁRIO SALVO (${items.length} ITENS)!`);
       broadcastEcossistema(); await recarregarTudo(false); return;
     }
-    // Fallback automático caso o Apps Script ainda não tenha aplicarInventario
     let okCount = 0;
     for (const it of items) {
       const ins = (TELE_DATA.insumos || []).find(x => Number(x.row) === it.row); if (!ins) continue;
@@ -1534,7 +1611,6 @@
     broadcastEcossistema(); await recarregarTudo(false);
   }
 
-  /* LISTA DE COMPRAS AUTOMÁTICA */
   function abrirListaCompras() {
     const allIns = TELE_DATA.insumos || [];
     const faltaList = allIns.filter(i => Number(i.estIdeal || 0) > Number(i.estAtual || 0)).map(i => {
@@ -1559,7 +1635,6 @@
   function copiarListaCompras() { if (lastComprasText) navigator.clipboard.writeText(lastComprasText).then(() => toast("LISTA COPIADA!")); }
   function enviarListaComprasWhats() { window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(lastComprasText)}`, "_blank", "noopener"); }
 
-  /* BAIXA RÁPIDA DE PERDA / QUEBRA */
   async function baixaRapidaInsumo(row, nome, unid) {
     const ins = (TELE_DATA.insumos || []).find(i => Number(i.row) === Number(row)); if (!ins) return;
     const qtd = parseDec(prompt(`📉 Baixa / Perda de ${nome} (${unid})\nSaldo atual: ${ins.estAtual} ${unid}\nQuanto deseja dar baixa?`, "100"));
@@ -1571,7 +1646,6 @@
     broadcastEcossistema(); await recarregarTudo(false);
   }
 
-  /* ZERAR SALDOS / APAGAR TODOS OS INSUMOS */
   async function zerarSaldosEstoque() {
     const conf = prompt("⚠️ Isso definirá o SALDO ATUAL de TODOS os insumos para 0 (mantendo os cadastros).\nDigite ZERAR para confirmar:");
     if (String(conf || "").trim().toUpperCase() !== "ZERAR") return;
@@ -1581,7 +1655,6 @@
       if (btn) { btn.disabled = false; btn.textContent = "🧹 ZERAR SALDOS"; }
       toast("TODOS OS SALDOS FORAM ZERADOS!"); broadcastEcossistema(); await recarregarTudo(false); return;
     }
-    // Fallback em lote
     for (const ins of (TELE_DATA.insumos || [])) {
       await apiPost({ action: "updateInsumo", row: ins.row, nome: ins.nome, cat: ins.cat, unid: ins.unid, qtdEmb: ins.qtdEmb, precoPago: ins.precoPago, estAtual: 0, estIdeal: ins.estIdeal });
     }
@@ -1649,7 +1722,7 @@
     else toast("ERRO AO REPOR", true);
   }
 
-  /* ABA 3 & ABA 4: HORÁRIOS, SEMÁFORO & 3 FAIXAS DE FRETE */
+  /* ABA 3 & ABA 4: HORÁRIOS, REPLICAR, AUTO-SELO, SEMÁFORO & 3 FAIXAS DE FRETE */
   function renderStatusTriButtons(modoAtual) { const modo = String(modoAtual||"AUTO").trim().toUpperCase(); document.querySelectorAll("#status-tri-grid .st-tri-btn").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-mode") === modo)); }
   async function setModoManualInstantaneo(novoModo) {
     const prev = PUBLIC_DATA.config.modoManual || "AUTO";
@@ -1657,6 +1730,30 @@
     const r = await apiPost({ action: "updateConfig", key: "modoManual", value: novoModo });
     if (!r?.ok) { PUBLIC_DATA.config.modoManual = prev; renderStatusTriButtons(prev); toast("NÃO SALVOU STATUS", true); return; }
     broadcastEcossistema(); toast(`STATUS: ${novoModo}`);
+  }
+
+  function replicarPrimeiroHorario() {
+    if (!diasAbertosArr.length) { toast("SELECIONE AO MENOS 1 DIA", true); return; }
+    const primeiro = diasAbertosArr[0];
+    const ab = document.getElementById("ab-" + primeiro)?.value || "18:30";
+    const fe = document.getElementById("fe-" + primeiro)?.value || "23:00";
+    diasAbertosArr.forEach(idx => {
+      const aEl = document.getElementById("ab-" + idx), fEl = document.getElementById("fe-" + idx);
+      if (aEl) aEl.value = ab;
+      if (fEl) fEl.value = fe;
+    });
+    toast(`HORÁRIO ${ab} ÀS ${fe} REPLICADO PARA TODOS OS DIAS!`);
+  }
+  function autoGerarTextoSelo() {
+    if (!diasAbertosArr.length) { toast("SELECIONE OS DIAS DE OPERAÇÃO", true); return; }
+    const sorted = diasAbertosArr.slice().sort((a, b) => a - b);
+    const primeiro = sorted[0];
+    const ab = (document.getElementById("ab-" + primeiro)?.value || "18:30").replace(":", "H").replace("H00", "H");
+    const fe = (document.getElementById("fe-" + primeiro)?.value || "23:00").replace(":", "H").replace("H00", "H");
+    const isQuaDom = sorted.length === 5 && [0,3,4,5,6].every(d => sorted.includes(d));
+    const diasTxt = isQuaDom ? "QUA A DOM" : sorted.map(d => DIAS_CURTO[d]).join(", ");
+    document.getElementById("cfg-texto-hor").value = `${diasTxt} • ${ab} ÀS ${fe}`;
+    toast("TEXTO DO SELO GERADO!");
   }
 
   function renderHorariosFrete() {
