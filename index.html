@@ -58,7 +58,6 @@
     #app-empresa, #app-privacy, #app-adm { display: none; position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%; flex-direction: column; overflow: hidden; background: #000; z-index: 100; }
     #app-empresa.active-view, #app-privacy.active-view, #app-adm.active-view { display: flex; }
 
-    /* BOTTOM BAR (5 ABAS) */
     .app-bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 85; background: rgba(10,10,12,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1.5px solid var(--border); padding: 5px 6px calc(6px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
     .bnav-btn { position: relative; background: transparent; border: none; color: #9ca3af; flex-direction: column; gap: 2px; min-height: 46px; padding: 3px 2px; border-radius: 10px; font-size: 9.5px; text-transform: uppercase; }
     .bnav-btn .bnav-ico { font-size: 18px; line-height: 1; }
@@ -66,7 +65,6 @@
     .bnav-badge { position: absolute; top: 2px; right: 18%; background: var(--orange); color: #fff; font-size: 9.5px; font-weight: 900; min-width: 17px; height: 17px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px; border: 1.5px solid #000; }
     .bnav-badge.show { display: inline-flex; }
 
-    /* BOTÃO WHATSAPP MENOR E TRANSLÚCIDO */
     .fab-whats-mobile { position: fixed; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); right: 10px; width: 36px; min-width: 36px; height: 36px; min-height: 36px; border-radius: 50%; background: rgba(10, 22, 15, 0.55); backdrop-filter: blur(4px); border: 1px solid rgba(37, 211, 102, 0.55); opacity: 0.62; z-index: 88; padding: 0; display: none; }
     .fab-whats-mobile.show { display: inline-flex; }
     .fab-whats-mobile:active { opacity: 1; }
@@ -114,7 +112,6 @@
     .section-title { font-family: var(--font-title); font-size: clamp(13.5px, 2.5vw, 17px); letter-spacing: 1px; text-transform: uppercase; color: #fff; margin: 12px 0 8px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; font-weight: 900; text-align: center; }
     .section-title::before, .section-title::after { content: ""; flex: 1; max-width: 28px; height: 2px; background: var(--orange); border-radius: 2px; }
 
-    /* CARDS HORIZONTAIS COMPACTOS */
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 720px) { .grid { grid-template-columns: 1fr; gap: 7px; } }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 9px; display: grid; grid-template-columns: 78px minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "img title" "img desc" "img footer"; column-gap: 9px; row-gap: 3px; cursor: pointer; position: relative; align-items: center; overflow: hidden; width: 100%; }
@@ -142,7 +139,6 @@
     .qty-btn { background: transparent; color: var(--orange); border: none; font-size: 17px; width: 24px; min-height: 28px; padding: 0; }
     .qty-val { font-size: 13.5px; min-width: 14px; text-align: center; font-weight: 900; }
 
-    /* DESTAQUES */
     .destaques-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 6px 0; }
     .destaques-grid.single { grid-template-columns: 1fr; }
     @media (max-width: 680px) { .destaques-grid { grid-template-columns: 1fr; } }
@@ -155,7 +151,6 @@
     .dest-desc { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
     .dest-btn { width: 100%; background: var(--orange); color: #fff; border: none; padding: 8px 12px; border-radius: 9px; font-size: 12px; text-transform: uppercase; min-height: 38px; }
 
-    /* ABAS, CLUSTERS & ETAPAS */
     .app-tab-view { display: none; max-width: 680px; margin: 8px auto 24px; padding: 0 12px; width: 100%; }
     .app-tab-view.open { display: block; }
     .app-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 13px 12px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; }
@@ -178,7 +173,6 @@
     .addr-suggest-list.show { display: flex; }
     .addr-suggest-item { background: transparent; border: none; border-bottom: 1px solid #22222a; color: #f4f4f5; padding: 9px 11px; text-align: left; justify-content: flex-start; font-size: 12.5px; font-weight: 700; min-height: 38px; border-radius: 0; }
 
-    /* CAMPOS & BOTÕES SEM CORTE DE TEXTO */
     .checkout-view { display: none; max-width: 580px; margin: 8px auto 24px; padding: 0 12px; width: 100%; }
     .checkout-view.open { display: block; }
     .modal { background: var(--surface); width: 100%; border-radius: 15px; border: 1.5px solid var(--orange); display: flex; flex-direction: column; overflow: hidden; }
@@ -205,6 +199,7 @@
     .btn-sec { width: 100%; background: var(--surface-2); border: 1.5px solid var(--border); color: #fff; padding: 8px 10px; border-radius: 10px; font-size: 11.5px; text-transform: uppercase; }
     .btn-del-fast { width: 100%; background: #1f1215; color: #fca5a5; border: 1.5px solid var(--red); padding: 8px 10px; border-radius: 10px; font-size: 11.5px; text-transform: uppercase; }
     .btn-whatsapp { width: 100%; background: #25D366; color: #052e16; border: none; padding: 12px; border-radius: 11px; font-size: 13.5px; text-transform: uppercase; }
+    .btn-link-subtle { background: transparent; border: none; color: var(--gold); font-size: 11.5px; text-decoration: underline; min-height: 30px; padding: 2px 6px; }
     .btn-stack-ico { flex-direction: column; gap: 3px; padding: 7px 4px; font-size: 10px; min-height: 48px; line-height: 1.1; }
     .btn-stack-ico .b-ico { font-size: 16px; line-height: 1; }
 
@@ -225,7 +220,6 @@
     .split-pay-box { background: #0a0a0e; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
     .split-rest-pill { background: #141418; border: 1px dashed var(--orange); border-radius: 8px; padding: 6px; font-size: 11.5px; color: #ff9d6e; text-align: center; }
 
-    /* MODAIS */
     .item-modal-bg, .adm-login-bg, .dyn-popup-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 980; display: none; pointer-events: none; align-items: center; justify-content: center; padding: 14px 12px; }
     .item-modal-bg.open, .adm-login-bg.open, .dyn-popup-bg.open { display: flex; pointer-events: auto; }
     .item-modal-card, .adm-login-box, .dyn-popup-card { position: relative; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; max-width: 410px; width: 100%; max-height: 88vh; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
@@ -239,7 +233,6 @@
     .cs-item-info { flex: 1; min-width: 0; text-align: left; }
     .cs-add-btn { flex-shrink: 0; width: auto !important; min-width: 96px; height: 34px; min-height: 34px; padding: 0 10px !important; font-size: 11px !important; white-space: nowrap !important; }
 
-    /* RODAPÉ & CENTRAL ADM */
     .cardapio-footer { max-width: 1040px; margin: 14px auto 0; padding: 10px 12px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
     .footer-bottom-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
     .btn-footer-gardo { background: var(--surface); color: #fff; border: 1.5px solid var(--orange); padding: 5px 12px; border-radius: 9px; min-height: 34px; font-size: 11px; }
@@ -289,7 +282,7 @@
     </div>
   </div>
 
-  <!-- POP-UP DE PEDIDO CONFIRMADO + ENVIO NO WHATSAPP -->
+  <!-- POP-UP PEDIDO CONFIRMADO + ENVIO WHATSAPP -->
   <div class="dyn-popup-bg" id="order-done-popup-bg" onclick="if(event.target===this) closeOrderDonePopup()">
     <div class="dyn-popup-card" style="border-color:var(--green);">
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeOrderDonePopup()">✕</button>
@@ -299,6 +292,22 @@
         <p style="font-size:13px; color:var(--muted); line-height:1.4;">Seu pedido já foi recebido no nosso sistema! Clique abaixo para enviar a comanda no WhatsApp (e o comprovante do Pix, se for o caso):</p>
         <button type="button" class="btn-whatsapp" onclick="openWhatsAppFromDonePopup()">💬 ENVIAR COMANDA NO WHATSAPP</button>
         <button type="button" class="btn-orange" onclick="closeOrderDonePopup()">🧾 ACOMPANHAR MEU PEDIDO AO VIVO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RESET DE SENHA DO CLIENTE -->
+  <div class="dyn-popup-bg" id="reset-pass-modal" onclick="if(event.target===this) closeResetPassModal()">
+    <div class="dyn-popup-card">
+      <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeResetPassModal()">✕</button>
+      <div class="item-modal-body" style="padding-top:18px;">
+        <h3 style="font-family:var(--font-title); font-size:14.5px; text-align:center;">🔑 REDEFINIR MINHA SENHA</h3>
+        <p style="font-size:12px; color:var(--muted); text-align:center;">Informe seu CPF e o WhatsApp cadastrado para criar uma nova senha na hora:</p>
+        <div class="field"><label for="rs-cpf">CPF Cadastrado *</label><input type="tel" id="rs-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div>
+        <div class="field"><label for="rs-whats">WhatsApp Cadastrado *</label><input type="tel" id="rs-whats" maxlength="22" placeholder="(62)993080815" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div>
+        <div class="field"><label for="rs-nova">Nova Senha (mín. 4 dígitos) *</label><div class="pass-wrap"><input type="password" id="rs-nova" class="input" placeholder="Digite a nova senha"><button type="button" class="pass-eye" onclick="togglePassEye('rs-nova', this)">👁️</button></div></div>
+        <button type="button" class="btn-green" onclick="executarResetSenha()">✅ SALVAR NOVA SENHA</button>
+        <a class="btn-sec" href="https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!%20Esqueci%20minha%20senha%20e%20troquei%20de%20WhatsApp.%20Pode%20me%20ajudar%20a%20resetar%3F" target="_blank" rel="noopener">💬 TROQUEI DE NÚMERO (CHAMAR SUPORTE)</a>
       </div>
     </div>
   </div>
@@ -436,25 +445,29 @@
       </div>
     </div>
 
-    <!-- ABA 4: PADDOCK — LOGIN ACIMA + CADASTRO COM BUSCA DINÂMICA DE ENDEREÇO -->
+    <!-- ABA 4: PADDOCK — LOGIN (CPF + SENHA) + RESET + CADASTRO COMPLETO + EDITAR PERFIL -->
     <div class="app-tab-view" id="paddock-view">
-      <div class="section-title">🏆 PADDOCK & MEU CADASTRO</div>
+      <div class="section-title">🏆 PADDOCK & MINHA CONTA</div>
       <div id="paddock-auth-wrap">
+        <!-- 1. LOGIN COM CPF + SENHA (ACIMA DO CADASTRO) -->
         <div class="app-card login-top">
           <h3 style="font-family:var(--font-title); font-size:13.5px; text-align:center;">🔑 JÁ SOU CADASTRADO</h3>
-          <p style="font-size:12px; color:var(--muted); text-align:center;">Digite seu WhatsApp para acessar seu saldo, cluster e histórico.</p>
-          <div class="field"><label for="pd-login-phone">Seu WhatsApp *</label><input type="tel" id="pd-login-phone" maxlength="22" placeholder="(62)993080815" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)" onkeydown="if(event.key==='Enter') loginRapidoPaddock()"></div>
-          <button type="button" class="btn-green" onclick="loginRapidoPaddock()">🔓 ENTRAR NO PADDOCK</button>
+          <p style="font-size:12px; color:var(--muted); text-align:center;">Entre com seu CPF e senha para acessar seu cluster, pontos e histórico.</p>
+          <div class="field"><label for="pd-login-cpf">Seu CPF *</label><input type="tel" id="pd-login-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div>
+          <div class="field"><label for="pd-login-pass">Sua Senha *</label><div class="pass-wrap"><input type="password" id="pd-login-pass" class="input" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') loginCpfPaddock()"><button type="button" class="pass-eye" onclick="togglePassEye('pd-login-pass', this)">👁️</button></div></div>
+          <button type="button" id="btn-pd-login" class="btn-green" onclick="loginCpfPaddock()">🔓 ENTRAR NA MINHA CONTA</button>
+          <button type="button" class="btn-link-subtle" onclick="openResetPassModal()">Esqueci minha senha</button>
         </div>
 
+        <!-- 2. NOVO CADASTRO (CPF + SENHA + BUSCA DINÂMICA DE ENDEREÇO) -->
         <div class="app-card gold">
-          <h3 style="font-family:var(--font-title); font-size:13.5px; text-align:center;">🆕 QUERO ME CADASTRAR</h3>
-          <p style="font-size:12px; color:var(--muted); text-align:center;">Libere seu Histórico de Pedidos e suba nos 5 níveis mensais (Cobre → Rubi).</p>
-          <div class="field"><label for="pd-cli-phone">WhatsApp *</label><input type="tel" id="pd-cli-phone" maxlength="22" placeholder="(62)993080815" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div>
+          <h3 style="font-family:var(--font-title); font-size:13.5px; text-align:center;">🆕 CRIAR MINHA CONTA</h3>
+          <p style="font-size:12px; color:var(--muted); text-align:center;">Seu CPF é sua chave única: mesmo se trocar de número, seus pontos e histórico continuam salvos.</p>
+          <div class="field"><label for="pd-cli-cpf">CPF (Chave de Acesso) *</label><input type="tel" id="pd-cli-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div>
+          <div class="field"><label for="pd-cli-pass">Crie uma Senha (mín. 4 dígitos) *</label><div class="pass-wrap"><input type="password" id="pd-cli-pass" class="input" placeholder="Sua senha de acesso"><button type="button" class="pass-eye" onclick="togglePassEye('pd-cli-pass', this)">👁️</button></div></div>
           <div class="field"><label for="pd-cli-name">Nome Completo *</label><input type="text" id="pd-cli-name" placeholder="Seu nome completo"></div>
-          <div class="field"><label for="pd-cli-cpf">CPF (Opcional)</label><input type="tel" id="pd-cli-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div>
+          <div class="field"><label for="pd-cli-phone">WhatsApp *</label><input type="tel" id="pd-cli-phone" maxlength="22" placeholder="(62)993080815" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div>
 
-          <!-- BUSCA DINÂMICA DE ENDEREÇO NO CADASTRO -->
           <div class="field">
             <label for="pd-addr-search">📍 Buscar Endereço (CEP, Rua ou Setor)</label>
             <input type="text" id="pd-addr-search" placeholder="CEP ou nome da rua/setor..." oninput="buscarEnderecoDinamico('paddock')">
@@ -468,18 +481,41 @@
             <div class="field"><label for="pd-cli-num">Número (Opcional)</label><input type="text" id="pd-cli-num" placeholder="Opcional / S/N"></div>
             <div class="field"><label for="pd-cli-comp">Complemento</label><input type="text" id="pd-cli-comp" placeholder="Qd, Lt, Apto"></div>
           </div>
-          <button type="button" class="btn-orange" onclick="entrarPaddockCliente()">🏁 CADASTRAR & ENTRAR</button>
+          <button type="button" id="btn-pd-cad" class="btn-orange" onclick="cadastrarPaddockCliente()">🏁 CADASTRAR & ENTRAR</button>
         </div>
       </div>
+
+      <!-- PERFIL LOGADO + EDITAR DADOS / TROCAR SENHA -->
       <div id="paddock-profile-box" style="display:none;"></div>
+      <div id="paddock-edit-card" class="app-card" style="display:none; border-color:var(--orange);">
+        <h3 style="font-size:13.5px; text-transform:uppercase; color:var(--gold);">✏️ ATUALIZAR MEUS DADOS / SENHA</h3>
+        <div class="field"><label for="ed-cli-name">Nome Completo *</label><input type="text" id="ed-cli-name"></div>
+        <div class="field"><label for="ed-cli-phone">WhatsApp *</label><input type="tel" id="ed-cli-phone" maxlength="22" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div>
+        <div class="field">
+          <label for="ed-addr-search">📍 Buscar Novo Endereço (CEP ou Rua)</label>
+          <input type="text" id="ed-addr-search" placeholder="CEP ou nome da rua/setor..." oninput="buscarEnderecoDinamico('edit')">
+          <div id="ed-addr-suggest-list" class="addr-suggest-list"></div>
+          <div id="ed-cep-msg" style="font-size:11.5px; font-weight:700; color:var(--muted);"></div>
+        </div>
+        <div class="field"><label for="ed-cli-cep">CEP</label><input type="tel" id="ed-cli-cep" maxlength="9"></div>
+        <div class="field"><label for="ed-cli-rua">Rua / Avenida</label><input type="text" id="ed-cli-rua"></div>
+        <div class="field"><label for="ed-cli-bairro">Bairro / Setor</label><input type="text" id="ed-cli-bairro"></div>
+        <div class="two-col">
+          <div class="field"><label for="ed-cli-num">Número (Opcional)</label><input type="text" id="ed-cli-num"></div>
+          <div class="field"><label for="ed-cli-comp">Complemento</label><input type="text" id="ed-cli-comp"></div>
+        </div>
+        <div class="field"><label for="ed-cli-newpass">Nova Senha (deixe em branco para manter)</label><div class="pass-wrap"><input type="password" id="ed-cli-newpass" class="input" placeholder="Opcional"><button type="button" class="pass-eye" onclick="togglePassEye('ed-cli-newpass', this)">👁️</button></div></div>
+        <div class="two-col">
+          <button type="button" class="btn-green" onclick="salvarEdicaoPerfilCliente()">💾 SALVAR DADOS</button>
+          <button type="button" class="btn-sec" onclick="fecharEdicaoPerfilCliente()">CANCELAR</button>
+        </div>
+      </div>
     </div>
 
-    <!-- ABA 5: MEUS PEDIDOS (COM BOTÃO ATUALIZAR ONLINE) -->
+    <!-- ABA 5: MEUS PEDIDOS -->
     <div class="app-tab-view" id="pedidos-view">
       <div class="section-title">🧾 MEUS PEDIDOS</div>
-      <div style="margin-bottom:8px;">
-        <button type="button" class="btn-sec" onclick="atualizarPedidosOnline()">🔄 ATUALIZAR STATUS AGORA</button>
-      </div>
+      <div style="margin-bottom:8px;"><button type="button" class="btn-sec" onclick="atualizarPedidosOnline()">🔄 ATUALIZAR STATUS AGORA</button></div>
       <div class="sub-pill-tabs" id="my-orders-tabs">
         <button type="button" class="toggle-btn active" id="ped-sub-agora" onclick="switchMyOrdersTab('agora')">⚡ PEDIDO ATUAL</button>
         <button type="button" class="toggle-btn" id="ped-sub-hist" onclick="switchMyOrdersTab('hist')">📜 HISTÓRICO</button>
@@ -528,10 +564,7 @@
 
         <div id="adm-panel-live" class="adm-subpanel active">
           <div class="app-card" style="gap:8px;">
-            <div class="field">
-              <label for="adm-search-q">🔍 Buscar por Nome ou WhatsApp</label>
-              <input type="text" id="adm-search-q" class="input input-compact" placeholder="Nome ou +55 62..." oninput="handleAdmSearchInput(this)" onpaste="setTimeout(()=>handleAdmSearchInput(document.getElementById('adm-search-q')),0)">
-            </div>
+            <div class="field"><label for="adm-search-q">🔍 Buscar por Nome ou WhatsApp</label><input type="text" id="adm-search-q" class="input input-compact" placeholder="Nome ou +55 62..." oninput="handleAdmSearchInput(this)" onpaste="setTimeout(()=>handleAdmSearchInput(document.getElementById('adm-search-q')),0)"></div>
             <div class="two-col">
               <div class="field"><label for="adm-filter-date">📅 Data</label><input type="date" id="adm-filter-date" class="input input-compact" onchange="document.getElementById('adm-filter-month').value=''; renderAdmLiveOrders()"></div>
               <div class="field"><label for="adm-filter-month">🗓️ Mês</label><input type="month" id="adm-filter-month" class="input input-compact" onchange="document.getElementById('adm-filter-date').value=''; renderAdmLiveOrders()"></div>
@@ -591,7 +624,7 @@
   const LOJA_GEO = { lat: -16.6432, lng: -49.2869, nome: "GARDO BURGER", end: "Rua Tupi, Qd 27 Lt 23, Setor Urias Magalhaes, Goiania - GO" };
   const ORDEM_CATS = ["Ofertas", "Os Lendários", "Pole Position", "Pit Stop", "Fritas & Adicionais", "Bebidas"];
   const CAT_ICONS = { "Ofertas": "🔥", "Os Lendários": "👑", "Pole Position": "🏁", "Pit Stop": "⏱️", "Fritas & Adicionais": "🍟", "Bebidas": "🥤" };
-  const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", MY_ORDERS_KEY = "gardo_my_orders_v1", PADDOCK_CLI_KEY = "gardo_paddock_cli_v1", ADM_SSO_KEY = "gardo_admin_pin_v1";
+  const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", MY_ORDERS_KEY = "gardo_my_orders_v1", PADDOCK_CLI_KEY = "gardo_paddock_auth_v2", ADM_SSO_KEY = "gardo_admin_pin_v1";
   const DIAS_EXTENSO = ["DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"];
 
   const CLUSTERS_5 = [
@@ -633,9 +666,10 @@
   let CUPONS = {}, MENU = [], DESTAQUES = [], toastTimer = null, LAST_SNAPSHOT = "", isSyncingSheet = false;
   let cart = {}, currentCat = "todos", activeBottomTab = "inicio", orderMode = "delivery", activeCoupon = null, lojaAberta = true;
   let currentPixCode = "", lastOrderWaUrl = "", isSubmittingOrder = false, activeCliente = null, lastCrmLookupPhone = "";
-  let myOrdersTab = "agora", myOrdersCache = [], addrSearchTimer = null, addrSuggestionsMap = { cart: [], paddock: [] };
+  let myOrdersTab = "agora", myOrdersCache = [], addrSearchTimer = null, addrSuggestionsMap = { cart: [], paddock: [], edit: [] };
   let csTimer = null, csRemainingMs = 10000, csPaused = false, csShownForOrder = false;
   let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), firstAdmLoad = true;
+  let loggedClientData = null;
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -656,11 +690,13 @@
   function cleanWhatsDigits(raw, fix9) { let d = String(raw || "").replace(/\D/g, ""); if (d.startsWith("55") && d.length >= 12) d = d.slice(2); if (fix9 && d.length === 10 && /^[6-9]/.test(d.charAt(2))) d = d.slice(0, 2) + "9" + d.slice(2); return d.slice(0, 11); }
   function formatWhatsGardo(raw, fix9) { const d = cleanWhatsDigits(raw, fix9); return d.length > 2 ? `(${d.slice(0, 2)})${d.slice(2)}` : d; }
   function formatWhatsInputEl(el, fix9) { if (!el) return ""; const f = formatWhatsGardo(el.value, !!fix9); el.value = f; return cleanWhatsDigits(f, !!fix9); }
-  function maskCpf(el) { let d = String(el.value || "").replace(/\D/g, "").slice(0, 11); if (d.length > 9) el.value = `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6,9)}-${d.slice(9)}`; else if (d.length > 6) el.value = `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6)}`; else if (d.length > 3) el.value = `${d.slice(0,3)}.${d.slice(3)}`; else el.value = d; }
+  function cleanCpf(raw) { return String(raw || "").replace(/\D/g, "").slice(0, 11); }
+  function maskCpf(el) { let d = cleanCpf(el.value); if (d.length > 9) el.value = `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6,9)}-${d.slice(9)}`; else if (d.length > 6) el.value = `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6)}`; else if (d.length > 3) el.value = `${d.slice(0,3)}.${d.slice(3)}`; else el.value = d; }
   function togglePassEye(id, btn) { const inp = document.getElementById(id); if (!inp) return; const p = inp.type === "password"; inp.type = p ? "text" : "password"; if (btn) btn.textContent = p ? "🙈" : "👁️"; }
   function toast(msg, isErr) { const b = document.getElementById("live-bar"); b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3400 : 2200); }
   function broadcastEcossistema(src) { const ts = String(Date.now()); try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {} try { if (syncChannel) syncChannel.postMessage({ ts, source: src || "cardapio" }); } catch (e) {} }
-  function isClientLoggedIn() { try { const s = JSON.parse(localStorage.getItem(PADDOCK_CLI_KEY) || "null"); return !!(s && s.whatsapp && cleanWhatsDigits(s.whatsapp, true).length >= 10); } catch (e) { return false; } }
+  function getSavedClientAuth() { try { const s = JSON.parse(localStorage.getItem(PADDOCK_CLI_KEY) || "null"); return (s && s.cpf && s.senha) ? s : null; } catch (e) { return null; } }
+  function isClientLoggedIn() { return !!getSavedClientAuth(); }
 
   function parseImgMeta(raw) { const s = String(raw || "").trim(); return { cleanUrl: s.replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim() }; }
   function cdnImg(url, w) { const { cleanUrl } = parseImgMeta(url); if (!cleanUrl) return ""; if (cleanUrl.startsWith("data:") || cleanUrl.startsWith("https://wsrv.nl/")) return cleanUrl; return `https://wsrv.nl/?url=${encodeURIComponent(cleanUrl)}&w=${w || 480}&output=webp&q=85`; }
@@ -831,13 +867,12 @@
   }
   function aplicarCupomVitrine(code) { activeCoupon = code; document.getElementById("coupon-input").value = code; saveState(); toast(`CUPOM ${code} APLICADO!`); openBottomTab(Object.keys(cart).length ? "sacola" : "inicio"); }
 
-  /* BUSCA DINÂMICA UNIFICADA (CARRINHO E CADASTRO PADDOCK) */
+  /* BUSCA DINÂMICA UNIFICADA (CARRINHO, CADASTRO & EDITAR PERFIL) */
   function buscarEnderecoDinamico(ctx) {
-    const isPd = ctx === "paddock";
-    const inp = document.getElementById(isPd ? "pd-addr-search" : "addr-search");
-    const listEl = document.getElementById(isPd ? "pd-addr-suggest-list" : "addr-suggest-list");
-    const msg = document.getElementById(isPd ? "pd-cep-msg" : "cep-msg");
-    const q = (inp?.value || "").trim();
+    const ids = ctx === "paddock" ? { s: "pd-addr-search", l: "pd-addr-suggest-list", m: "pd-cep-msg", cep: "pd-cli-cep", rua: "pd-cli-rua", bai: "pd-cli-bairro" }
+      : (ctx === "edit" ? { s: "ed-addr-search", l: "ed-addr-suggest-list", m: "ed-cep-msg", cep: "ed-cli-cep", rua: "ed-cli-rua", bai: "ed-cli-bairro" }
+      : { s: "addr-search", l: "addr-suggest-list", m: "cep-msg", cep: "cust-cep", rua: "cust-rua", bai: "cust-bairro" });
+    const inp = document.getElementById(ids.s), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m), q = (inp?.value || "").trim();
     clearTimeout(addrSearchTimer);
     if (q.length < 3) { listEl.classList.remove("show"); msg.textContent = ""; return; }
     const digits = q.replace(/\D/g, "");
@@ -845,11 +880,11 @@
       msg.textContent = "🔎 Buscando CEP...";
       fetch(`https://viacep.com.br/ws/${digits}/json/`).then(r => r.json()).then(d => {
         if (d.erro) { msg.textContent = "CEP não encontrado."; return; }
-        document.getElementById(isPd ? "pd-cli-cep" : "cust-cep").value = d.cep || digits;
-        if (d.logradouro) document.getElementById(isPd ? "pd-cli-rua" : "cust-rua").value = d.logradouro;
-        if (d.bairro) document.getElementById(isPd ? "pd-cli-bairro" : "cust-bairro").value = d.bairro;
+        document.getElementById(ids.cep).value = d.cep || digits;
+        if (d.logradouro) document.getElementById(ids.rua).value = d.logradouro;
+        if (d.bairro) document.getElementById(ids.bai).value = d.bairro;
         listEl.classList.remove("show"); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço preenchido pelo CEP!";
-        if (!isPd) saveState();
+        if (ctx === "cart") saveState();
       }).catch(() => {});
       return;
     }
@@ -865,16 +900,19 @@
     }, 400);
   }
   function selecionarEnderecoSugestao(ctx, idx) {
-    const isPd = ctx === "paddock", a = (addrSuggestionsMap[ctx] || [])[idx]; if (!a) return;
+    const ids = ctx === "paddock" ? { s: "pd-addr-search", l: "pd-addr-suggest-list", m: "pd-cep-msg", cep: "pd-cli-cep", rua: "pd-cli-rua", bai: "pd-cli-bairro" }
+      : (ctx === "edit" ? { s: "ed-addr-search", l: "ed-addr-suggest-list", m: "ed-cep-msg", cep: "ed-cli-cep", rua: "ed-cli-rua", bai: "ed-cli-bairro" }
+      : { s: "addr-search", l: "addr-suggest-list", m: "cep-msg", cep: "cust-cep", rua: "cust-rua", bai: "cust-bairro" });
+    const a = (addrSuggestionsMap[ctx] || [])[idx]; if (!a) return;
     const road = a.address?.road || a.display_name.split(",")[0], sub = a.address?.suburb || a.address?.neighbourhood || "";
-    document.getElementById(isPd ? "pd-cli-rua" : "cust-rua").value = road;
-    if (sub) document.getElementById(isPd ? "pd-cli-bairro" : "cust-bairro").value = sub;
-    if (a.address?.postcode) document.getElementById(isPd ? "pd-cli-cep" : "cust-cep").value = a.address.postcode;
-    if (!isPd) { document.getElementById("cust-lat").value = a.lat || ""; document.getElementById("cust-lng").value = a.lon || ""; }
-    document.getElementById(isPd ? "pd-addr-search" : "addr-search").value = `${road}${sub ? " - " + sub : ""}`;
-    document.getElementById(isPd ? "pd-addr-suggest-list" : "addr-suggest-list").classList.remove("show");
-    const msg = document.getElementById(isPd ? "pd-cep-msg" : "cep-msg"); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço preenchido!";
-    if (!isPd) saveState();
+    document.getElementById(ids.rua).value = road;
+    if (sub) document.getElementById(ids.bai).value = sub;
+    if (a.address?.postcode) document.getElementById(ids.cep).value = a.address.postcode;
+    if (ctx === "cart") { document.getElementById("cust-lat").value = a.lat || ""; document.getElementById("cust-lng").value = a.lon || ""; }
+    document.getElementById(ids.s).value = `${road}${sub ? " - " + sub : ""}`;
+    document.getElementById(ids.l).classList.remove("show");
+    const msg = document.getElementById(ids.m); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço preenchido!";
+    if (ctx === "cart") saveState();
   }
 
   function limparCarrinho() { if (!Object.keys(cart).length) return; if (!confirm("Limpar toda a sacola?")) return; cart = {}; activeCoupon = null; saveState(); renderMenu(); renderCart(); openBottomTab("inicio"); }
@@ -902,18 +940,23 @@
           activeCliente = r?.ok ? r.cliente : null;
           const p = document.getElementById("crm-status-pill");
           if (activeCliente) {
-            if (activeCliente.nome && !document.getElementById("cust-name").value.trim()) document.getElementById("cust-name").value = activeCliente.nome;
-            if (activeCliente.cep && !document.getElementById("cust-cep").value.trim()) document.getElementById("cust-cep").value = activeCliente.cep;
-            if (activeCliente.rua && !document.getElementById("cust-rua").value.trim()) document.getElementById("cust-rua").value = activeCliente.rua;
-            if (activeCliente.bairro && !document.getElementById("cust-bairro").value.trim()) document.getElementById("cust-bairro").value = activeCliente.bairro;
-            if (activeCliente.numero && !document.getElementById("cust-num").value.trim()) document.getElementById("cust-num").value = activeCliente.numero;
-            if (activeCliente.complemento && !document.getElementById("cust-comp").value.trim()) document.getElementById("cust-comp").value = activeCliente.complemento;
+            syncClienteToCheckout(activeCliente, false);
             const cl = getClusterByMonthPts(activeCliente.pontosMes ?? activeCliente.pontos ?? 0);
             if (p) { p.style.color = "#4ade80"; p.textContent = `✓ ${activeCliente.nome} • Nível ${cl.ico} ${cl.nome}${cl.pct > 0 ? ` (${cl.pct}% OFF)` : ""}`; }
           } else if (p) { p.style.color = "#fbbf24"; p.textContent = "🆕 Cadastro automático no Paddock!"; }
           renderLoyaltyBox(); renderCart();
         }).catch(() => {});
     }
+  }
+
+  function syncClienteToCheckout(cli, overwrite) {
+    if (!cli) return;
+    const set = (id, val) => { const el = document.getElementById(id); if (el && val && (overwrite || !el.value.trim())) el.value = val; };
+    set("cust-phone", formatWhatsGardo(cli.whatsapp, true));
+    set("cust-name", cli.nome);
+    if (cli.cpf) { const el = document.getElementById("cust-cpf"); if (el && (overwrite || !el.value.trim())) { el.value = cli.cpf; maskCpf(el); } }
+    set("cust-cep", cli.cep); set("cust-rua", cli.rua); set("cust-bairro", cli.bairro); set("cust-num", cli.numero); set("cust-comp", cli.complemento);
+    saveState();
   }
 
   function renderLoyaltyBox() {
@@ -1005,7 +1048,7 @@
   function addCrossSellItem(id, btn) { pauseCrossSellTimer(); addItem(id); if (btn) { btn.textContent = "✓ ADICIONADO"; btn.disabled = true; btn.className = "btn-green cs-add-btn"; } }
   function proceedAfterCrossSell() { clearInterval(csTimer); document.getElementById("crosssell-popup-bg").classList.remove("open"); finalizeAndDispatchOrder(); }
 
-  /* REGISTRO AUTOMÁTICO + POP-UP PARA ENVIAR NO WHATSAPP */
+  /* REGISTRO AUTOMÁTICO + POP-UP WHATSAPP */
   function montarComandaOficial(d) {
     const isRet = String(d.servico || "").toUpperCase().includes("RETIRAR");
     const endBlock = isRet ? "" : `Região: ${d.regiao}\n${d.cep ? "CEP: " + d.cep + "\n" : ""}Endereço: ${d.rua}, Nº ${d.numero || "S/N"}${d.complemento ? " - " + d.complemento : ""}\nBairro: ${d.bairro}\n${d.referencia ? "Referência: " + d.referencia + "\n" : ""}`;
@@ -1056,59 +1099,121 @@
   function openWhatsAppFromDonePopup() { if (lastOrderWaUrl) window.open(lastOrderWaUrl, "_blank", "noopener"); closeOrderDonePopup(); }
   function closeOrderDonePopup() { document.getElementById("order-done-popup-bg").classList.remove("open"); }
 
-  /* ABA 4: PADDOCK — LOGIN + CADASTRO COM ENDEREÇO COMPLETO */
-  function loadPaddockClienteAuto() {
-    let saved = null; try { saved = JSON.parse(localStorage.getItem(PADDOCK_CLI_KEY) || "null"); } catch (e) {}
-    if (saved && saved.whatsapp) consultarPaddockCliente(saved.whatsapp);
+  /* ABA 4: AUTENTICAÇÃO CPF + SENHA, CADASTRO, EDITAR PERFIL & RESET DE SENHA */
+  function openResetPassModal() { document.getElementById("reset-pass-modal").classList.add("open"); }
+  function closeResetPassModal() { document.getElementById("reset-pass-modal").classList.remove("open"); }
+  async function executarResetSenha() {
+    const cpf = cleanCpf(document.getElementById("rs-cpf").value), whats = formatWhatsInputEl(document.getElementById("rs-whats"), true), novaSenha = document.getElementById("rs-nova").value.trim();
+    if (cpf.length !== 11 || whats.length < 10 || novaSenha.length < 4) { toast("PREENCHA CPF, WHATSAPP E NOVA SENHA (4+)", true); return; }
+    const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockResetSenha", cpf, whatsapp: whats, novaSenha }) })).json().catch(() => null);
+    if (!r?.ok) { toast(r?.error || "ERRO AO REDEFINIR SENHA", true); return; }
+    closeResetPassModal();
+    document.getElementById("pd-login-cpf").value = document.getElementById("rs-cpf").value;
+    document.getElementById("pd-login-pass").value = novaSenha;
+    toast("SENHA REDEFINIDA! ENTRANDO...");
+    loginCpfPaddock();
   }
-  async function loginRapidoPaddock() {
-    const tel = formatWhatsInputEl(document.getElementById("pd-login-phone"), true);
-    if (tel.length < 10) { toast("DIGITE SEU WHATSAPP COMPLETO", true); return; }
-    try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ whatsapp: tel })); } catch (e) {}
-    document.getElementById("cust-phone").value = formatWhatsGardo(tel, true);
-    saveState(); consultarPaddockCliente(tel);
-  }
-  async function entrarPaddockCliente() {
-    const tel = formatWhatsInputEl(document.getElementById("pd-cli-phone"), true), nome = document.getElementById("pd-cli-name").value.trim(), cpf = document.getElementById("pd-cli-cpf").value.trim();
-    const cep = document.getElementById("pd-cli-cep").value.trim(), rua = document.getElementById("pd-cli-rua").value.trim(), bairro = document.getElementById("pd-cli-bairro").value.trim(), numero = document.getElementById("pd-cli-num").value.trim(), complemento = document.getElementById("pd-cli-comp").value.trim();
-    if (tel.length < 10 || !nome) { toast("INFORME WHATSAPP E NOME COMPLETO", true); return; }
-    await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockCadastrarCliente", whatsapp: tel, nome, cpf, cep, rua, bairro, numero, complemento }) }).catch(() => {});
-    try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ whatsapp: tel, nome, cpf, cep, rua, bairro, numero, complemento })); } catch (e) {}
-    document.getElementById("cust-phone").value = formatWhatsGardo(tel, true);
-    document.getElementById("cust-name").value = nome;
-    if (cpf) document.getElementById("cust-cpf").value = cpf;
-    if (cep) document.getElementById("cust-cep").value = cep;
-    if (rua) document.getElementById("cust-rua").value = rua;
-    if (bairro) document.getElementById("cust-bairro").value = bairro;
-    if (numero) document.getElementById("cust-num").value = numero;
-    if (complemento) document.getElementById("cust-comp").value = complemento;
-    saveState(); consultarPaddockCliente(tel);
-  }
-  async function consultarPaddockCliente(tel, showToast) {
-    const box = document.getElementById("paddock-profile-box");
-    box.style.display = "block"; box.innerHTML = `<div class="app-card" style="text-align:center;">⏳ Carregando seu Paddock...</div>`;
-    try {
-      const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockConsultaCliente", whatsapp: tel }) })).json();
-      document.getElementById("paddock-auth-wrap").style.display = "none";
-      if (r.bloqueado) { box.innerHTML = `<div class="app-card" style="text-align:center;"><h3>🔒 Paddock Pausado</h3><button type="button" class="btn-sec" onclick="sairPaddockCliente()">SAIR</button></div>`; return; }
-      const cli = r.cliente || { nome: "PILOTO", pontos: 0 }, pts = Number(cli.pontos || 0), ptsMes = Number(cli.pontosMes ?? pts), cl = getClusterByMonthPts(ptsMes);
-      const clustersHtml = `<div class="cluster-grid">${CLUSTERS_5.map(c => `<div class="cluster-pill ${c.nome === cl.nome ? 'active' : ''}"><span>${c.ico} ${c.nome}</span><span>${c.pct}% OFF</span><span>${c.minPts}+</span></div>`).join("")}</div>`;
-      const extHtml = (r.extrato || []).slice(0, 8).map(e => `<div style="display:flex; justify-content:space-between; font-size:12px; padding:5px 0; border-bottom:1px solid #222;"><span>${fmtDataBr(e.data)} • ${esc(e.obs || e.origem)}</span><strong style="color:${e.pontos >= 0 ? '#4ade80' : '#f87171'};">${e.pontos >= 0 ? '+' : ''}${e.pontos}</strong></div>`).join("");
-      box.innerHTML = `<div class="app-card gold"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><div><div style="font-size:11px; color:var(--gold); font-weight:900;">${cl.ico} CLUSTER ${cl.nome} • ${cl.pct}% OFF</div><strong style="font-size:16px;">${esc(cli.nome)}</strong></div><div style="display:flex; gap:5px;"><button type="button" class="btn-sec" style="width:auto; padding:0 9px; min-height:32px; font-size:10.5px;" onclick="consultarPaddockCliente('${escJs(tel)}', true)">🔄</button><button type="button" class="btn-sec" style="width:auto; padding:0 10px; min-height:32px; font-size:10.5px;" onclick="sairPaddockCliente()">SAIR</button></div></div><div style="font-family:var(--font-f1); font-size:28px; color:#fff;">${pts} <span style="font-size:13px; color:var(--gold);">PTS (30D)</span></div><div style="font-size:11.5px; color:var(--muted);">Pontos no mês atual: <strong>${ptsMes} pts</strong></div>${clustersHtml}</div><div class="app-card"><h4 style="font-size:13px;">🧾 Últimos Lançamentos</h4>${extHtml || '<div style="font-size:12px; color:var(--muted);">Sem movimentações.</div>'}</div>`;
-      if (showToast) toast("PADDOCK ATUALIZADO!");
-    } catch (e) { box.innerHTML = `<div class="app-card">Erro ao consultar Paddock.</div>`; }
-  }
-  function sairPaddockCliente() { try { localStorage.removeItem(PADDOCK_CLI_KEY); } catch (e) {} document.getElementById("paddock-profile-box").style.display = "none"; document.getElementById("paddock-auth-wrap").style.display = "block"; }
 
-  /* ABA 5: MEUS PEDIDOS + BOTÃO ATUALIZAR ONLINE */
+  function loadPaddockClienteAuto() {
+    const saved = getSavedClientAuth();
+    if (saved) autenticarESincronizarPaddock(saved.cpf, saved.senha, false);
+  }
+
+  async function loginCpfPaddock() {
+    const cpf = cleanCpf(document.getElementById("pd-login-cpf").value), senha = document.getElementById("pd-login-pass").value.trim();
+    if (cpf.length !== 11 || !senha) { toast("INFORME CPF E SENHA", true); return; }
+    const btn = document.getElementById("btn-pd-login");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ ENTRANDO..."; }
+    await autenticarESincronizarPaddock(cpf, senha, true);
+    if (btn) { btn.disabled = false; btn.textContent = "🔓 ENTRAR NA MINHA CONTA"; }
+  }
+
+  async function cadastrarPaddockCliente() {
+    const cpf = cleanCpf(document.getElementById("pd-cli-cpf").value), senha = document.getElementById("pd-cli-pass").value.trim();
+    const nome = document.getElementById("pd-cli-name").value.trim(), whatsapp = formatWhatsInputEl(document.getElementById("pd-cli-phone"), true);
+    const cep = document.getElementById("pd-cli-cep").value.trim(), rua = document.getElementById("pd-cli-rua").value.trim(), bairro = document.getElementById("pd-cli-bairro").value.trim(), numero = document.getElementById("pd-cli-num").value.trim(), complemento = document.getElementById("pd-cli-comp").value.trim();
+    if (cpf.length !== 11 || senha.length < 4 || !nome || whatsapp.length < 10) { toast("PREENCHA CPF, SENHA (4+), NOME E WHATSAPP", true); return; }
+    const btn = document.getElementById("btn-pd-cad");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ CADASTRANDO..."; }
+    const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockCadastrarCliente", cpf, senha, nome, whatsapp, cep, rua, bairro, numero, complemento }) })).json().catch(() => null);
+    if (btn) { btn.disabled = false; btn.textContent = "🏁 CADASTRAR & ENTRAR"; }
+    if (!r?.ok) { toast(r?.error || "ERRO AO CADASTRAR", true); return; }
+    try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf, senha, whatsapp: r.cliente?.whatsapp || whatsapp })); } catch (e) {}
+    toast("CADASTRO REALIZADO COM SUCESSO!");
+    renderPaddockProfile(r.cliente, r.extrato || [], false);
+  }
+
+  async function autenticarESincronizarPaddock(cpf, senha, showToast) {
+    const box = document.getElementById("paddock-profile-box");
+    box.style.display = "block"; box.innerHTML = `<div class="app-card" style="text-align:center;">⏳ Carregando sua conta...</div>`;
+    try {
+      const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockLoginCliente", cpf, senha }) })).json();
+      if (!r?.ok) { box.style.display = "none"; toast(r?.error || "CPF OU SENHA INVÁLIDOS", true); if (!showToast) sairPaddockCliente(); return; }
+      try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf, senha, whatsapp: r.cliente?.whatsapp || "" })); } catch (e) {}
+      renderPaddockProfile(r.cliente, r.extrato || [], !!r.bloqueado);
+      if (showToast) toast("BEM-VINDO DE VOLTA!");
+    } catch (e) { box.innerHTML = `<div class="app-card">Erro de conexão.</div>`; }
+  }
+
+  function renderPaddockProfile(cli, extrato, bloqueado) {
+    loggedClientData = cli || null; activeCliente = cli || null;
+    if (cli) syncClienteToCheckout(cli, true);
+    document.getElementById("paddock-auth-wrap").style.display = "none";
+    document.getElementById("paddock-edit-card").style.display = "none";
+    const box = document.getElementById("paddock-profile-box"); box.style.display = "block";
+    if (bloqueado) { box.innerHTML = `<div class="app-card" style="text-align:center;"><h3>🔒 Paddock Pausado</h3><button type="button" class="btn-sec" onclick="sairPaddockCliente()">SAIR</button></div>`; return; }
+    const pts = Number(cli?.pontos || 0), ptsMes = Number(cli?.pontosMes ?? 0), cl = getClusterByMonthPts(ptsMes);
+    const clustersHtml = `<div class="cluster-grid">${CLUSTERS_5.map(c => `<div class="cluster-pill ${c.nome === cl.nome ? 'active' : ''}"><span>${c.ico} ${c.nome}</span><span>${c.pct}% OFF</span><span>${c.minPts}+</span></div>`).join("")}</div>`;
+    const extHtml = (extrato || []).slice(0, 8).map(e => `<div style="display:flex; justify-content:space-between; font-size:12px; padding:5px 0; border-bottom:1px solid #222;"><span>${fmtDataBr(e.data)} • ${esc(e.obs || e.origem)}</span><strong style="color:${e.pontos >= 0 ? '#4ade80' : '#f87171'};">${e.pontos >= 0 ? '+' : ''}${e.pontos}</strong></div>`).join("");
+    box.innerHTML = `<div class="app-card gold"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><div><div style="font-size:11px; color:var(--gold); font-weight:900;">${cl.ico} CLUSTER ${cl.nome} • ${cl.pct}% OFF</div><strong style="font-size:16px;">${esc(cli?.nome || "PILOTO")}</strong></div><div style="display:flex; gap:5px;"><button type="button" class="btn-sec" style="width:auto; padding:0 9px; min-height:32px; font-size:10.5px;" onclick="loadPaddockClienteAuto()">🔄</button><button type="button" class="btn-del-fast" style="width:auto; padding:0 9px; min-height:32px; font-size:10.5px;" onclick="sairPaddockCliente()">SAIR</button></div></div><div style="font-family:var(--font-f1); font-size:28px; color:#fff;">${pts} <span style="font-size:13px; color:var(--gold);">PTS (30D)</span></div><div style="font-size:11.5px; color:var(--muted);">Pontos no mês atual: <strong>${ptsMes} pts</strong> (zera dia 1º)</div>${clustersHtml}<button type="button" class="btn-orange" onclick="abrirEdicaoPerfilCliente()">✏️ ATUALIZAR MEUS DADOS / SENHA</button></div><div class="app-card"><h4 style="font-size:13px;">🧾 Últimos Lançamentos</h4>${extHtml || '<div style="font-size:12px; color:var(--muted);">Sem movimentações.</div>'}</div>`;
+  }
+
+  function abrirEdicaoPerfilCliente() {
+    if (!loggedClientData) return;
+    document.getElementById("ed-cli-name").value = loggedClientData.nome || "";
+    document.getElementById("ed-cli-phone").value = formatWhatsGardo(loggedClientData.whatsapp || "", true);
+    document.getElementById("ed-cli-cep").value = loggedClientData.cep || "";
+    document.getElementById("ed-cli-rua").value = loggedClientData.rua || "";
+    document.getElementById("ed-cli-bairro").value = loggedClientData.bairro || "";
+    document.getElementById("ed-cli-num").value = loggedClientData.numero || "";
+    document.getElementById("ed-cli-comp").value = loggedClientData.complemento || "";
+    document.getElementById("ed-cli-newpass").value = "";
+    document.getElementById("paddock-edit-card").style.display = "flex";
+  }
+  function fecharEdicaoPerfilCliente() { document.getElementById("paddock-edit-card").style.display = "none"; }
+
+  async function salvarEdicaoPerfilCliente() {
+    const auth = getSavedClientAuth(); if (!auth) return;
+    const nome = document.getElementById("ed-cli-name").value.trim(), whatsapp = formatWhatsInputEl(document.getElementById("ed-cli-phone"), true);
+    const cep = document.getElementById("ed-cli-cep").value.trim(), rua = document.getElementById("ed-cli-rua").value.trim(), bairro = document.getElementById("ed-cli-bairro").value.trim(), numero = document.getElementById("ed-cli-num").value.trim(), complemento = document.getElementById("ed-cli-comp").value.trim();
+    const novaSenha = document.getElementById("ed-cli-newpass").value.trim();
+    if (!nome || whatsapp.length < 10) { toast("INFORME NOME E WHATSAPP", true); return; }
+    const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockAtualizarPerfil", cpf: auth.cpf, senhaAtual: auth.senha, nome, whatsapp, cep, rua, bairro, numero, complemento, novaSenha }) })).json().catch(() => null);
+    if (!r?.ok) { toast(r?.error || "ERRO AO SALVAR", true); return; }
+    const nextPass = novaSenha || auth.senha;
+    try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf: auth.cpf, senha: nextPass, whatsapp: r.cliente?.whatsapp || whatsapp })); } catch (e) {}
+    fecharEdicaoPerfilCliente();
+    toast("DADOS ATUALIZADOS COM SUCESSO!");
+    autenticarESincronizarPaddock(auth.cpf, nextPass, false);
+  }
+
+  function sairPaddockCliente() {
+    loggedClientData = null;
+    try { localStorage.removeItem(PADDOCK_CLI_KEY); } catch (e) {}
+    document.getElementById("paddock-profile-box").style.display = "none";
+    document.getElementById("paddock-edit-card").style.display = "none";
+    document.getElementById("paddock-auth-wrap").style.display = "block";
+  }
+
+  /* ABA 5: MEUS PEDIDOS */
   function switchMyOrdersTab(t) { myOrdersTab = t; document.getElementById("ped-sub-agora").classList.toggle("active", t === "agora"); document.getElementById("ped-sub-hist").classList.toggle("active", t === "hist"); renderMyOrders(); }
   async function atualizarPedidosOnline() { await Promise.all([syncSheetRealtime(true), carregarMeusPedidos()]); toast("STATUS ATUALIZADO!"); }
   async function carregarMeusPedidos() {
-    const logged = isClientLoggedIn(), tabsEl = document.getElementById("my-orders-tabs");
+    const auth = getSavedClientAuth(), logged = !!auth, tabsEl = document.getElementById("my-orders-tabs");
     if (tabsEl) tabsEl.style.display = logged ? "grid" : "none";
     if (!logged) myOrdersTab = "agora";
     let ids = []; try { ids = JSON.parse(localStorage.getItem(MY_ORDERS_KEY) || "[]"); } catch (e) {}
-    let zap = ""; if (logged) { try { zap = cleanWhatsDigits(JSON.parse(localStorage.getItem(PADDOCK_CLI_KEY) || "{}").whatsapp || "", true); } catch (e) {} }
+    const zap = logged ? cleanWhatsDigits(auth.whatsapp || "", true) : "";
     if (!ids.length && !zap) { myOrdersCache = []; renderMyOrders(); return; }
     try {
       const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "buscarMeusPedidos", pedidoIds: logged ? ids : ids.slice(0, 1), whatsapp: zap }) })).json();
