@@ -2023,6 +2023,27 @@
   }
   function copyPagBank() { if (currentPagBankCode) navigator.clipboard.writeText(currentPagBankCode).then(() => toast("CÓDIGO PAGBANK COPIADO!")); }
 
+   async function gerarLinkPagBankCartao(valor) {
+    const box = document.getElementById("pb-auto-slot");
+    if (!box) return;
+    box.innerHTML = `<p style="font-size:12px; color:var(--gold);">⏳ Gerando link PagBank de <strong>${fmt(valor)}</strong>...</p>`;
+    try {
+      const cli = (document.getElementById("cust-name")?.value || "Cliente").trim().toUpperCase();
+      const r = await (await fetch(API_URL, {
+        method: "POST", redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "criarCheckoutPagBank", valor: Number(valor.toFixed(2)), descricao: `GARDO BURGER - ${cli}` })
+      })).json();
+      if (r?.ok && r.payUrl) {
+        box.innerHTML = `<a class="btn-blue" href="${escAttr(r.payUrl)}" target="_blank" rel="noopener">💳 PAGAR ${fmt(valor)} NO CARTÃO</a><p style="font-size:11px; color:var(--muted); margin-top:4px;">Link oficial PagBank com valor exato. Após pagar, clique em <strong>FINALIZAR PEDIDO</strong>.</p>`;
+      } else {
+        box.innerHTML = `<p style="font-size:11.5px; color:var(--muted);">Enviaremos o link do cartão no seu WhatsApp para liberar na chapa.</p>`;
+      }
+    } catch (e) {
+      box.innerHTML = `<p style="font-size:11.5px; color:var(--muted);">Enviaremos o link do cartão no seu WhatsApp para liberar na chapa.</p>`;
+    }
+  }
+
   function openPaymentPopup() {
     const fin = calcCartFinancials();
     document.getElementById("pay-pop-totals").innerHTML = buildTotalsHtml(fin);
@@ -2032,20 +2053,18 @@
     const cardVal = pay.includes("Cartão") ? (isSplit ? val1 : fin.finalVal) : (isSplit && pay2.includes("Cartão") ? val2 : 0);
     const noAmt = fin.isConsult || fin.isUnset;
     const slot = document.getElementById("pay-pop-slot");
-    let html = "";
+    let html = "", triggerAutoCard = false;
+
     if ((pay === "Pix" || (isSplit && pay2 === "Pix")) && PAGAMENTO.pixChave) {
       currentPixCode = generatePixPayload(PAGAMENTO.pixChave, PAGAMENTO.pixNome, PAGAMENTO.pixCidade, noAmt ? 0 : pixVal);
       html += `<div class="pay-box"><strong style="color:#4ade80; font-size:12px;">PIX AUTOMÁTICO — ${noAmt ? "A CONFIRMAR" : fmt(pixVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR CÓDIGO PIX</button><p style="font-size:11.5px; color:var(--muted);">Após pagar, clique abaixo em <strong>FINALIZAR PEDIDO</strong> e envie o comprovante no WhatsApp.</p></div>`;
     }
     if (pay.includes("Cartão") || (isSplit && pay2.includes("Cartão"))) {
-      const pb = String(PAGAMENTO.pagbankLink || "").trim();
-      if (pb.startsWith("000201")) {
-        currentPagBankCode = injectEmvAmount(pb, noAmt ? 0 : cardVal);
-        html += `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">PAGBANK AUTOMÁTICO — ${noAmt ? "A CONFIRMAR" : fmt(cardVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPagBankCode)}" alt="QR PagBank"><button type="button" class="btn-blue" onclick="copyPagBank()">📋 COPIAR CÓDIGO PAGBANK</button><p style="font-size:11.5px; color:var(--muted);">Valor já preenchido! Após pagar, clique em <strong>FINALIZAR PEDIDO</strong>.</p></div>`;
-      } else if (/^https?:\/\//i.test(pb)) {
-        html += `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO (LINK PAGBANK)</strong><a class="btn-blue" href="${escAttr(pb)}" target="_blank" rel="noopener">💳 ABRIR LINK PAGBANK</a></div>`;
+      if (!noAmt && cardVal >= 1) {
+        triggerAutoCard = true;
+        html += `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">CARTÃO PAGBANK — ${fmt(cardVal)}</strong><div id="pb-auto-slot" style="width:100%;"></div></div>`;
       } else {
-        html += `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO</strong><p style="font-size:12px; color:var(--muted);">Enviaremos o link de pagamento no seu WhatsApp para liberar na chapa.</p></div>`;
+        html += `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO</strong><p style="font-size:12px; color:var(--muted);">Assim que confirmarmos o frete, enviaremos o link de pagamento no seu WhatsApp.</p></div>`;
       }
     }
     if (!html) {
@@ -2054,10 +2073,11 @@
     }
     slot.innerHTML = html;
     document.getElementById("payment-popup-bg").classList.add("open");
+    if (triggerAutoCard) gerarLinkPagBankCartao(cardVal);
   }
   function closePaymentPopup() { document.getElementById("payment-popup-bg").classList.remove("open"); csShownForOrder = false; }
-
-  function montarComandaOficial(d) {
+     
+function montarComandaOficial(d) {
     const isRet = String(d.servico || "").toUpperCase().includes("RETIRAR");
     const endBlock = isRet ? "" : `Região: ${d.regiao}\n${d.cep ? "CEP: " + d.cep + "\n" : ""}Endereço: ${d.rua}, Nº ${d.numero || "S/N"}${d.complemento ? " - " + d.complemento : ""}\nBairro: ${d.bairro}\n${d.referencia ? "Referência: " + d.referencia + "\n" : ""}`;
     const stPag = String(d.status || "").toUpperCase() === "PAGO" ? "PAGAMENTO CONFIRMADO — Liberado para produção" : "PAGAMENTO PENDENTE — Aguardando confirmação para entrar em produção";
