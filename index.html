@@ -156,7 +156,6 @@
     .dest-desc { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
     .dest-btn { width: 100%; background: var(--orange); color: #fff; border: none; padding: 8px 12px; border-radius: 9px; font-size: 12px; text-transform: uppercase; min-height: 38px; }
 
-    /* ANEXO 1: MENU SUPERIOR DA SACOLA FIXO (STICKY) */
     .checkout-view { display: none; max-width: 580px; margin: 0 auto 24px; padding: 0 10px; width: 100%; }
     .checkout-view.open { display: block; }
     .sacola-sticky-head { position: sticky; top: 0; z-index: 48; background: rgba(0,0,0,0.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); margin: 0 -10px 12px; padding: 0 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.9); }
@@ -221,10 +220,10 @@
     .btn-whatsapp { width: 100%; background: #25D366; color: #052e16; border: none; padding: 13px; border-radius: 12px; font-size: 14px; text-transform: uppercase; }
     .btn-link-subtle { background: transparent; border: none; color: var(--gold); font-size: 11.5px; text-decoration: underline; min-height: 30px; padding: 2px 6px; }
 
-    .pay-box { background: #08080a; border: 1.5px solid var(--green); border-radius: 11px; padding: 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .pay-box { background: #08080a; border: 1.5px solid var(--green); border-radius: 11px; padding: 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 7px; width: 100%; }
     .pay-box.pagbank { border-color: #38bdf8; }
-    .pix-qr { width: 150px; height: 150px; background: #fff; padding: 6px; border-radius: 9px; }
-    .totals { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700; }
+    .pix-qr { width: 155px; height: 155px; background: #fff; padding: 6px; border-radius: 9px; }
+    .totals { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700; width: 100%; }
     .totals-row { display: flex; justify-content: space-between; color: var(--muted); }
     .totals-row.discount { color: #4ade80; font-weight: 900; }
     .totals-row.grand { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 2px; font-size: 17px; color: #fff; font-weight: 900; }
@@ -249,6 +248,7 @@
     .cs-item-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #07070a; border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; width: 100%; overflow: hidden; }
     .cs-item-info { flex: 1; min-width: 0; text-align: left; }
     .cs-add-btn { flex-shrink: 0; width: auto !important; min-width: 96px; height: 34px; min-height: 34px; padding: 0 10px !important; font-size: 11px !important; white-space: nowrap !important; }
+    .extra-msg-row { background: #07070a; border: 1px solid var(--border); border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 6px; }
 
     .cardapio-footer { max-width: 1040px; margin: 14px auto 0; padding: 10px 12px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
     .footer-bottom-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
@@ -283,7 +283,7 @@
 
   <div class="item-modal-bg" id="item-modal-bg" onclick="if(event.target===this) closeItemModal()"><div class="item-modal-card" id="item-modal-card"></div></div>
 
-  <!-- POP-UP INTELIGENTE DE BOAS-VINDAS PADDOCK (10S — MANIPULAÇÃO TOTAL NO ADM) -->
+  <!-- POP-UP BOAS-VINDAS PADDOCK (10S) -->
   <div class="dyn-popup-bg" id="paddock-welcome-popup-bg" onclick="if(event.target===this) closeWelcomePaddockPopup()">
     <div class="dyn-popup-card" style="border-color:var(--gold);" onpointerdown="pauseWelcomeTimer()">
       <div class="cs-timer-bar"><div class="cs-timer-fill" id="wp-timer-fill"></div></div>
@@ -307,22 +307,37 @@
       <div class="item-modal-body" style="text-align:center; padding-top:14px;">
         <span class="confirm-badge">🔥 TURBINE SEU PEDIDO • <span id="cs-sec-lbl">10s</span></span>
         <h3 style="font-family:var(--font-title); font-size:15px; color:#fff;">TURBINE SEU GARDO!</h3>
-        <p style="font-size:12.5px; color:var(--muted);">Adicione em 1 toque antes de ir pra chapa:</p>
+        <p style="font-size:12.5px; color:var(--muted);">Adicione em 1 toque antes do pagamento:</p>
         <div id="cs-items-box" style="display:flex; flex-direction:column; gap:7px; width:100%;"></div>
-        <button type="button" class="btn-green" onclick="proceedAfterCrossSell()">FINALIZAR AGORA →</button>
+        <button type="button" class="btn-green" onclick="proceedAfterCrossSell()">IR PARA PAGAMENTO →</button>
         <button type="button" class="btn-sec" onclick="proceedAfterCrossSell()">NÃO, OBRIGADO — SEGUIR</button>
       </div>
     </div>
   </div>
 
-  <!-- POP-UP PEDIDO CONFIRMADO + WHATSAPP + CADASTRO OPCIONAL -->
-  <div class="dyn-popup-bg" id="order-done-popup-bg" onclick="if(event.target===this) closeOrderDonePopup()">
+  <!-- NOVA POP-UP DE PAGAMENTO FINAL (PÓS CROSS-SELL COM VALOR EXATO ATUALIZADO) -->
+  <div class="dyn-popup-bg" id="payment-popup-bg" onclick="if(event.target===this) closePaymentPopup()">
     <div class="dyn-popup-card" style="border-color:var(--green);">
+      <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePaymentPopup()">✕</button>
+      <div class="item-modal-body" style="text-align:center; padding-top:16px; gap:10px;">
+        <span class="confirm-badge done">💳 PAGAMENTO DO PEDIDO</span>
+        <h3 style="font-family:var(--font-title); font-size:15px; color:#fff;">VALOR FINAL ATUALIZADO</h3>
+        <div class="totals" id="pay-pop-totals" style="background:#07070a; border:1px solid var(--border); border-radius:10px; padding:10px;"></div>
+        <div id="pay-pop-slot" style="width:100%;"></div>
+        <button type="button" class="btn-whatsapp" id="btn-confirm-final-order" onclick="finalizeAndDispatchOrder()">✅ FINALIZAR PEDIDO</button>
+        <button type="button" class="btn-sec" onclick="closePaymentPopup()">← VOLTAR À SACOLA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP PEDIDO RECEBIDO (COERENTE COM PAGAMENTO PENDENTE) -->
+  <div class="dyn-popup-bg" id="order-done-popup-bg" onclick="if(event.target===this) closeOrderDonePopup()">
+    <div class="dyn-popup-card" style="border-color:var(--gold);">
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeOrderDonePopup()">✕</button>
       <div class="item-modal-body" style="text-align:center; padding-top:18px; gap:10px;">
-        <span class="confirm-badge done">✅ PEDIDO REGISTRADO NA CHAPA!</span>
+        <span class="confirm-badge" id="done-pop-badge">⏳ PEDIDO RECEBIDO • AGUARDANDO PAGAMENTO</span>
         <h3 style="font-family:var(--font-title); font-size:15.5px; color:#fff;" id="done-pop-id">PEDIDO #G-000000</h3>
-        <p style="font-size:13px; color:var(--muted); line-height:1.4;">Seu pedido já foi recebido no nosso sistema! Clique abaixo para enviar a comanda no WhatsApp:</p>
+        <p style="font-size:13px; color:var(--muted); line-height:1.4;">Seu pedido foi recebido! Envie a comanda no WhatsApp (junto com o comprovante, se for Pix) para liberarmos na chapa:</p>
         <button type="button" class="btn-whatsapp" onclick="openWhatsAppFromDonePopup()">💬 ENVIAR COMANDA NO WHATSAPP</button>
         <div id="done-pop-cad-slot" style="display:none; flex-direction:column; gap:6px; border-top:1px solid var(--border); padding-top:10px; margin-top:2px;">
           <p style="font-size:11.5px; color:var(--gold); font-weight:800;">🏆 Quer acumular pontos e ganhar até 12% OFF fixo no mês?</p>
@@ -330,6 +345,19 @@
           <button type="button" class="btn-link-subtle" onclick="closeOrderDonePopup()">Cadastrar depois • Acompanhar pedido</button>
         </div>
         <button type="button" id="done-pop-track-btn" class="btn-orange" onclick="closeOrderDonePopup()">🧾 ACOMPANHAR MEU PEDIDO AO VIVO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SELETOR DE MENSAGEM EXTRA (ADM — ANEXO 5) -->
+  <div class="dyn-popup-bg" id="extra-msg-modal" onclick="if(event.target===this) closeExtraMsgModal()">
+    <div class="dyn-popup-card" style="border-color:var(--gold);">
+      <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeExtraMsgModal()">✕</button>
+      <div class="item-modal-body" style="padding-top:18px;">
+        <h3 style="font-family:var(--font-title); font-size:14.5px; text-align:center; color:var(--gold);">📨 ENVIAR MENSAGEM EXTRA</h3>
+        <p style="font-size:12px; color:var(--muted); text-align:center;" id="extra-msg-target-lbl">Selecione a mensagem para enviar no WhatsApp:</p>
+        <div id="extra-msg-picker-list" style="display:flex; flex-direction:column; gap:7px;"></div>
+        <button type="button" class="btn-sec" onclick="closeExtraMsgModal()">FECHAR</button>
       </div>
     </div>
   </div>
@@ -385,7 +413,7 @@
       </div>
     </div>
 
-    <!-- ABA 3: SACOLA PREMIUM (TOPO FIXO) -->
+    <!-- ABA 3: SACOLA PREMIUM (SEM QR CODE AQUI — VAI PARA POP-UP PÓS CROSS-SELL) -->
     <div class="checkout-view" id="checkout-view">
       <div class="sacola-sticky-head">
         <div class="sacola-topbar">
@@ -458,7 +486,6 @@
         </div>
       </div>
 
-      <!-- CUPOM PADRONIZADO + ÍCONE LIXEIRA PARA LIMPAR -->
       <div class="cart-block">
         <div class="cart-block-head">
           <span class="cart-block-title">🎟️ Cupom</span>
@@ -497,14 +524,13 @@
           </div>
         </div>
         <div class="field" id="troco-field" style="display:none;"><label for="cust-troco">TROCO PARA</label><input type="text" id="cust-troco" placeholder="Ex: R$ 50,00" oninput="saveState()"></div>
-        <div id="payment-details-slot"></div>
         <div class="field"><label for="cust-obs">OBSERVAÇÕES</label><textarea id="cust-obs" class="input" placeholder="Sem cebola, molho à parte..." oninput="saveState()"></textarea></div>
       </div>
 
       <div class="cart-block">
         <div class="cart-block-head"><span class="cart-block-title">🧾 Resumo de valores</span></div>
         <div class="totals" id="totals-box"></div>
-        <button type="button" class="btn-whatsapp" id="btn-finish-order" onclick="triggerFinishFlow()">CONFIRMAR PEDIDO</button>
+        <button type="button" class="btn-whatsapp" id="btn-finish-order" onclick="triggerFinishFlow()">AVANÇAR PARA PAGAMENTO</button>
         <button type="button" class="btn-link-subtle" style="color:#f87171; width:100%;" onclick="excluirPedidoRascunho()">Excluir pedido</button>
       </div>
     </div>
@@ -639,7 +665,7 @@
           <div id="adm-live-list"></div>
         </div>
 
-        <!-- CONTROLE TOTAL DA POP-UP INICIAL + MENSAGENS -->
+        <!-- CONTROLE TOTAL: POP-UP INICIAL + MENSAGENS PADRÃO + MENSAGENS EXTRAS -->
         <div id="adm-panel-msgs" class="adm-subpanel">
           <div class="app-card" style="border-color:var(--gold);">
             <h3 style="font-size:14px; text-transform:uppercase; color:var(--gold);">🏆 POP-UP INICIAL (BOAS-VINDAS PADDOCK)</h3>
@@ -653,13 +679,24 @@
           </div>
 
           <div class="app-card">
-            <h3 style="font-size:14px; text-transform:uppercase; color:var(--gold);">✏️ MENSAGENS DOS BOTÕES</h3>
+            <h3 style="font-size:14px; text-transform:uppercase; color:var(--gold);">✏️ MENSAGENS PADRÃO</h3>
             <p style="font-size:11.5px; color:var(--muted);">Variáveis: <strong>{NOME}</strong>, <strong>{PEDIDO}</strong>, <strong>{TOTAL}</strong>, <strong>{PIX}</strong></p>
             <div class="field"><label for="msg-tpl-chapa">NA CHAPA</label><textarea id="msg-tpl-chapa" class="input"></textarea></div>
             <div class="field"><label for="msg-tpl-pix">PIX PENDENTE</label><textarea id="msg-tpl-pix" class="input"></textarea></div>
             <div class="field"><label for="msg-tpl-rota">ROTA ENTREGA</label><textarea id="msg-tpl-rota" class="input"></textarea></div>
             <div class="field"><label for="msg-tpl-pronto">PRONTO RETIRADA</label><textarea id="msg-tpl-pronto" class="input"></textarea></div>
             <div class="field"><label for="msg-tpl-entregue">ENTREGUE / AVALIAÇÃO</label><textarea id="msg-tpl-entregue" class="input"></textarea></div>
+          </div>
+
+          <!-- ANEXO 4: ADICIONAR E REMOVER MENSAGENS EXTRAS -->
+          <div class="app-card" style="border-color:var(--orange);">
+            <h3 style="font-size:14px; text-transform:uppercase; color:var(--gold);">➕ MENSAGENS EXTRAS</h3>
+            <div id="adm-extra-msgs-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div style="border-top:1px solid var(--border); padding-top:9px; display:flex; flex-direction:column; gap:7px;">
+              <div class="field"><label for="new-extra-title">NOME DO BOTÃO EXTRA</label><input type="text" id="new-extra-title" class="input upper-input" placeholder="EX: ATRASO CHUVA, AGRADECIMENTO VIP"></div>
+              <div class="field"><label for="new-extra-text">TEXTO DA MENSAGEM</label><textarea id="new-extra-text" class="input" placeholder="Olá {NOME}, seu pedido {PEDIDO}..."></textarea></div>
+              <button type="button" class="btn-orange" onclick="addExtraMsgAdm()">➕ ADICIONAR MENSAGEM EXTRA</button>
+            </div>
             <button type="button" class="btn-green" onclick="salvarMensagensAdm()">💾 SALVAR TUDO NA PLANILHA</button>
           </div>
         </div>
@@ -726,7 +763,8 @@
     welcomeOn: true, welcomeSec: 10,
     welcomeTitle: "GANHE ATÉ 12% OFF FIXO!",
     welcomeBody: "Faça seu cadastro rápido (leva 20 segundos) para acumular pontos, liberar ofertas exclusivas do Paddock Gardo e repetir pedidos em 1 clique.",
-    admMsgs: Object.assign({}, DEFAULT_ADM_MSGS)
+    admMsgs: Object.assign({}, DEFAULT_ADM_MSGS),
+    admExtraMsgs: []
   };
 
   let SITE_CFG = Object.assign({}, DEFAULT_SITE_CFG);
@@ -743,6 +781,7 @@
   let csTimer = null, csRemainingMs = 10000, csPaused = false, csShownForOrder = false;
   let wpTimer = null, wpRemainingMs = 10000, wpPaused = false;
   let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), firstAdmLoad = true, loggedClientData = null;
+  let extraMsgTargetPedidoId = "";
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -771,7 +810,7 @@
   function getSavedClientAuth() { try { const s = JSON.parse(localStorage.getItem(PADDOCK_CLI_KEY) || "null"); return (s && s.cpf && s.senha) ? s : null; } catch (e) { return null; } }
   function isClientLoggedIn() { return !!getSavedClientAuth(); }
 
-  /* POP-UP INTELIGENTE DE BOAS-VINDAS (100% CONTROLÁVEL NO ADM) */
+  /* POP-UP BOAS-VINDAS PADDOCK (10S) */
   function openWelcomePaddockPopup(forceTest) {
     if (!forceTest) {
       if (SITE_CFG.welcomeOn === false || isClientLoggedIn()) return;
@@ -797,13 +836,8 @@
   function pauseWelcomeTimer() { wpPaused = true; document.getElementById("wp-sec-lbl").textContent = "PAUSADO"; }
   function closeWelcomePaddockPopup() { clearInterval(wpTimer); document.getElementById("paddock-welcome-popup-bg").classList.remove("open"); }
   function goWelcomeToPaddock(mode) {
-    closeWelcomePaddockPopup();
-    openAppView("cardapio");
-    openBottomTab("paddock");
-    setTimeout(() => {
-      const target = document.getElementById(mode === "login" ? "pd-login-cpf" : "pd-cli-cpf");
-      if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.focus(); }
-    }, 180);
+    closeWelcomePaddockPopup(); openAppView("cardapio"); openBottomTab("paddock");
+    setTimeout(() => { const target = document.getElementById(mode === "login" ? "pd-login-cpf" : "pd-cli-cpf"); if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.focus(); } }, 180);
   }
   function testarWelcomePopupAdm() {
     SITE_CFG.welcomeSec = Math.max(3, Number(document.getElementById("adm-wp-sec")?.value || 10));
@@ -860,6 +894,7 @@
     let hPorDia = {}; try { if (c.horariosPorDia) hPorDia = JSON.parse(c.horariosPorDia); } catch (e) {}
     try { if (c.freteConfig) FRETE_CFG = Object.assign(FRETE_CFG, JSON.parse(c.freteConfig)); } catch (e) {}
     try { if (c.siteCustomConfig) { const sc = typeof c.siteCustomConfig === "string" ? JSON.parse(c.siteCustomConfig) : c.siteCustomConfig; if (sc && typeof sc === "object") SITE_CFG = Object.assign({}, DEFAULT_SITE_CFG, sc); } } catch (e) {}
+    if (!Array.isArray(SITE_CFG.admExtraMsgs)) SITE_CFG.admExtraMsgs = [];
     HORARIO = { modoManual: String(c.modoManual || "AUTO").trim().toUpperCase(), diasAbertos: String(c.diasAbertos || "0,3,4,5,6").split(",").map(s => s.trim()).filter(Boolean).map(Number), abertura: cleanHHMM(c.abertura, "18:30"), fechamento: cleanHHMM(c.fechamento, "23:00"), horariosPorDia: hPorDia, textoHorario: c.textoHorario || "QUA A DOM 18H30 ÀS 23H00" };
     PAGAMENTO = { pixChave: c.pixChave || "+5562982851065", pixNome: "ALAN CLEI PAIVA LIZARDO", pixCidade: "GOIANIA", pagbankLink: c.pagbankLink || "" };
     if (c.logoUrl) { const m = parseImgMeta(c.logoUrl), el = document.getElementById("brand-logo"); el.src = cdnImg(m.cleanUrl, 200); el.classList.add("show"); }
@@ -874,7 +909,6 @@
     if (activeBottomTab === "sacola") renderCart();
   }
 
-  /* REGRA RIGOROSA DO CUPOM: SÓ CARREGA SE SELECIONADO E DENTRO DOS REQUISITOS */
   function syncCouponInputUI() {
     const inp = document.getElementById("coupon-input"), msg = document.getElementById("coupon-msg");
     if (!inp) return;
@@ -882,19 +916,11 @@
       inp.value = activeCoupon;
       if (msg) { msg.style.color = "#4ade80"; msg.textContent = `✓ Cupom ${activeCoupon} aplicado (${CUPONS[activeCoupon].desc})!`; }
     } else {
-      activeCoupon = null;
-      inp.value = "";
+      activeCoupon = null; inp.value = "";
       if (msg) msg.textContent = "";
     }
   }
-  function limparCupom() {
-    activeCoupon = null;
-    const inp = document.getElementById("coupon-input"), msg = document.getElementById("coupon-msg");
-    if (inp) inp.value = "";
-    if (msg) msg.textContent = "";
-    saveState(); renderCart();
-    toast("CUPOM REMOVIDO!");
-  }
+  function limparCupom() { activeCoupon = null; const inp = document.getElementById("coupon-input"), msg = document.getElementById("coupon-msg"); if (inp) inp.value = ""; if (msg) msg.textContent = ""; saveState(); renderCart(); toast("CUPOM REMOVIDO!"); }
 
   function renderFreteUI() {
     const f = FRETE_CFG, pEl = document.getElementById("freight-pills"), sEl = document.getElementById("freight-select"), prev = sEl ? sEl.value : "";
@@ -1009,14 +1035,8 @@
   function aplicarCupomVitrine(code) {
     const c = CUPONS[code], sub = getSubtotal();
     if (!c || !isCouponValidNow(c)) { toast("CUPOM INDISPONÍVEL", true); return; }
-    if (sub < Number(c.minimo || 0)) {
-      activeCoupon = null; syncCouponInputUI(); saveState();
-      toast(`PEDIDO MÍNIMO DE ${fmt(c.minimo)} PARA USAR ${code}`, true);
-      return;
-    }
-    activeCoupon = code; syncCouponInputUI(); saveState();
-    toast(`CUPOM ${code} APLICADO!`);
-    openBottomTab("sacola");
+    if (sub < Number(c.minimo || 0)) { activeCoupon = null; syncCouponInputUI(); saveState(); toast(`PEDIDO MÍNIMO DE ${fmt(c.minimo)} PARA USAR ${code}`, true); return; }
+    activeCoupon = code; syncCouponInputUI(); saveState(); toast(`CUPOM ${code} APLICADO!`); openBottomTab("sacola");
   }
 
   function buscarEnderecoDinamico(ctx) {
@@ -1075,16 +1095,9 @@
     const inp = document.getElementById("coupon-input"), code = inp.value.trim().toUpperCase(), msg = document.getElementById("coupon-msg"), sub = getSubtotal();
     if (!code) { activeCoupon = null; msg.textContent = ""; saveState(); renderCart(); return; }
     const c = CUPONS[code];
-    if (!c || !isCouponValidNow(c)) {
-      activeCoupon = null; inp.value = "";
-      msg.style.color = "#f87171"; msg.textContent = "Cupom inválido ou expirado.";
-    } else if (sub < Number(c.minimo || 0)) {
-      activeCoupon = null; inp.value = "";
-      msg.style.color = "#f87171"; msg.textContent = `Pedido mínimo de ${fmt(c.minimo)} para este cupom.`;
-    } else {
-      activeCoupon = code; inp.value = code;
-      msg.style.color = "#4ade80"; msg.textContent = `✓ Cupom ${code} aplicado (${c.desc})!`;
-    }
+    if (!c || !isCouponValidNow(c)) { activeCoupon = null; inp.value = ""; msg.style.color = "#f87171"; msg.textContent = "Cupom inválido ou expirado."; }
+    else if (sub < Number(c.minimo || 0)) { activeCoupon = null; inp.value = ""; msg.style.color = "#f87171"; msg.textContent = `Pedido mínimo de ${fmt(c.minimo)} para este cupom.`; }
+    else { activeCoupon = code; inp.value = code; msg.style.color = "#4ade80"; msg.textContent = `✓ Cupom ${code} aplicado (${c.desc})!`; }
     saveState(); renderCart();
   }
 
@@ -1131,17 +1144,7 @@
     document.getElementById("loyalty-meta-txt").textContent = cl.pct > 0 ? `🎉 Desconto mensal de ${cl.pct}% ativo!` : "Acumule 50 pts no mês para liberar 3% OFF fixo.";
   }
 
-  function renderCart() {
-    const list = document.getElementById("cart-items-list"), entries = Object.entries(cart), btnFin = document.getElementById("btn-finish-order");
-    if (activeCoupon && !isCouponEligible(activeCoupon)) { activeCoupon = null; syncCouponInputUI(); }
-    if (!entries.length) {
-      list.innerHTML = `<div style="text-align:center; padding:18px 8px; color:var(--muted);">🛒 Sacola vazia.<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">VER CARDÁPIO</button></div>`;
-      document.getElementById("totals-box").innerHTML = "";
-      if (btnFin) btnFin.textContent = "CONFIRMAR PEDIDO";
-      return;
-    }
-    list.innerHTML = entries.map(([id, q]) => { const it = MENU.find(x => x.id === id); if (!it) return ""; return `<div class="cart-item"><div><div class="cart-item-name">${q}x ${esc(it.name)}</div><div class="cart-item-price">${fmt(it.price * q)}</div></div><div class="qty-ctrl"><button type="button" class="qty-btn" onclick="remItem('${escJs(id)}')">−</button><span class="qty-val">${q}</span><button type="button" class="qty-btn" onclick="addItem('${escJs(id)}')">+</button></div></div>`; }).join("");
-
+  function calcCartFinancials() {
     const sub = getSubtotal(), discCupom = getDiscount(sub), discCluster = getClusterDiscount(sub), discTotal = Math.min(sub, discCupom + discCluster);
     const cl = getClusterByMonthPts(activeCliente?.pontosMes ?? activeCliente?.pontos ?? 0);
     const selFull = document.getElementById("freight-select").value || "0|", freeInfo = checkFreeFreight(sub, selFull);
@@ -1152,27 +1155,37 @@
       else if (freeInfo.eligible) { freightVal = 0; freightText = "Grátis"; }
       else { freightVal = parseFloat(raw) || 0; freightText = freightVal === 0 ? "Grátis" : fmt(freightVal); }
     } else freightText = "Grátis";
-
-    const freeBanner = (freeInfo.active && !freeInfo.blockedScope) ? (freeInfo.eligible ? `<div style="background:#07190e; border:1px solid var(--green); color:#4ade80; border-radius:8px; padding:6px; font-size:11.5px; text-align:center;">🎉 VOCÊ LIBEROU FRETE GRÁTIS!</div>` : `<div style="background:#191206; border:1px dashed var(--gold); color:#fde68a; border-radius:8px; padding:6px; font-size:11.5px; text-align:center;">🚚 Faltam <strong>${fmt(freeInfo.missing)}</strong> para FRETE GRÁTIS!</div>`) : "";
     const finalVal = Math.max(0, sub - discTotal) + freightVal, totalText = isConsult ? `${fmt(Math.max(0, sub - discTotal))} + Frete` : fmt(finalVal);
-    document.getElementById("totals-box").innerHTML = `${freeBanner}<div class="totals-row"><span>Subtotal</span><span>${fmt(sub)}</span></div>${discCluster > 0 ? `<div class="totals-row discount"><span>Cluster ${cl.nome} (${cl.pct}% OFF)</span><span>− ${fmt(discCluster)}</span></div>` : ""}${discCupom > 0 ? `<div class="totals-row discount"><span>Cupom (${esc(activeCoupon)})</span><span>− ${fmt(discCupom)}</span></div>` : ""}<div class="totals-row"><span>${orderMode === "retirada" ? "Retirada" : "Entrega"}</span><span style="${freightText === 'Grátis' ? 'color:#4ade80; font-weight:900;' : ''}">${esc(freightText)}</span></div><div class="totals-row grand"><span>Total</span><span>${totalText}</span></div>`;
-    if (btnFin) btnFin.textContent = `CONFIRMAR PEDIDO • ${totalText}`;
-
-    const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Dinheiro";
-    const val1 = Math.max(0, Math.min(finalVal, parseDec(document.getElementById("pay-val-1")?.value || 0))), val2 = Math.max(0, Number((finalVal - val1).toFixed(2)));
-    const restEl = document.getElementById("pay-split-rest"); if (restEl) restEl.textContent = `Restante (${pay2}): ${fmt(val2)}`;
-    document.getElementById("troco-field").style.display = (pay === "Dinheiro" || (isSplit && pay2 === "Dinheiro")) ? "flex" : "none";
-
-    const paySlot = document.getElementById("payment-details-slot"), pixVal = pay === "Pix" ? (isSplit ? val1 : finalVal) : (isSplit && pay2 === "Pix" ? val2 : 0);
-    if ((pay === "Pix" || (isSplit && pay2 === "Pix")) && PAGAMENTO.pixChave) {
-      currentPixCode = generatePixPayload(PAGAMENTO.pixChave, PAGAMENTO.pixNome, PAGAMENTO.pixCidade, isConsult ? 0 : pixVal);
-      paySlot.innerHTML = `<div class="pay-box"><strong style="color:#4ade80; font-size:12px;">PIX AUTOMÁTICO — ${isConsult ? "A CONFIRMAR" : fmt(pixVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR CÓDIGO PIX</button></div>`;
-    } else if (pay.includes("Cartão") || (isSplit && pay2.includes("Cartão"))) {
-      paySlot.innerHTML = PAGAMENTO.pagbankLink ? `<div class="pay-box pagbank"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO PAGBANK</strong><a class="btn-blue" href="${escAttr(PAGAMENTO.pagbankLink)}" target="_blank" rel="noopener">💳 ABRIR LINK PAGBANK</a></div>` : "";
-    } else paySlot.innerHTML = "";
+    return { sub, discCupom, discCluster, discTotal, cl, freeInfo, freightVal, freightText, isConsult, finalVal, totalText };
   }
 
-  /* CROSS-SELL 10S */
+  function buildTotalsHtml(fin) {
+    const freeBanner = (fin.freeInfo.active && !fin.freeInfo.blockedScope) ? (fin.freeInfo.eligible ? `<div style="background:#07190e; border:1px solid var(--green); color:#4ade80; border-radius:8px; padding:6px; font-size:11.5px; text-align:center;">🎉 VOCÊ LIBEROU FRETE GRÁTIS!</div>` : `<div style="background:#191206; border:1px dashed var(--gold); color:#fde68a; border-radius:8px; padding:6px; font-size:11.5px; text-align:center;">🚚 Faltam <strong>${fmt(fin.freeInfo.missing)}</strong> para FRETE GRÁTIS!</div>`) : "";
+    return `${freeBanner}<div class="totals-row"><span>Subtotal</span><span>${fmt(fin.sub)}</span></div>${fin.discCluster > 0 ? `<div class="totals-row discount"><span>Cluster ${fin.cl.nome} (${fin.cl.pct}% OFF)</span><span>− ${fmt(fin.discCluster)}</span></div>` : ""}${fin.discCupom > 0 ? `<div class="totals-row discount"><span>Cupom (${esc(activeCoupon)})</span><span>− ${fmt(fin.discCupom)}</span></div>` : ""}<div class="totals-row"><span>${orderMode === "retirada" ? "Retirada" : "Entrega"}</span><span style="${fin.freightText === 'Grátis' ? 'color:#4ade80; font-weight:900;' : ''}">${esc(fin.freightText)}</span></div><div class="totals-row grand"><span>Total</span><span>${fin.totalText}</span></div>`;
+  }
+
+  function renderCart() {
+    const list = document.getElementById("cart-items-list"), entries = Object.entries(cart), btnFin = document.getElementById("btn-finish-order");
+    if (activeCoupon && !isCouponEligible(activeCoupon)) { activeCoupon = null; syncCouponInputUI(); }
+    if (!entries.length) {
+      list.innerHTML = `<div style="text-align:center; padding:18px 8px; color:var(--muted);">🛒 Sacola vazia.<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">VER CARDÁPIO</button></div>`;
+      document.getElementById("totals-box").innerHTML = "";
+      if (btnFin) btnFin.textContent = "AVANÇAR PARA PAGAMENTO";
+      return;
+    }
+    list.innerHTML = entries.map(([id, q]) => { const it = MENU.find(x => x.id === id); if (!it) return ""; return `<div class="cart-item"><div><div class="cart-item-name">${q}x ${esc(it.name)}</div><div class="cart-item-price">${fmt(it.price * q)}</div></div><div class="qty-ctrl"><button type="button" class="qty-btn" onclick="remItem('${escJs(id)}')">−</button><span class="qty-val">${q}</span><button type="button" class="qty-btn" onclick="addItem('${escJs(id)}')">+</button></div></div>`; }).join("");
+
+    const fin = calcCartFinancials();
+    document.getElementById("totals-box").innerHTML = buildTotalsHtml(fin);
+    if (btnFin) btnFin.textContent = `AVANÇAR PARA PAGAMENTO • ${fin.totalText}`;
+
+    const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Dinheiro";
+    const val1 = Math.max(0, Math.min(fin.finalVal, parseDec(document.getElementById("pay-val-1")?.value || 0))), val2 = Math.max(0, Number((fin.finalVal - val1).toFixed(2)));
+    const restEl = document.getElementById("pay-split-rest"); if (restEl) restEl.textContent = `Restante (${pay2}): ${fmt(val2)}`;
+    document.getElementById("troco-field").style.display = (pay === "Dinheiro" || (isSplit && pay2 === "Dinheiro")) ? "flex" : "none";
+  }
+
+  /* FLUXO: SACOLA -> CROSS-SELL (10S) -> POP-UP PAGAMENTO (VALOR ATUALIZADO) -> ENVIO */
   function getCrossSellItems() {
     const out = [];
     const pick = (idOrKey, fb) => {
@@ -1192,7 +1205,7 @@
     if (orderMode === "delivery" && (!document.getElementById("cust-rua").value.trim() || !document.getElementById("cust-bairro").value.trim())) { toast("INFORME RUA E BAIRRO PARA ENTREGA", true); return; }
     const csItems = (SITE_CFG.crossSellOn !== false && !csShownForOrder) ? getCrossSellItems() : [];
     if (csItems.length) { openCrossSellPopup(csItems); return; }
-    finalizeAndDispatchOrder();
+    openPaymentPopup();
   }
   function openCrossSellPopup(items) {
     csShownForOrder = true; csPaused = false;
@@ -1211,7 +1224,30 @@
   }
   function pauseCrossSellTimer() { csPaused = true; document.getElementById("cs-sec-lbl").textContent = "PAUSADO"; }
   function addCrossSellItem(id, btn) { pauseCrossSellTimer(); addItem(id); if (btn) { btn.textContent = "✓ ADICIONADO"; btn.disabled = true; btn.className = "btn-green cs-add-btn"; } }
-  function proceedAfterCrossSell() { clearInterval(csTimer); document.getElementById("crosssell-popup-bg").classList.remove("open"); finalizeAndDispatchOrder(); }
+  function proceedAfterCrossSell() { clearInterval(csTimer); document.getElementById("crosssell-popup-bg").classList.remove("open"); openPaymentPopup(); }
+
+  /* POP-UP DE PAGAMENTO FINAL (PÓS CROSS-SELL COM VALOR ATUALIZADO) */
+  function openPaymentPopup() {
+    const fin = calcCartFinancials();
+    document.getElementById("pay-pop-totals").innerHTML = buildTotalsHtml(fin);
+    const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Dinheiro";
+    const val1 = Math.max(0, Math.min(fin.finalVal, parseDec(document.getElementById("pay-val-1")?.value || 0))), val2 = Math.max(0, Number((fin.finalVal - val1).toFixed(2)));
+    const pixVal = pay === "Pix" ? (isSplit ? val1 : fin.finalVal) : (isSplit && pay2 === "Pix" ? val2 : 0);
+    const slot = document.getElementById("pay-pop-slot");
+    if ((pay === "Pix" || (isSplit && pay2 === "Pix")) && PAGAMENTO.pixChave) {
+      currentPixCode = generatePixPayload(PAGAMENTO.pixChave, PAGAMENTO.pixNome, PAGAMENTO.pixCidade, fin.isConsult ? 0 : pixVal);
+      slot.innerHTML = `<div class="pay-box"><strong style="color:#4ade80; font-size:12px;">PIX AUTOMÁTICO — ${fin.isConsult ? "A CONFIRMAR" : fmt(pixVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR CÓDIGO PIX</button><p style="font-size:11.5px; color:var(--muted);">Após pagar, clique abaixo em <strong>FINALIZAR PEDIDO</strong> e envie o comprovante no WhatsApp.</p></div>`;
+    } else if (pay.includes("Cartão") || (isSplit && pay2.includes("Cartão"))) {
+      slot.innerHTML = PAGAMENTO.pagbankLink
+        ? `<div class="pay-box pagbank"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO (PAGBANK)</strong><a class="btn-blue" href="${escAttr(PAGAMENTO.pagbankLink)}" target="_blank" rel="noopener">💳 ABRIR LINK PAGBANK</a></div>`
+        : `<div class="pay-box pagbank"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO</strong><p style="font-size:12px; color:var(--muted);">Enviaremos o link de pagamento no seu WhatsApp para liberar na chapa.</p></div>`;
+    } else {
+      const troco = document.getElementById("cust-troco").value.trim();
+      slot.innerHTML = `<div class="pay-box" style="border-color:var(--gold);"><strong style="color:var(--gold); font-size:12px;">PAGAMENTO EM DINHEIRO</strong><p style="font-size:12px; color:var(--muted);">Total: <strong>${fin.totalText}</strong>${troco ? `<br>Troco para: ${esc(troco)}` : ""}</p></div>`;
+    }
+    document.getElementById("payment-popup-bg").classList.add("open");
+  }
+  function closePaymentPopup() { document.getElementById("payment-popup-bg").classList.remove("open"); csShownForOrder = false; }
 
   function montarComandaOficial(d) {
     const isRet = String(d.servico || "").toUpperCase().includes("RETIRAR");
@@ -1222,6 +1258,7 @@
 
   function finalizeAndDispatchOrder() {
     if (isSubmittingOrder) return;
+    document.getElementById("payment-popup-bg").classList.remove("open");
     isSubmittingOrder = true; csShownForOrder = false;
     const phone = document.getElementById("cust-phone").value.trim(), name = document.getElementById("cust-name").value.trim().toUpperCase(), cpf = document.getElementById("cust-cpf").value.trim();
     const now = new Date(), dataStr = now.toLocaleDateString("pt-BR"), horaStr = now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
@@ -1257,6 +1294,7 @@
       .then(() => { broadcastEcossistema("cardapio"); carregarMeusPedidos(); }).catch(() => {}).finally(() => { isSubmittingOrder = false; });
 
     const logged = isClientLoggedIn();
+    document.getElementById("done-pop-badge").textContent = (pay === "Dinheiro" && !isSplit) ? "⏳ PEDIDO RECEBIDO • AGUARDANDO CONFIRMAÇÃO" : "⏳ PEDIDO RECEBIDO • AGUARDANDO PAGAMENTO";
     document.getElementById("done-pop-id").textContent = `PEDIDO ${pedidoId}`;
     document.getElementById("done-pop-cad-slot").style.display = logged ? "none" : "flex";
     document.getElementById("done-pop-track-btn").style.display = logged ? "inline-flex" : "none";
@@ -1371,7 +1409,7 @@
   }
   function pedirNovamente(pedidoId) { const p = myOrdersCache.find(x => x.id === pedidoId); if (!p || !Array.isArray(p.itens)) return; p.itens.forEach(it => { const m = MENU.find(x => x.id === it.id && x.ativo && !x.pausado); if (m) cart[m.id] = (cart[m.id] || 0) + Number(it.qty || 1); }); saveState(); renderMenu(); openBottomTab("sacola"); }
 
-  /* CENTRAL GERENCIAL ADM (MSGS + CONTROLE TOTAL POP-UP INICIAL) */
+  /* CENTRAL GERENCIAL ADM (MSGS + POP-UP + MENSAGENS EXTRAS) */
   function openAdmAuth() {
     if (!ADMIN_PIN) { try { ADMIN_PIN = localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) {} }
     if (ADMIN_PIN) { openAppView("adm"); return; }
@@ -1392,6 +1430,29 @@
   function stopAdmLive() { if (admLiveTimer) { clearInterval(admLiveTimer); admLiveTimer = null; } }
   async function atualizarTudoAdmOnline() { await Promise.all([syncSheetRealtime(true), refreshAdmLive(true)]); }
 
+  function renderExtraMsgsAdm() {
+    const box = document.getElementById("adm-extra-msgs-list"), arr = Array.isArray(SITE_CFG.admExtraMsgs) ? SITE_CFG.admExtraMsgs : [];
+    if (!box) return;
+    if (!arr.length) { box.innerHTML = `<div style="font-size:12px; color:var(--muted); text-align:center;">Nenhuma mensagem extra cadastrada.</div>`; return; }
+    box.innerHTML = arr.map((m, idx) => `<div class="extra-msg-row"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:12px; color:var(--gold);">${esc(m.titulo)}</strong><button type="button" class="btn-trash-ico" style="width:32px; min-width:32px; height:32px; min-height:32px; font-size:14px;" onclick="removeExtraMsgAdm(${idx})">🗑️</button></div><div style="font-size:11.5px; color:var(--muted); white-space:pre-line;">${esc(m.texto)}</div></div>`).join("");
+  }
+  function addExtraMsgAdm() {
+    const tEl = document.getElementById("new-extra-title"), txEl = document.getElementById("new-extra-text");
+    const titulo = (tEl?.value || "").trim().toUpperCase(), texto = (txEl?.value || "").trim();
+    if (!titulo || !texto) { toast("INFORME O NOME E O TEXTO DA MENSAGEM", true); return; }
+    if (!Array.isArray(SITE_CFG.admExtraMsgs)) SITE_CFG.admExtraMsgs = [];
+    SITE_CFG.admExtraMsgs.push({ titulo, texto });
+    tEl.value = ""; txEl.value = "";
+    renderExtraMsgsAdm();
+    toast("MENSAGEM ADICIONADA! CLIQUE EM SALVAR TUDO.");
+  }
+  function removeExtraMsgAdm(idx) {
+    if (!Array.isArray(SITE_CFG.admExtraMsgs)) return;
+    SITE_CFG.admExtraMsgs.splice(idx, 1);
+    renderExtraMsgsAdm();
+    toast("REMOVIDA! CLIQUE EM SALVAR TUDO.");
+  }
+
   function loadAdmMsgInputs() {
     const m = Object.assign({}, DEFAULT_ADM_MSGS, SITE_CFG.admMsgs || {});
     document.getElementById("adm-wp-on").checked = SITE_CFG.welcomeOn !== false;
@@ -1403,6 +1464,7 @@
     document.getElementById("msg-tpl-rota").value = m.ROTA;
     document.getElementById("msg-tpl-pronto").value = m.PRONTO;
     document.getElementById("msg-tpl-entregue").value = m.ENTREGUE;
+    renderExtraMsgsAdm();
   }
   async function salvarMensagensAdm() {
     SITE_CFG.welcomeOn = !!document.getElementById("adm-wp-on").checked;
@@ -1460,9 +1522,10 @@
           ${!isRet ? `<button type="button" class="btn-orange btn-tile" onclick="abrirRotaEntrega('${escJs(p.id)}')"><span class="t-ico">📍</span><span class="t-lbl">ABRIR ROTA</span></button>` : `<button type="button" class="btn-blue btn-tile" onclick="enviarMsgPreDefinida('${escJs(p.id)}','PRONTO')"><span class="t-ico">🛍️</span><span class="t-lbl">MSG: PRONTO</span></button>`}
           <button type="button" class="btn-sec btn-tile" onclick="enviarMsgPreDefinida('${escJs(p.id)}','CHAPA')"><span class="t-ico">💬</span><span class="t-lbl">MSG: CHAPA</span></button>
         </div>
-        <div class="two-col">
+        <div class="three-col">
           <button type="button" class="btn-sec btn-tile" onclick="enviarMsgPreDefinida('${escJs(p.id)}','PIX')"><span class="t-ico">💳</span><span class="t-lbl">MSG: PIX</span></button>
           <button type="button" class="btn-sec btn-tile" onclick="enviarMsgPreDefinida('${escJs(p.id)}','${isRet ? "ENTREGUE" : "ROTA"}')"><span class="t-ico">${isRet ? "⭐" : "🛵"}</span><span class="t-lbl">${isRet ? "MSG: ENTREGUE" : "MSG: ROTA"}</span></button>
+          <button type="button" class="btn-gold btn-tile" onclick="openExtraMsgModal('${escJs(p.id)}')"><span class="t-ico">📨</span><span class="t-lbl">MSG EXTRA</span></button>
         </div>
         <div class="two-col">
           <button type="button" class="btn-del-fast btn-tile" onclick="cancelarPedidoAdm('${escJs(p.id)}')"><span class="t-ico">🚫</span><span class="t-lbl">CANCELAR</span></button>
@@ -1470,6 +1533,29 @@
         </div>
       </div>`;
     }).join("");
+  }
+
+  function openExtraMsgModal(pedidoId) {
+    extraMsgTargetPedidoId = pedidoId;
+    const p = admOrdersCache.find(x => x.id === pedidoId);
+    const arr = Array.isArray(SITE_CFG.admExtraMsgs) ? SITE_CFG.admExtraMsgs : [];
+    document.getElementById("extra-msg-target-lbl").textContent = p ? `Enviar para ${p.cliente} (${p.id}):` : "Selecione a mensagem:";
+    const listEl = document.getElementById("extra-msg-picker-list");
+    if (!arr.length) {
+      listEl.innerHTML = `<div style="font-size:12px; color:var(--muted); text-align:center; padding:10px;">Nenhuma mensagem extra cadastrada.<br>Adicione na aba <strong>💬 MSGS & POP-UP</strong>.</div>`;
+    } else {
+      listEl.innerHTML = arr.map((m, i) => `<button type="button" class="btn-orange" onclick="sendExtraMsgToOrder(${i})">📨 ${esc(m.titulo)}</button>`).join("");
+    }
+    document.getElementById("extra-msg-modal").classList.add("open");
+  }
+  function closeExtraMsgModal() { document.getElementById("extra-msg-modal").classList.remove("open"); }
+  function sendExtraMsgToOrder(idx) {
+    const p = admOrdersCache.find(x => x.id === extraMsgTargetPedidoId), m = (SITE_CFG.admExtraMsgs || [])[idx];
+    if (!p || !m) return;
+    const tel = cleanWhatsDigits(p.whatsapp, true); if (tel.length < 10) { toast("TELEFONE INVÁLIDO", true); return; }
+    const txt = String(m.texto || "").replace(/\{NOME\}/g, p.cliente || "").replace(/\{PEDIDO\}/g, p.id || "").replace(/\{TOTAL\}/g, fmt(p.total)).replace(/\{PIX\}/g, PAGAMENTO.pixChave || "");
+    closeExtraMsgModal();
+    window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
   }
 
   async function mudarEtapaPedidoAdm(pedidoId, etapa) { const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateOrderEtapa", pin: ADMIN_PIN, pedidoId, etapa }) })).json(); if (r?.ok) { toast(`ETAPA: ${etapa}`); broadcastEcossistema("adm"); refreshAdmLive(false); } }
