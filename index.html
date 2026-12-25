@@ -80,7 +80,7 @@
     .scroll-body { flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 10px calc(16px + env(safe-area-inset-bottom, 0px)); background: #000; }
     .scroll-inner { max-width: 1180px; margin: 0 auto; width: 100%; }
 
-    /* CABEÇALHO, ABAS E BOTÕES DOS PEDIDOS ADM (ESTILO GLASS CLEAN DO RODAPÉ) */
+    /* CABEÇALHO, 5 ABAS & BOTÕES GLASS DO ADM */
     #app-adm .frozen-header { padding: 4px 6px; border-bottom: 1px solid rgba(255, 79, 0, 0.35); background: rgba(10,10,13,0.98); }
     .adm-top-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; }
     .adm-hdr-btn { flex-direction: column; gap: 2px; min-height: 40px; height: 40px; padding: 3px 2px; border-radius: 9px; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; width: 100%; }
@@ -90,10 +90,10 @@
     .adm-hdr-btn.sync { background: rgba(34, 197, 94, 0.12); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.34); }
     .adm-hdr-btn.exit { background: rgba(239, 68, 68, 0.10); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.30); }
 
-    .sticky-adm-nav { position: sticky; top: 0; z-index: 45; background: rgba(10,10,13,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); margin: 0 -10px 8px; padding: 5px 8px 6px; border-bottom: 1.5px solid var(--border); box-shadow: 0 6px 16px rgba(0,0,0,0.85); }
-    .adm-tabs { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #070709; padding: 3px; border-radius: 11px; border: 1px solid #1e1e26; }
-    .adm-tab-btn { position: relative; background: transparent; color: #9ca3af; border: 1px solid transparent; flex-direction: column; gap: 2px; min-height: 40px; height: 40px; padding: 3px 2px; border-radius: 8px; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; width: 100%; }
-    .adm-tab-btn .t-ico { font-size: 15px; line-height: 1; }
+    .sticky-adm-nav { position: sticky; top: 0; z-index: 45; background: rgba(10,10,13,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); margin: 0 -10px 8px; padding: 5px 6px 6px; border-bottom: 1.5px solid var(--border); box-shadow: 0 6px 16px rgba(0,0,0,0.85); }
+    .adm-tabs { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; background: #070709; padding: 3px; border-radius: 11px; border: 1px solid #1e1e26; }
+    .adm-tab-btn { position: relative; background: transparent; color: #9ca3af; border: 1px solid transparent; flex-direction: column; gap: 2px; min-height: 40px; height: 40px; padding: 3px 1px; border-radius: 8px; font-size: 7.4px; text-transform: uppercase; letter-spacing: 0; white-space: nowrap; overflow: hidden; width: 100%; }
+    .adm-tab-btn .t-ico { font-size: 14.5px; line-height: 1; }
     .adm-tab-btn .t-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .adm-tab-btn.active { background: rgba(255, 79, 0, 0.16); color: #ffffff; border-color: rgba(255, 79, 0, 0.48); box-shadow: inset 0 -2px 0 var(--orange); }
     .adm-tab-btn.active .t-lbl { color: #ff8547; }
@@ -104,7 +104,8 @@
     .adm-order-card.st-cancelado { border-left-color: var(--red); opacity: 0.65; }
     .adm-act-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
     .adm-act-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-    .adm-act { flex-direction: column; gap: 2px; min-height: 36px; height: 36px; padding: 2px 2px; border-radius: 8px; font-size: 8px; text-transform: uppercase; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; width: 100%; }
+    .adm-act { flex-direction: column; gap: 2px; min-height: 36px; height: 36px; padding: 2px 3px; border-radius: 8px; font-size: 8px; text-transform: uppercase; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; width: 100%; }
+    .adm-act.row { flex-direction: row; gap: 5px; font-size: 10px; min-height: 36px; height: 36px; padding: 0 8px; }
     .adm-act .t-ico { font-size: 13.5px; line-height: 1; }
     .adm-act .t-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .adm-act.orange { background: rgba(255, 79, 0, 0.12); color: #ff8c52; border: 1px solid rgba(255, 79, 0, 0.34); }
@@ -114,6 +115,18 @@
     .adm-act.sec { background: rgba(255, 255, 255, 0.04); color: #d4d4de; border: 1px solid rgba(255, 255, 255, 0.12); }
     .adm-act.red { background: rgba(239, 68, 68, 0.09); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.28); }
     .adm-act.is-cur { box-shadow: inset 0 -2px 0 currentColor; filter: brightness(1.22); }
+
+    /* PEDIDO MANUAL & CUPONS COMPACTOS NO ADM */
+    .adm-crm-tag { font-size: 9.5px; color: #4ade80; font-weight: 900; display: none; }
+    .adm-crm-tag.show { display: inline; }
+    .adm-m-cart { background: #07070a; border: 1px dashed rgba(255,79,0,0.45); border-radius: 9px; padding: 7px 8px; display: none; flex-direction: column; gap: 5px; }
+    .adm-m-cart-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; color: #f4f4f5; padding-bottom: 4px; border-bottom: 1px solid #1e1e26; }
+    .adm-m-cart-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .adm-m-cart-del { background: rgba(239,68,68,0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); min-height: 24px; height: 24px; padding: 0 7px; font-size: 10px; border-radius: 6px; flex-shrink: 0; }
+    .adm-m-total { background: #07070a; border: 1px solid var(--border); border-left: 3px solid var(--green); border-radius: 9px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 900; }
+    .adm-cup-badge { font-size: 9.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
+    .adm-cup-badge.on { background: rgba(34,197,94,0.14); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+    .adm-cup-badge.off { background: rgba(239,68,68,0.12); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
 
     .pos-tl { top: 4px; left: 4px; } .pos-bc { bottom: 4px; left: 50%; transform: translateX(-50%); }
     .gardo-selo-ilustrativa { position: absolute; background: rgba(10,10,12,0.9); color: #fff; border: 1px solid rgba(255,79,0,0.72); font-size: 6.5px; font-weight: 900; text-transform: uppercase; padding: 2px 4px; border-radius: 4px; z-index: 6; pointer-events: none; line-height: 1; white-space: nowrap; }
@@ -215,7 +228,7 @@
 
     .app-tab-view { display: none; max-width: 680px; margin: 6px auto 12px; padding: 0 11px; width: 100%; }
     .app-tab-view.open { display: block; }
-    .app-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; }
+    .app-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 11px; display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; }
     .app-card.gold { border-color: var(--gold); background: linear-gradient(155deg, #1a1306 0%, #111 65%); }
     .app-card.login-top { border-color: var(--orange); background: linear-gradient(155deg, #1a0d07 0%, #111 65%); }
     .coupon-ticket { background: #08080b; border: 1.5px dashed var(--orange); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 6px; }
@@ -240,11 +253,11 @@
     .cart-item-name { font-size: 13.5px; text-transform: uppercase; }
     .cart-item-price { font-size: 12.5px; color: var(--muted); }
     .field { display: flex; flex-direction: column; gap: 3px; width: 100%; min-width: 0; }
-    .field label { font-size: 10px; color: #d4d4de; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
-    .field input, .field select, .field textarea, .input { width: 100%; background: #07070a; border: 1.5px solid var(--border); color: #fff; padding: 7px 10px; border-radius: 9px; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; min-height: 38px; height: 38px; }
+    .field label { font-size: 10px; color: #d4d4de; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .field input, .field select, .field textarea, .input { width: 100%; background: #07070a; border: 1.5px solid var(--border); color: #fff; padding: 6px 9px; border-radius: 9px; font-family: var(--font-body); font-size: 13px; font-weight: 600; min-height: 36px; height: 36px; }
     .upper-input { text-transform: uppercase !important; }
-    .input-compact { font-size: 11.5px !important; padding: 6px 7px !important; }
-    textarea.input { resize: none; height: 66px; text-transform: none !important; }
+    .input-compact { font-size: 11.5px !important; padding: 5px 7px !important; }
+    textarea.input { resize: none; height: 64px; text-transform: none !important; }
     .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; align-items: end; }
     .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
     .toggle-btn { background: var(--surface-2); border: 1.5px solid var(--border); color: var(--muted); padding: 8px; border-radius: 9px; font-size: 11.5px; text-transform: uppercase; width: 100%; }
@@ -271,8 +284,8 @@
     .loyalty-pts { font-family: var(--font-f1); font-size: 14px; color: #fff; }
     .loyalty-progress { width: 100%; height: 6px; background: #26262c; border-radius: 999px; overflow: hidden; }
     .loyalty-progress-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold)); }
-    .split-pay-box { background: #08080c; border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-    .split-rest-pill { background: #141418; border: 1px dashed var(--orange); border-radius: 8px; padding: 6px; font-size: 11.5px; color: #ff9d6e; text-align: center; }
+    .split-pay-box { background: #08080c; border: 1px solid var(--border); border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
+    .split-rest-pill { background: #141418; border: 1px dashed var(--orange); border-radius: 8px; padding: 6px; font-size: 11px; color: #ff9d6e; text-align: center; font-weight: 800; }
 
     .item-modal-bg, .adm-login-bg, .dyn-popup-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 980; display: none; pointer-events: none; align-items: center; justify-content: center; padding: 14px 12px; }
     .item-modal-bg.open, .adm-login-bg.open, .dyn-popup-bg.open { display: flex; pointer-events: auto; }
@@ -520,6 +533,33 @@
         <p style="font-size:12px; color:var(--muted); text-align:center;" id="extra-msg-target-lbl">Selecione a mensagem para enviar no WhatsApp:</p>
         <div id="extra-msg-picker-list" style="display:flex; flex-direction:column; gap:7px;"></div>
         <button type="button" class="btn-sec" onclick="closeExtraMsgModal()">FECHAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR CUPOM (ADM) -->
+  <div class="dyn-popup-bg" id="adm-edit-cupom-modal" onclick="if(event.target===this) admFecharModalCupom()">
+    <div class="dyn-popup-card" style="border-color:var(--orange);">
+      <button type="button" class="item-modal-x" aria-label="Fechar" onclick="admFecharModalCupom()">✕</button>
+      <div class="item-modal-body" style="padding-top:18px;">
+        <h3 style="font-family:var(--font-title); font-size:14px; text-align:center; color:var(--gold);">✏️ EDITAR CUPOM • <span id="adm-ed-cup-lbl"></span></h3>
+        <input type="hidden" id="adm-ed-cup-old">
+        <div class="two-col">
+          <div class="field"><label for="adm-ed-cup-code">CÓDIGO *</label><input type="text" id="adm-ed-cup-code" class="input upper-input"></div>
+          <div class="field"><label for="adm-ed-cup-tipo">TIPO</label><select id="adm-ed-cup-tipo"><option value="fixo">Fixo (R$)</option><option value="porcentagem">Porcentagem (%)</option></select></div>
+        </div>
+        <div class="two-col">
+          <div class="field"><label for="adm-ed-cup-val">VALOR *</label><input type="text" inputmode="decimal" id="adm-ed-cup-val" class="input"></div>
+          <div class="field"><label for="adm-ed-cup-min">MÍNIMO (R$)</label><input type="text" inputmode="decimal" id="adm-ed-cup-min" class="input"></div>
+        </div>
+        <div class="two-col">
+          <div class="field"><label for="adm-ed-cup-dias">VALIDADE</label><select id="adm-ed-cup-dias"><option value="1">1 dia</option><option value="2">2 dias</option><option value="3">3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option></select></div>
+          <div class="field"><label for="adm-ed-cup-unico">USO</label><select id="adm-ed-cup-unico"><option value="false">Recorrente</option><option value="true">Uso Único</option></select></div>
+        </div>
+        <div class="adm-act-grid-2" style="margin-top:4px;">
+          <button type="button" class="adm-act row sec" onclick="admFecharModalCupom()">CANCELAR</button>
+          <button type="button" id="adm-btn-save-cup" class="adm-act row green" onclick="admSalvarEdicaoCupom()">💾 SALVAR</button>
+        </div>
       </div>
     </div>
   </div>
@@ -958,7 +998,7 @@
     </div>
   </div>
 
-  <!-- CENTRAL GERENCIAL ADM -->
+  <!-- CENTRAL GERENCIAL ADM (5 ABAS COMPACTAS NO PADRÃO GLASS) -->
   <div id="app-adm">
     <div class="frozen-header">
       <div class="adm-top-grid">
@@ -972,11 +1012,14 @@
         <div class="sticky-adm-nav">
           <nav class="adm-tabs">
             <button type="button" class="adm-tab-btn active" id="adm-tab-live" onclick="switchAdmTab('live')"><span class="t-ico">⚡</span><span class="t-lbl">PEDIDOS</span></button>
-            <button type="button" class="adm-tab-btn" id="adm-tab-msgs" onclick="switchAdmTab('msgs')"><span class="t-ico">💬</span><span class="t-lbl">MSGS & POP-UP</span></button>
+            <button type="button" class="adm-tab-btn" id="adm-tab-manual" onclick="switchAdmTab('manual')"><span class="t-ico">📝</span><span class="t-lbl">PEDIDO ADM</span></button>
+            <button type="button" class="adm-tab-btn" id="adm-tab-cupons" onclick="switchAdmTab('cupons')"><span class="t-ico">🎟️</span><span class="t-lbl">CUPONS</span></button>
+            <button type="button" class="adm-tab-btn" id="adm-tab-msgs" onclick="switchAdmTab('msgs')"><span class="t-ico">💬</span><span class="t-lbl">MSGS</span></button>
             <button type="button" class="adm-tab-btn" id="adm-tab-modulos" onclick="switchAdmTab('modulos')"><span class="t-ico">🛠️</span><span class="t-lbl">PAINÉIS</span></button>
           </nav>
         </div>
 
+        <!-- ABA ADM 1: FILA DE PEDIDOS -->
         <div id="adm-panel-live" class="adm-subpanel active">
           <div class="app-card" style="gap:7px;">
             <div class="field"><label for="adm-search-q">BUSCAR NOME OU WHATSAPP</label><input type="text" id="adm-search-q" class="input input-compact upper-input" placeholder="NOME OU +55 62..." oninput="handleAdmSearchInput(this)" onpaste="setTimeout(()=>handleAdmSearchInput(document.getElementById('adm-search-q')),0)"></div>
@@ -990,12 +1033,88 @@
                 <option value="PENDENTE">⏳ Pendentes</option>
                 <option value="TODOS">📋 Todos</option>
               </select>
-              <button type="button" class="btn-orange" style="height:38px;" onclick="atualizarTudoAdmOnline()">🔄 ATUALIZAR</button>
+              <button type="button" class="adm-act row orange" onclick="atualizarTudoAdmOnline()">🔄 ATUALIZAR</button>
             </div>
           </div>
           <div id="adm-live-list"></div>
         </div>
 
+        <!-- ABA ADM 2: PEDIDO ADM (MANUAL WHATSAPP / BALCÃO + CRM) -->
+        <div id="adm-panel-manual" class="adm-subpanel">
+          <div class="app-card" style="margin-bottom:0;">
+            <h3 style="font-size:12.5px; text-transform:uppercase; color:var(--gold); text-align:center;">📝 LANÇAR PEDIDO MANUAL (WHATSAPP / BALCÃO)</h3>
+            <div class="two-col">
+              <div class="field">
+                <label for="adm-m-tel">WHATSAPP (CRM) <span id="adm-m-crm-tag" class="adm-crm-tag">✓ CRM</span></label>
+                <input type="tel" id="adm-m-tel" class="input input-compact" maxlength="22" placeholder="(62)993080815" oninput="admHandleManualPhone(false)" onblur="admHandleManualPhone(true)" onpaste="setTimeout(()=>admHandleManualPhone(true),0)">
+              </div>
+              <div class="field"><label for="adm-m-canal">CANAL</label><select id="adm-m-canal" class="input-compact"><option value="WHATSAPP">WhatsApp</option><option value="BALCÃO">Balcão / Retirada</option><option value="APP EXTERNO">App Externo</option></select></div>
+            </div>
+            <div class="field"><label for="adm-m-cli">NOME DO CLIENTE *</label><input type="text" id="adm-m-cli" class="input upper-input" placeholder="EX: JOÃO SILVA"></div>
+            <div class="two-col">
+              <div class="field"><label for="adm-m-bairro">BAIRRO / RETIRADA</label><input type="text" id="adm-m-bairro" class="input input-compact upper-input" value="URIAS MAGALHÃES"></div>
+              <div class="field"><label for="adm-m-end">ENDEREÇO / REF.</label><input type="text" id="adm-m-end" class="input input-compact upper-input" placeholder="RUA, Nº, COMP."></div>
+            </div>
+            <button type="button" class="adm-act row blue" onclick="admSalvarClienteCRM()">👤 SALVAR CLIENTE NO CRM</button>
+
+            <div class="field"><label for="adm-m-item">ITEM DO CARDÁPIO *</label><select id="adm-m-item" class="input-compact" onchange="admAtualizarTotalManual()"></select></div>
+            <div class="three-col">
+              <div class="field"><label for="adm-m-qty">QTD</label><input type="number" id="adm-m-qty" class="input input-compact" value="1" min="1" oninput="admAtualizarTotalManual()"></div>
+              <div class="field"><label for="adm-m-frete">FRETE (R$)</label><input type="text" inputmode="decimal" id="adm-m-frete" class="input input-compact" value="5,00" oninput="admAtualizarTotalManual()"></div>
+              <div class="field"><label for="adm-m-desc">DESC. (R$)</label><input type="text" inputmode="decimal" id="adm-m-desc" class="input input-compact" value="0" oninput="admAtualizarTotalManual()"></div>
+            </div>
+            <div id="adm-m-cart-box" class="adm-m-cart"></div>
+            <button type="button" class="adm-act row sec" onclick="admAddManualItem()">➕ ADICIONAR ITEM NA COMANDA</button>
+
+            <div class="field">
+              <label for="adm-m-pag">FORMA DE PAGAMENTO PRINCIPAL</label>
+              <select id="adm-m-pag" class="input-compact" onchange="admAtualizarTotalManual()">
+                <option value="Pix">Pix</option>
+                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                <option value="Cartão de Débito">Cartão de Débito</option>
+                <option value="Dinheiro">Dinheiro</option>
+              </select>
+            </div>
+            <div class="split-pay-box">
+              <label style="display:flex; align-items:center; gap:7px; font-size:11px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-m-split" style="width:16px; height:16px; accent-color:var(--orange);" onchange="admToggleManualSplit()"> 💳 DIVIDIR EM 2 FORMAS DE PAGAMENTO</label>
+              <div id="adm-m-split-fields" style="display:none; flex-direction:column; gap:6px;">
+                <div class="two-col">
+                  <div class="field"><label for="adm-m-val1">VALOR 1ª FORMA</label><input type="text" inputmode="decimal" id="adm-m-val1" class="input input-compact" placeholder="20,00" oninput="admAtualizarTotalManual()"></div>
+                  <div class="field"><label for="adm-m-pag2">2ª FORMA</label><select id="adm-m-pag2" class="input-compact" onchange="admAtualizarTotalManual()"><option value="Dinheiro">Dinheiro</option><option value="Pix">Pix</option><option value="Cartão de Crédito">Cartão Crédito</option><option value="Cartão de Débito">Cartão Débito</option></select></div>
+                </div>
+                <div class="split-rest-pill" id="adm-m-split-rest">Restante: R$ 0,00</div>
+              </div>
+            </div>
+            <div class="adm-m-total"><span>TOTAL CALCULADO:</span><span id="adm-m-total-prev" style="color:#4ade80; font-size:15px;">R$ 0,00</span></div>
+            <div class="adm-act-grid-2">
+              <button type="button" id="adm-btn-m-pago" class="adm-act row green" onclick="admLancarPedidoManual('PAGO')">✅ REGISTRAR PAGO</button>
+              <button type="button" id="adm-btn-m-pend" class="adm-act row gold" onclick="admLancarPedidoManual('PENDENTE')">⏳ PENDENTE</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA ADM 3: CUPONS DE DESCONTO -->
+        <div id="adm-panel-cupons" class="adm-subpanel">
+          <div class="app-card">
+            <h3 style="font-size:12.5px; text-transform:uppercase; color:var(--gold); text-align:center;">🎟️ CRIAR CUPOM DE DESCONTO</h3>
+            <div class="two-col">
+              <div class="field"><label for="adm-c-code">CÓDIGO *</label><input type="text" id="adm-c-code" class="input input-compact upper-input" placeholder="EX: GARDO10"></div>
+              <div class="field"><label for="adm-c-tipo">TIPO</label><select id="adm-c-tipo" class="input-compact"><option value="fixo">Valor Fixo (R$)</option><option value="porcentagem">Porcentagem (%)</option></select></div>
+            </div>
+            <div class="two-col">
+              <div class="field"><label for="adm-c-val">VALOR *</label><input type="text" inputmode="decimal" id="adm-c-val" class="input input-compact" placeholder="10"></div>
+              <div class="field"><label for="adm-c-min">MÍNIMO (R$)</label><input type="text" inputmode="decimal" id="adm-c-min" class="input input-compact" placeholder="35"></div>
+            </div>
+            <div class="two-col">
+              <div class="field"><label for="adm-c-dias">VALIDADE (DIAS)</label><select id="adm-c-dias" class="input-compact"><option value="1">1 dia (expediente atual)</option><option value="2">2 dias de operação</option><option value="3">3 dias de operação</option><option value="4">4 dias de operação</option><option value="5">5 dias de operação</option></select></div>
+              <div class="field"><label for="adm-c-unico">MODALIDADE</label><select id="adm-c-unico" class="input-compact"><option value="false">Recorrente</option><option value="true">Uso único (1 uso)</option></select></div>
+            </div>
+            <button type="button" class="adm-act row orange" onclick="admCriarCupom()">🎟️ CRIAR NOVO CUPOM</button>
+          </div>
+          <div id="adm-cupons-list"></div>
+        </div>
+
+        <!-- ABA ADM 4: MSGS & POP-UP -->
         <div id="adm-panel-msgs" class="adm-subpanel">
           <div class="app-card" style="border-color:var(--green);">
             <h3 style="font-size:13px; text-transform:uppercase; color:#4ade80;">🛡️ TRAVA DE DESCONTO (CLUSTER + CUPOM)</h3>
@@ -1008,7 +1127,7 @@
             <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-wp-on" style="width:18px; height:18px; accent-color:var(--orange);"> Ativar pop-up ao abrir o site (não logados)</label>
             <div class="two-col">
               <div class="field"><label for="adm-wp-sec">DURAÇÃO (SEG)</label><input type="number" id="adm-wp-sec" min="3" max="30" value="10"></div>
-              <button type="button" class="btn-sec" style="height:38px;" onclick="testarWelcomePopupAdm()">👁️ TESTAR AGORA</button>
+              <button type="button" class="adm-act row sec" onclick="testarWelcomePopupAdm()">👁️ TESTAR AGORA</button>
             </div>
             <div class="field"><label for="adm-wp-title">TÍTULO</label><input type="text" id="adm-wp-title" class="input upper-input"></div>
             <div class="field"><label for="adm-wp-body">TEXTO DA POP-UP</label><textarea id="adm-wp-body" class="input"></textarea></div>
@@ -1030,12 +1149,13 @@
             <div style="border-top:1px solid var(--border); padding-top:8px; display:flex; flex-direction:column; gap:7px;">
               <div class="field"><label for="new-extra-title">NOME DO BOTÃO EXTRA</label><input type="text" id="new-extra-title" class="input upper-input" placeholder="EX: ATRASO CHUVA, AGRADECIMENTO VIP"></div>
               <div class="field"><label for="new-extra-text">TEXTO DA MENSAGEM</label><textarea id="new-extra-text" class="input" placeholder="Olá {NOME}, seu pedido {PEDIDO}..."></textarea></div>
-              <button type="button" class="btn-orange" onclick="addExtraMsgAdm()">➕ ADICIONAR MENSAGEM EXTRA</button>
+              <button type="button" class="adm-act row orange" onclick="addExtraMsgAdm()">➕ ADICIONAR MENSAGEM EXTRA</button>
             </div>
-            <button type="button" class="btn-green" onclick="salvarMensagensAdm()">💾 SALVAR TUDO NA PLANILHA</button>
+            <button type="button" class="adm-act row green" onclick="salvarMensagensAdm()">💾 SALVAR TUDO NA PLANILHA</button>
           </div>
         </div>
 
+        <!-- ABA ADM 5: PAINÉIS -->
         <div id="adm-panel-modulos" class="adm-subpanel">
           <div class="cmd-grid-3">
             <a class="cmd-module-btn" href="./suporte.html"><strong style="font-size:13px;">🛠️ SUPORTE</strong><span style="font-size:11.5px; color:var(--muted);">Horários, Frete Grátis, Financeiro & Estoque</span></a>
@@ -1059,7 +1179,10 @@
       </div>
     </div>
   </div>
-<script>
+
+
+
+     <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const WHATSAPP_NUM = "5562982851065";
   const LOJA_GEO = { lat: -16.6432, lng: -49.2869, nome: "GARDO BURGER", end: "Rua Tupi, Qd 27 Lt 23, Setor Urias Magalhaes, Goiania - GO" };
@@ -1146,6 +1269,7 @@
   let wpTimer = null, wpRemainingMs = 10000, wpPaused = false;
   let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), firstAdmLoad = true, loggedClientData = null;
   let extraMsgTargetPedidoId = "", lastCalcDistKm = null, empRawInstitucional = null;
+  let admManualCart = [], admClientesMap = new Map();
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1163,6 +1287,7 @@
   const fmtDataBr = iso => (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) ? iso.split("-").reverse().join("/") : (iso || "—");
   const shiftIsoDate = (iso, d) => { const [y, m, day] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, day + d)).toISOString().slice(0, 10); };
   const getExpedienteBaseIsoSite = () => { const n = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" })); const h = isoToday(); return n.getHours() < 6 ? shiftIsoDate(h, -1) : h; };
+  function normAnyDate(raw) { if (raw == null || raw === "") return ""; if (raw instanceof Date && !isNaN(raw)) return raw.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); const s = String(raw).trim(); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10); const br = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/); if (br) return `${br[3].length===2?"20"+br[3]:br[3]}-${br[2].padStart(2,"0")}-${br[1].padStart(2,"0")}`; const dt = new Date(s); return !isNaN(dt) ? dt.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }) : ""; }
 
   function cleanWhatsDigits(raw, fix9) { let d = String(raw || "").replace(/\D/g, ""); if (d.startsWith("55") && d.length >= 12) d = d.slice(2); if (fix9 && d.length === 10 && /^[6-9]/.test(d.charAt(2))) d = d.slice(0, 2) + "9" + d.slice(2); return d.slice(0, 11); }
   function formatWhatsGardo(raw, fix9) { const d = cleanWhatsDigits(raw, fix9); return d.length > 2 ? `(${d.slice(0, 2)})${d.slice(2)}` : d; }
@@ -1193,7 +1318,14 @@
   function getSavedClientAuth() { try { const s = JSON.parse(localStorage.getItem(PADDOCK_CLI_KEY) || "null"); return (s && s.cpf && s.senha) ? s : null; } catch (e) { return null; } }
   function isClientLoggedIn() { return !!getSavedClientAuth(); }
 
-  /* PÁGINA INSTITUCIONAL GARDO (BLINDADA CONTRA CAMPOS VAZIOS) */
+  async function admApiPost(payload) {
+    try {
+      const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ pin: ADMIN_PIN }, payload)) });
+      return await res.json();
+    } catch (e) { return { ok: false, error: "Falha de conexão." }; }
+  }
+
+  /* PÁGINA INSTITUCIONAL GARDO */
   function mergeEmpData(raw) {
     const src = raw && typeof raw === "object" ? raw : {};
     return {
@@ -1388,7 +1520,7 @@
     if (v === "cardapio") { elCard.style.display = "block"; fabW?.classList.add("show"); stopAdmLive(); }
     else if (v === "empresa") { elCard.style.display = "none"; elEmp.classList.add("active-view"); fabW?.classList.remove("show"); stopAdmLive(); renderEmpresaPage(); }
     else if (v === "privacy") { elCard.style.display = "none"; elPriv.classList.add("active-view"); fabW?.classList.remove("show"); stopAdmLive(); }
-    else if (v === "adm") { if (!ADMIN_PIN) { openAdmAuth(); return; } elCard.style.display = "none"; elAdm.classList.add("active-view"); fabW?.classList.remove("show"); loadAdmMsgInputs(); startAdmLive(); }
+    else if (v === "adm") { if (!ADMIN_PIN) { openAdmAuth(); return; } elCard.style.display = "none"; elAdm.classList.add("active-view"); fabW?.classList.remove("show"); loadAdmMsgInputs(); admPopulateManualItems(true); admRenderCupons(); startAdmLive(); }
   }
 
   function isCouponValidNow(c) { if (!c || !c.ativo) return false; const exp = c.expiraExpediente ? String(c.expiraExpediente).slice(0, 10) : ""; return !(exp && exp < getExpedienteBaseIsoSite()); }
@@ -1418,6 +1550,7 @@
     window.PADDOCK_REGRAS_SITE = data.paddockRegras || { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10 };
     if (isFirstLoad) loadState();
     renderPayOptions(); syncCouponInputUI(); renderFreteUI(); renderMenu(); renderEmpresaPage();
+    admPopulateManualItems(false); admRenderCupons();
     if (activeBottomTab === "cupons") renderCuponsVitrine();
     if (activeBottomTab === "sacola") renderCart();
   }
@@ -1955,7 +2088,7 @@
   }
   function pedirNovamente(pedidoId) { const p = myOrdersCache.find(x => x.id === pedidoId); if (!p || !Array.isArray(p.itens)) return; p.itens.forEach(it => { const m = MENU.find(x => x.id === it.id && x.ativo && !x.pausado); if (m) cart[m.id] = (cart[m.id] || 0) + Number(it.qty || 1); }); saveState(); renderMenu(); openBottomTab("sacola"); }
 
-  /* CENTRAL GERENCIAL ADM */
+  /* CENTRAL GERENCIAL ADM (5 ABAS: PEDIDOS, PEDIDO ADM, CUPONS, MSGS, PAINÉIS) */
   function openAdmAuth() {
     if (!ADMIN_PIN) { try { ADMIN_PIN = localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) {} }
     if (ADMIN_PIN) { openAppView("adm"); return; }
@@ -1971,11 +2104,216 @@
     closeAdmAuth(); openAppView("adm"); toast("ACESSO FULL LIBERADO!");
   }
   function logoutAdmSession() { ADMIN_PIN = ""; try { localStorage.removeItem(ADM_SSO_KEY); } catch (e) {} openAppView("cardapio"); toast("SESSÃO ADM ENCERRADA."); }
-  function switchAdmTab(t) { document.querySelectorAll(".adm-tab-btn").forEach(b => b.classList.remove("active")); document.querySelectorAll(".adm-subpanel").forEach(p => p.classList.remove("active")); document.getElementById("adm-tab-" + t)?.classList.add("active"); document.getElementById("adm-panel-" + t)?.classList.add("active"); if (t === "msgs") loadAdmMsgInputs(); }
+  function switchAdmTab(t) {
+    document.querySelectorAll(".adm-tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".adm-subpanel").forEach(p => p.classList.remove("active"));
+    document.getElementById("adm-tab-" + t)?.classList.add("active");
+    document.getElementById("adm-panel-" + t)?.classList.add("active");
+    if (t === "msgs") loadAdmMsgInputs();
+    else if (t === "manual") { admPopulateManualItems(true); admAtualizarTotalManual(); }
+    else if (t === "cupons") admRenderCupons();
+  }
   function startAdmLive() { stopAdmLive(); refreshAdmLive(true); admLiveTimer = setInterval(() => { if (!document.hidden) refreshAdmLive(false); }, 4000); }
   function stopAdmLive() { if (admLiveTimer) { clearInterval(admLiveTimer); admLiveTimer = null; } }
   async function atualizarTudoAdmOnline() { await Promise.all([syncSheetRealtime(true), refreshAdmLive(true)]); }
 
+  function admIndexClientesCRM(lista) {
+    if (!Array.isArray(lista)) return;
+    lista.forEach(c => {
+      const k = cleanWhatsDigits(c.whatsapp || c.telefone || c.tel || c.chave || "", true);
+      if (k.length >= 10) admClientesMap.set(k, c);
+    });
+  }
+
+  /* ABA ADM 2: PEDIDO MANUAL (WHATSAPP / BALCÃO + CRM) */
+  function admPopulateManualItems(force) {
+    const sel = document.getElementById("adm-m-item");
+    if (!sel || (!force && document.activeElement === sel)) return;
+    const prev = sel.value, ativos = activeMenu(), ordered = [];
+    ORDEM_CATS.forEach(cat => ativos.filter(m => m.cat === cat).forEach(m => ordered.push(m)));
+    ativos.forEach(m => { if (!ordered.some(x => x.id === m.id)) ordered.push(m); });
+    let o = ordered.length ? "" : `<option value="">Nenhum item ativo</option>`;
+    [...new Set(ordered.map(m => m.cat))].forEach(cat => {
+      o += `<optgroup label="${esc(String(cat || "OUTROS").toUpperCase())}">`;
+      ordered.filter(m => m.cat === cat).forEach(m => {
+        o += `<option value="${esc(m.id)}" data-price="${m.price}" data-cat="${esc(m.cat)}" data-name="${esc(m.name)}">${esc(m.name)} (${fmt(m.price)})</option>`;
+      });
+      o += `</optgroup>`;
+    });
+    if (sel.innerHTML !== o) {
+      sel.innerHTML = o;
+      if (prev && Array.from(sel.options).some(x => x.value === prev)) sel.value = prev;
+    }
+    admAtualizarTotalManual();
+  }
+  function admHandleManualPhone(autoFixNine) {
+    const el = document.getElementById("adm-m-tel"); if (!el) return;
+    const digits = formatWhatsInputEl(el, autoFixNine), key = cleanWhatsDigits(digits, true), tag = document.getElementById("adm-m-crm-tag");
+    const cli = key.length >= 10 ? admClientesMap.get(key) : null;
+    if (cli) {
+      if (cli.nome && !document.getElementById("adm-m-cli").value.trim()) document.getElementById("adm-m-cli").value = String(cli.nome).toUpperCase();
+      if (cli.bairro) document.getElementById("adm-m-bairro").value = String(cli.bairro).toUpperCase();
+      const endParts = [cli.rua, cli.numero ? "Nº " + cli.numero : "", cli.complemento, cli.referencia].filter(Boolean).join(" - ");
+      if (endParts && !document.getElementById("adm-m-end").value.trim()) document.getElementById("adm-m-end").value = endParts.toUpperCase();
+      if (tag) tag.classList.add("show");
+    } else if (tag) tag.classList.remove("show");
+  }
+  async function admSalvarClienteCRM() {
+    const telEl = document.getElementById("adm-m-tel"), digits = formatWhatsInputEl(telEl, true);
+    const nome = document.getElementById("adm-m-cli").value.trim().toUpperCase(), bairro = document.getElementById("adm-m-bairro").value.trim().toUpperCase(), rua = document.getElementById("adm-m-end").value.trim().toUpperCase();
+    if (digits.length < 10 || !nome) { toast("INFORME WHATSAPP E NOME", true); return; }
+    const cliObj = { whatsapp: formatWhatsGardo(digits, true), nome, bairro, rua };
+    admClientesMap.set(digits, Object.assign({}, admClientesMap.get(digits) || {}, cliObj));
+    document.getElementById("adm-m-crm-tag")?.classList.add("show");
+    const r = await admApiPost(Object.assign({ action: "upsertCliente" }, cliObj));
+    if (!r?.ok) { toast("ERRO AO SALVAR NO CRM", true); return; }
+    broadcastEcossistema("adm"); toast(`CLIENTE ${nome} SALVO NO CRM!`);
+  }
+  function admRenderManualCart() {
+    const box = document.getElementById("adm-m-cart-box"); if (!box) return;
+    if (!admManualCart.length) { box.style.display = "none"; box.innerHTML = ""; }
+    else {
+      box.style.display = "flex";
+      box.innerHTML = admManualCart.map((it, idx) => `<div class="adm-m-cart-row"><span><strong>${it.qty}x</strong> ${esc(it.name)} — ${fmt(it.price * it.qty)}</span><button type="button" class="adm-m-cart-del" onclick="admRemoverManualItem(${idx})">✕</button></div>`).join("");
+    }
+    admAtualizarTotalManual();
+  }
+  function admAddManualItem() {
+    const sel = document.getElementById("adm-m-item"), opt = sel?.options?.[sel.selectedIndex];
+    if (!opt?.value) { toast("SELECIONE UM ITEM", true); return; }
+    const qty = Math.max(1, parseInt(document.getElementById("adm-m-qty").value, 10) || 1);
+    const price = parseDec(opt.getAttribute("data-price")), id = opt.value, name = opt.getAttribute("data-name") || opt.textContent, cat = opt.getAttribute("data-cat") || "";
+    const ex = admManualCart.find(x => x.id === id);
+    if (ex) ex.qty += qty; else admManualCart.push({ id, name, cat, price, qty });
+    document.getElementById("adm-m-qty").value = "1";
+    admRenderManualCart(); toast(`+${qty}x ${name} NA COMANDA`);
+  }
+  function admRemoverManualItem(idx) { admManualCart.splice(idx, 1); admRenderManualCart(); }
+  function admGetManualItems() {
+    if (admManualCart.length) return admManualCart.map(x => Object.assign({}, x));
+    const sel = document.getElementById("adm-m-item"), opt = sel?.options?.[sel.selectedIndex];
+    if (!opt?.value) return [];
+    return [{ id: opt.value, name: opt.getAttribute("data-name") || opt.textContent, cat: opt.getAttribute("data-cat") || "", price: parseDec(opt.getAttribute("data-price")), qty: Math.max(1, parseInt(document.getElementById("adm-m-qty").value, 10) || 1) }];
+  }
+  function admToggleManualSplit() {
+    const on = !!document.getElementById("adm-m-split")?.checked;
+    document.getElementById("adm-m-split-fields").style.display = on ? "flex" : "none";
+    admAtualizarTotalManual();
+  }
+  function admAtualizarTotalManual() {
+    const el = document.getElementById("adm-m-total-prev"); if (!el) return;
+    const sub = admGetManualItems().reduce((a, it) => a + (Number(it.price || 0) * Number(it.qty || 1)), 0);
+    const total = Math.max(0, sub - parseDec(document.getElementById("adm-m-desc")?.value)) + parseDec(document.getElementById("adm-m-frete")?.value);
+    el.textContent = fmt(total);
+    const restEl = document.getElementById("adm-m-split-rest");
+    if (restEl && document.getElementById("adm-m-split")?.checked) {
+      const v1 = Math.max(0, Math.min(total, parseDec(document.getElementById("adm-m-val1")?.value || 0)));
+      const v2 = Math.max(0, Number((total - v1).toFixed(2)));
+      restEl.textContent = `Restante (${document.getElementById("adm-m-pag2")?.value || "Dinheiro"}): ${fmt(v2)}`;
+    }
+  }
+  async function admLancarPedidoManual(statusInicial) {
+    const telEl = document.getElementById("adm-m-tel"), phoneFormatted = formatWhatsGardo(telEl.value, true); telEl.value = phoneFormatted;
+    const cli = document.getElementById("adm-m-cli").value.trim().toUpperCase(), itens = admGetManualItems();
+    if (!cli || !itens.length) { toast("INFORME CLIENTE E PELO MENOS 1 ITEM", true); return; }
+    const subtotal = itens.reduce((a, it) => a + (Number(it.price || 0) * Number(it.qty || 1)), 0), frete = parseDec(document.getElementById("adm-m-frete").value), desconto = parseDec(document.getElementById("adm-m-desc").value), totalVal = Number((Math.max(0, subtotal - desconto) + frete).toFixed(2));
+    const pag1 = document.getElementById("adm-m-pag").value, isSplit = !!document.getElementById("adm-m-split")?.checked, pag2 = document.getElementById("adm-m-pag2")?.value || "Dinheiro";
+    const val1 = isSplit ? Math.max(0, Math.min(totalVal, parseDec(document.getElementById("adm-m-val1")?.value || 0))) : totalVal, val2 = isSplit ? Math.max(0, Number((totalVal - val1).toFixed(2))) : 0;
+    if (isSplit && (val1 <= 0 || val2 <= 0)) { toast("INFORME UM VALOR VÁLIDO NA 1ª FORMA", true); return; }
+    const paySummary = isSplit ? `${pag1} (R$ ${fmtNum(val1)}) + ${pag2} (R$ ${fmtNum(val2)})` : pag1;
+    const bairro = document.getElementById("adm-m-bairro").value.trim().toUpperCase(), rua = document.getElementById("adm-m-end").value.trim().toUpperCase(), stFinal = statusInicial === "PENDENTE" ? "PENDENTE" : "PAGO";
+    const btn = document.getElementById(stFinal === "PAGO" ? "adm-btn-m-pago" : "adm-btn-m-pend");
+    if (btn) btn.disabled = true;
+    const r = await admApiPost({ action: "addPedidoManual", canal: document.getElementById("adm-m-canal").value, cliente: cli, whatsapp: phoneFormatted, servico: bairro.includes("RETIRAD") ? "RETIRAR NA LOJA" : "ENTREGA", bairro: bairro || "URIAS MAGALHÃES", rua, itens, subtotal: Number(subtotal.toFixed(2)), desconto: Number(desconto.toFixed(2)), frete: Number(frete.toFixed(2)), total: totalVal, pagamento: paySummary, pagamento1: pag1, valor1: Number(val1.toFixed(2)), pagamento2: isSplit ? pag2 : "", valor2: Number(val2.toFixed(2)), status: stFinal });
+    if (btn) btn.disabled = false;
+    if (!r?.ok) { toast("ERRO AO REGISTRAR: " + (r?.error || "FALHA"), true); return; }
+    admManualCart = []; admRenderManualCart();
+    ["adm-m-cli", "adm-m-tel", "adm-m-end", "adm-m-val1"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+    const sp = document.getElementById("adm-m-split"); if (sp) { sp.checked = false; admToggleManualSplit(); }
+    document.getElementById("adm-m-crm-tag")?.classList.remove("show");
+    document.getElementById("adm-m-qty").value = "1"; document.getElementById("adm-m-desc").value = "0";
+    toast(`PEDIDO ${stFinal} REGISTRADO!`); broadcastEcossistema("adm"); await refreshAdmLive(false); switchAdmTab("live");
+  }
+
+  /* ABA ADM 3: CUPONS DE DESCONTO */
+  function admCupomExpiraIso(c) {
+    if (!c) return "";
+    if (c.expiraExpediente) return String(c.expiraExpediente).slice(0, 10);
+    return shiftIsoDate(normAnyDate(c.criadoEm) || getExpedienteBaseIsoSite(), Math.min(5, Math.max(1, parseInt(c.validadeDias, 10) || 1)) - 1);
+  }
+  function admRenderCupons() {
+    const box = document.getElementById("adm-cupons-list"); if (!box) return;
+    const expBase = getExpedienteBaseIsoSite(), entries = Object.entries(CUPONS || {});
+    if (!entries.length) { box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted); margin-bottom:0;">Nenhum cupom cadastrado.</div>`; return; }
+    box.innerHTML = entries.map(([code, c]) => {
+      const dias = Math.min(5, Math.max(1, parseInt(c.validadeDias, 10) || 1)), expIso = admCupomExpiraIso(c), vencido = !!(expIso && expIso < expBase), ativoEf = !!c.ativo && !vencido;
+      return `<div class="adm-order-card ${ativoEf ? 'st-pago' : 'st-cancelado'}" style="opacity:1;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <strong style="font-size:13px;">🎟️ ${esc(code)} • ${esc(c.desc)}</strong>
+          <span class="adm-cup-badge ${ativoEf ? 'on' : 'off'}">${vencido ? 'EXPIRADO' : (c.ativo ? 'ATIVO' : 'INATIVO')}</span>
+        </div>
+        <div style="font-size:11.5px; color:var(--muted);">Mínimo: <strong>${fmt(c.minimo || 0)}</strong> • Validade: <strong>${dias}d</strong> (até ${fmtDataBr(expIso)}) • ${c.usoUnico ? '<strong>ÚNICO</strong>' : 'Recorrente'}</div>
+        <div class="adm-act-grid-3">
+          <button type="button" class="adm-act ${c.ativo ? 'gold' : 'green'}" onclick="admToggleCupom('${escJs(code)}', ${!c.ativo})"><span class="t-ico">${c.ativo ? '⏸' : '▶'}</span><span class="t-lbl">${c.ativo ? 'DESATIVAR' : 'ATIVAR'}</span></button>
+          <button type="button" class="adm-act orange" onclick="admAbrirModalCupom('${escJs(code)}')"><span class="t-ico">✏️</span><span class="t-lbl">EDITAR</span></button>
+          <button type="button" class="adm-act red" onclick="admExcluirCupom('${escJs(code)}')"><span class="t-ico">🗑️</span><span class="t-lbl">EXCLUIR</span></button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  async function admCriarCupom() {
+    const code = document.getElementById("adm-c-code").value.trim().toUpperCase(), tipo = document.getElementById("adm-c-tipo").value, valor = parseDec(document.getElementById("adm-c-val").value), minimo = parseDec(document.getElementById("adm-c-min").value), validadeDias = Math.min(5, Math.max(1, parseInt(document.getElementById("adm-c-dias").value, 10) || 1)), usoUnico = document.getElementById("adm-c-unico").value === "true";
+    if (!code || valor <= 0) { toast("INFORME CÓDIGO E VALOR", true); return; }
+    const criadoEm = getExpedienteBaseIsoSite(), expiraExpediente = shiftIsoDate(criadoEm, validadeDias - 1), desc = tipo === "porcentagem" ? `${valor}% OFF` : `${fmt(valor)} OFF`;
+    const r = await admApiPost({ action: "addCoupon", code, tipo, valor, minimo, validadeDias, criadoEm, expiraExpediente, usoUnico, desc });
+    if (!r?.ok) { toast("ERRO AO CRIAR CUPOM", true); return; }
+    CUPONS[code] = { ativo: true, tipo, valor, minimo, validadeDias, criadoEm, expiraExpediente, usoUnico, desc };
+    document.getElementById("adm-c-code").value = ""; document.getElementById("adm-c-val").value = ""; document.getElementById("adm-c-unico").value = "false";
+    admRenderCupons(); broadcastEcossistema("adm"); toast(`CUPOM ${code} CRIADO!`);
+  }
+  function admAbrirModalCupom(code) {
+    const c = (CUPONS || {})[code]; if (!c) return;
+    document.getElementById("adm-ed-cup-old").value = code;
+    document.getElementById("adm-ed-cup-code").value = code;
+    document.getElementById("adm-ed-cup-lbl").textContent = code;
+    document.getElementById("adm-ed-cup-tipo").value = c.tipo || "fixo";
+    document.getElementById("adm-ed-cup-val").value = fmtNum(c.valor || 0);
+    document.getElementById("adm-ed-cup-min").value = fmtNum(c.minimo || 0);
+    document.getElementById("adm-ed-cup-dias").value = String(Math.min(5, Math.max(1, parseInt(c.validadeDias, 10) || 1)));
+    document.getElementById("adm-ed-cup-unico").value = c.usoUnico ? "true" : "false";
+    document.getElementById("adm-edit-cupom-modal").classList.add("open");
+  }
+  function admFecharModalCupom() { document.getElementById("adm-edit-cupom-modal").classList.remove("open"); }
+  async function admSalvarEdicaoCupom() {
+    const oldCode = document.getElementById("adm-ed-cup-old").value.trim().toUpperCase(), newCode = document.getElementById("adm-ed-cup-code").value.trim().toUpperCase(), tipo = document.getElementById("adm-ed-cup-tipo").value, valor = parseDec(document.getElementById("adm-ed-cup-val").value), minimo = parseDec(document.getElementById("adm-ed-cup-min").value), validadeDias = Math.min(5, Math.max(1, parseInt(document.getElementById("adm-ed-cup-dias").value, 10) || 1)), usoUnico = document.getElementById("adm-ed-cup-unico").value === "true";
+    if (!newCode || valor <= 0) { toast("INFORME CÓDIGO E VALOR", true); return; }
+    const prevObj = Object.assign({}, (CUPONS || {})[oldCode] || {}), expiraExpediente = shiftIsoDate(normAnyDate(prevObj.criadoEm) || getExpedienteBaseIsoSite(), validadeDias - 1), desc = tipo === "porcentagem" ? `${valor}% OFF` : `${fmt(valor)} OFF`;
+    const btn = document.getElementById("adm-btn-save-cup"); if (btn) btn.disabled = true;
+    let r = await admApiPost({ action: "updateCoupon", oldCode, code: newCode, tipo, valor, minimo, validadeDias, expiraExpediente, usoUnico, desc });
+    if (!r?.ok && oldCode !== newCode) {
+      await admApiPost({ action: "addCoupon", code: newCode, tipo, valor, minimo, validadeDias, expiraExpediente, usoUnico, desc });
+      r = await admApiPost({ action: "deleteCoupon", code: oldCode });
+    }
+    if (btn) btn.disabled = false;
+    if (!r?.ok) { toast("ERRO AO SALVAR CUPOM", true); return; }
+    if (oldCode !== newCode) delete CUPONS[oldCode];
+    CUPONS[newCode] = Object.assign({}, prevObj, { ativo: prevObj.ativo !== false, tipo, valor, minimo, validadeDias, expiraExpediente, usoUnico, desc });
+    admFecharModalCupom(); admRenderCupons(); broadcastEcossistema("adm"); toast("CUPOM ATUALIZADO!");
+  }
+  async function admToggleCupom(code, ativo) {
+    const r = await admApiPost({ action: "updateCoupon", code, ativo });
+    if (!r?.ok) { toast("ERRO AO ATUALIZAR CUPOM", true); return; }
+    if (CUPONS[code]) CUPONS[code].ativo = ativo;
+    admRenderCupons(); broadcastEcossistema("adm"); toast("CUPOM ATUALIZADO!");
+  }
+  async function admExcluirCupom(code) {
+    if (!confirm(`Excluir cupom ${code}?`)) return;
+    const r = await admApiPost({ action: "deleteCoupon", code });
+    if (!r?.ok) { toast("ERRO AO EXCLUIR CUPOM", true); return; }
+    delete CUPONS[code]; admRenderCupons(); broadcastEcossistema("adm"); toast("CUPOM EXCLUÍDO!");
+  }
+
+  /* ABA ADM 4: MSGS & POP-UP */
   function renderExtraMsgsAdm() {
     const box = document.getElementById("adm-extra-msgs-list"), arr = Array.isArray(SITE_CFG.admExtraMsgs) ? SITE_CFG.admExtraMsgs : [];
     if (!box) return;
@@ -2015,17 +2353,20 @@
     SITE_CFG.welcomeTitle = (document.getElementById("adm-wp-title").value.trim() || DEFAULT_SITE_CFG.welcomeTitle).toUpperCase();
     SITE_CFG.welcomeBody = document.getElementById("adm-wp-body").value.trim() || DEFAULT_SITE_CFG.welcomeBody;
     SITE_CFG.admMsgs = { CHAPA: document.getElementById("msg-tpl-chapa").value.trim() || DEFAULT_ADM_MSGS.CHAPA, PIX: document.getElementById("msg-tpl-pix").value.trim() || DEFAULT_ADM_MSGS.PIX, ROTA: document.getElementById("msg-tpl-rota").value.trim() || DEFAULT_ADM_MSGS.ROTA, PRONTO: document.getElementById("msg-tpl-pronto").value.trim() || DEFAULT_ADM_MSGS.PRONTO, ENTREGUE: document.getElementById("msg-tpl-entregue").value.trim() || DEFAULT_ADM_MSGS.ENTREGUE };
-    const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateConfig", pin: ADMIN_PIN, key: "siteCustomConfig", value: JSON.stringify(SITE_CFG) }) })).json();
+    const r = await admApiPost({ action: "updateConfig", key: "siteCustomConfig", value: JSON.stringify(SITE_CFG) });
     if (r?.ok) { broadcastEcossistema("adm"); toast("CONFIGURAÇÕES SALVAS!"); } else toast("ERRO AO SALVAR", true);
   }
   function handleAdmSearchInput(el) { if (!el) return; const raw = el.value.trim(); if (/^\+?55[\s\d()-]{8,}$/.test(raw)) el.value = formatWhatsGardo(raw, true); renderAdmLiveOrders(); }
 
+  /* ABA ADM 1: FILA AO VIVO */
   async function refreshAdmLive(showToast) {
     if (!ADMIN_PIN) return;
     try {
-      const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "getTelemetria", pin: ADMIN_PIN }) })).json();
+      const r = await admApiPost({ action: "getTelemetria" });
       if (!r?.ok) { if (String(r?.error || "").toLowerCase().includes("senha")) logoutAdmSession(); return; }
       admOrdersCache = r.pedidos || [];
+      if (r.clientes) admIndexClientesCRM(r.clientes);
+      if (r.leads) admIndexClientesCRM(r.leads);
       const ids = admOrdersCache.map(p => p.id);
       if (firstAdmLoad) { knownAdmIds = new Set(ids); firstAdmLoad = false; }
       else { if (ids.some(id => !knownAdmIds.has(id))) toast("🚨 NOVO PEDIDO NA CHAPA!"); ids.forEach(id => knownAdmIds.add(id)); }
@@ -2083,7 +2424,7 @@
     const p = admOrdersCache.find(x => x.id === pedidoId), arr = Array.isArray(SITE_CFG.admExtraMsgs) ? SITE_CFG.admExtraMsgs : [];
     document.getElementById("extra-msg-target-lbl").textContent = p ? `Enviar para ${p.cliente} (${p.id}):` : "Selecione a mensagem:";
     const listEl = document.getElementById("extra-msg-picker-list");
-    listEl.innerHTML = !arr.length ? `<div style="font-size:12px; color:var(--muted); text-align:center; padding:10px;">Nenhuma mensagem extra cadastrada.<br>Adicione na aba <strong>💬 MSGS & POP-UP</strong>.</div>` : arr.map((m, i) => `<button type="button" class="btn-orange" onclick="sendExtraMsgToOrder(${i})">📨 ${esc(m.titulo)}</button>`).join("");
+    listEl.innerHTML = !arr.length ? `<div style="font-size:12px; color:var(--muted); text-align:center; padding:10px;">Nenhuma mensagem extra cadastrada.<br>Adicione na aba <strong>💬 MSGS</strong>.</div>` : arr.map((m, i) => `<button type="button" class="btn-orange" onclick="sendExtraMsgToOrder(${i})">📨 ${esc(m.titulo)}</button>`).join("");
     document.getElementById("extra-msg-modal").classList.add("open");
   }
   function closeExtraMsgModal() { document.getElementById("extra-msg-modal").classList.remove("open"); }
@@ -2095,10 +2436,10 @@
     closeExtraMsgModal(); window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
   }
 
-  async function mudarEtapaPedidoAdm(pedidoId, etapa) { const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateOrderEtapa", pin: ADMIN_PIN, pedidoId, etapa }) })).json(); if (r?.ok) { toast(`ETAPA: ${etapa}`); broadcastEcossistema("adm"); refreshAdmLive(false); } }
-  async function mudarStatusPedidoAdm(pedidoId, status) { const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateOrderStatus", pin: ADMIN_PIN, pedidoId, status }) })).json(); if (r?.ok) { toast(`STATUS: ${status}`); broadcastEcossistema("adm"); refreshAdmLive(false); } }
-  async function cancelarPedidoAdm(pedidoId) { const mot = prompt("Motivo do cancelamento:", "CLIENTE DESISTIU"); if (mot === null) return; const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateOrderStatus", pin: ADMIN_PIN, pedidoId, status: "CANCELADO", motivo: mot }) })).json(); if (r?.ok) { toast("PEDIDO CANCELADO!"); broadcastEcossistema("adm"); refreshAdmLive(false); } }
-  async function excluirPedidoAdm(pedidoId) { if (!confirm(`Excluir permanentemente o pedido ${pedidoId}?`)) return; const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "deleteOrder", pin: ADMIN_PIN, pedidoId }) })).json(); if (r?.ok) { toast("PEDIDO EXCLUÍDO!"); broadcastEcossistema("adm"); refreshAdmLive(false); } }
+  async function mudarEtapaPedidoAdm(pedidoId, etapa) { const r = await admApiPost({ action: "updateOrderEtapa", pedidoId, etapa }); if (r?.ok) { toast(`ETAPA: ${etapa}`); broadcastEcossistema("adm"); refreshAdmLive(false); } }
+  async function mudarStatusPedidoAdm(pedidoId, status) { const r = await admApiPost({ action: "updateOrderStatus", pedidoId, status }); if (r?.ok) { toast(`STATUS: ${status}`); broadcastEcossistema("adm"); refreshAdmLive(false); } }
+  async function cancelarPedidoAdm(pedidoId) { const mot = prompt("Motivo do cancelamento:", "CLIENTE DESISTIU"); if (mot === null) return; const r = await admApiPost({ action: "updateOrderStatus", pedidoId, status: "CANCELADO", motivo: mot }); if (r?.ok) { toast("PEDIDO CANCELADO!"); broadcastEcossistema("adm"); refreshAdmLive(false); } }
+  async function excluirPedidoAdm(pedidoId) { if (!confirm(`Excluir permanentemente o pedido ${pedidoId}?`)) return; const r = await admApiPost({ action: "deleteOrder", pedidoId }); if (r?.ok) { toast("PEDIDO EXCLUÍDO!"); broadcastEcossistema("adm"); refreshAdmLive(false); } }
   function abrirRotaEntrega(pedidoId) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const addr = p.enderecoCompleto || `${p.bairro}, Goiania, GO`; let url = `https://m.uber.com/ul/?action=setPickup&pickup[latitude]=${LOJA_GEO.lat}&pickup[longitude]=${LOJA_GEO.lng}&pickup[nickname]=${encodeURIComponent(LOJA_GEO.nome)}&pickup[formatted_address]=${encodeURIComponent(LOJA_GEO.end)}&dropoff[nickname]=${encodeURIComponent(p.cliente || "Cliente Gardo")}&dropoff[formatted_address]=${encodeURIComponent(addr)}`; if (p.lat && p.lng) url += `&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lng}`; window.open(url, "_blank", "noopener"); }
   function enviarMsgPreDefinida(pedidoId, tipo) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const tel = cleanWhatsDigits(p.whatsapp, true); if (tel.length < 10) { toast("TELEFONE INVÁLIDO", true); return; } const tpls = Object.assign({}, DEFAULT_ADM_MSGS, SITE_CFG.admMsgs || {}); const txt = String(tpls[tipo] || tpls.CHAPA).replace(/\{NOME\}/g, p.cliente || "").replace(/\{PEDIDO\}/g, p.id || "").replace(/\{TOTAL\}/g, fmt(p.total)).replace(/\{PIX\}/g, PAGAMENTO.pixChave || ""); window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(txt)}`, "_blank", "noopener"); }
   function copiarComandaOficialAdm(pedidoId) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const prodBlock = Array.isArray(p.itens) && p.itens.length ? p.itens.map(it => `${it.qty}x ${it.name} - R$ ${fmtNum(Number(it.price || 0) * Number(it.qty || 1))}`).join("\n") + "\n" : String(p.resumo || "").replace(/\s*\|\s*/g, "\n") + "\n"; const txt = montarComandaOficial({ pedidoId: p.id, dataStr: fmtDataBr(p.data), horaStr: p.hora, servico: p.servico, cliente: p.cliente, whatsapp: p.whatsapp, regiao: p.bairro, cep: p.cep, rua: p.enderecoCompleto || p.bairro, numero: "", complemento: "", bairro: p.bairro, referencia: "", pagamento: p.pagamento, troco: "", status: p.status, obs: "", prodBlock, subtotal: p.subtotal || p.total, desconto: p.desconto || 0, deliveryStr: fmtNum(p.frete || 0), totalStr: fmtNum(p.total || 0) }); navigator.clipboard.writeText(txt).then(() => toast("COMANDA OFICIAL COPIADA!")); }
