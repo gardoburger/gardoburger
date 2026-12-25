@@ -58,13 +58,13 @@
     #app-empresa, #app-privacy, #app-adm { display: none; position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%; flex-direction: column; overflow: hidden; background: #000; z-index: 100; }
     #app-empresa.active-view, #app-privacy.active-view, #app-adm.active-view { display: flex; }
 
-    /* RODAPÉ FIXO 5 ABAS — MILIMÉTRICO SEM QUEBRA DE LINHA */
-    .app-bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 85; background: rgba(10,10,12,0.98); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1.5px solid var(--border); padding: 4px 4px calc(5px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
-    .bnav-btn { position: relative; background: transparent; border: none; color: #9ca3af; flex-direction: column; gap: 2px; min-height: 44px; padding: 3px 1px; border-radius: 9px; font-size: 9px; text-transform: uppercase; letter-spacing: 0.1px; white-space: nowrap; overflow: hidden; }
+    /* RODAPÉ FIXO 6 ABAS — MILIMÉTRICO SEM QUEBRA DE LINHA */
+    .app-bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 85; background: rgba(10,10,12,0.98); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1.5px solid var(--border); padding: 4px 3px calc(5px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; }
+    .bnav-btn { position: relative; background: transparent; border: none; color: #9ca3af; flex-direction: column; gap: 2px; min-height: 44px; padding: 3px 1px; border-radius: 9px; font-size: 8.2px; text-transform: uppercase; letter-spacing: 0; white-space: nowrap; overflow: hidden; }
     .bnav-btn span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .bnav-btn .bnav-ico { font-size: 17px; line-height: 1; }
+    .bnav-btn .bnav-ico { font-size: 16px; line-height: 1; }
     .bnav-btn.active { color: var(--orange); background: rgba(255,79,0,0.12); }
-    .bnav-badge { position: absolute; top: 2px; right: 16%; background: var(--orange); color: #fff; font-size: 9px; font-weight: 900; min-width: 16px; height: 16px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px; border: 1.5px solid #000; }
+    .bnav-badge { position: absolute; top: 2px; right: 10%; background: var(--orange); color: #fff; font-size: 8.5px; font-weight: 900; min-width: 15px; height: 15px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 3px; border: 1.5px solid #000; }
     .bnav-badge.show { display: inline-flex; }
 
     .fab-whats-mobile { position: fixed; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); right: 10px; width: 36px; min-width: 36px; height: 36px; min-height: 36px; border-radius: 50%; background: rgba(10, 22, 15, 0.55); backdrop-filter: blur(4px); border: 1px solid rgba(37, 211, 102, 0.55); opacity: 0.62; z-index: 88; padding: 0; display: none; }
@@ -184,7 +184,6 @@
     .pay-rule-note { background: #09090c; border-left: 3px solid var(--gold); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
     .btn-trash-ico { width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 10px; background: #1f1215; border: 1.5px solid var(--red); color: #fca5a5; font-size: 16px; }
 
-    /* PERFIL COMPACTO */
     .app-tab-view { display: none; max-width: 680px; margin: 6px auto 20px; padding: 0 11px; width: 100%; }
     .app-tab-view.open { display: block; }
     .app-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 13px; padding: 11px; display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; }
@@ -547,9 +546,9 @@
       </div>
     </div>
 
-    <!-- ABA 4: PERFIL / PADDOCK (COMPACTO) -->
+    <!-- ABA 4: PADDOCK & MINHA CONTA (COMPACTO) -->
     <div class="app-tab-view" id="paddock-view">
-      <div class="section-title">👤 MEU PERFIL & PADDOCK</div>
+      <div class="section-title">🏆 PADDOCK & MINHA CONTA</div>
       <div id="paddock-auth-wrap">
         <div class="app-card login-top" id="paddock-login-card">
           <h3 style="font-family:var(--font-title); font-size:13px; text-align:center;">🔑 JÁ SOU CADASTRADO</h3>
@@ -625,13 +624,14 @@
       <div id="my-orders-list" style="display:flex; flex-direction:column; gap:9px;"></div>
     </div>
 
-    <!-- BOTTOM BAR FIXA (5 ABAS — PERFIL NO LUGAR DE PADDOCK) -->
+    <!-- BOTTOM BAR FIXA (6 ABAS: PADDOCK MANTIDO + PERFIL PARA PÁGINA GARDO) -->
     <nav class="app-bottom-nav" id="app-bottom-nav" aria-label="Menu do App GARDO">
       <button type="button" class="bnav-btn active" id="bnav-inicio" onclick="openBottomTab('inicio')"><span class="bnav-ico">🍔</span><span>Início</span></button>
       <button type="button" class="bnav-btn" id="bnav-cupons" onclick="openBottomTab('cupons')"><span class="bnav-ico">🎟️</span><span>Cupons</span></button>
       <button type="button" class="bnav-btn" id="bnav-sacola" onclick="openBottomTab('sacola')"><span class="bnav-ico">🛒</span><span>Sacola</span><span class="bnav-badge" id="bnav-cart-badge">0</span></button>
-      <button type="button" class="bnav-btn" id="bnav-paddock" onclick="openBottomTab('paddock')"><span class="bnav-ico">👤</span><span>Perfil</span></button>
+      <button type="button" class="bnav-btn" id="bnav-paddock" onclick="openBottomTab('paddock')"><span class="bnav-ico">🏆</span><span>Paddock</span></button>
       <button type="button" class="bnav-btn" id="bnav-pedidos" onclick="openBottomTab('pedidos')"><span class="bnav-ico">🧾</span><span>Pedidos</span></button>
+      <button type="button" class="bnav-btn" id="bnav-perfil" onclick="openAppView('empresa')"><span class="bnav-ico">👤</span><span>Perfil</span></button>
     </nav>
   </div>
 
@@ -684,7 +684,6 @@
         </div>
 
         <div id="adm-panel-msgs" class="adm-subpanel">
-          <!-- TRAVA GERENCIAL DE DESCONTO MÁXIMO (12% PADRÃO) -->
           <div class="app-card" style="border-color:var(--green);">
             <h3 style="font-size:13.5px; text-transform:uppercase; color:#4ade80;">🛡️ TRAVA DE DESCONTO (CLUSTER + CUPOM)</h3>
             <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-cap-on" style="width:18px; height:18px; accent-color:var(--green);"> Ativar trava máxima de desconto (desmarque para liberar acima)</label>
@@ -1107,7 +1106,6 @@
     }).join("");
   }
 
-  /* TROCA AUTOMÁTICA INTERATIVA AO SELECIONAR NA ABA CUPONS */
   function aplicarCupomVitrine(code) {
     const c = CUPONS[code], sub = getSubtotal();
     if (!c || !isCouponValidNow(c)) { toast("CUPOM INDISPONÍVEL", true); return; }
@@ -1418,7 +1416,7 @@
     openBottomTab("paddock");
   }
 
-  /* ABA 4: PERFIL / PADDOCK (COM VALIDAÇÃO REAL DE CPF E WHATSAPP) */
+  /* ABA 4: PADDOCK (COM VALIDAÇÃO REAL DE CPF E WHATSAPP) */
   function openResetPassModal() { document.getElementById("reset-pass-modal").classList.add("open"); }
   function closeResetPassModal() { document.getElementById("reset-pass-modal").classList.remove("open"); }
   async function executarResetSenha() {
@@ -1510,7 +1508,7 @@
     let list = myOrdersCache.filter(p => myOrdersTab === "agora" ? !isFinal(p) : isFinal(p));
     if (!logged) list = list.slice(0, 1);
     if (!list.length) {
-      box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted); padding:20px;">${myOrdersTab === "agora" ? "Nenhum pedido em andamento no momento." : "Seu histórico está vazio."}<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">🍔 FAZER PEDIDO</button>${!logged ? `<button type="button" class="btn-sec" onclick="openBottomTab('paddock')">👤 ENTRAR NO PERFIL (HISTÓRICO)</button>` : ""}</div>`;
+      box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted); padding:20px;">${myOrdersTab === "agora" ? "Nenhum pedido em andamento no momento." : "Seu histórico está vazio."}<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">🍔 FAZER PEDIDO</button>${!logged ? `<button type="button" class="btn-sec" onclick="openBottomTab('paddock')">🏆 ENTRAR NO PADDOCK (HISTÓRICO)</button>` : ""}</div>`;
       return;
     }
     box.innerHTML = list.map(p => {
