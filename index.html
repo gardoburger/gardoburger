@@ -34,9 +34,9 @@
 
   <style>
     :root {
-      --bg: #000000; --surface: #111111; --surface-2: #18181c; --border: #26262c;
+      --bg: #000000; --surface: #111114; --surface-2: #18181e; --border: #26262f;
       --orange: #FF4F00; --orange-ring: rgba(255, 79, 0, 0.55);
-      --gold: #F5A623; --text: #ffffff; --muted: #d4d4de; --green: #22c55e; --red: #ef4444; --blue: #38bdf8;
+      --gold: #F5A623; --text: #ffffff; --muted: #b8b8c6; --green: #22c55e; --red: #ef4444; --blue: #38bdf8;
       --font-title: 'Eurostile Extended', 'Eurostile', 'Michroma', sans-serif;
       --font-f1: 'Orbitron', 'Roboto', sans-serif; --font-body: 'Roboto', sans-serif; --font-accent: 'Montserrat', 'Roboto', sans-serif;
     }
@@ -58,6 +58,7 @@
     #app-empresa, #app-privacy, #app-adm { display: none; position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%; flex-direction: column; overflow: hidden; background: #000; z-index: 100; }
     #app-empresa.active-view, #app-privacy.active-view, #app-adm.active-view { display: flex; }
 
+    /* BOTTOM BAR (5 ABAS) */
     .app-bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 85; background: rgba(10,10,12,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1.5px solid var(--border); padding: 5px 6px calc(6px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
     .bnav-btn { position: relative; background: transparent; border: none; color: #9ca3af; flex-direction: column; gap: 2px; min-height: 46px; padding: 3px 2px; border-radius: 10px; font-size: 9.5px; text-transform: uppercase; }
     .bnav-btn .bnav-ico { font-size: 18px; line-height: 1; }
@@ -69,8 +70,19 @@
     .fab-whats-mobile.show { display: inline-flex; }
     .fab-whats-mobile:active { opacity: 1; }
 
-    .frozen-header { flex-shrink: 0; width: 100%; background: #000; border-bottom: 2px solid var(--orange); padding: 7px 12px; z-index: 50; }
+    /* PADRÃO UNIVERSAL DE BOTÃO SIMÉTRICO (ÍCONE EM CIMA + TEXTO EMBAIXO) */
+    .btn-tile {
+      display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
+      gap: 3px !important; min-height: 50px !important; height: 100%; padding: 6px 4px !important;
+      border-radius: 10px !important; font-size: 10px !important; line-height: 1.12 !important;
+      text-transform: uppercase; width: 100%; letter-spacing: 0.2px;
+    }
+    .btn-tile .t-ico { font-size: 16px; line-height: 1; display: block; }
+    .btn-tile .t-lbl { display: block; }
+
+    .frozen-header { flex-shrink: 0; width: 100%; background: #000; border-bottom: 2px solid var(--orange); padding: 7px 10px; z-index: 50; }
     .frozen-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .adm-top-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
     .emp-cmd-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; text-align: left; }
     .emp-cmd-tag { font-size: 9.5px; color: var(--orange); letter-spacing: 1px; text-transform: uppercase; font-weight: 900; }
     .emp-cmd-title { font-size: clamp(12px, 2vw, 17px); color: #fff; text-transform: uppercase; font-weight: 900; }
@@ -112,6 +124,7 @@
     .section-title { font-family: var(--font-title); font-size: clamp(13.5px, 2.5vw, 17px); letter-spacing: 1px; text-transform: uppercase; color: #fff; margin: 12px 0 8px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; font-weight: 900; text-align: center; }
     .section-title::before, .section-title::after { content: ""; flex: 1; max-width: 28px; height: 2px; background: var(--orange); border-radius: 2px; }
 
+    /* CARDS HORIZONTAIS COMPACTOS */
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 720px) { .grid { grid-template-columns: 1fr; gap: 7px; } }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 9px; display: grid; grid-template-columns: 78px minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "img title" "img desc" "img footer"; column-gap: 9px; row-gap: 3px; cursor: pointer; position: relative; align-items: center; overflow: hidden; width: 100%; }
@@ -139,6 +152,7 @@
     .qty-btn { background: transparent; color: var(--orange); border: none; font-size: 17px; width: 24px; min-height: 28px; padding: 0; }
     .qty-val { font-size: 13.5px; min-width: 14px; text-align: center; font-weight: 900; }
 
+    /* DESTAQUES */
     .destaques-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 6px 0; }
     .destaques-grid.single { grid-template-columns: 1fr; }
     @media (max-width: 680px) { .destaques-grid { grid-template-columns: 1fr; } }
@@ -151,6 +165,24 @@
     .dest-desc { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
     .dest-btn { width: 100%; background: var(--orange); color: #fff; border: none; padding: 8px 12px; border-radius: 9px; font-size: 12px; text-transform: uppercase; min-height: 38px; }
 
+    /* SACOLA PREMIUM ESTILO APP NATIVO (BLOCOS & DIVISORES) */
+    .checkout-view { display: none; max-width: 580px; margin: 0 auto 24px; padding: 0 10px; width: 100%; }
+    .checkout-view.open { display: block; }
+    .sacola-topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 2px 8px; border-bottom: 1px solid var(--border); margin-bottom: 2px; }
+    .sacola-back { width: 36px; min-width: 36px; height: 36px; min-height: 36px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); color: #fff; font-size: 18px; padding: 0; }
+    .sacola-title { font-family: var(--font-title); font-size: 15px; letter-spacing: 1px; color: #fff; }
+    .sacola-clear { background: transparent; border: none; color: #f87171; font-size: 12px; min-height: 34px; padding: 0 6px; text-transform: uppercase; }
+    .mode-underline-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1.5px solid var(--border); margin-bottom: 12px; }
+    .mode-utab { background: transparent; border: none; border-bottom: 3px solid transparent; border-radius: 0; color: var(--muted); font-size: 13px; padding: 10px 6px; min-height: 42px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .mode-utab.active { color: var(--orange); border-bottom-color: var(--orange); }
+    .cart-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px; }
+    .cart-block-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 7px; border-bottom: 1px solid #1e1e26; }
+    .cart-block-title { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: #fff; }
+    .cart-block-action { background: transparent; border: none; color: var(--orange); font-size: 11.5px; min-height: 28px; padding: 0 4px; text-transform: uppercase; }
+    .pickup-store-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #09090c; border: 1px solid #262630; border-left: 4px solid var(--orange); border-radius: 11px; padding: 11px; }
+    .pickup-badge-free { background: rgba(34,197,94,0.16); border: 1px solid var(--green); color: #4ade80; font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+
+    /* ABAS & CLUSTERS */
     .app-tab-view { display: none; max-width: 680px; margin: 8px auto 24px; padding: 0 12px; width: 100%; }
     .app-tab-view.open { display: block; }
     .app-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 13px 12px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; }
@@ -173,23 +205,17 @@
     .addr-suggest-list.show { display: flex; }
     .addr-suggest-item { background: transparent; border: none; border-bottom: 1px solid #22222a; color: #f4f4f5; padding: 9px 11px; text-align: left; justify-content: flex-start; font-size: 12.5px; font-weight: 700; min-height: 38px; border-radius: 0; }
 
-    .checkout-view { display: none; max-width: 580px; margin: 8px auto 24px; padding: 0 12px; width: 100%; }
-    .checkout-view.open { display: block; }
-    .modal { background: var(--surface); width: 100%; border-radius: 15px; border: 1.5px solid var(--orange); display: flex; flex-direction: column; overflow: hidden; }
-    .modal-header { padding: 11px 13px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
-    .modal-header h2 { font-family: var(--font-title); font-size: 16px; text-transform: uppercase; }
-    .modal-body { padding: 12px 12px 18px; display: flex; flex-direction: column; gap: 10px; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-weight: 900; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #1e1e26; font-weight: 900; }
+    .cart-item:last-child { border-bottom: none; padding-bottom: 0; }
     .cart-item-name { font-size: 13.5px; text-transform: uppercase; }
     .cart-item-price { font-size: 12.5px; color: var(--muted); }
     .field { display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 0; }
-    .field label { font-size: 10.5px; color: #f4f4f5; font-weight: 800; text-transform: uppercase; line-height: 1.2; }
-    .field input, .field select, .field textarea, .input { width: 100%; background: #050506; border: 1.5px solid var(--border); color: #fff; padding: 8px 10px; border-radius: 10px; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; min-height: 40px; height: 40px; }
+    .field label { font-size: 10.5px; color: #d4d4de; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
+    .field input, .field select, .field textarea, .input { width: 100%; background: #07070a; border: 1.5px solid var(--border); color: #fff; padding: 8px 10px; border-radius: 10px; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; min-height: 40px; height: 40px; }
     .input-compact { font-size: 12.5px !important; padding: 6px 8px !important; }
-    textarea.input { resize: none; height: 70px; }
+    textarea.input { resize: none; height: 68px; }
     .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: end; }
     .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
-    .toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
     .toggle-btn { background: var(--surface-2); border: 1.5px solid var(--border); color: var(--muted); padding: 9px; border-radius: 10px; font-size: 12px; text-transform: uppercase; width: 100%; }
     .toggle-btn.active { background: #1f140d; border-color: var(--orange); color: #fff; }
     .btn-orange { width: 100%; background: var(--orange); color: #fff; border: 1.5px solid var(--orange); padding: 9px 10px; border-radius: 10px; font-size: 12px; text-transform: uppercase; }
@@ -198,28 +224,26 @@
     .btn-blue { width: 100%; background: #0284c7; color: #fff; border: 1.5px solid var(--blue); padding: 9px 10px; border-radius: 10px; font-size: 11.5px; text-transform: uppercase; }
     .btn-sec { width: 100%; background: var(--surface-2); border: 1.5px solid var(--border); color: #fff; padding: 8px 10px; border-radius: 10px; font-size: 11.5px; text-transform: uppercase; }
     .btn-del-fast { width: 100%; background: #1f1215; color: #fca5a5; border: 1.5px solid var(--red); padding: 8px 10px; border-radius: 10px; font-size: 11.5px; text-transform: uppercase; }
-    .btn-whatsapp { width: 100%; background: #25D366; color: #052e16; border: none; padding: 12px; border-radius: 11px; font-size: 13.5px; text-transform: uppercase; }
+    .btn-whatsapp { width: 100%; background: #25D366; color: #052e16; border: none; padding: 13px; border-radius: 12px; font-size: 14px; text-transform: uppercase; }
     .btn-link-subtle { background: transparent; border: none; color: var(--gold); font-size: 11.5px; text-decoration: underline; min-height: 30px; padding: 2px 6px; }
-    .btn-stack-ico { flex-direction: column; gap: 3px; padding: 7px 4px; font-size: 10px; min-height: 48px; line-height: 1.1; }
-    .btn-stack-ico .b-ico { font-size: 16px; line-height: 1; }
 
-    .pickup-info { background: var(--surface-2); border-left: 4px solid var(--orange); padding: 10px; border-radius: 10px; font-size: 12.5px; color: #f4f4f5; text-align: center; }
     .pay-box { background: #08080a; border: 1.5px solid var(--green); border-radius: 11px; padding: 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 7px; }
     .pay-box.pagbank { border-color: #38bdf8; }
     .pix-qr { width: 150px; height: 150px; background: #fff; padding: 6px; border-radius: 9px; }
-    .totals { background: #050506; border: 1px solid var(--border); border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; font-weight: 900; }
+    .totals { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700; }
     .totals-row { display: flex; justify-content: space-between; color: var(--muted); }
-    .totals-row.discount { color: #4ade80; }
-    .totals-row.grand { border-top: 1px solid var(--border); padding-top: 6px; font-size: 17px; color: #fff; }
-    .loyalty-box { background: linear-gradient(155deg, #191206 0%, #0d0d10 100%); border: 1.5px solid var(--gold); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 7px; }
+    .totals-row.discount { color: #4ade80; font-weight: 900; }
+    .totals-row.grand { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 2px; font-size: 17px; color: #fff; font-weight: 900; }
+    .loyalty-box { background: linear-gradient(155deg, #191206 0%, #0d0d10 100%); border: 1px solid var(--gold); border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
     .loyalty-head { display: flex; justify-content: space-between; align-items: center; }
-    .loyalty-title { font-size: 11.5px; color: var(--gold); font-weight: 900; }
-    .loyalty-pts { font-family: var(--font-f1); font-size: 15px; color: #fff; }
-    .loyalty-progress { width: 100%; height: 7px; background: #26262c; border-radius: 999px; overflow: hidden; }
+    .loyalty-title { font-size: 11px; color: var(--gold); font-weight: 900; }
+    .loyalty-pts { font-family: var(--font-f1); font-size: 14px; color: #fff; }
+    .loyalty-progress { width: 100%; height: 6px; background: #26262c; border-radius: 999px; overflow: hidden; }
     .loyalty-progress-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold)); }
-    .split-pay-box { background: #0a0a0e; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .split-pay-box { background: #08080c; border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
     .split-rest-pill { background: #141418; border: 1px dashed var(--orange); border-radius: 8px; padding: 6px; font-size: 11.5px; color: #ff9d6e; text-align: center; }
 
+    /* MODAIS */
     .item-modal-bg, .adm-login-bg, .dyn-popup-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 980; display: none; pointer-events: none; align-items: center; justify-content: center; padding: 14px 12px; }
     .item-modal-bg.open, .adm-login-bg.open, .dyn-popup-bg.open { display: flex; pointer-events: auto; }
     .item-modal-card, .adm-login-box, .dyn-popup-card { position: relative; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; max-width: 410px; width: 100%; max-height: 88vh; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
@@ -233,6 +257,7 @@
     .cs-item-info { flex: 1; min-width: 0; text-align: left; }
     .cs-add-btn { flex-shrink: 0; width: auto !important; min-width: 96px; height: 34px; min-height: 34px; padding: 0 10px !important; font-size: 11px !important; white-space: nowrap !important; }
 
+    /* RODAPÉ & CENTRAL ADM */
     .cardapio-footer { max-width: 1040px; margin: 14px auto 0; padding: 10px 12px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
     .footer-bottom-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
     .btn-footer-gardo { background: var(--surface); color: #fff; border: 1.5px solid var(--orange); padding: 5px 12px; border-radius: 9px; min-height: 34px; font-size: 11px; }
@@ -240,7 +265,7 @@
 
     .sticky-adm-nav { position: sticky; top: 0; z-index: 45; background: #000; margin: 0 -12px 10px; padding: 7px 12px 9px; border-bottom: 2px solid var(--border); }
     .adm-tabs { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-    .adm-tab-btn { background: var(--surface); color: var(--muted); border: 1.5px solid var(--border); padding: 8px 4px; border-radius: 9px; font-size: 10.5px; text-transform: uppercase; min-height: 38px; }
+    .adm-tab-btn { background: var(--surface); color: var(--muted); border: 1.5px solid var(--border); }
     .adm-tab-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); }
     .adm-subpanel { display: none; } .adm-subpanel.active { display: block; }
     .adm-order-card { background: #08080b; border: 1.5px solid var(--border); border-left: 5px solid var(--gold); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
@@ -296,18 +321,18 @@
     </div>
   </div>
 
-  <!-- MODAL RESET DE SENHA DO CLIENTE -->
+  <!-- MODAL RESET DE SENHA -->
   <div class="dyn-popup-bg" id="reset-pass-modal" onclick="if(event.target===this) closeResetPassModal()">
     <div class="dyn-popup-card">
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeResetPassModal()">✕</button>
       <div class="item-modal-body" style="padding-top:18px;">
-        <h3 style="font-family:var(--font-title); font-size:14.5px; text-align:center;">🔑 REDEFINIR MINHA SENHA</h3>
-        <p style="font-size:12px; color:var(--muted); text-align:center;">Informe seu CPF e o WhatsApp cadastrado para criar uma nova senha na hora:</p>
-        <div class="field"><label for="rs-cpf">CPF Cadastrado *</label><input type="tel" id="rs-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div>
-        <div class="field"><label for="rs-whats">WhatsApp Cadastrado *</label><input type="tel" id="rs-whats" maxlength="22" placeholder="(62)993080815" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div>
-        <div class="field"><label for="rs-nova">Nova Senha (mín. 4 dígitos) *</label><div class="pass-wrap"><input type="password" id="rs-nova" class="input" placeholder="Digite a nova senha"><button type="button" class="pass-eye" onclick="togglePassEye('rs-nova', this)">👁️</button></div></div>
+        <h3 style="font-family:var(--font-title); font-size:14.5px; text-align:center;">🔑 REDEFINIR SENHA</h3>
+        <p style="font-size:12px; color:var(--muted); text-align:center;">Informe seu CPF e o WhatsApp cadastrado para criar uma nova senha:</p>
+        <div class="field"><label for="rs-cpf">CPF *</label><input type="tel" id="rs-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div>
+        <div class="field"><label for="rs-whats">WHATSAPP *</label><input type="tel" id="rs-whats" maxlength="22" placeholder="(62)993080815" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div>
+        <div class="field"><label for="rs-nova">NOVA SENHA *</label><div class="pass-wrap"><input type="password" id="rs-nova" class="input" placeholder="Mínimo 4 dígitos"><button type="button" class="pass-eye" onclick="togglePassEye('rs-nova', this)">👁️</button></div></div>
         <button type="button" class="btn-green" onclick="executarResetSenha()">✅ SALVAR NOVA SENHA</button>
-        <a class="btn-sec" href="https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!%20Esqueci%20minha%20senha%20e%20troquei%20de%20WhatsApp.%20Pode%20me%20ajudar%20a%20resetar%3F" target="_blank" rel="noopener">💬 TROQUEI DE NÚMERO (CHAMAR SUPORTE)</a>
+        <a class="btn-sec" href="https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!%20Esqueci%20minha%20senha%20e%20troquei%20de%20WhatsApp." target="_blank" rel="noopener">💬 TROQUEI DE NÚMERO (SUPORTE)</a>
       </div>
     </div>
   </div>
@@ -347,166 +372,185 @@
       </div>
     </div>
 
-    <!-- ABA 3: SACOLA / CHECKOUT -->
+    <!-- ABA 3: SACOLA PREMIUM (BLOCOS & DIVISORES ESTILO APP NATIVO) -->
     <div class="checkout-view" id="checkout-view">
-      <div class="modal">
-        <div class="modal-header">
-          <h2>🛒 SUA SACOLA</h2>
-          <div class="two-col" style="width:100%;">
-            <button type="button" class="btn-sec" onclick="openBottomTab('inicio')">← CARDÁPIO</button>
-            <button type="button" class="btn-del-fast" onclick="limparCarrinho()">🗑️ LIMPAR CARRINHO</button>
-          </div>
+      <div class="sacola-topbar">
+        <button type="button" class="sacola-back" aria-label="Voltar" onclick="openBottomTab('inicio')">‹</button>
+        <span class="sacola-title">SACOLA</span>
+        <button type="button" class="sacola-clear" onclick="limparCarrinho()">Limpar</button>
+      </div>
+
+      <div class="mode-underline-tabs">
+        <button type="button" class="mode-utab active" id="btn-delivery" onclick="setMode('delivery')">Entrega</button>
+        <button type="button" class="mode-utab" id="btn-retirada" onclick="setMode('retirada')">Retirada</button>
+      </div>
+
+      <!-- BLOCO 1: ENTREGA OU RETIRADA -->
+      <div class="cart-block" id="delivery-fields">
+        <div class="cart-block-head">
+          <span class="cart-block-title">📍 Entregar no endereço</span>
         </div>
-        <div class="modal-body">
-          <div id="cart-items-list"></div>
+        <div class="field">
+          <label for="addr-search">BUSCAR ENDEREÇO</label>
+          <input type="text" id="addr-search" placeholder="CEP ou nome da rua / setor..." oninput="buscarEnderecoDinamico('cart')">
+          <div id="addr-suggest-list" class="addr-suggest-list"></div>
+          <div id="cep-msg" style="font-size:11.5px; font-weight:700; color:var(--muted);"></div>
+        </div>
+        <input type="hidden" id="cust-lat"><input type="hidden" id="cust-lng">
+        <div class="two-col">
+          <div class="field"><label for="cust-cep">CEP</label><input type="tel" id="cust-cep" maxlength="9" placeholder="00000-000" oninput="saveState()"></div>
+          <div class="field"><label for="freight-select">TAXA *</label><select id="freight-select" class="input-compact" onchange="saveState(); renderCart();"></select></div>
+        </div>
+        <div class="field"><label for="cust-rua">RUA / AVENIDA *</label><input type="text" id="cust-rua" placeholder="Nome da rua" oninput="saveState()"></div>
+        <div class="field"><label for="cust-bairro">BAIRRO / SETOR *</label><input type="text" id="cust-bairro" placeholder="Setor / Bairro" oninput="saveState()"></div>
+        <div class="two-col">
+          <div class="field"><label for="cust-num">NÚMERO</label><input type="text" id="cust-num" placeholder="Opcional / S/N" oninput="saveState()"></div>
+          <div class="field"><label for="cust-comp">COMPLEMENTO</label><input type="text" id="cust-comp" placeholder="Qd, Lt, Apto" oninput="saveState()"></div>
+        </div>
+        <div class="field"><label for="cust-ref">REFERÊNCIA</label><input type="text" id="cust-ref" placeholder="Portão, portaria..." oninput="saveState()"></div>
+      </div>
 
-          <div class="field">
-            <label for="cust-phone">1. Seu WhatsApp (Identificação & Cluster) *</label>
-            <input type="tel" id="cust-phone" maxlength="22" placeholder="Ex: (62)993080815" oninput="handleCheckoutPhone(false)" onblur="handleCheckoutPhone(true)" onpaste="setTimeout(()=>handleCheckoutPhone(true),0)">
-            <div id="crm-status-pill" style="font-size:11.5px; font-weight:800;"></div>
+      <div class="cart-block" id="pickup-fields" style="display:none;">
+        <div class="cart-block-head"><span class="cart-block-title">🏪 Endereço de retirada</span></div>
+        <div class="pickup-store-card">
+          <div style="text-align:left;">
+            <strong style="font-size:13.5px; color:#fff;">GARDO BURGER</strong>
+            <div style="font-size:12px; color:var(--muted); margin-top:2px;">Rua Tupi, Qd 27 - Lt 23<br>Setor Urias Magalhães, Goiânia - GO</div>
           </div>
+          <span class="pickup-badge-free">Grátis</span>
+        </div>
+      </div>
 
-          <div id="loyalty-box" class="loyalty-box" style="display:none;">
-            <div class="loyalty-head"><span class="loyalty-title" id="loyalty-cluster-title">🏆 PADDOCK GARDO</span><span class="loyalty-pts" id="loyalty-pts-val">0 PTS</span></div>
-            <div class="loyalty-progress"><div class="loyalty-progress-fill" id="loyalty-progress-fill" style="width:0%;"></div></div>
-            <div id="loyalty-meta-txt" style="font-size:11.5px; color:var(--muted);"></div>
-          </div>
+      <!-- BLOCO 2: ITENS DA SACOLA -->
+      <div class="cart-block">
+        <div class="cart-block-head">
+          <span class="cart-block-title">🍔 Itens da sacola</span>
+          <button type="button" class="cart-block-action" onclick="openBottomTab('inicio')">+ Adicionar mais</button>
+        </div>
+        <div id="cart-items-list"></div>
+      </div>
 
-          <div class="field">
-            <label for="coupon-input">Cupom de Desconto</label>
-            <div class="two-col" style="grid-template-columns:1.35fr 0.65fr;">
-              <input type="text" id="coupon-input" placeholder="CÓDIGO" style="text-transform:uppercase;">
-              <button type="button" class="btn-sec" style="height:40px;" onclick="applyCoupon()">APLICAR</button>
-            </div>
-            <div id="coupon-msg" style="font-size:11.5px; font-weight:800;"></div>
-          </div>
+      <!-- BLOCO 3: SEUS DADOS (RÓTULOS LIMPOS) -->
+      <div class="cart-block">
+        <div class="cart-block-head"><span class="cart-block-title">👤 Seus dados</span></div>
+        <div class="field">
+          <label for="cust-phone">WHATSAPP *</label>
+          <input type="tel" id="cust-phone" maxlength="22" placeholder="(62)993080815" oninput="handleCheckoutPhone(false)" onblur="handleCheckoutPhone(true)" onpaste="setTimeout(()=>handleCheckoutPhone(true),0)">
+          <div id="crm-status-pill" style="font-size:11.5px; font-weight:800;"></div>
+        </div>
+        <div class="two-col">
+          <div class="field"><label for="cust-name">NOME *</label><input type="text" id="cust-name" placeholder="Seu nome" oninput="saveState()"></div>
+          <div class="field"><label for="cust-cpf">CPF</label><input type="tel" id="cust-cpf" class="input-compact" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this); saveState()"></div>
+        </div>
+        <div id="loyalty-box" class="loyalty-box" style="display:none;">
+          <div class="loyalty-head"><span class="loyalty-title" id="loyalty-cluster-title">🏆 PADDOCK GARDO</span><span class="loyalty-pts" id="loyalty-pts-val">0 PTS</span></div>
+          <div class="loyalty-progress"><div class="loyalty-progress-fill" id="loyalty-progress-fill" style="width:0%;"></div></div>
+          <div id="loyalty-meta-txt" style="font-size:11px; color:var(--muted);"></div>
+        </div>
+      </div>
 
-          <div class="toggle-group">
-            <button type="button" class="toggle-btn active" id="btn-delivery" onclick="setMode('delivery')">🛵 ENTREGA</button>
-            <button type="button" class="toggle-btn" id="btn-retirada" onclick="setMode('retirada')">🛍️ RETIRAR NA LOJA</button>
-          </div>
+      <!-- BLOCO 4: CUPOM -->
+      <div class="cart-block">
+        <div class="cart-block-head"><span class="cart-block-title">🎟️ Cupom</span></div>
+        <div class="two-col" style="grid-template-columns:1.35fr 0.65fr;">
+          <input type="text" id="coupon-input" placeholder="Digite o código" style="text-transform:uppercase;">
+          <button type="button" class="btn-sec" style="height:40px;" onclick="applyCoupon()">APLICAR</button>
+        </div>
+        <div id="coupon-msg" style="font-size:11.5px; font-weight:800;"></div>
+      </div>
 
-          <div class="two-col">
-            <div class="field"><label for="cust-name">Seu Nome *</label><input type="text" id="cust-name" placeholder="Ex: João Silva" oninput="saveState()"></div>
-            <div class="field"><label for="cust-cpf">CPF (Opcional)</label><input type="tel" id="cust-cpf" class="input-compact" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this); saveState()"></div>
-          </div>
-
-          <div id="delivery-fields" style="display:flex; flex-direction:column; gap:8px;">
-            <div class="field"><label for="freight-select">Região de Entrega (Taxa) *</label><select id="freight-select" onchange="saveState(); renderCart();"></select></div>
-            <div class="field">
-              <label for="addr-search">📍 Buscar Endereço (CEP, Rua ou Setor)</label>
-              <input type="text" id="addr-search" placeholder="CEP ou nome da rua/setor..." oninput="buscarEnderecoDinamico('cart')">
-              <div id="addr-suggest-list" class="addr-suggest-list"></div>
-              <div id="cep-msg" style="font-size:11.5px; font-weight:700; color:var(--muted);"></div>
-            </div>
-            <input type="hidden" id="cust-lat"><input type="hidden" id="cust-lng">
-            <div class="field"><label for="cust-cep">CEP</label><input type="tel" id="cust-cep" maxlength="9" placeholder="00000-000" oninput="saveState()"></div>
-            <div class="field"><label for="cust-rua">Rua / Avenida *</label><input type="text" id="cust-rua" placeholder="Preenchido pela busca ou digite aqui" oninput="saveState()"></div>
-            <div class="field"><label for="cust-bairro">Bairro / Setor *</label><input type="text" id="cust-bairro" placeholder="Ex: Setor Urias Magalhães" oninput="saveState()"></div>
+      <!-- BLOCO 5: PAGAMENTO & OBSERVAÇÕES -->
+      <div class="cart-block">
+        <div class="cart-block-head"><span class="cart-block-title">💳 Pagamento</span></div>
+        <div class="field">
+          <label for="pay-method">FORMA DE PAGAMENTO *</label>
+          <select id="pay-method" onchange="saveState(); renderCart();">
+            <option value="Pix">Pix (QR Code / Copia e Cola)</option>
+            <option value="Cartão de Crédito">Cartão de Crédito (PagBank)</option>
+            <option value="Cartão de Débito">Cartão de Débito (PagBank)</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+        </div>
+        <div class="split-pay-box">
+          <label style="display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:900; cursor:pointer;"><input type="checkbox" id="pay-split-toggle" style="width:17px; height:17px; accent-color:var(--orange);" onchange="toggleSplitPay()"> Dividir em 2 formas</label>
+          <div id="pay-split-fields" style="display:none; flex-direction:column; gap:7px;">
             <div class="two-col">
-              <div class="field"><label for="cust-num">Número (Opcional)</label><input type="text" id="cust-num" placeholder="Opcional / S/N" oninput="saveState()"></div>
-              <div class="field"><label for="cust-comp">Complemento</label><input type="text" id="cust-comp" placeholder="Qd, Lt, Apto" oninput="saveState()"></div>
+              <div class="field"><label for="pay-val-1">VALOR 1ª FORMA</label><input type="number" id="pay-val-1" step="0.01" min="0" placeholder="20.00" oninput="saveState(); renderCart();"></div>
+              <div class="field"><label for="pay-method-2">2ª FORMA</label><select id="pay-method-2" onchange="saveState(); renderCart();"><option value="Dinheiro">Dinheiro</option><option value="Pix">Pix</option><option value="Cartão de Crédito">Cartão de Crédito</option><option value="Cartão de Débito">Cartão de Débito</option></select></div>
             </div>
-            <div class="field"><label for="cust-ref">Ponto de Referência</label><input type="text" id="cust-ref" placeholder="Portão preto, portaria..." oninput="saveState()"></div>
+            <div class="split-rest-pill" id="pay-split-rest">Restante: R$ 0,00</div>
           </div>
-
-          <div id="pickup-fields" style="display:none;">
-            <div class="pickup-info"><strong>Retirada na Loja:</strong><br>Rua Tupi, Qd 27 - Lt 23, Setor Urias Magalhães, Goiânia - GO.</div>
-          </div>
-
-          <div class="field">
-            <label for="pay-method">Forma de Pagamento *</label>
-            <select id="pay-method" onchange="saveState(); renderCart();">
-              <option value="Pix">Pix (QR Code / Copia e Cola)</option>
-              <option value="Cartão de Crédito">Cartão de Crédito (PagBank)</option>
-              <option value="Cartão de Débito">Cartão de Débito (PagBank)</option>
-              <option value="Dinheiro">Dinheiro</option>
-            </select>
-          </div>
-
-          <div class="split-pay-box">
-            <label style="display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:900; cursor:pointer;"><input type="checkbox" id="pay-split-toggle" style="width:17px; height:17px; accent-color:var(--orange);" onchange="toggleSplitPay()"> 💳 DIVIDIR EM 2 FORMAS DE PAGAMENTO</label>
-            <div id="pay-split-fields" style="display:none; flex-direction:column; gap:7px;">
-              <div class="two-col">
-                <div class="field"><label for="pay-val-1">Valor 1ª Forma</label><input type="number" id="pay-val-1" step="0.01" min="0" placeholder="20.00" oninput="saveState(); renderCart();"></div>
-                <div class="field"><label for="pay-method-2">2ª Forma</label><select id="pay-method-2" onchange="saveState(); renderCart();"><option value="Dinheiro">Dinheiro</option><option value="Pix">Pix</option><option value="Cartão de Crédito">Cartão de Crédito</option><option value="Cartão de Débito">Cartão de Débito</option></select></div>
-              </div>
-              <div class="split-rest-pill" id="pay-split-rest">Restante: R$ 0,00</div>
-            </div>
-          </div>
-
-          <div class="field" id="troco-field" style="display:none;"><label for="cust-troco">Troco para quanto?</label><input type="text" id="cust-troco" placeholder="Ex: R$ 50,00" oninput="saveState()"></div>
-          <div id="payment-details-slot"></div>
-          <div class="field"><label for="cust-obs">Observações</label><textarea id="cust-obs" class="input" placeholder="Ex: Sem cebola, molho à parte..." oninput="saveState()"></textarea></div>
-          <div class="totals" id="totals-box"></div>
-          <button type="button" class="btn-whatsapp" onclick="triggerFinishFlow()">✅ CONFIRMAR PEDIDO</button>
-          <button type="button" class="btn-del-fast" onclick="excluirPedidoRascunho()">❌ EXCLUIR PEDIDO</button>
         </div>
+        <div class="field" id="troco-field" style="display:none;"><label for="cust-troco">TROCO PARA</label><input type="text" id="cust-troco" placeholder="Ex: R$ 50,00" oninput="saveState()"></div>
+        <div id="payment-details-slot"></div>
+        <div class="field"><label for="cust-obs">OBSERVAÇÕES</label><textarea id="cust-obs" class="input" placeholder="Sem cebola, molho à parte..." oninput="saveState()"></textarea></div>
+      </div>
+
+      <!-- BLOCO 6: RESUMO DE VALORES + CTA -->
+      <div class="cart-block">
+        <div class="cart-block-head"><span class="cart-block-title">🧾 Resumo de valores</span></div>
+        <div class="totals" id="totals-box"></div>
+        <button type="button" class="btn-whatsapp" id="btn-finish-order" onclick="triggerFinishFlow()">CONFIRMAR PEDIDO</button>
+        <button type="button" class="btn-link-subtle" style="color:#f87171; width:100%;" onclick="excluirPedidoRascunho()">Excluir pedido</button>
       </div>
     </div>
 
-    <!-- ABA 4: PADDOCK — LOGIN (CPF + SENHA) + RESET + CADASTRO COMPLETO + EDITAR PERFIL -->
+    <!-- ABA 4: PADDOCK (CPF + SENHA + EDITAR PERFIL) -->
     <div class="app-tab-view" id="paddock-view">
       <div class="section-title">🏆 PADDOCK & MINHA CONTA</div>
       <div id="paddock-auth-wrap">
-        <!-- 1. LOGIN COM CPF + SENHA (ACIMA DO CADASTRO) -->
         <div class="app-card login-top">
           <h3 style="font-family:var(--font-title); font-size:13.5px; text-align:center;">🔑 JÁ SOU CADASTRADO</h3>
-          <p style="font-size:12px; color:var(--muted); text-align:center;">Entre com seu CPF e senha para acessar seu cluster, pontos e histórico.</p>
-          <div class="field"><label for="pd-login-cpf">Seu CPF *</label><input type="tel" id="pd-login-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div>
-          <div class="field"><label for="pd-login-pass">Sua Senha *</label><div class="pass-wrap"><input type="password" id="pd-login-pass" class="input" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') loginCpfPaddock()"><button type="button" class="pass-eye" onclick="togglePassEye('pd-login-pass', this)">👁️</button></div></div>
-          <button type="button" id="btn-pd-login" class="btn-green" onclick="loginCpfPaddock()">🔓 ENTRAR NA MINHA CONTA</button>
+          <div class="field"><label for="pd-login-cpf">CPF *</label><input type="tel" id="pd-login-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div>
+          <div class="field"><label for="pd-login-pass">SENHA *</label><div class="pass-wrap"><input type="password" id="pd-login-pass" class="input" placeholder="Sua senha" onkeydown="if(event.key==='Enter') loginCpfPaddock()"><button type="button" class="pass-eye" onclick="togglePassEye('pd-login-pass', this)">👁️</button></div></div>
+          <button type="button" id="btn-pd-login" class="btn-green" onclick="loginCpfPaddock()">🔓 ENTRAR</button>
           <button type="button" class="btn-link-subtle" onclick="openResetPassModal()">Esqueci minha senha</button>
         </div>
 
-        <!-- 2. NOVO CADASTRO (CPF + SENHA + BUSCA DINÂMICA DE ENDEREÇO) -->
         <div class="app-card gold">
-          <h3 style="font-family:var(--font-title); font-size:13.5px; text-align:center;">🆕 CRIAR MINHA CONTA</h3>
-          <p style="font-size:12px; color:var(--muted); text-align:center;">Seu CPF é sua chave única: mesmo se trocar de número, seus pontos e histórico continuam salvos.</p>
-          <div class="field"><label for="pd-cli-cpf">CPF (Chave de Acesso) *</label><input type="tel" id="pd-cli-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div>
-          <div class="field"><label for="pd-cli-pass">Crie uma Senha (mín. 4 dígitos) *</label><div class="pass-wrap"><input type="password" id="pd-cli-pass" class="input" placeholder="Sua senha de acesso"><button type="button" class="pass-eye" onclick="togglePassEye('pd-cli-pass', this)">👁️</button></div></div>
-          <div class="field"><label for="pd-cli-name">Nome Completo *</label><input type="text" id="pd-cli-name" placeholder="Seu nome completo"></div>
-          <div class="field"><label for="pd-cli-phone">WhatsApp *</label><input type="tel" id="pd-cli-phone" maxlength="22" placeholder="(62)993080815" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div>
-
+          <h3 style="font-family:var(--font-title); font-size:13.5px; text-align:center;">🆕 CRIAR CONTA</h3>
+          <div class="field"><label for="pd-cli-cpf">CPF *</label><input type="tel" id="pd-cli-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div>
+          <div class="field"><label for="pd-cli-pass">SENHA *</label><div class="pass-wrap"><input type="password" id="pd-cli-pass" class="input" placeholder="Mínimo 4 dígitos"><button type="button" class="pass-eye" onclick="togglePassEye('pd-cli-pass', this)">👁️</button></div></div>
+          <div class="field"><label for="pd-cli-name">NOME COMPLETO *</label><input type="text" id="pd-cli-name" placeholder="Seu nome"></div>
+          <div class="field"><label for="pd-cli-phone">WHATSAPP *</label><input type="tel" id="pd-cli-phone" maxlength="22" placeholder="(62)993080815" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div>
           <div class="field">
-            <label for="pd-addr-search">📍 Buscar Endereço (CEP, Rua ou Setor)</label>
+            <label for="pd-addr-search">BUSCAR ENDEREÇO</label>
             <input type="text" id="pd-addr-search" placeholder="CEP ou nome da rua/setor..." oninput="buscarEnderecoDinamico('paddock')">
             <div id="pd-addr-suggest-list" class="addr-suggest-list"></div>
             <div id="pd-cep-msg" style="font-size:11.5px; font-weight:700; color:var(--muted);"></div>
           </div>
           <div class="field"><label for="pd-cli-cep">CEP</label><input type="tel" id="pd-cli-cep" maxlength="9" placeholder="00000-000"></div>
-          <div class="field"><label for="pd-cli-rua">Rua / Avenida</label><input type="text" id="pd-cli-rua" placeholder="Preenchido pela busca ou digite aqui"></div>
-          <div class="field"><label for="pd-cli-bairro">Bairro / Setor</label><input type="text" id="pd-cli-bairro" placeholder="Ex: Setor Urias Magalhães"></div>
+          <div class="field"><label for="pd-cli-rua">RUA / AVENIDA</label><input type="text" id="pd-cli-rua" placeholder="Nome da rua"></div>
+          <div class="field"><label for="pd-cli-bairro">BAIRRO / SETOR</label><input type="text" id="pd-cli-bairro" placeholder="Bairro / Setor"></div>
           <div class="two-col">
-            <div class="field"><label for="pd-cli-num">Número (Opcional)</label><input type="text" id="pd-cli-num" placeholder="Opcional / S/N"></div>
-            <div class="field"><label for="pd-cli-comp">Complemento</label><input type="text" id="pd-cli-comp" placeholder="Qd, Lt, Apto"></div>
+            <div class="field"><label for="pd-cli-num">NÚMERO</label><input type="text" id="pd-cli-num" placeholder="Opcional / S/N"></div>
+            <div class="field"><label for="pd-cli-comp">COMPLEMENTO</label><input type="text" id="pd-cli-comp" placeholder="Qd, Lt, Apto"></div>
           </div>
           <button type="button" id="btn-pd-cad" class="btn-orange" onclick="cadastrarPaddockCliente()">🏁 CADASTRAR & ENTRAR</button>
         </div>
       </div>
 
-      <!-- PERFIL LOGADO + EDITAR DADOS / TROCAR SENHA -->
       <div id="paddock-profile-box" style="display:none;"></div>
       <div id="paddock-edit-card" class="app-card" style="display:none; border-color:var(--orange);">
-        <h3 style="font-size:13.5px; text-transform:uppercase; color:var(--gold);">✏️ ATUALIZAR MEUS DADOS / SENHA</h3>
-        <div class="field"><label for="ed-cli-name">Nome Completo *</label><input type="text" id="ed-cli-name"></div>
-        <div class="field"><label for="ed-cli-phone">WhatsApp *</label><input type="tel" id="ed-cli-phone" maxlength="22" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div>
+        <h3 style="font-size:13.5px; text-transform:uppercase; color:var(--gold);">✏️ ATUALIZAR DADOS / SENHA</h3>
+        <div class="field"><label for="ed-cli-name">NOME *</label><input type="text" id="ed-cli-name"></div>
+        <div class="field"><label for="ed-cli-phone">WHATSAPP *</label><input type="tel" id="ed-cli-phone" maxlength="22" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div>
         <div class="field">
-          <label for="ed-addr-search">📍 Buscar Novo Endereço (CEP ou Rua)</label>
-          <input type="text" id="ed-addr-search" placeholder="CEP ou nome da rua/setor..." oninput="buscarEnderecoDinamico('edit')">
+          <label for="ed-addr-search">BUSCAR ENDEREÇO</label>
+          <input type="text" id="ed-addr-search" placeholder="CEP ou rua..." oninput="buscarEnderecoDinamico('edit')">
           <div id="ed-addr-suggest-list" class="addr-suggest-list"></div>
           <div id="ed-cep-msg" style="font-size:11.5px; font-weight:700; color:var(--muted);"></div>
         </div>
         <div class="field"><label for="ed-cli-cep">CEP</label><input type="tel" id="ed-cli-cep" maxlength="9"></div>
-        <div class="field"><label for="ed-cli-rua">Rua / Avenida</label><input type="text" id="ed-cli-rua"></div>
-        <div class="field"><label for="ed-cli-bairro">Bairro / Setor</label><input type="text" id="ed-cli-bairro"></div>
+        <div class="field"><label for="ed-cli-rua">RUA / AVENIDA</label><input type="text" id="ed-cli-rua"></div>
+        <div class="field"><label for="ed-cli-bairro">BAIRRO / SETOR</label><input type="text" id="ed-cli-bairro"></div>
         <div class="two-col">
-          <div class="field"><label for="ed-cli-num">Número (Opcional)</label><input type="text" id="ed-cli-num"></div>
-          <div class="field"><label for="ed-cli-comp">Complemento</label><input type="text" id="ed-cli-comp"></div>
+          <div class="field"><label for="ed-cli-num">NÚMERO</label><input type="text" id="ed-cli-num"></div>
+          <div class="field"><label for="ed-cli-comp">COMPLEMENTO</label><input type="text" id="ed-cli-comp"></div>
         </div>
-        <div class="field"><label for="ed-cli-newpass">Nova Senha (deixe em branco para manter)</label><div class="pass-wrap"><input type="password" id="ed-cli-newpass" class="input" placeholder="Opcional"><button type="button" class="pass-eye" onclick="togglePassEye('ed-cli-newpass', this)">👁️</button></div></div>
+        <div class="field"><label for="ed-cli-newpass">NOVA SENHA</label><div class="pass-wrap"><input type="password" id="ed-cli-newpass" class="input" placeholder="Deixe vazio para manter"><button type="button" class="pass-eye" onclick="togglePassEye('ed-cli-newpass', this)">👁️</button></div></div>
         <div class="two-col">
-          <button type="button" class="btn-green" onclick="salvarEdicaoPerfilCliente()">💾 SALVAR DADOS</button>
+          <button type="button" class="btn-green" onclick="salvarEdicaoPerfilCliente()">💾 SALVAR</button>
           <button type="button" class="btn-sec" onclick="fecharEdicaoPerfilCliente()">CANCELAR</button>
         </div>
       </div>
@@ -515,7 +559,7 @@
     <!-- ABA 5: MEUS PEDIDOS -->
     <div class="app-tab-view" id="pedidos-view">
       <div class="section-title">🧾 MEUS PEDIDOS</div>
-      <div style="margin-bottom:8px;"><button type="button" class="btn-sec" onclick="atualizarPedidosOnline()">🔄 ATUALIZAR STATUS AGORA</button></div>
+      <div style="margin-bottom:8px;"><button type="button" class="btn-sec" onclick="atualizarPedidosOnline()">🔄 ATUALIZAR STATUS</button></div>
       <div class="sub-pill-tabs" id="my-orders-tabs">
         <button type="button" class="toggle-btn active" id="ped-sub-agora" onclick="switchMyOrdersTab('agora')">⚡ PEDIDO ATUAL</button>
         <button type="button" class="toggle-btn" id="ped-sub-hist" onclick="switchMyOrdersTab('hist')">📜 HISTÓRICO</button>
@@ -543,31 +587,31 @@
     <div class="scroll-body"><div class="scroll-inner" style="padding-top:12px;"><div class="app-card"><h3>POLÍTICA DE PRIVACIDADE</h3><p style="font-size:13px; color:var(--muted);">Coletamos apenas os dados necessários para entrega, atendimento via WhatsApp e programa de pontos Paddock Gardo. Contato: (62) 98285-1065.</p></div></div></div>
   </div>
 
-  <!-- CENTRAL GERENCIAL ADM (SSO + ATUALIZAR ONLINE) -->
+  <!-- CENTRAL GERENCIAL ADM (100% SIMÉTRICA: ÍCONE EM CIMA + TEXTO EMBAIXO EM TODOS OS BOTÕES) -->
   <div id="app-adm">
     <div class="frozen-header">
-      <div class="frozen-inner">
-        <button type="button" class="btn-back-priv" onclick="openAppView('cardapio')">← CARDÁPIO</button>
-        <button type="button" class="btn-green" style="width:auto; min-height:34px; padding:0 10px; font-size:10.5px;" onclick="atualizarTudoAdmOnline()">🔄 ATUALIZAR</button>
-        <button type="button" class="btn-del-fast" style="width:auto; min-height:34px; padding:0 10px; font-size:10.5px;" onclick="logoutAdmSession()">🚪 SAIR</button>
+      <div class="adm-top-grid">
+        <button type="button" class="btn-orange btn-tile" onclick="openAppView('cardapio')"><span class="t-ico">🍔</span><span class="t-lbl">CARDÁPIO</span></button>
+        <button type="button" class="btn-green btn-tile" onclick="atualizarTudoAdmOnline()"><span class="t-ico">🔄</span><span class="t-lbl">ATUALIZAR</span></button>
+        <button type="button" class="btn-del-fast btn-tile" onclick="logoutAdmSession()"><span class="t-ico">🚪</span><span class="t-lbl">SAIR</span></button>
       </div>
     </div>
     <div class="scroll-body" id="adm-scroll">
       <div class="scroll-inner">
         <div class="sticky-adm-nav">
           <nav class="adm-tabs">
-            <button type="button" class="adm-tab-btn active" id="adm-tab-live" onclick="switchAdmTab('live')">⚡ PEDIDOS</button>
-            <button type="button" class="adm-tab-btn" id="adm-tab-msgs" onclick="switchAdmTab('msgs')">💬 MENSAGENS</button>
-            <button type="button" class="adm-tab-btn" id="adm-tab-modulos" onclick="switchAdmTab('modulos')">🛠️ PAINÉIS</button>
+            <button type="button" class="adm-tab-btn btn-tile active" id="adm-tab-live" onclick="switchAdmTab('live')"><span class="t-ico">⚡</span><span class="t-lbl">PEDIDOS</span></button>
+            <button type="button" class="adm-tab-btn btn-tile" id="adm-tab-msgs" onclick="switchAdmTab('msgs')"><span class="t-ico">💬</span><span class="t-lbl">MENSAGENS</span></button>
+            <button type="button" class="adm-tab-btn btn-tile" id="adm-tab-modulos" onclick="switchAdmTab('modulos')"><span class="t-ico">🛠️</span><span class="t-lbl">PAINÉIS</span></button>
           </nav>
         </div>
 
         <div id="adm-panel-live" class="adm-subpanel active">
           <div class="app-card" style="gap:8px;">
-            <div class="field"><label for="adm-search-q">🔍 Buscar por Nome ou WhatsApp</label><input type="text" id="adm-search-q" class="input input-compact" placeholder="Nome ou +55 62..." oninput="handleAdmSearchInput(this)" onpaste="setTimeout(()=>handleAdmSearchInput(document.getElementById('adm-search-q')),0)"></div>
+            <div class="field"><label for="adm-search-q">BUSCAR NOME OU WHATSAPP</label><input type="text" id="adm-search-q" class="input input-compact" placeholder="Nome ou +55 62..." oninput="handleAdmSearchInput(this)" onpaste="setTimeout(()=>handleAdmSearchInput(document.getElementById('adm-search-q')),0)"></div>
             <div class="two-col">
-              <div class="field"><label for="adm-filter-date">📅 Data</label><input type="date" id="adm-filter-date" class="input input-compact" onchange="document.getElementById('adm-filter-month').value=''; renderAdmLiveOrders()"></div>
-              <div class="field"><label for="adm-filter-month">🗓️ Mês</label><input type="month" id="adm-filter-month" class="input input-compact" onchange="document.getElementById('adm-filter-date').value=''; renderAdmLiveOrders()"></div>
+              <div class="field"><label for="adm-filter-date">DATA</label><input type="date" id="adm-filter-date" class="input input-compact" onchange="document.getElementById('adm-filter-month').value=''; renderAdmLiveOrders()"></div>
+              <div class="field"><label for="adm-filter-month">MÊS</label><input type="month" id="adm-filter-month" class="input input-compact" onchange="document.getElementById('adm-filter-date').value=''; renderAdmLiveOrders()"></div>
             </div>
             <div class="two-col">
               <select id="adm-live-filter" class="input input-compact" onchange="renderAdmLiveOrders()">
@@ -583,13 +627,13 @@
 
         <div id="adm-panel-msgs" class="adm-subpanel">
           <div class="app-card">
-            <h3 style="font-size:14px; text-transform:uppercase; color:var(--gold);">✏️ EDITAR MENSAGENS DOS BOTÕES</h3>
+            <h3 style="font-size:14px; text-transform:uppercase; color:var(--gold);">✏️ MENSAGENS DOS BOTÕES</h3>
             <p style="font-size:11.5px; color:var(--muted);">Variáveis: <strong>{NOME}</strong>, <strong>{PEDIDO}</strong>, <strong>{TOTAL}</strong>, <strong>{PIX}</strong></p>
-            <div class="field"><label for="msg-tpl-chapa">🔥 Na Chapa</label><textarea id="msg-tpl-chapa" class="input"></textarea></div>
-            <div class="field"><label for="msg-tpl-pix">💳 Pix Pendente</label><textarea id="msg-tpl-pix" class="input"></textarea></div>
-            <div class="field"><label for="msg-tpl-rota">🛵 Rota Entrega</label><textarea id="msg-tpl-rota" class="input"></textarea></div>
-            <div class="field"><label for="msg-tpl-pronto">🛍️ Pronto Retirada</label><textarea id="msg-tpl-pronto" class="input"></textarea></div>
-            <div class="field"><label for="msg-tpl-entregue">⭐ Entregue / Avaliação</label><textarea id="msg-tpl-entregue" class="input"></textarea></div>
+            <div class="field"><label for="msg-tpl-chapa">NA CHAPA</label><textarea id="msg-tpl-chapa" class="input"></textarea></div>
+            <div class="field"><label for="msg-tpl-pix">PIX PENDENTE</label><textarea id="msg-tpl-pix" class="input"></textarea></div>
+            <div class="field"><label for="msg-tpl-rota">ROTA ENTREGA</label><textarea id="msg-tpl-rota" class="input"></textarea></div>
+            <div class="field"><label for="msg-tpl-pronto">PRONTO RETIRADA</label><textarea id="msg-tpl-pronto" class="input"></textarea></div>
+            <div class="field"><label for="msg-tpl-entregue">ENTREGUE / AVALIAÇÃO</label><textarea id="msg-tpl-entregue" class="input"></textarea></div>
             <button type="button" class="btn-green" onclick="salvarMensagensAdm()">💾 SALVAR MENSAGENS</button>
           </div>
         </div>
@@ -611,9 +655,9 @@
     <div class="adm-login-box">
       <button type="button" class="item-modal-x" onclick="closeAdmAuth()">✕</button>
       <div class="item-modal-body" style="padding-top:18px;">
-        <h3 style="font-family:var(--font-title); font-size:15px; text-align:center;">🔐 ACESSO GERENCIAL — ADM</h3>
-        <div class="field"><label for="adm-pin-input">Senha de Administrador</label><div class="pass-wrap"><input type="password" id="adm-pin-input" class="input" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') unlockAdmCentral()"><button type="button" class="pass-eye" onclick="togglePassEye('adm-pin-input', this)">👁️</button></div></div>
-        <button type="button" class="btn-orange" onclick="unlockAdmCentral()">🔓 ENTRAR NO PAINEL ADM</button>
+        <h3 style="font-family:var(--font-title); font-size:15px; text-align:center;">🔐 ACESSO ADM</h3>
+        <div class="field"><label for="adm-pin-input">SENHA</label><div class="pass-wrap"><input type="password" id="adm-pin-input" class="input" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') unlockAdmCentral()"><button type="button" class="pass-eye" onclick="togglePassEye('adm-pin-input', this)">👁️</button></div></div>
+        <button type="button" class="btn-orange" onclick="unlockAdmCentral()">🔓 ENTRAR</button>
       </div>
     </div>
   </div>
@@ -659,7 +703,7 @@
   let SITE_CFG = Object.assign({}, DEFAULT_SITE_CFG);
   let HORARIO = { modoManual: "AUTO", diasAbertos: [0,3,4,5,6], abertura: "18:30", fechamento: "23:00", horariosPorDia: {}, textoHorario: "QUA A DOM 18H30 ÀS 23H00" };
   let PAGAMENTO = { pixChave: "+5562982851065", pixNome: "ALAN CLEI PAIVA LIZARDO", pixCidade: "GOIANIA", pagbankLink: "" };
-  let FRETE_CFG = { modo: "FIXO", f1Label: "Até 4 km", f1Val: 5, f2Label: "4 a 8 km", f2Val: 7, f3Label: "Acima de 8 km (Consultar Uber Envios)", freeOn: false, freeMin: 80, freeScope: "F1" };
+  let FRETE_CFG = { modo: "FIXO", f1Label: "Até 4 km", f1Val: 5, f2Label: "4 a 8 km", f2Val: 7, f3Label: "Acima de 8 km (A consultar)", freeOn: false, freeMin: 80, freeScope: "F1" };
   window.PADDOCK_REGRAS_SITE = { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10 };
 
   let ADMIN_PIN = (function(){ try { return localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) { return ""; } })();
@@ -668,8 +712,7 @@
   let currentPixCode = "", lastOrderWaUrl = "", isSubmittingOrder = false, activeCliente = null, lastCrmLookupPhone = "";
   let myOrdersTab = "agora", myOrdersCache = [], addrSearchTimer = null, addrSuggestionsMap = { cart: [], paddock: [], edit: [] };
   let csTimer = null, csRemainingMs = 10000, csPaused = false, csShownForOrder = false;
-  let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), firstAdmLoad = true;
-  let loggedClientData = null;
+  let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), firstAdmLoad = true, loggedClientData = null;
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -867,7 +910,6 @@
   }
   function aplicarCupomVitrine(code) { activeCoupon = code; document.getElementById("coupon-input").value = code; saveState(); toast(`CUPOM ${code} APLICADO!`); openBottomTab(Object.keys(cart).length ? "sacola" : "inicio"); }
 
-  /* BUSCA DINÂMICA UNIFICADA (CARRINHO, CADASTRO & EDITAR PERFIL) */
   function buscarEnderecoDinamico(ctx) {
     const ids = ctx === "paddock" ? { s: "pd-addr-search", l: "pd-addr-suggest-list", m: "pd-cep-msg", cep: "pd-cli-cep", rua: "pd-cli-rua", bai: "pd-cli-bairro" }
       : (ctx === "edit" ? { s: "ed-addr-search", l: "ed-addr-suggest-list", m: "ed-cep-msg", cep: "ed-cli-cep", rua: "ed-cli-rua", bai: "ed-cli-bairro" }
@@ -883,7 +925,7 @@
         document.getElementById(ids.cep).value = d.cep || digits;
         if (d.logradouro) document.getElementById(ids.rua).value = d.logradouro;
         if (d.bairro) document.getElementById(ids.bai).value = d.bairro;
-        listEl.classList.remove("show"); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço preenchido pelo CEP!";
+        listEl.classList.remove("show"); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço preenchido!";
         if (ctx === "cart") saveState();
       }).catch(() => {});
       return;
@@ -917,7 +959,7 @@
 
   function limparCarrinho() { if (!Object.keys(cart).length) return; if (!confirm("Limpar toda a sacola?")) return; cart = {}; activeCoupon = null; saveState(); renderMenu(); renderCart(); openBottomTab("inicio"); }
   function excluirPedidoRascunho() { if (!confirm("Excluir este pedido?")) return; cart = {}; activeCoupon = null; saveState(); renderMenu(); openBottomTab("inicio"); }
-  function setMode(mode, skipSave) { orderMode = mode; document.getElementById("btn-delivery").classList.toggle("active", mode === "delivery"); document.getElementById("btn-retirada").classList.toggle("active", mode === "retirada"); document.getElementById("delivery-fields").style.display = mode === "delivery" ? "flex" : "none"; document.getElementById("pickup-fields").style.display = mode === "retirada" ? "block" : "none"; if (!skipSave) { saveState(); renderCart(); } }
+  function setMode(mode, skipSave) { orderMode = mode; document.getElementById("btn-delivery").classList.toggle("active", mode === "delivery"); document.getElementById("btn-retirada").classList.toggle("active", mode === "retirada"); document.getElementById("delivery-fields").style.display = mode === "delivery" ? "flex" : "none"; document.getElementById("pickup-fields").style.display = mode === "retirada" ? "flex" : "none"; if (!skipSave) { saveState(); renderCart(); } }
   function toggleSplitPay() { const on = !!document.getElementById("pay-split-toggle")?.checked; document.getElementById("pay-split-fields").style.display = on ? "flex" : "none"; saveState(); renderCart(); }
 
   function applyCoupon() {
@@ -942,8 +984,8 @@
           if (activeCliente) {
             syncClienteToCheckout(activeCliente, false);
             const cl = getClusterByMonthPts(activeCliente.pontosMes ?? activeCliente.pontos ?? 0);
-            if (p) { p.style.color = "#4ade80"; p.textContent = `✓ ${activeCliente.nome} • Nível ${cl.ico} ${cl.nome}${cl.pct > 0 ? ` (${cl.pct}% OFF)` : ""}`; }
-          } else if (p) { p.style.color = "#fbbf24"; p.textContent = "🆕 Cadastro automático no Paddock!"; }
+            if (p) { p.style.color = "#4ade80"; p.textContent = `✓ ${activeCliente.nome} • ${cl.ico} ${cl.nome}${cl.pct > 0 ? ` (${cl.pct}% OFF)` : ""}`; }
+          } else if (p) { p.textContent = ""; }
           renderLoyaltyBox(); renderCart();
         }).catch(() => {});
     }
@@ -967,15 +1009,20 @@
     if (digits.length < 10) { box.style.display = "none"; return; }
     box.style.display = "flex";
     const pts = Number(activeCliente?.pontos || 0), cl = getClusterByMonthPts(activeCliente?.pontosMes ?? pts);
-    document.getElementById("loyalty-cluster-title").textContent = `${cl.ico} CLUSTER ${cl.nome} (${cl.pct}% OFF FIXO)`;
+    document.getElementById("loyalty-cluster-title").textContent = `${cl.ico} CLUSTER ${cl.nome} (${cl.pct}% OFF)`;
     document.getElementById("loyalty-pts-val").textContent = `${pts} PTS`;
     document.getElementById("loyalty-progress-fill").style.width = `${Math.min(100, Math.round((pts / 350) * 100))}%`;
-    document.getElementById("loyalty-meta-txt").textContent = cl.pct > 0 ? `🎉 Desconto mensal de ${cl.pct}% aplicado automaticamente!` : "Acumule 50 pts no mês para subir ao nível Bronze (3% OFF).";
+    document.getElementById("loyalty-meta-txt").textContent = cl.pct > 0 ? `🎉 Desconto mensal de ${cl.pct}% ativo!` : "Acumule 50 pts no mês para liberar 3% OFF fixo.";
   }
 
   function renderCart() {
-    const list = document.getElementById("cart-items-list"), entries = Object.entries(cart);
-    if (!entries.length) { list.innerHTML = `<div style="text-align:center; padding:24px 10px; color:var(--muted);">🛒 Sacola vazia.<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">VER CARDÁPIO</button></div>`; document.getElementById("totals-box").innerHTML = ""; return; }
+    const list = document.getElementById("cart-items-list"), entries = Object.entries(cart), btnFin = document.getElementById("btn-finish-order");
+    if (!entries.length) {
+      list.innerHTML = `<div style="text-align:center; padding:18px 8px; color:var(--muted);">🛒 Sacola vazia.<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">VER CARDÁPIO</button></div>`;
+      document.getElementById("totals-box").innerHTML = "";
+      if (btnFin) btnFin.textContent = "CONFIRMAR PEDIDO";
+      return;
+    }
     list.innerHTML = entries.map(([id, q]) => { const it = MENU.find(x => x.id === id); if (!it) return ""; return `<div class="cart-item"><div><div class="cart-item-name">${q}x ${esc(it.name)}</div><div class="cart-item-price">${fmt(it.price * q)}</div></div><div class="qty-ctrl"><button type="button" class="qty-btn" onclick="remItem('${escJs(id)}')">−</button><span class="qty-val">${q}</span><button type="button" class="qty-btn" onclick="addItem('${escJs(id)}')">+</button></div></div>`; }).join("");
 
     const sub = getSubtotal(), discCupom = getDiscount(sub), discCluster = getClusterDiscount(sub), discTotal = Math.min(sub, discCupom + discCluster);
@@ -984,14 +1031,15 @@
     let freightVal = 0, freightText = "Grátis", isConsult = false;
     if (orderMode === "delivery") {
       const raw = selFull.split("|")[0];
-      if (raw === "consultar") { isConsult = true; freightText = "A consultar (Uber Envios)"; }
-      else if (freeInfo.eligible) { freightVal = 0; freightText = "R$ 0,00 (🎉 Frete Grátis)"; }
+      if (raw === "consultar") { isConsult = true; freightText = "A consultar"; }
+      else if (freeInfo.eligible) { freightVal = 0; freightText = "Grátis"; }
       else { freightVal = parseFloat(raw) || 0; freightText = freightVal === 0 ? "Grátis" : fmt(freightVal); }
-    } else freightText = "R$ 0,00 (Retirar na loja)";
+    } else freightText = "Grátis";
 
     const freeBanner = (freeInfo.active && !freeInfo.blockedScope) ? (freeInfo.eligible ? `<div style="background:#07190e; border:1px solid var(--green); color:#4ade80; border-radius:8px; padding:6px; font-size:11.5px; text-align:center;">🎉 VOCÊ LIBEROU FRETE GRÁTIS!</div>` : `<div style="background:#191206; border:1px dashed var(--gold); color:#fde68a; border-radius:8px; padding:6px; font-size:11.5px; text-align:center;">🚚 Faltam <strong>${fmt(freeInfo.missing)}</strong> para FRETE GRÁTIS!</div>`) : "";
     const finalVal = Math.max(0, sub - discTotal) + freightVal, totalText = isConsult ? `${fmt(Math.max(0, sub - discTotal))} + Frete` : fmt(finalVal);
-    document.getElementById("totals-box").innerHTML = `${freeBanner}<div class="totals-row"><span>Subtotal</span><span>${fmt(sub)}</span></div>${discCluster > 0 ? `<div class="totals-row discount"><span>Cluster ${cl.nome} (${cl.pct}% OFF)</span><span>− ${fmt(discCluster)}</span></div>` : ""}${discCupom > 0 ? `<div class="totals-row discount"><span>Cupom (${esc(activeCoupon)})</span><span>− ${fmt(discCupom)}</span></div>` : ""}<div class="totals-row"><span>Delivery</span><span>${esc(freightText)}</span></div><div class="totals-row grand"><span>TOTAL</span><span>${totalText}</span></div>`;
+    document.getElementById("totals-box").innerHTML = `${freeBanner}<div class="totals-row"><span>Subtotal</span><span>${fmt(sub)}</span></div>${discCluster > 0 ? `<div class="totals-row discount"><span>Cluster ${cl.nome} (${cl.pct}% OFF)</span><span>− ${fmt(discCluster)}</span></div>` : ""}${discCupom > 0 ? `<div class="totals-row discount"><span>Cupom (${esc(activeCoupon)})</span><span>− ${fmt(discCupom)}</span></div>` : ""}<div class="totals-row"><span>${orderMode === "retirada" ? "Retirada" : "Entrega"}</span><span style="${freightText === 'Grátis' ? 'color:#4ade80; font-weight:900;' : ''}">${esc(freightText)}</span></div><div class="totals-row grand"><span>Total</span><span>${totalText}</span></div>`;
+    if (btnFin) btnFin.textContent = `CONFIRMAR PEDIDO • ${totalText}`;
 
     const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Dinheiro";
     const val1 = Math.max(0, Math.min(finalVal, parseDec(document.getElementById("pay-val-1")?.value || 0))), val2 = Math.max(0, Number((finalVal - val1).toFixed(2)));
@@ -1023,7 +1071,7 @@
     if (!Object.keys(cart).length) { toast("ADICIONE PELO MENOS 1 ITEM", true); return; }
     if (!checkStoreOpen()) { toast(getNextOpenMessage(), true); return; }
     const digits = formatWhatsInputEl(document.getElementById("cust-phone"), true), name = document.getElementById("cust-name").value.trim();
-    if (digits.length < 10 || !name) { toast("PREENCHA SEU WHATSAPP E NOME", true); return; }
+    if (digits.length < 10 || !name) { toast("PREENCHA WHATSAPP E NOME", true); return; }
     if (orderMode === "delivery" && (!document.getElementById("cust-rua").value.trim() || !document.getElementById("cust-bairro").value.trim())) { toast("INFORME RUA E BAIRRO PARA ENTREGA", true); return; }
     const csItems = (SITE_CFG.crossSellOn !== false && !csShownForOrder) ? getCrossSellItems() : [];
     if (csItems.length) { openCrossSellPopup(csItems); return; }
@@ -1048,7 +1096,6 @@
   function addCrossSellItem(id, btn) { pauseCrossSellTimer(); addItem(id); if (btn) { btn.textContent = "✓ ADICIONADO"; btn.disabled = true; btn.className = "btn-green cs-add-btn"; } }
   function proceedAfterCrossSell() { clearInterval(csTimer); document.getElementById("crosssell-popup-bg").classList.remove("open"); finalizeAndDispatchOrder(); }
 
-  /* REGISTRO AUTOMÁTICO + POP-UP WHATSAPP */
   function montarComandaOficial(d) {
     const isRet = String(d.servico || "").toUpperCase().includes("RETIRAR");
     const endBlock = isRet ? "" : `Região: ${d.regiao}\n${d.cep ? "CEP: " + d.cep + "\n" : ""}Endereço: ${d.rua}, Nº ${d.numero || "S/N"}${d.complemento ? " - " + d.complemento : ""}\nBairro: ${d.bairro}\n${d.referencia ? "Referência: " + d.referencia + "\n" : ""}`;
@@ -1099,111 +1146,69 @@
   function openWhatsAppFromDonePopup() { if (lastOrderWaUrl) window.open(lastOrderWaUrl, "_blank", "noopener"); closeOrderDonePopup(); }
   function closeOrderDonePopup() { document.getElementById("order-done-popup-bg").classList.remove("open"); }
 
-  /* ABA 4: AUTENTICAÇÃO CPF + SENHA, CADASTRO, EDITAR PERFIL & RESET DE SENHA */
+  /* ABA 4: PADDOCK (CPF + SENHA + RESET + EDITAR PERFIL) */
   function openResetPassModal() { document.getElementById("reset-pass-modal").classList.add("open"); }
   function closeResetPassModal() { document.getElementById("reset-pass-modal").classList.remove("open"); }
   async function executarResetSenha() {
     const cpf = cleanCpf(document.getElementById("rs-cpf").value), whats = formatWhatsInputEl(document.getElementById("rs-whats"), true), novaSenha = document.getElementById("rs-nova").value.trim();
-    if (cpf.length !== 11 || whats.length < 10 || novaSenha.length < 4) { toast("PREENCHA CPF, WHATSAPP E NOVA SENHA (4+)", true); return; }
+    if (cpf.length !== 11 || whats.length < 10 || novaSenha.length < 4) { toast("PREENCHA CPF, WHATSAPP E NOVA SENHA", true); return; }
     const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockResetSenha", cpf, whatsapp: whats, novaSenha }) })).json().catch(() => null);
-    if (!r?.ok) { toast(r?.error || "ERRO AO REDEFINIR SENHA", true); return; }
-    closeResetPassModal();
-    document.getElementById("pd-login-cpf").value = document.getElementById("rs-cpf").value;
-    document.getElementById("pd-login-pass").value = novaSenha;
-    toast("SENHA REDEFINIDA! ENTRANDO...");
-    loginCpfPaddock();
+    if (!r?.ok) { toast(r?.error || "ERRO AO REDEFINIR", true); return; }
+    closeResetPassModal(); document.getElementById("pd-login-cpf").value = document.getElementById("rs-cpf").value; document.getElementById("pd-login-pass").value = novaSenha;
+    toast("SENHA REDEFINIDA! ENTRANDO..."); loginCpfPaddock();
   }
-
-  function loadPaddockClienteAuto() {
-    const saved = getSavedClientAuth();
-    if (saved) autenticarESincronizarPaddock(saved.cpf, saved.senha, false);
-  }
-
+  function loadPaddockClienteAuto() { const saved = getSavedClientAuth(); if (saved) autenticarESincronizarPaddock(saved.cpf, saved.senha, false); }
   async function loginCpfPaddock() {
     const cpf = cleanCpf(document.getElementById("pd-login-cpf").value), senha = document.getElementById("pd-login-pass").value.trim();
     if (cpf.length !== 11 || !senha) { toast("INFORME CPF E SENHA", true); return; }
-    const btn = document.getElementById("btn-pd-login");
-    if (btn) { btn.disabled = true; btn.textContent = "⏳ ENTRANDO..."; }
+    const btn = document.getElementById("btn-pd-login"); if (btn) { btn.disabled = true; btn.textContent = "⏳ ENTRANDO..."; }
     await autenticarESincronizarPaddock(cpf, senha, true);
-    if (btn) { btn.disabled = false; btn.textContent = "🔓 ENTRAR NA MINHA CONTA"; }
+    if (btn) { btn.disabled = false; btn.textContent = "🔓 ENTRAR"; }
   }
-
   async function cadastrarPaddockCliente() {
-    const cpf = cleanCpf(document.getElementById("pd-cli-cpf").value), senha = document.getElementById("pd-cli-pass").value.trim();
-    const nome = document.getElementById("pd-cli-name").value.trim(), whatsapp = formatWhatsInputEl(document.getElementById("pd-cli-phone"), true);
+    const cpf = cleanCpf(document.getElementById("pd-cli-cpf").value), senha = document.getElementById("pd-cli-pass").value.trim(), nome = document.getElementById("pd-cli-name").value.trim(), whatsapp = formatWhatsInputEl(document.getElementById("pd-cli-phone"), true);
     const cep = document.getElementById("pd-cli-cep").value.trim(), rua = document.getElementById("pd-cli-rua").value.trim(), bairro = document.getElementById("pd-cli-bairro").value.trim(), numero = document.getElementById("pd-cli-num").value.trim(), complemento = document.getElementById("pd-cli-comp").value.trim();
     if (cpf.length !== 11 || senha.length < 4 || !nome || whatsapp.length < 10) { toast("PREENCHA CPF, SENHA (4+), NOME E WHATSAPP", true); return; }
-    const btn = document.getElementById("btn-pd-cad");
-    if (btn) { btn.disabled = true; btn.textContent = "⏳ CADASTRANDO..."; }
+    const btn = document.getElementById("btn-pd-cad"); if (btn) { btn.disabled = true; btn.textContent = "⏳ CADASTRANDO..."; }
     const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockCadastrarCliente", cpf, senha, nome, whatsapp, cep, rua, bairro, numero, complemento }) })).json().catch(() => null);
     if (btn) { btn.disabled = false; btn.textContent = "🏁 CADASTRAR & ENTRAR"; }
     if (!r?.ok) { toast(r?.error || "ERRO AO CADASTRAR", true); return; }
     try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf, senha, whatsapp: r.cliente?.whatsapp || whatsapp })); } catch (e) {}
-    toast("CADASTRO REALIZADO COM SUCESSO!");
-    renderPaddockProfile(r.cliente, r.extrato || [], false);
+    toast("CADASTRO REALIZADO!"); renderPaddockProfile(r.cliente, r.extrato || [], false);
   }
-
   async function autenticarESincronizarPaddock(cpf, senha, showToast) {
-    const box = document.getElementById("paddock-profile-box");
-    box.style.display = "block"; box.innerHTML = `<div class="app-card" style="text-align:center;">⏳ Carregando sua conta...</div>`;
+    const box = document.getElementById("paddock-profile-box"); box.style.display = "block"; box.innerHTML = `<div class="app-card" style="text-align:center;">⏳ Carregando...</div>`;
     try {
       const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockLoginCliente", cpf, senha }) })).json();
       if (!r?.ok) { box.style.display = "none"; toast(r?.error || "CPF OU SENHA INVÁLIDOS", true); if (!showToast) sairPaddockCliente(); return; }
       try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf, senha, whatsapp: r.cliente?.whatsapp || "" })); } catch (e) {}
       renderPaddockProfile(r.cliente, r.extrato || [], !!r.bloqueado);
-      if (showToast) toast("BEM-VINDO DE VOLTA!");
+      if (showToast) toast("BEM-VINDO!");
     } catch (e) { box.innerHTML = `<div class="app-card">Erro de conexão.</div>`; }
   }
-
   function renderPaddockProfile(cli, extrato, bloqueado) {
-    loggedClientData = cli || null; activeCliente = cli || null;
-    if (cli) syncClienteToCheckout(cli, true);
-    document.getElementById("paddock-auth-wrap").style.display = "none";
-    document.getElementById("paddock-edit-card").style.display = "none";
+    loggedClientData = cli || null; activeCliente = cli || null; if (cli) syncClienteToCheckout(cli, true);
+    document.getElementById("paddock-auth-wrap").style.display = "none"; document.getElementById("paddock-edit-card").style.display = "none";
     const box = document.getElementById("paddock-profile-box"); box.style.display = "block";
     if (bloqueado) { box.innerHTML = `<div class="app-card" style="text-align:center;"><h3>🔒 Paddock Pausado</h3><button type="button" class="btn-sec" onclick="sairPaddockCliente()">SAIR</button></div>`; return; }
     const pts = Number(cli?.pontos || 0), ptsMes = Number(cli?.pontosMes ?? 0), cl = getClusterByMonthPts(ptsMes);
     const clustersHtml = `<div class="cluster-grid">${CLUSTERS_5.map(c => `<div class="cluster-pill ${c.nome === cl.nome ? 'active' : ''}"><span>${c.ico} ${c.nome}</span><span>${c.pct}% OFF</span><span>${c.minPts}+</span></div>`).join("")}</div>`;
     const extHtml = (extrato || []).slice(0, 8).map(e => `<div style="display:flex; justify-content:space-between; font-size:12px; padding:5px 0; border-bottom:1px solid #222;"><span>${fmtDataBr(e.data)} • ${esc(e.obs || e.origem)}</span><strong style="color:${e.pontos >= 0 ? '#4ade80' : '#f87171'};">${e.pontos >= 0 ? '+' : ''}${e.pontos}</strong></div>`).join("");
-    box.innerHTML = `<div class="app-card gold"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><div><div style="font-size:11px; color:var(--gold); font-weight:900;">${cl.ico} CLUSTER ${cl.nome} • ${cl.pct}% OFF</div><strong style="font-size:16px;">${esc(cli?.nome || "PILOTO")}</strong></div><div style="display:flex; gap:5px;"><button type="button" class="btn-sec" style="width:auto; padding:0 9px; min-height:32px; font-size:10.5px;" onclick="loadPaddockClienteAuto()">🔄</button><button type="button" class="btn-del-fast" style="width:auto; padding:0 9px; min-height:32px; font-size:10.5px;" onclick="sairPaddockCliente()">SAIR</button></div></div><div style="font-family:var(--font-f1); font-size:28px; color:#fff;">${pts} <span style="font-size:13px; color:var(--gold);">PTS (30D)</span></div><div style="font-size:11.5px; color:var(--muted);">Pontos no mês atual: <strong>${ptsMes} pts</strong> (zera dia 1º)</div>${clustersHtml}<button type="button" class="btn-orange" onclick="abrirEdicaoPerfilCliente()">✏️ ATUALIZAR MEUS DADOS / SENHA</button></div><div class="app-card"><h4 style="font-size:13px;">🧾 Últimos Lançamentos</h4>${extHtml || '<div style="font-size:12px; color:var(--muted);">Sem movimentações.</div>'}</div>`;
+    box.innerHTML = `<div class="app-card gold"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><div><div style="font-size:11px; color:var(--gold); font-weight:900;">${cl.ico} CLUSTER ${cl.nome} • ${cl.pct}% OFF</div><strong style="font-size:16px;">${esc(cli?.nome || "PILOTO")}</strong></div><div style="display:flex; gap:5px;"><button type="button" class="btn-sec" style="width:auto; padding:0 9px; min-height:32px; font-size:10.5px;" onclick="loadPaddockClienteAuto()">🔄</button><button type="button" class="btn-del-fast" style="width:auto; padding:0 9px; min-height:32px; font-size:10.5px;" onclick="sairPaddockCliente()">SAIR</button></div></div><div style="font-family:var(--font-f1); font-size:28px; color:#fff;">${pts} <span style="font-size:13px; color:var(--gold);">PTS (30D)</span></div><div style="font-size:11.5px; color:var(--muted);">Pontos no mês atual: <strong>${ptsMes} pts</strong></div>${clustersHtml}<button type="button" class="btn-orange" onclick="abrirEdicaoPerfilCliente()">✏️ ATUALIZAR MEUS DADOS / SENHA</button></div><div class="app-card"><h4 style="font-size:13px;">🧾 Últimos Lançamentos</h4>${extHtml || '<div style="font-size:12px; color:var(--muted);">Sem movimentações.</div>'}</div>`;
   }
-
-  function abrirEdicaoPerfilCliente() {
-    if (!loggedClientData) return;
-    document.getElementById("ed-cli-name").value = loggedClientData.nome || "";
-    document.getElementById("ed-cli-phone").value = formatWhatsGardo(loggedClientData.whatsapp || "", true);
-    document.getElementById("ed-cli-cep").value = loggedClientData.cep || "";
-    document.getElementById("ed-cli-rua").value = loggedClientData.rua || "";
-    document.getElementById("ed-cli-bairro").value = loggedClientData.bairro || "";
-    document.getElementById("ed-cli-num").value = loggedClientData.numero || "";
-    document.getElementById("ed-cli-comp").value = loggedClientData.complemento || "";
-    document.getElementById("ed-cli-newpass").value = "";
-    document.getElementById("paddock-edit-card").style.display = "flex";
-  }
+  function abrirEdicaoPerfilCliente() { if (!loggedClientData) return; document.getElementById("ed-cli-name").value = loggedClientData.nome || ""; document.getElementById("ed-cli-phone").value = formatWhatsGardo(loggedClientData.whatsapp || "", true); document.getElementById("ed-cli-cep").value = loggedClientData.cep || ""; document.getElementById("ed-cli-rua").value = loggedClientData.rua || ""; document.getElementById("ed-cli-bairro").value = loggedClientData.bairro || ""; document.getElementById("ed-cli-num").value = loggedClientData.numero || ""; document.getElementById("ed-cli-comp").value = loggedClientData.complemento || ""; document.getElementById("ed-cli-newpass").value = ""; document.getElementById("paddock-edit-card").style.display = "flex"; }
   function fecharEdicaoPerfilCliente() { document.getElementById("paddock-edit-card").style.display = "none"; }
-
   async function salvarEdicaoPerfilCliente() {
     const auth = getSavedClientAuth(); if (!auth) return;
-    const nome = document.getElementById("ed-cli-name").value.trim(), whatsapp = formatWhatsInputEl(document.getElementById("ed-cli-phone"), true);
-    const cep = document.getElementById("ed-cli-cep").value.trim(), rua = document.getElementById("ed-cli-rua").value.trim(), bairro = document.getElementById("ed-cli-bairro").value.trim(), numero = document.getElementById("ed-cli-num").value.trim(), complemento = document.getElementById("ed-cli-comp").value.trim();
-    const novaSenha = document.getElementById("ed-cli-newpass").value.trim();
+    const nome = document.getElementById("ed-cli-name").value.trim(), whatsapp = formatWhatsInputEl(document.getElementById("ed-cli-phone"), true), cep = document.getElementById("ed-cli-cep").value.trim(), rua = document.getElementById("ed-cli-rua").value.trim(), bairro = document.getElementById("ed-cli-bairro").value.trim(), numero = document.getElementById("ed-cli-num").value.trim(), complemento = document.getElementById("ed-cli-comp").value.trim(), novaSenha = document.getElementById("ed-cli-newpass").value.trim();
     if (!nome || whatsapp.length < 10) { toast("INFORME NOME E WHATSAPP", true); return; }
     const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockAtualizarPerfil", cpf: auth.cpf, senhaAtual: auth.senha, nome, whatsapp, cep, rua, bairro, numero, complemento, novaSenha }) })).json().catch(() => null);
     if (!r?.ok) { toast(r?.error || "ERRO AO SALVAR", true); return; }
     const nextPass = novaSenha || auth.senha;
     try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf: auth.cpf, senha: nextPass, whatsapp: r.cliente?.whatsapp || whatsapp })); } catch (e) {}
-    fecharEdicaoPerfilCliente();
-    toast("DADOS ATUALIZADOS COM SUCESSO!");
-    autenticarESincronizarPaddock(auth.cpf, nextPass, false);
+    fecharEdicaoPerfilCliente(); toast("DADOS ATUALIZADOS!"); autenticarESincronizarPaddock(auth.cpf, nextPass, false);
   }
-
-  function sairPaddockCliente() {
-    loggedClientData = null;
-    try { localStorage.removeItem(PADDOCK_CLI_KEY); } catch (e) {}
-    document.getElementById("paddock-profile-box").style.display = "none";
-    document.getElementById("paddock-edit-card").style.display = "none";
-    document.getElementById("paddock-auth-wrap").style.display = "block";
-  }
+  function sairPaddockCliente() { loggedClientData = null; try { localStorage.removeItem(PADDOCK_CLI_KEY); } catch (e) {} document.getElementById("paddock-profile-box").style.display = "none"; document.getElementById("paddock-edit-card").style.display = "none"; document.getElementById("paddock-auth-wrap").style.display = "block"; }
 
   /* ABA 5: MEUS PEDIDOS */
   function switchMyOrdersTab(t) { myOrdersTab = t; document.getElementById("ped-sub-agora").classList.toggle("active", t === "agora"); document.getElementById("ped-sub-hist").classList.toggle("active", t === "hist"); renderMyOrders(); }
@@ -1226,7 +1231,7 @@
     let list = myOrdersCache.filter(p => myOrdersTab === "agora" ? !isFinal(p) : isFinal(p));
     if (!logged) list = list.slice(0, 1);
     if (!list.length) {
-      box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted); padding:20px;">${myOrdersTab === "agora" ? "Nenhum pedido em andamento no momento." : "Seu histórico está vazio."}<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">🍔 FAZER PEDIDO</button>${!logged ? `<button type="button" class="btn-sec" onclick="openBottomTab('paddock')">🏆 ENTRAR NO PADDOCK (VER HISTÓRICO)</button>` : ""}</div>`;
+      box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted); padding:20px;">${myOrdersTab === "agora" ? "Nenhum pedido em andamento no momento." : "Seu histórico está vazio."}<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">🍔 FAZER PEDIDO</button>${!logged ? `<button type="button" class="btn-sec" onclick="openBottomTab('paddock')">🏆 ENTRAR NO PADDOCK (HISTÓRICO)</button>` : ""}</div>`;
       return;
     }
     box.innerHTML = list.map(p => {
@@ -1238,7 +1243,7 @@
   }
   function pedirNovamente(pedidoId) { const p = myOrdersCache.find(x => x.id === pedidoId); if (!p || !Array.isArray(p.itens)) return; p.itens.forEach(it => { const m = MENU.find(x => x.id === it.id && x.ativo && !x.pausado); if (m) cart[m.id] = (cart[m.id] || 0) + Number(it.qty || 1); }); saveState(); renderMenu(); openBottomTab("sacola"); }
 
-  /* CENTRAL GERENCIAL ADM (SSO + ATUALIZAR ONLINE) */
+  /* CENTRAL GERENCIAL ADM (100% PADRONIZADA: ÍCONE EM CIMA + TEXTO EMBAIXO) */
   function openAdmAuth() {
     if (!ADMIN_PIN) { try { ADMIN_PIN = localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) {} }
     if (ADMIN_PIN) { openAppView("adm"); return; }
@@ -1250,9 +1255,8 @@
     const pin = (document.getElementById("adm-pin-input")?.value || "").trim(); if (!pin) { toast("DIGITE A SENHA", true); return; }
     const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "login", pin }) })).json().catch(() => null);
     if (!r?.ok) { toast("SENHA INCORRETA", true); return; }
-    ADMIN_PIN = pin;
-    try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {}
-    closeAdmAuth(); openAppView("adm"); toast("ACESSO FULL LIBERADO, SENHOR ALAN!");
+    ADMIN_PIN = pin; try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {}
+    closeAdmAuth(); openAppView("adm"); toast("ACESSO FULL LIBERADO!");
   }
   function logoutAdmSession() { ADMIN_PIN = ""; try { localStorage.removeItem(ADM_SSO_KEY); } catch (e) {} openAppView("cardapio"); toast("SESSÃO ADM ENCERRADA."); }
   function switchAdmTab(t) { document.querySelectorAll(".adm-tab-btn").forEach(b => b.classList.remove("active")); document.querySelectorAll(".adm-subpanel").forEach(p => p.classList.remove("active")); document.getElementById("adm-tab-" + t)?.classList.add("active"); document.getElementById("adm-panel-" + t)?.classList.add("active"); if (t === "msgs") loadAdmMsgInputs(); }
@@ -1279,7 +1283,7 @@
       if (firstAdmLoad) { knownAdmIds = new Set(ids); firstAdmLoad = false; }
       else { if (ids.some(id => !knownAdmIds.has(id))) toast("🚨 NOVO PEDIDO NA CHAPA!"); ids.forEach(id => knownAdmIds.add(id)); }
       renderAdmLiveOrders();
-      if (showToast) toast("FILA E SISTEMA ATUALIZADOS!");
+      if (showToast) toast("FILA ATUALIZADA!");
     } catch (e) {}
   }
 
@@ -1300,9 +1304,29 @@
     box.innerHTML = list.map(p => {
       const isRet = String(p.servico || "").includes("RETIRAR"), stCls = p.status === "PAGO" ? "st-pago" : (p.status === "CANCELADO" ? "st-cancelado" : "");
       const etapasBtns = isRet
-        ? `<button type="button" class="btn-orange btn-stack-ico" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')"><span class="b-ico">🔥</span><span>NA CHAPA</span></button><button type="button" class="btn-blue btn-stack-ico" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','PRONTO_RETIRADA')"><span class="b-ico">🛍️</span><span>PRONTO</span></button><button type="button" class="btn-green btn-stack-ico" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','RETIRADO')"><span class="b-ico">✅</span><span>RETIRADO</span></button>`
-        : `<button type="button" class="btn-orange btn-stack-ico" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')"><span class="b-ico">🔥</span><span>NA CHAPA</span></button><button type="button" class="btn-blue btn-stack-ico" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','SAIU_ENTREGA')"><span class="b-ico">🛵</span><span>ROTA ENTREGA</span></button><button type="button" class="btn-green btn-stack-ico" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','ENTREGUE')"><span class="b-ico">✅</span><span>ENTREGUE</span></button>`;
-      return `<div class="adm-order-card ${stCls}"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:14px;">${esc(p.id)} • ${esc(p.cliente)}</strong><span style="font-size:11px; font-weight:900; color:var(--gold); white-space:nowrap;">📅 ${fmtDataBr(p.data)} 🕒 ${esc(p.hora)}</span></div><div style="font-size:12px; color:var(--muted);">📱 ${esc(p.whatsapp)} • <strong>${esc(p.servico)}</strong> • ${esc(p.enderecoCompleto || p.bairro)}<br>🍔 <strong style="color:#fff;">${esc(p.resumo)}</strong><br>💳 ${esc(p.pagamento)} • <strong style="color:#4ade80;">${fmt(p.total)}</strong> • <span style="color:var(--orange);">${esc(p.status)} / ${esc(p.etapa)}</span></div><div class="three-col">${etapasBtns}</div><div class="two-col">${p.status !== "PAGO" ? `<button type="button" class="btn-green" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PAGO')">✅ MARCAR PAGO</button>` : `<button type="button" class="btn-gold" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PENDENTE')">⏳ PENDENTE</button>`}<button type="button" class="btn-sec" onclick="copiarComandaOficialAdm('${escJs(p.id)}')">📋 COPIAR COMANDA</button></div><div class="two-col">${!isRet ? `<button type="button" class="btn-orange" onclick="abrirUberEnvios('${escJs(p.id)}')">🛵 UBER ENVIOS</button>` : `<button type="button" class="btn-blue" onclick="enviarMsgPreDefinida('${escJs(p.id)}','PRONTO')">🛍️ MSG: PRONTO</button>`}<button type="button" class="btn-sec" onclick="enviarMsgPreDefinida('${escJs(p.id)}','CHAPA')">💬 MSG: NA CHAPA</button></div><div class="two-col"><button type="button" class="btn-sec" onclick="enviarMsgPreDefinida('${escJs(p.id)}','PIX')">💳 MSG: PIX</button><button type="button" class="btn-sec" onclick="enviarMsgPreDefinida('${escJs(p.id)}','${isRet ? "ENTREGUE" : "ROTA"}')">${isRet ? "⭐ MSG: ENTREGUE" : "🛵 MSG: ROTA"}</button></div><div class="two-col"><button type="button" class="btn-del-fast" onclick="cancelarPedidoAdm('${escJs(p.id)}')">🚫 CANCELAR</button><button type="button" class="btn-del-fast" onclick="excluirPedidoAdm('${escJs(p.id)}')">🗑️ EXCLUIR</button></div></div>`;
+        ? `<button type="button" class="btn-orange btn-tile" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')"><span class="t-ico">🔥</span><span class="t-lbl">NA CHAPA</span></button><button type="button" class="btn-blue btn-tile" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','PRONTO_RETIRADA')"><span class="t-ico">🛍️</span><span class="t-lbl">PRONTO</span></button><button type="button" class="btn-green btn-tile" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','RETIRADO')"><span class="t-ico">✅</span><span class="t-lbl">RETIRADO</span></button>`
+        : `<button type="button" class="btn-orange btn-tile" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')"><span class="t-ico">🔥</span><span class="t-lbl">NA CHAPA</span></button><button type="button" class="btn-blue btn-tile" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','SAIU_ENTREGA')"><span class="t-ico">🛵</span><span class="t-lbl">ROTA ENTREGA</span></button><button type="button" class="btn-green btn-tile" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','ENTREGUE')"><span class="t-ico">✅</span><span class="t-lbl">ENTREGUE</span></button>`;
+      return `<div class="adm-order-card ${stCls}">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:14px;">${esc(p.id)} • ${esc(p.cliente)}</strong><span style="font-size:11px; font-weight:900; color:var(--gold); white-space:nowrap;">📅 ${fmtDataBr(p.data)} 🕒 ${esc(p.hora)}</span></div>
+        <div style="font-size:12px; color:var(--muted);">📱 ${esc(p.whatsapp)} • <strong>${esc(p.servico)}</strong> • ${esc(p.enderecoCompleto || p.bairro)}<br>🍔 <strong style="color:#fff;">${esc(p.resumo)}</strong><br>💳 ${esc(p.pagamento)} • <strong style="color:#4ade80;">${fmt(p.total)}</strong> • <span style="color:var(--orange);">${esc(p.status)} / ${esc(p.etapa)}</span></div>
+        <div class="three-col">${etapasBtns}</div>
+        <div class="two-col">
+          ${p.status !== "PAGO" ? `<button type="button" class="btn-green btn-tile" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PAGO')"><span class="t-ico">✅</span><span class="t-lbl">MARCAR PAGO</span></button>` : `<button type="button" class="btn-gold btn-tile" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PENDENTE')"><span class="t-ico">⏳</span><span class="t-lbl">PENDENTE</span></button>`}
+          <button type="button" class="btn-sec btn-tile" onclick="copiarComandaOficialAdm('${escJs(p.id)}')"><span class="t-ico">📋</span><span class="t-lbl">COMANDA</span></button>
+        </div>
+        <div class="two-col">
+          ${!isRet ? `<button type="button" class="btn-orange btn-tile" onclick="abrirRotaEntrega('${escJs(p.id)}')"><span class="t-ico">📍</span><span class="t-lbl">ABRIR ROTA</span></button>` : `<button type="button" class="btn-blue btn-tile" onclick="enviarMsgPreDefinida('${escJs(p.id)}','PRONTO')"><span class="t-ico">🛍️</span><span class="t-lbl">MSG: PRONTO</span></button>`}
+          <button type="button" class="btn-sec btn-tile" onclick="enviarMsgPreDefinida('${escJs(p.id)}','CHAPA')"><span class="t-ico">💬</span><span class="t-lbl">MSG: CHAPA</span></button>
+        </div>
+        <div class="two-col">
+          <button type="button" class="btn-sec btn-tile" onclick="enviarMsgPreDefinida('${escJs(p.id)}','PIX')"><span class="t-ico">💳</span><span class="t-lbl">MSG: PIX</span></button>
+          <button type="button" class="btn-sec btn-tile" onclick="enviarMsgPreDefinida('${escJs(p.id)}','${isRet ? "ENTREGUE" : "ROTA"}')"><span class="t-ico">${isRet ? "⭐" : "🛵"}</span><span class="t-lbl">${isRet ? "MSG: ENTREGUE" : "MSG: ROTA"}</span></button>
+        </div>
+        <div class="two-col">
+          <button type="button" class="btn-del-fast btn-tile" onclick="cancelarPedidoAdm('${escJs(p.id)}')"><span class="t-ico">🚫</span><span class="t-lbl">CANCELAR</span></button>
+          <button type="button" class="btn-del-fast btn-tile" onclick="excluirPedidoAdm('${escJs(p.id)}')"><span class="t-ico">🗑️</span><span class="t-lbl">EXCLUIR</span></button>
+        </div>
+      </div>`;
     }).join("");
   }
 
@@ -1310,7 +1334,7 @@
   async function mudarStatusPedidoAdm(pedidoId, status) { const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateOrderStatus", pin: ADMIN_PIN, pedidoId, status }) })).json(); if (r?.ok) { toast(`STATUS: ${status}`); broadcastEcossistema("adm"); refreshAdmLive(false); } }
   async function cancelarPedidoAdm(pedidoId) { const mot = prompt("Motivo do cancelamento:", "CLIENTE DESISTIU"); if (mot === null) return; const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateOrderStatus", pin: ADMIN_PIN, pedidoId, status: "CANCELADO", motivo: mot }) })).json(); if (r?.ok) { toast("PEDIDO CANCELADO!"); broadcastEcossistema("adm"); refreshAdmLive(false); } }
   async function excluirPedidoAdm(pedidoId) { if (!confirm(`Excluir permanentemente o pedido ${pedidoId}?`)) return; const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "deleteOrder", pin: ADMIN_PIN, pedidoId }) })).json(); if (r?.ok) { toast("PEDIDO EXCLUÍDO!"); broadcastEcossistema("adm"); refreshAdmLive(false); } }
-  function abrirUberEnvios(pedidoId) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const addr = p.enderecoCompleto || `${p.bairro}, Goiania, GO`; let url = `https://m.uber.com/ul/?action=setPickup&pickup[latitude]=${LOJA_GEO.lat}&pickup[longitude]=${LOJA_GEO.lng}&pickup[nickname]=${encodeURIComponent(LOJA_GEO.nome)}&pickup[formatted_address]=${encodeURIComponent(LOJA_GEO.end)}&dropoff[nickname]=${encodeURIComponent(p.cliente || "Cliente Gardo")}&dropoff[formatted_address]=${encodeURIComponent(addr)}`; if (p.lat && p.lng) url += `&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lng}`; window.open(url, "_blank", "noopener"); }
+  function abrirRotaEntrega(pedidoId) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const addr = p.enderecoCompleto || `${p.bairro}, Goiania, GO`; let url = `https://m.uber.com/ul/?action=setPickup&pickup[latitude]=${LOJA_GEO.lat}&pickup[longitude]=${LOJA_GEO.lng}&pickup[nickname]=${encodeURIComponent(LOJA_GEO.nome)}&pickup[formatted_address]=${encodeURIComponent(LOJA_GEO.end)}&dropoff[nickname]=${encodeURIComponent(p.cliente || "Cliente Gardo")}&dropoff[formatted_address]=${encodeURIComponent(addr)}`; if (p.lat && p.lng) url += `&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lng}`; window.open(url, "_blank", "noopener"); }
   function enviarMsgPreDefinida(pedidoId, tipo) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const tel = cleanWhatsDigits(p.whatsapp, true); if (tel.length < 10) { toast("TELEFONE INVÁLIDO", true); return; } const tpls = Object.assign({}, DEFAULT_ADM_MSGS, SITE_CFG.admMsgs || {}); const txt = String(tpls[tipo] || tpls.CHAPA).replace(/\{NOME\}/g, p.cliente || "").replace(/\{PEDIDO\}/g, p.id || "").replace(/\{TOTAL\}/g, fmt(p.total)).replace(/\{PIX\}/g, PAGAMENTO.pixChave || ""); window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(txt)}`, "_blank", "noopener"); }
   function copiarComandaOficialAdm(pedidoId) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const prodBlock = Array.isArray(p.itens) && p.itens.length ? p.itens.map(it => `${it.qty}x ${it.name} - R$ ${fmtNum(Number(it.price || 0) * Number(it.qty || 1))}`).join("\n") + "\n" : String(p.resumo || "").replace(/\s*\|\s*/g, "\n") + "\n"; const txt = montarComandaOficial({ pedidoId: p.id, dataStr: fmtDataBr(p.data), horaStr: p.hora, servico: p.servico, cliente: p.cliente, whatsapp: p.whatsapp, regiao: p.bairro, cep: p.cep, rua: p.enderecoCompleto || p.bairro, numero: "", complemento: "", bairro: p.bairro, referencia: "", pagamento: p.pagamento, troco: "", status: p.status, obs: "", prodBlock, subtotal: p.subtotal || p.total, desconto: p.desconto || 0, deliveryStr: fmtNum(p.frete || 0), totalStr: fmtNum(p.total || 0) }); navigator.clipboard.writeText(txt).then(() => toast("COMANDA OFICIAL COPIADA!")); }
 
