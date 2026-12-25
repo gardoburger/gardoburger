@@ -201,8 +201,9 @@
     .field { display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 0; }
     .field label { font-size: 10.5px; color: #d4d4de; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
     .field input, .field select, .field textarea, .input { width: 100%; background: #07070a; border: 1.5px solid var(--border); color: #fff; padding: 8px 10px; border-radius: 10px; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; min-height: 40px; height: 40px; }
+    .upper-input { text-transform: uppercase !important; }
     .input-compact { font-size: 12.5px !important; padding: 6px 8px !important; }
-    textarea.input { resize: none; height: 68px; }
+    textarea.input { resize: none; height: 68px; text-transform: none !important; }
     .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: end; }
     .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
     .toggle-btn { background: var(--surface-2); border: 1.5px solid var(--border); color: var(--muted); padding: 9px; border-radius: 10px; font-size: 12px; text-transform: uppercase; width: 100%; }
@@ -278,6 +279,22 @@
 
   <div class="item-modal-bg" id="item-modal-bg" onclick="if(event.target===this) closeItemModal()"><div class="item-modal-card" id="item-modal-card"></div></div>
 
+  <!-- POP-UP INTELIGENTE DE BOAS-VINDAS PADDOCK (10S — SÓ PARA NÃO LOGADOS) -->
+  <div class="dyn-popup-bg" id="paddock-welcome-popup-bg" onclick="if(event.target===this) closeWelcomePaddockPopup()">
+    <div class="dyn-popup-card" style="border-color:var(--gold);" onpointerdown="pauseWelcomeTimer()">
+      <div class="cs-timer-bar"><div class="cs-timer-fill" id="wp-timer-fill"></div></div>
+      <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeWelcomePaddockPopup()">✕</button>
+      <div class="item-modal-body" style="text-align:center; padding-top:16px; gap:10px;">
+        <span class="confirm-badge">🏆 CLUBE PADDOCK GARDO • <span id="wp-sec-lbl">10s</span></span>
+        <h3 style="font-family:var(--font-title); font-size:15.5px; color:#fff;">GANHE ATÉ 12% OFF FIXO!</h3>
+        <p style="font-size:13px; color:var(--muted); line-height:1.4;">Faça seu cadastro rápido (leva 20 segundos) para acumular pontos, liberar ofertas exclusivas do <strong>Paddock Gardo</strong> e repetir pedidos em 1 clique.</p>
+        <button type="button" class="btn-orange" onclick="goWelcomeToPaddock('cad')">🏆 QUERO ME CADASTRAR (É RÁPIDO)</button>
+        <button type="button" class="btn-sec" onclick="goWelcomeToPaddock('login')">🔑 JÁ TENHO CADASTRO</button>
+        <button type="button" class="btn-link-subtle" onclick="closeWelcomePaddockPopup()">Cadastrar depois • Ver cardápio</button>
+      </div>
+    </div>
+  </div>
+
   <!-- POP-UP CROSS-SELL (10 SEGUNDOS) -->
   <div class="dyn-popup-bg" id="crosssell-popup-bg" onclick="if(event.target===this) proceedAfterCrossSell()">
     <div class="dyn-popup-card" id="crosssell-popup-card" onpointerdown="pauseCrossSellTimer()">
@@ -294,7 +311,7 @@
     </div>
   </div>
 
-  <!-- POP-UP PEDIDO CONFIRMADO + ENVIO WHATSAPP + CADASTRO OPCIONAL (CADASTRAR DEPOIS) -->
+  <!-- POP-UP PEDIDO CONFIRMADO + WHATSAPP + CADASTRO OPCIONAL -->
   <div class="dyn-popup-bg" id="order-done-popup-bg" onclick="if(event.target===this) closeOrderDonePopup()">
     <div class="dyn-popup-card" style="border-color:var(--green);">
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeOrderDonePopup()">✕</button>
@@ -364,7 +381,7 @@
       </div>
     </div>
 
-    <!-- ABA 3: SACOLA PREMIUM (BLOCOS & DIVISORES) -->
+    <!-- ABA 3: SACOLA PREMIUM -->
     <div class="checkout-view" id="checkout-view">
       <div class="sacola-topbar">
         <button type="button" class="sacola-back" aria-label="Voltar" onclick="openBottomTab('inicio')">‹</button>
@@ -381,7 +398,7 @@
         <div class="cart-block-head"><span class="cart-block-title">📍 Entregar no endereço</span></div>
         <div class="field">
           <label for="addr-search">BUSCAR ENDEREÇO</label>
-          <input type="text" id="addr-search" placeholder="CEP ou nome da rua / setor..." oninput="buscarEnderecoDinamico('cart')">
+          <input type="text" id="addr-search" class="upper-input" placeholder="CEP OU NOME DA RUA / SETOR..." oninput="buscarEnderecoDinamico('cart')">
           <div id="addr-suggest-list" class="addr-suggest-list"></div>
           <div id="cep-msg" style="font-size:11.5px; font-weight:700; color:var(--muted);"></div>
         </div>
@@ -390,11 +407,11 @@
           <div class="field"><label for="cust-cep">CEP</label><input type="tel" id="cust-cep" maxlength="9" placeholder="00000-000" oninput="saveState()"></div>
           <div class="field"><label for="freight-select">TAXA *</label><select id="freight-select" class="input-compact" onchange="saveState(); renderCart();"></select></div>
         </div>
-        <div class="field"><label for="cust-rua">RUA / AVENIDA *</label><input type="text" id="cust-rua" placeholder="Nome da rua" oninput="saveState()"></div>
-        <div class="field"><label for="cust-bairro">BAIRRO / SETOR *</label><input type="text" id="cust-bairro" placeholder="Setor / Bairro" oninput="saveState()"></div>
+        <div class="field"><label for="cust-rua">RUA / AVENIDA *</label><input type="text" id="cust-rua" class="upper-input" placeholder="NOME DA RUA" oninput="saveState()"></div>
+        <div class="field"><label for="cust-bairro">BAIRRO / SETOR *</label><input type="text" id="cust-bairro" class="upper-input" placeholder="SETOR / BAIRRO" oninput="saveState()"></div>
         <div class="two-col">
-          <div class="field"><label for="cust-num">NÚMERO</label><input type="text" id="cust-num" placeholder="Opcional / S/N" oninput="saveState()"></div>
-          <div class="field"><label for="cust-comp">COMPLEMENTO</label><input type="text" id="cust-comp" placeholder="Qd, Lt, Apto" oninput="saveState()"></div>
+          <div class="field"><label for="cust-num">NÚMERO</label><input type="text" id="cust-num" class="upper-input" placeholder="OPCIONAL / S/N" oninput="saveState()"></div>
+          <div class="field"><label for="cust-comp">COMPLEMENTO</label><input type="text" id="cust-comp" class="upper-input" placeholder="QD, LT, APTO" oninput="saveState()"></div>
         </div>
         <div class="field"><label for="cust-ref">REFERÊNCIA</label><input type="text" id="cust-ref" placeholder="Portão, portaria..." oninput="saveState()"></div>
       </div>
@@ -426,7 +443,7 @@
           <div id="crm-status-pill" style="font-size:11.5px; font-weight:800;"></div>
         </div>
         <div class="two-col">
-          <div class="field"><label for="cust-name">NOME *</label><input type="text" id="cust-name" placeholder="Seu nome" oninput="saveState()"></div>
+          <div class="field"><label for="cust-name">NOME *</label><input type="text" id="cust-name" class="upper-input" placeholder="SEU NOME" oninput="saveState()"></div>
           <div class="field"><label for="cust-cpf">CPF</label><input type="tel" id="cust-cpf" class="input-compact" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this); saveState()"></div>
         </div>
         <div id="loyalty-box" class="loyalty-box" style="display:none;">
@@ -436,11 +453,18 @@
         </div>
       </div>
 
+      <!-- CAMPO CUPOM 100% PADRONIZADO + SINCRONIZADO -->
       <div class="cart-block">
-        <div class="cart-block-head"><span class="cart-block-title">🎟️ Cupom</span></div>
+        <div class="cart-block-head">
+          <span class="cart-block-title">🎟️ Cupom</span>
+          <button type="button" class="cart-block-action" onclick="openBottomTab('cupons')">Ver cupons ›</button>
+        </div>
         <div class="two-col" style="grid-template-columns:1.35fr 0.65fr;">
-          <input type="text" id="coupon-input" placeholder="Digite o código" style="text-transform:uppercase;">
-          <button type="button" class="btn-sec" style="height:40px;" onclick="applyCoupon()">APLICAR</button>
+          <div class="field">
+            <label for="coupon-input">CÓDIGO DO CUPOM</label>
+            <input type="text" id="coupon-input" class="input upper-input" placeholder="DIGITE O CÓDIGO">
+          </div>
+          <button type="button" class="btn-orange" style="height:40px;" onclick="applyCoupon()">APLICAR</button>
         </div>
         <div id="coupon-msg" style="font-size:11.5px; font-weight:800;"></div>
       </div>
@@ -483,7 +507,7 @@
     <div class="app-tab-view" id="paddock-view">
       <div class="section-title">🏆 PADDOCK & MINHA CONTA</div>
       <div id="paddock-auth-wrap">
-        <div class="app-card login-top">
+        <div class="app-card login-top" id="paddock-login-card">
           <h3 style="font-family:var(--font-title); font-size:13.5px; text-align:center;">🔑 JÁ SOU CADASTRADO</h3>
           <div class="field"><label for="pd-login-cpf">CPF *</label><input type="tel" id="pd-login-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div>
           <div class="field"><label for="pd-login-pass">SENHA *</label><div class="pass-wrap"><input type="password" id="pd-login-pass" class="input" placeholder="Sua senha" onkeydown="if(event.key==='Enter') loginCpfPaddock()"><button type="button" class="pass-eye" onclick="togglePassEye('pd-login-pass', this)">👁️</button></div></div>
@@ -491,24 +515,24 @@
           <button type="button" class="btn-link-subtle" onclick="openResetPassModal()">Esqueci minha senha</button>
         </div>
 
-        <div class="app-card gold">
+        <div class="app-card gold" id="paddock-cad-card">
           <h3 style="font-family:var(--font-title); font-size:13.5px; text-align:center;">🆕 CRIAR CONTA</h3>
           <div class="field"><label for="pd-cli-cpf">CPF *</label><input type="tel" id="pd-cli-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div>
           <div class="field"><label for="pd-cli-pass">SENHA *</label><div class="pass-wrap"><input type="password" id="pd-cli-pass" class="input" placeholder="Mínimo 4 dígitos"><button type="button" class="pass-eye" onclick="togglePassEye('pd-cli-pass', this)">👁️</button></div></div>
-          <div class="field"><label for="pd-cli-name">NOME COMPLETO *</label><input type="text" id="pd-cli-name" placeholder="Seu nome"></div>
+          <div class="field"><label for="pd-cli-name">NOME COMPLETO *</label><input type="text" id="pd-cli-name" class="upper-input" placeholder="SEU NOME"></div>
           <div class="field"><label for="pd-cli-phone">WHATSAPP *</label><input type="tel" id="pd-cli-phone" maxlength="22" placeholder="(62)993080815" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div>
           <div class="field">
             <label for="pd-addr-search">BUSCAR ENDEREÇO</label>
-            <input type="text" id="pd-addr-search" placeholder="CEP ou nome da rua/setor..." oninput="buscarEnderecoDinamico('paddock')">
+            <input type="text" id="pd-addr-search" class="upper-input" placeholder="CEP OU RUA / SETOR..." oninput="buscarEnderecoDinamico('paddock')">
             <div id="pd-addr-suggest-list" class="addr-suggest-list"></div>
             <div id="pd-cep-msg" style="font-size:11.5px; font-weight:700; color:var(--muted);"></div>
           </div>
           <div class="field"><label for="pd-cli-cep">CEP</label><input type="tel" id="pd-cli-cep" maxlength="9" placeholder="00000-000"></div>
-          <div class="field"><label for="pd-cli-rua">RUA / AVENIDA</label><input type="text" id="pd-cli-rua" placeholder="Nome da rua"></div>
-          <div class="field"><label for="pd-cli-bairro">BAIRRO / SETOR</label><input type="text" id="pd-cli-bairro" placeholder="Bairro / Setor"></div>
+          <div class="field"><label for="pd-cli-rua">RUA / AVENIDA</label><input type="text" id="pd-cli-rua" class="upper-input" placeholder="NOME DA RUA"></div>
+          <div class="field"><label for="pd-cli-bairro">BAIRRO / SETOR</label><input type="text" id="pd-cli-bairro" class="upper-input" placeholder="BAIRRO / SETOR"></div>
           <div class="two-col">
-            <div class="field"><label for="pd-cli-num">NÚMERO</label><input type="text" id="pd-cli-num" placeholder="Opcional / S/N"></div>
-            <div class="field"><label for="pd-cli-comp">COMPLEMENTO</label><input type="text" id="pd-cli-comp" placeholder="Qd, Lt, Apto"></div>
+            <div class="field"><label for="pd-cli-num">NÚMERO</label><input type="text" id="pd-cli-num" class="upper-input" placeholder="OPCIONAL / S/N"></div>
+            <div class="field"><label for="pd-cli-comp">COMPLEMENTO</label><input type="text" id="pd-cli-comp" class="upper-input" placeholder="QD, LT, APTO"></div>
           </div>
           <button type="button" id="btn-pd-cad" class="btn-orange" onclick="cadastrarPaddockCliente()">🏁 CADASTRAR & ENTRAR</button>
         </div>
@@ -517,20 +541,20 @@
       <div id="paddock-profile-box" style="display:none;"></div>
       <div id="paddock-edit-card" class="app-card" style="display:none; border-color:var(--orange);">
         <h3 style="font-size:13.5px; text-transform:uppercase; color:var(--gold);">✏️ ATUALIZAR DADOS / SENHA</h3>
-        <div class="field"><label for="ed-cli-name">NOME *</label><input type="text" id="ed-cli-name"></div>
+        <div class="field"><label for="ed-cli-name">NOME *</label><input type="text" id="ed-cli-name" class="upper-input"></div>
         <div class="field"><label for="ed-cli-phone">WHATSAPP *</label><input type="tel" id="ed-cli-phone" maxlength="22" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div>
         <div class="field">
           <label for="ed-addr-search">BUSCAR ENDEREÇO</label>
-          <input type="text" id="ed-addr-search" placeholder="CEP ou rua..." oninput="buscarEnderecoDinamico('edit')">
+          <input type="text" id="ed-addr-search" class="upper-input" placeholder="CEP OU RUA..." oninput="buscarEnderecoDinamico('edit')">
           <div id="ed-addr-suggest-list" class="addr-suggest-list"></div>
           <div id="ed-cep-msg" style="font-size:11.5px; font-weight:700; color:var(--muted);"></div>
         </div>
         <div class="field"><label for="ed-cli-cep">CEP</label><input type="tel" id="ed-cli-cep" maxlength="9"></div>
-        <div class="field"><label for="ed-cli-rua">RUA / AVENIDA</label><input type="text" id="ed-cli-rua"></div>
-        <div class="field"><label for="ed-cli-bairro">BAIRRO / SETOR</label><input type="text" id="ed-cli-bairro"></div>
+        <div class="field"><label for="ed-cli-rua">RUA / AVENIDA</label><input type="text" id="ed-cli-rua" class="upper-input"></div>
+        <div class="field"><label for="ed-cli-bairro">BAIRRO / SETOR</label><input type="text" id="ed-cli-bairro" class="upper-input"></div>
         <div class="two-col">
-          <div class="field"><label for="ed-cli-num">NÚMERO</label><input type="text" id="ed-cli-num"></div>
-          <div class="field"><label for="ed-cli-comp">COMPLEMENTO</label><input type="text" id="ed-cli-comp"></div>
+          <div class="field"><label for="ed-cli-num">NÚMERO</label><input type="text" id="ed-cli-num" class="upper-input"></div>
+          <div class="field"><label for="ed-cli-comp">COMPLEMENTO</label><input type="text" id="ed-cli-comp" class="upper-input"></div>
         </div>
         <div class="field"><label for="ed-cli-newpass">NOVA SENHA</label><div class="pass-wrap"><input type="password" id="ed-cli-newpass" class="input" placeholder="Deixe vazio para manter"><button type="button" class="pass-eye" onclick="togglePassEye('ed-cli-newpass', this)">👁️</button></div></div>
         <div class="two-col">
@@ -592,7 +616,7 @@
 
         <div id="adm-panel-live" class="adm-subpanel active">
           <div class="app-card" style="gap:8px;">
-            <div class="field"><label for="adm-search-q">BUSCAR NOME OU WHATSAPP</label><input type="text" id="adm-search-q" class="input input-compact" placeholder="Nome ou +55 62..." oninput="handleAdmSearchInput(this)" onpaste="setTimeout(()=>handleAdmSearchInput(document.getElementById('adm-search-q')),0)"></div>
+            <div class="field"><label for="adm-search-q">BUSCAR NOME OU WHATSAPP</label><input type="text" id="adm-search-q" class="input input-compact upper-input" placeholder="NOME OU +55 62..." oninput="handleAdmSearchInput(this)" onpaste="setTimeout(()=>handleAdmSearchInput(document.getElementById('adm-search-q')),0)"></div>
             <div class="two-col">
               <div class="field"><label for="adm-filter-date">DATA</label><input type="date" id="adm-filter-date" class="input input-compact" onchange="document.getElementById('adm-filter-month').value=''; renderAdmLiveOrders()"></div>
               <div class="field"><label for="adm-filter-month">MÊS</label><input type="month" id="adm-filter-month" class="input input-compact" onchange="document.getElementById('adm-filter-date').value=''; renderAdmLiveOrders()"></div>
@@ -651,7 +675,7 @@
   const LOJA_GEO = { lat: -16.6432, lng: -49.2869, nome: "GARDO BURGER", end: "Rua Tupi, Qd 27 Lt 23, Setor Urias Magalhaes, Goiania - GO" };
   const ORDEM_CATS = ["Ofertas", "Os Lendários", "Pole Position", "Pit Stop", "Fritas & Adicionais", "Bebidas"];
   const CAT_ICONS = { "Ofertas": "🔥", "Os Lendários": "👑", "Pole Position": "🏁", "Pit Stop": "⏱️", "Fritas & Adicionais": "🍟", "Bebidas": "🥤" };
-  const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", MY_ORDERS_KEY = "gardo_my_orders_v1", PADDOCK_CLI_KEY = "gardo_paddock_auth_v2", ADM_SSO_KEY = "gardo_admin_pin_v1";
+  const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", MY_ORDERS_KEY = "gardo_my_orders_v1", PADDOCK_CLI_KEY = "gardo_paddock_auth_v2", ADM_SSO_KEY = "gardo_admin_pin_v1", WP_SEEN_KEY = "gardo_wp_seen_day";
   const DIAS_EXTENSO = ["DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"];
 
   const CLUSTERS_5 = [
@@ -695,6 +719,7 @@
   let currentPixCode = "", lastOrderWaUrl = "", isSubmittingOrder = false, activeCliente = null, lastCrmLookupPhone = "";
   let myOrdersTab = "agora", myOrdersCache = [], addrSearchTimer = null, addrSuggestionsMap = { cart: [], paddock: [], edit: [] };
   let csTimer = null, csRemainingMs = 10000, csPaused = false, csShownForOrder = false;
+  let wpTimer = null, wpRemainingMs = 10000, wpPaused = false;
   let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), firstAdmLoad = true, loggedClientData = null;
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
@@ -724,6 +749,37 @@
   function getSavedClientAuth() { try { const s = JSON.parse(localStorage.getItem(PADDOCK_CLI_KEY) || "null"); return (s && s.cpf && s.senha) ? s : null; } catch (e) { return null; } }
   function isClientLoggedIn() { return !!getSavedClientAuth(); }
 
+  /* POP-UP INTELIGENTE DE BOAS-VINDAS PADDOCK (10S — SÓ NÃO LOGADOS, MÁX 1X/DIA) */
+  function maybeShowWelcomePaddockPopup() {
+    if (isClientLoggedIn()) return;
+    try { if (localStorage.getItem(WP_SEEN_KEY) === isoToday()) return; } catch (e) {}
+    const pd = window.PADDOCK_REGRAS_SITE || {};
+    if (pd.ativo === false || pd.ocultarSaldoSite) return;
+    try { localStorage.setItem(WP_SEEN_KEY, isoToday()); } catch (e) {}
+    wpPaused = false; wpRemainingMs = 10000;
+    document.getElementById("wp-timer-fill").style.width = "100%";
+    document.getElementById("wp-sec-lbl").textContent = "10s";
+    document.getElementById("paddock-welcome-popup-bg").classList.add("open");
+    clearInterval(wpTimer);
+    wpTimer = setInterval(() => {
+      if (wpPaused) return;
+      wpRemainingMs -= 100;
+      document.getElementById("wp-timer-fill").style.width = Math.max(0, (wpRemainingMs / 10000) * 100) + "%";
+      document.getElementById("wp-sec-lbl").textContent = Math.ceil(wpRemainingMs / 1000) + "s";
+      if (wpRemainingMs <= 0) closeWelcomePaddockPopup();
+    }, 100);
+  }
+  function pauseWelcomeTimer() { wpPaused = true; document.getElementById("wp-sec-lbl").textContent = "PAUSADO"; }
+  function closeWelcomePaddockPopup() { clearInterval(wpTimer); document.getElementById("paddock-welcome-popup-bg").classList.remove("open"); }
+  function goWelcomeToPaddock(mode) {
+    closeWelcomePaddockPopup();
+    openBottomTab("paddock");
+    setTimeout(() => {
+      const target = document.getElementById(mode === "login" ? "pd-login-cpf" : "pd-cli-cpf");
+      if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.focus(); }
+    }, 180);
+  }
+
   function parseImgMeta(raw) { const s = String(raw || "").trim(); return { cleanUrl: s.replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim() }; }
   function cdnImg(url, w) { const { cleanUrl } = parseImgMeta(url); if (!cleanUrl) return ""; if (cleanUrl.startsWith("data:") || cleanUrl.startsWith("https://wsrv.nl/")) return cleanUrl; return `https://wsrv.nl/?url=${encodeURIComponent(cleanUrl)}&w=${w || 480}&output=webp&q=85`; }
   function renderSmartImg(rawUrl, alt, w) { const m = parseImgMeta(rawUrl); if (!m.cleanUrl) return ""; return `<img src="${cdnImg(m.cleanUrl, w || 480)}" data-orig="${escAttr(m.cleanUrl)}" alt="${escAttr(alt)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.orig;}">`; }
@@ -741,7 +797,7 @@
     document.getElementById("bnav-" + tab)?.classList.add("active");
     const appEl = document.getElementById("app-cardapio"); if (appEl) appEl.scrollTop = 0;
     if (tab === "cupons") renderCuponsVitrine();
-    else if (tab === "sacola") { renderLoyaltyBox(); renderCart(); }
+    else if (tab === "sacola") { syncCouponInputUI(); renderLoyaltyBox(); renderCart(); }
     else if (tab === "paddock") loadPaddockClienteAuto();
     else if (tab === "pedidos") carregarMeusPedidos();
   }
@@ -779,9 +835,22 @@
     DESTAQUES = data.destaques || [];
     window.PADDOCK_REGRAS_SITE = data.paddockRegras || { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10 };
     if (isFirstLoad) loadState();
+    if (activeCoupon && !isCouponValidNow(CUPONS[activeCoupon])) { activeCoupon = null; syncCouponInputUI(); }
     renderFreteUI(); renderMenu();
     if (activeBottomTab === "cupons") renderCuponsVitrine();
     if (activeBottomTab === "sacola") renderCart();
+  }
+
+  function syncCouponInputUI() {
+    const inp = document.getElementById("coupon-input"), msg = document.getElementById("coupon-msg");
+    if (!inp) return;
+    if (activeCoupon && isCouponValidNow(CUPONS[activeCoupon])) {
+      inp.value = activeCoupon;
+      if (msg) { msg.style.color = "#4ade80"; msg.textContent = `✓ Cupom ${activeCoupon} aplicado (${CUPONS[activeCoupon].desc})!`; }
+    } else {
+      activeCoupon = null; inp.value = "";
+      if (msg) msg.textContent = "";
+    }
   }
 
   function renderFreteUI() {
@@ -889,9 +958,12 @@
   function renderCuponsVitrine() {
     const box = document.getElementById("cupons-vitrine-list"), keys = Object.keys(CUPONS).filter(k => isCouponValidNow(CUPONS[k]));
     if (!keys.length) { box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:18px; font-size:13px;">Nenhum cupom ativo no momento.</div>`; return; }
-    box.innerHTML = keys.map(k => { const c = CUPONS[k]; return `<div class="coupon-ticket"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="coupon-code-pill">🎟️ ${esc(k)}</span><strong style="color:#4ade80;">${esc(c.desc)}</strong></div><div style="font-size:12px; color:var(--muted);">Pedido mínimo: <strong>${fmt(c.minimo || 0)}</strong></div><button type="button" class="btn-orange" onclick="aplicarCupomVitrine('${escJs(k)}')">✅ USAR CUPOM NA SACOLA</button></div>`; }).join("");
+    box.innerHTML = keys.map(k => {
+      const c = CUPONS[k], isSel = activeCoupon === k;
+      return `<div class="coupon-ticket"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="coupon-code-pill">🎟️ ${esc(k)}</span><strong style="color:#4ade80;">${esc(c.desc)}</strong></div><div style="font-size:12px; color:var(--muted);">Pedido mínimo: <strong>${fmt(c.minimo || 0)}</strong></div><button type="button" class="${isSel ? 'btn-green' : 'btn-orange'}" onclick="aplicarCupomVitrine('${escJs(k)}')">${isSel ? '✓ CUPOM SELECIONADO' : '✅ USAR CUPOM NA SACOLA'}</button></div>`;
+    }).join("");
   }
-  function aplicarCupomVitrine(code) { activeCoupon = code; document.getElementById("coupon-input").value = code; saveState(); toast(`CUPOM ${code} APLICADO!`); openBottomTab(Object.keys(cart).length ? "sacola" : "inicio"); }
+  function aplicarCupomVitrine(code) { activeCoupon = code; syncCouponInputUI(); saveState(); toast(`CUPOM ${code} APLICADO!`); openBottomTab(Object.keys(cart).length ? "sacola" : "inicio"); }
 
   function buscarEnderecoDinamico(ctx) {
     const ids = ctx === "paddock" ? { s: "pd-addr-search", l: "pd-addr-suggest-list", m: "pd-cep-msg", cep: "pd-cli-cep", rua: "pd-cli-rua", bai: "pd-cli-bairro" }
@@ -906,8 +978,8 @@
       fetch(`https://viacep.com.br/ws/${digits}/json/`).then(r => r.json()).then(d => {
         if (d.erro) { msg.textContent = "CEP não encontrado."; return; }
         document.getElementById(ids.cep).value = d.cep || digits;
-        if (d.logradouro) document.getElementById(ids.rua).value = d.logradouro;
-        if (d.bairro) document.getElementById(ids.bai).value = d.bairro;
+        if (d.logradouro) document.getElementById(ids.rua).value = d.logradouro.toUpperCase();
+        if (d.bairro) document.getElementById(ids.bai).value = d.bairro.toUpperCase();
         listEl.classList.remove("show"); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço preenchido!";
         if (ctx === "cart") saveState();
       }).catch(() => {});
@@ -919,7 +991,7 @@
         .then(r => r.json()).then(arr => {
           addrSuggestionsMap[ctx] = Array.isArray(arr) ? arr : [];
           if (!addrSuggestionsMap[ctx].length) { listEl.classList.remove("show"); msg.textContent = "Digite a rua e o bairro abaixo."; return; }
-          listEl.innerHTML = addrSuggestionsMap[ctx].map((a, i) => `<button type="button" class="addr-suggest-item" onclick="selecionarEnderecoSugestao('${ctx}', ${i})">📍 ${esc(a.address?.road || a.display_name.split(",")[0])} — <span style="color:var(--gold);">${esc(a.address?.suburb || a.address?.neighbourhood || "Goiânia")}</span></button>`).join("");
+          listEl.innerHTML = addrSuggestionsMap[ctx].map((a, i) => `<button type="button" class="addr-suggest-item" onclick="selecionarEnderecoSugestao('${ctx}', ${i})">📍 ${esc((a.address?.road || a.display_name.split(",")[0]).toUpperCase())} — <span style="color:var(--gold);">${esc((a.address?.suburb || a.address?.neighbourhood || "GOIÂNIA").toUpperCase())}</span></button>`).join("");
           listEl.classList.add("show"); msg.textContent = "Toque no seu endereço:";
         }).catch(() => { msg.textContent = ""; });
     }, 400);
@@ -929,7 +1001,7 @@
       : (ctx === "edit" ? { s: "ed-addr-search", l: "ed-addr-suggest-list", m: "ed-cep-msg", cep: "ed-cli-cep", rua: "ed-cli-rua", bai: "ed-cli-bairro" }
       : { s: "addr-search", l: "addr-suggest-list", m: "cep-msg", cep: "cust-cep", rua: "cust-rua", bai: "cust-bairro" });
     const a = (addrSuggestionsMap[ctx] || [])[idx]; if (!a) return;
-    const road = a.address?.road || a.display_name.split(",")[0], sub = a.address?.suburb || a.address?.neighbourhood || "";
+    const road = (a.address?.road || a.display_name.split(",")[0]).toUpperCase(), sub = (a.address?.suburb || a.address?.neighbourhood || "").toUpperCase();
     document.getElementById(ids.rua).value = road;
     if (sub) document.getElementById(ids.bai).value = sub;
     if (a.address?.postcode) document.getElementById(ids.cep).value = a.address.postcode;
@@ -940,8 +1012,8 @@
     if (ctx === "cart") saveState();
   }
 
-  function limparCarrinho() { if (!Object.keys(cart).length) return; if (!confirm("Limpar toda a sacola?")) return; cart = {}; activeCoupon = null; saveState(); renderMenu(); renderCart(); openBottomTab("inicio"); }
-  function excluirPedidoRascunho() { if (!confirm("Excluir este pedido?")) return; cart = {}; activeCoupon = null; saveState(); renderMenu(); openBottomTab("inicio"); }
+  function limparCarrinho() { if (!Object.keys(cart).length) return; if (!confirm("Limpar toda a sacola?")) return; cart = {}; activeCoupon = null; syncCouponInputUI(); saveState(); renderMenu(); renderCart(); openBottomTab("inicio"); }
+  function excluirPedidoRascunho() { if (!confirm("Excluir este pedido?")) return; cart = {}; activeCoupon = null; syncCouponInputUI(); saveState(); renderMenu(); openBottomTab("inicio"); }
   function setMode(mode, skipSave) { orderMode = mode; document.getElementById("btn-delivery").classList.toggle("active", mode === "delivery"); document.getElementById("btn-retirada").classList.toggle("active", mode === "retirada"); document.getElementById("delivery-fields").style.display = mode === "delivery" ? "flex" : "none"; document.getElementById("pickup-fields").style.display = mode === "retirada" ? "flex" : "none"; if (!skipSave) { saveState(); renderCart(); } }
   function toggleSplitPay() { const on = !!document.getElementById("pay-split-toggle")?.checked; document.getElementById("pay-split-fields").style.display = on ? "flex" : "none"; saveState(); renderCart(); }
 
@@ -978,9 +1050,9 @@
     if (!cli) return;
     const set = (id, val) => { const el = document.getElementById(id); if (el && val && (overwrite || !el.value.trim())) el.value = val; };
     set("cust-phone", formatWhatsGardo(cli.whatsapp, true));
-    set("cust-name", cli.nome);
+    set("cust-name", (cli.nome || "").toUpperCase());
     if (cli.cpf) { const el = document.getElementById("cust-cpf"); if (el && (overwrite || !el.value.trim())) { el.value = cli.cpf; maskCpf(el); } }
-    set("cust-cep", cli.cep); set("cust-rua", cli.rua); set("cust-bairro", cli.bairro); set("cust-num", cli.numero); set("cust-comp", cli.complemento);
+    set("cust-cep", cli.cep); set("cust-rua", (cli.rua || "").toUpperCase()); set("cust-bairro", (cli.bairro || "").toUpperCase()); set("cust-num", (cli.numero || "").toUpperCase()); set("cust-comp", (cli.complemento || "").toUpperCase());
     saveState();
   }
 
@@ -1095,8 +1167,8 @@
     let servicoStr = orderMode === "delivery" ? "Entrega" : "Retirar na loja", freightVal = 0, consultFreight = false;
     let bairroGeo = "RETIRADA NA LOJA", cepGeo = "", regiaoGeo = "RETIRADA NA LOJA", ruaGeo = "", numGeo = "S/N", compGeo = "", refGeo = "", latGeo = "", lngGeo = "";
     if (orderMode === "delivery") {
-      cepGeo = document.getElementById("cust-cep").value.trim(); ruaGeo = document.getElementById("cust-rua").value.trim(); bairroGeo = document.getElementById("cust-bairro").value.trim();
-      numGeo = document.getElementById("cust-num").value.trim() || "S/N"; compGeo = document.getElementById("cust-comp").value.trim(); refGeo = document.getElementById("cust-ref").value.trim();
+      cepGeo = document.getElementById("cust-cep").value.trim(); ruaGeo = document.getElementById("cust-rua").value.trim().toUpperCase(); bairroGeo = document.getElementById("cust-bairro").value.trim().toUpperCase();
+      numGeo = (document.getElementById("cust-num").value.trim() || "S/N").toUpperCase(); compGeo = document.getElementById("cust-comp").value.trim().toUpperCase(); refGeo = document.getElementById("cust-ref").value.trim();
       latGeo = document.getElementById("cust-lat").value.trim(); lngGeo = document.getElementById("cust-lng").value.trim();
       const [fVal, fLabel] = (document.getElementById("freight-select").value || "0|Entrega").split("|");
       if (fVal === "consultar") consultFreight = true; else freightVal = parseFloat(fVal) || 0;
@@ -1117,7 +1189,7 @@
     lastOrderWaUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(comanda)}`;
 
     try { const arr = JSON.parse(localStorage.getItem(MY_ORDERS_KEY) || "[]"); arr.unshift(pedidoId); localStorage.setItem(MY_ORDERS_KEY, JSON.stringify([...new Set(arr)].slice(0, 20))); } catch (e) {}
-    cart = {}; activeCoupon = null; saveState(); renderMenu();
+    cart = {}; activeCoupon = null; syncCouponInputUI(); saveState(); renderMenu();
 
     fetch(API_URL, { method: "POST", redirect: "follow", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
       .then(() => { broadcastEcossistema("cardapio"); carregarMeusPedidos(); }).catch(() => {}).finally(() => { isSubmittingOrder = false; });
@@ -1133,7 +1205,7 @@
   function closeOrderDonePopup() { document.getElementById("order-done-popup-bg").classList.remove("open"); }
   function irParaCadastroPosPedido() {
     closeOrderDonePopup();
-    const p = document.getElementById("cust-phone").value.trim(), n = document.getElementById("cust-name").value.trim(), c = document.getElementById("cust-cpf").value.trim();
+    const p = document.getElementById("cust-phone").value.trim(), n = document.getElementById("cust-name").value.trim().toUpperCase(), c = document.getElementById("cust-cpf").value.trim();
     if (p) document.getElementById("pd-cli-phone").value = p;
     if (n) document.getElementById("pd-cli-name").value = n;
     if (c) document.getElementById("pd-cli-cpf").value = c;
@@ -1160,8 +1232,8 @@
     if (btn) { btn.disabled = false; btn.textContent = "🔓 ENTRAR"; }
   }
   async function cadastrarPaddockCliente() {
-    const cpf = cleanCpf(document.getElementById("pd-cli-cpf").value), senha = document.getElementById("pd-cli-pass").value.trim(), nome = document.getElementById("pd-cli-name").value.trim(), whatsapp = formatWhatsInputEl(document.getElementById("pd-cli-phone"), true);
-    const cep = document.getElementById("pd-cli-cep").value.trim(), rua = document.getElementById("pd-cli-rua").value.trim(), bairro = document.getElementById("pd-cli-bairro").value.trim(), numero = document.getElementById("pd-cli-num").value.trim(), complemento = document.getElementById("pd-cli-comp").value.trim();
+    const cpf = cleanCpf(document.getElementById("pd-cli-cpf").value), senha = document.getElementById("pd-cli-pass").value.trim(), nome = document.getElementById("pd-cli-name").value.trim().toUpperCase(), whatsapp = formatWhatsInputEl(document.getElementById("pd-cli-phone"), true);
+    const cep = document.getElementById("pd-cli-cep").value.trim(), rua = document.getElementById("pd-cli-rua").value.trim().toUpperCase(), bairro = document.getElementById("pd-cli-bairro").value.trim().toUpperCase(), numero = document.getElementById("pd-cli-num").value.trim().toUpperCase(), complemento = document.getElementById("pd-cli-comp").value.trim().toUpperCase();
     if (cpf.length !== 11 || senha.length < 4 || !nome || whatsapp.length < 10) { toast("PREENCHA CPF, SENHA (4+), NOME E WHATSAPP", true); return; }
     const btn = document.getElementById("btn-pd-cad"); if (btn) { btn.disabled = true; btn.textContent = "⏳ CADASTRANDO..."; }
     const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockCadastrarCliente", cpf, senha, nome, whatsapp, cep, rua, bairro, numero, complemento }) })).json().catch(() => null);
@@ -1190,11 +1262,11 @@
     const extHtml = (extrato || []).slice(0, 8).map(e => `<div style="display:flex; justify-content:space-between; font-size:12px; padding:5px 0; border-bottom:1px solid #222;"><span>${fmtDataBr(e.data)} • ${esc(e.obs || e.origem)}</span><strong style="color:${e.pontos >= 0 ? '#4ade80' : '#f87171'};">${e.pontos >= 0 ? '+' : ''}${e.pontos}</strong></div>`).join("");
     box.innerHTML = `<div class="app-card gold"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><div><div style="font-size:11px; color:var(--gold); font-weight:900;">${cl.ico} CLUSTER ${cl.nome} • ${cl.pct}% OFF</div><strong style="font-size:16px;">${esc(cli?.nome || "PILOTO")}</strong></div><div style="display:flex; gap:5px;"><button type="button" class="btn-sec" style="width:auto; padding:0 9px; min-height:32px; font-size:10.5px;" onclick="loadPaddockClienteAuto()">🔄</button><button type="button" class="btn-del-fast" style="width:auto; padding:0 9px; min-height:32px; font-size:10.5px;" onclick="sairPaddockCliente()">SAIR</button></div></div><div style="font-family:var(--font-f1); font-size:28px; color:#fff;">${pts} <span style="font-size:13px; color:var(--gold);">PTS (30D)</span></div><div style="font-size:11.5px; color:var(--muted);">Pontos no mês atual: <strong>${ptsMes} pts</strong></div>${clustersHtml}<button type="button" class="btn-orange" onclick="abrirEdicaoPerfilCliente()">✏️ ATUALIZAR MEUS DADOS / SENHA</button></div><div class="app-card"><h4 style="font-size:13px;">🧾 Últimos Lançamentos</h4>${extHtml || '<div style="font-size:12px; color:var(--muted);">Sem movimentações.</div>'}</div>`;
   }
-  function abrirEdicaoPerfilCliente() { if (!loggedClientData) return; document.getElementById("ed-cli-name").value = loggedClientData.nome || ""; document.getElementById("ed-cli-phone").value = formatWhatsGardo(loggedClientData.whatsapp || "", true); document.getElementById("ed-cli-cep").value = loggedClientData.cep || ""; document.getElementById("ed-cli-rua").value = loggedClientData.rua || ""; document.getElementById("ed-cli-bairro").value = loggedClientData.bairro || ""; document.getElementById("ed-cli-num").value = loggedClientData.numero || ""; document.getElementById("ed-cli-comp").value = loggedClientData.complemento || ""; document.getElementById("ed-cli-newpass").value = ""; document.getElementById("paddock-edit-card").style.display = "flex"; }
+  function abrirEdicaoPerfilCliente() { if (!loggedClientData) return; document.getElementById("ed-cli-name").value = (loggedClientData.nome || "").toUpperCase(); document.getElementById("ed-cli-phone").value = formatWhatsGardo(loggedClientData.whatsapp || "", true); document.getElementById("ed-cli-cep").value = loggedClientData.cep || ""; document.getElementById("ed-cli-rua").value = (loggedClientData.rua || "").toUpperCase(); document.getElementById("ed-cli-bairro").value = (loggedClientData.bairro || "").toUpperCase(); document.getElementById("ed-cli-num").value = (loggedClientData.numero || "").toUpperCase(); document.getElementById("ed-cli-comp").value = (loggedClientData.complemento || "").toUpperCase(); document.getElementById("ed-cli-newpass").value = ""; document.getElementById("paddock-edit-card").style.display = "flex"; }
   function fecharEdicaoPerfilCliente() { document.getElementById("paddock-edit-card").style.display = "none"; }
   async function salvarEdicaoPerfilCliente() {
     const auth = getSavedClientAuth(); if (!auth) return;
-    const nome = document.getElementById("ed-cli-name").value.trim(), whatsapp = formatWhatsInputEl(document.getElementById("ed-cli-phone"), true), cep = document.getElementById("ed-cli-cep").value.trim(), rua = document.getElementById("ed-cli-rua").value.trim(), bairro = document.getElementById("ed-cli-bairro").value.trim(), numero = document.getElementById("ed-cli-num").value.trim(), complemento = document.getElementById("ed-cli-comp").value.trim(), novaSenha = document.getElementById("ed-cli-newpass").value.trim();
+    const nome = document.getElementById("ed-cli-name").value.trim().toUpperCase(), whatsapp = formatWhatsInputEl(document.getElementById("ed-cli-phone"), true), cep = document.getElementById("ed-cli-cep").value.trim(), rua = document.getElementById("ed-cli-rua").value.trim().toUpperCase(), bairro = document.getElementById("ed-cli-bairro").value.trim().toUpperCase(), numero = document.getElementById("ed-cli-num").value.trim().toUpperCase(), complemento = document.getElementById("ed-cli-comp").value.trim().toUpperCase(), novaSenha = document.getElementById("ed-cli-newpass").value.trim();
     if (!nome || whatsapp.length < 10) { toast("INFORME NOME E WHATSAPP", true); return; }
     const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "paddockAtualizarPerfil", cpf: auth.cpf, senhaAtual: auth.senha, nome, whatsapp, cep, rua, bairro, numero, complemento, novaSenha }) })).json().catch(() => null);
     if (!r?.ok) { toast(r?.error || "ERRO AO SALVAR", true); return; }
@@ -1338,7 +1410,7 @@
   function copyPix() { if (currentPixCode) navigator.clipboard.writeText(currentPixCode).then(() => toast("CÓDIGO PIX COPIADO!")); }
 
   function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, orderMode, activeCoupon, name: document.getElementById("cust-name").value, cpf: document.getElementById("cust-cpf").value, phone: document.getElementById("cust-phone").value, freight: document.getElementById("freight-select").value, cep: document.getElementById("cust-cep").value, rua: document.getElementById("cust-rua").value, bairro: document.getElementById("cust-bairro").value, num: document.getElementById("cust-num").value, comp: document.getElementById("cust-comp").value, ref: document.getElementById("cust-ref").value, lat: document.getElementById("cust-lat").value, lng: document.getElementById("cust-lng").value, pay: document.getElementById("pay-method").value, troco: document.getElementById("cust-troco").value, obs: document.getElementById("cust-obs").value })); } catch (e) {} }
-  function loadState() { try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (!d) return; if (d.cart) cart = d.cart; if (d.orderMode) orderMode = d.orderMode; if (d.activeCoupon) { activeCoupon = d.activeCoupon; document.getElementById("coupon-input").value = d.activeCoupon; } ["name","cpf","phone","cep","rua","bairro","num","comp","ref","lat","lng","pay","troco","obs"].forEach(k => { const el = document.getElementById(k === "pay" ? "pay-method" : "cust-" + k); if (el && d[k]) el.value = d[k]; }); setMode(orderMode, true); } catch (e) {} }
+  function loadState() { try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (!d) return; if (d.cart) cart = d.cart; if (d.orderMode) orderMode = d.orderMode; if (d.activeCoupon && isCouponValidNow(CUPONS[d.activeCoupon])) { activeCoupon = d.activeCoupon; } else { activeCoupon = null; } syncCouponInputUI(); ["name","cpf","phone","cep","rua","bairro","num","comp","ref","lat","lng","pay","troco","obs"].forEach(k => { const el = document.getElementById(k === "pay" ? "pay-method" : "cust-" + k); if (el && d[k]) el.value = d[k]; }); setMode(orderMode, true); } catch (e) {} }
 
   async function syncSheetRealtime(noCache) {
     if (isSyncingSheet) return; isSyncingSheet = true;
@@ -1348,6 +1420,7 @@
     let hasCache = false;
     try { const raw = localStorage.getItem(CACHE_KEY); if (raw) { const d = JSON.parse(raw); if (d?.ok) { applySheetPayload(d, true); hasCache = true; } } } catch (e) {}
     try { const d = await (await fetch(API_URL + "?nocache=1&t=" + Date.now(), { redirect: "follow", cache: "no-store" })).json(); if (d?.ok) applySheetPayload(d, !hasCache); } catch (e) {}
+    setTimeout(maybeShowWelcomePaddockPopup, 1400);
     setInterval(() => { if (!document.hidden) { syncSheetRealtime(false); if (activeBottomTab === "pedidos") carregarMeusPedidos(); } }, 5000);
     if (syncChannel) syncChannel.onmessage = ev => { if (!ev.data || ev.data.source !== "cardapio") syncSheetRealtime(true); };
     window.addEventListener("storage", ev => { if (ev.key === SYNC_PULSE_KEY) syncSheetRealtime(true); });
