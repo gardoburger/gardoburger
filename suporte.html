@@ -67,7 +67,6 @@
       outline: none !important; border-color: var(--orange) !important; box-shadow: 0 0 0 2px var(--orange-ring) !important;
     }
 
-    /* TOAST & SHELL */
     .live-bar {
       position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 9999;
       width: min(94%, 640px); padding: 10px 14px; border-radius: 10px;
@@ -80,21 +79,22 @@
 
     #sup-shell { position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%; display: flex; flex-direction: column; overflow: hidden; background: #000; }
 
-    /* BARRA SUPERIOR DO ECOSSISTEMA (PADRÃO GLASS COMPACTO — 5 MÓDULOS SEM CORTE) */
+    /* BARRA SUPERIOR DO ECOSSISTEMA (ALINHAMENTO VERTICAL PERFEITO EM TODOS OS 5) */
     .frozen-eco-top {
       flex-shrink: 0; width: 100%; background: rgba(10,10,13,0.98);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 79, 0, 0.35); padding: 4px 6px; z-index: 60;
+      border-bottom: 1px solid rgba(255, 79, 0, 0.35); padding: 4px 5px; z-index: 60;
     }
     .eco-nav { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; width: 100%; }
     .eco-btn {
-      flex-direction: column; gap: 2px; min-height: 40px; height: 40px; padding: 3px 2px;
-      border-radius: 9px; font-size: 7.6px; text-transform: uppercase; letter-spacing: 0.1px;
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; min-height: 40px; height: 40px; padding: 3px 1px;
+      border-radius: 9px; font-size: 7.2px; font-weight: 900; text-transform: uppercase; letter-spacing: 0;
       white-space: nowrap; overflow: hidden; width: 100%;
       background: rgba(255,255,255,0.03); color: #9ca3af; border: 1px solid rgba(255,255,255,0.09);
     }
-    .eco-btn .e-ico { font-size: 14.5px; line-height: 1; }
-    .eco-btn .e-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .eco-btn .e-ico { font-size: 14.5px; line-height: 1; display: block; }
+    .eco-btn .e-lbl { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .eco-btn.accent { background: rgba(255, 79, 0, 0.15); color: #ff8547; border-color: rgba(255, 79, 0, 0.45); box-shadow: inset 0 -2px 0 var(--orange); }
     .eco-btn.back { background: rgba(255, 79, 0, 0.08); color: #ffb38a; border-color: rgba(255, 79, 0, 0.25); }
 
@@ -105,26 +105,15 @@
     }
     .wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
 
-    /* BARRA DE STATUS + SYNC COMPACTA */
-    .sup-status-strip {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 2px 6px;
-    }
+    .sup-status-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 2px 6px; }
     .sup-strip-title { font-family: var(--font-title); font-size: 12.5px; letter-spacing: 0.8px; color: #fff; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sup-strip-title span { color: var(--orange); }
     .sup-strip-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .sync-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: #0c0c10; border: 1px solid var(--border); border-radius: 999px;
-      padding: 3px 9px; font-size: 9px; font-weight: 900; color: var(--muted); text-transform: uppercase; white-space: nowrap;
-    }
+    .sync-pill { display: inline-flex; align-items: center; gap: 5px; background: #0c0c10; border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; font-size: 9px; font-weight: 900; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
     .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
     .sync-pill.syncing .sync-dot { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
     .sync-pill.err .sync-dot { background: var(--red); box-shadow: 0 0 6px var(--red); }
-    .btn-sso-exit {
-      background: rgba(239,68,68,0.11); color: #fca5a5; border: 1px solid rgba(239,68,68,0.32);
-      height: 26px; min-height: 26px; padding: 0 8px; border-radius: 7px; font-size: 9px; text-transform: uppercase; white-space: nowrap;
-    }
+    .btn-sso-exit { background: rgba(239,68,68,0.11); color: #fca5a5; border: 1px solid rgba(239,68,68,0.32); height: 26px; min-height: 26px; padding: 0 8px; border-radius: 7px; font-size: 9px; text-transform: uppercase; white-space: nowrap; }
 
     /* ABAS CONGELADAS GLASS (4 ABAS) */
     .sticky-sup-nav {
@@ -133,11 +122,7 @@
       margin: 0 -10px 8px; padding: 5px 6px 6px;
       border-bottom: 1.5px solid var(--border); box-shadow: 0 6px 16px rgba(0,0,0,0.85);
     }
-    .sup-nav {
-      max-width: 1180px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
-      background: #070709; padding: 3px; border-radius: 11px; border: 1px solid #1e1e26;
-    }
+    .sup-nav { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: #070709; padding: 3px; border-radius: 11px; border: 1px solid #1e1e26; }
     .s-tab {
       flex-direction: column; gap: 2px; min-height: 40px; height: 40px; padding: 3px 2px;
       border-radius: 8px; font-size: 8px; text-transform: uppercase; letter-spacing: 0.1px;
@@ -152,9 +137,9 @@
     .s-panel.active { display: block; animation: supFadeIn 0.14s ease; }
     @keyframes supFadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* BOTÕES GLASS COMPACTOS (PADRÃO ABSOLUTO GARDO) */
+    /* BOTÕES GLASS COMPACTOS */
     .sup-act { flex-direction: column; gap: 2px; min-height: 36px; height: 36px; padding: 2px 4px; border-radius: 8px; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; width: 100%; }
-    .sup-act.row { flex-direction: row; gap: 5px; font-size: 10.5px; min-height: 36px; height: 36px; padding: 0 9px; }
+    .sup-act.row { flex-direction: row; gap: 5px; font-size: 10px; min-height: 36px; height: 36px; padding: 0 8px; }
     .sup-act .t-ico { font-size: 13.5px; line-height: 1; }
     .sup-act .t-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .sup-act.orange { background: rgba(255, 79, 0, 0.14); color: #ff8c52; border: 1px solid rgba(255, 79, 0, 0.42); }
@@ -165,14 +150,7 @@
     .sup-act.red { background: rgba(239, 68, 68, 0.10); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.30); }
     .sup-act.active { box-shadow: inset 0 -2px 0 currentColor; filter: brightness(1.22); }
 
-    /* TÍTULOS, LOGIN, CARDS & FORMULÁRIOS */
-    .sec-title-outer {
-      font-family: var(--font-title); font-size: clamp(12px, 2.5vw, 15px); letter-spacing: 1px;
-      text-transform: uppercase; color: #ffffff; display: flex; align-items: center; justify-content: center;
-      text-align: center; gap: 8px; margin: 12px 0 8px; font-weight: 900;
-    }
-    .sec-title-outer::before, .sec-title-outer::after { content: ""; flex: 1; max-width: 28px; height: 2px; background: var(--orange); border-radius: 2px; }
-
+    /* LOGIN, CARDS & FORMULÁRIOS */
     .login-box { max-width: 400px; margin: 28px auto 16px; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 14px; padding: 18px 14px; display: flex; flex-direction: column; gap: 11px; text-align: center; }
     .login-box h1 { font-family: var(--font-title); font-size: 18px; letter-spacing: 1.2px; }
     .login-box h1 span { color: var(--orange); }
@@ -183,15 +161,13 @@
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 9px; width: 100%; }
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid #1e1e26; }
-    .card-head h3 { font-size: 12.5px; text-transform: uppercase; color: #ffffff; font-weight: 900; text-align: left; }
+    .card-head h3 { font-size: 12px; text-transform: uppercase; color: #ffffff; font-weight: 900; text-align: left; }
     .badge-pill { font-size: 9px; font-weight: 900; background: #07070a; border: 1px solid rgba(255,79,0,0.5); color: var(--orange); padding: 2px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
 
     .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; align-items: end; }
     .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: end; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
-    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .field { display: flex; flex-direction: column; gap: 3px; width: 100%; min-width: 0; }
     .field label { font-size: 10px; color: #d4d4de; text-transform: uppercase; font-weight: 800; letter-spacing: 0.25px; }
@@ -200,8 +176,45 @@
     .input-compact { font-size: 11.5px !important; padding: 5px 7px !important; }
     input[type="time"], input[type="date"] { appearance: none; -webkit-appearance: none; padding: 5px 6px; font-size: 12.5px; text-align: center; }
 
-    /* FINANCEIRO XP INVEST COMPACTO */
-    .xp-period-bar { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--orange); border-radius: 12px; padding: 10px; margin-bottom: 9px; display: flex; flex-direction: column; gap: 7px; }
+    /* TERMINAL FINANCEIRO — BOLSA DE VALORES COMPACTA */
+    .xp-ticker-bar {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px;
+    }
+    .xp-tick {
+      background: linear-gradient(155deg, #13131a 0%, #08080b 100%);
+      border: 1px solid #262630; border-radius: 10px; padding: 8px 7px;
+      display: flex; flex-direction: column; gap: 2px; text-align: left;
+    }
+    .xp-tick.caixa { border-left: 3px solid var(--green); }
+    .xp-tick.reserva { border-left: 3px solid var(--blue); }
+    .xp-tick.trend { border-left: 3px solid var(--gold); }
+    .xp-tick-l { font-size: 8.5px; font-weight: 900; color: var(--muted); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .xp-tick-v { font-size: 14px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .xp-tick-s { font-size: 9px; font-weight: 800; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .xp-meta-card {
+      background: linear-gradient(160deg, #141008 0%, #0a0a0e 70%);
+      border: 1px solid rgba(245, 166, 35, 0.45); border-radius: 12px;
+      padding: 10px 11px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .xp-prog-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .xp-prog-head { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 900; text-transform: uppercase; }
+    .xp-prog-bar { width: 100%; height: 7px; background: #1e1e26; border-radius: 999px; overflow: hidden; }
+    .xp-prog-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .xp-prog-fill.meta { background: linear-gradient(90deg, var(--orange), var(--gold)); }
+    .xp-prog-fill.be { background: linear-gradient(90deg, #ef4444, #22c55e); }
+    .xp-meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .xp-mini-stat { background: rgba(0,0,0,0.45); border: 1px solid #262630; border-radius: 8px; padding: 6px 7px; display: flex; flex-direction: column; gap: 1px; }
+    .xp-mini-stat span:first-child { font-size: 8.5px; color: var(--muted); font-weight: 800; text-transform: uppercase; }
+    .xp-mini-stat strong { font-size: 12.5px; color: #fff; font-variant-numeric: tabular-nums; }
+    .xp-mini-stat small { font-size: 9px; color: var(--gold); font-weight: 800; }
+
+    .xp-pay-mix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+    .xp-mix-pill { background: #0a0a0e; border: 1px solid var(--border); border-radius: 9px; padding: 7px 8px; display: flex; flex-direction: column; gap: 1px; }
+    .xp-mix-pill span { font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .xp-mix-pill strong { font-size: 12.5px; color: #fff; font-variant-numeric: tabular-nums; }
+
+    .xp-period-bar { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--orange); border-radius: 12px; padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 7px; }
     .xp-period-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
     .xp-p-btn { width: 100%; background: #07070a; color: var(--muted); border: 1px solid var(--border); padding: 0 5px; border-radius: 8px; font-size: 9.5px; min-height: 32px; height: 32px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .xp-p-btn.active { background: rgba(255,79,0,0.18); color: #ff8c52; border-color: var(--orange); }
@@ -214,7 +227,7 @@
     .xp-export-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding-top: 7px; border-top: 1px solid #1e1e26; }
     @media (max-width: 560px) { .xp-export-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    .xp-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 9px; }
+    .xp-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 8px; }
     @media (max-width: 820px) { .xp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .xp-kpi { background: linear-gradient(160deg, #131318 0%, #09090c 100%); border: 1px solid #262630; border-top: 3px solid var(--gold); border-radius: 11px; padding: 10px 9px; display: flex; flex-direction: column; gap: 2px; }
     .xp-kpi.pos { border-top-color: var(--green); }
@@ -225,14 +238,14 @@
     .xp-kpi-sub { font-size: 10px; font-weight: 700; color: var(--muted); }
     .delta-up { color: #4ade80; font-weight: 900; } .delta-down { color: #f87171; font-weight: 900; }
 
-    .xp-chart-card { background: #0c0c10; border: 1px solid #262630; border-radius: 12px; padding: 11px; margin-bottom: 9px; display: flex; flex-direction: column; gap: 8px; }
+    .xp-chart-card { background: #0c0c10; border: 1px solid #262630; border-radius: 12px; padding: 11px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px; }
     .xp-chart-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid #1e1e26; }
     .xp-chart-title { font-size: 11.5px; font-weight: 900; text-transform: uppercase; color: #fff; }
     .xp-legend { display: flex; gap: 10px; font-size: 9.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
     .xp-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 3px; }
     .xp-svg-wrap { width: 100%; overflow-x: auto; padding-bottom: 2px; }
 
-    .xp-thermo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px; }
+    .xp-thermo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
     @media (max-width: 720px) { .xp-thermo-grid { grid-template-columns: 1fr; } }
     .xp-thermo-card { background: #0b0b0f; border: 1px solid #262630; border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
     .xp-thermo-card.up { border-left: 4px solid var(--green); }
@@ -240,7 +253,7 @@
     .xp-thermo-head { font-size: 10.5px; font-weight: 900; text-transform: uppercase; }
     .xp-thermo-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #121218; border: 1px solid #22222b; border-radius: 8px; padding: 7px 9px; font-size: 11.5px; font-weight: 800; }
 
-    /* SEMÁFORO, SOM, DIAS, FRETE & LOGO DUAL */
+    /* SEMÁFORO, DIAS, FRETE & LOGO DUAL */
     .status-tri-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; }
     .st-tri-btn { width: 100%; background: #07070a; color: var(--muted); border: 1.5px solid var(--border); border-radius: 9px; padding: 0 4px; font-size: 10.5px; font-weight: 900; text-transform: uppercase; white-space: nowrap; gap: 5px; min-height: 38px; height: 38px; }
     .st-tri-btn.active { border-color: var(--orange); color: #ffffff; background: rgba(255,79,0,0.16); box-shadow: inset 0 -2px 0 var(--orange); }
@@ -285,12 +298,14 @@
     .op-card.st-pago { border-left: 4px solid var(--green); }
     .op-card.st-pendente { border-left: 4px solid var(--gold); }
     .op-card.st-cancelado { border-left: 4px solid var(--red); }
+    .op-card.st-info { border-left: 4px solid var(--blue); }
     .op-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .op-id { font-size: 13px; font-weight: 900; color: #ffffff; }
-    .op-tag { font-size: 9.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
+    .op-id { font-size: 12.5px; font-weight: 900; color: #ffffff; }
+    .op-tag { font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
     .op-tag.pago { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.45); }
     .op-tag.pendente { background: rgba(245,166,35,0.16); color: #fbbf24; border: 1px solid rgba(245,166,35,0.45); }
     .op-tag.cancelado { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.45); }
+    .op-tag.info { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45); }
 
     .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9000; display: none; pointer-events: none; justify-content: center; align-items: center; padding: 14px 12px; overflow-y: auto; }
     .modal-bg.open { display: flex; pointer-events: auto; }
@@ -304,7 +319,7 @@
   <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
 
   <div id="sup-shell">
-    <!-- BARRA SUPERIOR DO ECOSSISTEMA (5 MÓDULOS COMPACTOS SEM CORTE) -->
+    <!-- BARRA SUPERIOR DO ECOSSISTEMA (5 MÓDULOS ALINHADOS) -->
     <header class="frozen-eco-top">
       <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
         <a class="eco-btn back" href="./"><span class="e-ico">🍔</span><span class="e-lbl">CARDÁPIO</span></a>
@@ -317,10 +332,10 @@
 
     <main class="sup-scroll-body" id="sup-scroll-body">
       <div class="wrap">
-        <!-- TELA DE LOGIN (OCULTADA AUTOMATICAMENTE QUANDO SSO ESTIVER ATIVO) -->
+        <!-- TELA DE LOGIN -->
         <div id="login-screen" class="login-box">
           <h1>SUPORTE & <span>OPERAÇÃO</span></h1>
-          <p>Painel operacional do <strong>Senhor Alan</strong> — Financeiro, Estoque & CMV, Horários, Som e 3 Faixas de Frete em tempo real.</p>
+          <p>Painel operacional do <strong>Senhor Alan</strong> — Terminal Financeiro, Estoque & CMV, Horários e 3 Faixas de Frete.</p>
           <div class="field" style="text-align:left;">
             <label for="pin-input">Senha de Administrador</label>
             <div class="pass-wrap">
@@ -352,9 +367,50 @@
           </div>
 
           <!-- ===============================================================
-               ABA 1 — FINANCEIRO & FLUXO DE CAIXA
+               ABA 1 — TERMINAL FINANCEIRO COMPLETO (BOLSA DE VALORES GARDO)
                =============================================================== -->
           <section id="tab-financeiro" class="s-panel active">
+            <!-- 1. FITA DE SAÚDE (CAIXA REAL, RESERVA/APLICAÇÃO, TENDÊNCIA) -->
+            <div class="xp-ticker-bar">
+              <div class="xp-tick caixa">
+                <span class="xp-tick-l">💵 CAIXA REAL</span>
+                <span class="xp-tick-v" id="fin-caixa-real" style="color:#4ade80;">R$ 0,00</span>
+                <span class="xp-tick-s" id="fin-caixa-sub">Disponível</span>
+              </div>
+              <div class="xp-tick reserva">
+                <span class="xp-tick-l">🏦 RESERVA</span>
+                <span class="xp-tick-v" id="fin-reserva-val" style="color:#7dd3fc;">R$ 0,00</span>
+                <span class="xp-tick-s" id="fin-reserva-sub">Aplicado</span>
+              </div>
+              <div class="xp-tick trend">
+                <span class="xp-tick-l">📡 TENDÊNCIA</span>
+                <span class="xp-tick-v" id="fin-trend-val">▬ 0%</span>
+                <span class="xp-tick-s" id="fin-trend-sub">7d vs 7d ant.</span>
+              </div>
+            </div>
+
+            <!-- 2. META DO MÊS, PROJEÇÃO, RITMO DIÁRIO & BREAK-EVEN (CUSTO FIXO) -->
+            <div class="xp-meta-card">
+              <div class="card-head" style="padding-bottom:5px;">
+                <h3>🎯 META DO MÊS, PROJEÇÃO & CUSTO FIXO</h3>
+                <button type="button" class="sup-act row gold" style="width:auto; height:28px; min-height:28px; font-size:9.5px;" onclick="abrirModalMetaFin()">⚙️ EDITAR METAS</button>
+              </div>
+              <div class="xp-prog-wrap">
+                <div class="xp-prog-head"><span id="fin-meta-lbl" style="color:var(--gold);">META MENSAL: R$ 0,00</span><span id="fin-meta-pct" style="color:#fff;">0%</span></div>
+                <div class="xp-prog-bar"><div class="xp-prog-fill meta" id="fin-meta-bar" style="width:0%;"></div></div>
+              </div>
+              <div class="xp-prog-wrap">
+                <div class="xp-prog-head"><span id="fin-be-lbl" style="color:#b8b8c6;">CUSTO FIXO: R$ 0,00</span><span id="fin-be-st" style="color:#fbbf24;">—</span></div>
+                <div class="xp-prog-bar"><div class="xp-prog-fill be" id="fin-be-bar" style="width:0%;"></div></div>
+              </div>
+              <div class="xp-meta-grid">
+                <div class="xp-mini-stat"><span>NECESSÁRIO / DIA</span><strong id="fin-need-day">R$ 0,00</strong><small id="fin-need-ord">0 ped/dia</small></div>
+                <div class="xp-mini-stat"><span>PROJEÇÃO MÊS</span><strong id="fin-proj-mes">R$ 0,00</strong><small id="fin-proj-sub">ritmo atual</small></div>
+                <div class="xp-mini-stat"><span>MÉDIA / DIA</span><strong id="fin-avg-day">R$ 0,00</strong><small id="fin-days-rem">0 dias rest.</small></div>
+              </div>
+            </div>
+
+            <!-- 3. FILTRO DE PERÍODOS & EXPORTAÇÃO -->
             <div class="xp-period-bar">
               <div class="xp-period-pills" id="fin-period-pills">
                 <button type="button" class="xp-p-btn" data-p="1d" onclick="setFinPeriod('1d')">📅 1 DIA</button>
@@ -379,13 +435,21 @@
               </div>
             </div>
 
+            <!-- 4. KPIS DO PERÍODO + MIX DE PAGAMENTOS -->
             <div class="xp-kpi-grid">
               <div class="xp-kpi pos"><div class="xp-kpi-lbl">Receita Bruta</div><div class="xp-kpi-val" id="fin-bruta">R$ 0,00</div><div class="xp-kpi-sub" id="fin-bruta-sub">0 pedidos</div></div>
-              <div class="xp-kpi neg"><div class="xp-kpi-lbl">Saídas & Retiradas</div><div class="xp-kpi-val" id="fin-saidas" style="color:#f87171;">R$ 0,00</div><div class="xp-kpi-sub" id="fin-saidas-sub">0 lançamentos</div></div>
+              <div class="xp-kpi neg"><div class="xp-kpi-lbl">Saídas & Retiradas</div><div class="xp-kpi-val" id="fin-saidas" style="color:#f87171;">R$ 0,00</div><div class="xp-kpi-sub" id="fin-saidas-sub">0 saídas</div></div>
               <div class="xp-kpi"><div class="xp-kpi-lbl">Receita Líquida</div><div class="xp-kpi-val" id="fin-liquida" style="color:var(--gold);">R$ 0,00</div><div class="xp-kpi-sub" id="fin-liquida-sub">Ticket: R$ 0,00</div></div>
               <div class="xp-kpi neu"><div class="xp-kpi-lbl">Margem Líquida</div><div class="xp-kpi-val" id="fin-margem">0,0%</div><div class="xp-kpi-sub" id="fin-margem-sub">Saldo real</div></div>
             </div>
 
+            <div class="xp-pay-mix">
+              <div class="xp-mix-pill"><span>⚡ PIX</span><strong id="fin-mix-pix" style="color:#4ade80;">R$ 0,00</strong></div>
+              <div class="xp-mix-pill"><span>💳 CARTÃO</span><strong id="fin-mix-card" style="color:#7dd3fc;">R$ 0,00</strong></div>
+              <div class="xp-mix-pill"><span>💵 DINHEIRO</span><strong id="fin-mix-cash" style="color:var(--gold);">R$ 0,00</strong></div>
+            </div>
+
+            <!-- 5. GRÁFICO + MOTOR DE LUCRO & CUSTOS -->
             <div class="xp-chart-card">
               <div class="xp-chart-head"><span class="xp-chart-title">📈 ENTRADAS VS SAÍDAS</span><div class="xp-legend"><span><i class="xp-dot" style="background:#22c55e;"></i>Entradas</span><span><i class="xp-dot" style="background:#ef4444;"></i>Saídas</span><span><i class="xp-dot" style="background:#F5A623;"></i>Líquido</span></div></div>
               <div class="xp-svg-wrap" id="fin-chart-svg"></div>
@@ -396,20 +460,61 @@
               <div class="xp-thermo-card down"><div class="xp-thermo-head" style="color:#f87171;">▼ CUSTOS & RETIRADAS</div><div id="fin-pull-down"></div></div>
             </div>
 
+            <!-- 6. MOVIMENTAÇÃO DE CAIXA (3 MODOS: SAÍDA / APORTE / APLICAÇÃO) -->
             <div class="card">
-              <div class="card-head"><h3>💸 RETIRADA / COMPRA AVULSA</h3><span class="badge-pill">ABATE DO CAIXA</span></div>
+              <div class="card-head"><h3>💼 MOVIMENTAR CAIXA</h3><span class="badge-pill">FLUXO REAL</span></div>
+              <div class="three-col">
+                <button type="button" class="sup-act row red active" id="mov-btn-saida" onclick="setMovMode('saida')">💸 SAÍDA</button>
+                <button type="button" class="sup-act row green" id="mov-btn-aporte" onclick="setMovMode('aporte')">💰 APORTE</button>
+                <button type="button" class="sup-act row blue" id="mov-btn-aplic" onclick="setMovMode('aplic')">🏦 RESERVA</button>
+              </div>
               <div class="two-col">
-                <div class="field"><label for="ret-motivo">CATEGORIA</label><select id="ret-motivo" class="input-compact" onchange="toggleOutroMotivo()"><option value="COMPRAS">Compras de Insumos</option><option value="PAGAMENTO ENTREGADOR">Entregador</option><option value="EMBALAGENS">Embalagens</option><option value="PRO-LABORE">Pró-Labore / Sócios</option><option value="ENERGIA / INTERNET">Energia / Água / Net</option><option value="OUTROS">Outros</option></select></div>
+                <div class="field" id="mov-cat-wrap">
+                  <label for="ret-motivo">CATEGORIA</label>
+                  <select id="ret-motivo" class="input-compact" onchange="toggleOutroMotivo()">
+                    <option value="COMPRAS">Compras de Insumos</option>
+                    <option value="PAGAMENTO ENTREGADOR">Entregador</option>
+                    <option value="EMBALAGENS">Embalagens</option>
+                    <option value="CUSTO FIXO">Custo Fixo (Aluguel/Luz)</option>
+                    <option value="PRO-LABORE">Pró-Labore / Sócios</option>
+                    <option value="OUTROS">Outros</option>
+                  </select>
+                </div>
+                <div class="field" id="mov-aplic-wrap" style="display:none;">
+                  <label for="aplic-tipo">OPERAÇÃO</label>
+                  <select id="aplic-tipo" class="input-compact">
+                    <option value="APLICAR">Aplicar (Caixa → Reserva)</option>
+                    <option value="RESGATAR">Resgatar (Reserva → Caixa)</option>
+                  </select>
+                </div>
                 <div class="field"><label for="ret-val">VALOR (R$) *</label><input type="text" inputmode="decimal" id="ret-val" class="input input-compact" placeholder="0,00"></div>
               </div>
-              <div class="field"><label for="ret-desc">DESCRIÇÃO *</label><input type="text" id="ret-desc" class="input upper-input" placeholder="EX: 2KG BACON / DIÁRIA MOTO"></div>
+              <div class="field"><label for="ret-desc">DESCRIÇÃO *</label><input type="text" id="ret-desc" class="input upper-input" placeholder="EX: 2KG BACON / DIÁRIA MOTO / CDB RESERVA"></div>
               <div class="field" id="ret-outro-wrap" style="display:none;"><label for="ret-outro">ESPECIFICAR MOTIVO</label><input type="text" id="ret-outro" class="input upper-input" placeholder="MOTIVO DA SAÍDA"></div>
-              <button type="button" id="btn-save-ret" class="sup-act row orange" onclick="registrarRetiradaCaixa()">💸 REGISTRAR SAÍDA NO CAIXA</button>
+              <button type="button" id="btn-save-ret" class="sup-act row orange" onclick="registrarMovimentacaoCaixa()">💸 REGISTRAR SAÍDA NO CAIXA</button>
             </div>
 
-            <div class="card" style="margin-bottom:0;">
-              <div class="card-head"><h3>🧾 ÚLTIMAS COMPRAS & RETIRADAS</h3></div>
+            <!-- 7. APORTES & APLICAÇÕES (COM EXCLUSÃO INDIVIDUAL) -->
+            <div class="card" id="fin-movs-card" style="display:none;">
+              <div class="card-head"><h3>🏦 APORTES & RESERVA</h3><span class="badge-pill" style="border-color:var(--blue); color:#7dd3fc;">EDITÁVEL</span></div>
+              <div class="list-stack" id="fin-movs-list"></div>
+            </div>
+
+            <!-- 8. ÚLTIMAS COMPRAS & RETIRADAS (COM EDITAR & EXCLUIR INDIVIDUAL) -->
+            <div class="card">
+              <div class="card-head"><h3>🧾 SAÍDAS DE CAIXA</h3><span class="badge-pill">EDITAR / EXCLUIR</span></div>
               <div class="list-stack" id="fin-compras-list"></div>
+            </div>
+
+            <!-- 9. ZONA DE ZERAMENTO TOTAL (LIMPEZA DE TESTES PRÉ-JANEIRO) -->
+            <div class="card" style="border-color:rgba(239,68,68,0.45); background:linear-gradient(160deg, #16090b 0%, #0a0a0e 70%); margin-bottom:0;">
+              <div class="card-head"><h3>🧹 ZERAR OPERAÇÃO (TESTES → REAL)</h3><span class="badge-pill" style="border-color:var(--red); color:#fca5a5;">CONFIRMAÇÃO DUPLA</span></div>
+              <p style="font-size:11px; color:var(--muted); line-height:1.35;">Use para limpar os lançamentos de teste antes de iniciar o fluxo 100% real de janeiro.</p>
+              <div class="two-col">
+                <button type="button" id="btn-zero-saidas" class="sup-act row red" onclick="zerarTodasSaidas()">🗑️ ZERAR SAÍDAS</button>
+                <button type="button" id="btn-zero-receitas" class="sup-act row red" onclick="zerarTodasReceitas()">🗑️ ZERAR RECEITAS</button>
+              </div>
+              <button type="button" class="sup-act row sec" onclick="zerarMovsExtras()">🧹 ZERAR APORTES & RESERVA</button>
             </div>
           </section>
 
@@ -514,7 +619,7 @@
                   <div class="field"><label for="fr-f3l">NOME</label><input type="text" id="fr-f3l" class="input input-compact upper-input" value="ACIMA DE 8 KM"></div>
                   <div class="field"><label for="fr-f3v">VALOR (R$)</label><input type="text" inputmode="decimal" id="fr-f3v" class="input input-compact" placeholder="0,00 = A consultar"></div>
                 </div>
-                <div style="font-size:10.5px; color:var(--muted);">ℹ️ Se preencher um valor acima de 0, o site cobra automaticamente para distâncias acima da Faixa 2. Se deixar <strong>0</strong>, exibe <strong>"Frete a consultar"</strong>.</div>
+                <div style="font-size:10.5px; color:var(--muted);">ℹ️ Se preencher acima de 0, o site cobra automaticamente para distâncias acima da Faixa 2. Se deixar <strong>0</strong>, exibe <strong>"Frete a consultar"</strong>.</div>
               </div>
             </div>
 
@@ -561,7 +666,47 @@
     </main>
   </div>
 
-  <!-- MODAIS OPERACIONAIS -->
+  <!-- MODAL CONFIGURAR METAS, CUSTO FIXO & CAIXA INICIAL -->
+  <div class="modal-bg" id="meta-fin-modal" onclick="if(event.target===this) fecharModalMetaFin()">
+    <div class="modal-box">
+      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalMetaFin()">✕</button>
+      <div class="card-head"><h3>🎯 METAS, CUSTO FIXO & CAIXA</h3><span class="badge-pill">MENSAL</span></div>
+      <div class="two-col">
+        <div class="field"><label for="cfg-meta-mes">META FATURAMENTO (R$)</label><input type="text" inputmode="decimal" id="cfg-meta-mes" class="input input-compact" placeholder="15000,00"></div>
+        <div class="field"><label for="cfg-custo-fixo">CUSTO FIXO MÊS (R$)</label><input type="text" inputmode="decimal" id="cfg-custo-fixo" class="input input-compact" placeholder="2500,00"></div>
+      </div>
+      <div class="two-col">
+        <div class="field"><label for="cfg-dias-op">DIAS OPERAÇÃO / MÊS</label><input type="number" id="cfg-dias-op" class="input input-compact" min="1" max="31" value="22"></div>
+        <div class="field"><label for="cfg-caixa-ini">CAIXA INICIAL (R$)</label><input type="text" inputmode="decimal" id="cfg-caixa-ini" class="input input-compact" placeholder="0,00"></div>
+      </div>
+      <div class="two-col">
+        <button type="button" class="sup-act row sec" onclick="fecharModalMetaFin()">CANCELAR</button>
+        <button type="button" id="btn-save-meta-fin" class="sup-act row green" onclick="salvarMetaFin()">💾 SALVAR METAS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR SAÍDA DE CAIXA -->
+  <div class="modal-bg" id="edit-saida-modal" onclick="if(event.target===this) fecharModalSaida()">
+    <div class="modal-box">
+      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalSaida()">✕</button>
+      <div class="card-head"><h3>✏️ EDITAR SAÍDA DE CAIXA</h3><span class="badge-pill" id="ed-sai-lbl">SAÍDA</span></div>
+      <input type="hidden" id="ed-sai-row">
+      <input type="hidden" id="ed-sai-idx">
+      <div class="two-col">
+        <div class="field"><label for="ed-sai-data">DATA</label><input type="date" id="ed-sai-data" class="input input-compact"></div>
+        <div class="field"><label for="ed-sai-val">VALOR (R$) *</label><input type="text" inputmode="decimal" id="ed-sai-val" class="input input-compact"></div>
+      </div>
+      <div class="field"><label for="ed-sai-cat">CATEGORIA *</label><input type="text" id="ed-sai-cat" class="input upper-input"></div>
+      <div class="field"><label for="ed-sai-desc">DESCRIÇÃO *</label><input type="text" id="ed-sai-desc" class="input upper-input"></div>
+      <div class="two-col">
+        <button type="button" class="sup-act row sec" onclick="fecharModalSaida()">CANCELAR</button>
+        <button type="button" id="btn-save-edit-sai" class="sup-act row green" onclick="salvarEdicaoSaida()">💾 SALVAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR INSUMO -->
   <div class="modal-bg" id="edit-insumo-modal" onclick="if(event.target===this) fecharModalInsumo()">
     <div class="modal-box">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalInsumo()">✕</button>
@@ -587,6 +732,7 @@
     </div>
   </div>
 
+  <!-- MODAL EXTRATO -->
   <div class="modal-bg" id="extrato-modal" onclick="if(event.target===this) fecharModalExtrato()">
     <div class="modal-box">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExtrato()">✕</button>
@@ -595,6 +741,7 @@
     </div>
   </div>
 
+  <!-- MODAL EXPORT WHATSAPP -->
   <div class="modal-bg" id="export-whats-modal" onclick="if(event.target===this) fecharModalExportWhats()">
     <div class="modal-box">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExportWhats()">✕</button>
@@ -608,7 +755,7 @@
     </div>
   </div>
 <!-- =========================================================================
-     MÓDULO 02: SCRIPT OPERACIONAL (SSO, FINANCEIRO, ESTOQUE, HORÁRIOS & 3 FAIXAS)
+     MÓDULO 02: SCRIPT OPERACIONAL (SSO, TERMINAL FINANCEIRO, ESTOQUE & FRETE)
      ========================================================================= -->
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
@@ -630,11 +777,12 @@
   let toastTimer = null, syncInterval = null, isSyncing = false;
   let PUBLIC_DATA = { config: {}, cupons: {}, menu: [], destaques: [] };
   let TELE_DATA = { pedidos: [], leads: [], insumos: [], precificacao: [], saidas: [], clientes: [] };
+  let FIN_CFG = { metaMes: 15000, custoFixo: 2500, diasOp: 22, caixaInicial: 0, movs: [] };
   let diasAbertosArr = [0, 3, 4, 5, 6], horariosPorDiaObj = {};
   let lastExportWhatsText = "", knownOrderIds = new Set(), firstTeleLoad = true, sirenCtx = null;
   let selectedSoundMode = (function(){ try { return localStorage.getItem(SOUND_KEY) || "siren"; } catch (e) { return "siren"; } })();
 
-  let finPeriod = "30d", finCustomIni = "", finCustomFim = "", finCompareMode = false;
+  let finPeriod = "30d", finCustomIni = "", finCustomFim = "", finCompareMode = false, movMode = "saida";
   const IMG_SLOTS_STATE = {};
   let recentCfgUntil = 0;
   let LAST_SNAP_CFG = "", LAST_SNAP_ESTOQUE = "", LAST_SNAP_FIN = "";
@@ -662,7 +810,7 @@
     else lbl.textContent = mode === "syncing" ? "SYNC..." : "FALHA";
   }
   function togglePassEye(inputId, btn) { const inp = document.getElementById(inputId); if (!inp) return; const p = inp.type === "password"; inp.type = p ? "text" : "password"; if (btn) btn.textContent = p ? "🙈" : "👁️"; }
-  function toast(msg, isErr) { const b = document.getElementById("live-bar"); b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3500 : 2200); }
+  function toast(msg, isErr) { const b = document.getElementById("live-bar"); b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3600 : 2300); }
   function isEditingSection(sectionId) { const a = document.activeElement; return !!(a && ["INPUT","TEXTAREA","SELECT"].includes(a.tagName) && document.getElementById(sectionId)?.contains(a)); }
 
   document.addEventListener("input", ev => {
@@ -767,6 +915,25 @@
       const txt = await res.text(); try { return JSON.parse(txt); } catch (e) { return { ok: false, error: "Resposta inválida." }; }
     } catch (e) { return { ok: false, error: "Falha de conexão." }; }
   }
+  function loadFinCfgFromConfig(cfg) {
+    try {
+      if (cfg && cfg.finConfig) {
+        const parsed = typeof cfg.finConfig === "string" ? JSON.parse(cfg.finConfig) : cfg.finConfig;
+        if (parsed && typeof parsed === "object") {
+          FIN_CFG = Object.assign({ metaMes: 15000, custoFixo: 2500, diasOp: 22, caixaInicial: 0, movs: [] }, parsed);
+          if (!Array.isArray(FIN_CFG.movs)) FIN_CFG.movs = [];
+        }
+      }
+    } catch (e) {}
+  }
+  async function persistFinCfg() {
+    PUBLIC_DATA.config = PUBLIC_DATA.config || {};
+    PUBLIC_DATA.config.finConfig = JSON.stringify(FIN_CFG);
+    recentCfgUntil = Date.now() + 18000;
+    const r = await apiPost({ action: "updateConfig", key: "finConfig", value: PUBLIC_DATA.config.finConfig });
+    if (r?.ok) { LAST_SNAP_FIN = ""; broadcastEcossistema(); renderFinanceiro(); }
+    return r;
+  }
 
   async function autenticarComPin(pin, isAutoSso) {
     const btn = document.getElementById("btn-login");
@@ -786,6 +953,7 @@
     try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {}
     if (pubRes?.ok) {
       PUBLIC_DATA = pubRes;
+      loadFinCfgFromConfig(PUBLIC_DATA.config);
       if (PUBLIC_DATA.config?.somPedido) { selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase(); try { localStorage.setItem(SOUND_KEY, selectedSoundMode); } catch (e) {} }
     }
     TELE_DATA = teleRes;
@@ -822,7 +990,10 @@
       if (pubRes?.ok) {
         if (Date.now() < recentCfgUntil && PUBLIC_DATA.config) pubRes.config = Object.assign({}, pubRes.config, PUBLIC_DATA.config);
         PUBLIC_DATA = pubRes;
-        if (PUBLIC_DATA.config?.somPedido && Date.now() >= recentCfgUntil) { selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase(); try { localStorage.setItem(SOUND_KEY, selectedSoundMode); } catch (e) {} renderSoundButtons(); }
+        if (Date.now() >= recentCfgUntil) {
+          loadFinCfgFromConfig(PUBLIC_DATA.config);
+          if (PUBLIC_DATA.config?.somPedido) { selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase(); try { localStorage.setItem(SOUND_KEY, selectedSoundMode); } catch (e) {} renderSoundButtons(); }
+        }
       }
       if (teleRes?.ok) {
         TELE_DATA = teleRes;
@@ -850,7 +1021,7 @@
     if (id === "financeiro") renderFinanceiro();
   }
   function renderAll(force) {
-    const snapFin = JSON.stringify({ p: TELE_DATA.pedidos, s: TELE_DATA.saidas, fp: finPeriod, fi: finCustomIni, ff: finCustomFim, fc: finCompareMode });
+    const snapFin = JSON.stringify({ p: TELE_DATA.pedidos, s: TELE_DATA.saidas, fc2: FIN_CFG, fp: finPeriod, fi: finCustomIni, ff: finCustomFim, fc: finCompareMode });
     if (force || snapFin !== LAST_SNAP_FIN) { LAST_SNAP_FIN = snapFin; renderFinanceiro(); }
     const snapEst = JSON.stringify({ i: TELE_DATA.insumos, p: TELE_DATA.precificacao });
     if (force || snapEst !== LAST_SNAP_ESTOQUE) { LAST_SNAP_ESTOQUE = snapEst; renderEstoquePrecif(); }
@@ -861,7 +1032,9 @@
     }
   }
 
-  /* ABA 1: FINANCEIRO */
+  /* =========================================================================
+     ABA 1: TERMINAL FINANCEIRO COMPLETO (BOLSA DE VALORES + MANIPULAÇÃO TOTAL)
+     ========================================================================= */
   function isoTodaySp() { return new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); }
   function shiftIso(iso, delta) { const [y, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d + delta)).toISOString().slice(0, 10); }
   function normAnyDate(raw) { if (raw == null || raw === "") return ""; if (raw instanceof Date && !isNaN(raw)) return raw.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); const s = String(raw).trim(); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10); const br = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/); if (br) return `${br[3].length===2?"20"+br[3]:br[3]}-${br[2].padStart(2,"0")}-${br[1].padStart(2,"0")}`; const dt = new Date(s); return !isNaN(dt) ? dt.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }) : ""; }
@@ -872,30 +1045,168 @@
   function toggleFinCompare() { finCompareMode = !finCompareMode; document.getElementById("fin-btn-cmp")?.classList.toggle("cmp-on", finCompareMode); renderFinanceiro(); }
   function toggleOutroMotivo() { const w = document.getElementById("ret-outro-wrap"); if (w) w.style.display = document.getElementById("ret-motivo")?.value === "OUTROS" ? "flex" : "none"; }
 
+  function setMovMode(mode) {
+    movMode = mode;
+    document.getElementById("mov-btn-saida").classList.toggle("active", mode === "saida");
+    document.getElementById("mov-btn-aporte").classList.toggle("active", mode === "aporte");
+    document.getElementById("mov-btn-aplic").classList.toggle("active", mode === "aplic");
+    document.getElementById("mov-cat-wrap").style.display = mode === "saida" ? "flex" : "none";
+    document.getElementById("mov-aplic-wrap").style.display = mode === "aplic" ? "flex" : "none";
+    document.getElementById("ret-outro-wrap").style.display = (mode === "saida" && document.getElementById("ret-motivo").value === "OUTROS") ? "flex" : "none";
+    const btn = document.getElementById("btn-save-ret");
+    if (mode === "saida") { btn.className = "sup-act row orange"; btn.textContent = "💸 REGISTRAR SAÍDA NO CAIXA"; }
+    else if (mode === "aporte") { btn.className = "sup-act row green"; btn.textContent = "💰 REGISTRAR APORTE / ENTRADA"; }
+    else { btn.className = "sup-act row blue"; btn.textContent = "🏦 REGISTRAR NA RESERVA / APLICAÇÃO"; }
+  }
+
+  function abrirModalMetaFin() {
+    document.getElementById("cfg-meta-mes").value = fmtNum(FIN_CFG.metaMes || 15000);
+    document.getElementById("cfg-custo-fixo").value = fmtNum(FIN_CFG.custoFixo || 2500);
+    document.getElementById("cfg-dias-op").value = Number(FIN_CFG.diasOp || 22);
+    document.getElementById("cfg-caixa-ini").value = fmtNum(FIN_CFG.caixaInicial || 0);
+    document.getElementById("meta-fin-modal").classList.add("open");
+  }
+  function fecharModalMetaFin() { document.getElementById("meta-fin-modal").classList.remove("open"); }
+  async function salvarMetaFin() {
+    FIN_CFG.metaMes = Math.max(0, parseDec(document.getElementById("cfg-meta-mes").value));
+    FIN_CFG.custoFixo = Math.max(0, parseDec(document.getElementById("cfg-custo-fixo").value));
+    FIN_CFG.diasOp = Math.max(1, Math.min(31, parseInt(document.getElementById("cfg-dias-op").value, 10) || 22));
+    FIN_CFG.caixaInicial = parseDec(document.getElementById("cfg-caixa-ini").value);
+    const btn = document.getElementById("btn-save-meta-fin"); if (btn) btn.disabled = true;
+    const r = await persistFinCfg();
+    if (btn) btn.disabled = false;
+    if (!r?.ok) { toast("ERRO AO SALVAR METAS", true); return; }
+    fecharModalMetaFin(); toast("METAS & CUSTO FIXO SALVOS!");
+  }
+
   function buildFinancialSnapshot() {
     const range = getFinRange(), inRange = rawD => range.days === 0 || (normAnyDate(rawD) >= range.ini && normAnyDate(rawD) <= range.fim);
-    const peds = (TELE_DATA.pedidos || []).filter(p => String(p.status || "").trim().toUpperCase() !== "CANCELADO" && inRange(p.data || p.dataHora));
-    const saidas = (TELE_DATA.saidas || []).filter(s => inRange(s.data || s.dataHora));
-    const recBruta = peds.reduce((a, p) => a + parseDec(p.total || p.valor), 0), totSaidas = saidas.reduce((a, s) => a + parseDec(s.valor), 0), recLiquida = recBruta - totSaidas;
-    const margemPct = recBruta > 0 ? (recLiquida / recBruta) * 100 : 0, ticketMedio = peds.length > 0 ? recBruta / peds.length : 0;
+    const allValidPeds = (TELE_DATA.pedidos || []).filter(p => String(p.status || "").trim().toUpperCase() !== "CANCELADO");
+    const allSaidas = (TELE_DATA.saidas || []).map((s, idx) => Object.assign({ _idx: idx }, s));
+    const allMovs = Array.isArray(FIN_CFG.movs) ? FIN_CFG.movs : [];
+
+    const peds = allValidPeds.filter(p => inRange(p.data || p.dataHora));
+    const saidas = allSaidas.filter(s => inRange(s.data || s.dataHora));
+    const recBruta = peds.reduce((a, p) => a + parseDec(p.total || p.valor), 0);
+    const totSaidas = saidas.reduce((a, s) => a + parseDec(s.valor), 0);
+    const recLiquida = recBruta - totSaidas;
+    const margemPct = recBruta > 0 ? (recLiquida / recBruta) * 100 : 0;
+    const ticketMedio = peds.length > 0 ? recBruta / peds.length : 0;
+
+    // Mix de Pagamentos (Pix / Cartão / Dinheiro)
+    let mixPix = 0, mixCard = 0, mixCash = 0;
+    peds.forEach(p => {
+      const pg = String(p.pagamento || "").toUpperCase(), tot = parseDec(p.total || p.valor);
+      if (pg.includes("PIX")) mixPix += tot;
+      else if (pg.includes("CART") || pg.includes("CRÉD") || pg.includes("DÉB") || pg.includes("PAGBANK")) mixCard += tot;
+      else if (pg.includes("DINH")) mixCash += tot;
+      else mixPix += tot;
+    });
+
+    // Caixa Real Global & Reserva/Aplicação
+    const totalEntradasAll = allValidPeds.reduce((a, p) => a + parseDec(p.total || p.valor), 0);
+    const totalSaidasAll = allSaidas.reduce((a, s) => a + parseDec(s.valor), 0);
+    let totalAportes = 0, totalReserva = 0;
+    allMovs.forEach(m => {
+      const v = Number(m.valor || 0);
+      if (m.tipo === "APORTE") totalAportes += v;
+      else if (m.tipo === "APLICAR") totalReserva += v;
+      else if (m.tipo === "RESGATAR") totalReserva -= v;
+    });
+    const caixaReal = Number(FIN_CFG.caixaInicial || 0) + totalEntradasAll + totalAportes - totalSaidasAll - totalReserva;
+
+    // Mês Atual: Meta, Custo Fixo (Break-Even), Projeção e Necessário/Dia
+    const hoje = isoTodaySp(), ym = hoje.slice(0, 7), diaHoje = Number(hoje.slice(8, 10));
+    const totalDiasMes = new Date(Number(hoje.slice(0, 4)), Number(hoje.slice(5, 7)), 0).getDate();
+    const pedsMes = allValidPeds.filter(p => normAnyDate(p.data || p.dataHora).startsWith(ym));
+    const saidasMes = allSaidas.filter(s => normAnyDate(s.data || s.dataHora).startsWith(ym));
+    const fatMes = pedsMes.reduce((a, p) => a + parseDec(p.total || p.valor), 0);
+    const saiMes = saidasMes.reduce((a, s) => a + parseDec(s.valor), 0);
+    const liqMes = fatMes - saiMes;
+    const diasComVendaMes = new Set(pedsMes.map(p => normAnyDate(p.data || p.dataHora))).size;
+    const avgDiaMes = diasComVendaMes > 0 ? fatMes / diasComVendaMes : 0;
+    const diasOpMes = Math.max(1, Number(FIN_CFG.diasOp || 22));
+    const propElapsed = Math.max(1, Math.round((diaHoje / totalDiasMes) * diasOpMes));
+    const diasOpRest = Math.max(1, diasOpMes - Math.min(diasOpMes - 1, Math.max(diasComVendaMes, propElapsed - 1)));
+    const metaMes = Number(FIN_CFG.metaMes || 15000);
+    const faltaMeta = Math.max(0, metaMes - fatMes);
+    const needDay = faltaMeta / diasOpRest;
+    const tkMes = pedsMes.length > 0 ? fatMes / pedsMes.length : (ticketMedio || 45);
+    const needOrdDay = tkMes > 0 ? Math.ceil(needDay / tkMes) : 0;
+    const projMes = avgDiaMes > 0 ? fatMes + (avgDiaMes * diasOpRest) : fatMes;
+
+    // Tendência (7 dias atuais vs 7 dias anteriores)
+    const ini7 = shiftIso(hoje, -6), fimPrev7 = shiftIso(ini7, -1), iniPrev7 = shiftIso(fimPrev7, -6);
+    const rev7 = allValidPeds.filter(p => { const d = normAnyDate(p.data || p.dataHora); return d >= ini7 && d <= hoje; }).reduce((a, p) => a + parseDec(p.total || p.valor), 0);
+    const revPrev7 = allValidPeds.filter(p => { const d = normAnyDate(p.data || p.dataHora); return d >= iniPrev7 && d <= fimPrev7; }).reduce((a, p) => a + parseDec(p.total || p.valor), 0);
+    const trendPct = revPrev7 === 0 ? (rev7 > 0 ? 100 : 0) : ((rev7 - revPrev7) / revPrev7) * 100;
+
     let cmp = null;
-    if (finCompareMode && range.days > 0) { const pFim = shiftIso(range.ini, -1), pIni = shiftIso(pFim, -(range.days - 1)), inPrev = rawD => normAnyDate(rawD) >= pIni && normAnyDate(rawD) <= pFim; const prevB = (TELE_DATA.pedidos || []).filter(p => String(p.status || "").trim().toUpperCase() !== "CANCELADO" && inPrev(p.data || p.dataHora)).reduce((a, p) => a + parseDec(p.total || p.valor), 0), prevS = (TELE_DATA.saidas || []).filter(s => inPrev(s.data || s.dataHora)).reduce((a, s) => a + parseDec(s.valor), 0), prevL = prevB - prevS, pct = (c, p) => p === 0 ? (c > 0 ? 100 : 0) : ((c - p) / Math.abs(p)) * 100; cmp = { dB: pct(recBruta, prevB), dS: pct(totSaidas, prevS), dL: pct(recLiquida, prevL) }; }
-    const dayMap = {}; peds.forEach(p => { const d = normAnyDate(p.data || p.dataHora) || isoTodaySp(); dayMap[d] = dayMap[d] || { in: 0, out: 0 }; dayMap[d].in += parseDec(p.total || p.valor); }); saidas.forEach(s => { const d = normAnyDate(s.data || s.dataHora) || isoTodaySp(); dayMap[d] = dayMap[d] || { in: 0, out: 0 }; dayMap[d].out += parseDec(s.valor); });
+    if (finCompareMode && range.days > 0) { const pFim = shiftIso(range.ini, -1), pIni = shiftIso(pFim, -(range.days - 1)), inPrev = rawD => normAnyDate(rawD) >= pIni && normAnyDate(rawD) <= pFim; const prevB = allValidPeds.filter(p => inPrev(p.data || p.dataHora)).reduce((a, p) => a + parseDec(p.total || p.valor), 0), prevS = allSaidas.filter(s => inPrev(s.data || s.dataHora)).reduce((a, s) => a + parseDec(s.valor), 0), prevL = prevB - prevS, pct = (c, p) => p === 0 ? (c > 0 ? 100 : 0) : ((c - p) / Math.abs(p)) * 100; cmp = { dB: pct(recBruta, prevB), dS: pct(totSaidas, prevS), dL: pct(recLiquida, prevL) }; }
+    const dayMap = {}; peds.forEach(p => { const d = normAnyDate(p.data || p.dataHora) || hoje; dayMap[d] = dayMap[d] || { in: 0, out: 0 }; dayMap[d].in += parseDec(p.total || p.valor); }); saidas.forEach(s => { const d = normAnyDate(s.data || s.dataHora) || hoje; dayMap[d] = dayMap[d] || { in: 0, out: 0 }; dayMap[d].out += parseDec(s.valor); });
     const dailyRows = Object.keys(dayMap).sort().map(d => ({ data: d, in: dayMap[d].in, out: dayMap[d].out, net: dayMap[d].in - dayMap[d].out }));
     const prodRev = {}; peds.forEach(p => extractOrderItems(p).forEach(it => { const nm = String(it.name || "").toUpperCase(); if (nm) prodRev[nm] = (prodRev[nm] || 0) + (Number(it.price || 0) * Number(it.qty || 1)); }));
     const catOut = {}; saidas.forEach(s => { const c = String(s.categoria || "OUTROS").toUpperCase(); catOut[c] = (catOut[c] || 0) + parseDec(s.valor); });
     const lancamentos = [...peds.map(p => ({ data: normAnyDate(p.data || p.dataHora), tipo: "ENTRADA", titulo: `${p.id || ""} • ${p.cliente || ""}`.trim(), categoria: `${p.canal || "SITE"} • ${p.pagamento || ""}`, valor: parseDec(p.total || p.valor) })), ...saidas.map(s => ({ data: normAnyDate(s.data || s.dataHora), tipo: "SAÍDA", titulo: s.descricao || "RETIRADA", categoria: s.categoria || "OUTROS", valor: parseDec(s.valor) }))].sort((a, b) => (b.data || "").localeCompare(a.data || ""));
-    return { range, peds, saidas, recBruta, totSaidas, recLiquida, margemPct, ticketMedio, cmp, dailyRows, topUp: Object.entries(prodRev).sort((a, b) => b[1] - a[1]), topDown: Object.entries(catOut).sort((a, b) => b[1] - a[1]), lancamentos };
+
+    return {
+      range, peds, saidas, recBruta, totSaidas, recLiquida, margemPct, ticketMedio, cmp, dailyRows,
+      mixPix, mixCard, mixCash, caixaReal, totalReserva, trendPct,
+      fatMes, liqMes, metaMes, avgDiaMes, diasOpRest, needDay, needOrdDay, projMes,
+      topUp: Object.entries(prodRev).sort((a, b) => b[1] - a[1]),
+      topDown: Object.entries(catOut).sort((a, b) => b[1] - a[1]),
+      lancamentos
+    };
   }
+
   function renderFinanceiro() {
-    const snap = buildFinancialSnapshot(), dHtml = pct => pct >= 0 ? `<span class="delta-up">▲ +${pct.toFixed(1)}%</span>` : `<span class="delta-down">▼ ${pct.toFixed(1)}%</span>`;
-    document.getElementById("fin-bruta").textContent = fmt(snap.recBruta); document.getElementById("fin-bruta-sub").innerHTML = `${snap.peds.length} pedidos${snap.cmp ? " • " + dHtml(snap.cmp.dB) : ""}`;
-    document.getElementById("fin-saidas").textContent = fmt(snap.totSaidas); document.getElementById("fin-saidas-sub").innerHTML = `${snap.saidas.length} saídas${snap.cmp ? " • " + dHtml(snap.cmp.dS) : ""}`;
-    const liqEl = document.getElementById("fin-liquida"); liqEl.textContent = fmt(snap.recLiquida); liqEl.style.color = snap.recLiquida >= 0 ? "#F5A623" : "#ef4444";
-    document.getElementById("fin-liquida-sub").innerHTML = `Ticket: ${fmt(snap.ticketMedio)}${snap.cmp ? " • " + dHtml(snap.cmp.dL) : ""}`;
-    document.getElementById("fin-margem").textContent = snap.margemPct.toFixed(1).replace(".", ",") + "%";
-    document.getElementById("fin-margem-sub").textContent = snap.margemPct >= 25 ? "🟢 Saudável" : (snap.margemPct > 0 ? "🟡 Atenção" : "🔴 Pressionado");
-    const days = snap.dailyRows.slice(-14), chartBox = document.getElementById("fin-chart-svg");
+    const s = buildFinancialSnapshot(), dHtml = pct => pct >= 0 ? `<span class="delta-up">▲ +${pct.toFixed(1)}%</span>` : `<span class="delta-down">▼ ${pct.toFixed(1)}%</span>`;
+
+    // 1. Ticker Superior
+    const cxEl = document.getElementById("fin-caixa-real");
+    cxEl.textContent = fmt(s.caixaReal); cxEl.style.color = s.caixaReal >= 0 ? "#4ade80" : "#f87171";
+    document.getElementById("fin-reserva-val").textContent = fmt(s.totalReserva);
+    const trEl = document.getElementById("fin-trend-val");
+    if (s.trendPct > 1) { trEl.style.color = "#4ade80"; trEl.textContent = `▲ +${s.trendPct.toFixed(0)}%`; }
+    else if (s.trendPct < -1) { trEl.style.color = "#f87171"; trEl.textContent = `▼ ${s.trendPct.toFixed(0)}%`; }
+    else { trEl.style.color = "#fbbf24"; trEl.textContent = "▬ 0%"; }
+
+    // 2. Meta Mensal & Break-Even (Custo Fixo)
+    const metaPct = s.metaMes > 0 ? Math.min(100, (s.fatMes / s.metaMes) * 100) : 0;
+    document.getElementById("fin-meta-lbl").textContent = `META MÊS: ${fmt(s.fatMes)} / ${fmt(s.metaMes)}`;
+    document.getElementById("fin-meta-pct").textContent = `${metaPct.toFixed(1)}%`;
+    document.getElementById("fin-meta-bar").style.width = `${metaPct.toFixed(1)}%`;
+
+    const cf = Number(FIN_CFG.custoFixo || 0);
+    const bePct = cf > 0 ? Math.min(100, Math.max(0, (s.liqMes / cf) * 100)) : 100;
+    const faltaBe = Math.max(0, cf - s.liqMes);
+    document.getElementById("fin-be-lbl").textContent = `CUSTO FIXO: ${fmt(cf)}`;
+    const beSt = document.getElementById("fin-be-st");
+    if (faltaBe <= 0) { beSt.style.color = "#4ade80"; beSt.textContent = `✓ PAGO (+${fmt(s.liqMes - cf)} LUCRO)`; }
+    else { beSt.style.color = "#fbbf24"; beSt.textContent = `FALTAM ${fmt(faltaBe)}`; }
+    document.getElementById("fin-be-bar").style.width = `${bePct.toFixed(1)}%`;
+
+    document.getElementById("fin-need-day").textContent = fmt(s.needDay);
+    document.getElementById("fin-need-ord").textContent = `${s.needOrdDay} ped/dia`;
+    document.getElementById("fin-proj-mes").textContent = fmt(s.projMes);
+    document.getElementById("fin-proj-sub").textContent = s.projMes >= s.metaMes ? "🟢 Bate a meta" : "🟡 Acelerar";
+    document.getElementById("fin-avg-day").textContent = fmt(s.avgDiaMes);
+    document.getElementById("fin-days-rem").textContent = `${s.diasOpRest}d op. rest.`;
+
+    // 3. KPIs do Período & Mix
+    document.getElementById("fin-bruta").textContent = fmt(s.recBruta); document.getElementById("fin-bruta-sub").innerHTML = `${s.peds.length} pedidos${s.cmp ? " • " + dHtml(s.cmp.dB) : ""}`;
+    document.getElementById("fin-saidas").textContent = fmt(s.totSaidas); document.getElementById("fin-saidas-sub").innerHTML = `${s.saidas.length} saídas${s.cmp ? " • " + dHtml(s.cmp.dS) : ""}`;
+    const liqEl = document.getElementById("fin-liquida"); liqEl.textContent = fmt(s.recLiquida); liqEl.style.color = s.recLiquida >= 0 ? "#F5A623" : "#ef4444";
+    document.getElementById("fin-liquida-sub").innerHTML = `Ticket: ${fmt(s.ticketMedio)}${s.cmp ? " • " + dHtml(s.cmp.dL) : ""}`;
+    document.getElementById("fin-margem").textContent = s.margemPct.toFixed(1).replace(".", ",") + "%";
+    document.getElementById("fin-margem-sub").textContent = s.margemPct >= 25 ? "🟢 Saudável" : (s.margemPct > 0 ? "🟡 Atenção" : "🔴 Pressionado");
+
+    document.getElementById("fin-mix-pix").textContent = fmt(s.mixPix);
+    document.getElementById("fin-mix-card").textContent = fmt(s.mixCard);
+    document.getElementById("fin-mix-cash").textContent = fmt(s.mixCash);
+
+    // 4. Gráfico & Termômetros
+    const days = s.dailyRows.slice(-14), chartBox = document.getElementById("fin-chart-svg");
     if (!days.length) chartBox.innerHTML = `<div style="text-align:center; color:var(--muted); padding:18px; font-size:12px;">Sem movimentações neste período.</div>`;
     else {
       const maxVal = Math.max(...days.map(d => Math.max(d.in, d.out)), 50), colW = 48, padL = 12, svgW = Math.max(300, days.length * colW + padL * 2), svgH = 158, baseY = 128, maxH = 102;
@@ -903,21 +1214,125 @@
       days.forEach((d, idx) => { const x = padL + idx * colW, hIn = Math.round((d.in/maxVal)*maxH), hOut = Math.round((d.out/maxVal)*maxH), yNet = baseY - Math.round((Math.max(0,d.net)/maxVal)*maxH); pts.push(`${x+16},${yNet}`); bars += `<rect x="${x+3}" y="${baseY-hIn}" width="11" height="${hIn}" rx="3" fill="#22c55e"/><rect x="${x+17}" y="${baseY-hOut}" width="11" height="${hOut}" rx="3" fill="#ef4444"/><text x="${x+16}" y="${baseY+16}" fill="#b8b8c6" font-size="9.5" font-weight="700" text-anchor="middle">${d.data.slice(8,10)}/${d.data.slice(5,7)}</text>`; });
       chartBox.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" style="display:block; margin:0 auto;"><line x1="6" y1="${baseY}" x2="${svgW-6}" y2="${baseY}" stroke="#26262f" stroke-width="1.5"/>${bars}${pts.length>1?`<polyline fill="none" stroke="#F5A623" stroke-width="2.2" points="${pts.join(" ")}"/>`:""}</svg>`;
     }
-    document.getElementById("fin-pull-up").innerHTML = snap.topUp.length ? snap.topUp.slice(0,4).map(([n,v]) => `<div class="xp-thermo-item"><span>🍔 ${esc(n)}</span><span style="color:#4ade80;">+${fmt(v)}</span></div>`).join("") : `<div style="font-size:11.5px; color:var(--muted);">Aguardando vendas.</div>`;
-    document.getElementById("fin-pull-down").innerHTML = snap.topDown.length ? snap.topDown.slice(0,4).map(([c,v]) => `<div class="xp-thermo-item"><span>💸 ${esc(c)}</span><span style="color:#f87171;">-${fmt(v)}</span></div>`).join("") : `<div style="font-size:11.5px; color:var(--muted);">Nenhuma saída lançada.</div>`;
-    const recCompras = snap.saidas.slice().reverse().slice(0, 20);
-    document.getElementById("fin-compras-list").innerHTML = recCompras.length ? recCompras.map(s => `<div class="op-card st-cancelado"><div class="op-top"><span class="op-id">${esc(s.descricao || "SAÍDA")}</span><span class="op-tag cancelado">${esc(s.categoria || "OUTROS")}</span></div><div style="font-size:11.5px; color:var(--muted); display:flex; justify-content:space-between;"><span>📅 ${esc(normAnyDate(s.data || s.dataHora).split("-").reverse().join("/") || "HOJE")}</span><strong style="color:#f87171;">- ${fmt(s.valor)}</strong></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12px;">Nenhuma compra ou retirada neste período.</div>`;
+    document.getElementById("fin-pull-up").innerHTML = s.topUp.length ? s.topUp.slice(0,4).map(([n,v]) => `<div class="xp-thermo-item"><span>🍔 ${esc(n)}</span><span style="color:#4ade80;">+${fmt(v)}</span></div>`).join("") : `<div style="font-size:11.5px; color:var(--muted);">Aguardando vendas.</div>`;
+    document.getElementById("fin-pull-down").innerHTML = s.topDown.length ? s.topDown.slice(0,4).map(([c,v]) => `<div class="xp-thermo-item"><span>💸 ${esc(c)}</span><span style="color:#f87171;">-${fmt(v)}</span></div>`).join("") : `<div style="font-size:11.5px; color:var(--muted);">Nenhuma saída lançada.</div>`;
+
+    // 5. Aportes & Aplicações
+    const movs = Array.isArray(FIN_CFG.movs) ? FIN_CFG.movs : [];
+    const movsCard = document.getElementById("fin-movs-card"), movsList = document.getElementById("fin-movs-list");
+    if (movs.length) {
+      movsCard.style.display = "flex";
+      movsList.innerHTML = movs.slice().reverse().map((m, revIdx) => {
+        const realIdx = movs.length - 1 - revIdx;
+        const isAp = m.tipo === "APORTE", isApl = m.tipo === "APLICAR";
+        const cls = isAp ? "st-pago" : (isApl ? "st-info" : "st-pendente");
+        const tagCls = isAp ? "pago" : (isApl ? "info" : "pendente");
+        return `<div class="op-card ${cls}"><div class="op-top"><span class="op-id">${esc(m.desc || m.tipo)}</span><span class="op-tag ${tagCls}">${esc(m.tipo)}</span></div><div style="font-size:11.5px; color:var(--muted); display:flex; justify-content:space-between; align-items:center;"><span>📅 ${esc((m.data||"").split("-").reverse().join("/"))}</span><strong style="color:${isAp?'#4ade80':'#7dd3fc'};">${fmt(m.valor)}</strong></div><button type="button" class="sup-act row red" onclick="excluirMovExtra(${realIdx})">🗑️ EXCLUIR LANÇAMENTO</button></div>`;
+      }).join("");
+    } else { movsCard.style.display = "none"; }
+
+    // 6. Lista de Saídas com EDITAR & EXCLUIR individual
+    const recCompras = s.saidas.slice().reverse().slice(0, 30);
+    document.getElementById("fin-compras-list").innerHTML = recCompras.length ? recCompras.map(x => `<div class="op-card st-cancelado"><div class="op-top"><span class="op-id">${esc(x.descricao || "SAÍDA")}</span><span class="op-tag cancelado">${esc(x.categoria || "OUTROS")}</span></div><div style="font-size:11.5px; color:var(--muted); display:flex; justify-content:space-between;"><span>📅 ${esc(normAnyDate(x.data || x.dataHora).split("-").reverse().join("/") || "HOJE")}</span><strong style="color:#f87171;">- ${fmt(x.valor)}</strong></div><div class="two-col"><button type="button" class="sup-act row orange" onclick="abrirModalSaida(${x._idx})">✏️ EDITAR</button><button type="button" class="sup-act row red" onclick="excluirSaida(${x._idx})">🗑️ EXCLUIR</button></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12px;">Nenhuma saída registrada neste período.</div>`;
   }
-  async function registrarRetiradaCaixa() {
-    const motSel = document.getElementById("ret-motivo").value, outro = document.getElementById("ret-outro").value.trim().toUpperCase(), categoria = motSel === "OUTROS" ? (outro || "OUTROS") : motSel, desc = document.getElementById("ret-desc").value.trim().toUpperCase(), valor = parseDec(document.getElementById("ret-val").value);
+
+  /* MOVIMENTAR CAIXA (SAÍDA / APORTE / APLICAÇÃO) */
+  async function registrarMovimentacaoCaixa() {
+    const desc = document.getElementById("ret-desc").value.trim().toUpperCase(), valor = parseDec(document.getElementById("ret-val").value);
     if (!desc || valor <= 0) { toast("INFORME DESCRIÇÃO E VALOR", true); return; }
     const btn = document.getElementById("btn-save-ret"); if (btn) btn.disabled = true;
-    const r = await apiPost({ action: "addSaida", categoria, descricao: desc, valor });
+
+    if (movMode === "saida") {
+      const motSel = document.getElementById("ret-motivo").value, outro = document.getElementById("ret-outro").value.trim().toUpperCase(), categoria = motSel === "OUTROS" ? (outro || "OUTROS") : motSel;
+      const r = await apiPost({ action: "addSaida", categoria, descricao: desc, valor });
+      if (btn) btn.disabled = false;
+      if (!r?.ok) { toast("ERRO AO REGISTRAR SAÍDA", true); return; }
+      TELE_DATA.saidas = TELE_DATA.saidas || []; TELE_DATA.saidas.push({ row: r.row || (TELE_DATA.saidas.length + 2), data: isoTodaySp(), categoria, descricao: desc, valor });
+      ["ret-desc","ret-val","ret-outro"].forEach(id => document.getElementById(id).value = ""); LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("SAÍDA REGISTRADA!");
+      return;
+    }
+
+    const tipo = movMode === "aporte" ? "APORTE" : (document.getElementById("aplic-tipo")?.value || "APLICAR");
+    FIN_CFG.movs = Array.isArray(FIN_CFG.movs) ? FIN_CFG.movs : [];
+    FIN_CFG.movs.push({ id: "M" + Date.now(), data: isoTodaySp(), tipo, desc, valor });
+    const r = await persistFinCfg();
     if (btn) btn.disabled = false;
-    if (!r?.ok) { toast("ERRO AO REGISTRAR SAÍDA", true); return; }
-    TELE_DATA.saidas = TELE_DATA.saidas || []; TELE_DATA.saidas.push({ data: isoTodaySp(), categoria, descricao: desc, valor });
-    ["ret-desc","ret-val","ret-outro"].forEach(id => document.getElementById(id).value = ""); LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("SAÍDA REGISTRADA!");
+    if (!r?.ok) { FIN_CFG.movs.pop(); toast("ERRO AO SALVAR MOVIMENTAÇÃO", true); return; }
+    ["ret-desc","ret-val"].forEach(id => document.getElementById(id).value = "");
+    toast(tipo === "APORTE" ? "APORTE REGISTRADO!" : "RESERVA ATUALIZADA!");
   }
+
+  async function excluirMovExtra(idx) {
+    if (!confirm("Excluir este lançamento de aporte/reserva?")) return;
+    const backup = FIN_CFG.movs.slice();
+    FIN_CFG.movs.splice(idx, 1);
+    const r = await persistFinCfg();
+    if (!r?.ok) { FIN_CFG.movs = backup; toast("ERRO AO EXCLUIR", true); return; }
+    toast("LANÇAMENTO EXCLUÍDO!");
+  }
+
+  /* EDITAR & EXCLUIR SAÍDA INDIVIDUAL */
+  function abrirModalSaida(idx) {
+    const s = (TELE_DATA.saidas || [])[idx]; if (!s) return;
+    document.getElementById("ed-sai-idx").value = idx;
+    document.getElementById("ed-sai-row").value = s.row || (idx + 2);
+    document.getElementById("ed-sai-lbl").textContent = "LINHA " + (s.row || (idx + 2));
+    document.getElementById("ed-sai-data").value = normAnyDate(s.data || s.dataHora) || isoTodaySp();
+    document.getElementById("ed-sai-val").value = fmtNum(s.valor || 0);
+    document.getElementById("ed-sai-cat").value = (s.categoria || "OUTROS").toUpperCase();
+    document.getElementById("ed-sai-desc").value = (s.descricao || "").toUpperCase();
+    document.getElementById("edit-saida-modal").classList.add("open");
+  }
+  function fecharModalSaida() { document.getElementById("edit-saida-modal").classList.remove("open"); }
+  async function salvarEdicaoSaida() {
+    const idx = Number(document.getElementById("ed-sai-idx").value), row = Number(document.getElementById("ed-sai-row").value);
+    const data = document.getElementById("ed-sai-data").value || isoTodaySp(), valor = parseDec(document.getElementById("ed-sai-val").value);
+    const categoria = document.getElementById("ed-sai-cat").value.trim().toUpperCase(), descricao = document.getElementById("ed-sai-desc").value.trim().toUpperCase();
+    if (!descricao || valor <= 0) { toast("INFORME DESCRIÇÃO E VALOR", true); return; }
+    const btn = document.getElementById("btn-save-edit-sai"); if (btn) btn.disabled = true;
+    const r = await apiPost({ action: "updateSaida", row, index: idx, data, categoria, descricao, valor });
+    if (btn) btn.disabled = false;
+    if (!r?.ok) { toast(r?.error || "ATUALIZE O APPS SCRIPT PARA EDITAR SAÍDAS", true); return; }
+    if (TELE_DATA.saidas[idx]) Object.assign(TELE_DATA.saidas[idx], { data, categoria, descricao, valor });
+    fecharModalSaida(); LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("SAÍDA ATUALIZADA!");
+  }
+  async function excluirSaida(idx) {
+    const s = (TELE_DATA.saidas || [])[idx]; if (!s) return;
+    if (!confirm(`Excluir a saída "${s.descricao}" (${fmt(s.valor)})?`)) return;
+    const row = s.row || (idx + 2);
+    const r = await apiPost({ action: "deleteSaida", row, index: idx, descricao: s.descricao, valor: s.valor, data: normAnyDate(s.data || s.dataHora) });
+    if (!r?.ok) { toast(r?.error || "ATUALIZE O APPS SCRIPT PARA EXCLUIR SAÍDAS", true); return; }
+    TELE_DATA.saidas.splice(idx, 1); LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("SAÍDA EXCLUÍDA!");
+  }
+
+  /* ZONA DE ZERAMENTO TOTAL (PRÉ-JANEIRO) */
+  async function zerarTodasSaidas() {
+    const conf = prompt("⚠️ Isso apagará TODAS as saídas de caixa da planilha.\nDigite ZERAR para confirmar:");
+    if (String(conf || "").trim().toUpperCase() !== "ZERAR") return;
+    const btn = document.getElementById("btn-zero-saidas"); if (btn) btn.disabled = true;
+    const r = await apiPost({ action: "clearAllSaidas" });
+    if (btn) btn.disabled = false;
+    if (!r?.ok) { toast(r?.error || "ATUALIZE O APPS SCRIPT PARA ZERAR SAÍDAS", true); return; }
+    TELE_DATA.saidas = []; LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("TODAS AS SAÍDAS FORAM ZERADAS!");
+  }
+  async function zerarTodasReceitas() {
+    const conf = prompt("⚠️ Isso apagará TODOS os pedidos/receitas de teste da planilha.\nDigite ZERAR para confirmar:");
+    if (String(conf || "").trim().toUpperCase() !== "ZERAR") return;
+    const btn = document.getElementById("btn-zero-receitas"); if (btn) btn.disabled = true;
+    const r = await apiPost({ action: "clearAllPedidos" });
+    if (btn) btn.disabled = false;
+    if (!r?.ok) { toast(r?.error || "ATUALIZE O APPS SCRIPT PARA ZERAR RECEITAS", true); return; }
+    TELE_DATA.pedidos = []; LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("TODAS AS RECEITAS FORAM ZERADAS!");
+  }
+  async function zerarMovsExtras() {
+    const conf = prompt("⚠️ Zerar todos os Aportes, Reserva e Caixa Inicial?\nDigite ZERAR para confirmar:");
+    if (String(conf || "").trim().toUpperCase() !== "ZERAR") return;
+    FIN_CFG.movs = []; FIN_CFG.caixaInicial = 0;
+    const r = await persistFinCfg();
+    if (r?.ok) toast("APORTES E RESERVA ZERADOS!");
+  }
+
+  /* EXTRATO & EXPORTAÇÃO */
   function abrirModalExtrato() { const snap = buildFinancialSnapshot(); document.getElementById("ext-modal-lbl").textContent = snap.range.label; document.getElementById("ext-modal-list").innerHTML = snap.lancamentos.length ? snap.lancamentos.slice(0,80).map(e => `<div class="op-card ${e.tipo==='ENTRADA'?'st-pago':'st-cancelado'}"><div class="op-top"><span class="op-id">${esc(e.titulo)}</span><span class="op-tag ${e.tipo==='ENTRADA'?'pago':'cancelado'}">${e.tipo}</span></div><div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted);"><span>${esc((e.data||"").split("-").reverse().join("/")||"HOJE")} • ${esc(e.categoria)}</span><strong style="color:${e.tipo==='ENTRADA'?'#4ade80':'#f87171'};">${e.tipo==='ENTRADA'?'+':'-'} ${fmt(e.valor)}</strong></div></div>`).join("") : `<div style="text-align:center; color:var(--muted); padding:14px;">Sem lançamentos.</div>`; document.getElementById("extrato-modal").classList.add("open"); }
   function fecharModalExtrato() { document.getElementById("extrato-modal").classList.remove("open"); }
 
@@ -928,9 +1343,9 @@
     downloadXLS(filenameBase, sheets) { const sheetsXml = sheets.map(sh => `<Worksheet ss:Name="${escXml(String(sh.name||'Dados').slice(0,31))}"><Table><Row ss:StyleID="hdr">${sh.headers.map(h=>`<Cell><Data ss:Type="String">${escXml(h)}</Data></Cell>`).join("")}</Row>${(sh.rows||[]).map(r=>`<Row>${r.map(c=>c&&typeof c==="object"&&"v"in c?`<Cell ss:StyleID="${escXml(c.s||'txt')}"><Data ss:Type="${c.t||'String'}">${escXml(c.v)}</Data></Cell>`:`<Cell ss:StyleID="txt"><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join("")}</Row>`).join("")}</Table></Worksheet>`).join(""); const xml = `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="hdr"><Font ss:FontName="Arial" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#111111" ss:Pattern="Solid"/></Style><Style ss:ID="txt"><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E4E4E7"/></Borders></Style><Style ss:ID="brl"><NumberFormat ss:Format="&quot;R$&quot; #,##0.00"/></Style></Styles>${sheetsXml}</Workbook>`; const blob = new Blob([xml], { type: "application/vnd.ms-excel;charset=utf-8;" }), url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = filenameBase + ".xls"; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1500); toast("EXCEL GERADO!"); },
     buildWhatsText(report) { const lines = ["==============================", `GARDO BURGER — ${report.title.toUpperCase()}`, `Período: ${report.periodLabel}`, `Emitido em: ${this.stamp()}`, "=============================="]; (report.kpis||[]).forEach(k => lines.push(`• ${k.label}: ${k.value}`)); return lines.join("\n"); }
   };
-  function exportarFinanceiroPDF() { const s = buildFinancialSnapshot(); GARDO_EXPORTER.openPDF({ title: "Relatório Financeiro & Fluxo de Caixa", periodLabel: s.range.label, kpis: [{ label: "Receita Bruta", value: fmt(s.recBruta), sub: `${s.peds.length} pedidos`, color: "#15803d" }, { label: "Saídas", value: fmt(s.totSaidas), sub: `${s.saidas.length} lançamentos`, color: "#b91c1c" }, { label: "Receita Líquida", value: fmt(s.recLiquida), sub: `Ticket: ${fmt(s.ticketMedio)}`, color: "#b45309" }, { label: "Margem Líquida", value: `${s.margemPct.toFixed(1).replace(".",",")}%`, color: "#0369a1" }], sections: [{ title: "Fluxo Diário", headers: ["Data", "Entradas", "Saídas", "Líquido"], align: ["","r","r","r"], rows: s.dailyRows.map(d => [d.data.split("-").reverse().join("/"), fmt(d.in), fmt(d.out), fmt(d.net)]) }, { title: "Extrato", headers: ["Data", "Tipo", "Descrição", "Valor"], align: ["","","","r"], rows: s.lancamentos.map(e => [e.data?e.data.split("-").reverse().join("/"):"—", e.tipo, e.titulo, (e.tipo==="ENTRADA"?"+ ":"- ")+fmt(e.valor)]) }] }); }
-  function exportarFinanceiroXLS() { const s = buildFinancialSnapshot(); GARDO_EXPORTER.downloadXLS(GARDO_EXPORTER.fileSlug("gardo-financeiro", s.range.label), [{ name: "Resumo", headers: ["Indicador", "Valor"], rows: [["Receita Bruta", { t: "Number", v: s.recBruta.toFixed(2), s: "brl" }], ["Saidas", { t: "Number", v: s.totSaidas.toFixed(2), s: "brl" }], ["Receita Liquida", { t: "Number", v: s.recLiquida.toFixed(2), s: "brl" }]] }, { name: "Extrato", headers: ["Data", "Tipo", "Descricao", "Valor"], rows: s.lancamentos.map(e => [e.data||"", e.tipo, e.titulo, { t: "Number", v: (e.tipo==="SAÍDA"?-e.valor:e.valor).toFixed(2), s: "brl" }]) }]); }
-  function abrirModalExportWhats() { const s = buildFinancialSnapshot(); lastExportWhatsText = GARDO_EXPORTER.buildWhatsText({ title: "Relatório Financeiro", periodLabel: s.range.label, kpis: [{ label: "Receita Bruta", value: fmt(s.recBruta) }, { label: "Saídas", value: fmt(s.totSaidas) }, { label: "Receita Líquida", value: fmt(s.recLiquida) }, { label: "Margem", value: `${s.margemPct.toFixed(1)}%` }] }); document.getElementById("exp-wpp-lbl").textContent = s.range.label; document.getElementById("exp-wpp-preview").textContent = lastExportWhatsText; document.getElementById("export-whats-modal").classList.add("open"); }
+  function exportarFinanceiroPDF() { const s = buildFinancialSnapshot(); GARDO_EXPORTER.openPDF({ title: "Relatório Financeiro & Fluxo de Caixa", periodLabel: s.range.label, kpis: [{ label: "Receita Bruta", value: fmt(s.recBruta), sub: `${s.peds.length} pedidos`, color: "#15803d" }, { label: "Saídas", value: fmt(s.totSaidas), sub: `${s.saidas.length} saídas`, color: "#b91c1c" }, { label: "Receita Líquida", value: fmt(s.recLiquida), sub: `Ticket: ${fmt(s.ticketMedio)}`, color: "#b45309" }, { label: "Caixa Real", value: fmt(s.caixaReal), sub: `Reserva: ${fmt(s.totalReserva)}`, color: "#0369a1" }], sections: [{ title: "Fluxo Diário", headers: ["Data", "Entradas", "Saídas", "Líquido"], align: ["","r","r","r"], rows: s.dailyRows.map(d => [d.data.split("-").reverse().join("/"), fmt(d.in), fmt(d.out), fmt(d.net)]) }, { title: "Extrato", headers: ["Data", "Tipo", "Descrição", "Valor"], align: ["","","","r"], rows: s.lancamentos.map(e => [e.data?e.data.split("-").reverse().join("/"):"—", e.tipo, e.titulo, (e.tipo==="ENTRADA"?"+ ":"- ")+fmt(e.valor)]) }] }); }
+  function exportarFinanceiroXLS() { const s = buildFinancialSnapshot(); GARDO_EXPORTER.downloadXLS(GARDO_EXPORTER.fileSlug("gardo-financeiro", s.range.label), [{ name: "Resumo", headers: ["Indicador", "Valor"], rows: [["Receita Bruta", { t: "Number", v: s.recBruta.toFixed(2), s: "brl" }], ["Saidas", { t: "Number", v: s.totSaidas.toFixed(2), s: "brl" }], ["Receita Liquida", { t: "Number", v: s.recLiquida.toFixed(2), s: "brl" }], ["Caixa Real", { t: "Number", v: s.caixaReal.toFixed(2), s: "brl" }], ["Reserva", { t: "Number", v: s.totalReserva.toFixed(2), s: "brl" }]] }, { name: "Extrato", headers: ["Data", "Tipo", "Descricao", "Valor"], rows: s.lancamentos.map(e => [e.data||"", e.tipo, e.titulo, { t: "Number", v: (e.tipo==="SAÍDA"?-e.valor:e.valor).toFixed(2), s: "brl" }]) }]); }
+  function abrirModalExportWhats() { const s = buildFinancialSnapshot(); lastExportWhatsText = GARDO_EXPORTER.buildWhatsText({ title: "Relatório Financeiro", periodLabel: s.range.label, kpis: [{ label: "Receita Bruta", value: fmt(s.recBruta) }, { label: "Saídas", value: fmt(s.totSaidas) }, { label: "Receita Líquida", value: fmt(s.recLiquida) }, { label: "Caixa Real", value: fmt(s.caixaReal) }, { label: "Reserva", value: fmt(s.totalReserva) }, { label: "Projeção Mês", value: fmt(s.projMes) }] }); document.getElementById("exp-wpp-lbl").textContent = s.range.label; document.getElementById("exp-wpp-preview").textContent = lastExportWhatsText; document.getElementById("export-whats-modal").classList.add("open"); }
   function fecharModalExportWhats() { document.getElementById("export-whats-modal").classList.remove("open"); }
   function copiarTextoExportWhats() { if (lastExportWhatsText) navigator.clipboard.writeText(lastExportWhatsText).then(() => toast("RELATÓRIO COPIADO!")); }
   function enviarExportWhats() { const d = cleanWhatsDigits(document.getElementById("exp-wpp-num")?.value || "", true) || cleanWhatsDigits(WHATSAPP_NUM, true); window.open(`https://wa.me/55${d}?text=${encodeURIComponent(lastExportWhatsText)}`, "_blank", "noopener"); }
