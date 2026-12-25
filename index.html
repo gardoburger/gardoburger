@@ -116,7 +116,6 @@
     .adm-act.red { background: rgba(239, 68, 68, 0.09); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.28); }
     .adm-act.is-cur { box-shadow: inset 0 -2px 0 currentColor; filter: brightness(1.22); }
 
-    /* PEDIDO MANUAL & CUPONS COMPACTOS NO ADM */
     .adm-crm-tag { font-size: 9.5px; color: #4ade80; font-weight: 900; display: none; }
     .adm-crm-tag.show { display: inline; }
     .adm-m-cart { background: #07070a; border: 1px dashed rgba(255,79,0,0.45); border-radius: 9px; padding: 7px 8px; display: none; flex-direction: column; gap: 5px; }
@@ -215,14 +214,23 @@
     .cart-block-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 7px; border-bottom: 1px solid #1e1e26; }
     .cart-block-title { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: #fff; }
     .cart-block-action { background: transparent; border: none; color: var(--orange); font-size: 11.5px; min-height: 28px; padding: 0 4px; text-transform: uppercase; }
+
+    /* RETIRADA COM SELO GRÁTIS + BOTÃO COMPACTO OBTER ROTA */
     .pickup-store-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #09090c; border: 1px solid #262630; border-left: 4px solid var(--orange); border-radius: 11px; padding: 11px; }
-    .pickup-badge-free { background: rgba(34,197,94,0.16); border: 1px solid var(--green); color: #4ade80; font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
-    .freight-auto-card { background: #09090c; border: 1.5px solid var(--orange); border-radius: 11px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pickup-right-col { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .pickup-badge-free { background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.55); color: #4ade80; font-size: 10px; font-weight: 900; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .pickup-route-btn { background: rgba(255, 79, 0, 0.13); color: #ff8c52; border: 1px solid rgba(255, 79, 0, 0.42); border-radius: 8px; height: 30px; min-height: 30px; padding: 0 9px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; gap: 4px; }
+
+    /* CARTÃO DINÂMICO DE FRETE (INFORMATIVO -> VALOR PELA DISTÂNCIA) */
+    .freight-auto-card { background: #09090c; border: 1.5px solid var(--orange); border-radius: 11px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; transition: border-color 0.2s ease, background 0.2s ease; }
+    .freight-auto-card.info { border: 1px dashed rgba(255, 79, 0, 0.55); background: rgba(255, 79, 0, 0.05); }
     .freight-auto-card.free { border-color: var(--green); background: #07190e; }
-    .freight-auto-left { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+    .freight-auto-left { display: flex; flex-direction: column; gap: 2px; text-align: left; flex: 1; min-width: 0; }
     .freight-auto-title { font-size: 11.5px; font-weight: 900; color: #fff; text-transform: uppercase; }
-    .freight-auto-sub { font-size: 11px; color: var(--muted); }
-    .freight-auto-val { font-size: 14.5px; font-weight: 900; color: var(--gold); white-space: nowrap; }
+    .freight-auto-sub { font-size: 11px; color: var(--muted); line-height: 1.3; }
+    .freight-auto-val { font-size: 14.5px; font-weight: 900; color: var(--gold); white-space: nowrap; flex-shrink: 0; }
+    .freight-auto-val.hide { display: none; }
+
     .pay-rule-note { background: #09090c; border-left: 3px solid var(--gold); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
     .btn-trash-ico { width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 10px; background: #1f1215; border: 1.5px solid var(--red); color: #fca5a5; font-size: 16px; }
 
@@ -637,13 +645,13 @@
           <div id="addr-suggest-list" class="addr-suggest-list"></div>
           <div id="cep-msg" style="font-size:11.5px; font-weight:700; color:var(--muted);"></div>
         </div>
-        <input type="hidden" id="cust-lat"><input type="hidden" id="cust-lng"><input type="hidden" id="freight-select" value="5|Até 4 km (R$ 5,00)">
-        <div class="freight-auto-card" id="freight-auto-card">
+        <input type="hidden" id="cust-lat"><input type="hidden" id="cust-lng"><input type="hidden" id="freight-select" value="">
+        <div class="freight-auto-card info" id="freight-auto-card">
           <div class="freight-auto-left">
-            <span class="freight-auto-title" id="freight-auto-title">📍 TAXA DE ENTREGA</span>
-            <span class="freight-auto-sub" id="freight-auto-sub">Informe seu CEP ou rua para calcular pela distância</span>
+            <span class="freight-auto-title" id="freight-auto-title">🔎 CALCULE SEU FRETE</span>
+            <span class="freight-auto-sub" id="freight-auto-sub">Digite seu CEP ou endereço acima para calcular a taxa de entrega pela distância.</span>
           </div>
-          <span class="freight-auto-val" id="freight-auto-val">R$ 5,00</span>
+          <span class="freight-auto-val hide" id="freight-auto-val"></span>
         </div>
         <div class="field"><label for="cust-cep">CEP</label><input type="tel" id="cust-cep" maxlength="9" placeholder="00000-000" oninput="saveState()"></div>
         <div class="field"><label for="cust-rua">RUA / AVENIDA *</label><input type="text" id="cust-rua" class="upper-input" placeholder="NOME DA RUA" oninput="saveState()"></div>
@@ -662,7 +670,10 @@
             <strong style="font-size:13.5px; color:#fff;">GARDO BURGER</strong>
             <div style="font-size:12px; color:var(--muted); margin-top:2px;">Rua Tupi, Qd 27 - Lt 23<br>Setor Urias Magalhães, Goiânia - GO</div>
           </div>
-          <span class="pickup-badge-free">Grátis</span>
+          <div class="pickup-right-col">
+            <span class="pickup-badge-free">Grátis</span>
+            <a class="pickup-route-btn" href="https://www.google.com/maps/dir/?api=1&destination=-16.6432,-49.2869" target="_blank" rel="noopener">📍 OBTER ROTA</a>
+          </div>
         </div>
       </div>
 
@@ -1181,7 +1192,6 @@
   </div>
 
 
-
      <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const WHATSAPP_NUM = "5562982851065";
@@ -1257,7 +1267,7 @@
   let SITE_CFG = Object.assign({}, DEFAULT_SITE_CFG);
   let HORARIO = { modoManual: "AUTO", diasAbertos: [0,3,4,5,6], abertura: "18:30", fechamento: "23:00", horariosPorDia: {}, textoHorario: "QUA A DOM 18H30 ÀS 23H00" };
   let PAGAMENTO = { pixChave: "+5562982851065", pixNome: "ALAN CLEI PAIVA LIZARDO", pixCidade: "GOIANIA", pagbankLink: "" };
-  let FRETE_CFG = { modo: "FIXO", f1Label: "Até 4 km", f1Val: 5, f2Label: "4 a 8 km", f2Val: 7, f3Label: "Acima de 8 km (A consultar)", freeOn: false, freeMin: 80, freeScope: "F1" };
+  let FRETE_CFG = { modo: "FIXO", f1Label: "Até 4 km", f1Val: 5, f1Max: 4, f2Label: "4 a 8 km", f2Val: 7, f2Max: 8, f3Label: "Acima de 8 km", f3Val: 0, freeOn: false, freeMin: 80, freeScope: "F1" };
   window.PADDOCK_REGRAS_SITE = { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10 };
 
   let ADMIN_PIN = (function(){ try { return localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) { return ""; } })();
@@ -1268,7 +1278,7 @@
   let csTimer = null, csRemainingMs = 10000, csPaused = false, csShownForOrder = false;
   let wpTimer = null, wpRemainingMs = 10000, wpPaused = false;
   let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), firstAdmLoad = true, loggedClientData = null;
-  let extraMsgTargetPedidoId = "", lastCalcDistKm = null, empRawInstitucional = null;
+  let extraMsgTargetPedidoId = "", lastCalcDistKm = null, isFreightTier3 = false, empRawInstitucional = null;
   let admManualCart = [], admClientesMap = new Map();
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
@@ -1421,7 +1431,7 @@
     if (cBox && cImg) { if (d.chefImg) { cImg.src = d.chefImg; cBox.classList.add("show"); } else { cImg.removeAttribute("src"); cBox.classList.remove("show"); } }
   }
 
-  /* CÁLCULO AUTOMÁTICO DE DISTÂNCIA */
+  /* CÁLCULO AUTOMÁTICO DE DISTÂNCIA (3 FAIXAS + INFORMATIVO DINÂMICO) */
   function haversineRoadKm(lat1, lng1, lat2, lng2) {
     const R = 6371, rad = x => x * Math.PI / 180;
     const dLat = rad(lat2 - lat1), dLng = rad(lng2 - lng1);
@@ -1429,24 +1439,65 @@
     return Number((R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.25).toFixed(1));
   }
   function atualizarFreteAutomaticoPorCoords(latRaw, lngRaw) {
-    const lat = parseFloat(latRaw), lng = parseFloat(lngRaw), f = FRETE_CFG, v1 = Number(f.f1Val || 5), v2 = Number(f.f2Val || 7), hid = document.getElementById("freight-select");
+    const lat = parseFloat(latRaw), lng = parseFloat(lngRaw), f = FRETE_CFG;
+    const f1Max = Number(f.f1Max || 4), f2Max = Number(f.f2Max || 8);
+    const v1 = Number(f.f1Val ?? 5), v2 = Number(f.f2Val ?? 7), v3 = Number(f.f3Val || 0);
+    const hid = document.getElementById("freight-select");
+    isFreightTier3 = false;
     if (!isNaN(lat) && !isNaN(lng)) {
-      const km = haversineRoadKm(LOJA_GEO.lat, LOJA_GEO.lng, lat, lng); lastCalcDistKm = km;
-      if (km <= 4) hid.value = `${v1}|${f.f1Label} (${v1 === 0 ? "Grátis" : fmt(v1)})`;
-      else if (km <= 8) hid.value = `${v2}|${f.f2Label} (${v2 === 0 ? "Grátis" : fmt(v2)})`;
-      else hid.value = `consultar|${f.f3Label}`;
-    } else { lastCalcDistKm = null; hid.value = `${v1}|${f.f1Label} (${v1 === 0 ? "Grátis" : fmt(v1)})`; }
+      const km = haversineRoadKm(LOJA_GEO.lat, LOJA_GEO.lng, lat, lng);
+      lastCalcDistKm = km;
+      if (km <= f1Max) {
+        hid.value = `${v1}|${f.f1Label || "Até 4 km"} (${v1 === 0 ? "Grátis" : fmt(v1)})`;
+      } else if (km <= f2Max) {
+        hid.value = `${v2}|${f.f2Label || "4 a 8 km"} (${v2 === 0 ? "Grátis" : fmt(v2)})`;
+      } else if (v3 > 0) {
+        isFreightTier3 = true;
+        hid.value = `${v3}|${f.f3Label || "Acima de " + f2Max + " km"} (${fmt(v3)})`;
+      } else {
+        hid.value = `consultar|Frete a consultar`;
+      }
+    } else {
+      lastCalcDistKm = null;
+      hid.value = "";
+    }
     updateFreightAutoCardUI(); saveState(); renderCart();
   }
   function updateFreightAutoCardUI() {
     const card = document.getElementById("freight-auto-card"), tit = document.getElementById("freight-auto-title"), sub = document.getElementById("freight-auto-sub"), valEl = document.getElementById("freight-auto-val");
     if (!card || !tit || !sub || !valEl) return;
     const fin = calcCartFinancials(), f = FRETE_CFG, isFree = fin.freeInfo.eligible;
-    card.classList.toggle("free", isFree);
-    if (isFree) { tit.textContent = lastCalcDistKm !== null ? `🎉 FRETE GRÁTIS • ${String(lastCalcDistKm).replace(".", ",")} KM` : "🎉 FRETE GRÁTIS LIBERADO"; sub.textContent = "Seu pedido atingiu o valor para entrega gratuita!"; valEl.style.color = "#4ade80"; valEl.textContent = "Grátis"; }
-    else if (fin.isConsult) { tit.textContent = lastCalcDistKm !== null ? `📍 ${String(lastCalcDistKm).replace(".", ",")} KM DA LOJA` : "📍 ACIMA DE 8 KM"; sub.textContent = "Taxa confirmada no WhatsApp conforme rota"; valEl.style.color = "var(--gold)"; valEl.textContent = "A consultar"; }
-    else if (lastCalcDistKm !== null) { tit.textContent = `📍 ${String(lastCalcDistKm).replace(".", ",")} KM DA LOJA (${lastCalcDistKm <= 4 ? f.f1Label : f.f2Label})`; sub.textContent = "Taxa calculada automaticamente pela distância"; valEl.style.color = "var(--gold)"; valEl.textContent = fin.freightText; }
-    else { tit.textContent = `📍 TAXA DE ENTREGA (${f.f1Label})`; sub.textContent = "Busque seu CEP ou rua acima para calcular pela distância"; valEl.style.color = "var(--gold)"; valEl.textContent = fin.freightText; }
+    const f1Max = Number(f.f1Max || 4);
+    card.classList.remove("free", "info");
+    if (fin.isUnset) {
+      card.classList.add("info");
+      tit.textContent = "🔎 CALCULE SEU FRETE";
+      sub.textContent = "Digite seu CEP ou endereço acima para calcular a taxa de entrega pela distância.";
+      valEl.classList.add("hide");
+      valEl.textContent = "";
+      return;
+    }
+    valEl.classList.remove("hide");
+    const kmStr = lastCalcDistKm !== null ? String(lastCalcDistKm).replace(".", ",") + " km" : "";
+    if (isFree) {
+      card.classList.add("free");
+      tit.textContent = kmStr ? `🎉 FRETE GRÁTIS • ${kmStr}` : "🎉 FRETE GRÁTIS LIBERADO";
+      sub.textContent = "Seu pedido atingiu o valor para entrega gratuita!";
+      valEl.style.color = "#4ade80"; valEl.textContent = "Grátis";
+    } else if (fin.isConsult) {
+      tit.textContent = kmStr ? `📍 ${kmStr} DA LOJA` : "📍 DISTÂNCIA ESPECIAL";
+      sub.textContent = "Por conta da distância, o frete será confirmado no WhatsApp.";
+      valEl.style.color = "var(--gold)"; valEl.textContent = "A consultar";
+    } else if (isFreightTier3) {
+      tit.textContent = kmStr ? `📍 ${kmStr} DA LOJA` : `📍 ${f.f3Label || "DISTÂNCIA ESTENDIDA"}`;
+      sub.textContent = `Por conta da distância, o frete será ${fin.freightText}.`;
+      valEl.style.color = "var(--gold)"; valEl.textContent = fin.freightText;
+    } else {
+      const faixaLbl = (lastCalcDistKm !== null && lastCalcDistKm <= f1Max) ? (f.f1Label || "Até 4 km") : (f.f2Label || "4 a 8 km");
+      tit.textContent = kmStr ? `📍 ${kmStr} DA LOJA (${faixaLbl})` : `📍 TAXA DE ENTREGA (${faixaLbl})`;
+      sub.textContent = "Taxa calculada automaticamente pela distância.";
+      valEl.style.color = "var(--gold)"; valEl.textContent = fin.freightText;
+    }
   }
 
   function renderPayOptions() {
@@ -1579,7 +1630,7 @@
   }
 
   function checkFreeFreight(sub, selValue) {
-    if (!FRETE_CFG.freeOn || orderMode !== "delivery") return { active: false, eligible: false, missing: 0, min: 0 };
+    if (!FRETE_CFG.freeOn || orderMode !== "delivery" || !selValue) return { active: false, eligible: false, missing: 0, min: 0 };
     const min = Number(FRETE_CFG.freeMin || 0); if (min <= 0) return { active: false, eligible: false, missing: 0, min: 0 };
     const [rawVal, rawLbl] = String(selValue || "").split("|");
     if (rawVal === "consultar") return { active: true, eligible: false, missing: 0, min, blockedScope: true };
@@ -1686,28 +1737,55 @@
     openBottomTab("sacola");
   }
 
+  /* BUSCA DE ENDEREÇO COM BRASILAPI V2 (COORDENADAS PRECISAS) + FALLBACK VIACEP/NOMINATIM */
   function buscarEnderecoDinamico(ctx) {
     const ids = ctx === "paddock" ? { s: "pd-addr-search", l: "pd-addr-suggest-list", m: "pd-cep-msg", cep: "pd-cli-cep", rua: "pd-cli-rua", bai: "pd-cli-bairro" }
       : (ctx === "edit" ? { s: "ed-addr-search", l: "ed-addr-suggest-list", m: "ed-cep-msg", cep: "ed-cli-cep", rua: "ed-cli-rua", bai: "ed-cli-bairro" }
       : { s: "addr-search", l: "addr-suggest-list", m: "cep-msg", cep: "cust-cep", rua: "cust-rua", bai: "cust-bairro" });
     const inp = document.getElementById(ids.s), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m), q = (inp?.value || "").trim();
     clearTimeout(addrSearchTimer);
-    if (q.length < 3) { listEl.classList.remove("show"); msg.textContent = ""; return; }
+    if (q.length < 3) {
+      listEl.classList.remove("show"); msg.textContent = "";
+      if (ctx === "cart" && !q) { document.getElementById("cust-lat").value = ""; document.getElementById("cust-lng").value = ""; atualizarFreteAutomaticoPorCoords("", ""); }
+      return;
+    }
     const digits = q.replace(/\D/g, "");
     if (digits.length === 8 && /^\d+$/.test(q.replace(/[-\s]/g, ""))) {
-      msg.textContent = "🔎 Buscando CEP...";
-      fetch(`https://viacep.com.br/ws/${digits}/json/`).then(r => r.json()).then(d => {
-        if (d.erro) { msg.textContent = "CEP não encontrado."; return; }
-        document.getElementById(ids.cep).value = d.cep || digits;
-        if (d.logradouro) document.getElementById(ids.rua).value = d.logradouro.toUpperCase();
-        if (d.bairro) document.getElementById(ids.bai).value = d.bairro.toUpperCase();
-        listEl.classList.remove("show"); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço preenchido!";
+      msg.style.color = "var(--muted)"; msg.textContent = "🔎 Buscando CEP e calculando distância...";
+      const applyCepResult = (cepStr, ruaStr, bairroStr, latVal, lngVal) => {
+        document.getElementById(ids.cep).value = cepStr || digits;
+        if (ruaStr) document.getElementById(ids.rua).value = ruaStr.toUpperCase();
+        if (bairroStr) document.getElementById(ids.bai).value = bairroStr.toUpperCase();
+        listEl.classList.remove("show"); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço encontrado!";
         if (ctx === "cart") {
           saveState();
-          fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent((d.logradouro || "") + ", " + (d.bairro || "") + ", Goiania, GO, Brasil")}`)
-            .then(r => r.json()).then(g => { if (g && g[0]) { document.getElementById("cust-lat").value = g[0].lat; document.getElementById("cust-lng").value = g[0].lon; atualizarFreteAutomaticoPorCoords(g[0].lat, g[0].lon); } }).catch(() => {});
+          if (digits === "74565650") {
+            document.getElementById("cust-lat").value = LOJA_GEO.lat;
+            document.getElementById("cust-lng").value = LOJA_GEO.lng;
+            atualizarFreteAutomaticoPorCoords(LOJA_GEO.lat, LOJA_GEO.lng);
+            return;
+          }
+          if (latVal && lngVal && !isNaN(parseFloat(latVal)) && !isNaN(parseFloat(lngVal))) {
+            document.getElementById("cust-lat").value = latVal;
+            document.getElementById("cust-lng").value = lngVal;
+            atualizarFreteAutomaticoPorCoords(latVal, lngVal);
+          } else {
+            fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent((ruaStr || "") + ", " + (bairroStr || "") + ", Goiania, GO")}`)
+              .then(r => r.json()).then(g => {
+                if (g && g[0]) { document.getElementById("cust-lat").value = g[0].lat; document.getElementById("cust-lng").value = g[0].lon; atualizarFreteAutomaticoPorCoords(g[0].lat, g[0].lon); }
+              }).catch(() => {});
+          }
         }
-      }).catch(() => {});
+      };
+      fetch(`https://brasilapi.com.br/api/cep/v2/${digits}`).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+        const coords = d.location?.coordinates || {};
+        applyCepResult(d.cep, d.street, d.neighborhood, coords.latitude, coords.longitude);
+      }).catch(() => {
+        fetch(`https://viacep.com.br/ws/${digits}/json/`).then(r => r.json()).then(d => {
+          if (d.erro) { msg.style.color = "#f87171"; msg.textContent = "CEP não encontrado."; return; }
+          applyCepResult(d.cep, d.logradouro, d.bairro, "", "");
+        }).catch(() => { msg.textContent = ""; });
+      });
       return;
     }
     msg.style.color = "var(--muted)"; msg.textContent = "🔎 Procurando em Goiânia...";
@@ -1813,16 +1891,22 @@
     }
     const discTotal = Math.min(sub, Number((discCluster + discCupom).toFixed(2)));
     const cl = getClusterByMonthPts(activeCliente?.pontosMes ?? activeCliente?.pontos ?? 0);
-    const selFull = document.getElementById("freight-select").value || `${FRETE_CFG.f1Val || 5}|${FRETE_CFG.f1Label}`, freeInfo = checkFreeFreight(sub, selFull);
-    let freightVal = 0, freightText = "Grátis", isConsult = false;
+    const selFull = document.getElementById("freight-select").value || "";
+    const freeInfo = checkFreeFreight(sub, selFull);
+    let freightVal = 0, freightText = "Grátis", isConsult = false, isUnset = false;
     if (orderMode === "delivery") {
-      const raw = selFull.split("|")[0];
-      if (raw === "consultar") { isConsult = true; freightText = "A consultar"; }
-      else if (freeInfo.eligible) { freightVal = 0; freightText = "Grátis"; }
-      else { freightVal = parseFloat(raw) || 0; freightText = freightVal === 0 ? "Grátis" : fmt(freightVal); }
+      if (!selFull) {
+        isUnset = true; freightText = "A calcular";
+      } else {
+        const raw = selFull.split("|")[0];
+        if (raw === "consultar") { isConsult = true; freightText = "A consultar"; }
+        else if (freeInfo.eligible) { freightVal = 0; freightText = "Grátis"; }
+        else { freightVal = parseFloat(raw) || 0; freightText = freightVal === 0 ? "Grátis" : fmt(freightVal); }
+      }
     } else freightText = "Grátis";
-    const finalVal = Math.max(0, sub - discTotal) + freightVal, totalText = isConsult ? `${fmt(Math.max(0, sub - discTotal))} + Frete` : fmt(finalVal);
-    return { sub, discCupom, discCluster, discTotal, cappedCupom, capPct, cl, freeInfo, freightVal, freightText, isConsult, finalVal, totalText };
+    const finalVal = Math.max(0, sub - discTotal) + freightVal;
+    const totalText = (isConsult || isUnset) ? `${fmt(Math.max(0, sub - discTotal))} + Frete` : fmt(finalVal);
+    return { sub, discCupom, discCluster, discTotal, cappedCupom, capPct, cl, freeInfo, freightVal, freightText, isConsult, isUnset, finalVal, totalText };
   }
 
   function buildTotalsHtml(fin) {
@@ -1905,8 +1989,9 @@
     const slot = document.getElementById("pay-pop-slot");
     let html = "";
     if ((pay === "Pix" || (isSplit && pay2 === "Pix")) && PAGAMENTO.pixChave) {
-      currentPixCode = generatePixPayload(PAGAMENTO.pixChave, PAGAMENTO.pixNome, PAGAMENTO.pixCidade, fin.isConsult ? 0 : pixVal);
-      html += `<div class="pay-box"><strong style="color:#4ade80; font-size:12px;">PIX AUTOMÁTICO — ${fin.isConsult ? "A CONFIRMAR" : fmt(pixVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR CÓDIGO PIX</button><p style="font-size:11.5px; color:var(--muted);">Após pagar, clique abaixo em <strong>FINALIZAR PEDIDO</strong> e envie o comprovante no WhatsApp.</p></div>`;
+      const noAmt = fin.isConsult || fin.isUnset;
+      currentPixCode = generatePixPayload(PAGAMENTO.pixChave, PAGAMENTO.pixNome, PAGAMENTO.pixCidade, noAmt ? 0 : pixVal);
+      html += `<div class="pay-box"><strong style="color:#4ade80; font-size:12px;">PIX AUTOMÁTICO — ${noAmt ? "A CONFIRMAR" : fmt(pixVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR CÓDIGO PIX</button><p style="font-size:11.5px; color:var(--muted);">Após pagar, clique abaixo em <strong>FINALIZAR PEDIDO</strong> e envie o comprovante no WhatsApp.</p></div>`;
     }
     if (pay.includes("Cartão") || (isSplit && pay2.includes("Cartão"))) {
       html += PAGAMENTO.pagbankLink
@@ -1944,7 +2029,7 @@
       numGeo = (document.getElementById("cust-num").value.trim() || "S/N").toUpperCase(); compGeo = document.getElementById("cust-comp").value.trim().toUpperCase(); refGeo = document.getElementById("cust-ref").value.trim();
       latGeo = document.getElementById("cust-lat").value.trim(); lngGeo = document.getElementById("cust-lng").value.trim();
       const [, fLabel] = (document.getElementById("freight-select").value || "0|Entrega").split("|");
-      regiaoGeo = fin.freeInfo.eligible ? (fLabel + " — FRETE GRÁTIS") : fLabel;
+      regiaoGeo = fin.freeInfo.eligible ? (fLabel + " — FRETE GRÁTIS") : (fLabel || "Entrega");
     }
     const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Pix";
     const val1 = isSplit ? Math.max(0, Math.min(fin.finalVal, parseDec(document.getElementById("pay-val-1")?.value || 0))) : fin.finalVal, val2 = isSplit ? Math.max(0, Number((fin.finalVal - val1).toFixed(2))) : 0;
@@ -1952,7 +2037,7 @@
     const paySummary = isSplit ? `${pay} (R$ ${fmtNum(val1)}) + ${pay2} (R$ ${fmtNum(val2)})` : pay;
     let prodBlock = "", itensTele = [];
     Object.entries(cart).forEach(([id, q]) => { const it = MENU.find(x => x.id === id); if (!it) return; prodBlock += `${q}x ${it.name} - R$ ${fmtNum(it.price * q)}\n`; itensTele.push({ id: it.id, name: it.name, cat: it.cat, price: it.price, qty: q }); });
-    const deliveryStr = orderMode === "retirada" ? "0,00" : (fin.isConsult ? "A consultar" : fmtNum(fin.freightVal)), totalStr = fin.isConsult ? `${fmtNum(Math.max(0, fin.sub - fin.discTotal))} + Frete` : fmtNum(fin.finalVal);
+    const deliveryStr = orderMode === "retirada" ? "0,00" : ((fin.isConsult || fin.isUnset) ? "A consultar" : fmtNum(fin.freightVal)), totalStr = (fin.isConsult || fin.isUnset) ? `${fmtNum(Math.max(0, fin.sub - fin.discTotal))} + Frete` : fmtNum(fin.finalVal);
 
     const payload = { action: "registrarPedido", pedidoId, cliente: name, whatsapp: phone, cpf, servico: servicoStr, itens: itensTele, cupom: activeCoupon || "", subtotal: Number(fin.sub.toFixed(2)), desconto: Number(fin.discTotal.toFixed(2)), frete: Number(fin.freightVal.toFixed(2)), total: Number(fin.finalVal.toFixed(2)), pagamento: paySummary, bairro: bairroGeo, cep: cepGeo, rua: ruaGeo, numero: numGeo, complemento: compGeo, referencia: refGeo, lat: latGeo, lng: lngGeo };
     const comanda = montarComandaOficial({ pedidoId, dataStr, horaStr, servico: servicoStr, cliente: name, whatsapp: phone, regiao: regiaoGeo, cep: cepGeo, rua: ruaGeo, numero: numGeo, complemento: compGeo, bairro: bairroGeo, referencia: refGeo, pagamento: paySummary, troco, status: "PENDENTE", obs, prodBlock, subtotal: fin.sub, desconto: fin.discTotal, deliveryStr, totalStr });
