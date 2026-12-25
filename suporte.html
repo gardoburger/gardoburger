@@ -71,10 +71,7 @@
     input[type="time"]::-webkit-calendar-picker-indicator,
     input[type="date"]::-webkit-calendar-picker-indicator {
       filter: brightness(0) saturate(100%) invert(36%) sepia(93%) saturate(3862%) hue-rotate(11deg) brightness(103%) contrast(106%);
-      opacity: 1 !important;
-      cursor: pointer;
-      width: 18px;
-      height: 18px;
+      opacity: 1 !important; cursor: pointer; width: 18px; height: 18px;
     }
 
     .live-bar {
@@ -240,7 +237,7 @@
     .xp-kpi-sub { font-size: 9.5px; font-weight: 700; color: var(--muted); }
     .delta-up { color: #4ade80; font-weight: 900; } .delta-down { color: #f87171; font-weight: 900; }
 
-    /* INVENTÁRIO RÁPIDO NO ESTOQUE */
+    /* INVENTÁRIO RÁPIDO */
     .inv-panel { background: linear-gradient(160deg, #0b131e 0%, #09090d 75%); border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 12px; padding: 10px; margin-bottom: 9px; display: none; flex-direction: column; gap: 8px; }
     .inv-panel.open { display: flex; }
     .inv-row { background: #07070a; border: 1px solid var(--border); border-radius: 9px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
@@ -265,7 +262,7 @@
     .xp-thermo-head { font-size: 10.5px; font-weight: 900; text-transform: uppercase; }
     .xp-thermo-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #121218; border: 1px solid #22222b; border-radius: 8px; padding: 7px 9px; font-size: 11.5px; font-weight: 800; }
 
-    /* SEMÁFORO, VOLUME, DIAS, FRETE & LOGO DUAL */
+    /* SEMÁFORO, VOLUME, DIAS & FRETE */
     .status-tri-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; }
     .st-tri-btn { width: 100%; background: #07070a; color: var(--muted); border: 1.5px solid var(--border); border-radius: 9px; padding: 0 4px; font-size: 10.5px; font-weight: 900; text-transform: uppercase; white-space: nowrap; gap: 5px; min-height: 38px; height: 38px; }
     .st-tri-btn.active { border-color: var(--orange); color: #ffffff; background: rgba(255,79,0,0.16); box-shadow: inset 0 -2px 0 var(--orange); }
@@ -288,18 +285,7 @@
     .faixa-box { background: #07070a; border: 1px solid var(--border); border-left: 3px solid var(--orange); border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 6px; }
     .faixa-box.f3 { border-left-color: var(--gold); }
     .faixa-hdr { font-size: 10.5px; font-weight: 900; color: var(--gold); text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
-
-    .img-box { background: #07070a; border: 1px dashed #3f3f46; border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
-    .img-prev-grid { display: grid; grid-template-columns: 1fr 104px; gap: 8px; align-items: stretch; }
-    @media (max-width: 400px) { .img-prev-grid { grid-template-columns: 1fr; } }
-    .img-prev-slot { display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center; background: #0c0c10; border: 1px solid var(--border); border-radius: 9px; padding: 6px; }
-    .img-prev-lbl { font-size: 9px; font-weight: 900; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
-    .img-prev-lbl.mob { color: var(--orange); }
-    .img-prev { width: 100%; height: 120px; padding: 4px; background: #050506; border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #71717a; font-size: 11px; }
-    .img-prev img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .img-prev-mob { width: 80px; height: 80px; padding: 2px; background: #050506; border: 1.5px solid var(--orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #71717a; font-size: 9px; }
-    .img-prev-mob img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .img-controls { background: #0c0c10; border: 1px solid var(--border); border-radius: 9px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .sim-res-box { background: #07070a; border: 1px dashed rgba(56,189,248,0.45); border-radius: 9px; padding: 8px 10px; font-size: 11.5px; color: #7dd3fc; font-weight: 800; text-align: center; }
     .ctrl-head { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
     .ctrl-head span:last-child { color: var(--orange); }
     input[type="range"].gardo-range { -webkit-appearance: none; appearance: none; width: 100%; height: 5px; background: #27272a; border-radius: 999px; padding: 0; border: none; min-height: 5px; }
@@ -348,7 +334,7 @@
         <!-- TELA DE LOGIN -->
         <div id="login-screen" class="login-box">
           <h1>SUPORTE & <span>OPERAÇÃO</span></h1>
-          <p>Painel operacional do <strong>Senhor Alan</strong> — Terminal Financeiro, Estoque & Inventário, Horários e 3 Faixas de Frete.</p>
+          <p>Painel operacional do <strong>Senhor Alan</strong> — Terminal Financeiro, Estoque & Inventário, Horários e Central Logística.</p>
           <div class="field" style="text-align:left;">
             <label for="pin-input">Senha de Administrador</label>
             <div class="pass-wrap">
@@ -639,77 +625,78 @@
           </section>
 
           <!-- ===============================================================
-               ABA 4 — FRETE (3 FAIXAS + GRÁTIS), PIX, PAGBANK & LOGO
+               ABA 4 — CENTRAL LOGÍSTICA (3 FAIXAS, MODO CHUVA, TEMPOS & PAGBANK)
                =============================================================== -->
           <section id="tab-frete" class="s-panel">
+            <!-- 1. MODO CHUVA / ALTA DEMANDA (1 CLIQUE) -->
+            <div class="card" style="border-color:rgba(56,189,248,0.45); background:linear-gradient(160deg, #09131c 0%, #0a0a0e 75%);">
+              <div class="card-head"><h3>🌧️ MODO CHUVA / ALTA DEMANDA</h3><span class="badge-pill" id="rain-status-pill" style="border-color:var(--blue); color:#7dd3fc;">DESLIGADO</span></div>
+              <div class="two-col">
+                <div class="field"><label for="fr-rain-val">ADICIONAL NO FRETE (R$)</label><input type="text" inputmode="decimal" id="fr-rain-val" class="input input-compact" value="3,00" oninput="simularFreteLive()"></div>
+                <button type="button" id="btn-toggle-rain" class="sup-act row blue" onclick="toggleRainMode()">🌧️ ATIVAR CHUVA</button>
+              </div>
+              <div style="font-size:10.5px; color:var(--muted);">Soma o adicional em todas as faixas sem alterar seus preços fixos.</div>
+            </div>
+
+            <!-- 2. 3 FAIXAS DE FRETE POR DISTÂNCIA -->
             <div class="card">
               <div class="card-head"><h3>🚚 3 FAIXAS DE FRETE POR DISTÂNCIA</h3><span class="badge-pill">DINÂMICO NO SITE</span></div>
-              <div class="field"><label for="fr-modo">MODO DE CÁLCULO</label><select id="fr-modo" class="input-compact"><option value="FIXO">Faixas por Distância (KM)</option><option value="KM">Cálculo por KM</option></select></div>
-
               <div class="faixa-box">
                 <div class="faixa-hdr"><span>📍 FAIXA 1 (CURTA)</span><span>ATÉ X KM</span></div>
                 <div class="three-col">
-                  <div class="field"><label for="fr-f1l">NOME</label><input type="text" id="fr-f1l" class="input input-compact upper-input" value="ATÉ 4 KM"></div>
-                  <div class="field"><label for="fr-f1m">ATÉ (KM)</label><input type="text" inputmode="decimal" id="fr-f1m" class="input input-compact" value="4"></div>
-                  <div class="field"><label for="fr-f1v">VALOR (R$)</label><input type="text" inputmode="decimal" id="fr-f1v" class="input input-compact" value="5,00"></div>
+                  <div class="field"><label for="fr-f1l">NOME</label><input type="text" id="fr-f1l" class="input input-compact upper-input" value="ATÉ 4 KM" oninput="simularFreteLive()"></div>
+                  <div class="field"><label for="fr-f1m">ATÉ (KM)</label><input type="text" inputmode="decimal" id="fr-f1m" class="input input-compact" value="4" oninput="simularFreteLive()"></div>
+                  <div class="field"><label for="fr-f1v">VALOR (R$)</label><input type="text" inputmode="decimal" id="fr-f1v" class="input input-compact" value="5,00" oninput="simularFreteLive()"></div>
                 </div>
               </div>
 
               <div class="faixa-box">
                 <div class="faixa-hdr"><span>📍 FAIXA 2 (MÉDIA)</span><span>ATÉ Y KM</span></div>
                 <div class="three-col">
-                  <div class="field"><label for="fr-f2l">NOME</label><input type="text" id="fr-f2l" class="input input-compact upper-input" value="4 A 8 KM"></div>
-                  <div class="field"><label for="fr-f2m">ATÉ (KM)</label><input type="text" inputmode="decimal" id="fr-f2m" class="input input-compact" value="8"></div>
-                  <div class="field"><label for="fr-f2v">VALOR (R$)</label><input type="text" inputmode="decimal" id="fr-f2v" class="input input-compact" value="7,00"></div>
+                  <div class="field"><label for="fr-f2l">NOME</label><input type="text" id="fr-f2l" class="input input-compact upper-input" value="4 A 8 KM" oninput="simularFreteLive()"></div>
+                  <div class="field"><label for="fr-f2m">ATÉ (KM)</label><input type="text" inputmode="decimal" id="fr-f2m" class="input input-compact" value="8" oninput="simularFreteLive()"></div>
+                  <div class="field"><label for="fr-f2v">VALOR (R$)</label><input type="text" inputmode="decimal" id="fr-f2v" class="input input-compact" value="7,00" oninput="simularFreteLive()"></div>
                 </div>
               </div>
 
               <div class="faixa-box f3">
                 <div class="faixa-hdr"><span>📍 FAIXA 3 (ESTENDIDA)</span><span>0 = A CONSULTAR</span></div>
                 <div class="two-col">
-                  <div class="field"><label for="fr-f3l">NOME</label><input type="text" id="fr-f3l" class="input input-compact upper-input" value="ACIMA DE 8 KM"></div>
-                  <div class="field"><label for="fr-f3v">VALOR (R$)</label><input type="text" inputmode="decimal" id="fr-f3v" class="input input-compact" placeholder="0,00 = A consultar"></div>
+                  <div class="field"><label for="fr-f3l">NOME</label><input type="text" id="fr-f3l" class="input input-compact upper-input" value="ACIMA DE 8 KM" oninput="simularFreteLive()"></div>
+                  <div class="field"><label for="fr-f3v">VALOR (R$)</label><input type="text" inputmode="decimal" id="fr-f3v" class="input input-compact" placeholder="0,00 = A consultar" oninput="simularFreteLive()"></div>
                 </div>
-                <div style="font-size:10.5px; color:var(--muted);">ℹ️ Se preencher acima de 0, o site cobra automaticamente para distâncias acima da Faixa 2. Se deixar <strong>0</strong>, exibe <strong>"Frete a consultar"</strong>.</div>
               </div>
+
+              <!-- SIMULADOR AO VIVO -->
+              <div class="two-col">
+                <div class="field"><label for="sim-km">🧪 TESTAR DISTÂNCIA (KM)</label><input type="text" inputmode="decimal" id="sim-km" class="input input-compact" value="3,5" oninput="simularFreteLive()"></div>
+                <div class="field"><label for="sim-sub">VALOR DO PEDIDO (R$)</label><input type="text" inputmode="decimal" id="sim-sub" class="input input-compact" value="50,00" oninput="simularFreteLive()"></div>
+              </div>
+              <div class="sim-res-box" id="sim-res-box">📍 3,5 km → Faixa 1 • R$ 5,00</div>
             </div>
 
+            <!-- 3. TEMPO ESTIMADO, PEDIDO MÍNIMO & FRETE GRÁTIS -->
             <div class="card" style="border-color:rgba(34,197,94,0.45);">
-              <div class="card-head"><h3>🎉 GATILHO DE FRETE GRÁTIS</h3><span class="badge-pill" style="border-color:var(--green); color:#4ade80;">CONVERSÃO</span></div>
-              <div class="two-col">
-                <div class="field"><label for="fr-free-on">STATUS</label><select id="fr-free-on" class="input-compact"><option value="false">Desabilitado</option><option value="true">Habilitado no Site</option></select></div>
-                <div class="field"><label for="fr-free-min">A PARTIR DE (R$)</label><input type="text" inputmode="decimal" id="fr-free-min" class="input input-compact" value="80,00"></div>
+              <div class="card-head"><h3>⏱️ TEMPOS, MÍNIMO & FRETE GRÁTIS</h3><span class="badge-pill" style="border-color:var(--green); color:#4ade80;">REGRAS</span></div>
+              <div class="three-col">
+                <div class="field"><label for="fr-t-ent">ENTREGA</label><input type="text" id="fr-t-ent" class="input input-compact" value="35-50 min"></div>
+                <div class="field"><label for="fr-t-ret">RETIRADA</label><input type="text" id="fr-t-ret" class="input input-compact" value="20-30 min"></div>
+                <div class="field"><label for="fr-min-del">MÍN. DELIVERY</label><input type="text" inputmode="decimal" id="fr-min-del" class="input input-compact" value="0,00"></div>
               </div>
-              <div class="field"><label for="fr-free-scope">ALCANCE DO FRETE GRÁTIS</label><select id="fr-free-scope" class="input-compact"><option value="F1">Somente 1ª Faixa</option><option value="ALL">Todas as Faixas (Exceto A Consultar)</option></select></div>
+              <div class="two-col">
+                <div class="field"><label for="fr-free-on">FRETE GRÁTIS</label><select id="fr-free-on" class="input-compact" onchange="simularFreteLive()"><option value="false">Desabilitado</option><option value="true">Habilitado no Site</option></select></div>
+                <div class="field"><label for="fr-free-min">A PARTIR DE (R$)</label><input type="text" inputmode="decimal" id="fr-free-min" class="input input-compact" value="80,00" oninput="simularFreteLive()"></div>
+              </div>
+              <div class="field"><label for="fr-free-scope">ALCANCE DO FRETE GRÁTIS</label><select id="fr-free-scope" class="input-compact" onchange="simularFreteLive()"><option value="F1">Somente 1ª Faixa</option><option value="ALL">Todas as Faixas (Exceto A Consultar)</option></select></div>
             </div>
 
+            <!-- 4. RECEBIMENTOS (PIX & PAGBANK INTELIGENTE) -->
             <div class="card" style="margin-bottom:0;">
-              <div class="card-head"><h3>💳 PIX, PAGBANK & LOGO</h3></div>
-              <div class="two-col">
-                <div class="field"><label for="cfg-pix">CHAVE PIX</label><input type="text" id="cfg-pix" class="input input-compact"></div>
-                <div class="field"><label for="cfg-pagbank">LINK PAGBANK</label><input type="text" id="cfg-pagbank" class="input input-compact"></div>
-              </div>
-              <div class="img-box">
-                <div class="two-col">
-                  <button type="button" class="sup-act row orange active" id="tgt-site-logo" onclick="switchImgTarget('logo','site')">🖥️ FOTO SITE</button>
-                  <button type="button" class="sup-act row sec" id="tgt-mob-logo" onclick="switchImgTarget('logo','mob')">📱 FOTO MOBILE</button>
-                </div>
-                <input type="text" id="raw-logo" class="input input-compact" placeholder="Cole a URL da Logo..." oninput="handleImgBBInput('logo')"><input type="hidden" id="url-logo">
-                <div class="img-prev-grid">
-                  <div class="img-prev-slot"><span class="img-prev-lbl">Site</span><div class="img-prev" id="prev-logo"><span>Logo</span></div></div>
-                  <div class="img-prev-slot"><span class="img-prev-lbl mob">Mobile</span><div class="img-prev-mob" id="prev-mob-logo"><span>80×80</span></div></div>
-                </div>
-                <div class="img-controls">
-                  <div><div class="ctrl-head"><span>↔ Horizontal</span><span id="lbl-x-logo">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-x-logo" class="gardo-range" oninput="updateImgFrame('logo')"></div>
-                  <div><div class="ctrl-head"><span>↕ Vertical</span><span id="lbl-y-logo">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-y-logo" class="gardo-range" oninput="updateImgFrame('logo')"></div>
-                  <div><div class="ctrl-head"><span>🔍 Zoom</span><span id="lbl-z-logo">100%</span></div><input type="range" min="40" max="300" value="100" id="pos-z-logo" class="gardo-range" oninput="updateImgFrame('logo')"></div>
-                  <div class="two-col">
-                    <button type="button" class="sup-act row sec" onclick="resetImgFrame('logo')">↺ CENTRALIZAR</button>
-                    <button type="button" class="sup-act row red" onclick="removerImgSlot('logo')">🗑️ REMOVER</button>
-                  </div>
-                </div>
-              </div>
-              <button type="button" id="btn-save-ops" class="sup-act row green" onclick="salvarOperacaoGeral()">💾 SALVAR FRETE, PIX E LOGO</button>
+              <div class="card-head"><h3>💳 RECEBIMENTOS (PIX & PAGBANK)</h3><span class="badge-pill" id="pb-type-badge">AUTO</span></div>
+              <div class="field"><label for="cfg-pix">CHAVE PIX (AUTOMÁTICO COM VALOR EXATO)</label><input type="text" id="cfg-pix" class="input input-compact"></div>
+              <div class="field"><label for="cfg-pagbank">PAGBANK (CÓDIGO 000201... OU LINK HTTPS://)</label><input type="text" id="cfg-pagbank" class="input input-compact" placeholder="Cole o código 000201... ou link https://pag.ae/..." oninput="updatePagBankBadge()"></div>
+              <div style="font-size:10.5px; color:var(--muted);" id="pb-type-hint">ℹ️ Aceita código Copia e Cola PagBank (exibe QR + Copiar no carrinho) ou Link https:// (exibe botão Abrir Link).</div>
+              <button type="button" id="btn-save-ops" class="sup-act row green" onclick="salvarOperacaoGeral()">💾 SALVAR LOGÍSTICA & RECEBIMENTOS</button>
             </div>
           </section>
         </div>
@@ -814,7 +801,7 @@
     </div>
   </div>
 <!-- =========================================================================
-     MÓDULO 02: SCRIPT OPERACIONAL (SSO 0MS, ÁUDIO REALISTA, FINANCEIRO & OPS)
+     MÓDULO 02: SCRIPT OPERACIONAL (SSO 0MS, ÁUDIO, FINANCEIRO, ESTOQUE & OPS)
      ========================================================================= -->
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
@@ -845,8 +832,7 @@
   let soundVolumePct = (function(){ try { return Math.min(150, Math.max(20, Number(localStorage.getItem(SOUND_VOL_KEY) || 100))); } catch (e) { return 100; } })();
 
   let finPeriod = "30d", finCustomIni = "", finCustomFim = "", finCompareMode = false, movMode = "saida";
-  let estStatusFilter = "TODOS", invDraftMap = {};
-  const IMG_SLOTS_STATE = {};
+  let estStatusFilter = "TODOS", invDraftMap = {}, rainModeOn = false;
   let recentCfgUntil = 0;
   let LAST_SNAP_CFG = "", LAST_SNAP_ESTOQUE = "", LAST_SNAP_FIN = "";
 
@@ -885,9 +871,7 @@
     }
   });
 
-  /* =========================================================================
-     MOTOR DE ÁUDIO PROFISSIONAL (MOEDA KA-CHING, CAMPAINHA REAL & SIRENE)
-     ========================================================================= */
+  /* MOTOR DE ÁUDIO PROFISSIONAL (MOEDA KA-CHING, CAMPAINHA REAL & SIRENE) */
   function ensureAudioCtx() { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; if (!sirenCtx) sirenCtx = new AC(); if (sirenCtx.state === "suspended") sirenCtx.resume(); return sirenCtx; }
   function onSoundVolChange(val) {
     soundVolumePct = Math.min(150, Math.max(20, Number(val || 100)));
@@ -902,74 +886,41 @@
       const ctx = ensureAudioCtx(); if (!ctx) return;
       const now = ctx.currentTime;
       const comp = ctx.createDynamicsCompressor();
-      comp.threshold.setValueAtTime(-12, now);
-      comp.ratio.setValueAtTime(6, now);
+      comp.threshold.setValueAtTime(-12, now); comp.ratio.setValueAtTime(6, now);
       const outGain = ctx.createGain();
       outGain.gain.setValueAtTime(volScale, now);
-      outGain.connect(comp);
-      comp.connect(ctx.destination);
+      outGain.connect(comp); comp.connect(ctx.destination);
 
       if (m === "coin") {
-        // KA-CHING INTENSO: Impacto mecânico + tilintar metálico de moedas com ressonância
         const noiseLen = Math.floor(ctx.sampleRate * 0.08);
         const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
         const nd = noiseBuf.getChannelData(0);
         for (let i = 0; i < noiseLen; i++) nd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (noiseLen * 0.28));
-        const noise = ctx.createBufferSource();
-        noise.buffer = noiseBuf;
-        const hp = ctx.createBiquadFilter();
-        hp.type = "bandpass"; hp.frequency.setValueAtTime(3400, now); hp.Q.setValueAtTime(2.0, now);
-        const ng = ctx.createGain();
-        ng.gain.setValueAtTime(0.55, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-        noise.connect(hp).connect(ng).connect(outGain);
-        noise.start(now);
+        const noise = ctx.createBufferSource(); noise.buffer = noiseBuf;
+        const hp = ctx.createBiquadFilter(); hp.type = "bandpass"; hp.frequency.setValueAtTime(3400, now); hp.Q.setValueAtTime(2.0, now);
+        const ng = ctx.createGain(); ng.gain.setValueAtTime(0.55, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        noise.connect(hp).connect(ng).connect(outGain); noise.start(now);
 
-        const strikes = [
-          { t: 0.00, base: 1318.5, dur: 0.32, amp: 0.42 },
-          { t: 0.09, base: 1975.5, dur: 0.48, amp: 0.48 },
-          { t: 0.19, base: 2637.0, dur: 0.72, amp: 0.52 },
-          { t: 0.30, base: 3135.9, dur: 0.65, amp: 0.36 }
-        ];
-        strikes.forEach(st => {
+        [{ t: 0.00, base: 1318.5, dur: 0.32, amp: 0.42 }, { t: 0.09, base: 1975.5, dur: 0.48, amp: 0.48 }, { t: 0.19, base: 2637.0, dur: 0.72, amp: 0.52 }, { t: 0.30, base: 3135.9, dur: 0.65, amp: 0.36 }].forEach(st => {
           [1, 2.01, 2.98, 4.12].forEach((mult, idx) => {
             const o = ctx.createOscillator(), g = ctx.createGain();
-            o.type = idx === 0 ? "triangle" : "sine";
-            o.frequency.setValueAtTime(st.base * mult, now + st.t);
+            o.type = idx === 0 ? "triangle" : "sine"; o.frequency.setValueAtTime(st.base * mult, now + st.t);
             const a = st.amp / (idx * 1.4 + 1);
-            g.gain.setValueAtTime(0.001, now + st.t);
-            g.gain.linearRampToValueAtTime(a, now + st.t + 0.006);
-            g.gain.exponentialRampToValueAtTime(0.0008, now + st.t + st.dur / (idx * 0.45 + 1));
-            o.connect(g).connect(outGain);
-            o.start(now + st.t);
-            o.stop(now + st.t + st.dur + 0.05);
+            g.gain.setValueAtTime(0.001, now + st.t); g.gain.linearRampToValueAtTime(a, now + st.t + 0.006); g.gain.exponentialRampToValueAtTime(0.0008, now + st.t + st.dur / (idx * 0.45 + 1));
+            o.connect(g).connect(outGain); o.start(now + st.t); o.stop(now + st.t + st.dur + 0.05);
           });
         });
       } else if (m === "levelup") {
-        // CAMPAINHA REAL DE BALCÃO ("DING-DING!" metálico com harmônicos de bronze)
         const hitBell = (t0, baseFreq, amp, decay) => {
-          const partials = [
-            { r: 1.00, a: 1.00, d: 1.00 },
-            { r: 2.00, a: 0.55, d: 0.78 },
-            { r: 2.756, a: 0.45, d: 0.62 },
-            { r: 4.07, a: 0.28, d: 0.44 },
-            { r: 5.404, a: 0.18, d: 0.30 }
-          ];
-          partials.forEach(p => {
+          [{ r: 1.00, a: 1.00, d: 1.00 }, { r: 2.00, a: 0.55, d: 0.78 }, { r: 2.756, a: 0.45, d: 0.62 }, { r: 4.07, a: 0.28, d: 0.44 }, { r: 5.404, a: 0.18, d: 0.30 }].forEach(p => {
             const o = ctx.createOscillator(), g = ctx.createGain();
-            o.type = "sine";
-            o.frequency.setValueAtTime(baseFreq * p.r, now + t0);
-            g.gain.setValueAtTime(0.001, now + t0);
-            g.gain.linearRampToValueAtTime(amp * p.a, now + t0 + 0.004);
-            g.gain.exponentialRampToValueAtTime(0.0006, now + t0 + decay * p.d);
-            o.connect(g).connect(outGain);
-            o.start(now + t0);
-            o.stop(now + t0 + decay * p.d + 0.05);
+            o.type = "sine"; o.frequency.setValueAtTime(baseFreq * p.r, now + t0);
+            g.gain.setValueAtTime(0.001, now + t0); g.gain.linearRampToValueAtTime(amp * p.a, now + t0 + 0.004); g.gain.exponentialRampToValueAtTime(0.0006, now + t0 + decay * p.d);
+            o.connect(g).connect(outGain); o.start(now + t0); o.stop(now + t0 + decay * p.d + 0.05);
           });
         };
-        hitBell(0.00, 1046.5, 0.52, 1.35);
-        hitBell(0.32, 1318.5, 0.58, 1.65);
+        hitBell(0.00, 1046.5, 0.52, 1.35); hitBell(0.32, 1318.5, 0.58, 1.65);
       } else {
-        // SIRENE FORTE (2.8s)
         const dur = 2.8, filter = ctx.createBiquadFilter(), shaper = ctx.createWaveShaper(), curve = new Float32Array(256), master = ctx.createGain();
         filter.type = "bandpass"; filter.frequency.setValueAtTime(900, now); filter.Q.setValueAtTime(1.1, now);
         for (let i = 0; i < 256; i++) { const x = (i * 2) / 256 - 1; curve[i] = Math.tanh(x * 2.4); } shaper.curve = curve;
@@ -1005,34 +956,6 @@
       else toast("ERRO AO SALVAR SOM", true);
     }
   }
-
-  /* MOTOR IMGBB DUAL (LOGO DA MARCA) */
-  function parseFramePart(str) { const m = String(str || "").match(/(\d+),(\d+),(\d+)/); return !m ? { x: 50, y: 50, z: 100 } : { x: Math.min(100, Math.max(0, Number(m[1]))), y: Math.min(100, Math.max(0, Number(m[2]))), z: Math.min(300, Math.max(40, Number(m[3]))) }; }
-  function parseImgMeta(raw) { const s = String(raw || "").trim(); if (!s) return { cleanUrl: "", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; const mSite = s.match(/#gpos=(\d+,\d+,\d+)/i), mMob = s.match(/#gmob=(\d+,\d+,\d+)/i), cleanUrl = s.replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim(), site = mSite ? parseFramePart(mSite[1]) : { x: 50, y: 50, z: 100 }, mob = mMob ? parseFramePart(mMob[1]) : Object.assign({}, site); return { cleanUrl, site, mob }; }
-  function buildImgUrlDual(cleanUrl, site, mob) { const u = String(cleanUrl || "").replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim(); if (!u) return ""; let out = u; if (Number(site.x) !== 50 || Number(site.y) !== 50 || Number(site.z) !== 100) out += `#gpos=${site.x},${site.y},${site.z}`; if (Number(mob.x) !== 50 || Number(mob.y) !== 50 || Number(mob.z) !== 100) out += `#gmob=${mob.x},${mob.y},${mob.z}`; return out; }
-  function imgFrameStyle(x, y, z) { return `object-fit:contain; object-position:center; transform:translate(${((Number(x)-50)*1.2).toFixed(1)}%,${((Number(y)-50)*1.2).toFixed(1)}%) scale(${(Number(z||100)/100).toFixed(2)}); transform-origin:center;`; }
-  function cdnImg(url, w) { const { cleanUrl } = parseImgMeta(url); if (!cleanUrl) return ""; if (cleanUrl.startsWith("data:") || cleanUrl.startsWith("https://wsrv.nl/")) return cleanUrl; return `https://wsrv.nl/?url=${encodeURIComponent(cleanUrl)}&w=${w || 640}&output=webp&q=85`; }
-  function extractImgBB(raw) { const s = String(raw || "").trim(); if (!s) return ""; const mHtml = s.match(/<img[^>]+src=["']([^"']+)["']/i); if (mHtml?.[1]) return mHtml[1].trim(); const mBb = s.match(/\[img\](https?:\/\/[^\[]+)\[\/img\]/i); if (mBb?.[1]) return mBb[1].trim(); const mIbb = s.match(/https?:\/\/i\.ibb\.co\/[^\s"'<>)\]]+/i); if (mIbb?.[0]) return mIbb[0].trim(); return s.match(/https?:\/\/[^\s"'<>)\]]+/i)?.[0].trim() || ""; }
-  function syncSlotInputsFromState(slot) {
-    const st = IMG_SLOTS_STATE[slot] || { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }, active = st.target === "mob" ? st.mob : st.site;
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-    set("url-" + slot, buildImgUrlDual(st.cleanUrl, st.site, st.mob)); set("pos-x-" + slot, active.x); set("pos-y-" + slot, active.y); set("pos-z-" + slot, active.z);
-    const bS = document.getElementById("tgt-site-" + slot), bM = document.getElementById("tgt-mob-" + slot);
-    if (bS) bS.className = "sup-act row " + (st.target !== "mob" ? "orange active" : "sec");
-    if (bM) bM.className = "sup-act row " + (st.target === "mob" ? "orange active" : "sec");
-    const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    setT("lbl-x-" + slot, active.x + "%"); setT("lbl-y-" + slot, active.y + "%"); setT("lbl-z-" + slot, active.z + "%");
-    const box = document.getElementById("prev-" + slot), mobBox = document.getElementById("prev-mob-" + slot);
-    if (!st.cleanUrl) { if (box) box.innerHTML = "<span>Sem logo</span>"; if (mobBox) mobBox.innerHTML = "<span>80×80</span>"; return; }
-    if (box) box.innerHTML = `<img src="${cdnImg(st.cleanUrl, 640)}" style="${imgFrameStyle(st.site.x, st.site.y, st.site.z)}" onerror="this.src='${esc(st.cleanUrl)}'">`;
-    if (mobBox) mobBox.innerHTML = `<img src="${cdnImg(st.cleanUrl, 320)}" style="${imgFrameStyle(st.mob.x, st.mob.y, st.mob.z)}" onerror="this.src='${esc(st.cleanUrl)}'">`;
-  }
-  function loadImgSlot(slot, fullUrl) { const m = parseImgMeta(fullUrl); IMG_SLOTS_STATE[slot] = { cleanUrl: m.cleanUrl, target: "site", site: Object.assign({}, m.site), mob: Object.assign({}, m.mob) }; syncSlotInputsFromState(slot); }
-  function switchImgTarget(slot, target) { if (!IMG_SLOTS_STATE[slot]) loadImgSlot(slot, document.getElementById("url-" + slot)?.value || ""); IMG_SLOTS_STATE[slot].target = target === "mob" ? "mob" : "site"; syncSlotInputsFromState(slot); }
-  function handleImgBBInput(slot) { const rawEl = document.getElementById("raw-" + slot); if (!rawEl) return; const ex = extractImgBB(rawEl.value); if (!ex) return; if (!IMG_SLOTS_STATE[slot]) IMG_SLOTS_STATE[slot] = { cleanUrl: ex, target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; else IMG_SLOTS_STATE[slot].cleanUrl = ex; rawEl.value = ex; syncSlotInputsFromState(slot); }
-  function updateImgFrame(slot) { if (!IMG_SLOTS_STATE[slot]) loadImgSlot(slot, document.getElementById("url-" + slot)?.value || ""); const st = IMG_SLOTS_STATE[slot], x = Number(document.getElementById("pos-x-" + slot)?.value ?? 50), y = Number(document.getElementById("pos-y-" + slot)?.value ?? 50), z = Number(document.getElementById("pos-z-" + slot)?.value ?? 100); if (st.target === "mob") st.mob = { x, y, z }; else st.site = { x, y, z }; syncSlotInputsFromState(slot); }
-  function resetImgFrame(slot) { if (!IMG_SLOTS_STATE[slot]) return; const st = IMG_SLOTS_STATE[slot]; if (st.target === "mob") st.mob = { x: 50, y: 50, z: 100 }; else st.site = { x: 50, y: 50, z: 100 }; syncSlotInputsFromState(slot); }
-  function removerImgSlot(slot) { const r = document.getElementById("raw-" + slot), u = document.getElementById("url-" + slot); if (r) r.value = ""; if (u) u.value = ""; IMG_SLOTS_STATE[slot] = { cleanUrl: "", target: "site", site: { x: 50, y: 50, z: 100 }, mob: { x: 50, y: 50, z: 100 } }; syncSlotInputsFromState(slot); }
 
   /* AUTENTICAÇÃO SSO INSTANTÂNEA (0MS VIA CACHE), BROADCAST & POLLING (4S) */
   function broadcastEcossistema() {
@@ -1135,10 +1058,7 @@
         fetch(API_URL + "?nocache=1&t=" + Date.now(), { redirect: "follow", cache: "no-store" }).then(r => r.json()).catch(() => null),
         apiPost({ action: "getTelemetria" })
       ]);
-      if (teleRes && !teleRes.ok && String(teleRes.error || "").toLowerCase().includes("senha")) {
-        logoutSupSession();
-        return;
-      }
+      if (teleRes && !teleRes.ok && String(teleRes.error || "").toLowerCase().includes("senha")) { logoutSupSession(); return; }
       if (pubRes?.ok) {
         if (Date.now() < recentCfgUntil && PUBLIC_DATA.config) pubRes.config = Object.assign({}, pubRes.config, PUBLIC_DATA.config);
         PUBLIC_DATA = pubRes;
@@ -1172,6 +1092,7 @@
     btn?.classList.add("active");
     const sb = document.getElementById("sup-scroll-body"); if (sb) sb.scrollTop = 0;
     if (id === "financeiro") renderFinanceiro();
+    else if (id === "frete") { simularFreteLive(); updatePagBankBadge(); }
   }
   function renderAll(force) {
     const snapFin = JSON.stringify({ p: TELE_DATA.pedidos, s: TELE_DATA.saidas, fc2: FIN_CFG, fp: finPeriod, fi: finCustomIni, ff: finCustomFim, fc: finCompareMode });
@@ -1584,11 +1505,7 @@
     }
     updateInvBadge();
   }
-  function updateInvBadge() {
-    const cnt = Object.keys(invDraftMap).length;
-    const b = document.getElementById("inv-diff-badge");
-    if (b) b.textContent = `${cnt} ALTERADO${cnt === 1 ? '' : 'S'}`;
-  }
+  function updateInvBadge() { const cnt = Object.keys(invDraftMap).length; const b = document.getElementById("inv-diff-badge"); if (b) b.textContent = `${cnt} ALTERADO${cnt === 1 ? '' : 'S'}`; }
   async function aplicarInventarioLote() {
     const entries = Object.entries(invDraftMap);
     if (!entries.length) { toast("DIGITE A CONTAGEM DE PELO MENOS 1 INSUMO", true); return; }
@@ -1722,7 +1639,9 @@
     else toast("ERRO AO REPOR", true);
   }
 
-  /* ABA 3 & ABA 4: HORÁRIOS, REPLICAR, AUTO-SELO, SEMÁFORO & 3 FAIXAS DE FRETE */
+  /* =========================================================================
+     ABA 3 & ABA 4: HORÁRIOS, MODO CHUVA, SIMULADOR & PAGBANK INTELIGENTE
+     ========================================================================= */
   function renderStatusTriButtons(modoAtual) { const modo = String(modoAtual||"AUTO").trim().toUpperCase(); document.querySelectorAll("#status-tri-grid .st-tri-btn").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-mode") === modo)); }
   async function setModoManualInstantaneo(novoModo) {
     const prev = PUBLIC_DATA.config.modoManual || "AUTO";
@@ -1742,18 +1661,78 @@
       if (aEl) aEl.value = ab;
       if (fEl) fEl.value = fe;
     });
-    toast(`HORÁRIO ${ab} ÀS ${fe} REPLICADO PARA TODOS OS DIAS!`);
+    toast(`HORÁRIO ${ab} ÀS ${fe} REPLICADO!`);
   }
   function autoGerarTextoSelo() {
-    if (!diasAbertosArr.length) { toast("SELECIONE OS DIAS DE OPERAÇÃO", true); return; }
-    const sorted = diasAbertosArr.slice().sort((a, b) => a - b);
-    const primeiro = sorted[0];
+    if (!diasAbertosArr.length) { toast("SELECIONE OS DIAS", true); return; }
+    const sorted = diasAbertosArr.slice().sort((a, b) => a - b), primeiro = sorted[0];
     const ab = (document.getElementById("ab-" + primeiro)?.value || "18:30").replace(":", "H").replace("H00", "H");
     const fe = (document.getElementById("fe-" + primeiro)?.value || "23:00").replace(":", "H").replace("H00", "H");
     const isQuaDom = sorted.length === 5 && [0,3,4,5,6].every(d => sorted.includes(d));
     const diasTxt = isQuaDom ? "QUA A DOM" : sorted.map(d => DIAS_CURTO[d]).join(", ");
     document.getElementById("cfg-texto-hor").value = `${diasTxt} • ${ab} ÀS ${fe}`;
-    toast("TEXTO DO SELO GERADO!");
+    toast("SELO GERADO!");
+  }
+
+  function updateRainUI() {
+    const pill = document.getElementById("rain-status-pill"), btn = document.getElementById("btn-toggle-rain");
+    if (pill) {
+      pill.textContent = rainModeOn ? "ATIVO (+CHUVA)" : "DESLIGADO";
+      pill.style.borderColor = rainModeOn ? "#38bdf8" : "rgba(56,189,248,0.4)";
+      pill.style.color = rainModeOn ? "#38bdf8" : "#9ca3af";
+    }
+    if (btn) {
+      btn.className = "sup-act row " + (rainModeOn ? "red active" : "blue");
+      btn.textContent = rainModeOn ? "☀️ DESLIGAR CHUVA" : "🌧️ ATIVAR CHUVA";
+    }
+    simularFreteLive();
+  }
+  async function toggleRainMode() {
+    rainModeOn = !rainModeOn;
+    updateRainUI();
+    await salvarOperacaoGeral(true);
+    toast(rainModeOn ? "🌧️ MODO CHUVA ATIVADO NO SITE!" : "☀️ MODO CHUVA DESLIGADO!");
+  }
+
+  function simularFreteLive() {
+    const box = document.getElementById("sim-res-box"); if (!box) return;
+    const km = Math.max(0, parseDec(document.getElementById("sim-km")?.value || 0));
+    const sub = Math.max(0, parseDec(document.getElementById("sim-sub")?.value || 0));
+    const f1Max = Math.max(0.5, parseDec(document.getElementById("fr-f1m")?.value) || 4);
+    const f2Max = Math.max(f1Max + 0.5, parseDec(document.getElementById("fr-f2m")?.value) || 8);
+    const rainAdd = rainModeOn ? Math.max(0, parseDec(document.getElementById("fr-rain-val")?.value || 0)) : 0;
+    const v1 = Math.max(0, parseDec(document.getElementById("fr-f1v")?.value)) + rainAdd;
+    const v2 = Math.max(0, parseDec(document.getElementById("fr-f2v")?.value)) + rainAdd;
+    const rawV3 = Math.max(0, parseDec(document.getElementById("fr-f3v")?.value));
+    const v3 = rawV3 > 0 ? rawV3 + rainAdd : 0;
+    const freeOn = document.getElementById("fr-free-on")?.value === "true";
+    const freeMin = Math.max(0, parseDec(document.getElementById("fr-free-min")?.value || 80));
+    const freeScope = document.getElementById("fr-free-scope")?.value || "F1";
+
+    const kmTxt = String(km).replace(".", ",") + " km";
+    const rainTag = rainAdd > 0 ? ` (inclui +${fmt(rainAdd)} chuva)` : "";
+    if (km <= f1Max) {
+      if (freeOn && sub >= freeMin) { box.style.color = "#4ade80"; box.textContent = `🎉 ${kmTxt} → FRETE GRÁTIS (pedido ≥ ${fmt(freeMin)})`; }
+      else { box.style.color = "#7dd3fc"; box.textContent = `📍 ${kmTxt} → Faixa 1 • ${fmt(v1)}${rainTag}`; }
+    } else if (km <= f2Max) {
+      if (freeOn && freeScope === "ALL" && sub >= freeMin) { box.style.color = "#4ade80"; box.textContent = `🎉 ${kmTxt} → FRETE GRÁTIS (pedido ≥ ${fmt(freeMin)})`; }
+      else { box.style.color = "#7dd3fc"; box.textContent = `📍 ${kmTxt} → Faixa 2 • ${fmt(v2)}${rainTag}`; }
+    } else if (v3 > 0) {
+      if (freeOn && freeScope === "ALL" && sub >= freeMin) { box.style.color = "#4ade80"; box.textContent = `🎉 ${kmTxt} → FRETE GRÁTIS (pedido ≥ ${fmt(freeMin)})`; }
+      else { box.style.color = "#fbbf24"; box.textContent = `📍 ${kmTxt} → Faixa 3 • ${fmt(v3)}${rainTag}`; }
+    } else {
+      box.style.color = "#fbbf24"; box.textContent = `📍 ${kmTxt} → Acima de ${f2Max} km • FRETE A CONSULTAR`;
+    }
+  }
+
+  function updatePagBankBadge() {
+    const val = (document.getElementById("cfg-pagbank")?.value || "").trim();
+    const b = document.getElementById("pb-type-badge"), h = document.getElementById("pb-type-hint");
+    if (!b || !h) return;
+    if (!val) { b.textContent = "VAZIO"; b.style.color = "#9ca3af"; h.textContent = "ℹ️ Sem PagBank configurado — será enviado no WhatsApp."; }
+    else if (val.startsWith("000201")) { b.textContent = "QR CODE EMV"; b.style.color = "#4ade80"; h.textContent = "✓ Código PagBank detectado! Exibe QR Code + Copiar com valor exato no carrinho."; }
+    else if (/^https?:\/\//i.test(val)) { b.textContent = "LINK CARTÃO"; b.style.color = "#7dd3fc"; h.textContent = "✓ Link PagBank detectado! Exibe botão Abrir Link PagBank no carrinho."; }
+    else { b.textContent = "VERIFICAR"; b.style.color = "#fbbf24"; h.textContent = "⚠️ Cole um código 000201... ou link https:// válido."; }
   }
 
   function renderHorariosFrete() {
@@ -1765,9 +1744,10 @@
     document.getElementById("days-grid").innerHTML = DIAS_CURTO.map((lbl, idx) => `<button type="button" class="day-pill ${diasAbertosArr.includes(idx)?'active':''}" onclick="toggleDia(${idx})">${diasAbertosArr.includes(idx)?'✓ ':''}${lbl}</button>`).join("");
     document.getElementById("sched-days-grid").innerHTML = DIAS_SEMANA.map((nomeDia, idx) => { if (!diasAbertosArr.includes(idx)) return ""; const d = horariosPorDiaObj[idx] || horariosPorDiaObj[String(idx)] || {}; return `<div class="sched-day-card"><div class="sched-day-title">${nomeDia}</div><div class="sched-time-pair"><div class="field"><label>Abertura</label><input type="time" id="ab-${idx}" class="input" value="${String(d.abertura||'18:30').slice(0,5)}"></div><div class="field"><label>Fechamento</label><input type="time" id="fe-${idx}" class="input" value="${String(d.fechamento||'23:00').slice(0,5)}"></div></div></div>`; }).join("");
 
-    let fr = { modo: "FIXO", f1Label: "ATÉ 4 KM", f1Max: 4, f1Val: 5, f2Label: "4 A 8 KM", f2Max: 8, f2Val: 7, f3Label: "ACIMA DE 8 KM", f3Val: 0, freeOn: false, freeMin: 80, freeScope: "F1" };
+    let fr = { modo: "FIXO", f1Label: "ATÉ 4 KM", f1Max: 4, f1Val: 5, f2Label: "4 A 8 KM", f2Max: 8, f2Val: 7, f3Label: "ACIMA DE 8 KM", f3Val: 0, freeOn: false, freeMin: 80, freeScope: "F1", rainOn: false, rainVal: 3, tempoEntrega: "35-50 min", tempoRetirada: "20-30 min", minDelivery: 0 };
     try { if (c.freteConfig) fr = Object.assign(fr, JSON.parse(c.freteConfig)); } catch (e) {}
-    document.getElementById("fr-modo").value = fr.modo || "FIXO";
+    rainModeOn = !!fr.rainOn;
+    document.getElementById("fr-rain-val").value = fmtNum(fr.rainVal ?? 3);
     document.getElementById("fr-f1l").value = fr.f1Label || "ATÉ 4 KM";
     document.getElementById("fr-f1m").value = String(fr.f1Max ?? 4).replace(".", ",");
     document.getElementById("fr-f1v").value = fmtNum(fr.f1Val ?? 5);
@@ -1776,13 +1756,16 @@
     document.getElementById("fr-f2v").value = fmtNum(fr.f2Val ?? 7);
     document.getElementById("fr-f3l").value = fr.f3Label || "ACIMA DE 8 KM";
     document.getElementById("fr-f3v").value = Number(fr.f3Val || 0) > 0 ? fmtNum(fr.f3Val) : "";
+    document.getElementById("fr-t-ent").value = fr.tempoEntrega || "35-50 min";
+    document.getElementById("fr-t-ret").value = fr.tempoRetirada || "20-30 min";
+    document.getElementById("fr-min-del").value = fmtNum(fr.minDelivery ?? 0);
     document.getElementById("fr-free-on").value = fr.freeOn ? "true" : "false";
     document.getElementById("fr-free-min").value = fmtNum(fr.freeMin ?? 80);
     document.getElementById("fr-free-scope").value = fr.freeScope || "F1";
     document.getElementById("cfg-pix").value = c.pixChave || "+5562982851065";
     document.getElementById("cfg-pagbank").value = c.pagbankLink || "";
-    document.getElementById("raw-logo").value = parseImgMeta(c.logoUrl||"").cleanUrl;
-    loadImgSlot("logo", c.logoUrl||"");
+    updateRainUI();
+    updatePagBankBadge();
   }
 
   function toggleDia(idx) {
@@ -1802,12 +1785,12 @@
     recentCfgUntil = Date.now() + 18000; broadcastEcossistema(); toast("HORÁRIOS SALVOS!");
   }
 
-  async function salvarOperacaoGeral() {
+  async function salvarOperacaoGeral(silentToast) {
     const f1Max = Math.max(0.5, parseDec(document.getElementById("fr-f1m").value) || 4);
     const f2Max = Math.max(f1Max + 0.5, parseDec(document.getElementById("fr-f2m").value) || 8);
     const f3Val = Math.max(0, parseDec(document.getElementById("fr-f3v").value));
     const freteObj = {
-      modo: document.getElementById("fr-modo").value,
+      modo: "FIXO",
       f1Label: document.getElementById("fr-f1l").value.trim().toUpperCase() || `ATÉ ${f1Max} KM`,
       f1Max,
       f1Val: Math.max(0, parseDec(document.getElementById("fr-f1v").value)),
@@ -1816,17 +1799,23 @@
       f2Val: Math.max(0, parseDec(document.getElementById("fr-f2v").value)),
       f3Label: document.getElementById("fr-f3l").value.trim().toUpperCase() || `ACIMA DE ${f2Max} KM`,
       f3Val,
+      rainOn: rainModeOn,
+      rainVal: Math.max(0, parseDec(document.getElementById("fr-rain-val").value || 3)),
+      tempoEntrega: document.getElementById("fr-t-ent").value.trim() || "35-50 min",
+      tempoRetirada: document.getElementById("fr-t-ret").value.trim() || "20-30 min",
+      minDelivery: Math.max(0, parseDec(document.getElementById("fr-min-del").value || 0)),
       freeOn: document.getElementById("fr-free-on").value === "true",
       freeMin: Math.max(0, parseDec(document.getElementById("fr-free-min").value || 80)),
       freeScope: document.getElementById("fr-free-scope").value || "F1"
     };
-    const stLogo = IMG_SLOTS_STATE["logo"], logoVal = stLogo ? buildImgUrlDual(stLogo.cleanUrl, stLogo.site, stLogo.mob) : document.getElementById("url-logo").value.trim(), pixVal = document.getElementById("cfg-pix").value.trim(), pagVal = document.getElementById("cfg-pagbank").value.trim();
+    const pixVal = document.getElementById("cfg-pix").value.trim(), pagVal = document.getElementById("cfg-pagbank").value.trim();
     const btn = document.getElementById("btn-save-ops"); if (btn) btn.disabled = true;
-    const r = await apiPost({ action: "updateConfigBatch", items: { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal, logoUrl: logoVal } });
+    const r = await apiPost({ action: "updateConfigBatch", items: { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal } });
     if (btn) btn.disabled = false;
-    if (!r?.ok) { toast("ERRO AO SALVAR FRETE/LOGO", true); return; }
-    Object.assign(PUBLIC_DATA.config, { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal, logoUrl: logoVal });
-    recentCfgUntil = Date.now() + 18000; broadcastEcossistema(); toast("FRETE (3 FAIXAS), PIX E LOGO SALVOS!");
+    if (!r?.ok) { toast("ERRO AO SALVAR LOGÍSTICA", true); return; }
+    Object.assign(PUBLIC_DATA.config, { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal });
+    recentCfgUntil = Date.now() + 18000; broadcastEcossistema();
+    if (!silentToast) toast("LOGÍSTICA & RECEBIMENTOS SALVOS!");
   }
 
   /* BOOTSTRAP INSTANTÂNEO (0MS VIA CACHE + SYNC EM SEGUNDO PLANO) */
