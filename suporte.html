@@ -139,9 +139,9 @@
     @keyframes supFadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
     /* BOTÕES GLASS COMPACTOS */
-    .sup-act { flex-direction: column; gap: 2px; min-height: 36px; height: 36px; padding: 2px 4px; border-radius: 8px; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; width: 100%; }
+    .sup-act { flex-direction: column; gap: 2px; min-height: 36px; height: 36px; padding: 2px 3px; border-radius: 8px; font-size: 8px; text-transform: uppercase; letter-spacing: 0.1px; white-space: nowrap; overflow: hidden; width: 100%; }
     .sup-act.row { flex-direction: row; gap: 5px; font-size: 10px; min-height: 36px; height: 36px; padding: 0 9px; }
-    .sup-act .t-ico { font-size: 13.5px; line-height: 1; }
+    .sup-act .t-ico { font-size: 13px; line-height: 1; }
     .sup-act .t-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .sup-act.orange { background: rgba(255, 79, 0, 0.14); color: #ff8c52; border: 1px solid rgba(255, 79, 0, 0.42); }
     .sup-act.green { background: rgba(34, 197, 94, 0.12); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.36); }
@@ -167,6 +167,7 @@
 
     .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; align-items: end; }
     .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: end; }
+    .four-col { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; align-items: stretch; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
     @media (max-width: 720px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -174,10 +175,10 @@
     .field label { font-size: 10px; color: #d4d4de; text-transform: uppercase; font-weight: 800; letter-spacing: 0.25px; }
     .input, textarea, select { width: 100%; min-width: 0; max-width: 100%; background: #07070a; border: 1.5px solid var(--border); color: #ffffff; padding: 6px 9px; border-radius: 9px; font-family: var(--font-body); font-size: 13px; font-weight: 600; min-height: 36px; height: 36px; }
     .upper-input { text-transform: uppercase; }
-    .input-compact { font-size: 11.5px !important; padding: 5px 7px !important; }
+    .input-compact { font-size: 11.2px !important; padding: 5px 6px !important; }
     input[type="time"], input[type="date"] { appearance: none; -webkit-appearance: none; padding: 5px 6px; font-size: 12.5px; text-align: center; }
 
-    /* TERMINAL FINANCEIRO — BOLSA DE VALORES COMPACTA (SEM QUEBRAS) */
+    /* TERMINAL FINANCEIRO & ESTOQUE KPIS */
     .xp-ticker-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
     .xp-tick { background: linear-gradient(155deg, #13131a 0%, #08080b 100%); border: 1px solid #262630; border-radius: 10px; padding: 8px 7px; display: flex; flex-direction: column; gap: 2px; text-align: left; }
     .xp-tick.caixa { border-left: 3px solid var(--green); }
@@ -187,11 +188,7 @@
     .xp-tick-v { font-size: clamp(12px, 3.2vw, 14.5px); font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .xp-tick-s { font-size: 8.5px; font-weight: 800; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .xp-meta-card {
-      background: linear-gradient(160deg, #141008 0%, #0a0a0e 70%);
-      border: 1px solid rgba(245, 166, 35, 0.45); border-radius: 12px;
-      padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px;
-    }
+    .xp-meta-card { background: linear-gradient(160deg, #141008 0%, #0a0a0e 70%); border: 1px solid rgba(245, 166, 35, 0.45); border-radius: 12px; padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px; }
     .xp-prog-wrap { display: flex; flex-direction: column; gap: 4px; }
     .xp-prog-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10px; font-weight: 900; text-transform: uppercase; }
     .xp-prog-bar { width: 100%; height: 7px; background: #1e1e26; border-radius: 999px; overflow: hidden; }
@@ -223,15 +220,33 @@
     @media (max-width: 560px) { .xp-export-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .xp-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 8px; }
-    @media (max-width: 820px) { .xp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .xp-kpi { background: linear-gradient(160deg, #131318 0%, #09090c 100%); border: 1px solid #262630; border-top: 3px solid var(--gold); border-radius: 11px; padding: 10px 9px; display: flex; flex-direction: column; gap: 2px; }
+    .xp-kpi-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 820px) { .xp-kpi-grid:not(.cols-3) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .xp-kpi { background: linear-gradient(160deg, #131318 0%, #09090c 100%); border: 1px solid #262630; border-top: 3px solid var(--gold); border-radius: 11px; padding: 9px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .xp-kpi.pos { border-top-color: var(--green); }
     .xp-kpi.neg { border-top-color: var(--red); }
     .xp-kpi.neu { border-top-color: var(--blue); }
-    .xp-kpi-lbl { font-size: 9.5px; color: var(--muted); text-transform: uppercase; font-weight: 800; }
-    .xp-kpi-val { font-size: clamp(16px, 3.2vw, 22px); font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.1; white-space: nowrap; }
-    .xp-kpi-sub { font-size: 10px; font-weight: 700; color: var(--muted); }
+    .xp-kpi-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .xp-kpi-val { font-size: clamp(13.5px, 3.3vw, 20px); font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; }
+    .xp-kpi-sub { font-size: 9.5px; font-weight: 700; color: var(--muted); }
     .delta-up { color: #4ade80; font-weight: 900; } .delta-down { color: #f87171; font-weight: 900; }
+
+    /* INVENTÁRIO RÁPIDO NO ESTOQUE */
+    .inv-panel {
+      background: linear-gradient(160deg, #0b131e 0%, #09090d 75%);
+      border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 12px;
+      padding: 10px; margin-bottom: 9px; display: none; flex-direction: column; gap: 8px;
+    }
+    .inv-panel.open { display: flex; }
+    .inv-row {
+      background: #07070a; border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .inv-row-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; font-weight: 900; }
+    .inv-row-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; align-items: center; }
+    .inv-sys { font-size: 10.5px; color: var(--muted); }
+    .inv-diff { font-size: 10.5px; font-weight: 900; text-align: right; white-space: nowrap; }
+    .inv-diff.ok { color: #4ade80; } .inv-diff.loss { color: #f87171; } .inv-diff.plus { color: #7dd3fc; }
 
     .xp-chart-card { background: #0c0c10; border: 1px solid #262630; border-radius: 12px; padding: 11px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px; }
     .xp-chart-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid #1e1e26; }
@@ -330,7 +345,7 @@
         <!-- TELA DE LOGIN -->
         <div id="login-screen" class="login-box">
           <h1>SUPORTE & <span>OPERAÇÃO</span></h1>
-          <p>Painel operacional do <strong>Senhor Alan</strong> — Terminal Financeiro, Estoque & CMV, Horários e 3 Faixas de Frete.</p>
+          <p>Painel operacional do <strong>Senhor Alan</strong> — Terminal Financeiro, Estoque & Inventário, Horários e 3 Faixas de Frete.</p>
           <div class="field" style="text-align:left;">
             <label for="pin-input">Senha de Administrador</label>
             <div class="pass-wrap">
@@ -505,17 +520,40 @@
           </section>
 
           <!-- ===============================================================
-               ABA 2 — ESTOQUE & CUSTOS (CMV)
+               ABA 2 — ESTOQUE, INVENTÁRIO, LISTA DE COMPRAS & CMV
                =============================================================== -->
           <section id="tab-estoque" class="s-panel">
-            <div class="xp-kpi-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+            <!-- KPIS DE ESTOQUE CALIBRADOS -->
+            <div class="xp-kpi-grid cols-3">
               <div class="xp-kpi neu"><div class="xp-kpi-lbl">Insumos</div><div class="xp-kpi-val" id="k-est-tot">0</div></div>
               <div class="xp-kpi neg"><div class="xp-kpi-lbl">Críticos</div><div class="xp-kpi-val" id="k-est-crit" style="color:#f87171;">0</div></div>
-              <div class="xp-kpi pos"><div class="xp-kpi-lbl">Em Estoque</div><div class="xp-kpi-val" id="k-est-val" style="color:#4ade80;">R$ 0</div></div>
+              <div class="xp-kpi pos"><div class="xp-kpi-lbl">Em Estoque</div><div class="xp-kpi-val" id="k-est-val" style="color:#4ade80;">R$ 0,00</div></div>
             </div>
 
+            <!-- BARRA DE COMANDO DO ESTOQUE (INVENTÁRIO + LISTA DE COMPRAS + ENGENHARIA) -->
+            <div class="three-col" style="margin-bottom:8px;">
+              <button type="button" class="sup-act blue" id="btn-toggle-inv" onclick="toggleInventarioPanel()"><span class="t-ico">📋</span><span class="t-lbl">INVENTÁRIO</span></button>
+              <button type="button" class="sup-act green" onclick="abrirListaCompras()"><span class="t-ico">🛒</span><span class="t-lbl">COMPRAS</span></button>
+              <a class="sup-act orange" href="./engenharia.html"><span class="t-ico">🧪</span><span class="t-lbl">ENGENHARIA</span></a>
+            </div>
+
+            <!-- MODO INVENTÁRIO FÍSICO (CONFERÊNCIA EM LOTE + DIVERGÊNCIA) -->
+            <div class="inv-panel" id="inv-panel">
+              <div class="card-head" style="padding-bottom:5px;">
+                <h3 style="color:#7dd3fc;">📋 INVENTÁRIO FÍSICO (CONFERÊNCIA)</h3>
+                <span class="badge-pill" id="inv-diff-badge" style="border-color:var(--blue); color:#7dd3fc;">0 ALTERADOS</span>
+              </div>
+              <p style="font-size:11px; color:var(--muted);">Digite apenas os itens que você contou na cozinha. O sistema calcula a quebra/sobra e atualiza tudo de uma vez:</p>
+              <div class="list-stack" id="inv-list"></div>
+              <div class="two-col" style="margin-top:4px;">
+                <button type="button" class="sup-act row sec" onclick="toggleInventarioPanel()">FECHAR</button>
+                <button type="button" id="btn-apply-inv" class="sup-act row green" onclick="aplicarInventarioLote()">✅ SALVAR INVENTÁRIO</button>
+              </div>
+            </div>
+
+            <!-- CADASTRAR NOVO INSUMO -->
             <div class="card">
-              <div class="card-head"><h3>➕ NOVO INSUMO NO ESTOQUE</h3><a class="sup-act row orange" style="width:auto; flex-shrink:0;" href="./engenharia.html">🧪 ENGENHARIA →</a></div>
+              <div class="card-head"><h3>➕ NOVO INSUMO NO ESTOQUE</h3><span class="badge-pill">BD_INSUMOS</span></div>
               <div class="field"><label for="ins-nome">NOME DO INSUMO *</label><input type="text" id="ins-nome" class="input" placeholder="Ex: Bacon Fatiado"></div>
               <div class="two-col">
                 <div class="field"><label for="ins-cat">CATEGORIA</label><select id="ins-cat" class="input-compact"><option>Carnes / Proteínas</option><option>Pães / Massas</option><option>Frios / Queijos</option><option>Hortifruti</option><option>Molhos / Condimentos</option><option>Embalagens</option><option>Bebidas</option><option selected>Secos / Temperos</option></select></div>
@@ -530,15 +568,32 @@
               <button type="button" id="btn-add-insumo" class="sup-act row orange" onclick="criarNovoInsumo()">➕ ADICIONAR INSUMO</button>
             </div>
 
+            <!-- LISTA DE INSUMOS COM FILTROS RÁPIDOS, CUSTO UNITÁRIO & BAIXA -->
             <div class="card">
-              <div class="card-head"><h3>📦 ESTOQUE (BD_INSUMOS)</h3><span class="badge-pill">REPOR / EDITAR</span></div>
+              <div class="card-head"><h3>📦 ESTOQUE (BD_INSUMOS)</h3><span class="badge-pill">REPOR / BAIXA</span></div>
+              <div class="four-col" id="est-status-pills">
+                <button type="button" class="xp-p-btn active" data-st="TODOS" onclick="setEstFilter('TODOS')">TODOS</button>
+                <button type="button" class="xp-p-btn" data-st="CRITICO" onclick="setEstFilter('CRITICO')">🔴 CRÍTICO</button>
+                <button type="button" class="xp-p-btn" data-st="ALERTA" onclick="setEstFilter('ALERTA')">🟡 ALERTA</button>
+                <button type="button" class="xp-p-btn" data-st="OK" onclick="setEstFilter('OK')">🟢 OK</button>
+              </div>
               <input type="text" id="filtro-insumo" class="input input-compact" placeholder="🔍 Filtrar insumo por nome ou categoria..." oninput="renderEstoquePrecif()">
               <div class="list-stack" id="insumos-list"></div>
             </div>
 
-            <div class="card" style="margin-bottom:0;">
+            <div class="card">
               <div class="card-head"><h3>📊 PRECIFICAÇÃO & CMV AUTOMÁTICO</h3></div>
               <div class="list-stack" id="precif-list"></div>
+            </div>
+
+            <!-- ZONA DE ZERAMENTO TOTAL DO ESTOQUE -->
+            <div class="card" style="border-color:rgba(239,68,68,0.45); background:linear-gradient(160deg, #16090b 0%, #0a0a0e 70%); margin-bottom:0;">
+              <div class="card-head"><h3>🧹 ZERAR ESTOQUE (PRÉ-INVENTÁRIO)</h3><span class="badge-pill" style="border-color:var(--red); color:#fca5a5;">CONFIRMAÇÃO DUPLA</span></div>
+              <p style="font-size:11px; color:var(--muted); line-height:1.35;"><strong>Zerar Saldos</strong> mantém seus insumos cadastrados com saldo 0 para começar a contagem real. <strong>Apagar Insumos</strong> limpa toda a tabela.</p>
+              <div class="two-col">
+                <button type="button" id="btn-zero-saldos" class="sup-act row gold" onclick="zerarSaldosEstoque()">🧹 ZERAR SALDOS</button>
+                <button type="button" id="btn-clear-insumos" class="sup-act row red" onclick="apagarTodosInsumos()">🗑️ APAGAR INSUMOS</button>
+              </div>
             </div>
           </section>
 
@@ -716,6 +771,19 @@
     </div>
   </div>
 
+  <!-- MODAL LISTA DE COMPRAS AUTOMÁTICA -->
+  <div class="modal-bg" id="compras-modal" onclick="if(event.target===this) fecharListaCompras()">
+    <div class="modal-box">
+      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharListaCompras()">✕</button>
+      <div class="card-head"><h3>🛒 LISTA DE COMPRAS</h3><span class="badge-pill" id="comp-est-total">R$ 0,00</span></div>
+      <pre class="comanda-pre" id="comp-preview"></pre>
+      <div class="two-col">
+        <button type="button" class="sup-act row sec" onclick="copiarListaCompras()">📋 COPIAR</button>
+        <button type="button" class="sup-act row green" onclick="enviarListaComprasWhats()">💬 WHATSAPP</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-bg" id="extrato-modal" onclick="if(event.target===this) fecharModalExtrato()">
     <div class="modal-box">
       <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExtrato()">✕</button>
@@ -737,7 +805,7 @@
     </div>
   </div>
 <!-- =========================================================================
-     MÓDULO 02: SCRIPT OPERACIONAL (SSO 0MS VIA CACHE, TERMINAL FINANCEIRO & OPS)
+     MÓDULO 02: SCRIPT OPERACIONAL (SSO 0MS, FINANCEIRO, INVENTÁRIO & FRETE)
      ========================================================================= -->
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
@@ -762,10 +830,11 @@
   let TELE_DATA = { pedidos: [], leads: [], insumos: [], precificacao: [], saidas: [], clientes: [] };
   let FIN_CFG = { metaMes: 15000, custoFixo: 2500, diasOp: 22, caixaInicial: 0, movs: [] };
   let diasAbertosArr = [0, 3, 4, 5, 6], horariosPorDiaObj = {};
-  let lastExportWhatsText = "", knownOrderIds = new Set(), firstTeleLoad = true, sirenCtx = null;
+  let lastExportWhatsText = "", lastComprasText = "", knownOrderIds = new Set(), firstTeleLoad = true, sirenCtx = null;
   let selectedSoundMode = (function(){ try { return localStorage.getItem(SOUND_KEY) || "siren"; } catch (e) { return "siren"; } })();
 
   let finPeriod = "30d", finCustomIni = "", finCustomFim = "", finCompareMode = false, movMode = "saida";
+  let estStatusFilter = "TODOS", invDraftMap = {};
   const IMG_SLOTS_STATE = {};
   let recentCfgUntil = 0;
   let LAST_SNAP_CFG = "", LAST_SNAP_ESTOQUE = "", LAST_SNAP_FIN = "";
@@ -773,6 +842,7 @@
   /* HELPERS */
   const parseDec = v => { const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtUnit = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 4 });
   const fmtNum = v => Number(v || 0).toFixed(2).replace(".", ",");
   const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const escXml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
@@ -1027,8 +1097,11 @@
   function renderAll(force) {
     const snapFin = JSON.stringify({ p: TELE_DATA.pedidos, s: TELE_DATA.saidas, fc2: FIN_CFG, fp: finPeriod, fi: finCustomIni, ff: finCustomFim, fc: finCompareMode });
     if (force || snapFin !== LAST_SNAP_FIN) { LAST_SNAP_FIN = snapFin; renderFinanceiro(); }
-    const snapEst = JSON.stringify({ i: TELE_DATA.insumos, p: TELE_DATA.precificacao });
-    if (force || snapEst !== LAST_SNAP_ESTOQUE) { LAST_SNAP_ESTOQUE = snapEst; renderEstoquePrecif(); }
+    const snapEst = JSON.stringify({ i: TELE_DATA.insumos, p: TELE_DATA.precificacao, f: estStatusFilter });
+    if (force || snapEst !== LAST_SNAP_ESTOQUE) {
+      LAST_SNAP_ESTOQUE = snapEst;
+      if (force || !isEditingSection("inv-panel")) renderEstoquePrecif();
+    }
     const snapCfg = JSON.stringify(PUBLIC_DATA.config || {});
     if (force || snapCfg !== LAST_SNAP_CFG) {
       LAST_SNAP_CFG = snapCfg;
@@ -1230,7 +1303,6 @@
     document.getElementById("fin-compras-list").innerHTML = recCompras.length ? recCompras.map(x => `<div class="op-card st-cancelado"><div class="op-top"><span class="op-id">${esc(x.descricao || "SAÍDA")}</span><span class="op-tag cancelado">${esc(x.categoria || "OUTROS")}</span></div><div style="font-size:11.5px; color:var(--muted); display:flex; justify-content:space-between;"><span>📅 ${esc(normAnyDate(x.data || x.dataHora).split("-").reverse().join("/") || "HOJE")}</span><strong style="color:#f87171;">- ${fmt(x.valor)}</strong></div><div class="two-col"><button type="button" class="sup-act row orange" onclick="abrirModalSaida(${x._idx})">✏️ EDITAR</button><button type="button" class="sup-act row red" onclick="excluirSaida(${x._idx})">🗑️ EXCLUIR</button></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12px;">Nenhuma saída registrada neste período.</div>`;
   }
 
-  /* MOVIMENTAR CAIXA (SAÍDA / APORTE / APLICAÇÃO) */
   async function registrarMovimentacaoCaixa() {
     const desc = document.getElementById("ret-desc").value.trim().toUpperCase(), valor = parseDec(document.getElementById("ret-val").value);
     if (!desc || valor <= 0) { toast("INFORME DESCRIÇÃO E VALOR", true); return; }
@@ -1265,7 +1337,6 @@
     toast("LANÇAMENTO EXCLUÍDO!");
   }
 
-  /* EDITAR & EXCLUIR SAÍDA INDIVIDUAL */
   function abrirModalSaida(idx) {
     const s = (TELE_DATA.saidas || [])[idx]; if (!s) return;
     document.getElementById("ed-sai-idx").value = idx;
@@ -1299,7 +1370,6 @@
     TELE_DATA.saidas.splice(idx, 1); LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("SAÍDA EXCLUÍDA!");
   }
 
-  /* ZONA DE ZERAMENTO TOTAL (PRÉ-JANEIRO) */
   async function zerarTodasSaidas() {
     const conf = prompt("⚠️ Isso apagará TODAS as saídas de caixa da planilha.\nDigite ZERAR para confirmar:");
     if (String(conf || "").trim().toUpperCase() !== "ZERAR") return;
@@ -1326,7 +1396,6 @@
     if (r?.ok) toast("APORTES E RESERVA ZERADOS!");
   }
 
-  /* EXTRATO & EXPORTAÇÃO */
   function abrirModalExtrato() { const snap = buildFinancialSnapshot(); document.getElementById("ext-modal-lbl").textContent = snap.range.label; document.getElementById("ext-modal-list").innerHTML = snap.lancamentos.length ? snap.lancamentos.slice(0,80).map(e => `<div class="op-card ${e.tipo==='ENTRADA'?'st-pago':'st-cancelado'}"><div class="op-top"><span class="op-id">${esc(e.titulo)}</span><span class="op-tag ${e.tipo==='ENTRADA'?'pago':'cancelado'}">${e.tipo}</span></div><div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted);"><span>${esc((e.data||"").split("-").reverse().join("/")||"HOJE")} • ${esc(e.categoria)}</span><strong style="color:${e.tipo==='ENTRADA'?'#4ade80':'#f87171'};">${e.tipo==='ENTRADA'?'+':'-'} ${fmt(e.valor)}</strong></div></div>`).join("") : `<div style="text-align:center; color:var(--muted); padding:14px;">Sem lançamentos.</div>`; document.getElementById("extrato-modal").classList.add("open"); }
   function fecharModalExtrato() { document.getElementById("extrato-modal").classList.remove("open"); }
 
@@ -1344,7 +1413,15 @@
   function copiarTextoExportWhats() { if (lastExportWhatsText) navigator.clipboard.writeText(lastExportWhatsText).then(() => toast("RELATÓRIO COPIADO!")); }
   function enviarExportWhats() { const d = cleanWhatsDigits(document.getElementById("exp-wpp-num")?.value || "", true) || cleanWhatsDigits(WHATSAPP_NUM, true); window.open(`https://wa.me/55${d}?text=${encodeURIComponent(lastExportWhatsText)}`, "_blank", "noopener"); }
 
-  /* ABA 2: ESTOQUE & CUSTOS */
+  /* =========================================================================
+     ABA 2: ESTOQUE, INVENTÁRIO FÍSICO, LISTA DE COMPRAS, BAIXA & ZERAR
+     ========================================================================= */
+  function setEstFilter(st) {
+    estStatusFilter = st;
+    document.querySelectorAll("#est-status-pills .xp-p-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-st") === st));
+    renderEstoquePrecif();
+  }
+
   function renderEstoquePrecif() {
     const allIns = TELE_DATA.insumos || [];
     const critCount = allIns.filter(i => String(i.statusEstoque || "").includes("CRÍTICO")).length;
@@ -1355,15 +1432,170 @@
     if (elV) elV.textContent = fmt(totVal);
 
     const q = (document.getElementById("filtro-insumo")?.value || "").toLowerCase().trim();
-    const ins = allIns.filter(i => !q || String(i.nome || "").toLowerCase().includes(q) || String(i.cat || "").toLowerCase().includes(q));
+    const ins = allIns.filter(i => {
+      const matchQ = !q || String(i.nome || "").toLowerCase().includes(q) || String(i.cat || "").toLowerCase().includes(q);
+      if (!matchQ) return false;
+      const st = String(i.statusEstoque || "").toUpperCase();
+      if (estStatusFilter === "CRITICO") return st.includes("CRÍTICO");
+      if (estStatusFilter === "ALERTA") return st.includes("ALERTA") || st.includes("ATENÇÃO");
+      if (estStatusFilter === "OK") return !st.includes("CRÍTICO") && !st.includes("ALERTA") && !st.includes("ATENÇÃO");
+      return true;
+    });
+
     document.getElementById("insumos-list").innerHTML = ins.length ? ins.map(i => {
       const stStr = String(i.statusEstoque || "SEM INVENTÁRIO");
       const tagCls = stStr.includes("CRÍTICO") ? "cancelado" : (stStr.includes("ALERTA") || stStr.includes("ATENÇÃO") ? "pendente" : "pago");
-      return `<div class="op-card st-${tagCls}"><div class="op-top"><span class="op-id">${esc(i.nome)}</span><span class="op-tag ${tagCls}">${esc(stStr)}</span></div><div style="font-size:11.5px; color:var(--muted); line-height:1.38;">${esc(i.cat || "—")} • Emb: <strong>${i.qtdEmb} ${esc(i.unid)}</strong> (${fmt(i.precoPago)})<br>Saldo: <strong style="color:#fff;">${i.estAtual} ${esc(i.unid)}</strong> • Ideal: <strong>${i.estIdeal} ${esc(i.unid)}</strong> • Estoque: <strong style="color:#4ade80;">${fmt(i.valorEstoque)}</strong></div><div class="three-col"><button type="button" class="sup-act green" onclick="reporInsumoPrompt(${i.row}, '${escJs(i.nome)}', '${escJs(i.unid)}')"><span class="t-ico">➕</span><span class="t-lbl">REPOR</span></button><button type="button" class="sup-act orange" onclick="abrirModalInsumo(${i.row})"><span class="t-ico">✏️</span><span class="t-lbl">EDITAR</span></button><button type="button" class="sup-act red" onclick="excluirInsumo(${i.row}, '${escJs(i.nome)}')"><span class="t-ico">🗑️</span><span class="t-lbl">EXCLUIR</span></button></div></div>`;
-    }).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12px;">Nenhum insumo encontrado.</div>`;
+      const custoUn = Number(i.qtdEmb || 0) > 0 ? Number(i.precoPago || 0) / Number(i.qtdEmb) : 0;
+      return `<div class="op-card st-${tagCls}">
+        <div class="op-top"><span class="op-id">${esc(i.nome)}</span><span class="op-tag ${tagCls}">${esc(stStr)}</span></div>
+        <div style="font-size:11.5px; color:var(--muted); line-height:1.38;">
+          ${esc(i.cat || "—")} • Emb: <strong>${i.qtdEmb} ${esc(i.unid)}</strong> (${fmt(i.precoPago)}) • <span style="color:#7dd3fc; font-weight:800;">${fmtUnit(custoUn)}/${esc(i.unid)}</span><br>
+          Saldo: <strong style="color:#fff;">${i.estAtual} ${esc(i.unid)}</strong> • Ideal: <strong>${i.estIdeal} ${esc(i.unid)}</strong> • Estoque: <strong style="color:#4ade80;">${fmt(i.valorEstoque)}</strong>
+        </div>
+        <div class="four-col">
+          <button type="button" class="sup-act green" onclick="reporInsumoPrompt(${i.row}, '${escJs(i.nome)}', '${escJs(i.unid)}')"><span class="t-ico">➕</span><span class="t-lbl">REPOR</span></button>
+          <button type="button" class="sup-act gold" onclick="baixaRapidaInsumo(${i.row}, '${escJs(i.nome)}', '${escJs(i.unid)}')"><span class="t-ico">📉</span><span class="t-lbl">BAIXA</span></button>
+          <button type="button" class="sup-act orange" onclick="abrirModalInsumo(${i.row})"><span class="t-ico">✏️</span><span class="t-lbl">EDITAR</span></button>
+          <button type="button" class="sup-act red" onclick="excluirInsumo(${i.row}, '${escJs(i.nome)}')"><span class="t-ico">🗑️</span><span class="t-lbl">EXCLUIR</span></button>
+        </div>
+      </div>`;
+    }).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12px;">Nenhum insumo encontrado neste filtro.</div>`;
 
     const prec = TELE_DATA.precificacao || [];
     document.getElementById("precif-list").innerHTML = prec.length ? prec.map(p => `<div class="op-card ${p.statusCmv==='SAUDÁVEL'?'st-pago':'st-pendente'}"><div class="op-top"><span class="op-id">${esc(p.produto)}</span><span class="op-tag ${p.statusCmv==='SAUDÁVEL'?'pago':'pendente'}">CMV ${(Number(p.cmvPct||0)*100).toFixed(1)}%</span></div><div style="font-size:12px; color:var(--muted);">Preço: <strong>${fmt(p.precoGrid)}</strong> • Lucro: <strong style="color:#4ade80;">${fmt(p.lucroLiq)}</strong></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12px;">Sem fichas técnicas.</div>`;
+  }
+
+  /* MODO INVENTÁRIO FÍSICO */
+  function toggleInventarioPanel() {
+    const p = document.getElementById("inv-panel"), btn = document.getElementById("btn-toggle-inv");
+    const open = !p.classList.contains("open");
+    p.classList.toggle("open", open);
+    if (btn) btn.classList.toggle("active", open);
+    if (open) { invDraftMap = {}; renderInventarioList(); }
+  }
+  function renderInventarioList() {
+    const allIns = TELE_DATA.insumos || [], box = document.getElementById("inv-list");
+    if (!allIns.length) { box.innerHTML = `<div style="font-size:12px; color:var(--muted); text-align:center;">Nenhum insumo cadastrado.</div>`; return; }
+    box.innerHTML = allIns.map(i => `<div class="inv-row">
+      <div class="inv-row-top"><span>${esc(i.nome)}</span><span style="font-size:10px; color:var(--muted);">${esc(i.unid)}</span></div>
+      <div class="inv-row-grid">
+        <div class="inv-sys">Sistema:<br><strong style="color:#fff;">${i.estAtual} ${esc(i.unid)}</strong></div>
+        <input type="text" inputmode="decimal" class="input input-compact" placeholder="Contado..." value="${invDraftMap[i.row] !== undefined ? invDraftMap[i.row] : ''}" oninput="onInvInput(${i.row}, this.value)">
+        <div class="inv-diff ok" id="inv-diff-${i.row}">—</div>
+      </div>
+    </div>`).join("");
+    updateInvBadge();
+  }
+  function onInvInput(row, valStr) {
+    const ins = (TELE_DATA.insumos || []).find(x => Number(x.row) === Number(row)); if (!ins) return;
+    const diffEl = document.getElementById("inv-diff-" + row);
+    if (String(valStr || "").trim() === "") {
+      delete invDraftMap[row];
+      if (diffEl) { diffEl.className = "inv-diff ok"; diffEl.textContent = "—"; }
+      updateInvBadge(); return;
+    }
+    const counted = Math.max(0, parseDec(valStr));
+    invDraftMap[row] = counted;
+    const diff = Number((counted - Number(ins.estAtual || 0)).toFixed(2));
+    const custoUn = Number(ins.qtdEmb || 0) > 0 ? Number(ins.precoPago || 0) / Number(ins.qtdEmb) : 0;
+    const diffVal = diff * custoUn;
+    if (diffEl) {
+      if (diff === 0) { diffEl.className = "inv-diff ok"; diffEl.textContent = "✓ Exato"; }
+      else if (diff < 0) { diffEl.className = "inv-diff loss"; diffEl.innerHTML = `${diff} ${esc(ins.unid)}<br>${fmt(diffVal)}`; }
+      else { diffEl.className = "inv-diff plus"; diffEl.innerHTML = `+${diff} ${esc(ins.unid)}<br>+${fmt(diffVal)}`; }
+    }
+    updateInvBadge();
+  }
+  function updateInvBadge() {
+    const cnt = Object.keys(invDraftMap).length;
+    const b = document.getElementById("inv-diff-badge");
+    if (b) b.textContent = `${cnt} ALTERADO${cnt === 1 ? '' : 'S'}`;
+  }
+  async function aplicarInventarioLote() {
+    const entries = Object.entries(invDraftMap);
+    if (!entries.length) { toast("DIGITE A CONTAGEM DE PELO MENOS 1 INSUMO", true); return; }
+    const btn = document.getElementById("btn-apply-inv"); if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO..."; }
+    const items = entries.map(([row, estAtual]) => ({ row: Number(row), estAtual: Number(estAtual) }));
+    const r = await apiPost({ action: "aplicarInventario", items });
+    if (r?.ok) {
+      if (btn) { btn.disabled = false; btn.textContent = "✅ SALVAR INVENTÁRIO"; }
+      toggleInventarioPanel(); toast(`INVENTÁRIO SALVO (${items.length} ITENS)!`);
+      broadcastEcossistema(); await recarregarTudo(false); return;
+    }
+    // Fallback automático caso o Apps Script ainda não tenha aplicarInventario
+    let okCount = 0;
+    for (const it of items) {
+      const ins = (TELE_DATA.insumos || []).find(x => Number(x.row) === it.row); if (!ins) continue;
+      const res = await apiPost({ action: "updateInsumo", row: ins.row, nome: ins.nome, cat: ins.cat, unid: ins.unid, qtdEmb: ins.qtdEmb, precoPago: ins.precoPago, estAtual: it.estAtual, estIdeal: ins.estIdeal });
+      if (res?.ok) okCount++;
+    }
+    if (btn) { btn.disabled = false; btn.textContent = "✅ SALVAR INVENTÁRIO"; }
+    toggleInventarioPanel(); toast(`INVENTÁRIO SALVO (${okCount} ITENS)!`);
+    broadcastEcossistema(); await recarregarTudo(false);
+  }
+
+  /* LISTA DE COMPRAS AUTOMÁTICA */
+  function abrirListaCompras() {
+    const allIns = TELE_DATA.insumos || [];
+    const faltaList = allIns.filter(i => Number(i.estIdeal || 0) > Number(i.estAtual || 0)).map(i => {
+      const falta = Number((Number(i.estIdeal) - Number(i.estAtual)).toFixed(2));
+      const custoUn = Number(i.qtdEmb || 0) > 0 ? Number(i.precoPago || 0) / Number(i.qtdEmb) : 0;
+      return { nome: i.nome, unid: i.unid, falta, estCusto: falta * custoUn };
+    });
+    const totalEst = faltaList.reduce((a, x) => a + x.estCusto, 0);
+    document.getElementById("comp-est-total").textContent = fmt(totalEst);
+    if (!faltaList.length) {
+      lastComprasText = "GARDO BURGER — ESTOQUE 100% EM DIA! Nenhum insumo abaixo do ideal.";
+    } else {
+      const lines = ["==============================", "🛒 LISTA DE COMPRAS — GARDO BURGER", `Data: ${new Date().toLocaleDateString("pt-BR")}`, "=============================="];
+      faltaList.forEach(x => lines.push(`• ${x.nome}: +${x.falta} ${x.unid} (~${fmt(x.estCusto)})`));
+      lines.push("------------------------------", `TOTAL ESTIMADO: ${fmt(totalEst)}`);
+      lastComprasText = lines.join("\n");
+    }
+    document.getElementById("comp-preview").textContent = lastComprasText;
+    document.getElementById("compras-modal").classList.add("open");
+  }
+  function fecharListaCompras() { document.getElementById("compras-modal").classList.remove("open"); }
+  function copiarListaCompras() { if (lastComprasText) navigator.clipboard.writeText(lastComprasText).then(() => toast("LISTA COPIADA!")); }
+  function enviarListaComprasWhats() { window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(lastComprasText)}`, "_blank", "noopener"); }
+
+  /* BAIXA RÁPIDA DE PERDA / QUEBRA */
+  async function baixaRapidaInsumo(row, nome, unid) {
+    const ins = (TELE_DATA.insumos || []).find(i => Number(i.row) === Number(row)); if (!ins) return;
+    const qtd = parseDec(prompt(`📉 Baixa / Perda de ${nome} (${unid})\nSaldo atual: ${ins.estAtual} ${unid}\nQuanto deseja dar baixa?`, "100"));
+    if (qtd <= 0) return;
+    const novoSaldo = Math.max(0, Number((Number(ins.estAtual || 0) - qtd).toFixed(2)));
+    const r = await apiPost({ action: "updateInsumo", row: ins.row, nome: ins.nome, cat: ins.cat, unid: ins.unid, qtdEmb: ins.qtdEmb, precoPago: ins.precoPago, estAtual: novoSaldo, estIdeal: ins.estIdeal });
+    if (!r?.ok) { toast("ERRO AO DAR BAIXA", true); return; }
+    toast(`BAIXA APLICADA! NOVO SALDO: ${novoSaldo} ${unid}`);
+    broadcastEcossistema(); await recarregarTudo(false);
+  }
+
+  /* ZERAR SALDOS / APAGAR TODOS OS INSUMOS */
+  async function zerarSaldosEstoque() {
+    const conf = prompt("⚠️ Isso definirá o SALDO ATUAL de TODOS os insumos para 0 (mantendo os cadastros).\nDigite ZERAR para confirmar:");
+    if (String(conf || "").trim().toUpperCase() !== "ZERAR") return;
+    const btn = document.getElementById("btn-zero-saldos"); if (btn) { btn.disabled = true; btn.textContent = "⏳ ZERANDO..."; }
+    const r = await apiPost({ action: "zeroAllEstoqueSaldos" });
+    if (r?.ok) {
+      if (btn) { btn.disabled = false; btn.textContent = "🧹 ZERAR SALDOS"; }
+      toast("TODOS OS SALDOS FORAM ZERADOS!"); broadcastEcossistema(); await recarregarTudo(false); return;
+    }
+    // Fallback em lote
+    for (const ins of (TELE_DATA.insumos || [])) {
+      await apiPost({ action: "updateInsumo", row: ins.row, nome: ins.nome, cat: ins.cat, unid: ins.unid, qtdEmb: ins.qtdEmb, precoPago: ins.precoPago, estAtual: 0, estIdeal: ins.estIdeal });
+    }
+    if (btn) { btn.disabled = false; btn.textContent = "🧹 ZERAR SALDOS"; }
+    toast("SALDOS ZERADOS!"); broadcastEcossistema(); await recarregarTudo(false);
+  }
+  async function apagarTodosInsumos() {
+    const conf = prompt("⚠️ ATENÇÃO: Isso apagará TODOS os insumos da aba BD_INSUMOS.\nDigite ZERAR para confirmar:");
+    if (String(conf || "").trim().toUpperCase() !== "ZERAR") return;
+    const btn = document.getElementById("btn-clear-insumos"); if (btn) btn.disabled = true;
+    const r = await apiPost({ action: "clearAllInsumos" });
+    if (btn) btn.disabled = false;
+    if (!r?.ok) { toast(r?.error || "ATUALIZE O APPS SCRIPT PARA APAGAR INSUMOS", true); return; }
+    TELE_DATA.insumos = []; LAST_SNAP_ESTOQUE = ""; renderEstoquePrecif(); broadcastEcossistema(); toast("TODOS OS INSUMOS FORAM APAGADOS!");
   }
 
   async function criarNovoInsumo() {
