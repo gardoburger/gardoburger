@@ -58,7 +58,7 @@
     #app-empresa, #app-privacy, #app-adm { display: none; position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%; flex-direction: column; overflow: hidden; background: #000; z-index: 100; }
     #app-empresa.active-view, #app-privacy.active-view, #app-adm.active-view { display: flex; }
 
-    /* RODAPÉ FIXO 6 ABAS — MILIMÉTRICO SEM QUEBRA DE LINHA */
+    /* RODAPÉ FIXO 6 ABAS */
     .app-bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 85; background: rgba(10,10,12,0.98); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1.5px solid var(--border); padding: 4px 3px calc(5px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; }
     .bnav-btn { position: relative; background: transparent; border: none; color: #9ca3af; flex-direction: column; gap: 2px; min-height: 44px; padding: 3px 1px; border-radius: 9px; font-size: 8.2px; text-transform: uppercase; letter-spacing: 0; white-space: nowrap; overflow: hidden; }
     .bnav-btn span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -75,13 +75,13 @@
     .btn-tile .t-ico { font-size: 16px; line-height: 1; display: block; }
     .btn-tile .t-lbl { display: block; }
 
-    .frozen-header { flex-shrink: 0; width: 100%; background: #000; border-bottom: 2px solid var(--orange); padding: 7px 10px; z-index: 50; }
+    .frozen-header { flex-shrink: 0; width: 100%; background: #000; border-bottom: 2px solid var(--orange); padding: 6px 10px; z-index: 50; }
     .frozen-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .adm-top-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
     .emp-cmd-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; text-align: left; }
-    .emp-cmd-tag { font-size: 9.5px; color: var(--orange); letter-spacing: 1px; text-transform: uppercase; font-weight: 900; }
-    .emp-cmd-title { font-size: clamp(12px, 2vw, 17px); color: #fff; text-transform: uppercase; font-weight: 900; }
-    .emp-cmd-btn, .btn-back-priv { background: var(--orange); color: #fff; border: 1.5px solid #ff8c52; padding: 7px 11px; border-radius: 10px; font-size: 11.5px; text-transform: uppercase; gap: 5px; flex-shrink: 0; min-height: 36px; }
+    .emp-cmd-tag { font-size: 9px; color: var(--orange); letter-spacing: 0.8px; text-transform: uppercase; font-weight: 900; }
+    .emp-cmd-title { font-size: 13px; color: #fff; text-transform: uppercase; font-weight: 900; }
+    .emp-cmd-btn, .btn-back-priv { background: var(--orange); color: #fff; border: 1.5px solid #ff8c52; padding: 0 11px; border-radius: 9px; font-size: 11px; text-transform: uppercase; gap: 5px; flex-shrink: 0; min-height: 34px; height: 34px; }
     .scroll-body { flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 12px 96px; background: #000; }
     .scroll-inner { max-width: 1180px; margin: 0 auto; width: 100%; }
 
@@ -174,7 +174,6 @@
     .cart-block-action { background: transparent; border: none; color: var(--orange); font-size: 11.5px; min-height: 28px; padding: 0 4px; text-transform: uppercase; }
     .pickup-store-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #09090c; border: 1px solid #262630; border-left: 4px solid var(--orange); border-radius: 11px; padding: 11px; }
     .pickup-badge-free { background: rgba(34,197,94,0.16); border: 1px solid var(--green); color: #4ade80; font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
-
     .freight-auto-card { background: #09090c; border: 1.5px solid var(--orange); border-radius: 11px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .freight-auto-card.free { border-color: var(--green); background: #07190e; }
     .freight-auto-left { display: flex; flex-direction: column; gap: 2px; text-align: left; }
@@ -280,6 +279,134 @@
     .cmd-grid-3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     @media (max-width: 720px) { .cmd-grid-3 { grid-template-columns: 1fr; } }
     .cmd-module-btn { background: var(--surface); border: 1.5px solid var(--border); border-top: 4px solid var(--orange); border-radius: 13px; padding: 14px; text-align: center; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+
+    /* =========================================================================
+       PÁGINA INSTITUCIONAL GARDO & POLÍTICA DE PRIVACIDADE (NO HEAD — BLINDADO)
+       ========================================================================= */
+    .emp-wrap { max-width: 1040px; margin: 0 auto; padding: 10px 4px 36px; }
+    .emp-hero-title { font-family: var(--font-title); font-size: clamp(22px, 5vw, 36px); letter-spacing: 2px; text-transform: uppercase; line-height: 1.08; text-align: center; color: #fff; }
+    .emp-hero-title span { color: var(--orange); }
+    .emp-sec-outer { font-family: var(--font-title); font-size: clamp(12.5px, 2.5vw, 17px); letter-spacing: 1px; text-transform: uppercase; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 10px; margin: 20px 0 10px; text-align: center; }
+    .emp-sec-outer::before, .emp-sec-outer::after { content: ""; flex: 1; max-width: 36px; height: 2px; background: var(--orange); border-radius: 2px; }
+    .emp-top-hero { padding: 6px 0 4px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .emp-status-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid rgba(255,79,0,0.65); color: #f4f4f5; padding: 4px 11px; border-radius: 999px; font-size: 9.5px; letter-spacing: 0.7px; text-transform: uppercase; font-weight: 900; }
+    .emp-dot { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: var(--orange); animation: empPulseDot 1.2s infinite; }
+    @keyframes empPulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
+    .emp-slogan { font-size: 12.5px; color: var(--muted); font-weight: 500; max-width: 620px; line-height: 1.38; }
+
+    .emp-soc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    @media (max-width: 640px) { .emp-soc-grid { grid-template-columns: 1fr; gap: 7px; } }
+    .emp-insta-wrap { position: relative; border-radius: 13px; padding: 2px; overflow: hidden; display: block; box-shadow: 0 0 16px rgba(255, 79, 0, 0.25); width: 100%; }
+    .emp-insta-wrap::before { content: ""; position: absolute; top: -150%; left: -150%; width: 400%; height: 400%; background: conic-gradient(from 0deg, transparent 0deg 260deg, #FF4F00 295deg, #ffffff 335deg, #FF4F00 355deg, transparent 360deg); animation: empBoltSpin 2.6s linear infinite; z-index: 0; }
+    @keyframes empBoltSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .emp-insta-inner { position: relative; z-index: 1; background: var(--surface); border-radius: 11px; padding: 9px 11px; display: flex; align-items: center; gap: 10px; color: #ffffff; height: 100%; width: 100%; text-align: left; }
+    .emp-insta-inner .emp-soc-ico { background: var(--orange); border-color: var(--orange); animation: empIconFloat 2.4s ease-in-out infinite; }
+    .emp-soc-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; display: flex; align-items: center; justify-content: flex-start; gap: 10px; color: #ffffff; position: relative; width: 100%; text-align: left; min-height: 52px; }
+    .emp-soc-btn.hi { border-color: rgba(255,79,0,0.72); background: #140d0a; }
+    .emp-soc-btn.hi .emp-soc-ico { border-color: var(--orange); }
+    .emp-soc-ico { width: 34px; height: 34px; min-width: 34px; border-radius: 9px; background: #08080a; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.22s ease; }
+    .emp-soc-btn:hover .emp-soc-ico, .emp-insta-wrap:hover .emp-soc-ico { transform: scale(1.08) rotate(-4deg); border-color: var(--orange); }
+    @keyframes empIconFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+    .emp-soc-txt { min-width: 0; flex: 1; }
+    .emp-soc-t { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.3px; color: #fff; font-weight: 900; line-height: 1.15; }
+    .emp-soc-s { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; line-height: 1.25; }
+    .emp-soc-arr { margin-left: auto; font-size: 15px; color: var(--orange); flex-shrink: 0; }
+
+    .emp-g-bar { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 9px; }
+    .emp-g-left { display: flex; align-items: center; gap: 10px; }
+    .emp-score-badge { background: #08080a; border: 1.5px solid var(--gold); border-radius: 9px; padding: 5px 10px; text-align: center; animation: empScorePulse 2.2s ease-in-out infinite; flex-shrink: 0; }
+    @keyframes empScorePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); transform: scale(1); } 50% { box-shadow: 0 0 16px 2px rgba(245, 158, 11, 0.32); transform: scale(1.03); } }
+    .emp-score { font-family: var(--font-f1); font-size: 24px; color: #ffffff; line-height: 1; }
+    .emp-stars { color: var(--gold); font-size: 15px; letter-spacing: 1.5px; display: inline-flex; gap: 1px; }
+    .emp-stars span { display: inline-block; animation: empStarPop 2.4s ease-in-out infinite; }
+    .emp-stars span:nth-child(2) { animation-delay: 0.15s; } .emp-stars span:nth-child(3) { animation-delay: 0.3s; } .emp-stars span:nth-child(4) { animation-delay: 0.45s; } .emp-stars span:nth-child(5) { animation-delay: 0.6s; }
+    @keyframes empStarPop { 0%, 100% { transform: scale(1); filter: brightness(1); } 20% { transform: scale(1.18); filter: brightness(1.3); } 40% { transform: scale(1); filter: brightness(1); } }
+    .emp-g-meta { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; line-height: 1.25; }
+    .emp-g-cta { background: var(--orange); color: #ffffff; border: none; padding: 0 12px; height: 34px; min-height: 34px; border-radius: 8px; font-size: 10.5px; text-transform: uppercase; }
+    @media (max-width: 560px) { .emp-g-cta { width: 100%; } }
+
+    .emp-rev-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 720px) {
+      .emp-rev-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 9px; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .emp-rev-track::-webkit-scrollbar { display: none; }
+      .emp-rev-track .emp-rev-card { flex: 0 0 84%; scroll-snap-align: start; }
+    }
+    .emp-rev-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; text-align: left; }
+    .emp-rev-card.selected { border-color: var(--orange); box-shadow: 0 0 0 1.5px var(--orange-ring); }
+    .emp-rev-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .emp-rev-name { font-size: 12px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
+    .emp-rev-stars { color: var(--gold); font-size: 11.5px; }
+    .emp-rev-txt { font-size: 12px; color: var(--muted); font-weight: 400; font-style: italic; line-height: 1.4; }
+    .emp-rev-foot { font-size: 9.5px; color: #4ade80; text-transform: uppercase; font-weight: 900; margin-top: auto; }
+
+    .emp-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 720px) { .emp-grid-3 { grid-template-columns: 1fr; } }
+
+    .emp-geo-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 10px; }
+    @media (max-width: 740px) { .emp-geo-grid { grid-template-columns: 1fr; } }
+    .emp-map-wrap { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; }
+    .emp-map-stage { position: relative; flex: 1; min-height: 215px; }
+    .emp-map-stage iframe { width: 100%; height: 100%; min-height: 215px; border: 0; display: block; filter: invert(92%) hue-rotate(180deg) contrast(95%); }
+    .emp-radar-hud { position: absolute; inset: 0; pointer-events: none; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .emp-radar-ring { position: absolute; width: 110px; height: 110px; border-radius: 50%; border: 2px solid rgba(255, 79, 0, 0.72); animation: empRadarExpand 2.8s ease-out infinite; }
+    .emp-radar-ring.r2 { animation-delay: 1.4s; }
+    @keyframes empRadarExpand { 0% { transform: scale(0.3); opacity: 0.95; } 100% { transform: scale(2.2); opacity: 0; } }
+    .emp-radar-pin { width: 13px; height: 13px; border-radius: 50%; background: var(--orange); border: 2.5px solid #ffffff; box-shadow: 0 0 14px var(--orange); z-index: 2; }
+    .emp-map-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 7px 10px; background: #09090c; border-top: 1px solid var(--border); font-size: 9px; font-weight: 900; color: var(--orange); text-transform: uppercase; }
+    .emp-radar-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 12px; display: flex; flex-direction: column; gap: 8px; justify-content: space-between; text-align: left; }
+    .emp-radar-panel h3 { font-size: 13px; text-transform: uppercase; color: #ffffff; }
+    .emp-radar-res { background: #08080a; border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px; font-size: 11.5px; color: var(--muted); min-height: 50px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+    .emp-radar-res.ok { border-color: var(--green); color: #4ade80; background: #081c10; }
+    .emp-radar-res.warn { border-color: var(--gold); color: #fbbf24; background: #1f1707; }
+
+    .emp-eng-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; text-align: left; }
+    .emp-eng-card.selected { border-color: var(--orange); box-shadow: 0 0 0 1.5px var(--orange-ring); }
+    .emp-eng-img { width: 100%; height: 135px; background: #08080a; overflow: hidden; display: none; border-bottom: 1px solid var(--border); }
+    .emp-eng-img.show { display: block; }
+    .emp-eng-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .emp-eng-body { padding: 11px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .emp-eng-num { font-family: var(--font-f1); font-size: 10px; color: var(--orange); letter-spacing: 0.9px; }
+    .emp-eng-body h3 { font-size: 13px; text-transform: uppercase; color: #ffffff; }
+    .emp-eng-body p { font-size: 12px; color: var(--muted); font-weight: 400; line-height: 1.38; }
+    .emp-eng-extra { display: none; padding-top: 7px; margin-top: 2px; border-top: 1px solid var(--border); font-size: 11.5px; color: #f4f4f5; font-weight: 500; line-height: 1.4; }
+    .emp-eng-card.selected .emp-eng-extra { display: block; }
+    .emp-eng-hint { font-size: 9.5px; color: var(--orange); text-transform: uppercase; font-weight: 900; margin-top: auto; padding-top: 3px; }
+
+    .emp-chef-card { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 13px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 13px; align-items: center; text-align: left; }
+    @media (max-width: 740px) { .emp-chef-card { grid-template-columns: 1fr; } }
+    .emp-chef-info { display: flex; flex-direction: column; gap: 7px; }
+    .emp-chef-info h3 { font-size: 14px; text-transform: uppercase; color: #ffffff; line-height: 1.25; }
+    .emp-chef-info p { font-size: 12px; color: var(--muted); font-weight: 400; line-height: 1.48; }
+    .emp-chef-photo { width: 100%; height: 180px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #08080a; display: none; margin-bottom: 8px; }
+    .emp-chef-photo.show { display: block; }
+    .emp-chef-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .emp-chef-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .emp-chef-kpi { background: #08080a; border: 1px solid var(--border); border-radius: 9px; padding: 9px 6px; text-align: center; }
+    .emp-chef-kpi-val { font-family: var(--font-f1); font-size: 15.5px; color: var(--orange); }
+    .emp-chef-kpi-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; margin-top: 2px; font-weight: 800; }
+
+    .emp-priv-card { width: 100%; text-align: left; margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 12px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; color: #ffffff; }
+    .emp-priv-left { display: flex; align-items: center; gap: 10px; flex: 1 1 240px; }
+    .emp-priv-ico { width: 34px; height: 34px; min-width: 34px; border-radius: 9px; background: #08080a; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .emp-priv-t { font-size: 12px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
+    .emp-priv-s { font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 2px; line-height: 1.3; }
+    .emp-priv-btn { background: var(--surface-2); color: #ffffff; border: 1px solid var(--orange); padding: 0 12px; height: 32px; min-height: 32px; border-radius: 8px; font-size: 10px; text-transform: uppercase; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
+    @media (max-width: 560px) { .emp-priv-btn { width: 100%; } }
+    .emp-footer-bar { margin-top: 16px; padding-top: 11px; border-top: 1px solid var(--border); text-align: center; font-size: 10.5px; color: var(--muted); }
+
+    .priv-hero-doc { text-align: center; margin: 10px 0 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .priv-hero-doc h1 { font-family: var(--font-title); font-size: clamp(19px, 4.5vw, 30px); letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.15; }
+    .priv-hero-doc h1 span { color: var(--orange); }
+    .priv-hero-doc p { color: var(--muted); max-width: 640px; font-size: 12.5px; font-weight: 400; }
+    .priv-list { display: flex; flex-direction: column; gap: 10px; max-width: 860px; margin: 0 auto; }
+    .priv-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 13px; padding: 14px 15px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+    .priv-num { font-family: var(--font-f1); font-size: 10.5px; color: var(--orange); letter-spacing: 1px; }
+    .priv-card h2 { font-size: 14.5px; text-transform: uppercase; color: #ffffff; }
+    .priv-card p, .priv-card li { font-size: 12.5px; color: var(--muted); font-weight: 400; line-height: 1.45; }
+    .priv-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
+    .priv-card strong { color: #ffffff; font-weight: 700; }
+    .priv-bottom-cta { max-width: 860px; margin: 16px auto 0; background: var(--surface); border: 1.5px solid var(--border); border-top: 3px solid var(--orange); border-radius: 13px; padding: 15px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .priv-bottom-cta p { font-size: 12px; color: var(--muted); }
   </style>
 </head>
 
@@ -339,7 +466,7 @@
     </div>
   </div>
 
-  <!-- POP-UP PEDIDO RECEBIDO + BOTÃO CONHEÇA A GARDO -->
+  <!-- POP-UP PEDIDO RECEBIDO -->
   <div class="dyn-popup-bg" id="order-done-popup-bg" onclick="if(event.target===this) closeOrderDonePopup()">
     <div class="dyn-popup-card" style="border-color:var(--gold);">
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeOrderDonePopup()">✕</button>
@@ -423,7 +550,7 @@
       </div>
     </div>
 
-    <!-- ABA 3: SACOLA PREMIUM -->
+    <!-- ABA 3: SACOLA -->
     <div class="checkout-view" id="checkout-view">
       <div class="sacola-sticky-head">
         <div class="sacola-topbar">
@@ -546,7 +673,7 @@
       </div>
     </div>
 
-    <!-- ABA 4: PADDOCK & MINHA CONTA (COMPACTO) -->
+    <!-- ABA 4: PADDOCK -->
     <div class="app-tab-view" id="paddock-view">
       <div class="section-title">🏆 PADDOCK & MINHA CONTA</div>
       <div id="paddock-auth-wrap">
@@ -624,7 +751,7 @@
       <div id="my-orders-list" style="display:flex; flex-direction:column; gap:9px;"></div>
     </div>
 
-    <!-- BOTTOM BAR FIXA (6 ABAS: PADDOCK MANTIDO + PERFIL PARA PÁGINA GARDO) -->
+    <!-- BOTTOM BAR FIXA (6 ABAS) -->
     <nav class="app-bottom-nav" id="app-bottom-nav" aria-label="Menu do App GARDO">
       <button type="button" class="bnav-btn active" id="bnav-inicio" onclick="openBottomTab('inicio')"><span class="bnav-ico">🍔</span><span>Início</span></button>
       <button type="button" class="bnav-btn" id="bnav-cupons" onclick="openBottomTab('cupons')"><span class="bnav-ico">🎟️</span><span>Cupons</span></button>
@@ -635,776 +762,112 @@
     </nav>
   </div>
 
-||          <a class="emp-act-card" href="https://www.instagram.com/gardoburger/" target="_blank" rel="noopener">
-            <div class="emp-act-left"><span class="emp-act-ico">📸</span><div><span class="emp-act-t">SIGA @GARDOBURGER</span><span class="emp-act-s">Bastidores da chapa, ofertas e novidades</span></div></div>
-            <span style="color:var(--orange);">⚡</span>
-          </a>
-          <button type="button" class="emp-act-card hi" onclick="openAppView('cardapio')">
-            <div class="emp-act-left"><span class="emp-act-ico">⭐</span><div><span class="emp-act-t">FAZER PEDIDO</span><span class="emp-act-s">Monte seu burger direto no GRID</span></div></div>
-            <span style="color:var(--orange);">→</span>
-          </button>
-          <a class="emp-act-card" href="https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!" target="_blank" rel="noopener">
-            <div class="emp-act-left"><span class="emp-act-ico">💬</span><div><span class="emp-act-t">WHATSAPP DIRETO</span><span class="emp-act-s">(62) 98285-1065 • Atendimento</span></div></div>
-            <span style="color:var(--orange);">→</span>
-          </a>
-          <button type="button" class="emp-act-card hi" onclick="document.getElementById('emp-radar-sec')?.scrollIntoView({behavior:'smooth'})">
-            <div class="emp-act-left"><span class="emp-act-ico">📍</span><div><span class="emp-act-t">RADAR DE ENTREGA</span><span class="emp-act-s">Verifique se seu setor está no raio de 7 km</span></div></div>
-            <span style="color:var(--orange);">↓</span>
-          </button>
-        </div>
-
-        <div class="emp-sec-head">PROVA SOCIAL • AVALIAÇÕES NO GOOGLE</div>
-        <div class="emp-google-bar">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span class="emp-score-badge">5.0</span>
-            <div style="text-align:left;">
-              <div style="color:var(--gold); font-size:13px; letter-spacing:1px;">★★★★★</div>
-              <div style="font-size:11.5px; color:var(--muted);">Nota máxima no Google • Clientes reais em Goiânia</div>
-            </div>
-          </div>
-          <a class="btn-orange" style="width:auto; padding:0 14px;" href="https://www.google.com/search?q=GARDO+BURGER+Goiania" target="_blank" rel="noopener">VER AVALIAÇÕES NO GOOGLE</a>
-        </div>
-        <div class="emp-grid-3">
-          <div class="emp-rev-card">
-            <div style="color:var(--gold); font-size:12px; text-align:right;">★★★★★</div>
-            <p style="font-size:12.5px; color:#e4e4ec; line-height:1.4;">"Hambúrguer surreal de bom! Carne suculenta, pão brioche macio e o molho supremo é diferenciado. Chegou quentinho e rápido."</p>
-            <span style="font-size:10px; font-weight:900; color:#4ade80;">✓ AVALIAÇÃO GOOGLE VERIFICADA</span>
-          </div>
-          <div class="emp-rev-card">
-            <div style="color:var(--gold); font-size:12px; text-align:right;">★★★★★</div>
-            <p style="font-size:12.5px; color:#e4e4ec; line-height:1.4;">"Melhor burger artesanal da região norte de Goiânia. Geleia de bacon perfeita e atendimento nota 10."</p>
-            <span style="font-size:10px; font-weight:900; color:#4ade80;">✓ AVALIAÇÃO GOOGLE VERIFICADA</span>
-          </div>
-          <div class="emp-rev-card">
-            <div style="color:var(--gold); font-size:12px; text-align:right;">★★★★★</div>
-            <p style="font-size:12.5px; color:#e4e4ec; line-height:1.4;">"Padrão altíssimo em cada detalhe, desde a embalagem até o ponto da carne. Virei cliente fixo da Gardo!"</p>
-            <span style="font-size:10px; font-weight:900; color:#4ade80;">✓ AVALIAÇÃO GOOGLE VERIFICADA</span>
-          </div>
-        </div>
-
-        <div class="emp-sec-head" id="emp-radar-sec">RADAR DE ENTREGA & GEOLOCALIZAÇÃO</div>
-        <div class="emp-radar-grid">
-          <div class="emp-map-box">
-            <iframe title="Mapa GARDO BURGER" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-16.6432,-49.2869&z=15&output=embed"></iframe>
-            <div class="emp-map-foot"><span>📡 RADAR F1 • RAIO EXPRESSO 7 KM</span><span>BASE: SETOR URIAS MAGALHÃES</span></div>
-          </div>
-          <div class="app-card" style="margin-bottom:0; justify-content:space-between;">
-            <div style="text-align:center;">
-              <strong style="font-size:13px; color:#fff; text-transform:uppercase;">📍 VERIFIQUE SEU SETOR</strong>
-              <p style="font-size:11.5px; color:var(--muted); margin-top:3px;">Digite o nome do seu bairro em Goiânia para consultar cobertura da entrega expressa:</p>
-            </div>
-            <div class="field">
-              <input type="text" id="emp-radar-inp" class="input upper-input" placeholder="EX: GOIÂNIA 2, BALNEÁRIO, FINSOCIAL..." oninput="consultarRadarSetor()">
-            </div>
-            <div id="emp-radar-res" style="font-size:11.5px; color:var(--muted); text-align:center; line-height:1.35;">
-              Base Operacional: Rua Tupi, Setor Urias Magalhães (CEP 74565-650)<br><strong style="color:var(--gold);">Digite seu setor acima para ativar o radar.</strong>
-            </div>
-            <button type="button" class="btn-orange" onclick="openAppView('cardapio')">⭐ FAZER PEDIDO NO CARDÁPIO</button>
-            <a class="btn-sec" href="https://www.google.com/maps/dir/?api=1&destination=-16.6432,-49.2869" target="_blank" rel="noopener">🧭 TRAÇAR ROTA (RETIRADA NA LOJA)</a>
-          </div>
-        </div>
-
-        <div class="emp-sec-head">ENGENHARIA GARDO BURGER</div>
-        <div class="emp-grid-3">
-          <div class="emp-eng-card" onclick="this.classList.toggle('open-det')">
-            <span class="emp-eng-num">01</span>
-            <strong style="font-size:13px; color:#fff;">BLEND BOVINO ARTESANAL</strong>
-            <span style="font-size:10.5px; color:var(--orange); font-weight:900;">• TOQUE PARA DETALHES</span>
-            <div class="emp-eng-det">Cortes bovinos selecionados moídos diariamente, selados em alta temperatura para máxima suculência e crosta perfeita.</div>
-          </div>
-          <div class="emp-eng-card" onclick="this.classList.toggle('open-det')">
-            <span class="emp-eng-num">02</span>
-            <strong style="font-size:13px; color:#fff;">MOLHO SUPREMO ZERO CONSERVANTES</strong>
-            <span style="font-size:10.5px; color:var(--orange); font-weight:900;">• TOQUE PARA DETALHES</span>
-            <div class="emp-eng-det">Receita autoral produzida em pequenos lotes na nossa cozinha, sem aditivos químicos ou conservantes industriais.</div>
-          </div>
-          <div class="emp-eng-card" onclick="this.classList.toggle('open-det')">
-            <span class="emp-eng-num">03</span>
-            <strong style="font-size:13px; color:#fff;">OPERAÇÃO CRONOMETRADA</strong>
-            <span style="font-size:10.5px; color:var(--orange); font-weight:900;">• TOQUE PARA DETALHES</span>
-            <div class="emp-eng-det">Fluxo de chapa inspirado no automobilismo: montagem precisa, embalagem térmica e despacho ágil para chegar quente.</div>
-          </div>
-        </div>
-
-        <div class="emp-sec-head">O CHEF & A CURADORIA</div>
-        <div class="emp-grid-2" style="align-items:center;">
-          <div class="app-card" style="margin-bottom:0; text-align:left;">
-            <strong style="font-size:13.5px; color:var(--gold); text-transform:uppercase;">ALAN LIZARDO • FUNDADOR</strong>
-            <p style="font-size:12.5px; color:var(--muted); line-height:1.5;">A GARDO BURGER nasceu em Goiânia unindo a alta gastronomia artesanal com a precisão do automobilismo. Cada burger sai da chapa sem atalhos, com insumos selecionados e foco total na experiência de entrega.</p>
-          </div>
-          <div class="emp-stats-grid">
-            <div class="emp-stat-box"><span class="emp-stat-val">100%</span><span class="emp-stat-lbl">BLEND ARTESANAL</span></div>
-            <div class="emp-stat-box"><span class="emp-stat-val">0%</span><span class="emp-stat-lbl">CONSERVANTES</span></div>
-            <div class="emp-stat-box"><span class="emp-stat-val">7 KM</span><span class="emp-stat-lbl">ENTREGA EXPRESSA</span></div>
-            <div class="emp-stat-box"><span class="emp-stat-val">18H30</span><span class="emp-stat-lbl">QUA A DOMINGO</span></div>
-          </div>
-        </div>
-
-        <div class="emp-lgpd-banner">
-          <div style="text-align:left;">
-            <strong style="font-size:12.5px; color:#fff; text-transform:uppercase;">🛡️ SEGURANÇA & POLÍTICA DE PRIVACIDADE (LGPD)</strong>
-            <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Transparência total sobre como protegemos seus dados nos pedidos e no Paddock Gardo.</div>
-          </div>
-          <button type="button" class="btn-sec" style="width:auto; padding:0 14px;" onclick="openAppView('privacy')">LER POLÍTICA DE PRIVACIDADE →</button>
-        </div>
-
-        <div class="emp-sec-head">CONECTE-SE & FAÇA SEU PEDIDO</div>
-        <div class="emp-grid-2">
-          <a class="emp-act-card" href="https://www.instagram.com/gardoburger/" target="_blank" rel="noopener">
-            <div class="emp-act-left"><span class="emp-act-ico">📸</span><div><span class="emp-act-t">SIGA @GARDOBURGER</span><span class="emp-act-s">Bastidores da chapa, ofertas e novidades</span></div></div>
-            <span style="color:var(--orange);">⚡</span>
-          </a>
-          <button type="button" class="emp-act-card hi" onclick="openAppView('cardapio')">
-            <div class="emp-act-left"><span class="emp-act-ico">⭐</span><div><span class="emp-act-t">FAZER PEDIDO</span><span class="emp-act-s">Monte seu burger direto no GRID</span></div></div>
-            <span style="color:var(--orange);">→</span>
-          </button>
-          <a class="emp-act-card" href="https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!" target="_blank" rel="noopener">
-            <div class="emp-act-left"><span class="emp-act-ico">💬</span><div><span class="emp-act-t">WHATSAPP DIRETO</span><span class="emp-act-s">(62) 98285-1065 • Atendimento</span></div></div>
-            <span style="color:var(--orange);">→</span>
-          </a>
-          <button type="button" class="emp-act-card hi" onclick="document.getElementById('emp-radar-sec')?.scrollIntoView({behavior:'smooth'})">
-            <div class="emp-act-left"><span class="emp-act-ico">📍</span><div><span class="emp-act-t">RADAR DE ENTREGA</span><span class="emp-act-s">Verifique se seu setor está no raio de 7 km</span></div></div>
-            <span style="color:var(--orange);">↑</span>
-          </button>
-        </div>
-
-        <div style="text-align:center; font-size:11px; color:var(--muted); padding-top:8px; border-top:1px solid var(--border);">
-          GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00
-        </div>
-      </div>
-    </div>
-  </div>
-    
-        #app-empresa .eng-img-wrap { width: 100%; height: 150px; background: #080808; overflow: hidden; display: none; border-bottom: 1px solid var(--border); }
-    #app-empresa .eng-img-wrap.show { display: block; }
-    #app-empresa .eng-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    #app-empresa .eng-body { padding: 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
-    #app-empresa .eng-num { font-family: var(--font-f1); font-size: 11px; color: var(--orange); letter-spacing: 1px; }
-    #app-empresa .eng-body h3 { font-size: 15px; text-transform: uppercase; color: #ffffff; }
-    #app-empresa .eng-body p { font-size: 13px; color: var(--muted); font-weight: 400; line-height: 1.4; }
-    #app-empresa .eng-extra { display: none; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12.5px; color: #ffffff; font-weight: 500; line-height: 1.4; }
-    #app-empresa .eng-card.selected .eng-extra { display: block; }
-    #app-empresa .eng-hint { font-size: 10.5px; color: var(--orange); text-transform: uppercase; font-weight: 900; margin-top: auto; padding-top: 4px; }
-
-    /* CHEF & CURADORIA */
-    #app-empresa .chef-card {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
-      padding: 16px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; align-items: center; text-align: left;
-    }
-    @media (max-width: 780px) { #app-empresa .chef-card { grid-template-columns: 1fr; } }
-    #app-empresa .chef-info { display: flex; flex-direction: column; gap: 9px; }
-    #app-empresa .chef-info h3 { font-size: 16px; text-transform: uppercase; color: #ffffff; }
-    #app-empresa .chef-info p { font-size: 13px; color: var(--muted); font-weight: 400; line-height: 1.5; }
-    #app-empresa .chef-photo-box {
-      width: 100%; height: 200px; border-radius: 12px; overflow: hidden;
-      border: 1.5px solid var(--border); background: #080808; display: none; margin-bottom: 10px;
-    }
-    #app-empresa .chef-photo-box.show { display: block; }
-    #app-empresa .chef-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    #app-empresa .chef-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    #app-empresa .chef-kpi { background: #080808; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 8px; text-align: center; }
-    #app-empresa .chef-kpi-val { font-family: var(--font-f1); font-size: 18px; color: var(--orange); }
-    #app-empresa .chef-kpi-lbl { font-size: 10.5px; color: var(--muted); text-transform: uppercase; margin-top: 2px; font-weight: 800; }
-
-    /* BANNER LGPD */
-    #app-empresa .privacy-card {
-      width: 100%; text-align: left; margin-top: 16px; background: var(--surface); border: 1.5px solid var(--border);
-      border-left: 5px solid var(--orange); border-radius: 14px; padding: 15px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; color: #ffffff;
-    }
-    #app-empresa .privacy-card:hover { border-color: var(--orange); transform: translateY(-2px); box-shadow: 0 0 0 2px var(--orange-ring); }
-    #app-empresa .privacy-left { display: flex; align-items: center; gap: 12px; flex: 1 1 260px; }
-    #app-empresa .privacy-icon {
-      width: 44px; height: 44px; min-width: 44px; border-radius: 11px; background: #080808;
-      border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    #app-empresa .privacy-title { font-size: 14px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
-    #app-empresa .privacy-sub { font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
-    #app-empresa .btn-privacy {
-      background: var(--surface-2); color: #ffffff; border: 1.5px solid var(--orange);
-      padding: 10px 14px; border-radius: 10px; font-size: 11.5px; text-transform: uppercase; white-space: nowrap;
-    }
-    #app-empresa .privacy-card:hover .btn-privacy { background: var(--orange); color: #ffffff; }
-    #app-empresa .emp-footer-bar {
-      margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border);
-      text-align: center; font-size: 11.5px; color: var(--muted);
-    }
-
-    /* POLÍTICA DE PRIVACIDADE OFICIAL (6 BLOCOS COMPACTOS) */
-    #app-privacy .hero-doc { text-align: center; margin: 10px 0 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    #app-privacy .hero-doc h1 { font-family: var(--font-title); font-size: clamp(20px, 4.5vw, 32px); letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.15; }
-    #app-privacy .hero-doc h1 span { color: var(--orange); }
-    #app-privacy .hero-doc p { color: var(--muted); max-width: 640px; font-size: 13px; font-weight: 400; }
-    #app-privacy .policy-list { display: flex; flex-direction: column; gap: 10px; max-width: 860px; margin: 0 auto; }
-    #app-privacy .policy-card {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: 13px;
-      padding: 15px 16px; display: flex; flex-direction: column; gap: 6px; text-align: left;
-    }
-    #app-privacy .policy-card:hover { border-color: rgba(255, 79, 0, 0.55); }
-    #app-privacy .policy-num { font-family: var(--font-f1); font-size: 11px; color: var(--orange); letter-spacing: 1px; }
-    #app-privacy .policy-card h2 { font-size: 15px; text-transform: uppercase; color: #ffffff; }
-    #app-privacy .policy-card p, #app-privacy .policy-card li { font-size: 13px; color: var(--muted); font-weight: 400; line-height: 1.45; }
-    #app-privacy .policy-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
-    #app-privacy .policy-card strong { color: #ffffff; font-weight: 700; }
-    #app-privacy .bottom-cta-priv {
-      max-width: 860px; margin: 18px auto 0; background: var(--surface); border: 1.5px solid var(--border);
-      border-top: 3px solid var(--orange); border-radius: 13px; padding: 16px;
-      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
-    #app-privacy .bottom-cta-priv p { font-size: 12.5px; color: var(--muted); }
-  </style>
-
+  <!-- PÁGINA INSTITUCIONAL GARDO (FIDEDIGNA AO VÍDEO + CLEAN + COMPACTA) -->
   <div id="app-empresa">
     <div class="frozen-header">
       <div class="frozen-inner">
         <div class="emp-cmd-left">
-          <span class="emp-cmd-tag">🏁 PIT STOP GARDO BURGER</span>
+          <span class="emp-cmd-tag">🏁 PIT STOP GARDO</span>
           <span class="emp-cmd-title">QUERO MONTAR MEU GRID</span>
         </div>
         <button type="button" class="emp-cmd-btn" onclick="openAppView('cardapio')">🍔 FAZER PEDIDO →</button>
       </div>
     </div>
-
     <div class="scroll-body" id="empresa-scroll">
       <div class="scroll-inner emp-wrap">
-        <header class="top-hero" id="emp-topo">
-          <span class="f1-status-pill"><span class="f1-dot"></span> COZINHA CRONOMETRADA • SETOR URIAS MAGALHÃES, GOIÂNIA</span>
-          <h1 class="hero-title">GARDO <span>BURGER</span></h1>
-          <p class="hero-slogan" id="v-slogan">Potência no Sabor • Velocidade no Delivery. Hambúrguer artesanal no pão brioche com Molho Supremo sem conservantes.</p>
+        <header class="emp-top-hero" id="emp-topo">
+          <span class="emp-status-pill"><span class="emp-dot"></span> COZINHA CRONOMETRADA • SETOR URIAS MAGALHÃES, GOIÂNIA</span>
+          <h1 class="emp-hero-title">GARDO <span>BURGER</span></h1>
+          <p class="emp-slogan" id="v-slogan">Potência no Sabor • Velocidade no Delivery. Hambúrguer artesanal no pão brioche com Molho Supremo sem conservantes.</p>
         </header>
 
         <section aria-label="Redes Sociais e Ações Rápidas" id="social-top-slot"></section>
 
-        <h2 class="sec-title-outer">PROVA SOCIAL • AVALIAÇÕES NO GOOGLE</h2>
-        <div class="google-banner">
-          <div class="g-left">
-            <div class="g-score-badge"><div class="g-score" id="v-g-nota">5.0</div></div>
+        <h2 class="emp-sec-outer">PROVA SOCIAL • AVALIAÇÕES NO GOOGLE</h2>
+        <div class="emp-g-bar">
+          <div class="emp-g-left">
+            <div class="emp-score-badge"><div class="emp-score" id="v-g-nota">5.0</div></div>
             <div>
-              <div class="g-stars" aria-label="5 estrelas"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-              <div class="g-meta" id="v-g-meta">Nota máxima no Google • Clientes reais em Goiânia</div>
+              <div class="emp-stars" aria-label="5 estrelas"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <div class="emp-g-meta" id="v-g-meta">Nota máxima no Google • Clientes reais em Goiânia</div>
             </div>
           </div>
-          <a class="btn-g-cta" id="v-g-url" href="https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews" target="_blank" rel="noopener">⭐ VER AVALIAÇÕES NO GOOGLE</a>
+          <a class="emp-g-cta" id="v-g-url" href="https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews" target="_blank" rel="noopener">⭐ VER AVALIAÇÕES NO GOOGLE</a>
         </div>
-        <div class="grid-3" id="v-reviews-grid"></div>
+        <div class="emp-rev-track" id="v-reviews-grid"></div>
 
-        <h2 class="sec-title-outer" id="radar-entrega">RADAR DE ENTREGA & GEOLOCALIZAÇÃO</h2>
-        <div class="geo-grid">
-          <div class="radar-map-wrap">
-            <iframe title="Mapa Base Operacional GARDO BURGER" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Tupi,+Setor+Urias+Magalhaes,+Goiania,+GO&output=embed"></iframe>
-            <div class="radar-hud-overlay">
-              <span class="radar-badge-top">📡 RADAR F1 • RAIO EXPRESSO 7 KM</span>
-              <div class="radar-ring"></div>
-              <div class="radar-ring r2"></div>
-              <div class="radar-pin"></div>
+        <h2 class="emp-sec-outer" id="radar-entrega">RADAR DE ENTREGA & GEOLOCALIZAÇÃO</h2>
+        <div class="emp-geo-grid">
+          <div class="emp-map-wrap">
+            <div class="emp-map-stage">
+              <iframe title="Mapa Base Operacional GARDO BURGER" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Tupi,+Setor+Urias+Magalhaes,+Goiania,+GO&output=embed"></iframe>
+              <div class="emp-radar-hud">
+                <div class="emp-radar-ring"></div>
+                <div class="emp-radar-ring r2"></div>
+                <div class="emp-radar-pin"></div>
+              </div>
             </div>
+            <div class="emp-map-foot"><span>📡 RADAR F1 • RAIO EXPRESSO 7 KM</span><span>BASE: SETOR URIAS MAGALHÃES</span></div>
           </div>
 
-          <div class="radar-panel">
+          <div class="emp-radar-panel">
             <div>
               <h3>🔍 VERIFIQUE SEU SETOR</h3>
-              <p style="font-size:12.5px; color:var(--muted); margin-top:3px;">Digite o nome do seu bairro em Goiânia para consultar cobertura da entrega expressa:</p>
+              <p style="font-size:11.5px; color:var(--muted); margin-top:2px;">Digite o nome do seu bairro em Goiânia para consultar cobertura da entrega expressa:</p>
             </div>
             <input type="text" id="radar-input" list="setores-gardo" class="input upper-input" placeholder="EX: GOIÂNIA 2, BALNEÁRIO, FINSOCIAL..." oninput="checkSetorRadar()">
             <datalist id="setores-gardo"></datalist>
-            <div class="radar-res" id="radar-res">
+            <div class="emp-radar-res" id="radar-res">
               <span>📍 Base Operacional: <strong>Rua Tupi, Setor Urias Magalhães</strong> (CEP 74565-650)</span>
-              <span style="font-size:12px;">Digite seu setor acima para ativar o radar.</span>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:7px;">
-              <button type="button" class="btn-orange" onclick="openAppView('cardapio')">🍔 FAZER PEDIDO NO CARDÁPIO</button>
-              <a class="btn-sec" href="https://www.google.com/maps/search/?api=1&query=Rua+Tupi,+Qd+27+-+Lt+23,+Setor+Urias+Magalhaes,+Goiania+-+GO" target="_blank" rel="noopener">📍 TRAÇAR ROTA (RETIRADA NA LOJA)</a>
-            </div>
-          </div>
-        </div>
-
-        <h2 class="sec-title-outer">ENGENHARIA GARDO BURGER</h2>
-        <div class="grid-3" id="v-eng-grid"></div>
-
-        <h2 class="sec-title-outer">O CHEF & A CURADORIA</h2>
-        <div class="chef-card">
-          <div class="chef-info">
-            <h3 id="v-chef-title">ALAN LIZARDO — MENTALIDADE DE PISTA NA COZINHA</h3>
-            <p id="v-chef-p1">Aos 39 anos, administrador de empresas, gestor em segurança pública e privada e pai de um casal de filhos, abriu mão da CLT inspirado por uma mulher extraordinária para buscar crescimento pessoal e profissional no empreendedorismo. Fundou a Gardo Burger ao lado de Geisanne Souza com o objetivo de ser a melhor hamburgueria delivery da região. Movido pelo automobilismo — que inspira os nomes das pistas nos hambúrgueres —, aplica na operação a mentalidade das corridas: padrão, disciplina e atenção rigorosa aos detalhes.</p>
-            <p id="v-chef-p2" style="display:none;"></p>
-          </div>
-          <div>
-            <div class="chef-photo-box" id="v-chef-photo-box"><img id="v-chef-img" src="" alt="Chef GARDO BURGER"></div>
-            <div class="chef-kpis">
-              <div class="chef-kpi"><div class="chef-kpi-val">100%</div><div class="chef-kpi-lbl">Blend Artesanal</div></div>
-              <div class="chef-kpi"><div class="chef-kpi-val">0%</div><div class="chef-kpi-lbl">Conservantes</div></div>
-              <div class="chef-kpi"><div class="chef-kpi-val">7 KM</div><div class="chef-kpi-lbl">Entrega Expressa</div></div>
-              <div class="chef-kpi"><div class="chef-kpi-val">18H30</div><div class="chef-kpi-lbl">Qua a Domingo</div></div>
-            </div>
-          </div>
-        </div>
-
-        <button type="button" class="privacy-card" onclick="openAppView('privacy')">
-          <div class="privacy-left">
-            <div class="privacy-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="#FF4F00"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
-            </div>
-            <div>
-              <div class="privacy-title">SEGURANÇA & POLÍTICA DE PRIVACIDADE (LGPD)</div>
-              <div class="privacy-sub">Transparência total sobre como protegemos seus dados nos pedidos e no Paddock Gardo.</div>
-            </div>
-          </div>
-          <span class="btn-privacy">🔒 LER POLÍTICA DE PRIVACIDADE →</span>
-        </button>
-
-        <footer class="emp-footer-bar">
-          GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00
-        </footer>
-      </div>
-    </div>
-  </div>
-
-  <!-- POLÍTICA DE PRIVACIDADE OFICIAL (6 BLOCOS COMPLETOS) -->
-  <div id="app-privacy">
-    <div class="frozen-header">
-      <div class="frozen-inner">
-        <button type="button" class="btn-back-priv" onclick="openAppView('empresa')">← VOLTAR AO INÍCIO</button>
-        <span style="font-size:10px; font-weight:900; color:var(--muted); text-transform:uppercase;">🔒 DOCUMENTO OFICIAL • LGPD (LEI Nº 13.709/2018)</span>
-      </div>
-    </div>
-    <div class="scroll-body">
-      <div class="scroll-inner emp-wrap">
-        <header class="hero-doc">
-          <h1>POLÍTICA DE <span>PRIVACIDADE</span></h1>
-          <p>Na <strong>GARDO BURGER</strong>, a disciplina e o respeito aos detalhes também valem para a segurança dos seus dados. Confira como coletamos, utilizamos e protegemos suas informações.</p>
-        </header>
-
-        <main class="policy-list">
-          <article class="policy-card">
-            <span class="policy-num">01 / COLETA DE DADOS</span>
-            <h2>QUAIS INFORMAÇÕES COLETAMOS</h2>
-            <p>Coletamos apenas os dados estritamente necessários para preparar, entregar e confirmar o seu pedido com agilidade:</p>
-            <ul>
-              <li><strong>Identificação e Contato:</strong> Nome, CPF (para conta Paddock) e número de telefone/WhatsApp.</li>
-              <li><strong>Dados de Entrega:</strong> CEP, rua, número, complemento, bairro e referências informadas por você.</li>
-              <li><strong>Histórico de Pedidos:</strong> Itens escolhidos, forma de pagamento e pontuação acumulada no programa de fidelidade <strong>Paddock Gardo</strong>.</li>
-            </ul>
-          </article>
-
-          <article class="policy-card">
-            <span class="policy-num">02 / FINALIDADE</span>
-            <h2>COMO UTILIZAMOS SEUS DADOS</h2>
-            <p>Seus dados são utilizados exclusivamente para:</p>
-            <ul>
-              <li>Processar, produzir e entregar seus pedidos no Setor Urias Magalhães e região de Goiânia;</li>
-              <li>Enviar confirmações de pedido, status de preparo e suporte via WhatsApp;</li>
-              <li>Gerenciar seus pontos e recompensas no programa <strong>Paddock Gardo</strong>;</li>
-              <li>Cumprir obrigações legais, fiscais e de segurança operacional.</li>
-            </ul>
-          </article>
-
-          <article class="policy-card">
-            <span class="policy-num">03 / PAGAMENTOS & SEGURANÇA</span>
-            <h2>PROTEÇÃO DE DADOS FINANCEIROS</h2>
-            <p>A <strong>GARDO BURGER não armazena dados de cartão de crédito ou débito</strong>. Pagamentos online são processados diretamente por instituições financeiras e plataformas seguras (como Pix e PagBank), sob os protocolos de criptografia desses provedores.</p>
-          </article>
-
-          <article class="policy-card">
-            <span class="policy-num">04 / COMPARTILHAMENTO</span>
-            <h2>SEUS DADOS NÃO SÃO VENDIDOS</h2>
-            <p>Nós <strong>nunca vendemos, alugamos ou comercializamos</strong> suas informações pessoais. O compartilhamento ocorre apenas quando estritamente necessário para a entrega do pedido (como entregadores parceiros ou plataformas de logística) ou por determinação legal.</p>
-          </article>
-
-          <article class="policy-card">
-            <span class="policy-num">05 / SEUS DIREITOS (LGPD)</span>
-            <h2>CONTROLE TOTAL SOBRE SUAS INFORMAÇÕES</h2>
-            <p>Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode solicitar a qualquer momento a confirmação, correção ou exclusão dos seus dados cadastrais e do seu histórico de contato em nossa base.</p>
-          </article>
-
-          <article class="policy-card">
-            <span class="policy-num">06 / CANAL DO CONTROLADOR</span>
-            <h2>CONTATO & DÚVIDAS</h2>
-            <p><strong>GARDO BURGER</strong> — Base Operacional: Rua Tupi, Qd 27 - Lt 23, Setor Urias Magalhães, Goiânia - GO (CEP 74565-650).</p>
-            <p>Atendimento e solicitações de privacidade via WhatsApp: <strong>(62) 98285-1065</strong>.</p>
-          </article>
-        </main>
-
-        <div class="bottom-cta-priv">
-          <p>Última atualização: Dezembro de 2026 • GARDO BURGER Goiânia</p>
-          <button type="button" class="btn-orange" style="max-width:320px;" onclick="openAppView('empresa')">← VOLTAR AO INÍCIO DA GARDO BURGER</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function() {
-      const EMP_GOOGLE_URL = "https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews";
-      const EMP_SETORES = [
-        "Setor Urias Magalhães", "Jardim Balneário Meia Ponte", "Goiânia 2", "Jardim Guanabara",
-        "Criméia Oeste", "Criméia Leste", "Gentil Meirelles", "Cândida de Morais", "Morada do Sol",
-        "Vila Finsocial", "Recanto do Bosque", "Jardim Curitiba", "Bairro Floresta", "Bairro da Vitória",
-        "Conjunto Primavera", "Parque Tremendão", "Brisas da Mata", "Santa Genoveva", "Setor Jaó",
-        "Marechal Rondon", "Setor Norte Ferroviário", "Campinas"
-      ];
-      let EMP_DATA = {
-        slogan: "Potência no Sabor • Velocidade no Delivery. Hambúrguer artesanal no pão brioche com Molho Supremo sem conservantes.",
-        insta: "https://www.instagram.com/gardoburger/",
-        whats: "https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!",
-        gUrl: EMP_GOOGLE_URL, gNota: "5.0", gMeta: "Nota máxima no Google • Clientes reais em Goiânia",
-      <!-- INSTITUCIONAL & LGPD (PÁGINA GARDO CLEAN + EFEITOS F1 + POLÍTICA INTACTA) -->
-  <style>
-    #app-empresa .emp-wrap, #app-privacy .emp-wrap { max-width: 1040px; margin: 0 auto; padding: 10px 4px 36px; }
-    #app-empresa .hero-title {
-      font-family: var(--font-title); font-size: clamp(22px, 5vw, 36px);
-      letter-spacing: 2px; text-transform: uppercase; line-height: 1.08; text-align: center;
-    }
-    #app-empresa .hero-title span { color: var(--orange); }
-    #app-empresa .sec-title-outer {
-      font-family: var(--font-title); font-size: clamp(13px, 2.6vw, 18px);
-      letter-spacing: 1px; text-transform: uppercase; color: #ffffff;
-      display: flex; align-items: center; gap: 9px; margin: 20px 0 10px;
-    }
-    #app-empresa .sec-title-outer::before { content: ""; width: 4px; height: 17px; background: var(--orange); border-radius: 3px; flex-shrink: 0; }
-
-    #app-empresa .top-hero { padding: 6px 0 4px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    #app-empresa .f1-status-pill {
-      display: inline-flex; align-items: center; gap: 7px; background: var(--surface);
-      border: 1px solid rgba(255,79,0,0.65); color: #f4f4f5; padding: 4px 11px;
-      border-radius: 999px; font-size: 9.5px; letter-spacing: 0.7px; text-transform: uppercase; font-weight: 900;
-    }
-    #app-empresa .f1-dot { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: var(--orange); animation: empPulseDot 1.2s infinite; }
-    @keyframes empPulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
-    #app-empresa .hero-slogan { font-size: 12.5px; color: var(--muted); font-weight: 500; max-width: 620px; line-height: 1.38; }
-
-    /* BOTÕES CLEAN & COMPACTOS + RAIO GIRATÓRIO NO INSTAGRAM */
-    #app-empresa .social-hero-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-    @media (max-width: 640px) { #app-empresa .social-hero-grid { grid-template-columns: 1fr; gap: 7px; } }
-    #app-empresa .insta-bolt-wrap {
-      position: relative; border-radius: 13px; padding: 2px; overflow: hidden; display: block;
-      box-shadow: 0 0 16px rgba(255, 79, 0, 0.25); width: 100%;
-    }
-    #app-empresa .insta-bolt-wrap::before {
-      content: ""; position: absolute; top: -150%; left: -150%; width: 400%; height: 400%;
-      background: conic-gradient(from 0deg, transparent 0deg 260deg, #FF4F00 295deg, #ffffff 335deg, #FF4F00 355deg, transparent 360deg);
-      animation: empBoltSpin 2.6s linear infinite; z-index: 0;
-    }
-    @keyframes empBoltSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    #app-empresa .insta-bolt-inner {
-      position: relative; z-index: 1; background: var(--surface); border-radius: 11px;
-      padding: 9px 11px; display: flex; align-items: center; gap: 10px; color: #ffffff; height: 100%; width: 100%; text-align: left;
-    }
-    #app-empresa .insta-bolt-wrap:hover { transform: translateY(-1px); box-shadow: 0 0 22px rgba(255, 79, 0, 0.48); }
-    #app-empresa .insta-bolt-inner .soc-icon-box { background: var(--orange); border-color: var(--orange); animation: empIconFloat 2.4s ease-in-out infinite; }
-
-    #app-empresa .soc-btn {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 9px 11px; display: flex; align-items: center; justify-content: flex-start; gap: 10px;
-      color: #ffffff; position: relative; width: 100%; text-align: left; min-height: 54px;
-    }
-    #app-empresa .soc-btn:hover { transform: translateY(-1px); border-color: var(--orange); box-shadow: 0 0 0 1.5px var(--orange-ring); }
-    #app-empresa .soc-btn.radar-cta { border-color: rgba(255,79,0,0.7); background: #140d0a; }
-    #app-empresa .soc-btn.radar-cta .soc-icon-box { border-color: var(--orange); }
-    #app-empresa .soc-icon-box {
-      width: 36px; height: 36px; min-width: 36px; border-radius: 9px; background: #08080a;
-      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      transition: transform 0.22s ease;
-    }
-    #app-empresa .soc-btn:hover .soc-icon-box, #app-empresa .insta-bolt-wrap:hover .soc-icon-box { transform: scale(1.08) rotate(-4deg); border-color: var(--orange); }
-    @keyframes empIconFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
-    #app-empresa .soc-text { min-width: 0; flex: 1; }
-    #app-empresa .soc-title { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.3px; color: #fff; font-weight: 900; line-height: 1.15; }
-    #app-empresa .soc-sub { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; line-height: 1.25; }
-    #app-empresa .soc-arrow { margin-left: auto; font-size: 15px; color: var(--orange); flex-shrink: 0; }
-
-    /* PROVA SOCIAL GOOGLE 5.0 COMPACTA + CARROSSEL SUAVE NO MOBILE */
-    #app-empresa .google-banner {
-      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--gold);
-      border-radius: 12px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 10px; margin-bottom: 10px;
-    }
-    #app-empresa .g-left { display: flex; align-items: center; gap: 11px; }
-    #app-empresa .g-score-badge {
-      position: relative; background: #08080a; border: 1.5px solid var(--gold); border-radius: 10px;
-      padding: 5px 11px; text-align: center; animation: empScorePulse 2.2s ease-in-out infinite; flex-shrink: 0;
-    }
-    @keyframes empScorePulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); transform: scale(1); }
-      50% { box-shadow: 0 0 16px 2px rgba(245, 158, 11, 0.32); transform: scale(1.03); }
-    }
-    #app-empresa .g-score { font-family: var(--font-f1); font-size: 26px; color: #ffffff; line-height: 1; }
-    #app-empresa .g-stars { color: var(--gold); font-size: 16px; letter-spacing: 1.5px; display: inline-flex; gap: 1px; }
-    #app-empresa .g-stars span { display: inline-block; animation: empStarPop 2.4s ease-in-out infinite; }
-    #app-empresa .g-stars span:nth-child(2) { animation-delay: 0.15s; }
-    #app-empresa .g-stars span:nth-child(3) { animation-delay: 0.3s; }
-    #app-empresa .g-stars span:nth-child(4) { animation-delay: 0.45s; }
-    #app-empresa .g-stars span:nth-child(5) { animation-delay: 0.6s; }
-    @keyframes empStarPop {
-      0%, 100% { transform: scale(1); filter: brightness(1); }
-      20% { transform: scale(1.18); filter: brightness(1.3); }
-      40% { transform: scale(1); filter: brightness(1); }
-    }
-    #app-empresa .g-meta { font-size: 11.5px; color: var(--muted); font-weight: 500; margin-top: 2px; line-height: 1.25; }
-    #app-empresa .btn-g-cta {
-      background: var(--orange); color: #ffffff; border: none;
-      padding: 0 12px; height: 34px; min-height: 34px; border-radius: 8px; font-size: 11px; text-transform: uppercase;
-    }
-    @media (max-width: 560px) { #app-empresa .btn-g-cta { width: 100%; } }
-
-    #app-empresa .rev-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
-    @media (max-width: 720px) {
-      #app-empresa .rev-track {
-        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 9px;
-        padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
-      }
-      #app-empresa .rev-track::-webkit-scrollbar { display: none; }
-      #app-empresa .rev-track .rev-card { flex: 0 0 84%; scroll-snap-align: start; }
-    }
-    #app-empresa .rev-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; display: flex; flex-direction: column; gap: 7px; cursor: pointer; text-align: left;
-    }
-    #app-empresa .rev-card.selected { border-color: var(--orange); box-shadow: 0 0 0 1.5px var(--orange-ring); }
-    #app-empresa .rev-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    #app-empresa .rev-name { font-size: 12.5px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
-    #app-empresa .rev-stars { color: var(--gold); font-size: 12px; }
-    #app-empresa .rev-txt { font-size: 12.5px; color: var(--muted); font-weight: 400; font-style: italic; line-height: 1.4; }
-    #app-empresa .rev-foot { font-size: 10px; color: #4ade80; text-transform: uppercase; font-weight: 900; margin-top: auto; }
-
-    #app-empresa .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
-    @media (max-width: 720px) { #app-empresa .grid-3 { grid-template-columns: 1fr; } }
-
-    /* MAPA ANIMADO F1 + RADAR */
-    #app-empresa .geo-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 10px; }
-    @media (max-width: 740px) { #app-empresa .geo-grid { grid-template-columns: 1fr; } }
-    #app-empresa .radar-map-wrap {
-      position: relative; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 13px; overflow: hidden; min-height: 225px;
-    }
-    #app-empresa .radar-map-wrap iframe {
-      width: 100%; height: 100%; min-height: 225px; border: 0; display: block;
-      filter: invert(92%) hue-rotate(180deg) contrast(95%);
-    }
-    #app-empresa .radar-hud-overlay {
-      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-    }
-    #app-empresa .radar-ring {
-      position: absolute; width: 115px; height: 115px; border-radius: 50%;
-      border: 2px solid rgba(255, 79, 0, 0.72); animation: empRadarExpand 2.8s ease-out infinite;
-    }
-    #app-empresa .radar-ring.r2 { animation-delay: 1.4s; }
-    @keyframes empRadarExpand { 0% { transform: scale(0.3); opacity: 0.95; } 100% { transform: scale(2.2); opacity: 0; } }
-    #app-empresa .radar-pin {
-      width: 13px; height: 13px; border-radius: 50%; background: var(--orange);
-      border: 2.5px solid #ffffff; box-shadow: 0 0 14px var(--orange); z-index: 2;
-    }
-    #app-empresa .radar-badge-top {
-      position: absolute; top: 9px; left: 9px; background: rgba(0,0,0,0.86);
-      border: 1px solid var(--orange); color: #ffffff; padding: 4px 9px; border-radius: 7px;
-      font-size: 9.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px;
-    }
-    #app-empresa .radar-panel {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
-      padding: 13px; display: flex; flex-direction: column; gap: 9px; justify-content: space-between; text-align: left;
-    }
-    #app-empresa .radar-panel h3 { font-size: 13.5px; text-transform: uppercase; color: #ffffff; }
-    #app-empresa .radar-res {
-      background: #08080a; border: 1px solid var(--border); border-radius: 9px;
-      padding: 9px 11px; font-size: 12px; color: var(--muted); min-height: 54px;
-      display: flex; flex-direction: column; justify-content: center; gap: 3px;
-    }
-    #app-empresa .radar-res.ok { border-color: var(--green); color: #4ade80; background: #081c10; }
-    #app-empresa .radar-res.warn { border-color: var(--gold); color: #fbbf24; background: #1f1707; }
-
-    /* ENGENHARIA GARDO COMPACTA */
-    #app-empresa .eng-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      overflow: hidden; display: flex; flex-direction: column; cursor: pointer; text-align: left;
-    }
-    #app-empresa .eng-card.selected { border-color: var(--orange); box-shadow: 0 0 0 1.5px var(--orange-ring); }
-    #app-empresa .eng-img-wrap { width: 100%; height: 135px; background: #08080a; overflow: hidden; display: none; border-bottom: 1px solid var(--border); }
-    #app-empresa .eng-img-wrap.show { display: block; }
-    #app-empresa .eng-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    #app-empresa .eng-body { padding: 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-    #app-empresa .eng-num { font-family: var(--font-f1); font-size: 10.5px; color: var(--orange); letter-spacing: 0.9px; }
-    #app-empresa .eng-body h3 { font-size: 13.5px; text-transform: uppercase; color: #ffffff; }
-    #app-empresa .eng-body p { font-size: 12.5px; color: var(--muted); font-weight: 400; line-height: 1.38; }
-    #app-empresa .eng-extra { display: none; padding-top: 7px; margin-top: 2px; border-top: 1px solid var(--border); font-size: 12px; color: #f4f4f5; font-weight: 500; line-height: 1.4; }
-    #app-empresa .eng-card.selected .eng-extra { display: block; }
-    #app-empresa .eng-hint { font-size: 10px; color: var(--orange); text-transform: uppercase; font-weight: 900; margin-top: auto; padding-top: 3px; }
-
-    /* CHEF & CURADORIA */
-    #app-empresa .chef-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
-      padding: 14px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 14px; align-items: center; text-align: left;
-    }
-    @media (max-width: 740px) { #app-empresa .chef-card { grid-template-columns: 1fr; } }
-    #app-empresa .chef-info { display: flex; flex-direction: column; gap: 8px; }
-    #app-empresa .chef-info h3 { font-size: 14.5px; text-transform: uppercase; color: #ffffff; line-height: 1.25; }
-    #app-empresa .chef-info p { font-size: 12.5px; color: var(--muted); font-weight: 400; line-height: 1.5; }
-    #app-empresa .chef-photo-box {
-      width: 100%; height: 180px; border-radius: 10px; overflow: hidden;
-      border: 1px solid var(--border); background: #08080a; display: none; margin-bottom: 9px;
-    }
-    #app-empresa .chef-photo-box.show { display: block; }
-    #app-empresa .chef-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    #app-empresa .chef-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-    #app-empresa .chef-kpi { background: #08080a; border: 1px solid var(--border); border-radius: 9px; padding: 9px 6px; text-align: center; }
-    #app-empresa .chef-kpi-val { font-family: var(--font-f1); font-size: 16px; color: var(--orange); }
-    #app-empresa .chef-kpi-lbl { font-size: 9.5px; color: var(--muted); text-transform: uppercase; margin-top: 2px; font-weight: 800; }
-
-    /* BANNER LGPD CLEAN */
-    #app-empresa .privacy-card {
-      width: 100%; text-align: left; margin-top: 14px; background: var(--surface); border: 1px solid var(--border);
-      border-left: 4px solid var(--orange); border-radius: 12px; padding: 12px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; color: #ffffff;
-    }
-    #app-empresa .privacy-card:hover { border-color: var(--orange); box-shadow: 0 0 0 1.5px var(--orange-ring); }
-    #app-empresa .privacy-left { display: flex; align-items: center; gap: 10px; flex: 1 1 240px; }
-    #app-empresa .privacy-icon {
-      width: 36px; height: 36px; min-width: 36px; border-radius: 9px; background: #08080a;
-      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    #app-empresa .privacy-title { font-size: 12.5px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
-    #app-empresa .privacy-sub { font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 2px; line-height: 1.3; }
-    #app-empresa .btn-privacy {
-      background: var(--surface-2); color: #ffffff; border: 1px solid var(--orange);
-      padding: 0 12px; height: 34px; min-height: 34px; border-radius: 8px; font-size: 10.5px; text-transform: uppercase; white-space: nowrap;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    @media (max-width: 560px) { #app-empresa .btn-privacy { width: 100%; } }
-    #app-empresa .privacy-card:hover .btn-privacy { background: var(--orange); color: #ffffff; }
-    #app-empresa .emp-footer-bar {
-      margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border);
-      text-align: center; font-size: 11px; color: var(--muted);
-    }
-
-    /* POLÍTICA DE PRIVACIDADE OFICIAL (INTACTA) */
-    #app-privacy .hero-doc { text-align: center; margin: 10px 0 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    #app-privacy .hero-doc h1 { font-family: var(--font-title); font-size: clamp(20px, 4.5vw, 32px); letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.15; }
-    #app-privacy .hero-doc h1 span { color: var(--orange); }
-    #app-privacy .hero-doc p { color: var(--muted); max-width: 640px; font-size: 13px; font-weight: 400; }
-    #app-privacy .policy-list { display: flex; flex-direction: column; gap: 10px; max-width: 860px; margin: 0 auto; }
-    #app-privacy .policy-card {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: 13px;
-      padding: 15px 16px; display: flex; flex-direction: column; gap: 6px; text-align: left;
-    }
-    #app-privacy .policy-card:hover { border-color: rgba(255, 79, 0, 0.55); }
-    #app-privacy .policy-num { font-family: var(--font-f1); font-size: 11px; color: var(--orange); letter-spacing: 1px; }
-    #app-privacy .policy-card h2 { font-size: 15px; text-transform: uppercase; color: #ffffff; }
-    #app-privacy .policy-card p, #app-privacy .policy-card li { font-size: 13px; color: var(--muted); font-weight: 400; line-height: 1.45; }
-    #app-privacy .policy-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
-    #app-privacy .policy-card strong { color: #ffffff; font-weight: 700; }
-    #app-privacy .bottom-cta-priv {
-      max-width: 860px; margin: 18px auto 0; background: var(--surface); border: 1.5px solid var(--border);
-      border-top: 3px solid var(--orange); border-radius: 13px; padding: 16px;
-      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
-    #app-privacy .bottom-cta-priv p { font-size: 12.5px; color: var(--muted); }
-  </style>
-
-  <div id="app-empresa">
-    <div class="frozen-header" style="padding:6px 10px;">
-      <div class="frozen-inner">
-        <div class="emp-cmd-left">
-          <span class="emp-cmd-tag">🏁 PIT STOP GARDO</span>
-          <span class="emp-cmd-title" style="font-size:13px;">CONHEÇA A GARDO</span>
-        </div>
-        <button type="button" class="emp-cmd-btn" style="min-height:34px; padding:0 11px; font-size:11px;" onclick="openAppView('cardapio')">🍔 FAZER PEDIDO →</button>
-      </div>
-    </div>
-
-    <div class="scroll-body" id="empresa-scroll">
-      <div class="scroll-inner emp-wrap">
-        <header class="top-hero" id="emp-topo">
-          <span class="f1-status-pill"><span class="f1-dot"></span> COZINHA CRONOMETRADA • URIAS MAGALHÃES, GOIÂNIA</span>
-          <h1 class="hero-title">GARDO <span>BURGER</span></h1>
-          <p class="hero-slogan" id="v-slogan">Potência no Sabor • Velocidade no Delivery. Hambúrguer artesanal no pão brioche com Molho Supremo sem conservantes.</p>
-        </header>
-
-        <section aria-label="Redes Sociais e Ações Rápidas" id="social-top-slot"></section>
-
-        <h2 class="sec-title-outer">PROVA SOCIAL • AVALIAÇÕES NO GOOGLE</h2>
-        <div class="google-banner">
-          <div class="g-left">
-            <div class="g-score-badge"><div class="g-score" id="v-g-nota">5.0</div></div>
-            <div>
-              <div class="g-stars" aria-label="5 estrelas"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-              <div class="g-meta" id="v-g-meta">Nota máxima no Google • Clientes reais em Goiânia</div>
-            </div>
-          </div>
-          <a class="btn-g-cta" id="v-g-url" href="https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews" target="_blank" rel="noopener">⭐ VER AVALIAÇÕES NO GOOGLE</a>
-        </div>
-        <div class="rev-track" id="v-reviews-grid"></div>
-
-        <h2 class="sec-title-outer" id="radar-entrega">RADAR DE ENTREGA & GEOLOCALIZAÇÃO</h2>
-        <div class="geo-grid">
-          <div class="radar-map-wrap">
-            <iframe title="Mapa Base Operacional GARDO BURGER" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Tupi,+Setor+Urias+Magalhaes,+Goiania,+GO&output=embed"></iframe>
-            <div class="radar-hud-overlay">
-              <span class="radar-badge-top">📡 RADAR F1 • RAIO EXPRESSO 7 KM</span>
-              <div class="radar-ring"></div>
-              <div class="radar-ring r2"></div>
-              <div class="radar-pin"></div>
-            </div>
-          </div>
-
-          <div class="radar-panel">
-            <div>
-              <h3>🔍 VERIFIQUE SEU SETOR</h3>
-              <p style="font-size:12px; color:var(--muted); margin-top:2px;">Digite o nome do seu bairro em Goiânia para consultar cobertura da entrega expressa:</p>
-            </div>
-            <input type="text" id="radar-input" list="setores-gardo" class="input upper-input" placeholder="EX: GOIÂNIA 2, BALNEÁRIO, FINSOCIAL..." oninput="checkSetorRadar()">
-            <datalist id="setores-gardo"></datalist>
-            <div class="radar-res" id="radar-res">
-              <span>📍 Base Operacional: <strong>Rua Tupi, Setor Urias Magalhães</strong> (CEP 74565-650)</span>
-              <span style="font-size:11.5px;">Digite seu setor acima para ativar o radar.</span>
+              <span style="font-size:11px;">Digite seu setor acima para ativar o radar.</span>
             </div>
             <div class="two-col">
-              <button type="button" class="btn-orange" style="min-height:36px; font-size:11px;" onclick="openAppView('cardapio')">🍔 CARDÁPIO</button>
+              <button type="button" class="btn-orange" style="min-height:36px; font-size:11px;" onclick="openAppView('cardapio')">⭐ FAZER PEDIDO</button>
               <a class="btn-sec" style="min-height:36px; font-size:11px;" href="https://www.google.com/maps/search/?api=1&query=Rua+Tupi,+Qd+27+-+Lt+23,+Setor+Urias+Magalhaes,+Goiania+-+GO" target="_blank" rel="noopener">📍 TRAÇAR ROTA</a>
             </div>
           </div>
         </div>
 
-        <h2 class="sec-title-outer">ENGENHARIA GARDO BURGER</h2>
-        <div class="grid-3" id="v-eng-grid"></div>
+        <h2 class="emp-sec-outer">ENGENHARIA GARDO BURGER</h2>
+        <div class="emp-grid-3" id="v-eng-grid"></div>
 
-        <h2 class="sec-title-outer">O CHEF & A CURADORIA</h2>
-        <div class="chef-card">
-          <div class="chef-info">
+        <h2 class="emp-sec-outer">O CHEF & A CURADORIA</h2>
+        <div class="emp-chef-card">
+          <div class="emp-chef-info">
             <h3 id="v-chef-title">ALAN LIZARDO — MENTALIDADE DE PISTA NA COZINHA</h3>
             <p id="v-chef-p1">Aos 39 anos, administrador de empresas, gestor em segurança pública e privada e pai de um casal de filhos, abriu mão da CLT inspirado por uma mulher extraordinária para buscar crescimento pessoal e profissional no empreendedorismo. Fundou a Gardo Burger ao lado de Geisanne Souza com o objetivo de ser a melhor hamburgueria delivery da região. Movido pelo automobilismo — que inspira os nomes das pistas nos hambúrgueres —, aplica na operação a mentalidade das corridas: padrão, disciplina e atenção rigorosa aos detalhes.</p>
             <p id="v-chef-p2" style="display:none;"></p>
           </div>
           <div>
-            <div class="chef-photo-box" id="v-chef-photo-box"><img id="v-chef-img" src="" alt="Chef GARDO BURGER"></div>
-            <div class="chef-kpis">
-              <div class="chef-kpi"><div class="chef-kpi-val">100%</div><div class="chef-kpi-lbl">Blend Artesanal</div></div>
-              <div class="chef-kpi"><div class="chef-kpi-val">0%</div><div class="chef-kpi-lbl">Conservantes</div></div>
-              <div class="chef-kpi"><div class="chef-kpi-val">7 KM</div><div class="chef-kpi-lbl">Entrega Expressa</div></div>
-              <div class="chef-kpi"><div class="chef-kpi-val">18H30</div><div class="chef-kpi-lbl">Qua a Domingo</div></div>
+            <div class="emp-chef-photo" id="v-chef-photo-box"><img id="v-chef-img" src="" alt="Chef GARDO BURGER"></div>
+            <div class="emp-chef-kpis">
+              <div class="emp-chef-kpi"><div class="emp-chef-kpi-val">100%</div><div class="emp-chef-kpi-lbl">Blend Artesanal</div></div>
+              <div class="emp-chef-kpi"><div class="emp-chef-kpi-val">0%</div><div class="emp-chef-kpi-lbl">Conservantes</div></div>
+              <div class="emp-chef-kpi"><div class="emp-chef-kpi-val">7 KM</div><div class="emp-chef-kpi-lbl">Entrega Expressa</div></div>
+              <div class="emp-chef-kpi"><div class="emp-chef-kpi-val">18H30</div><div class="emp-chef-kpi-lbl">Qua a Domingo</div></div>
             </div>
           </div>
         </div>
 
-        <button type="button" class="privacy-card" onclick="openAppView('privacy')">
-          <div class="privacy-left">
-            <div class="privacy-icon">
+        <button type="button" class="emp-priv-card" onclick="openAppView('privacy')">
+          <div class="emp-priv-left">
+            <div class="emp-priv-ico">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF4F00"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
             </div>
             <div>
-              <div class="privacy-title">SEGURANÇA & POLÍTICA DE PRIVACIDADE (LGPD)</div>
-              <div class="privacy-sub">Transparência total sobre como protegemos seus dados nos pedidos e no Paddock Gardo.</div>
+              <div class="emp-priv-t">SEGURANÇA & POLÍTICA DE PRIVACIDADE (LGPD)</div>
+              <div class="emp-priv-s">Transparência total sobre como protegemos seus dados nos pedidos e no Paddock Gardo.</div>
             </div>
           </div>
-          <span class="btn-privacy">🔒 LER POLÍTICA →</span>
+          <span class="emp-priv-btn">🔒 LER POLÍTICA DE PRIVACIDADE →</span>
         </button>
 
-        <footer class="emp-footer-bar">
-          GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00
-        </footer>
+        <footer class="emp-footer-bar">GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00</footer>
       </div>
     </div>
   </div>
 
-  <!-- POLÍTICA DE PRIVACIDADE OFICIAL (INTACTA) -->
+  <!-- POLÍTICA DE PRIVACIDADE OFICIAL -->
   <div id="app-privacy">
     <div class="frozen-header">
       <div class="frozen-inner">
@@ -1414,14 +877,13 @@
     </div>
     <div class="scroll-body">
       <div class="scroll-inner emp-wrap">
-        <header class="hero-doc">
+        <header class="priv-hero-doc">
           <h1>POLÍTICA DE <span>PRIVACIDADE</span></h1>
           <p>Na <strong>GARDO BURGER</strong>, a disciplina e o respeito aos detalhes também valem para a segurança dos seus dados. Confira como coletamos, utilizamos e protegemos suas informações.</p>
         </header>
-
-        <main class="policy-list">
-          <article class="policy-card">
-            <span class="policy-num">01 / COLETA DE DADOS</span>
+        <main class="priv-list">
+          <article class="priv-card">
+            <span class="priv-num">01 / COLETA DE DADOS</span>
             <h2>QUAIS INFORMAÇÕES COLETAMOS</h2>
             <p>Coletamos apenas os dados estritamente necessários para preparar, entregar e confirmar o seu pedido com agilidade:</p>
             <ul>
@@ -1430,9 +892,8 @@
               <li><strong>Histórico de Pedidos:</strong> Itens escolhidos, forma de pagamento e pontuação acumulada no programa de fidelidade <strong>Paddock Gardo</strong>.</li>
             </ul>
           </article>
-
-          <article class="policy-card">
-            <span class="policy-num">02 / FINALIDADE</span>
+          <article class="priv-card">
+            <span class="priv-num">02 / FINALIDADE</span>
             <h2>COMO UTILIZAMOS SEUS DADOS</h2>
             <p>Seus dados são utilizados exclusivamente para:</p>
             <ul>
@@ -1442,189 +903,35 @@
               <li>Cumprir obrigações legais, fiscais e de segurança operacional.</li>
             </ul>
           </article>
-
-          <article class="policy-card">
-            <span class="policy-num">03 / PAGAMENTOS & SEGURANÇA</span>
+          <article class="priv-card">
+            <span class="priv-num">03 / PAGAMENTOS & SEGURANÇA</span>
             <h2>PROTEÇÃO DE DADOS FINANCEIROS</h2>
             <p>A <strong>GARDO BURGER não armazena dados de cartão de crédito ou débito</strong>. Pagamentos online são processados diretamente por instituições financeiras e plataformas seguras (como Pix e PagBank), sob os protocolos de criptografia desses provedores.</p>
           </article>
-
-          <article class="policy-card">
-            <span class="policy-num">04 / COMPARTILHAMENTO</span>
+          <article class="priv-card">
+            <span class="priv-num">04 / COMPARTILHAMENTO</span>
             <h2>SEUS DADOS NÃO SÃO VENDIDOS</h2>
             <p>Nós <strong>nunca vendemos, alugamos ou comercializamos</strong> suas informações pessoais. O compartilhamento ocorre apenas quando estritamente necessário para a entrega do pedido (como entregadores parceiros ou plataformas de logística) ou por determinação legal.</p>
           </article>
-
-          <article class="policy-card">
-            <span class="policy-num">05 / SEUS DIREITOS (LGPD)</span>
+          <article class="priv-card">
+            <span class="priv-num">05 / SEUS DIREITOS (LGPD)</span>
             <h2>CONTROLE TOTAL SOBRE SUAS INFORMAÇÕES</h2>
             <p>Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode solicitar a qualquer momento a confirmação, correção ou exclusão dos seus dados cadastrais e do seu histórico de contato em nossa base.</p>
           </article>
-
-          <article class="policy-card">
-            <span class="policy-num">06 / CANAL DO CONTROLADOR</span>
+          <article class="priv-card">
+            <span class="priv-num">06 / CANAL DO CONTROLADOR</span>
             <h2>CONTATO & DÚVIDAS</h2>
             <p><strong>GARDO BURGER</strong> — Base Operacional: Rua Tupi, Qd 27 - Lt 23, Setor Urias Magalhães, Goiânia - GO (CEP 74565-650).</p>
             <p>Atendimento e solicitações de privacidade via WhatsApp: <strong>(62) 98285-1065</strong>.</p>
           </article>
         </main>
-
-        <div class="bottom-cta-priv">
+        <div class="priv-bottom-cta">
           <p>Última atualização: Dezembro de 2026 • GARDO BURGER Goiânia</p>
           <button type="button" class="btn-orange" style="max-width:320px;" onclick="openAppView('empresa')">← VOLTAR AO INÍCIO DA GARDO BURGER</button>
         </div>
       </div>
     </div>
   </div>
-
-  <script>
-    (function() {
-      const EMP_GOOGLE_URL = "https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews";
-      const EMP_SETORES = [
-        "Setor Urias Magalhães", "Jardim Balneário Meia Ponte", "Goiânia 2", "Jardim Guanabara",
-        "Criméia Oeste", "Criméia Leste", "Gentil Meirelles", "Cândida de Morais", "Morada do Sol",
-        "Vila Finsocial", "Recanto do Bosque", "Jardim Curitiba", "Bairro Floresta", "Bairro da Vitória",
-        "Conjunto Primavera", "Parque Tremendão", "Brisas da Mata", "Santa Genoveva", "Setor Jaó",
-        "Marechal Rondon", "Setor Norte Ferroviário", "Campinas"
-      ];
-      const EMP_DEFAULT = {
-        slogan: "Potência no Sabor • Velocidade no Delivery. Hambúrguer artesanal no pão brioche com Molho Supremo sem conservantes.",
-        insta: "https://www.instagram.com/gardoburger/",
-        whats: "https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!",
-        gUrl: EMP_GOOGLE_URL, gNota: "5.0", gMeta: "Nota máxima no Google • Clientes reais em Goiânia",
-        reviews: [
-          { nome: "Cliente Google", texto: "O X-Suzuka é surreal! Carne suculenta no ponto certo, chegou super quente e o Molho Supremo faz toda a diferença." },
-          { nome: "Cliente Google", texto: "Melhor hambúrguer artesanal do Urias Magalhães. Entrega muito rápida, embalagem caprichada e a Batata Suprema é viciante." },
-          { nome: "Cliente Google", texto: "Atendimento excelente no WhatsApp e o pão brioche selado na manteiga dá outro nível ao lanche. Recomendo demais!" }
-        ],
-        pillars: [
-          { num: "01 / CHAPA", titulo: "BLENDS SELECIONADOS", desc: "Carne bovina fresca, moída no ponto certo de suculência e selada em alta temperatura.", extra: "Do clássico X-INTERLAGOS ao lendário X-SUZUKA com geleia de bacon artesanal e cream cheddar, cada grama é padronizada por ficha técnica.", img: "" },
-          { num: "02 / CURADORIA", titulo: "MOLHO SUPREMO ARTESANAL", desc: "Receita exclusiva da casa, 100% livre de conservantes industriais, presente em todos os sanduíches.", extra: "Equilíbrio exato de cremosidade e tempero para elevar cada mordida sem mascarar o sabor do blend artesanal.", img: "" },
-          { num: "03 / VELOCIDADE", titulo: "ENGENHARIA LOGÍSTICA", desc: "Cozinha cronometrada no Setor Urias Magalhães para entregar quente e intacto em tempo recorde.", extra: "Cobertura expressa na Região Norte e Noroeste de Goiânia com embalagem térmica de alta retenção.", img: "" }
-        ],
-        chefTitle: "ALAN LIZARDO — MENTALIDADE DE PISTA NA COZINHA", chefImg: "",
-        chefP1: "Aos 39 anos, administrador de empresas, gestor em segurança pública e privada e pai de um casal de filhos, abriu mão da CLT inspirado por uma mulher extraordinária para buscar crescimento pessoal e profissional no empreendedorismo. Fundou a Gardo Burger ao lado de Geisanne Souza com o objetivo de ser a melhor hamburgueria delivery da região. Movido pelo automobilismo — que inspira os nomes das pistas nos hambúrgueres —, aplica na operação a mentalidade das corridas: padrão, disciplina e atenção rigorosa aos detalhes.",
-        chefP2: ""
-      };
-
-      const pickTxt = (val, fb) => (val !== undefined && val !== null && String(val).trim() !== "") ? String(val).trim() : fb;
-      function empNorm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
-
-      function mergeEmpData(raw) {
-        const src = raw && typeof raw === "object" ? raw : {};
-        const d = {
-          slogan: pickTxt(src.slogan, EMP_DEFAULT.slogan),
-          insta: pickTxt(src.insta, EMP_DEFAULT.insta),
-          whats: pickTxt(src.whats, EMP_DEFAULT.whats),
-          gUrl: pickTxt(src.gUrl, EMP_DEFAULT.gUrl),
-          gNota: pickTxt(src.gNota, EMP_DEFAULT.gNota),
-          gMeta: pickTxt(src.gMeta, EMP_DEFAULT.gMeta),
-          chefTitle: pickTxt(src.chefTitle, EMP_DEFAULT.chefTitle),
-          chefImg: pickTxt(src.chefImg, EMP_DEFAULT.chefImg),
-          chefP1: pickTxt(src.chefP1, EMP_DEFAULT.chefP1),
-          chefP2: pickTxt(src.chefP2, EMP_DEFAULT.chefP2),
-          reviews: EMP_DEFAULT.reviews.map((defR, i) => {
-            const sr = (Array.isArray(src.reviews) && src.reviews[i]) || {};
-            return { nome: pickTxt(sr.nome, defR.nome), texto: pickTxt(sr.texto, defR.texto) };
-          }),
-          pillars: EMP_DEFAULT.pillars.map((defP, i) => {
-            const sp = (Array.isArray(src.pillars) && src.pillars[i]) || {};
-            return {
-              num: pickTxt(sp.num, defP.num),
-              titulo: pickTxt(sp.titulo, defP.titulo),
-              desc: pickTxt(sp.desc, defP.desc),
-              extra: pickTxt(sp.extra, defP.extra),
-              img: pickTxt(sp.img, defP.img)
-            };
-          })
-        };
-        return d;
-      }
-
-      window.focusRadar = function() {
-        document.getElementById("radar-entrega")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        setTimeout(() => document.getElementById("radar-input")?.focus(), 400);
-      };
-
-      window.selectEmpCard = function(card, selector) {
-        document.querySelectorAll("#app-empresa " + selector).forEach(c => { if (c !== card) c.classList.remove("selected"); });
-        card.classList.toggle("selected");
-      };
-
-      window.checkSetorRadar = function() {
-        const q = empNorm(document.getElementById("radar-input")?.value), box = document.getElementById("radar-res");
-        if (!box) return;
-        if (!q || q.length < 2) {
-          box.className = "radar-res";
-          box.innerHTML = `<span>📍 Base Operacional: <strong>Rua Tupi, Setor Urias Magalhães</strong> (CEP 74565-650)</span><span style="font-size:11.5px;">Digite seu setor acima para ativar o radar.</span>`;
-          return;
-        }
-        const match = EMP_SETORES.find(s => empNorm(s).includes(q) || q.includes(empNorm(s)));
-        if (match) {
-          box.className = "radar-res ok";
-          box.innerHTML = `<span>🟢 <strong>PISTA LIBERADA — ${match.toUpperCase()}</strong></span><span style="font-size:11.5px; color:#ffffff;">Seu setor está dentro do nosso raio de Entrega Expressa (7 km)!</span>`;
-        } else {
-          box.className = "radar-res warn";
-          box.innerHTML = `<span>🟡 <strong>FORA DO RAIO PADRÃO (7 KM)</strong></span><span style="font-size:11.5px; color:#ffffff;">Consulte entrega direto no Cardápio ou WhatsApp.</span>`;
-        }
-      };
-
-      function renderEmpresaPage() {
-        let parsed = null;
-        try {
-          const cached = JSON.parse(localStorage.getItem("gardo_sheet_cache_v1") || "null");
-          if (cached?.config?.gardoInstitucional) parsed = JSON.parse(cached.config.gardoInstitucional);
-        } catch (e) {}
-        const d = mergeEmpData(parsed);
-
-        const sl = document.getElementById("v-slogan"); if (sl) sl.textContent = d.slogan;
-        const soc = document.getElementById("social-top-slot");
-        if (soc) {
-          soc.innerHTML = `<div class="social-hero-grid">
-            <a class="insta-bolt-wrap" href="${d.insta}" target="_blank" rel="noopener">
-              <div class="insta-bolt-inner">
-                <div class="soc-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
-                <div class="soc-text"><div class="soc-title">SIGA @GARDOBURGER</div><div class="soc-sub">Bastidores da chapa, ofertas e novidades</div></div>
-                <span class="soc-arrow">⚡</span>
-              </div>
-            </a>
-            <button type="button" class="soc-btn" onclick="openAppView('cardapio')">
-              <div class="soc-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-              <div class="soc-text"><div class="soc-title">ABRIR CARDÁPIO</div><div class="soc-sub">Faça seu pedido direto no GRID</div></div>
-              <span class="soc-arrow">→</span>
-            </button>
-            <a class="soc-btn" href="${d.whats}" target="_blank" rel="noopener">
-              <div class="soc-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.359-5.141-4.563-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .594.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.344-.313.516-.156.188-.328.406-.469.547-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.219.797-.922 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.875.891 2.203 1.047.313.156.531.234.609.375.078.125.078.75-.172 1.453z"/></svg></div>
-              <div class="soc-text"><div class="soc-title">WHATSAPP DIRETO</div><div class="soc-sub">(62) 98285-1065 • Atendimento</div></div>
-              <span class="soc-arrow">→</span>
-            </a>
-            <button type="button" class="soc-btn radar-cta" onclick="focusRadar()">
-              <div class="soc-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FF4F00"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
-              <div class="soc-text"><div class="soc-title">RADAR DE ENTREGA</div><div class="soc-sub">Verifique se seu setor está no raio de 7 km</div></div>
-              <span class="soc-arrow">📡</span>
-            </button>
-          </div>`;
-        }
-        const gn = document.getElementById("v-g-nota"), gm = document.getElementById("v-g-meta"), gu = document.getElementById("v-g-url");
-        if (gn) gn.textContent = d.gNota; if (gm) gm.textContent = d.gMeta; if (gu) gu.href = d.gUrl || EMP_GOOGLE_URL;
-
-        const rg = document.getElementById("v-reviews-grid");
-        if (rg) rg.innerHTML = d.reviews.map((r, i) => `<div class="rev-card ${i === 0 ? 'selected' : ''}" tabindex="0" onclick="selectEmpCard(this, '.rev-card')"><div class="rev-head"><span class="rev-name">${r.nome}</span><span class="rev-stars">★★★★★</span></div><p class="rev-txt">"${r.texto}"</p><span class="rev-foot">✓ Avaliação Google Verificada</span></div>`).join("");
-
-        const eg = document.getElementById("v-eng-grid");
-        if (eg) eg.innerHTML = d.pillars.map((p, i) => `<div class="eng-card ${i === 0 ? 'selected' : ''}" tabindex="0" onclick="selectEmpCard(this, '.eng-card')"><div class="eng-img-wrap ${p.img ? 'show' : ''}"><img src="${p.img || ''}" alt="${p.titulo}"></div><div class="eng-body"><span class="eng-num">${p.num}</span><h3>${p.titulo}</h3><p>${p.desc}</p><div class="eng-extra">${p.extra}</div><span class="eng-hint">● TOQUE PARA DETALHES</span></div></div>`).join("");
-
-        const ct = document.getElementById("v-chef-title"), cp1 = document.getElementById("v-chef-p1"), cp2 = document.getElementById("v-chef-p2"), cBox = document.getElementById("v-chef-photo-box"), cImg = document.getElementById("v-chef-img");
-        if (ct) ct.textContent = d.chefTitle; if (cp1) cp1.textContent = d.chefP1;
-        if (cp2) { cp2.textContent = d.chefP2 || ""; cp2.style.display = d.chefP2 ? "block" : "none"; }
-        if (cBox && cImg) { if (d.chefImg) { cImg.src = d.chefImg; cBox.classList.add("show"); } else cBox.classList.remove("show"); }
-      }
-
-      const dl = document.getElementById("setores-gardo");
-      if (dl) dl.innerHTML = EMP_SETORES.map(s => `<option value="${s}">`).join("");
-      renderEmpresaPage();
-    })();
-  </script>
 
   <!-- CENTRAL GERENCIAL ADM -->
   <div id="app-adm">
@@ -1771,6 +1078,34 @@
     admExtraMsgs: []
   };
 
+  const EMP_GOOGLE_URL = "https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews";
+  const EMP_SETORES = [
+    "Setor Urias Magalhães", "Jardim Balneário Meia Ponte", "Goiânia 2", "Jardim Guanabara",
+    "Criméia Oeste", "Criméia Leste", "Gentil Meirelles", "Cândida de Morais", "Morada do Sol",
+    "Vila Finsocial", "Recanto do Bosque", "Jardim Curitiba", "Bairro Floresta", "Bairro da Vitória",
+    "Conjunto Primavera", "Parque Tremendão", "Brisas da Mata", "Santa Genoveva", "Setor Jaó",
+    "Marechal Rondon", "Setor Norte Ferroviário", "Campinas"
+  ];
+  const EMP_DEFAULT = {
+    slogan: "Potência no Sabor • Velocidade no Delivery. Hambúrguer artesanal no pão brioche com Molho Supremo sem conservantes.",
+    insta: "https://www.instagram.com/gardoburger/",
+    whats: "https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!",
+    gUrl: EMP_GOOGLE_URL, gNota: "5.0", gMeta: "Nota máxima no Google • Clientes reais em Goiânia",
+    reviews: [
+      { nome: "Cliente Google", texto: "O X-Suzuka é surreal! Carne suculenta no ponto certo, chegou super quente e o Molho Supremo faz toda a diferença." },
+      { nome: "Cliente Google", texto: "Melhor hambúrguer artesanal do Urias Magalhães. Entrega muito rápida, embalagem caprichada e a Batata Suprema é viciante." },
+      { nome: "Cliente Google", texto: "Atendimento excelente no WhatsApp e o pão brioche selado na manteiga dá outro nível ao lanche. Recomendo demais!" }
+    ],
+    pillars: [
+      { num: "01 / CHAPA", titulo: "BLENDS SELECIONADOS", desc: "Carne bovina fresca, moída no ponto certo de suculência e selada em alta temperatura.", extra: "Do clássico X-INTERLAGOS ao lendário X-SUZUKA com geleia de bacon artesanal e cream cheddar, cada grama é padronizada por ficha técnica.", img: "" },
+      { num: "02 / CURADORIA", titulo: "MOLHO SUPREMO ARTESANAL", desc: "Receita exclusiva da casa, 100% livre de conservantes industriais, presente em todos os sanduíches.", extra: "Equilíbrio exato de cremosidade e tempero para elevar cada mordida sem mascarar o sabor do blend artesanal.", img: "" },
+      { num: "03 / VELOCIDADE", titulo: "ENGENHARIA LOGÍSTICA", desc: "Cozinha cronometrada no Setor Urias Magalhães para entregar quente e intacto em tempo recorde.", extra: "Cobertura expressa na Região Norte e Noroeste de Goiânia com embalagem térmica de alta retenção.", img: "" }
+    ],
+    chefTitle: "ALAN LIZARDO — MENTALIDADE DE PISTA NA COZINHA", chefImg: "",
+    chefP1: "Aos 39 anos, administrador de empresas, gestor em segurança pública e privada e pai de um casal de filhos, abriu mão da CLT inspirado por uma mulher extraordinária para buscar crescimento pessoal e profissional no empreendedorismo. Fundou a Gardo Burger ao lado de Geisanne Souza com o objetivo de ser a melhor hamburgueria delivery da região. Movido pelo automobilismo — que inspira os nomes das pistas nos hambúrgueres —, aplica na operação a mentalidade das corridas: padrão, disciplina e atenção rigorosa aos detalhes.",
+    chefP2: ""
+  };
+
   let SITE_CFG = Object.assign({}, DEFAULT_SITE_CFG);
   let HORARIO = { modoManual: "AUTO", diasAbertos: [0,3,4,5,6], abertura: "18:30", fechamento: "23:00", horariosPorDia: {}, textoHorario: "QUA A DOM 18H30 ÀS 23H00" };
   let PAGAMENTO = { pixChave: "+5562982851065", pixNome: "ALAN CLEI PAIVA LIZARDO", pixCidade: "GOIANIA", pagbankLink: "" };
@@ -1785,7 +1120,7 @@
   let csTimer = null, csRemainingMs = 10000, csPaused = false, csShownForOrder = false;
   let wpTimer = null, wpRemainingMs = 10000, wpPaused = false;
   let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), firstAdmLoad = true, loggedClientData = null;
-  let extraMsgTargetPedidoId = "", lastCalcDistKm = null;
+  let extraMsgTargetPedidoId = "", lastCalcDistKm = null, empRawInstitucional = null;
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1795,6 +1130,7 @@
   const escAttr = esc;
   const escJs = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;").replace(/\r?\n/g, " ");
   const normStr = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const pickTxt = (val, fb) => (val !== undefined && val !== null && String(val).trim() !== "") ? String(val).trim() : fb;
   const cleanHHMM = (val, fb) => { const m = String(val || "").trim().match(/(?:T|^)(\d{1,2}):(\d{2})/); return m ? m[1].padStart(2, "0") + ":" + m[2] : (fb || "18:30"); };
   const fmtHora = val => cleanHHMM(val, "18:30").replace(":", "H");
   const toMin = hhmm => { const [h, m] = cleanHHMM(hhmm, "18:30").split(":").map(Number); return h * 60 + m; };
@@ -1809,7 +1145,6 @@
   function cleanCpf(raw) { return String(raw || "").replace(/\D/g, "").slice(0, 11); }
   function maskCpf(el) { let d = cleanCpf(el.value); if (d.length > 9) el.value = `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6,9)}-${d.slice(9)}`; else if (d.length > 6) el.value = `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6)}`; else if (d.length > 3) el.value = `${d.slice(0,3)}.${d.slice(3)}`; else el.value = d; }
 
-  /* VALIDAÇÃO REAL DE CPF (RECEITA FEDERAL) & WHATSAPP BRASILEIRO */
   function isValidCpf(raw) {
     const cpf = cleanCpf(raw);
     if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
@@ -1832,6 +1167,102 @@
   function broadcastEcossistema(src) { const ts = String(Date.now()); try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {} try { if (syncChannel) syncChannel.postMessage({ ts, source: src || "cardapio" }); } catch (e) {} }
   function getSavedClientAuth() { try { const s = JSON.parse(localStorage.getItem(PADDOCK_CLI_KEY) || "null"); return (s && s.cpf && s.senha) ? s : null; } catch (e) { return null; } }
   function isClientLoggedIn() { return !!getSavedClientAuth(); }
+
+  /* PÁGINA INSTITUCIONAL GARDO (BLINDADA CONTRA CAMPOS VAZIOS) */
+  function mergeEmpData(raw) {
+    const src = raw && typeof raw === "object" ? raw : {};
+    return {
+      slogan: pickTxt(src.slogan, EMP_DEFAULT.slogan),
+      insta: pickTxt(src.insta, EMP_DEFAULT.insta),
+      whats: pickTxt(src.whats, EMP_DEFAULT.whats),
+      gUrl: pickTxt(src.gUrl, EMP_DEFAULT.gUrl),
+      gNota: pickTxt(src.gNota, EMP_DEFAULT.gNota),
+      gMeta: pickTxt(src.gMeta, EMP_DEFAULT.gMeta),
+      chefTitle: pickTxt(src.chefTitle, EMP_DEFAULT.chefTitle),
+      chefImg: pickTxt(src.chefImg, EMP_DEFAULT.chefImg),
+      chefP1: pickTxt(src.chefP1, EMP_DEFAULT.chefP1),
+      chefP2: pickTxt(src.chefP2, EMP_DEFAULT.chefP2),
+      reviews: EMP_DEFAULT.reviews.map((defR, i) => {
+        const sr = (Array.isArray(src.reviews) && src.reviews[i]) || {};
+        return { nome: pickTxt(sr.nome, defR.nome), texto: pickTxt(sr.texto, defR.texto) };
+      }),
+      pillars: EMP_DEFAULT.pillars.map((defP, i) => {
+        const sp = (Array.isArray(src.pillars) && src.pillars[i]) || {};
+        return { num: pickTxt(sp.num, defP.num), titulo: pickTxt(sp.titulo, defP.titulo), desc: pickTxt(sp.desc, defP.desc), extra: pickTxt(sp.extra, defP.extra), img: pickTxt(sp.img, defP.img) };
+      })
+    };
+  }
+  function focusRadar() {
+    document.getElementById("radar-entrega")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => document.getElementById("radar-input")?.focus(), 400);
+  }
+  function selectEmpCard(card, selector) {
+    document.querySelectorAll("#app-empresa " + selector).forEach(c => { if (c !== card) c.classList.remove("selected"); });
+    card.classList.toggle("selected");
+  }
+  function checkSetorRadar() {
+    const q = normStr(document.getElementById("radar-input")?.value), box = document.getElementById("radar-res");
+    if (!box) return;
+    if (!q || q.length < 2) {
+      box.className = "emp-radar-res";
+      box.innerHTML = `<span>📍 Base Operacional: <strong>Rua Tupi, Setor Urias Magalhães</strong> (CEP 74565-650)</span><span style="font-size:11px;">Digite seu setor acima para ativar o radar.</span>`;
+      return;
+    }
+    const match = EMP_SETORES.find(s => normStr(s).includes(q) || q.includes(normStr(s)));
+    if (match) {
+      box.className = "emp-radar-res ok";
+      box.innerHTML = `<span>🟢 <strong>PISTA LIBERADA — ${match.toUpperCase()}</strong></span><span style="font-size:11px; color:#ffffff;">Seu setor está dentro do nosso raio de Entrega Expressa (7 km)!</span>`;
+    } else {
+      box.className = "emp-radar-res warn";
+      box.innerHTML = `<span>🟡 <strong>FORA DO RAIO PADRÃO (7 KM)</strong></span><span style="font-size:11px; color:#ffffff;">Consulte entrega direto no Cardápio ou WhatsApp.</span>`;
+    }
+  }
+  function renderEmpresaPage() {
+    const dl = document.getElementById("setores-gardo");
+    if (dl && !dl.children.length) dl.innerHTML = EMP_SETORES.map(s => `<option value="${s}">`).join("");
+    const d = mergeEmpData(empRawInstitucional);
+    const sl = document.getElementById("v-slogan"); if (sl) sl.textContent = d.slogan;
+    const soc = document.getElementById("social-top-slot");
+    if (soc) {
+      soc.innerHTML = `<div class="emp-soc-grid">
+        <a class="emp-insta-wrap" href="${escAttr(d.insta)}" target="_blank" rel="noopener">
+          <div class="emp-insta-inner">
+            <div class="emp-soc-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+            <div class="emp-soc-txt"><div class="emp-soc-t">SIGA @GARDOBURGER</div><div class="emp-soc-s">Bastidores da chapa, ofertas e novidades</div></div>
+            <span class="emp-soc-arr">⚡</span>
+          </div>
+        </a>
+        <button type="button" class="emp-soc-btn" onclick="openAppView('cardapio')">
+          <div class="emp-soc-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          <div class="emp-soc-txt"><div class="emp-soc-t">ABRIR CARDÁPIO</div><div class="emp-soc-s">Faça seu pedido direto no GRID</div></div>
+          <span class="emp-soc-arr">→</span>
+        </button>
+        <a class="emp-soc-btn" href="${escAttr(d.whats)}" target="_blank" rel="noopener">
+          <div class="emp-soc-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="#25D366"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.359-5.141-4.563-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .594.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.344-.313.516-.156.188-.328.406-.469.547-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.219.797-.922 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.875.891 2.203 1.047.313.156.531.234.609.375.078.125.078.75-.172 1.453z"/></svg></div>
+          <div class="emp-soc-txt"><div class="emp-soc-t">WHATSAPP DIRETO</div><div class="emp-soc-s">(62) 98285-1065 • Atendimento</div></div>
+          <span class="emp-soc-arr">→</span>
+        </a>
+        <button type="button" class="emp-soc-btn hi" onclick="focusRadar()">
+          <div class="emp-soc-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="#FF4F00"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <div class="emp-soc-txt"><div class="emp-soc-t">RADAR DE ENTREGA</div><div class="emp-soc-s">Verifique se seu setor está no raio de 7 km</div></div>
+          <span class="emp-soc-arr">📡</span>
+        </button>
+      </div>`;
+    }
+    const gn = document.getElementById("v-g-nota"), gm = document.getElementById("v-g-meta"), gu = document.getElementById("v-g-url");
+    if (gn) gn.textContent = d.gNota; if (gm) gm.textContent = d.gMeta; if (gu) gu.href = d.gUrl || EMP_GOOGLE_URL;
+
+    const rg = document.getElementById("v-reviews-grid");
+    if (rg) rg.innerHTML = d.reviews.map((r, i) => `<div class="emp-rev-card ${i === 0 ? 'selected' : ''}" tabindex="0" onclick="selectEmpCard(this, '.emp-rev-card')"><div class="emp-rev-head"><span class="emp-rev-name">${esc(r.nome)}</span><span class="emp-rev-stars">★★★★★</span></div><p class="emp-rev-txt">"${esc(r.texto)}"</p><span class="emp-rev-foot">✓ Avaliação Google Verificada</span></div>`).join("");
+
+    const eg = document.getElementById("v-eng-grid");
+    if (eg) eg.innerHTML = d.pillars.map((p, i) => `<div class="emp-eng-card ${i === 0 ? 'selected' : ''}" tabindex="0" onclick="selectEmpCard(this, '.emp-eng-card')"><div class="emp-eng-img ${p.img ? 'show' : ''}">${p.img ? `<img src="${escAttr(p.img)}" alt="${escAttr(p.titulo)}">` : ''}</div><div class="emp-eng-body"><span class="emp-eng-num">${esc(p.num)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.desc)}</p><div class="emp-eng-extra">${esc(p.extra)}</div><span class="emp-eng-hint">● TOQUE PARA DETALHES</span></div></div>`).join("");
+
+    const ct = document.getElementById("v-chef-title"), cp1 = document.getElementById("v-chef-p1"), cp2 = document.getElementById("v-chef-p2"), cBox = document.getElementById("v-chef-photo-box"), cImg = document.getElementById("v-chef-img");
+    if (ct) ct.textContent = d.chefTitle; if (cp1) cp1.textContent = d.chefP1;
+    if (cp2) { cp2.textContent = d.chefP2 || ""; cp2.style.display = d.chefP2 ? "block" : "none"; }
+    if (cBox && cImg) { if (d.chefImg) { cImg.src = d.chefImg; cBox.classList.add("show"); } else { cImg.removeAttribute("src"); cBox.classList.remove("show"); } }
+  }
 
   /* CÁLCULO AUTOMÁTICO DE DISTÂNCIA */
   function haversineRoadKm(lat1, lng1, lat2, lng2) {
@@ -1861,7 +1292,6 @@
     else { tit.textContent = `📍 TAXA DE ENTREGA (${f.f1Label})`; sub.textContent = "Busque seu CEP ou rua acima para calcular pela distância"; valEl.style.color = "var(--gold)"; valEl.textContent = fin.freightText; }
   }
 
-  /* PAGAMENTO DINÂMICO (DINHEIRO APENAS NA RETIRADA) */
   function renderPayOptions() {
     const p1 = document.getElementById("pay-method"), p2 = document.getElementById("pay-method-2"), note = document.getElementById("pay-rule-note");
     if (!p1 || !p2) return;
@@ -1931,7 +1361,7 @@
     const elCard = document.getElementById("app-cardapio"), elEmp = document.getElementById("app-empresa"), elPriv = document.getElementById("app-privacy"), elAdm = document.getElementById("app-adm"), fabW = document.getElementById("fab-whats-mobile");
     [elEmp, elPriv, elAdm].forEach(el => el?.classList.remove("active-view"));
     if (v === "cardapio") { elCard.style.display = "block"; fabW?.classList.add("show"); stopAdmLive(); }
-    else if (v === "empresa") { elCard.style.display = "none"; elEmp.classList.add("active-view"); fabW?.classList.remove("show"); stopAdmLive(); }
+    else if (v === "empresa") { elCard.style.display = "none"; elEmp.classList.add("active-view"); fabW?.classList.remove("show"); stopAdmLive(); renderEmpresaPage(); }
     else if (v === "privacy") { elCard.style.display = "none"; elPriv.classList.add("active-view"); fabW?.classList.remove("show"); stopAdmLive(); }
     else if (v === "adm") { if (!ADMIN_PIN) { openAdmAuth(); return; } elCard.style.display = "none"; elAdm.classList.add("active-view"); fabW?.classList.remove("show"); loadAdmMsgInputs(); startAdmLive(); }
   }
@@ -1952,6 +1382,7 @@
     let hPorDia = {}; try { if (c.horariosPorDia) hPorDia = JSON.parse(c.horariosPorDia); } catch (e) {}
     try { if (c.freteConfig) FRETE_CFG = Object.assign(FRETE_CFG, JSON.parse(c.freteConfig)); } catch (e) {}
     try { if (c.siteCustomConfig) { const sc = typeof c.siteCustomConfig === "string" ? JSON.parse(c.siteCustomConfig) : c.siteCustomConfig; if (sc && typeof sc === "object") SITE_CFG = Object.assign({}, DEFAULT_SITE_CFG, sc); } } catch (e) {}
+    try { if (c.gardoInstitucional) empRawInstitucional = JSON.parse(c.gardoInstitucional); } catch (e) {}
     if (!Array.isArray(SITE_CFG.admExtraMsgs)) SITE_CFG.admExtraMsgs = [];
     HORARIO = { modoManual: String(c.modoManual || "AUTO").trim().toUpperCase(), diasAbertos: String(c.diasAbertos || "0,3,4,5,6").split(",").map(s => s.trim()).filter(Boolean).map(Number), abertura: cleanHHMM(c.abertura, "18:30"), fechamento: cleanHHMM(c.fechamento, "23:00"), horariosPorDia: hPorDia, textoHorario: c.textoHorario || "QUA A DOM 18H30 ÀS 23H00" };
     PAGAMENTO = { pixChave: c.pixChave || "+5562982851065", pixNome: "ALAN CLEI PAIVA LIZARDO", pixCidade: "GOIANIA", pagbankLink: c.pagbankLink || "" };
@@ -1961,7 +1392,7 @@
     DESTAQUES = data.destaques || [];
     window.PADDOCK_REGRAS_SITE = data.paddockRegras || { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10 };
     if (isFirstLoad) loadState();
-    renderPayOptions(); syncCouponInputUI(); renderFreteUI(); renderMenu();
+    renderPayOptions(); syncCouponInputUI(); renderFreteUI(); renderMenu(); renderEmpresaPage();
     if (activeBottomTab === "cupons") renderCuponsVitrine();
     if (activeBottomTab === "sacola") renderCart();
   }
@@ -2213,7 +1644,6 @@
     document.getElementById("loyalty-meta-txt").textContent = cl.pct > 0 ? `🎉 Desconto mensal de ${cl.pct}% ativo!` : "Acumule 50 pts no mês para liberar 3% OFF fixo.";
   }
 
-  /* CÁLCULO FINANCEIRO COM TRAVA DE 12% (PROPORCIONAL NO CUPOM) */
   function calcCartFinancials() {
     const sub = getSubtotal(), discCluster = getClusterDiscount(sub), rawCupom = getRawCouponDiscount(sub);
     const capOn = SITE_CFG.maxDiscountCapOn !== false, capPct = Math.max(1, Number(SITE_CFG.maxDiscountCapPct || 12));
@@ -2266,7 +1696,6 @@
     document.getElementById("troco-field").style.display = (orderMode === "retirada" && (pay === "Dinheiro" || (isSplit && pay2 === "Dinheiro"))) ? "flex" : "none";
   }
 
-  /* FLUXO: SACOLA -> CROSS-SELL (10S) -> POP-UP PAGAMENTO -> ENVIO */
   function getCrossSellItems() {
     const out = [];
     const pick = (idOrKey, fb) => {
@@ -2397,7 +1826,7 @@
     openBottomTab("paddock");
   }
 
-  /* ABA 4: PADDOCK (COM VALIDAÇÃO REAL DE CPF E WHATSAPP) */
+  /* ABA 4: PADDOCK */
   function openResetPassModal() { document.getElementById("reset-pass-modal").classList.add("open"); }
   function closeResetPassModal() { document.getElementById("reset-pass-modal").classList.remove("open"); }
   async function executarResetSenha() {
@@ -2662,6 +2091,7 @@
     try { const d = await (await fetch(API_URL + (noCache ? "?nocache=1&t=" : "?t=") + Date.now(), { redirect: "follow", cache: "no-store" })).json(); if (d?.ok) applySheetPayload(d, false); } catch (e) {} finally { isSyncingSheet = false; }
   }
   async function initFromSheet() {
+    renderEmpresaPage();
     let hasCache = false;
     try { const raw = localStorage.getItem(CACHE_KEY); if (raw) { const d = JSON.parse(raw); if (d?.ok) { applySheetPayload(d, true); hasCache = true; } } } catch (e) {}
     try { const d = await (await fetch(API_URL + "?nocache=1&t=" + Date.now(), { redirect: "follow", cache: "no-store" })).json(); if (d?.ok) applySheetPayload(d, !hasCache); } catch (e) {}
