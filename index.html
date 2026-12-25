@@ -1188,7 +1188,6 @@
       </div>
     </div>
   </div>
-
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const WHATSAPP_NUM = "5562982851065";
@@ -1199,11 +1198,11 @@
   const DIAS_EXTENSO = ["DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"];
 
   const CLUSTERS_5 = [
-    { nome: "COBRE", ico: "♣️", minPts: 0, pct: 0 },
-    { nome: "BRONZE", ico: "♦️", minPts: 50, pct: 3 },
-    { nome: "PRATA", ico: "♥️", minPts: 120, pct: 5 },
-    { nome: "OURO", ico: "♠️", minPts: 220, pct: 8 },
-    { nome: "RUBI", ico: "💰", minPts: 350, pct: 12 }
+    { nome: "COBRE", ico: "🥉", minPts: 0, pct: 0 },
+    { nome: "BRONZE", ico: "🟠", minPts: 50, pct: 3 },
+    { nome: "PRATA", ico: "🥈", minPts: 120, pct: 5 },
+    { nome: "OURO", ico: "🥇", minPts: 220, pct: 8 },
+    { nome: "RUBI", ico: "💎", minPts: 350, pct: 12 }
   ];
   function getClusterByMonthPts(ptsMes) { let cur = CLUSTERS_5[0]; CLUSTERS_5.forEach(c => { if (Number(ptsMes || 0) >= c.minPts) cur = c; }); return cur; }
 
@@ -1264,13 +1263,13 @@
   let SITE_CFG = Object.assign({}, DEFAULT_SITE_CFG);
   let HORARIO = { modoManual: "AUTO", diasAbertos: [0,3,4,5,6], abertura: "18:30", fechamento: "23:00", horariosPorDia: {}, textoHorario: "QUA A DOM 18H30 ÀS 23H00" };
   let PAGAMENTO = { pixChave: "+5562982851065", pixNome: "ALAN CLEI PAIVA LIZARDO", pixCidade: "GOIANIA", pagbankLink: "" };
-  let FRETE_CFG = { modo: "FIXO", f1Label: "Até 4 km", f1Val: 5, f1Max: 4, f2Label: "4 a 8 km", f2Val: 7, f2Max: 8, f3Label: "Acima de 8 km", f3Val: 0, freeOn: false, freeMin: 80, freeScope: "F1" };
+  let FRETE_CFG = { modo: "FIXO", f1Label: "Até 4 km", f1Val: 5, f1Max: 4, f2Label: "4 a 8 km", f2Val: 7, f2Max: 8, f3Label: "Acima de 8 km", f3Val: 0, freeOn: false, freeMin: 80, freeScope: "F1", rainOn: false, rainVal: 3, tempoEntrega: "35-50 min", tempoRetirada: "20-30 min", minDelivery: 0 };
   window.PADDOCK_REGRAS_SITE = { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10 };
 
   let ADMIN_PIN = (function(){ try { return localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) { return ""; } })();
   let CUPONS = {}, MENU = [], DESTAQUES = [], toastTimer = null, LAST_SNAPSHOT = "", isSyncingSheet = false;
   let cart = {}, currentCat = "todos", activeBottomTab = "inicio", orderMode = "delivery", activeCoupon = null, lojaAberta = true;
-  let currentPixCode = "", lastOrderWaUrl = "", isSubmittingOrder = false, activeCliente = null, lastCrmLookupPhone = "";
+  let currentPixCode = "", currentPagBankCode = "", lastOrderWaUrl = "", isSubmittingOrder = false, activeCliente = null, lastCrmLookupPhone = "";
   let myOrdersTab = "agora", myOrdersCache = [], addrSearchTimer = null, addrSuggestionsMap = { cart: [], paddock: [], edit: [] };
   let csTimer = null, csRemainingMs = 10000, csPaused = false, csShownForOrder = false;
   let wpTimer = null, wpRemainingMs = 10000, wpPaused = false;
@@ -1428,7 +1427,7 @@
     if (cBox && cImg) { if (d.chefImg) { cImg.src = d.chefImg; cBox.classList.add("show"); } else { cImg.removeAttribute("src"); cBox.classList.remove("show"); } }
   }
 
-  /* CÁLCULO AUTOMÁTICO DE DISTÂNCIA (3 FAIXAS + INFORMATIVO DINÂMICO) */
+  /* CÁLCULO AUTOMÁTICO DE DISTÂNCIA (3 FAIXAS + MODO CHUVA + TEMPO ESTIMADO) */
   function haversineRoadKm(lat1, lng1, lat2, lng2) {
     const R = 6371, rad = x => x * Math.PI / 180;
     const dLat = rad(lat2 - lat1), dLng = rad(lng2 - lng1);
@@ -1450,7 +1449,11 @@
   function atualizarFreteAutomaticoPorCoords(latRaw, lngRaw) {
     const lat = parseFloat(latRaw), lng = parseFloat(lngRaw), f = FRETE_CFG;
     const f1Max = Number(f.f1Max || 4), f2Max = Number(f.f2Max || 8);
-    const v1 = Number(f.f1Val ?? 5), v2 = Number(f.f2Val ?? 7), v3 = Number(f.f3Val || 0);
+    const rainAdd = f.rainOn ? Math.max(0, Number(f.rainVal || 0)) : 0;
+    const v1 = Number(f.f1Val ?? 5) + rainAdd;
+    const v2 = Number(f.f2Val ?? 7) + rainAdd;
+    const rawV3 = Number(f.f3Val || 0);
+    const v3 = rawV3 > 0 ? rawV3 + rainAdd : 0;
     const hid = document.getElementById("freight-select");
     isFreightTier3 = false;
     if (!isNaN(lat) && !isNaN(lng)) {
@@ -1477,11 +1480,13 @@
     if (!card || !tit || !sub || !valEl) return;
     const fin = calcCartFinancials(), f = FRETE_CFG, isFree = fin.freeInfo.eligible;
     const f1Max = Number(f.f1Max || 4);
+    const tEnt = f.tempoEntrega ? ` • ⏱️ ${f.tempoEntrega}` : "";
+    const rainNote = (f.rainOn && Number(f.rainVal || 0) > 0) ? " (🌧️ taxa chuva ativa)" : "";
     card.classList.remove("free", "info");
     if (fin.isUnset) {
       card.classList.add("info");
       tit.textContent = "🔎 CALCULE SEU FRETE";
-      sub.textContent = "Digite seu CEP ou endereço acima para calcular a taxa de entrega pela distância.";
+      sub.textContent = `Digite seu CEP ou endereço acima para calcular a taxa pela distância${tEnt}.`;
       valEl.classList.add("hide");
       valEl.textContent = "";
       return;
@@ -1491,20 +1496,20 @@
     if (isFree) {
       card.classList.add("free");
       tit.textContent = kmStr ? `🎉 FRETE GRÁTIS • ${kmStr}` : "🎉 FRETE GRÁTIS LIBERADO";
-      sub.textContent = "Seu pedido atingiu o valor para entrega gratuita!";
+      sub.textContent = `Seu pedido atingiu o valor para entrega gratuita${tEnt}!`;
       valEl.style.color = "#4ade80"; valEl.textContent = "Grátis";
     } else if (fin.isConsult) {
       tit.textContent = kmStr ? `📍 ${kmStr} DA LOJA` : "📍 DISTÂNCIA ESPECIAL";
-      sub.textContent = "Por conta da distância, o frete será confirmado no WhatsApp.";
+      sub.textContent = `Por conta da distância, o frete será confirmado no WhatsApp${tEnt}.`;
       valEl.style.color = "var(--gold)"; valEl.textContent = "A consultar";
     } else if (isFreightTier3) {
       tit.textContent = kmStr ? `📍 ${kmStr} DA LOJA` : `📍 ${f.f3Label || "DISTÂNCIA ESTENDIDA"}`;
-      sub.textContent = `Por conta da distância, o frete será ${fin.freightText}.`;
+      sub.textContent = `Por conta da distância, o frete será ${fin.freightText}${rainNote}${tEnt}.`;
       valEl.style.color = "var(--gold)"; valEl.textContent = fin.freightText;
     } else {
       const faixaLbl = (lastCalcDistKm !== null && lastCalcDistKm <= f1Max) ? (f.f1Label || "Até 4 km") : (f.f2Label || "4 a 8 km");
       tit.textContent = kmStr ? `📍 ${kmStr} DA LOJA (${faixaLbl})` : `📍 TAXA DE ENTREGA (${faixaLbl})`;
-      sub.textContent = "Taxa calculada automaticamente pela distância.";
+      sub.textContent = `Taxa calculada automaticamente${rainNote}${tEnt}.`;
       valEl.style.color = "var(--gold)"; valEl.textContent = fin.freightText;
     }
   }
@@ -1513,14 +1518,14 @@
     const p1 = document.getElementById("pay-method"), p2 = document.getElementById("pay-method-2"), note = document.getElementById("pay-rule-note");
     if (!p1 || !p2) return;
     const prev1 = p1.value, prev2 = p2.value, isRet = orderMode === "retirada";
-    const opts1 = [["Pix", "Pix (QR Code / Copia e Cola)"], ["Cartão de Crédito", "Cartão de Crédito (Link PagBank)"], ["Cartão de Débito", "Cartão de Débito (Link PagBank)"]];
+    const opts1 = [["Pix", "Pix (QR Code / Copia e Cola)"], ["Cartão de Crédito", "Cartão de Crédito (PagBank)"], ["Cartão de Débito", "Cartão de Débito (PagBank)"]];
     const opts2 = [["Pix", "Pix"], ["Cartão de Crédito", "Cartão Crédito"], ["Cartão de Débito", "Cartão Débito"]];
     if (isRet) { opts1.push(["Dinheiro", "Dinheiro (Na Retirada)"]); opts2.push(["Dinheiro", "Dinheiro"]); }
     p1.innerHTML = opts1.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
     p2.innerHTML = opts2.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
     p1.value = opts1.some(([v]) => v === prev1) ? prev1 : "Pix";
     p2.value = opts2.some(([v]) => v === prev2) ? prev2 : (isRet ? "Dinheiro" : "Cartão de Crédito");
-    if (note) note.innerHTML = isRet ? `ℹ️ Na <strong>Retirada na Loja</strong> você pode pagar via <strong>Pix</strong>, <strong>Cartão (Link PagBank)</strong> ou <strong>Dinheiro</strong>.` : `ℹ️ Na <strong>Entrega</strong> aceitamos apenas <strong>Pix</strong> ou <strong>Cartão (Link PagBank)</strong>. Pagamento em dinheiro disponível apenas para <strong>Retirada na Loja</strong>.`;
+    if (note) note.innerHTML = isRet ? `ℹ️ Na <strong>Retirada na Loja</strong> você pode pagar via <strong>Pix</strong>, <strong>Cartão (PagBank)</strong> ou <strong>Dinheiro</strong>.` : `ℹ️ Na <strong>Entrega</strong> aceitamos apenas <strong>Pix</strong> ou <strong>Cartão (PagBank)</strong>. Pagamento em dinheiro disponível apenas para <strong>Retirada na Loja</strong>.`;
   }
 
   /* POP-UP BOAS-VINDAS PADDOCK (10S) */
@@ -1629,9 +1634,12 @@
   function limparCupom() { activeCoupon = null; const inp = document.getElementById("coupon-input"), msg = document.getElementById("coupon-msg"); if (inp) inp.value = ""; if (msg) msg.textContent = ""; saveState(); renderCart(); toast("CUPOM REMOVIDO!"); }
 
   function renderFreteUI() {
-    const f = FRETE_CFG, pEl = document.getElementById("freight-pills"), v1 = Number(f.f1Val || 0), v2 = Number(f.f2Val || 0);
+    const f = FRETE_CFG, pEl = document.getElementById("freight-pills");
+    const rainAdd = f.rainOn ? Math.max(0, Number(f.rainVal || 0)) : 0;
+    const v1 = Number(f.f1Val || 0) + rainAdd, v2 = Number(f.f2Val || 0) + rainAdd;
     if (pEl) {
       pEl.innerHTML = `<span class="info-pill">${esc(f.f1Label)}: ${v1 === 0 ? "Grátis" : fmt(v1)}</span><span class="info-pill">${esc(f.f2Label)}: ${v2 === 0 ? "Grátis" : fmt(v2)}</span>`;
+      if (f.rainOn && rainAdd > 0) pEl.innerHTML += `<span class="info-pill" style="grid-column:1/-1; border-color:var(--blue); color:#7dd3fc;">🌧️ TAXA CHUVA ATIVA (+${fmt(rainAdd)}) • ⏱️ ${esc(f.tempoEntrega || "35-50 min")}</span>`;
       if (f.freeOn && Number(f.freeMin || 0) > 0) pEl.innerHTML += `<span class="info-pill" style="grid-column:1/-1; border-color:var(--green); color:#4ade80;">🚚 FRETE GRÁTIS ACIMA DE ${fmt(f.freeMin)}${f.freeScope === "F1" ? " (" + esc(f.f1Label) + ")" : ""}</span>`;
     }
     const lat = document.getElementById("cust-lat")?.value, lng = document.getElementById("cust-lng")?.value;
@@ -1746,7 +1754,7 @@
     openBottomTab("sacola");
   }
 
-  /* BUSCA DE ENDEREÇO COM BRASILAPI V2 (COORDENADAS PRECISAS) + FALLBACK VIACEP/NOMINATIM */
+  /* BUSCA DE ENDEREÇO COM BRASILAPI V2 + FALLBACK VIACEP/NOMINATIM */
   function buscarEnderecoDinamico(ctx) {
     const ids = ctx === "paddock" ? { s: "pd-addr-search", l: "pd-addr-suggest-list", m: "pd-cep-msg", cep: "pd-cli-cep", rua: "pd-cli-rua", bai: "pd-cli-bairro" }
       : (ctx === "edit" ? { s: "ed-addr-search", l: "ed-addr-suggest-list", m: "ed-cep-msg", cep: "ed-cli-cep", rua: "ed-cli-rua", bai: "ed-cli-bairro" }
@@ -1961,6 +1969,8 @@
   function triggerFinishFlow() {
     if (!Object.keys(cart).length) { toast("ADICIONE PELO MENOS 1 ITEM", true); return; }
     if (!checkStoreOpen()) { toast(getNextOpenMessage(), true); return; }
+    const minDel = Number(FRETE_CFG.minDelivery || 0);
+    if (orderMode === "delivery" && minDel > 0 && getSubtotal() < minDel) { toast(`PEDIDO MÍNIMO PARA DELIVERY: ${fmt(minDel)}`, true); return; }
     const phoneRaw = document.getElementById("cust-phone").value, name = document.getElementById("cust-name").value.trim(), cpfRaw = document.getElementById("cust-cpf").value.trim();
     if (!isValidWhatsBR(phoneRaw)) { toast("INFORME UM WHATSAPP VÁLIDO COM DDD", true); return; }
     if (!name) { toast("INFORME SEU NOME", true); return; }
@@ -1989,23 +1999,54 @@
   function addCrossSellItem(id, btn) { pauseCrossSellTimer(); addItem(id); if (btn) { btn.textContent = "✓ ADICIONADO"; btn.disabled = true; btn.className = "btn-green cs-add-btn"; } }
   function proceedAfterCrossSell() { clearInterval(csTimer); document.getElementById("crosssell-popup-bg").classList.remove("open"); openPaymentPopup(); }
 
+  /* INJETOR EMV AUTOMÁTICO DE VALOR PARA CÓDIGO PAGBANK (000201...) */
+  function injectEmvAmount(rawPayload, valor) {
+    const s = String(rawPayload || "").trim();
+    if (!s.startsWith("000201")) return s;
+    const noCrc = s.replace(/6304[0-9A-Fa-f]{4}$/, "");
+    let i = 0, out = "", inserted = false;
+    while (i + 4 <= noCrc.length) {
+      const id = noCrc.slice(i, i + 2), len = parseInt(noCrc.slice(i + 2, i + 4), 10);
+      if (isNaN(len) || i + 4 + len > noCrc.length) return s;
+      const field = noCrc.slice(i, i + 4 + len);
+      i += 4 + len;
+      if (id === "54") continue;
+      if (id === "58" && !inserted && valor > 0) {
+        out += emvField("54", Number(valor).toFixed(2));
+        inserted = true;
+      }
+      out += field;
+    }
+    if (!inserted && valor > 0) out += emvField("54", Number(valor).toFixed(2));
+    const base = out + "6304";
+    return base + crc16(base);
+  }
+  function copyPagBank() { if (currentPagBankCode) navigator.clipboard.writeText(currentPagBankCode).then(() => toast("CÓDIGO PAGBANK COPIADO!")); }
+
   function openPaymentPopup() {
     const fin = calcCartFinancials();
     document.getElementById("pay-pop-totals").innerHTML = buildTotalsHtml(fin);
     const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Pix";
     const val1 = Math.max(0, Math.min(fin.finalVal, parseDec(document.getElementById("pay-val-1")?.value || 0))), val2 = Math.max(0, Number((fin.finalVal - val1).toFixed(2)));
     const pixVal = pay === "Pix" ? (isSplit ? val1 : fin.finalVal) : (isSplit && pay2 === "Pix" ? val2 : 0);
+    const cardVal = pay.includes("Cartão") ? (isSplit ? val1 : fin.finalVal) : (isSplit && pay2.includes("Cartão") ? val2 : 0);
+    const noAmt = fin.isConsult || fin.isUnset;
     const slot = document.getElementById("pay-pop-slot");
     let html = "";
     if ((pay === "Pix" || (isSplit && pay2 === "Pix")) && PAGAMENTO.pixChave) {
-      const noAmt = fin.isConsult || fin.isUnset;
       currentPixCode = generatePixPayload(PAGAMENTO.pixChave, PAGAMENTO.pixNome, PAGAMENTO.pixCidade, noAmt ? 0 : pixVal);
       html += `<div class="pay-box"><strong style="color:#4ade80; font-size:12px;">PIX AUTOMÁTICO — ${noAmt ? "A CONFIRMAR" : fmt(pixVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR CÓDIGO PIX</button><p style="font-size:11.5px; color:var(--muted);">Após pagar, clique abaixo em <strong>FINALIZAR PEDIDO</strong> e envie o comprovante no WhatsApp.</p></div>`;
     }
     if (pay.includes("Cartão") || (isSplit && pay2.includes("Cartão"))) {
-      html += PAGAMENTO.pagbankLink
-        ? `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO (LINK PAGBANK)</strong><a class="btn-blue" href="${escAttr(PAGAMENTO.pagbankLink)}" target="_blank" rel="noopener">💳 ABRIR LINK PAGBANK</a></div>`
-        : `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO</strong><p style="font-size:12px; color:var(--muted);">Enviaremos o link de pagamento no seu WhatsApp para liberar na chapa.</p></div>`;
+      const pb = String(PAGAMENTO.pagbankLink || "").trim();
+      if (pb.startsWith("000201")) {
+        currentPagBankCode = injectEmvAmount(pb, noAmt ? 0 : cardVal);
+        html += `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">PAGBANK AUTOMÁTICO — ${noAmt ? "A CONFIRMAR" : fmt(cardVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPagBankCode)}" alt="QR PagBank"><button type="button" class="btn-blue" onclick="copyPagBank()">📋 COPIAR CÓDIGO PAGBANK</button><p style="font-size:11.5px; color:var(--muted);">Valor já preenchido! Após pagar, clique em <strong>FINALIZAR PEDIDO</strong>.</p></div>`;
+      } else if (/^https?:\/\//i.test(pb)) {
+        html += `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO (LINK PAGBANK)</strong><a class="btn-blue" href="${escAttr(pb)}" target="_blank" rel="noopener">💳 ABRIR LINK PAGBANK</a></div>`;
+      } else {
+        html += `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO</strong><p style="font-size:12px; color:var(--muted);">Enviaremos o link de pagamento no seu WhatsApp para liberar na chapa.</p></div>`;
+      }
     }
     if (!html) {
       const troco = document.getElementById("cust-troco").value.trim();
@@ -2219,7 +2260,7 @@
     });
   }
 
-  /* ABA ADM 2: PEDIDO MANUAL (WHATSAPP / BALCÃO + CRM) */
+  /* ABA ADM 2: PEDIDO MANUAL */
   function admPopulateManualItems(force) {
     const sel = document.getElementById("adm-m-item");
     if (!sel || (!force && document.activeElement === sel)) return;
@@ -2329,7 +2370,7 @@
     toast(`PEDIDO ${stFinal} REGISTRADO!`); broadcastEcossistema("adm"); await refreshAdmLive(false); switchAdmTab("live");
   }
 
-  /* ABA ADM 3: CUPONS DE DESCONTO */
+  /* ABA ADM 3: CUPONS */
   function admCupomExpiraIso(c) {
     if (!c) return "";
     if (c.expiraExpediente) return String(c.expiraExpediente).slice(0, 10);
@@ -2613,5 +2654,3 @@
 </script>
 </body>
 </html>
-
-     
