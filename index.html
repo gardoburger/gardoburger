@@ -156,13 +156,15 @@
     .dest-desc { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
     .dest-btn { width: 100%; background: var(--orange); color: #fff; border: none; padding: 8px 12px; border-radius: 9px; font-size: 12px; text-transform: uppercase; min-height: 38px; }
 
+    /* ANEXO 1: MENU SUPERIOR DA SACOLA FIXO (STICKY) */
     .checkout-view { display: none; max-width: 580px; margin: 0 auto 24px; padding: 0 10px; width: 100%; }
     .checkout-view.open { display: block; }
-    .sacola-topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 2px 8px; border-bottom: 1px solid var(--border); margin-bottom: 2px; }
+    .sacola-sticky-head { position: sticky; top: 0; z-index: 48; background: rgba(0,0,0,0.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); margin: 0 -10px 12px; padding: 0 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.9); }
+    .sacola-topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 2px 8px; border-bottom: 1px solid var(--border); }
     .sacola-back { width: 36px; min-width: 36px; height: 36px; min-height: 36px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); color: #fff; font-size: 18px; padding: 0; }
     .sacola-title { font-family: var(--font-title); font-size: 15px; letter-spacing: 1px; color: #fff; }
     .sacola-clear { background: transparent; border: none; color: #f87171; font-size: 12px; min-height: 34px; padding: 0 6px; text-transform: uppercase; }
-    .mode-underline-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1.5px solid var(--border); margin-bottom: 12px; }
+    .mode-underline-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1.5px solid var(--border); }
     .mode-utab { background: transparent; border: none; border-bottom: 3px solid transparent; border-radius: 0; color: var(--muted); font-size: 13px; padding: 10px 6px; min-height: 42px; text-transform: uppercase; letter-spacing: 0.4px; }
     .mode-utab.active { color: var(--orange); border-bottom-color: var(--orange); }
     .cart-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px; }
@@ -171,6 +173,8 @@
     .cart-block-action { background: transparent; border: none; color: var(--orange); font-size: 11.5px; min-height: 28px; padding: 0 4px; text-transform: uppercase; }
     .pickup-store-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #09090c; border: 1px solid #262630; border-left: 4px solid var(--orange); border-radius: 11px; padding: 11px; }
     .pickup-badge-free { background: rgba(34,197,94,0.16); border: 1px solid var(--green); color: #4ade80; font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .coupon-row-grid { display: grid; grid-template-columns: minmax(0, 1fr) 40px 92px; gap: 6px; align-items: end; }
+    .btn-trash-ico { width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 10px; background: #1f1215; border: 1.5px solid var(--red); color: #fca5a5; font-size: 16px; }
 
     .app-tab-view { display: none; max-width: 680px; margin: 8px auto 24px; padding: 0 12px; width: 100%; }
     .app-tab-view.open { display: block; }
@@ -279,15 +283,15 @@
 
   <div class="item-modal-bg" id="item-modal-bg" onclick="if(event.target===this) closeItemModal()"><div class="item-modal-card" id="item-modal-card"></div></div>
 
-  <!-- POP-UP INTELIGENTE DE BOAS-VINDAS PADDOCK (10S — SÓ PARA NÃO LOGADOS) -->
+  <!-- POP-UP INTELIGENTE DE BOAS-VINDAS PADDOCK (10S — MANIPULAÇÃO TOTAL NO ADM) -->
   <div class="dyn-popup-bg" id="paddock-welcome-popup-bg" onclick="if(event.target===this) closeWelcomePaddockPopup()">
     <div class="dyn-popup-card" style="border-color:var(--gold);" onpointerdown="pauseWelcomeTimer()">
       <div class="cs-timer-bar"><div class="cs-timer-fill" id="wp-timer-fill"></div></div>
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeWelcomePaddockPopup()">✕</button>
       <div class="item-modal-body" style="text-align:center; padding-top:16px; gap:10px;">
         <span class="confirm-badge">🏆 CLUBE PADDOCK GARDO • <span id="wp-sec-lbl">10s</span></span>
-        <h3 style="font-family:var(--font-title); font-size:15.5px; color:#fff;">GANHE ATÉ 12% OFF FIXO!</h3>
-        <p style="font-size:13px; color:var(--muted); line-height:1.4;">Faça seu cadastro rápido (leva 20 segundos) para acumular pontos, liberar ofertas exclusivas do <strong>Paddock Gardo</strong> e repetir pedidos em 1 clique.</p>
+        <h3 style="font-family:var(--font-title); font-size:15.5px; color:#fff;" id="wp-title">GANHE ATÉ 12% OFF FIXO!</h3>
+        <p style="font-size:13px; color:var(--muted); line-height:1.4;" id="wp-body">Faça seu cadastro rápido (leva 20 segundos) para acumular pontos, liberar ofertas exclusivas do Paddock Gardo e repetir pedidos em 1 clique.</p>
         <button type="button" class="btn-orange" onclick="goWelcomeToPaddock('cad')">🏆 QUERO ME CADASTRAR (É RÁPIDO)</button>
         <button type="button" class="btn-sec" onclick="goWelcomeToPaddock('login')">🔑 JÁ TENHO CADASTRO</button>
         <button type="button" class="btn-link-subtle" onclick="closeWelcomePaddockPopup()">Cadastrar depois • Ver cardápio</button>
@@ -376,22 +380,23 @@
     <div class="app-tab-view" id="cupons-view">
       <div class="section-title">🎟️ CUPONS GARDO BURGER</div>
       <div class="app-card">
-        <p style="font-size:12.5px; color:var(--muted); text-align:center;">Toque em <strong>USAR CUPOM</strong> para aplicar direto na sua sacola.</p>
+        <p style="font-size:12.5px; color:var(--muted); text-align:center;">Selecione um cupom abaixo quando sua sacola atingir o valor mínimo.</p>
         <div id="cupons-vitrine-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
     </div>
 
-    <!-- ABA 3: SACOLA PREMIUM -->
+    <!-- ABA 3: SACOLA PREMIUM (TOPO FIXO) -->
     <div class="checkout-view" id="checkout-view">
-      <div class="sacola-topbar">
-        <button type="button" class="sacola-back" aria-label="Voltar" onclick="openBottomTab('inicio')">‹</button>
-        <span class="sacola-title">SACOLA</span>
-        <button type="button" class="sacola-clear" onclick="limparCarrinho()">Limpar</button>
-      </div>
-
-      <div class="mode-underline-tabs">
-        <button type="button" class="mode-utab active" id="btn-delivery" onclick="setMode('delivery')">Entrega</button>
-        <button type="button" class="mode-utab" id="btn-retirada" onclick="setMode('retirada')">Retirada</button>
+      <div class="sacola-sticky-head">
+        <div class="sacola-topbar">
+          <button type="button" class="sacola-back" aria-label="Voltar" onclick="openBottomTab('inicio')">‹</button>
+          <span class="sacola-title">SACOLA</span>
+          <button type="button" class="sacola-clear" onclick="limparCarrinho()">Limpar</button>
+        </div>
+        <div class="mode-underline-tabs">
+          <button type="button" class="mode-utab active" id="btn-delivery" onclick="setMode('delivery')">Entrega</button>
+          <button type="button" class="mode-utab" id="btn-retirada" onclick="setMode('retirada')">Retirada</button>
+        </div>
       </div>
 
       <div class="cart-block" id="delivery-fields">
@@ -453,17 +458,18 @@
         </div>
       </div>
 
-      <!-- CAMPO CUPOM 100% PADRONIZADO + SINCRONIZADO -->
+      <!-- CUPOM PADRONIZADO + ÍCONE LIXEIRA PARA LIMPAR -->
       <div class="cart-block">
         <div class="cart-block-head">
           <span class="cart-block-title">🎟️ Cupom</span>
           <button type="button" class="cart-block-action" onclick="openBottomTab('cupons')">Ver cupons ›</button>
         </div>
-        <div class="two-col" style="grid-template-columns:1.35fr 0.65fr;">
+        <div class="coupon-row-grid">
           <div class="field">
             <label for="coupon-input">CÓDIGO DO CUPOM</label>
             <input type="text" id="coupon-input" class="input upper-input" placeholder="DIGITE O CÓDIGO">
           </div>
+          <button type="button" class="btn-trash-ico" aria-label="Limpar cupom" onclick="limparCupom()">🗑️</button>
           <button type="button" class="btn-orange" style="height:40px;" onclick="applyCoupon()">APLICAR</button>
         </div>
         <div id="coupon-msg" style="font-size:11.5px; font-weight:800;"></div>
@@ -609,7 +615,7 @@
         <div class="sticky-adm-nav">
           <nav class="adm-tabs">
             <button type="button" class="adm-tab-btn btn-tile active" id="adm-tab-live" onclick="switchAdmTab('live')"><span class="t-ico">⚡</span><span class="t-lbl">PEDIDOS</span></button>
-            <button type="button" class="adm-tab-btn btn-tile" id="adm-tab-msgs" onclick="switchAdmTab('msgs')"><span class="t-ico">💬</span><span class="t-lbl">MENSAGENS</span></button>
+            <button type="button" class="adm-tab-btn btn-tile" id="adm-tab-msgs" onclick="switchAdmTab('msgs')"><span class="t-ico">💬</span><span class="t-lbl">MSGS & POP-UP</span></button>
             <button type="button" class="adm-tab-btn btn-tile" id="adm-tab-modulos" onclick="switchAdmTab('modulos')"><span class="t-ico">🛠️</span><span class="t-lbl">PAINÉIS</span></button>
           </nav>
         </div>
@@ -633,7 +639,19 @@
           <div id="adm-live-list"></div>
         </div>
 
+        <!-- CONTROLE TOTAL DA POP-UP INICIAL + MENSAGENS -->
         <div id="adm-panel-msgs" class="adm-subpanel">
+          <div class="app-card" style="border-color:var(--gold);">
+            <h3 style="font-size:14px; text-transform:uppercase; color:var(--gold);">🏆 POP-UP INICIAL (BOAS-VINDAS PADDOCK)</h3>
+            <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-wp-on" style="width:18px; height:18px; accent-color:var(--orange);"> Ativar pop-up ao abrir o site (não logados)</label>
+            <div class="two-col">
+              <div class="field"><label for="adm-wp-sec">DURAÇÃO (SEG)</label><input type="number" id="adm-wp-sec" min="3" max="30" value="10"></div>
+              <button type="button" class="btn-sec" style="height:40px;" onclick="testarWelcomePopupAdm()">👁️ TESTAR AGORA</button>
+            </div>
+            <div class="field"><label for="adm-wp-title">TÍTULO</label><input type="text" id="adm-wp-title" class="input upper-input"></div>
+            <div class="field"><label for="adm-wp-body">TEXTO DA POP-UP</label><textarea id="adm-wp-body" class="input"></textarea></div>
+          </div>
+
           <div class="app-card">
             <h3 style="font-size:14px; text-transform:uppercase; color:var(--gold);">✏️ MENSAGENS DOS BOTÕES</h3>
             <p style="font-size:11.5px; color:var(--muted);">Variáveis: <strong>{NOME}</strong>, <strong>{PEDIDO}</strong>, <strong>{TOTAL}</strong>, <strong>{PIX}</strong></p>
@@ -642,7 +660,7 @@
             <div class="field"><label for="msg-tpl-rota">ROTA ENTREGA</label><textarea id="msg-tpl-rota" class="input"></textarea></div>
             <div class="field"><label for="msg-tpl-pronto">PRONTO RETIRADA</label><textarea id="msg-tpl-pronto" class="input"></textarea></div>
             <div class="field"><label for="msg-tpl-entregue">ENTREGUE / AVALIAÇÃO</label><textarea id="msg-tpl-entregue" class="input"></textarea></div>
-            <button type="button" class="btn-green" onclick="salvarMensagensAdm()">💾 SALVAR MENSAGENS</button>
+            <button type="button" class="btn-green" onclick="salvarMensagensAdm()">💾 SALVAR TUDO NA PLANILHA</button>
           </div>
         </div>
 
@@ -704,7 +722,11 @@
     badgeOpen: "GRID ABERTO AGORA", badgeClosed: "ESTAMOS NO BOX AJUSTANDO A COZINHA", secDestTitle: "DESTAQUES DO DIA",
     themePrimary: "#FF4F00", themeGold: "#F5A623", crossSellOn: true, crossSellSec: 10,
     crossSellItem1: "", crossSellItem2: "", up2Key: "BACON", up3Key: "MOLHO", sealMob: true, sealText: "IMAGEM ILUSTRATIVA",
-    loyaltyOn: true, admMsgs: Object.assign({}, DEFAULT_ADM_MSGS)
+    loyaltyOn: true,
+    welcomeOn: true, welcomeSec: 10,
+    welcomeTitle: "GANHE ATÉ 12% OFF FIXO!",
+    welcomeBody: "Faça seu cadastro rápido (leva 20 segundos) para acumular pontos, liberar ofertas exclusivas do Paddock Gardo e repetir pedidos em 1 clique.",
+    admMsgs: Object.assign({}, DEFAULT_ADM_MSGS)
   };
 
   let SITE_CFG = Object.assign({}, DEFAULT_SITE_CFG);
@@ -749,22 +771,25 @@
   function getSavedClientAuth() { try { const s = JSON.parse(localStorage.getItem(PADDOCK_CLI_KEY) || "null"); return (s && s.cpf && s.senha) ? s : null; } catch (e) { return null; } }
   function isClientLoggedIn() { return !!getSavedClientAuth(); }
 
-  /* POP-UP INTELIGENTE DE BOAS-VINDAS PADDOCK (10S — SÓ NÃO LOGADOS, MÁX 1X/DIA) */
-  function maybeShowWelcomePaddockPopup() {
-    if (isClientLoggedIn()) return;
-    try { if (localStorage.getItem(WP_SEEN_KEY) === isoToday()) return; } catch (e) {}
-    const pd = window.PADDOCK_REGRAS_SITE || {};
-    if (pd.ativo === false || pd.ocultarSaldoSite) return;
-    try { localStorage.setItem(WP_SEEN_KEY, isoToday()); } catch (e) {}
-    wpPaused = false; wpRemainingMs = 10000;
+  /* POP-UP INTELIGENTE DE BOAS-VINDAS (100% CONTROLÁVEL NO ADM) */
+  function openWelcomePaddockPopup(forceTest) {
+    if (!forceTest) {
+      if (SITE_CFG.welcomeOn === false || isClientLoggedIn()) return;
+      try { if (localStorage.getItem(WP_SEEN_KEY) === isoToday()) return; } catch (e) {}
+      try { localStorage.setItem(WP_SEEN_KEY, isoToday()); } catch (e) {}
+    }
+    const totalSec = Math.max(3, Number(SITE_CFG.welcomeSec || 10));
+    wpPaused = false; wpRemainingMs = totalSec * 1000;
+    document.getElementById("wp-title").textContent = (SITE_CFG.welcomeTitle || DEFAULT_SITE_CFG.welcomeTitle).toUpperCase();
+    document.getElementById("wp-body").textContent = SITE_CFG.welcomeBody || DEFAULT_SITE_CFG.welcomeBody;
     document.getElementById("wp-timer-fill").style.width = "100%";
-    document.getElementById("wp-sec-lbl").textContent = "10s";
+    document.getElementById("wp-sec-lbl").textContent = totalSec + "s";
     document.getElementById("paddock-welcome-popup-bg").classList.add("open");
     clearInterval(wpTimer);
     wpTimer = setInterval(() => {
       if (wpPaused) return;
       wpRemainingMs -= 100;
-      document.getElementById("wp-timer-fill").style.width = Math.max(0, (wpRemainingMs / 10000) * 100) + "%";
+      document.getElementById("wp-timer-fill").style.width = Math.max(0, (wpRemainingMs / (totalSec * 1000)) * 100) + "%";
       document.getElementById("wp-sec-lbl").textContent = Math.ceil(wpRemainingMs / 1000) + "s";
       if (wpRemainingMs <= 0) closeWelcomePaddockPopup();
     }, 100);
@@ -773,11 +798,18 @@
   function closeWelcomePaddockPopup() { clearInterval(wpTimer); document.getElementById("paddock-welcome-popup-bg").classList.remove("open"); }
   function goWelcomeToPaddock(mode) {
     closeWelcomePaddockPopup();
+    openAppView("cardapio");
     openBottomTab("paddock");
     setTimeout(() => {
       const target = document.getElementById(mode === "login" ? "pd-login-cpf" : "pd-cli-cpf");
       if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.focus(); }
     }, 180);
+  }
+  function testarWelcomePopupAdm() {
+    SITE_CFG.welcomeSec = Math.max(3, Number(document.getElementById("adm-wp-sec")?.value || 10));
+    SITE_CFG.welcomeTitle = document.getElementById("adm-wp-title")?.value.trim() || DEFAULT_SITE_CFG.welcomeTitle;
+    SITE_CFG.welcomeBody = document.getElementById("adm-wp-body")?.value.trim() || DEFAULT_SITE_CFG.welcomeBody;
+    openWelcomePaddockPopup(true);
   }
 
   function parseImgMeta(raw) { const s = String(raw || "").trim(); return { cleanUrl: s.replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim() }; }
@@ -813,6 +845,7 @@
   }
 
   function isCouponValidNow(c) { if (!c || !c.ativo) return false; const exp = c.expiraExpediente ? String(c.expiraExpediente).slice(0, 10) : ""; return !(exp && exp < getExpedienteBaseIsoSite()); }
+  function isCouponEligible(code) { if (!code) return false; const c = CUPONS[code]; return !!(isCouponValidNow(c) && getSubtotal() >= Number(c.minimo || 0)); }
   function getDaySchedule(diaIdx) { const d = (HORARIO.horariosPorDia || {})[diaIdx] || (HORARIO.horariosPorDia || {})[String(diaIdx)] || {}; return { abertura: cleanHHMM(d.abertura, HORARIO.abertura), fechamento: cleanHHMM(d.fechamento, HORARIO.fechamento) }; }
   function checkStoreOpen() { if (HORARIO.modoManual === "ABERTO") return true; if (HORARIO.modoManual === "FECHADO") return false; const n = new Date(), dia = n.getDay(), m = n.getHours() * 60 + n.getMinutes(); if (!HORARIO.diasAbertos.includes(dia)) return false; const h = getDaySchedule(dia); return m >= toMin(h.abertura) && m < toMin(h.fechamento); }
   function getNextOpenMessage() { const n = new Date(), dia = n.getDay(), m = n.getHours() * 60 + n.getMinutes(), dias = HORARIO.diasAbertos || [], h = getDaySchedule(dia); if (dias.includes(dia) && m < toMin(h.abertura)) return `ABRIMOS LOGO MAIS ÀS ${fmtHora(h.abertura)}`; for (let o = 1; o <= 7; o++) { const p = (dia + o) % 7; if (dias.includes(p)) return `ABRIMOS ${o === 1 ? "AMANHÃ" : DIAS_EXTENSO[p]} ÀS ${fmtHora(getDaySchedule(p).abertura)}`; } return `ABRIMOS ÀS ${fmtHora(HORARIO.abertura)}`; }
@@ -835,22 +868,32 @@
     DESTAQUES = data.destaques || [];
     window.PADDOCK_REGRAS_SITE = data.paddockRegras || { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10 };
     if (isFirstLoad) loadState();
-    if (activeCoupon && !isCouponValidNow(CUPONS[activeCoupon])) { activeCoupon = null; syncCouponInputUI(); }
+    syncCouponInputUI();
     renderFreteUI(); renderMenu();
     if (activeBottomTab === "cupons") renderCuponsVitrine();
     if (activeBottomTab === "sacola") renderCart();
   }
 
+  /* REGRA RIGOROSA DO CUPOM: SÓ CARREGA SE SELECIONADO E DENTRO DOS REQUISITOS */
   function syncCouponInputUI() {
     const inp = document.getElementById("coupon-input"), msg = document.getElementById("coupon-msg");
     if (!inp) return;
-    if (activeCoupon && isCouponValidNow(CUPONS[activeCoupon])) {
+    if (activeCoupon && isCouponEligible(activeCoupon)) {
       inp.value = activeCoupon;
       if (msg) { msg.style.color = "#4ade80"; msg.textContent = `✓ Cupom ${activeCoupon} aplicado (${CUPONS[activeCoupon].desc})!`; }
     } else {
-      activeCoupon = null; inp.value = "";
+      activeCoupon = null;
+      inp.value = "";
       if (msg) msg.textContent = "";
     }
+  }
+  function limparCupom() {
+    activeCoupon = null;
+    const inp = document.getElementById("coupon-input"), msg = document.getElementById("coupon-msg");
+    if (inp) inp.value = "";
+    if (msg) msg.textContent = "";
+    saveState(); renderCart();
+    toast("CUPOM REMOVIDO!");
   }
 
   function renderFreteUI() {
@@ -941,7 +984,7 @@
 
   function filterCat(cat) { currentCat = cat; renderMenu(); }
   function addItem(id) { const it = MENU.find(i => i.id === id); if (!lojaAberta) { toast(getNextOpenMessage(), true); return; } if (!it || it.pausado) return; cart[id] = (cart[id] || 0) + 1; saveState(); renderMenu(); if (activeBottomTab === "sacola") renderCart(); }
-  function remItem(id) { if (!cart[id]) return; cart[id]--; if (cart[id] <= 0) delete cart[id]; saveState(); renderMenu(); if (activeBottomTab === "sacola") renderCart(); }
+  function remItem(id) { if (!cart[id]) return; cart[id]--; if (cart[id] <= 0) delete cart[id]; if (activeCoupon && !isCouponEligible(activeCoupon)) { activeCoupon = null; syncCouponInputUI(); } saveState(); renderMenu(); if (activeBottomTab === "sacola") renderCart(); }
   function updateCartBadge() { const c = Object.values(cart).reduce((a, b) => a + b, 0), el = document.getElementById("bnav-cart-badge"); if (el) { el.textContent = c; el.classList.toggle("show", c > 0); } }
   function getSubtotal() { return Object.entries(cart).reduce((a, [id, q]) => { const it = MENU.find(x => x.id === id); return a + (it ? it.price * q : 0); }, 0); }
   function getDiscount(sub) { if (!activeCoupon) return 0; const c = CUPONS[activeCoupon]; if (!isCouponValidNow(c) || sub < Number(c.minimo || 0)) return 0; return c.tipo === "porcentagem" ? (sub * c.valor) / 100 : Math.min(c.valor, sub); }
@@ -956,14 +999,25 @@
   function closeItemModal() { document.getElementById("item-modal-bg").classList.remove("open"); }
 
   function renderCuponsVitrine() {
-    const box = document.getElementById("cupons-vitrine-list"), keys = Object.keys(CUPONS).filter(k => isCouponValidNow(CUPONS[k]));
+    const box = document.getElementById("cupons-vitrine-list"), keys = Object.keys(CUPONS).filter(k => isCouponValidNow(CUPONS[k])), sub = getSubtotal();
     if (!keys.length) { box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:18px; font-size:13px;">Nenhum cupom ativo no momento.</div>`; return; }
     box.innerHTML = keys.map(k => {
-      const c = CUPONS[k], isSel = activeCoupon === k;
-      return `<div class="coupon-ticket"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="coupon-code-pill">🎟️ ${esc(k)}</span><strong style="color:#4ade80;">${esc(c.desc)}</strong></div><div style="font-size:12px; color:var(--muted);">Pedido mínimo: <strong>${fmt(c.minimo || 0)}</strong></div><button type="button" class="${isSel ? 'btn-green' : 'btn-orange'}" onclick="aplicarCupomVitrine('${escJs(k)}')">${isSel ? '✓ CUPOM SELECIONADO' : '✅ USAR CUPOM NA SACOLA'}</button></div>`;
+      const c = CUPONS[k], isSel = activeCoupon === k && isCouponEligible(k), falta = Math.max(0, Number(c.minimo || 0) - sub);
+      return `<div class="coupon-ticket"><div style="display:flex; justify-content:space-between; align-items:center;"><span class="coupon-code-pill">🎟️ ${esc(k)}</span><strong style="color:#4ade80;">${esc(c.desc)}</strong></div><div style="font-size:12px; color:var(--muted);">Pedido mínimo: <strong>${fmt(c.minimo || 0)}</strong>${falta > 0 ? ` • <span style="color:#fbbf24;">Faltam ${fmt(falta)} na sacola</span>` : ` • <span style="color:#4ade80;">✓ Liberado</span>`}</div><button type="button" class="${isSel ? 'btn-green' : 'btn-orange'}" onclick="aplicarCupomVitrine('${escJs(k)}')">${isSel ? '✓ CUPOM APLICADO' : '✅ USAR CUPOM NA SACOLA'}</button></div>`;
     }).join("");
   }
-  function aplicarCupomVitrine(code) { activeCoupon = code; syncCouponInputUI(); saveState(); toast(`CUPOM ${code} APLICADO!`); openBottomTab(Object.keys(cart).length ? "sacola" : "inicio"); }
+  function aplicarCupomVitrine(code) {
+    const c = CUPONS[code], sub = getSubtotal();
+    if (!c || !isCouponValidNow(c)) { toast("CUPOM INDISPONÍVEL", true); return; }
+    if (sub < Number(c.minimo || 0)) {
+      activeCoupon = null; syncCouponInputUI(); saveState();
+      toast(`PEDIDO MÍNIMO DE ${fmt(c.minimo)} PARA USAR ${code}`, true);
+      return;
+    }
+    activeCoupon = code; syncCouponInputUI(); saveState();
+    toast(`CUPOM ${code} APLICADO!`);
+    openBottomTab("sacola");
+  }
 
   function buscarEnderecoDinamico(ctx) {
     const ids = ctx === "paddock" ? { s: "pd-addr-search", l: "pd-addr-suggest-list", m: "pd-cep-msg", cep: "pd-cli-cep", rua: "pd-cli-rua", bai: "pd-cli-bairro" }
@@ -1018,12 +1072,19 @@
   function toggleSplitPay() { const on = !!document.getElementById("pay-split-toggle")?.checked; document.getElementById("pay-split-fields").style.display = on ? "flex" : "none"; saveState(); renderCart(); }
 
   function applyCoupon() {
-    const code = document.getElementById("coupon-input").value.trim().toUpperCase(), msg = document.getElementById("coupon-msg"), sub = getSubtotal();
+    const inp = document.getElementById("coupon-input"), code = inp.value.trim().toUpperCase(), msg = document.getElementById("coupon-msg"), sub = getSubtotal();
     if (!code) { activeCoupon = null; msg.textContent = ""; saveState(); renderCart(); return; }
     const c = CUPONS[code];
-    if (!c || !isCouponValidNow(c)) { activeCoupon = null; msg.style.color = "#f87171"; msg.textContent = "Cupom inválido ou expirado."; }
-    else if (sub < Number(c.minimo || 0)) { activeCoupon = null; msg.style.color = "#f87171"; msg.textContent = `Mínimo: ${fmt(c.minimo)}.`; }
-    else { activeCoupon = code; msg.style.color = "#4ade80"; msg.textContent = `✓ Cupom ${code} aplicado!`; }
+    if (!c || !isCouponValidNow(c)) {
+      activeCoupon = null; inp.value = "";
+      msg.style.color = "#f87171"; msg.textContent = "Cupom inválido ou expirado.";
+    } else if (sub < Number(c.minimo || 0)) {
+      activeCoupon = null; inp.value = "";
+      msg.style.color = "#f87171"; msg.textContent = `Pedido mínimo de ${fmt(c.minimo)} para este cupom.`;
+    } else {
+      activeCoupon = code; inp.value = code;
+      msg.style.color = "#4ade80"; msg.textContent = `✓ Cupom ${code} aplicado (${c.desc})!`;
+    }
     saveState(); renderCart();
   }
 
@@ -1072,6 +1133,7 @@
 
   function renderCart() {
     const list = document.getElementById("cart-items-list"), entries = Object.entries(cart), btnFin = document.getElementById("btn-finish-order");
+    if (activeCoupon && !isCouponEligible(activeCoupon)) { activeCoupon = null; syncCouponInputUI(); }
     if (!entries.length) {
       list.innerHTML = `<div style="text-align:center; padding:18px 8px; color:var(--muted);">🛒 Sacola vazia.<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">VER CARDÁPIO</button></div>`;
       document.getElementById("totals-box").innerHTML = "";
@@ -1309,7 +1371,7 @@
   }
   function pedirNovamente(pedidoId) { const p = myOrdersCache.find(x => x.id === pedidoId); if (!p || !Array.isArray(p.itens)) return; p.itens.forEach(it => { const m = MENU.find(x => x.id === it.id && x.ativo && !x.pausado); if (m) cart[m.id] = (cart[m.id] || 0) + Number(it.qty || 1); }); saveState(); renderMenu(); openBottomTab("sacola"); }
 
-  /* CENTRAL GERENCIAL ADM (100% PADRONIZADA) */
+  /* CENTRAL GERENCIAL ADM (MSGS + CONTROLE TOTAL POP-UP INICIAL) */
   function openAdmAuth() {
     if (!ADMIN_PIN) { try { ADMIN_PIN = localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) {} }
     if (ADMIN_PIN) { openAppView("adm"); return; }
@@ -1330,12 +1392,26 @@
   function stopAdmLive() { if (admLiveTimer) { clearInterval(admLiveTimer); admLiveTimer = null; } }
   async function atualizarTudoAdmOnline() { await Promise.all([syncSheetRealtime(true), refreshAdmLive(true)]); }
 
-  function loadAdmMsgInputs() { const m = Object.assign({}, DEFAULT_ADM_MSGS, SITE_CFG.admMsgs || {}); document.getElementById("msg-tpl-chapa").value = m.CHAPA; document.getElementById("msg-tpl-pix").value = m.PIX; document.getElementById("msg-tpl-rota").value = m.ROTA; document.getElementById("msg-tpl-pronto").value = m.PRONTO; document.getElementById("msg-tpl-entregue").value = m.ENTREGUE; }
+  function loadAdmMsgInputs() {
+    const m = Object.assign({}, DEFAULT_ADM_MSGS, SITE_CFG.admMsgs || {});
+    document.getElementById("adm-wp-on").checked = SITE_CFG.welcomeOn !== false;
+    document.getElementById("adm-wp-sec").value = Number(SITE_CFG.welcomeSec || 10);
+    document.getElementById("adm-wp-title").value = SITE_CFG.welcomeTitle || DEFAULT_SITE_CFG.welcomeTitle;
+    document.getElementById("adm-wp-body").value = SITE_CFG.welcomeBody || DEFAULT_SITE_CFG.welcomeBody;
+    document.getElementById("msg-tpl-chapa").value = m.CHAPA;
+    document.getElementById("msg-tpl-pix").value = m.PIX;
+    document.getElementById("msg-tpl-rota").value = m.ROTA;
+    document.getElementById("msg-tpl-pronto").value = m.PRONTO;
+    document.getElementById("msg-tpl-entregue").value = m.ENTREGUE;
+  }
   async function salvarMensagensAdm() {
-    const admMsgs = { CHAPA: document.getElementById("msg-tpl-chapa").value.trim() || DEFAULT_ADM_MSGS.CHAPA, PIX: document.getElementById("msg-tpl-pix").value.trim() || DEFAULT_ADM_MSGS.PIX, ROTA: document.getElementById("msg-tpl-rota").value.trim() || DEFAULT_ADM_MSGS.ROTA, PRONTO: document.getElementById("msg-tpl-pronto").value.trim() || DEFAULT_ADM_MSGS.PRONTO, ENTREGUE: document.getElementById("msg-tpl-entregue").value.trim() || DEFAULT_ADM_MSGS.ENTREGUE };
-    SITE_CFG.admMsgs = admMsgs;
+    SITE_CFG.welcomeOn = !!document.getElementById("adm-wp-on").checked;
+    SITE_CFG.welcomeSec = Math.max(3, Number(document.getElementById("adm-wp-sec").value || 10));
+    SITE_CFG.welcomeTitle = (document.getElementById("adm-wp-title").value.trim() || DEFAULT_SITE_CFG.welcomeTitle).toUpperCase();
+    SITE_CFG.welcomeBody = document.getElementById("adm-wp-body").value.trim() || DEFAULT_SITE_CFG.welcomeBody;
+    SITE_CFG.admMsgs = { CHAPA: document.getElementById("msg-tpl-chapa").value.trim() || DEFAULT_ADM_MSGS.CHAPA, PIX: document.getElementById("msg-tpl-pix").value.trim() || DEFAULT_ADM_MSGS.PIX, ROTA: document.getElementById("msg-tpl-rota").value.trim() || DEFAULT_ADM_MSGS.ROTA, PRONTO: document.getElementById("msg-tpl-pronto").value.trim() || DEFAULT_ADM_MSGS.PRONTO, ENTREGUE: document.getElementById("msg-tpl-entregue").value.trim() || DEFAULT_ADM_MSGS.ENTREGUE };
     const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateConfig", pin: ADMIN_PIN, key: "siteCustomConfig", value: JSON.stringify(SITE_CFG) }) })).json();
-    if (r?.ok) { broadcastEcossistema("adm"); toast("MENSAGENS SALVAS!"); } else toast("ERRO AO SALVAR", true);
+    if (r?.ok) { broadcastEcossistema("adm"); toast("POP-UP E MENSAGENS SALVOS!"); } else toast("ERRO AO SALVAR", true);
   }
   function handleAdmSearchInput(el) { if (!el) return; const raw = el.value.trim(); if (/^\+?55[\s\d()-]{8,}$/.test(raw)) el.value = formatWhatsGardo(raw, true); renderAdmLiveOrders(); }
 
@@ -1410,7 +1486,7 @@
   function copyPix() { if (currentPixCode) navigator.clipboard.writeText(currentPixCode).then(() => toast("CÓDIGO PIX COPIADO!")); }
 
   function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, orderMode, activeCoupon, name: document.getElementById("cust-name").value, cpf: document.getElementById("cust-cpf").value, phone: document.getElementById("cust-phone").value, freight: document.getElementById("freight-select").value, cep: document.getElementById("cust-cep").value, rua: document.getElementById("cust-rua").value, bairro: document.getElementById("cust-bairro").value, num: document.getElementById("cust-num").value, comp: document.getElementById("cust-comp").value, ref: document.getElementById("cust-ref").value, lat: document.getElementById("cust-lat").value, lng: document.getElementById("cust-lng").value, pay: document.getElementById("pay-method").value, troco: document.getElementById("cust-troco").value, obs: document.getElementById("cust-obs").value })); } catch (e) {} }
-  function loadState() { try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (!d) return; if (d.cart) cart = d.cart; if (d.orderMode) orderMode = d.orderMode; if (d.activeCoupon && isCouponValidNow(CUPONS[d.activeCoupon])) { activeCoupon = d.activeCoupon; } else { activeCoupon = null; } syncCouponInputUI(); ["name","cpf","phone","cep","rua","bairro","num","comp","ref","lat","lng","pay","troco","obs"].forEach(k => { const el = document.getElementById(k === "pay" ? "pay-method" : "cust-" + k); if (el && d[k]) el.value = d[k]; }); setMode(orderMode, true); } catch (e) {} }
+  function loadState() { try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (!d) return; if (d.cart) cart = d.cart; if (d.orderMode) orderMode = d.orderMode; activeCoupon = (d.activeCoupon && isCouponEligible(d.activeCoupon)) ? d.activeCoupon : null; syncCouponInputUI(); ["name","cpf","phone","cep","rua","bairro","num","comp","ref","lat","lng","pay","troco","obs"].forEach(k => { const el = document.getElementById(k === "pay" ? "pay-method" : "cust-" + k); if (el && d[k]) el.value = d[k]; }); setMode(orderMode, true); } catch (e) {} }
 
   async function syncSheetRealtime(noCache) {
     if (isSyncingSheet) return; isSyncingSheet = true;
@@ -1420,7 +1496,7 @@
     let hasCache = false;
     try { const raw = localStorage.getItem(CACHE_KEY); if (raw) { const d = JSON.parse(raw); if (d?.ok) { applySheetPayload(d, true); hasCache = true; } } } catch (e) {}
     try { const d = await (await fetch(API_URL + "?nocache=1&t=" + Date.now(), { redirect: "follow", cache: "no-store" })).json(); if (d?.ok) applySheetPayload(d, !hasCache); } catch (e) {}
-    setTimeout(maybeShowWelcomePaddockPopup, 1400);
+    setTimeout(() => openWelcomePaddockPopup(false), 1200);
     setInterval(() => { if (!document.hidden) { syncSheetRealtime(false); if (activeBottomTab === "pedidos") carregarMeusPedidos(); } }, 5000);
     if (syncChannel) syncChannel.onmessage = ev => { if (!ev.data || ev.data.source !== "cardapio") syncSheetRealtime(true); };
     window.addEventListener("storage", ev => { if (ev.key === SYNC_PULSE_KEY) syncSheetRealtime(true); });
