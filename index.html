@@ -635,15 +635,279 @@
     </nav>
   </div>
 
-  <!-- INSTITUCIONAL & LGPD -->
+    <!-- INSTITUCIONAL & LGPD (ESTRUTURA OFICIAL COMPLETA) -->
+  <style>
+    .emp-wrap { max-width: 1080px; margin: 0 auto; padding: 14px 4px 40px; display: flex; flex-direction: column; gap: 16px; }
+    .emp-hero-box { text-align: center; padding: 10px 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .emp-pill-top { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 900; letter-spacing: 1px; color: #ff8c52; border: 1px solid rgba(255,79,0,0.45); background: rgba(255,79,0,0.08); padding: 4px 12px; border-radius: 999px; text-transform: uppercase; }
+    .emp-big-title { font-family: var(--font-title); font-size: clamp(22px, 5vw, 36px); letter-spacing: 2px; color: #fff; text-transform: uppercase; }
+    .emp-big-title span { color: var(--orange); }
+    .emp-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+    @media (max-width: 680px) { .emp-grid-2 { grid-template-columns: 1fr; } }
+    .emp-act-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #fff; text-align: left; width: 100%; }
+    .emp-act-card.hi { border-color: rgba(255,79,0,0.65); background: linear-gradient(135deg, #1a0d07 0%, #111114 70%); }
+    .emp-act-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .emp-act-ico { width: 34px; height: 34px; min-width: 34px; border-radius: 9px; background: #1c1c24; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .emp-act-card.hi .emp-act-ico { background: rgba(255,79,0,0.16); border-color: var(--orange); }
+    .emp-act-t { font-size: 12.5px; font-weight: 900; text-transform: uppercase; color: #fff; display: block; }
+    .emp-act-s { font-size: 11px; color: var(--muted); font-weight: 500; display: block; margin-top: 2px; }
+    .emp-sec-head { font-family: var(--font-title); font-size: clamp(12px, 2.5vw, 15px); letter-spacing: 1px; text-transform: uppercase; color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; margin-top: 6px; }
+    .emp-sec-head::before, .emp-sec-head::after { content: ""; flex: 1; max-width: 48px; height: 1.5px; background: var(--orange); }
+    .emp-google-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .emp-score-badge { font-family: var(--font-f1); font-size: 22px; font-weight: 900; color: #fff; border: 2px solid var(--gold); background: rgba(245,166,35,0.12); padding: 4px 12px; border-radius: 9px; }
+    .emp-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 720px) { .emp-grid-3 { grid-template-columns: 1fr; } }
+    .emp-rev-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; text-align: left; }
+    .emp-radar-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 10px; }
+    @media (max-width: 720px) { .emp-radar-grid { grid-template-columns: 1fr; } }
+    .emp-map-box { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; }
+    .emp-map-box iframe { width: 100%; height: 230px; border: 0; filter: invert(90%) hue-rotate(180deg) contrast(95%); }
+    .emp-map-foot { display: flex; justify-content: space-between; gap: 6px; padding: 8px 10px; font-size: 9.5px; font-weight: 900; color: var(--orange); background: #09090c; border-top: 1px solid var(--border); text-transform: uppercase; }
+    .emp-eng-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px; text-align: left; display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
+    .emp-eng-card.open-det { border-color: var(--orange); }
+    .emp-eng-num { font-family: var(--font-f1); font-size: 12px; color: var(--orange); font-weight: 900; }
+    .emp-eng-det { display: none; font-size: 12px; color: var(--muted); line-height: 1.4; margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--border); }
+    .emp-eng-card.open-det .emp-eng-det { display: block; }
+    .emp-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .emp-stat-box { background: #08080b; border: 1px solid var(--border); border-radius: 10px; padding: 11px 8px; text-align: center; }
+    .emp-stat-val { font-family: var(--font-f1); font-size: 17px; color: var(--orange); font-weight: 900; display: block; }
+    .emp-stat-lbl { font-size: 9.5px; color: var(--muted); font-weight: 800; text-transform: uppercase; margin-top: 2px; display: block; }
+    .emp-lgpd-banner { background: var(--surface); border: 1.5px solid var(--orange); border-radius: 13px; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .priv-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: left; display: flex; flex-direction: column; gap: 4px; }
+    .priv-tag { font-size: 10px; font-weight: 900; color: var(--orange); letter-spacing: 0.6px; text-transform: uppercase; }
+    .priv-h { font-size: 14px; font-weight: 900; color: #fff; text-transform: uppercase; }
+    .priv-p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  </style>
+
   <div id="app-empresa">
-    <div class="frozen-header"><div class="frozen-inner"><div class="emp-cmd-left"><span class="emp-cmd-tag">🏁 GARDO BURGER</span><span class="emp-cmd-title">SOBRE A NOSSA CHAPA</span></div><button type="button" class="emp-cmd-btn" onclick="openAppView('cardapio')">🍔 CARDÁPIO →</button></div></div>
-    <div class="scroll-body"><div class="scroll-inner" style="padding-top:12px;"><div class="app-card"><h2 style="font-family:var(--font-title); font-size:17px; color:var(--orange);">GARDO BURGER — GOIÂNIA</h2><p style="font-size:13.5px; color:var(--muted);">Potência no Sabor • Velocidade no Delivery. Rua Tupi, Qd 27 - Lt 23, Setor Urias Magalhães, Goiânia - GO.</p><div class="two-col"><a class="btn-orange" href="https://www.instagram.com/gardoburger/" target="_blank" rel="noopener">📸 @GARDOBURGER</a><a class="btn-green" href="https://wa.me/5562982851065" target="_blank" rel="noopener">💬 WHATSAPP</a></div><button type="button" class="btn-sec" onclick="openAppView('privacy')">🔒 POLÍTICA DE PRIVACIDADE (LGPD)</button></div></div></div>
+    <div class="frozen-header">
+      <div class="frozen-inner">
+        <div class="emp-cmd-left">
+          <span class="emp-cmd-tag">🏁 PIT STOP GARDO BURGER</span>
+          <span class="emp-cmd-title">QUERO MONTAR MEU GRID</span>
+        </div>
+        <button type="button" class="emp-cmd-btn" onclick="openAppView('cardapio')">🍔 FAZER PEDIDO →</button>
+      </div>
+    </div>
+    <div class="scroll-body" id="empresa-scroll">
+      <div class="scroll-inner emp-wrap">
+        <div class="emp-hero-box">
+          <span class="emp-pill-top">• COZINHA CRONOMETRADA • SETOR URIAS MAGALHÃES, GOIÂNIA</span>
+          <h2 class="emp-big-title">GARDO <span>BURGER</span></h2>
+        </div>
+
+        <div class="emp-grid-2">
+          <a class="emp-act-card" href="https://www.instagram.com/gardoburger/" target="_blank" rel="noopener">
+            <div class="emp-act-left"><span class="emp-act-ico">📸</span><div><span class="emp-act-t">SIGA @GARDOBURGER</span><span class="emp-act-s">Bastidores da chapa, ofertas e novidades</span></div></div>
+            <span style="color:var(--orange);">⚡</span>
+          </a>
+          <button type="button" class="emp-act-card hi" onclick="openAppView('cardapio')">
+            <div class="emp-act-left"><span class="emp-act-ico">⭐</span><div><span class="emp-act-t">FAZER PEDIDO</span><span class="emp-act-s">Monte seu burger direto no GRID</span></div></div>
+            <span style="color:var(--orange);">→</span>
+          </button>
+          <a class="emp-act-card" href="https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!" target="_blank" rel="noopener">
+            <div class="emp-act-left"><span class="emp-act-ico">💬</span><div><span class="emp-act-t">WHATSAPP DIRETO</span><span class="emp-act-s">(62) 98285-1065 • Atendimento</span></div></div>
+            <span style="color:var(--orange);">→</span>
+          </a>
+          <button type="button" class="emp-act-card hi" onclick="document.getElementById('emp-radar-sec')?.scrollIntoView({behavior:'smooth'})">
+            <div class="emp-act-left"><span class="emp-act-ico">📍</span><div><span class="emp-act-t">RADAR DE ENTREGA</span><span class="emp-act-s">Verifique se seu setor está no raio de 7 km</span></div></div>
+            <span style="color:var(--orange);">↓</span>
+          </button>
+        </div>
+
+        <div class="emp-sec-head">PROVA SOCIAL • AVALIAÇÕES NO GOOGLE</div>
+        <div class="emp-google-bar">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="emp-score-badge">5.0</span>
+            <div style="text-align:left;">
+              <div style="color:var(--gold); font-size:13px; letter-spacing:1px;">★★★★★</div>
+              <div style="font-size:11.5px; color:var(--muted);">Nota máxima no Google • Clientes reais em Goiânia</div>
+            </div>
+          </div>
+          <a class="btn-orange" style="width:auto; padding:0 14px;" href="https://www.google.com/search?q=GARDO+BURGER+Goiania" target="_blank" rel="noopener">VER AVALIAÇÕES NO GOOGLE</a>
+        </div>
+        <div class="emp-grid-3">
+          <div class="emp-rev-card">
+            <div style="color:var(--gold); font-size:12px; text-align:right;">★★★★★</div>
+            <p style="font-size:12.5px; color:#e4e4ec; line-height:1.4;">"Hambúrguer surreal de bom! Carne suculenta, pão brioche macio e o molho supremo é diferenciado. Chegou quentinho e rápido."</p>
+            <span style="font-size:10px; font-weight:900; color:#4ade80;">✓ AVALIAÇÃO GOOGLE VERIFICADA</span>
+          </div>
+          <div class="emp-rev-card">
+            <div style="color:var(--gold); font-size:12px; text-align:right;">★★★★★</div>
+            <p style="font-size:12.5px; color:#e4e4ec; line-height:1.4;">"Melhor burger artesanal da região norte de Goiânia. Geleia de bacon perfeita e atendimento nota 10."</p>
+            <span style="font-size:10px; font-weight:900; color:#4ade80;">✓ AVALIAÇÃO GOOGLE VERIFICADA</span>
+          </div>
+          <div class="emp-rev-card">
+            <div style="color:var(--gold); font-size:12px; text-align:right;">★★★★★</div>
+            <p style="font-size:12.5px; color:#e4e4ec; line-height:1.4;">"Padrão altíssimo em cada detalhe, desde a embalagem até o ponto da carne. Virei cliente fixo da Gardo!"</p>
+            <span style="font-size:10px; font-weight:900; color:#4ade80;">✓ AVALIAÇÃO GOOGLE VERIFICADA</span>
+          </div>
+        </div>
+
+        <div class="emp-sec-head" id="emp-radar-sec">RADAR DE ENTREGA & GEOLOCALIZAÇÃO</div>
+        <div class="emp-radar-grid">
+          <div class="emp-map-box">
+            <iframe title="Mapa GARDO BURGER" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-16.6432,-49.2869&z=15&output=embed"></iframe>
+            <div class="emp-map-foot"><span>📡 RADAR F1 • RAIO EXPRESSO 7 KM</span><span>BASE: SETOR URIAS MAGALHÃES</span></div>
+          </div>
+          <div class="app-card" style="margin-bottom:0; justify-content:space-between;">
+            <div style="text-align:center;">
+              <strong style="font-size:13px; color:#fff; text-transform:uppercase;">📍 VERIFIQUE SEU SETOR</strong>
+              <p style="font-size:11.5px; color:var(--muted); margin-top:3px;">Digite o nome do seu bairro em Goiânia para consultar cobertura da entrega expressa:</p>
+            </div>
+            <div class="field">
+              <input type="text" id="emp-radar-inp" class="input upper-input" placeholder="EX: GOIÂNIA 2, BALNEÁRIO, FINSOCIAL..." oninput="consultarRadarSetor()">
+            </div>
+            <div id="emp-radar-res" style="font-size:11.5px; color:var(--muted); text-align:center; line-height:1.35;">
+              Base Operacional: Rua Tupi, Setor Urias Magalhães (CEP 74565-650)<br><strong style="color:var(--gold);">Digite seu setor acima para ativar o radar.</strong>
+            </div>
+            <button type="button" class="btn-orange" onclick="openAppView('cardapio')">⭐ FAZER PEDIDO NO CARDÁPIO</button>
+            <a class="btn-sec" href="https://www.google.com/maps/dir/?api=1&destination=-16.6432,-49.2869" target="_blank" rel="noopener">🧭 TRAÇAR ROTA (RETIRADA NA LOJA)</a>
+          </div>
+        </div>
+
+        <div class="emp-sec-head">ENGENHARIA GARDO BURGER</div>
+        <div class="emp-grid-3">
+          <div class="emp-eng-card" onclick="this.classList.toggle('open-det')">
+            <span class="emp-eng-num">01</span>
+            <strong style="font-size:13px; color:#fff;">BLEND BOVINO ARTESANAL</strong>
+            <span style="font-size:10.5px; color:var(--orange); font-weight:900;">• TOQUE PARA DETALHES</span>
+            <div class="emp-eng-det">Cortes bovinos selecionados moídos diariamente, selados em alta temperatura para máxima suculência e crosta perfeita.</div>
+          </div>
+          <div class="emp-eng-card" onclick="this.classList.toggle('open-det')">
+            <span class="emp-eng-num">02</span>
+            <strong style="font-size:13px; color:#fff;">MOLHO SUPREMO ZERO CONSERVANTES</strong>
+            <span style="font-size:10.5px; color:var(--orange); font-weight:900;">• TOQUE PARA DETALHES</span>
+            <div class="emp-eng-det">Receita autoral produzida em pequenos lotes na nossa cozinha, sem aditivos químicos ou conservantes industriais.</div>
+          </div>
+          <div class="emp-eng-card" onclick="this.classList.toggle('open-det')">
+            <span class="emp-eng-num">03</span>
+            <strong style="font-size:13px; color:#fff;">OPERAÇÃO CRONOMETRADA</strong>
+            <span style="font-size:10.5px; color:var(--orange); font-weight:900;">• TOQUE PARA DETALHES</span>
+            <div class="emp-eng-det">Fluxo de chapa inspirado no automobilismo: montagem precisa, embalagem térmica e despacho ágil para chegar quente.</div>
+          </div>
+        </div>
+
+        <div class="emp-sec-head">O CHEF & A CURADORIA</div>
+        <div class="emp-grid-2" style="align-items:center;">
+          <div class="app-card" style="margin-bottom:0; text-align:left;">
+            <strong style="font-size:13.5px; color:var(--gold); text-transform:uppercase;">ALAN LIZARDO • FUNDADOR</strong>
+            <p style="font-size:12.5px; color:var(--muted); line-height:1.5;">A GARDO BURGER nasceu em Goiânia unindo a alta gastronomia artesanal com a precisão do automobilismo. Cada burger sai da chapa sem atalhos, com insumos selecionados e foco total na experiência de entrega.</p>
+          </div>
+          <div class="emp-stats-grid">
+            <div class="emp-stat-box"><span class="emp-stat-val">100%</span><span class="emp-stat-lbl">BLEND ARTESANAL</span></div>
+            <div class="emp-stat-box"><span class="emp-stat-val">0%</span><span class="emp-stat-lbl">CONSERVANTES</span></div>
+            <div class="emp-stat-box"><span class="emp-stat-val">7 KM</span><span class="emp-stat-lbl">ENTREGA EXPRESSA</span></div>
+            <div class="emp-stat-box"><span class="emp-stat-val">18H30</span><span class="emp-stat-lbl">QUA A DOMINGO</span></div>
+          </div>
+        </div>
+
+        <div class="emp-lgpd-banner">
+          <div style="text-align:left;">
+            <strong style="font-size:12.5px; color:#fff; text-transform:uppercase;">🛡️ SEGURANÇA & POLÍTICA DE PRIVACIDADE (LGPD)</strong>
+            <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Transparência total sobre como protegemos seus dados nos pedidos e no Paddock Gardo.</div>
+          </div>
+          <button type="button" class="btn-sec" style="width:auto; padding:0 14px;" onclick="openAppView('privacy')">LER POLÍTICA DE PRIVACIDADE →</button>
+        </div>
+
+        <div class="emp-sec-head">CONECTE-SE & FAÇA SEU PEDIDO</div>
+        <div class="emp-grid-2">
+          <a class="emp-act-card" href="https://www.instagram.com/gardoburger/" target="_blank" rel="noopener">
+            <div class="emp-act-left"><span class="emp-act-ico">📸</span><div><span class="emp-act-t">SIGA @GARDOBURGER</span><span class="emp-act-s">Bastidores da chapa, ofertas e novidades</span></div></div>
+            <span style="color:var(--orange);">⚡</span>
+          </a>
+          <button type="button" class="emp-act-card hi" onclick="openAppView('cardapio')">
+            <div class="emp-act-left"><span class="emp-act-ico">⭐</span><div><span class="emp-act-t">FAZER PEDIDO</span><span class="emp-act-s">Monte seu burger direto no GRID</span></div></div>
+            <span style="color:var(--orange);">→</span>
+          </button>
+          <a class="emp-act-card" href="https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!" target="_blank" rel="noopener">
+            <div class="emp-act-left"><span class="emp-act-ico">💬</span><div><span class="emp-act-t">WHATSAPP DIRETO</span><span class="emp-act-s">(62) 98285-1065 • Atendimento</span></div></div>
+            <span style="color:var(--orange);">→</span>
+          </a>
+          <button type="button" class="emp-act-card hi" onclick="document.getElementById('emp-radar-sec')?.scrollIntoView({behavior:'smooth'})">
+            <div class="emp-act-left"><span class="emp-act-ico">📍</span><div><span class="emp-act-t">RADAR DE ENTREGA</span><span class="emp-act-s">Verifique se seu setor está no raio de 7 km</span></div></div>
+            <span style="color:var(--orange);">↑</span>
+          </button>
+        </div>
+
+        <div style="text-align:center; font-size:11px; color:var(--muted); padding-top:8px; border-top:1px solid var(--border);">
+          GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- POLÍTICA DE PRIVACIDADE OFICIAL (ESTRUTURA COMPLETA LGPD) -->
   <div id="app-privacy">
-    <div class="frozen-header"><div class="frozen-inner"><button type="button" class="btn-back-priv" onclick="openAppView('empresa')">← VOLTAR</button><span style="font-size:11px; font-weight:900; color:var(--muted);">LGPD • LEI 13.709/2018</span></div></div>
-    <div class="scroll-body"><div class="scroll-inner" style="padding-top:12px;"><div class="app-card"><h3>POLÍTICA DE PRIVACIDADE</h3><p style="font-size:13px; color:var(--muted);">Coletamos apenas os dados necessários para entrega, atendimento via WhatsApp e programa de pontos Paddock Gardo. Contato: (62) 98285-1065.</p></div></div></div>
+    <div class="frozen-header">
+      <div class="frozen-inner">
+        <button type="button" class="btn-back-priv" onclick="openAppView('empresa')">← VOLTAR AO INÍCIO</button>
+        <span style="font-size:10px; font-weight:900; color:var(--muted); text-transform:uppercase;">DOCUMENTO OFICIAL • LGPD (LEI Nº 13.709/2018)</span>
+      </div>
+    </div>
+    <div class="scroll-body">
+      <div class="scroll-inner emp-wrap" style="max-width:860px; gap:10px;">
+        <div class="emp-hero-box" style="padding-bottom:6px;">
+          <h2 class="emp-big-title" style="font-size:clamp(19px, 4.5vw, 30px);">POLÍTICA DE <span>PRIVACIDADE</span></h2>
+          <p style="font-size:12.5px; color:var(--muted); max-width:620px;">Na GARDO BURGER, a disciplina e o respeito aos detalhes também valem para a segurança dos seus dados.</p>
+        </div>
+
+        <div class="priv-card">
+          <span class="priv-tag">01 / COLETA DE DADOS</span>
+          <span class="priv-h">QUAIS INFORMAÇÕES COLETAMOS</span>
+          <p class="priv-p">Coletamos apenas os dados necessários para preparar, entregar e confirmar o seu pedido.</p>
+        </div>
+        <div class="priv-card">
+          <span class="priv-tag">02 / FINALIDADE</span>
+          <span class="priv-h">COMO UTILIZAMOS SEUS DADOS</span>
+          <p class="priv-p">Processamento de entregas em Goiânia, confirmações via WhatsApp, pontos do <strong>Paddock Gardo</strong> e obrigações legais.</p>
+        </div>
+        <div class="priv-card">
+          <span class="priv-tag">03 / PAGAMENTOS & SEGURANÇA</span>
+          <span class="priv-h">PROTEÇÃO DE DADOS FINANCEIROS</span>
+          <p class="priv-p">Não armazenamos dados de cartão; pagamentos seguem via Pix e PagBank.</p>
+        </div>
+        <div class="priv-card">
+          <span class="priv-tag">04 / COMPARTILHAMENTO</span>
+          <span class="priv-h">SEUS DADOS NÃO SÃO VENDIDOS</span>
+          <p class="priv-p">Sem comercialização de dados pessoais.</p>
+        </div>
+        <div class="priv-card">
+          <span class="priv-tag">05 / SEUS DIREITOS (LGPD)</span>
+          <span class="priv-h">CONTROLE TOTAL SOBRE SUAS INFORMAÇÕES</span>
+          <p class="priv-p">Solicitações via WhatsApp: <strong>(62) 98285-1065</strong>.</p>
+        </div>
+
+        <div class="app-card" style="border-color:var(--orange); text-align:center; align-items:center; gap:10px; margin-top:4px;">
+          <strong style="font-size:13px; color:#fff;">GARDO BURGER Goiânia</strong>
+          <button type="button" class="btn-orange" style="max-width:300px;" onclick="openAppView('empresa')">← VOLTAR AO INÍCIO DA GARDO BURGER</button>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <script>
+    let empRadarTimer = null;
+    function consultarRadarSetor() {
+      const q = (document.getElementById("emp-radar-inp")?.value || "").trim(), res = document.getElementById("emp-radar-res");
+      clearTimeout(empRadarTimer);
+      if (!res) return;
+      if (q.length < 3) { res.innerHTML = 'Base Operacional: Rua Tupi, Setor Urias Magalhães (CEP 74565-650)<br><strong style="color:var(--gold);">Digite seu setor acima para ativar o radar.</strong>'; return; }
+      res.innerHTML = '📡 Consultando distância no radar...';
+      empRadarTimer = setTimeout(() => {
+        fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(q + ", Goiania, GO")}`)
+          .then(r => r.json()).then(arr => {
+            if (!arr || !arr[0]) { res.innerHTML = '⚠️ Setor não localizado. Tente o nome completo do bairro.'; return; }
+            const km = haversineRoadKm(LOJA_GEO.lat, LOJA_GEO.lng, parseFloat(arr[0].lat), parseFloat(arr[0].lon));
+            const kmStr = String(km).replace(".", ",");
+            if (km <= 4) res.innerHTML = `<strong style="color:#4ade80;">✅ COBERTURA EXPRESSA (${kmStr} km)</strong><br>Taxa padrão: ${fmt(FRETE_CFG.f1Val || 5)}`;
+            else if (km <= 8) res.innerHTML = `<strong style="color:#4ade80;">✅ COBERTURA ATIVA (${kmStr} km)</strong><br>Taxa padrão: ${fmt(FRETE_CFG.f2Val || 7)}`;
+            else res.innerHTML = `<strong style="color:var(--gold);">📍 DISTÂNCIA ESTIMADA: ${kmStr} km</strong><br>Entrega via consulta de rota no WhatsApp.`;
+          }).catch(() => { res.innerHTML = 'Não foi possível consultar agora.'; });
+      }, 450);
+    }
+  </script>
+
 
   <!-- CENTRAL GERENCIAL ADM -->
   <div id="app-adm">
