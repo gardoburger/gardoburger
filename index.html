@@ -172,7 +172,15 @@
     .cart-block-action { background: transparent; border: none; color: var(--orange); font-size: 11.5px; min-height: 28px; padding: 0 4px; text-transform: uppercase; }
     .pickup-store-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #09090c; border: 1px solid #262630; border-left: 4px solid var(--orange); border-radius: 11px; padding: 11px; }
     .pickup-badge-free { background: rgba(34,197,94,0.16); border: 1px solid var(--green); color: #4ade80; font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
-    .coupon-row-grid { display: grid; grid-template-columns: minmax(0, 1fr) 40px 92px; gap: 6px; align-items: end; }
+
+    /* CARTÃO FIXO DE FRETE AUTOMÁTICO POR DISTÂNCIA */
+    .freight-auto-card { background: #09090c; border: 1.5px solid var(--orange); border-radius: 11px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .freight-auto-card.free { border-color: var(--green); background: #07190e; }
+    .freight-auto-left { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+    .freight-auto-title { font-size: 11.5px; font-weight: 900; color: #fff; text-transform: uppercase; }
+    .freight-auto-sub { font-size: 11px; color: var(--muted); }
+    .freight-auto-val { font-size: 14.5px; font-weight: 900; color: var(--gold); white-space: nowrap; }
+    .pay-rule-note { background: #09090c; border-left: 3px solid var(--gold); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
     .btn-trash-ico { width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 10px; background: #1f1215; border: 1.5px solid var(--red); color: #fca5a5; font-size: 16px; }
 
     .app-tab-view { display: none; max-width: 680px; margin: 8px auto 24px; padding: 0 12px; width: 100%; }
@@ -315,7 +323,7 @@
     </div>
   </div>
 
-  <!-- NOVA POP-UP DE PAGAMENTO FINAL (PÓS CROSS-SELL COM VALOR EXATO ATUALIZADO) -->
+  <!-- POP-UP DE PAGAMENTO FINAL (PÓS CROSS-SELL COM VALOR EXATO ATUALIZADO) -->
   <div class="dyn-popup-bg" id="payment-popup-bg" onclick="if(event.target===this) closePaymentPopup()">
     <div class="dyn-popup-card" style="border-color:var(--green);">
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePaymentPopup()">✕</button>
@@ -330,7 +338,7 @@
     </div>
   </div>
 
-  <!-- POP-UP PEDIDO RECEBIDO (COERENTE COM PAGAMENTO PENDENTE) -->
+  <!-- POP-UP PEDIDO RECEBIDO -->
   <div class="dyn-popup-bg" id="order-done-popup-bg" onclick="if(event.target===this) closeOrderDonePopup()">
     <div class="dyn-popup-card" style="border-color:var(--gold);">
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeOrderDonePopup()">✕</button>
@@ -349,7 +357,7 @@
     </div>
   </div>
 
-  <!-- MODAL SELETOR DE MENSAGEM EXTRA (ADM — ANEXO 5) -->
+  <!-- MODAL SELETOR DE MENSAGEM EXTRA (ADM) -->
   <div class="dyn-popup-bg" id="extra-msg-modal" onclick="if(event.target===this) closeExtraMsgModal()">
     <div class="dyn-popup-card" style="border-color:var(--gold);">
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeExtraMsgModal()">✕</button>
@@ -408,12 +416,12 @@
     <div class="app-tab-view" id="cupons-view">
       <div class="section-title">🎟️ CUPONS GARDO BURGER</div>
       <div class="app-card">
-        <p style="font-size:12.5px; color:var(--muted); text-align:center;">Selecione um cupom abaixo quando sua sacola atingir o valor mínimo.</p>
+        <p style="font-size:12.5px; color:var(--muted); text-align:center;">Selecione um cupom abaixo quando sua sacola atingir o valor mínimo. (Apenas 1 cupom por pedido)</p>
         <div id="cupons-vitrine-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
     </div>
 
-    <!-- ABA 3: SACOLA PREMIUM (SEM QR CODE AQUI — VAI PARA POP-UP PÓS CROSS-SELL) -->
+    <!-- ABA 3: SACOLA PREMIUM -->
     <div class="checkout-view" id="checkout-view">
       <div class="sacola-sticky-head">
         <div class="sacola-topbar">
@@ -427,6 +435,7 @@
         </div>
       </div>
 
+      <!-- FRETE FIXO AUTOMÁTICO POR DISTÂNCIA (SEM SELETOR MANUAL) -->
       <div class="cart-block" id="delivery-fields">
         <div class="cart-block-head"><span class="cart-block-title">📍 Entregar no endereço</span></div>
         <div class="field">
@@ -435,11 +444,15 @@
           <div id="addr-suggest-list" class="addr-suggest-list"></div>
           <div id="cep-msg" style="font-size:11.5px; font-weight:700; color:var(--muted);"></div>
         </div>
-        <input type="hidden" id="cust-lat"><input type="hidden" id="cust-lng">
-        <div class="two-col">
-          <div class="field"><label for="cust-cep">CEP</label><input type="tel" id="cust-cep" maxlength="9" placeholder="00000-000" oninput="saveState()"></div>
-          <div class="field"><label for="freight-select">TAXA *</label><select id="freight-select" class="input-compact" onchange="saveState(); renderCart();"></select></div>
+        <input type="hidden" id="cust-lat"><input type="hidden" id="cust-lng"><input type="hidden" id="freight-select" value="5|Até 4 km (R$ 5,00)">
+        <div class="freight-auto-card" id="freight-auto-card">
+          <div class="freight-auto-left">
+            <span class="freight-auto-title" id="freight-auto-title">📍 TAXA DE ENTREGA</span>
+            <span class="freight-auto-sub" id="freight-auto-sub">Informe seu CEP ou rua para calcular pela distância</span>
+          </div>
+          <span class="freight-auto-val" id="freight-auto-val">R$ 5,00</span>
         </div>
+        <div class="field"><label for="cust-cep">CEP</label><input type="tel" id="cust-cep" maxlength="9" placeholder="00000-000" oninput="saveState()"></div>
         <div class="field"><label for="cust-rua">RUA / AVENIDA *</label><input type="text" id="cust-rua" class="upper-input" placeholder="NOME DA RUA" oninput="saveState()"></div>
         <div class="field"><label for="cust-bairro">BAIRRO / SETOR *</label><input type="text" id="cust-bairro" class="upper-input" placeholder="SETOR / BAIRRO" oninput="saveState()"></div>
         <div class="two-col">
@@ -486,39 +499,38 @@
         </div>
       </div>
 
+      <!-- ANEXO 6: CUPOM EM LARGURA TOTAL + BOTÕES SIMÉTRICOS ABAIXO + TRAVA 1 CUPOM -->
       <div class="cart-block">
         <div class="cart-block-head">
           <span class="cart-block-title">🎟️ Cupom</span>
           <button type="button" class="cart-block-action" onclick="openBottomTab('cupons')">Ver cupons ›</button>
         </div>
-        <div class="coupon-row-grid">
-          <div class="field">
-            <label for="coupon-input">CÓDIGO DO CUPOM</label>
-            <input type="text" id="coupon-input" class="input upper-input" placeholder="DIGITE O CÓDIGO">
-          </div>
-          <button type="button" class="btn-trash-ico" aria-label="Limpar cupom" onclick="limparCupom()">🗑️</button>
-          <button type="button" class="btn-orange" style="height:40px;" onclick="applyCoupon()">APLICAR</button>
+        <div class="field">
+          <label for="coupon-input" style="white-space:nowrap;">CÓDIGO DO CUPOM</label>
+          <input type="text" id="coupon-input" class="input upper-input" placeholder="DIGITE O CÓDIGO DO CUPOM">
         </div>
-        <div id="coupon-msg" style="font-size:11.5px; font-weight:800;"></div>
+        <div class="two-col">
+          <button type="button" class="btn-del-fast" style="height:40px;" onclick="limparCupom()">🗑️ LIMPAR</button>
+          <button type="button" class="btn-orange" style="height:40px;" onclick="applyCoupon()">✅ APLICAR</button>
+        </div>
+        <div style="font-size:11px; color:var(--muted); text-align:center;">ℹ️ Aceito apenas 1 cupom por pedido.</div>
+        <div id="coupon-msg" style="font-size:11.5px; font-weight:800; text-align:center;"></div>
       </div>
 
+      <!-- ANEXO 3: PAGAMENTO CLARO (DINHEIRO SÓ RETIRADA) -->
       <div class="cart-block">
         <div class="cart-block-head"><span class="cart-block-title">💳 Pagamento</span></div>
+        <div class="pay-rule-note" id="pay-rule-note">ℹ️ Na entrega aceitamos apenas <strong>Pix</strong> ou <strong>Cartão (Link PagBank)</strong>. Pagamento em dinheiro disponível apenas para <strong>Retirada na Loja</strong>.</div>
         <div class="field">
           <label for="pay-method">FORMA DE PAGAMENTO *</label>
-          <select id="pay-method" onchange="saveState(); renderCart();">
-            <option value="Pix">Pix (QR Code / Copia e Cola)</option>
-            <option value="Cartão de Crédito">Cartão de Crédito (PagBank)</option>
-            <option value="Cartão de Débito">Cartão de Débito (PagBank)</option>
-            <option value="Dinheiro">Dinheiro</option>
-          </select>
+          <select id="pay-method" onchange="saveState(); renderCart();"></select>
         </div>
         <div class="split-pay-box">
           <label style="display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:900; cursor:pointer;"><input type="checkbox" id="pay-split-toggle" style="width:17px; height:17px; accent-color:var(--orange);" onchange="toggleSplitPay()"> Dividir em 2 formas</label>
           <div id="pay-split-fields" style="display:none; flex-direction:column; gap:7px;">
             <div class="two-col">
               <div class="field"><label for="pay-val-1">VALOR 1ª FORMA</label><input type="number" id="pay-val-1" step="0.01" min="0" placeholder="20.00" oninput="saveState(); renderCart();"></div>
-              <div class="field"><label for="pay-method-2">2ª FORMA</label><select id="pay-method-2" onchange="saveState(); renderCart();"><option value="Dinheiro">Dinheiro</option><option value="Pix">Pix</option><option value="Cartão de Crédito">Cartão de Crédito</option><option value="Cartão de Débito">Cartão de Débito</option></select></div>
+              <div class="field"><label for="pay-method-2">2ª FORMA</label><select id="pay-method-2" class="input-compact" onchange="saveState(); renderCart();"></select></div>
             </div>
             <div class="split-rest-pill" id="pay-split-rest">Restante: R$ 0,00</div>
           </div>
@@ -665,7 +677,6 @@
           <div id="adm-live-list"></div>
         </div>
 
-        <!-- CONTROLE TOTAL: POP-UP INICIAL + MENSAGENS PADRÃO + MENSAGENS EXTRAS -->
         <div id="adm-panel-msgs" class="adm-subpanel">
           <div class="app-card" style="border-color:var(--gold);">
             <h3 style="font-size:14px; text-transform:uppercase; color:var(--gold);">🏆 POP-UP INICIAL (BOAS-VINDAS PADDOCK)</h3>
@@ -688,7 +699,6 @@
             <div class="field"><label for="msg-tpl-entregue">ENTREGUE / AVALIAÇÃO</label><textarea id="msg-tpl-entregue" class="input"></textarea></div>
           </div>
 
-          <!-- ANEXO 4: ADICIONAR E REMOVER MENSAGENS EXTRAS -->
           <div class="app-card" style="border-color:var(--orange);">
             <h3 style="font-size:14px; text-transform:uppercase; color:var(--gold);">➕ MENSAGENS EXTRAS</h3>
             <div id="adm-extra-msgs-list" style="display:flex; flex-direction:column; gap:8px;"></div>
@@ -781,7 +791,7 @@
   let csTimer = null, csRemainingMs = 10000, csPaused = false, csShownForOrder = false;
   let wpTimer = null, wpRemainingMs = 10000, wpPaused = false;
   let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), firstAdmLoad = true, loggedClientData = null;
-  let extraMsgTargetPedidoId = "";
+  let extraMsgTargetPedidoId = "", lastCalcDistKm = null;
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -809,6 +819,94 @@
   function broadcastEcossistema(src) { const ts = String(Date.now()); try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {} try { if (syncChannel) syncChannel.postMessage({ ts, source: src || "cardapio" }); } catch (e) {} }
   function getSavedClientAuth() { try { const s = JSON.parse(localStorage.getItem(PADDOCK_CLI_KEY) || "null"); return (s && s.cpf && s.senha) ? s : null; } catch (e) { return null; } }
   function isClientLoggedIn() { return !!getSavedClientAuth(); }
+
+  /* CÁLCULO AUTOMÁTICO DE DISTÂNCIA (HAVERSINE + FATOR VIÁRIO 1.25) */
+  function haversineRoadKm(lat1, lng1, lat2, lng2) {
+    const R = 6371, rad = x => x * Math.PI / 180;
+    const dLat = rad(lat2 - lat1), dLng = rad(lng2 - lng1);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
+    return Number((R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.25).toFixed(1));
+  }
+
+  function atualizarFreteAutomaticoPorCoords(latRaw, lngRaw) {
+    const lat = parseFloat(latRaw), lng = parseFloat(lngRaw);
+    const f = FRETE_CFG, v1 = Number(f.f1Val || 5), v2 = Number(f.f2Val || 7);
+    const hid = document.getElementById("freight-select");
+    if (!isNaN(lat) && !isNaN(lng)) {
+      const km = haversineRoadKm(LOJA_GEO.lat, LOJA_GEO.lng, lat, lng);
+      lastCalcDistKm = km;
+      if (km <= 4) {
+        hid.value = `${v1}|${f.f1Label} (${v1 === 0 ? "Grátis" : fmt(v1)})`;
+      } else if (km <= 8) {
+        hid.value = `${v2}|${f.f2Label} (${v2 === 0 ? "Grátis" : fmt(v2)})`;
+      } else {
+        hid.value = `consultar|${f.f3Label}`;
+      }
+    } else {
+      lastCalcDistKm = null;
+      hid.value = `${v1}|${f.f1Label} (${v1 === 0 ? "Grátis" : fmt(v1)})`;
+    }
+    updateFreightAutoCardUI();
+    saveState();
+    renderCart();
+  }
+
+  function updateFreightAutoCardUI() {
+    const card = document.getElementById("freight-auto-card"), tit = document.getElementById("freight-auto-title"), sub = document.getElementById("freight-auto-sub"), valEl = document.getElementById("freight-auto-val");
+    if (!card || !tit || !sub || !valEl) return;
+    const fin = calcCartFinancials(), f = FRETE_CFG;
+    const isFree = fin.freeInfo.eligible;
+    card.classList.toggle("free", isFree);
+    if (isFree) {
+      tit.textContent = lastCalcDistKm !== null ? `🎉 FRETE GRÁTIS • ${String(lastCalcDistKm).replace(".", ",")} KM` : "🎉 FRETE GRÁTIS LIBERADO";
+      sub.textContent = "Seu pedido atingiu o valor para entrega gratuita!";
+      valEl.style.color = "#4ade80"; valEl.textContent = "Grátis";
+    } else if (fin.isConsult) {
+      tit.textContent = lastCalcDistKm !== null ? `📍 ${String(lastCalcDistKm).replace(".", ",")} KM DA LOJA` : "📍 ACIMA DE 8 KM";
+      sub.textContent = "Taxa confirmada no WhatsApp conforme rota";
+      valEl.style.color = "var(--gold)"; valEl.textContent = "A consultar";
+    } else if (lastCalcDistKm !== null) {
+      const faixaLbl = lastCalcDistKm <= 4 ? f.f1Label : f.f2Label;
+      tit.textContent = `📍 ${String(lastCalcDistKm).replace(".", ",")} KM DA LOJA (${faixaLbl})`;
+      sub.textContent = "Taxa calculada automaticamente pela distância";
+      valEl.style.color = "var(--gold)"; valEl.textContent = fin.freightText;
+    } else {
+      tit.textContent = `📍 TAXA DE ENTREGA (${f.f1Label})`;
+      sub.textContent = "Busque seu CEP ou rua acima para calcular pela distância";
+      valEl.style.color = "var(--gold)"; valEl.textContent = fin.freightText;
+    }
+  }
+
+  /* OPÇÕES DE PAGAMENTO DINÂMICAS (DINHEIRO APENAS NA RETIRADA) */
+  function renderPayOptions() {
+    const p1 = document.getElementById("pay-method"), p2 = document.getElementById("pay-method-2"), note = document.getElementById("pay-rule-note");
+    if (!p1 || !p2) return;
+    const prev1 = p1.value, prev2 = p2.value;
+    const isRet = orderMode === "retirada";
+    const opts1 = [
+      ["Pix", "Pix (QR Code / Copia e Cola)"],
+      ["Cartão de Crédito", "Cartão de Crédito (Link PagBank)"],
+      ["Cartão de Débito", "Cartão de Débito (Link PagBank)"]
+    ];
+    const opts2 = [
+      ["Pix", "Pix"],
+      ["Cartão de Crédito", "Cartão Crédito"],
+      ["Cartão de Débito", "Cartão Débito"]
+    ];
+    if (isRet) {
+      opts1.push(["Dinheiro", "Dinheiro (Na Retirada)"]);
+      opts2.push(["Dinheiro", "Dinheiro"]);
+    }
+    p1.innerHTML = opts1.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+    p2.innerHTML = opts2.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+    if (opts1.some(([v]) => v === prev1)) p1.value = prev1; else p1.value = "Pix";
+    if (opts2.some(([v]) => v === prev2)) p2.value = prev2; else p2.value = isRet ? "Dinheiro" : "Cartão de Crédito";
+    if (note) {
+      note.innerHTML = isRet
+        ? `ℹ️ Na <strong>Retirada na Loja</strong> você pode pagar via <strong>Pix</strong>, <strong>Cartão (Link PagBank)</strong> ou <strong>Dinheiro</strong>.`
+        : `ℹ️ Na <strong>Entrega</strong> aceitamos apenas <strong>Pix</strong> ou <strong>Cartão (Link PagBank)</strong>. Pagamento em dinheiro disponível apenas para <strong>Retirada na Loja</strong>.`;
+    }
+  }
 
   /* POP-UP BOAS-VINDAS PADDOCK (10S) */
   function openWelcomePaddockPopup(forceTest) {
@@ -863,7 +961,7 @@
     document.getElementById("bnav-" + tab)?.classList.add("active");
     const appEl = document.getElementById("app-cardapio"); if (appEl) appEl.scrollTop = 0;
     if (tab === "cupons") renderCuponsVitrine();
-    else if (tab === "sacola") { syncCouponInputUI(); renderLoyaltyBox(); renderCart(); }
+    else if (tab === "sacola") { renderPayOptions(); syncCouponInputUI(); renderLoyaltyBox(); renderCart(); }
     else if (tab === "paddock") loadPaddockClienteAuto();
     else if (tab === "pedidos") carregarMeusPedidos();
   }
@@ -903,8 +1001,7 @@
     DESTAQUES = data.destaques || [];
     window.PADDOCK_REGRAS_SITE = data.paddockRegras || { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10 };
     if (isFirstLoad) loadState();
-    syncCouponInputUI();
-    renderFreteUI(); renderMenu();
+    renderPayOptions(); syncCouponInputUI(); renderFreteUI(); renderMenu();
     if (activeBottomTab === "cupons") renderCuponsVitrine();
     if (activeBottomTab === "sacola") renderCart();
   }
@@ -923,16 +1020,15 @@
   function limparCupom() { activeCoupon = null; const inp = document.getElementById("coupon-input"), msg = document.getElementById("coupon-msg"); if (inp) inp.value = ""; if (msg) msg.textContent = ""; saveState(); renderCart(); toast("CUPOM REMOVIDO!"); }
 
   function renderFreteUI() {
-    const f = FRETE_CFG, pEl = document.getElementById("freight-pills"), sEl = document.getElementById("freight-select"), prev = sEl ? sEl.value : "";
+    const f = FRETE_CFG, pEl = document.getElementById("freight-pills");
     const v1 = Number(f.f1Val || 0), v2 = Number(f.f2Val || 0);
     if (pEl) {
       pEl.innerHTML = `<span class="info-pill">${esc(f.f1Label)}: ${v1 === 0 ? "Grátis" : fmt(v1)}</span><span class="info-pill">${esc(f.f2Label)}: ${v2 === 0 ? "Grátis" : fmt(v2)}</span>`;
       if (f.freeOn && Number(f.freeMin || 0) > 0) pEl.innerHTML += `<span class="info-pill" style="grid-column:1/-1; border-color:var(--green); color:#4ade80;">🚚 FRETE GRÁTIS ACIMA DE ${fmt(f.freeMin)}${f.freeScope === "F1" ? " (" + esc(f.f1Label) + ")" : ""}</span>`;
     }
-    if (sEl) {
-      sEl.innerHTML = `<option value="${v1}|${escAttr(f.f1Label)} (${v1 === 0 ? 'Grátis' : fmt(v1)})">${esc(f.f1Label)} — ${v1 === 0 ? 'Grátis' : fmt(v1)}</option><option value="${v2}|${escAttr(f.f2Label)} (${v2 === 0 ? 'Grátis' : fmt(v2)})">${esc(f.f2Label)} — ${v2 === 0 ? 'Grátis' : fmt(v2)}</option><option value="consultar|${escAttr(f.f3Label)}">${esc(f.f3Label)}</option>`;
-      if (prev && Array.from(sEl.options).some(o => o.value === prev)) sEl.value = prev;
-    }
+    const lat = document.getElementById("cust-lat")?.value, lng = document.getElementById("cust-lng")?.value;
+    if (lat && lng) atualizarFreteAutomaticoPorCoords(lat, lng);
+    else updateFreightAutoCardUI();
   }
 
   function checkFreeFreight(sub, selValue) {
@@ -1033,6 +1129,10 @@
     }).join("");
   }
   function aplicarCupomVitrine(code) {
+    if (activeCoupon && activeCoupon !== code) {
+      toast(`APENAS 1 CUPOM POR PEDIDO. LIMPE ${activeCoupon} NA SACOLA PRIMEIRO.`, true);
+      return;
+    }
     const c = CUPONS[code], sub = getSubtotal();
     if (!c || !isCouponValidNow(c)) { toast("CUPOM INDISPONÍVEL", true); return; }
     if (sub < Number(c.minimo || 0)) { activeCoupon = null; syncCouponInputUI(); saveState(); toast(`PEDIDO MÍNIMO DE ${fmt(c.minimo)} PARA USAR ${code}`, true); return; }
@@ -1055,7 +1155,17 @@
         if (d.logradouro) document.getElementById(ids.rua).value = d.logradouro.toUpperCase();
         if (d.bairro) document.getElementById(ids.bai).value = d.bairro.toUpperCase();
         listEl.classList.remove("show"); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço preenchido!";
-        if (ctx === "cart") saveState();
+        if (ctx === "cart") {
+          saveState();
+          fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent((d.logradouro || "") + ", " + (d.bairro || "") + ", Goiania, GO, Brasil")}`)
+            .then(r => r.json()).then(g => {
+              if (g && g[0]) {
+                document.getElementById("cust-lat").value = g[0].lat;
+                document.getElementById("cust-lng").value = g[0].lon;
+                atualizarFreteAutomaticoPorCoords(g[0].lat, g[0].lon);
+              }
+            }).catch(() => {});
+        }
       }).catch(() => {});
       return;
     }
@@ -1079,21 +1189,37 @@
     document.getElementById(ids.rua).value = road;
     if (sub) document.getElementById(ids.bai).value = sub;
     if (a.address?.postcode) document.getElementById(ids.cep).value = a.address.postcode;
-    if (ctx === "cart") { document.getElementById("cust-lat").value = a.lat || ""; document.getElementById("cust-lng").value = a.lon || ""; }
     document.getElementById(ids.s).value = `${road}${sub ? " - " + sub : ""}`;
     document.getElementById(ids.l).classList.remove("show");
-    const msg = document.getElementById(ids.m); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço preenchido!";
-    if (ctx === "cart") saveState();
+    const msg = document.getElementById(ids.m); msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço e localização capturados!";
+    if (ctx === "cart") {
+      document.getElementById("cust-lat").value = a.lat || "";
+      document.getElementById("cust-lng").value = a.lon || "";
+      atualizarFreteAutomaticoPorCoords(a.lat, a.lon);
+    }
   }
 
   function limparCarrinho() { if (!Object.keys(cart).length) return; if (!confirm("Limpar toda a sacola?")) return; cart = {}; activeCoupon = null; syncCouponInputUI(); saveState(); renderMenu(); renderCart(); openBottomTab("inicio"); }
   function excluirPedidoRascunho() { if (!confirm("Excluir este pedido?")) return; cart = {}; activeCoupon = null; syncCouponInputUI(); saveState(); renderMenu(); openBottomTab("inicio"); }
-  function setMode(mode, skipSave) { orderMode = mode; document.getElementById("btn-delivery").classList.toggle("active", mode === "delivery"); document.getElementById("btn-retirada").classList.toggle("active", mode === "retirada"); document.getElementById("delivery-fields").style.display = mode === "delivery" ? "flex" : "none"; document.getElementById("pickup-fields").style.display = mode === "retirada" ? "flex" : "none"; if (!skipSave) { saveState(); renderCart(); } }
+  function setMode(mode, skipSave) {
+    orderMode = mode;
+    document.getElementById("btn-delivery").classList.toggle("active", mode === "delivery");
+    document.getElementById("btn-retirada").classList.toggle("active", mode === "retirada");
+    document.getElementById("delivery-fields").style.display = mode === "delivery" ? "flex" : "none";
+    document.getElementById("pickup-fields").style.display = mode === "retirada" ? "flex" : "none";
+    renderPayOptions();
+    if (!skipSave) { saveState(); renderCart(); }
+  }
   function toggleSplitPay() { const on = !!document.getElementById("pay-split-toggle")?.checked; document.getElementById("pay-split-fields").style.display = on ? "flex" : "none"; saveState(); renderCart(); }
 
   function applyCoupon() {
     const inp = document.getElementById("coupon-input"), code = inp.value.trim().toUpperCase(), msg = document.getElementById("coupon-msg"), sub = getSubtotal();
     if (!code) { activeCoupon = null; msg.textContent = ""; saveState(); renderCart(); return; }
+    if (activeCoupon && activeCoupon !== code) {
+      inp.value = activeCoupon;
+      msg.style.color = "#fbbf24"; msg.textContent = `Apenas 1 cupom por pedido. Clique em LIMPAR para trocar.`;
+      return;
+    }
     const c = CUPONS[code];
     if (!c || !isCouponValidNow(c)) { activeCoupon = null; inp.value = ""; msg.style.color = "#f87171"; msg.textContent = "Cupom inválido ou expirado."; }
     else if (sub < Number(c.minimo || 0)) { activeCoupon = null; inp.value = ""; msg.style.color = "#f87171"; msg.textContent = `Pedido mínimo de ${fmt(c.minimo)} para este cupom.`; }
@@ -1147,7 +1273,7 @@
   function calcCartFinancials() {
     const sub = getSubtotal(), discCupom = getDiscount(sub), discCluster = getClusterDiscount(sub), discTotal = Math.min(sub, discCupom + discCluster);
     const cl = getClusterByMonthPts(activeCliente?.pontosMes ?? activeCliente?.pontos ?? 0);
-    const selFull = document.getElementById("freight-select").value || "0|", freeInfo = checkFreeFreight(sub, selFull);
+    const selFull = document.getElementById("freight-select").value || `${FRETE_CFG.f1Val || 5}|${FRETE_CFG.f1Label}`, freeInfo = checkFreeFreight(sub, selFull);
     let freightVal = 0, freightText = "Grátis", isConsult = false;
     if (orderMode === "delivery") {
       const raw = selFull.split("|")[0];
@@ -1171,21 +1297,23 @@
       list.innerHTML = `<div style="text-align:center; padding:18px 8px; color:var(--muted);">🛒 Sacola vazia.<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">VER CARDÁPIO</button></div>`;
       document.getElementById("totals-box").innerHTML = "";
       if (btnFin) btnFin.textContent = "AVANÇAR PARA PAGAMENTO";
+      updateFreightAutoCardUI();
       return;
     }
     list.innerHTML = entries.map(([id, q]) => { const it = MENU.find(x => x.id === id); if (!it) return ""; return `<div class="cart-item"><div><div class="cart-item-name">${q}x ${esc(it.name)}</div><div class="cart-item-price">${fmt(it.price * q)}</div></div><div class="qty-ctrl"><button type="button" class="qty-btn" onclick="remItem('${escJs(id)}')">−</button><span class="qty-val">${q}</span><button type="button" class="qty-btn" onclick="addItem('${escJs(id)}')">+</button></div></div>`; }).join("");
 
     const fin = calcCartFinancials();
+    updateFreightAutoCardUI();
     document.getElementById("totals-box").innerHTML = buildTotalsHtml(fin);
     if (btnFin) btnFin.textContent = `AVANÇAR PARA PAGAMENTO • ${fin.totalText}`;
 
-    const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Dinheiro";
+    const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Pix";
     const val1 = Math.max(0, Math.min(fin.finalVal, parseDec(document.getElementById("pay-val-1")?.value || 0))), val2 = Math.max(0, Number((fin.finalVal - val1).toFixed(2)));
     const restEl = document.getElementById("pay-split-rest"); if (restEl) restEl.textContent = `Restante (${pay2}): ${fmt(val2)}`;
-    document.getElementById("troco-field").style.display = (pay === "Dinheiro" || (isSplit && pay2 === "Dinheiro")) ? "flex" : "none";
+    document.getElementById("troco-field").style.display = (orderMode === "retirada" && (pay === "Dinheiro" || (isSplit && pay2 === "Dinheiro"))) ? "flex" : "none";
   }
 
-  /* FLUXO: SACOLA -> CROSS-SELL (10S) -> POP-UP PAGAMENTO (VALOR ATUALIZADO) -> ENVIO */
+  /* FLUXO: SACOLA -> CROSS-SELL (10S) -> POP-UP PAGAMENTO -> ENVIO */
   function getCrossSellItems() {
     const out = [];
     const pick = (idOrKey, fb) => {
@@ -1226,25 +1354,28 @@
   function addCrossSellItem(id, btn) { pauseCrossSellTimer(); addItem(id); if (btn) { btn.textContent = "✓ ADICIONADO"; btn.disabled = true; btn.className = "btn-green cs-add-btn"; } }
   function proceedAfterCrossSell() { clearInterval(csTimer); document.getElementById("crosssell-popup-bg").classList.remove("open"); openPaymentPopup(); }
 
-  /* POP-UP DE PAGAMENTO FINAL (PÓS CROSS-SELL COM VALOR ATUALIZADO) */
   function openPaymentPopup() {
     const fin = calcCartFinancials();
     document.getElementById("pay-pop-totals").innerHTML = buildTotalsHtml(fin);
-    const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Dinheiro";
+    const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Pix";
     const val1 = Math.max(0, Math.min(fin.finalVal, parseDec(document.getElementById("pay-val-1")?.value || 0))), val2 = Math.max(0, Number((fin.finalVal - val1).toFixed(2)));
     const pixVal = pay === "Pix" ? (isSplit ? val1 : fin.finalVal) : (isSplit && pay2 === "Pix" ? val2 : 0);
     const slot = document.getElementById("pay-pop-slot");
+    let html = "";
     if ((pay === "Pix" || (isSplit && pay2 === "Pix")) && PAGAMENTO.pixChave) {
       currentPixCode = generatePixPayload(PAGAMENTO.pixChave, PAGAMENTO.pixNome, PAGAMENTO.pixCidade, fin.isConsult ? 0 : pixVal);
-      slot.innerHTML = `<div class="pay-box"><strong style="color:#4ade80; font-size:12px;">PIX AUTOMÁTICO — ${fin.isConsult ? "A CONFIRMAR" : fmt(pixVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR CÓDIGO PIX</button><p style="font-size:11.5px; color:var(--muted);">Após pagar, clique abaixo em <strong>FINALIZAR PEDIDO</strong> e envie o comprovante no WhatsApp.</p></div>`;
-    } else if (pay.includes("Cartão") || (isSplit && pay2.includes("Cartão"))) {
-      slot.innerHTML = PAGAMENTO.pagbankLink
-        ? `<div class="pay-box pagbank"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO (PAGBANK)</strong><a class="btn-blue" href="${escAttr(PAGAMENTO.pagbankLink)}" target="_blank" rel="noopener">💳 ABRIR LINK PAGBANK</a></div>`
-        : `<div class="pay-box pagbank"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO</strong><p style="font-size:12px; color:var(--muted);">Enviaremos o link de pagamento no seu WhatsApp para liberar na chapa.</p></div>`;
-    } else {
-      const troco = document.getElementById("cust-troco").value.trim();
-      slot.innerHTML = `<div class="pay-box" style="border-color:var(--gold);"><strong style="color:var(--gold); font-size:12px;">PAGAMENTO EM DINHEIRO</strong><p style="font-size:12px; color:var(--muted);">Total: <strong>${fin.totalText}</strong>${troco ? `<br>Troco para: ${esc(troco)}` : ""}</p></div>`;
+      html += `<div class="pay-box"><strong style="color:#4ade80; font-size:12px;">PIX AUTOMÁTICO — ${fin.isConsult ? "A CONFIRMAR" : fmt(pixVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR CÓDIGO PIX</button><p style="font-size:11.5px; color:var(--muted);">Após pagar, clique abaixo em <strong>FINALIZAR PEDIDO</strong> e envie o comprovante no WhatsApp.</p></div>`;
     }
+    if (pay.includes("Cartão") || (isSplit && pay2.includes("Cartão"))) {
+      html += PAGAMENTO.pagbankLink
+        ? `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO (LINK PAGBANK)</strong><a class="btn-blue" href="${escAttr(PAGAMENTO.pagbankLink)}" target="_blank" rel="noopener">💳 ABRIR LINK PAGBANK</a></div>`
+        : `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO</strong><p style="font-size:12px; color:var(--muted);">Enviaremos o link de pagamento no seu WhatsApp para liberar na chapa.</p></div>`;
+    }
+    if (!html) {
+      const troco = document.getElementById("cust-troco").value.trim();
+      html = `<div class="pay-box" style="border-color:var(--gold);"><strong style="color:var(--gold); font-size:12px;">PAGAMENTO EM DINHEIRO (RETIRADA)</strong><p style="font-size:12px; color:var(--muted);">Total: <strong>${fin.totalText}</strong>${troco ? `<br>Troco para: ${esc(troco)}` : ""}</p></div>`;
+    }
+    slot.innerHTML = html;
     document.getElementById("payment-popup-bg").classList.add("open");
   }
   function closePaymentPopup() { document.getElementById("payment-popup-bg").classList.remove("open"); csShownForOrder = false; }
@@ -1275,9 +1406,9 @@
       if (freeOrder.eligible) { freightVal = 0; regiaoGeo = fLabel + " — FRETE GRÁTIS"; } else regiaoGeo = fLabel;
     }
     const sub = getSubtotal(), discCupom = getDiscount(sub), discCluster = getClusterDiscount(sub), discTotal = Math.min(sub, discCupom + discCluster), totalVal = Math.max(0, sub - discTotal) + freightVal;
-    const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Dinheiro";
+    const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Pix";
     const val1 = isSplit ? Math.max(0, Math.min(totalVal, parseDec(document.getElementById("pay-val-1")?.value || 0))) : totalVal, val2 = isSplit ? Math.max(0, Number((totalVal - val1).toFixed(2))) : 0;
-    const troco = document.getElementById("cust-troco").value.trim(), obs = document.getElementById("cust-obs").value.trim();
+    const troco = orderMode === "retirada" ? document.getElementById("cust-troco").value.trim() : "", obs = document.getElementById("cust-obs").value.trim();
     const paySummary = isSplit ? `${pay} (R$ ${fmtNum(val1)}) + ${pay2} (R$ ${fmtNum(val2)})` : pay;
     let prodBlock = "", itensTele = [];
     Object.entries(cart).forEach(([id, q]) => { const it = MENU.find(x => x.id === id); if (!it) return; prodBlock += `${q}x ${it.name} - R$ ${fmtNum(it.price * q)}\n`; itensTele.push({ id: it.id, name: it.name, cat: it.cat, price: it.price, qty: q }); });
@@ -1409,7 +1540,7 @@
   }
   function pedirNovamente(pedidoId) { const p = myOrdersCache.find(x => x.id === pedidoId); if (!p || !Array.isArray(p.itens)) return; p.itens.forEach(it => { const m = MENU.find(x => x.id === it.id && x.ativo && !x.pausado); if (m) cart[m.id] = (cart[m.id] || 0) + Number(it.qty || 1); }); saveState(); renderMenu(); openBottomTab("sacola"); }
 
-  /* CENTRAL GERENCIAL ADM (MSGS + POP-UP + MENSAGENS EXTRAS) */
+  /* CENTRAL GERENCIAL ADM */
   function openAdmAuth() {
     if (!ADMIN_PIN) { try { ADMIN_PIN = localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) {} }
     if (ADMIN_PIN) { openAppView("adm"); return; }
@@ -1572,7 +1703,7 @@
   function copyPix() { if (currentPixCode) navigator.clipboard.writeText(currentPixCode).then(() => toast("CÓDIGO PIX COPIADO!")); }
 
   function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, orderMode, activeCoupon, name: document.getElementById("cust-name").value, cpf: document.getElementById("cust-cpf").value, phone: document.getElementById("cust-phone").value, freight: document.getElementById("freight-select").value, cep: document.getElementById("cust-cep").value, rua: document.getElementById("cust-rua").value, bairro: document.getElementById("cust-bairro").value, num: document.getElementById("cust-num").value, comp: document.getElementById("cust-comp").value, ref: document.getElementById("cust-ref").value, lat: document.getElementById("cust-lat").value, lng: document.getElementById("cust-lng").value, pay: document.getElementById("pay-method").value, troco: document.getElementById("cust-troco").value, obs: document.getElementById("cust-obs").value })); } catch (e) {} }
-  function loadState() { try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (!d) return; if (d.cart) cart = d.cart; if (d.orderMode) orderMode = d.orderMode; activeCoupon = (d.activeCoupon && isCouponEligible(d.activeCoupon)) ? d.activeCoupon : null; syncCouponInputUI(); ["name","cpf","phone","cep","rua","bairro","num","comp","ref","lat","lng","pay","troco","obs"].forEach(k => { const el = document.getElementById(k === "pay" ? "pay-method" : "cust-" + k); if (el && d[k]) el.value = d[k]; }); setMode(orderMode, true); } catch (e) {} }
+  function loadState() { try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (!d) return; if (d.cart) cart = d.cart; if (d.orderMode) orderMode = d.orderMode; activeCoupon = (d.activeCoupon && isCouponEligible(d.activeCoupon)) ? d.activeCoupon : null; syncCouponInputUI(); ["name","cpf","phone","cep","rua","bairro","num","comp","ref","lat","lng","troco","obs"].forEach(k => { const el = document.getElementById("cust-" + k); if (el && d[k]) el.value = d[k]; }); setMode(orderMode, true); if (d.pay) { const pEl = document.getElementById("pay-method"); if (pEl && Array.from(pEl.options).some(o => o.value === d.pay)) pEl.value = d.pay; } if (d.lat && d.lng) atualizarFreteAutomaticoPorCoords(d.lat, d.lng); } catch (e) {} }
 
   async function syncSheetRealtime(noCache) {
     if (isSyncingSheet) return; isSyncingSheet = true;
