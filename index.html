@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://wsrv.nl">
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@600;700;800;900&family=Orbitron:wght@700;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-  <!-- [BLOCO 1.5] FOLHA DE ESTILOS (CSS — APP PWA PREMIUM + BOTTOM BAR + CHECKOUT FLUIDO) -->
+  <!-- [BLOCO 1.5] FOLHA DE ESTILOS (CSS — APP PWA PREMIUM + CARDS COMPACTOS + BOTTOM BAR) -->
   <style>
     :root {
       --bg: #000000; --surface: #111111; --surface-2: #18181c; --border: #26262c;
@@ -95,7 +95,7 @@
     .pos-tl, .seal-pos-tl { top: 4px; left: 4px; } .pos-tc { top: 4px; left: 50%; transform: translateX(-50%); } .pos-tr, .seal-pos-tr { top: 4px; right: 4px; }
     .pos-ml { top: 50%; left: 4px; transform: translateY(-50%); } .pos-mc { top: 50%; left: 50%; transform: translate(-50%,-50%); } .pos-mr { top: 50%; right: 4px; transform: translateY(-50%); }
     .pos-bl, .seal-pos-bl { bottom: 4px; left: 4px; } .pos-bc { bottom: 4px; left: 50%; transform: translateX(-50%); } .pos-br, .seal-pos-br { bottom: 4px; right: 4px; }
-    .gardo-selo-ilustrativa { position: absolute; background: rgba(10,10,12,0.9); color: #fff; border: 1px solid rgba(255,79,0,0.72); font-size: 7px; font-weight: 900; text-transform: uppercase; padding: 2px 5px; border-radius: 4px; z-index: 6; pointer-events: none; line-height: 1; white-space: nowrap; }
+    .gardo-selo-ilustrativa { position: absolute; background: rgba(10,10,12,0.9); color: #fff; border: 1px solid rgba(255,79,0,0.72); font-size: 6.5px; font-weight: 900; text-transform: uppercase; padding: 2px 4px; border-radius: 4px; z-index: 6; pointer-events: none; line-height: 1; white-space: nowrap; }
     .custom-tag-badge { position: absolute; z-index: 7; pointer-events: none; font-size: 8px; font-weight: 900; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; line-height: 1.1; border: 1px solid rgba(255,255,255,0.22); }
     .custom-tag-inline { display: inline-flex; align-items: center; font-size: 10px; font-weight: 900; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
     .custom-tags-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 4px auto; width: 100%; }
@@ -134,33 +134,51 @@
     .section-title { font-family: var(--font-title); font-size: clamp(13.5px, 2.5vw, 17px); letter-spacing: 1px; text-transform: uppercase; color: #fff; margin: 12px 0 8px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; font-weight: 900; text-align: center; }
     .section-title::before, .section-title::after { content: ""; flex: 1; max-width: 28px; height: 2px; background: var(--orange); border-radius: 2px; }
 
-    /* CARDS HORIZONTAIS COMPACTOS + BOTÃO + ADICIONAR BLINDADO + SELO PONTOS */
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; gap: 8px; } }
-    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 13px; padding: 9px 10px; display: grid; grid-template-columns: 86px 1fr; grid-template-rows: auto 1fr auto; grid-template-areas: "title title" "img desc" "img footer"; column-gap: 10px; row-gap: 5px; cursor: pointer; position: relative; align-items: stretch; }
-    .card.no-img { grid-template-columns: 1fr; grid-template-areas: "title" "desc" "footer"; }
+    /* CARDS HORIZONTAIS ULTRA-COMPACTOS (ESTILO IFOOD • FOTO À ESQUERDA) */
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; gap: 7px; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 9px; display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      grid-template-areas: "img title" "img desc" "img footer";
+      column-gap: 9px; row-gap: 3px; cursor: pointer; position: relative;
+      align-items: center; overflow: hidden; width: 100%;
+    }
+    .card.no-img { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "desc" "footer"; }
     .card.featured { border: 1.5px solid var(--gold); }
     .card.paused { opacity: 0.55; filter: grayscale(40%); }
-    .card-img-wrap { grid-area: img; position: relative; width: 86px; min-width: 86px; height: 86px; padding: 2px; background: #050506; border-radius: 10px; border: 1px solid #1e1e24; display: flex; align-items: center; justify-content: center; overflow: hidden; align-self: center; }
-    .card-img-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; }
-    .tag { position: absolute; background: var(--orange); color: #fff; font-size: 7.5px; padding: 2px 5px; border-radius: 4px; text-transform: uppercase; font-weight: 900; z-index: 4; max-width: calc(100% - 6px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card-img-wrap {
+      grid-area: img; position: relative; width: 78px; min-width: 78px; height: 78px;
+      padding: 2px; background: #050506; border-radius: 9px; border: 1px solid #1e1e24;
+      display: flex; align-items: center; justify-content: center; overflow: hidden; align-self: center;
+    }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 7px; display: block; }
+    .tag { position: absolute; background: var(--orange); color: #fff; font-size: 6.8px; padding: 2px 4px; border-radius: 4px; text-transform: uppercase; font-weight: 900; z-index: 4; max-width: calc(100% - 4px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .tag.gold { background: var(--gold); color: #111; }
     .tag.paused-tag { background: #3f3f46; color: #f4f4f5; }
     .card-body { display: contents; }
-    .card-title { grid-area: title; font-size: 14.5px; color: #fff; text-transform: uppercase; line-height: 1.18; display: flex; align-items: center; gap: 6px; font-weight: 900; text-align: left; }
-    .flag-img { width: 20px; height: 14px; object-fit: cover; border-radius: 3px; border: 1px solid rgba(255,255,255,0.25); flex-shrink: 0; }
-    .card-desc { grid-area: desc; font-size: 12px; color: var(--muted); line-height: 1.28; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-align: left; align-self: start; }
-    .card-footer { grid-area: footer; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; align-self: end; }
-    .price-wrap { display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; gap: 1px; }
-    .old-price { font-size: 10px; color: #8b8b99; text-decoration: line-through; font-weight: 700; line-height: 1; }
-    .price { font-size: 16.5px; color: var(--orange); font-weight: 900; line-height: 1.08; white-space: nowrap; }
-    .pts-chip { display: inline-flex; align-items: center; gap: 3px; font-size: 9.5px; font-weight: 900; color: #fbbf24; background: rgba(245,166,35,0.12); border: 1px solid rgba(245,166,35,0.4); border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
-    .btn-add, .btn-paused { flex: 0 1 auto; min-width: 102px; max-width: 142px; height: 36px; min-height: 36px; padding: 0 10px; border-radius: 9px; font-size: clamp(10.5px, 2.7vw, 12px); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.2px; }
+    .card-title { grid-area: title; font-size: 13.5px; color: #fff; text-transform: uppercase; line-height: 1.15; display: flex; align-items: center; gap: 5px; font-weight: 900; text-align: left; min-width: 0; overflow: hidden; }
+    .card-title span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .flag-img { width: 17px; height: 12px; object-fit: cover; border-radius: 2px; border: 1px solid rgba(255,255,255,0.25); flex-shrink: 0; }
+    .card-desc { grid-area: desc; font-size: 11.5px; color: var(--muted); line-height: 1.24; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-align: left; min-width: 0; }
+    .card-footer { grid-area: footer; display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-width: 0; margin-top: 2px; }
+    .price-wrap { display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; gap: 1px; min-width: 0; }
+    .old-price { font-size: 9.5px; color: #8b8b99; text-decoration: line-through; font-weight: 700; line-height: 1; }
+    .price { font-size: 15px; color: var(--orange); font-weight: 900; line-height: 1.05; white-space: nowrap; }
+    .pts-chip { display: inline-flex; align-items: center; gap: 2px; font-size: 9px; font-weight: 900; color: #fbbf24; background: rgba(245,166,35,0.12); border: 1px solid rgba(245,166,35,0.4); border-radius: 999px; padding: 1px 5px; white-space: nowrap; }
+    .btn-add, .btn-paused {
+      flex: 0 1 auto; min-width: 0; max-width: 116px; width: auto;
+      height: 32px; min-height: 32px; padding: 0 10px; border-radius: 8px;
+      font-size: 10.5px; text-transform: uppercase; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.2px;
+    }
     .btn-add { background: var(--orange); color: #fff; border: none; }
     .btn-paused { background: #27272a; color: #a1a1aa; border: 1px solid #3f3f46; }
-    .qty-ctrl { display: inline-flex; align-items: center; justify-content: space-between; gap: 4px; background: var(--surface-2); border: 1.5px solid var(--orange); border-radius: 9px; padding: 0 6px; height: 36px; min-height: 36px; min-width: 102px; }
-    .qty-btn { background: transparent; color: var(--orange); border: none; font-size: 19px; width: 26px; min-height: 32px; padding: 0; }
-    .qty-val { font-size: 14.5px; min-width: 16px; text-align: center; font-weight: 900; }
+    .qty-ctrl { display: inline-flex; align-items: center; justify-content: space-between; gap: 2px; background: var(--surface-2); border: 1.5px solid var(--orange); border-radius: 8px; padding: 0 4px; height: 32px; min-height: 32px; min-width: 84px; flex-shrink: 0; }
+    .qty-btn { background: transparent; color: var(--orange); border: none; font-size: 17px; width: 24px; min-height: 28px; padding: 0; }
+    .qty-val { font-size: 13.5px; min-width: 14px; text-align: center; font-weight: 900; }
 
     /* DESTAQUES & ENQUETE */
     .destaques-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 6px 0; }
@@ -175,22 +193,11 @@
     .dest-desc { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
     .dest-btn { width: 100%; background: var(--orange); color: #fff; border: none; padding: 8px 12px; border-radius: 9px; font-size: 12px; text-transform: uppercase; min-height: 38px; }
 
-    .quiz-card { background: var(--surface); border: 1.5px solid var(--orange); border-radius: 13px; padding: 12px; margin: 6px 0 8px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; }
-    .quiz-tag { background: var(--orange); color: #fff; font-size: 9.5px; padding: 2px 9px; border-radius: 999px; text-transform: uppercase; font-weight: 900; }
-    .quiz-q { font-size: 13.5px; color: #fff; text-transform: uppercase; font-weight: 900; }
-    .quiz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
-    .quiz-opt { background: var(--surface-2); color: #fff; border: 1.5px solid var(--border); padding: 7px; border-radius: 9px; font-size: 11.5px; text-transform: uppercase; width: 100%; min-height: 36px; }
-    .quiz-opt.picked { border-color: var(--gold); background: rgba(245,166,35,0.16); color: #fde68a; }
-    .quiz-opt.correct { background: rgba(34,197,94,0.22); border-color: var(--green); color: #4ade80; }
-    .quiz-opt.wrong { background: rgba(239,68,68,0.22); border-color: var(--red); color: #f87171; }
-    .quiz-feedback { font-size: 12px; } .quiz-feedback.ok { color: #4ade80; } .quiz-feedback.err { color: #fca5a5; } .quiz-feedback.lock { color: #fbbf24; }
-
     /* TELAS DE ABAS DO APP (CUPONS, PADDOCK CLIENTE, MEUS PEDIDOS) */
     .app-tab-view { display: none; max-width: 680px; margin: 8px auto 24px; padding: 0 12px; width: 100%; }
     .app-tab-view.open { display: block; }
     .app-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 13px 12px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; }
     .app-card.gold { border-color: var(--gold); background: linear-gradient(155deg, #1a1306 0%, #111 65%); }
-    .app-card.green { border-color: var(--green); }
     .coupon-ticket { background: #08080b; border: 1.5px dashed var(--orange); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 7px; }
     .coupon-code-pill { font-family: var(--font-title); font-size: 15px; color: var(--gold); letter-spacing: 1px; }
 
@@ -208,8 +215,8 @@
     .addr-suggest-item:hover { background: rgba(255,79,0,0.16); color: #fff; }
 
     /* CHECKOUT & MODAIS */
-    .checkout-view, .confirm-view, .done-view { display: none; max-width: 580px; margin: 8px auto 24px; padding: 0 12px; width: 100%; }
-    .checkout-view.open, .confirm-view.open, .done-view.open { display: block; }
+    .checkout-view, .confirm-view { display: none; max-width: 580px; margin: 8px auto 24px; padding: 0 12px; width: 100%; }
+    .checkout-view.open, .confirm-view.open { display: block; }
     .modal { background: var(--surface); width: 100%; border-radius: 15px; border: 1.5px solid var(--orange); display: flex; flex-direction: column; overflow: hidden; }
     .modal-header { padding: 11px 13px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
     .modal-header h2 { font-family: var(--font-title); font-size: 16px; text-transform: uppercase; }
@@ -284,10 +291,8 @@
     .pass-wrap .input { padding-right: 44px; }
     .pass-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 34px; min-width: 34px; height: 32px; min-height: 32px; background: transparent; border: none; color: var(--muted); font-size: 16px; padding: 0; }
     .confirm-card { background: var(--surface); border: 2px solid var(--gold); border-radius: 15px; width: 100%; padding: 15px 13px; text-align: center; display: flex; flex-direction: column; gap: 9px; }
-    .confirm-card.done { border-color: var(--green); }
     .confirm-badge { display: inline-block; margin: 0 auto; background: rgba(245,166,35,0.2); border: 1.5px solid var(--gold); color: #fbbf24; padding: 3px 10px; border-radius: 999px; font-size: 10px; font-weight: 900; }
     .confirm-badge.done { background: rgba(34,197,94,0.18); border-color: var(--green); color: #4ade80; }
-    .comanda-pre { width: 100%; background: #050506; color: #f4f4f5; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px; font-family: monospace; font-size: 11.5px; white-space: pre-wrap; max-height: 260px; overflow-y: auto; text-align: left; }
     .cmd-grid-3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     @media (max-width: 720px) { .cmd-grid-3 { grid-template-columns: 1fr; } }
     .cmd-module-btn { background: var(--surface); border: 1.5px solid var(--border); border-top: 4px solid var(--orange); border-radius: 13px; padding: 14px; text-align: center; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
@@ -649,11 +654,10 @@
   let CUPONS = {}, MENU = [], DESTAQUES = [], ENQUETE = null, ADMIN_PIN = "", toastTimer = null, LAST_SNAPSHOT = "", isSyncingSheet = false;
   let cart = {}, currentCat = "todos", activeBottomTab = "inicio", orderMode = "delivery", activeCoupon = null, lojaAberta = true;
   let currentPixCode = "", pendingWhatsAppUrl = "", pendingOrderPayload = null, isSubmittingOrder = false;
-  let clientesMap = new Map(), activeCliente = null, selectedLoyaltyTier = null, lastCrmLookupPhone = "", lastWonCoupon = null;
+  let activeCliente = null, selectedLoyaltyTier = null, lastCrmLookupPhone = "", lastWonCoupon = null;
   let myOrdersTab = "agora", myOrdersCache = [], addrSearchTimer = null, addrSuggestions = [];
   let csTimer = null, csRemainingMs = 5000, csPaused = false, csShownForOrder = false;
   let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), firstAdmLoad = true, dynPopupActionCtx = null;
-  const pickedInlineQuiz = {};
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -775,7 +779,7 @@
     return { active: true, eligible: sub >= min, missing: Math.max(0, min - sub), min, blockedScope: false };
   }
 
-  /* CARDÁPIO COMPACTO COM PONTOS NO CARD */
+  /* CARDÁPIO COMPACTO + DESTAQUES + PONTOS NO CARD */
   function updateStoreStatusUI() {
     lojaAberta = checkStoreOpen();
     const b = document.getElementById("status-badge"); b.classList.remove("loading");
@@ -797,19 +801,45 @@
     document.getElementById("tabs").innerHTML = html;
   }
 
+  function renderDestaquesHtml() {
+    if (currentCat !== "todos") return "";
+    const ativos = (DESTAQUES || []).filter(d => d && d.ativo).slice(0, 2);
+    if (!ativos.length) return "";
+    let html = `${SITE_CFG.secDestTitle ? `<div class="section-title">${esc(SITE_CFG.secDestTitle)}</div>` : ""}<div class="destaques-grid ${ativos.length === 1 ? 'single' : ''}">`;
+    ativos.forEach(d => {
+      const tipo = String(d.tipoAcao || "anuncio").toLowerCase();
+      const linkedItem = (tipo === "item" && d.valorAcao) ? MENU.find(x => x.id === d.valorAcao) : null;
+      const finalImg = d.img || (linkedItem ? linkedItem.img : "");
+      const imgHtml = finalImg ? `<div class="dest-img-wrap">${renderSmartImg(finalImg, d.titulo, 640)}</div>` : "";
+      let ctaHtml = "";
+      if (tipo === "cupom") {
+        const cupCode = String(d.valorAcao || d.titulo || "GARDO10").trim().toUpperCase();
+        ctaHtml = `<button type="button" class="dest-btn" onclick="aplicarCupomVitrine('${escJs(cupCode)}')">${esc(d.btnTexto || 'USAR CUPOM')} • ${esc(cupCode)}</button>`;
+      } else if (tipo === "item" && linkedItem) {
+        ctaHtml = !lojaAberta
+          ? `<button type="button" class="btn-paused" style="width:100%; max-width:none;" onclick="toast('${escJs(getNextOpenMessage())}', true)">LOJA FECHADA</button>`
+          : `<button type="button" class="dest-btn" onclick="addItem('${escJs(linkedItem.id)}'); toast('ADICIONADO À SACOLA!')">${esc(d.btnTexto || '+ ADICIONAR')} • ${fmt(linkedItem.price)}</button>`;
+      } else if (d.valorAcao) {
+        ctaHtml = `<button type="button" class="dest-btn" onclick="window.open('${escJs(d.valorAcao)}','_blank','noopener')">${esc(d.btnTexto || 'ACESSAR AGORA')}</button>`;
+      }
+      html += `<div class="dest-card">${imgHtml}<div class="dest-body">${d.tag ? `<span class="dest-tag">${esc(d.tag)}</span>` : ""}<div class="dest-title">${esc(d.titulo || "DESTAQUE")}</div>${d.desc ? `<div class="dest-desc">${esc(d.desc)}</div>` : ""}${ctaHtml}</div></div>`;
+    });
+    return html + `</div>`;
+  }
+
   function renderMenu() {
     updateStoreStatusUI(); renderTabs();
     const container = document.getElementById("menu-container"), ativos = activeMenu();
     const ordered = ORDEM_CATS.filter(c => ativos.some(i => i.cat === c));
     ativos.forEach(i => { if (i.cat && !ordered.includes(i.cat)) ordered.push(i.cat); });
     const cats = currentCat === "todos" ? ordered : [currentCat];
-    let html = "";
+    let html = renderDestaquesHtml();
     cats.forEach(cat => {
       const items = ativos.filter(i => i.cat === cat); if (!items.length) return;
       html += `<div class="section-title"><span>${esc(cat)}</span></div><div class="grid">`;
       items.forEach(item => {
         const qty = cart[item.id] || 0, isPaused = !!item.pausado, pts = calcItemPoints(item.price);
-        const imgHtml = item.img ? `<div class="card-img-wrap">${renderSmartImg(item.img, item.name, 360)}${item.tag ? `<span class="tag pos-tl ${item.featured ? 'gold' : ''}">${esc(item.tag)}</span>` : ""}${SITE_CFG.sealMob !== false ? `<span class="gardo-selo-ilustrativa pos-bc">${esc(SITE_CFG.sealText || "IMAGEM ILUSTRATIVA")}</span>` : ""}</div>` : "";
+        const imgHtml = item.img ? `<div class="card-img-wrap">${renderSmartImg(item.img, item.name, 320)}${item.tag ? `<span class="tag pos-tl ${item.featured ? 'gold' : ''}">${esc(item.tag)}</span>` : ""}${SITE_CFG.sealMob !== false ? `<span class="gardo-selo-ilustrativa pos-bc">${esc(SITE_CFG.sealText || "IMAGEM ILUSTRATIVA")}</span>` : ""}</div>` : "";
         const priceHtml = `<div class="price-wrap">${item.precoAntigo ? `<span class="old-price">${fmt(item.precoAntigo)}</span>` : ""}<span class="price">${fmt(item.price)}</span>${pts > 0 ? `<span class="pts-chip">🏆 +${pts} pts</span>` : ""}</div>`;
         const ctrlHtml = !lojaAberta ? `<button type="button" class="btn-paused" onclick="event.stopPropagation(); toast('${escJs(getNextOpenMessage())}', true)">FECHADO</button>`
           : (isPaused ? `<button type="button" class="btn-paused" disabled>ESGOTADO</button>`
@@ -833,7 +863,7 @@
   function openItemModal(id) {
     const it = MENU.find(i => i.id === id); if (!it) return;
     const pts = calcItemPoints(it.price);
-    document.getElementById("item-modal-card").innerHTML = `<button type="button" class="item-modal-x" onclick="closeItemModal()">✕</button>${it.img ? `<div class="item-modal-img">${renderSmartImg(it.img, it.name, 640)}</div>` : ""}<div class="item-modal-body"><div style="font-family:var(--font-title); font-size:15.5px;">${esc(it.name)}</div><div style="font-size:13px; color:var(--muted);">${esc(it.desc || "")}</div><div style="display:flex; align-items:center; gap:8px;"><strong style="font-size:20px; color:var(--orange);">${fmt(it.price)}</strong>${pts > 0 ? `<span class="pts-chip">🏆 Ganhe +${pts} pts</span>` : ""}</div>${lojaAberta && !it.pausado ? `<button type="button" class="btn-orange" onclick="addItem('${escJs(it.id)}'); closeItemModal(); toast('ADICIONADO À SACOLA!')">+ ADICIONAR À SACOLA</button>` : `<button type="button" class="btn-paused" disabled>${it.pausado ? "ESGOTADO" : "LOJA FECHADA"}</button>`}</div>`;
+    document.getElementById("item-modal-card").innerHTML = `<button type="button" class="item-modal-x" onclick="closeItemModal()">✕</button>${it.img ? `<div class="item-modal-img">${renderSmartImg(it.img, it.name, 640)}</div>` : ""}<div class="item-modal-body"><div style="font-family:var(--font-title); font-size:15.5px;">${esc(it.name)}</div><div style="font-size:13px; color:var(--muted);">${esc(it.desc || "")}</div><div style="display:flex; align-items:center; gap:8px;"><strong style="font-size:20px; color:var(--orange);">${fmt(it.price)}</strong>${pts > 0 ? `<span class="pts-chip">🏆 Ganhe +${pts} pts</span>` : ""}</div>${lojaAberta && !it.pausado ? `<button type="button" class="btn-orange" onclick="addItem('${escJs(it.id)}'); closeItemModal(); toast('ADICIONADO À SACOLA!')">+ ADICIONAR À SACOLA</button>` : `<button type="button" class="btn-paused" style="width:100%; max-width:none;" disabled>${it.pausado ? "ESGOTADO" : "LOJA FECHADA"}</button>`}</div>`;
     document.getElementById("item-modal-bg").classList.add("open");
   }
   function closeItemModal() { document.getElementById("item-modal-bg").classList.remove("open"); }
@@ -958,8 +988,7 @@
   function selectLoyaltyTier(idx) { const t = (SITE_CFG.loyaltyTiers || DEFAULT_SITE_CFG.loyaltyTiers)[idx]; selectedLoyaltyTier = selectedLoyaltyTier?.pts === t.pts ? null : t; renderLoyaltyBox(); renderCart(); }
 
   function renderCart() {
-    const body = document.getElementById("checkout-body"), list = document.getElementById("cart-items-list");
-    const entries = Object.entries(cart);
+    const list = document.getElementById("cart-items-list"), entries = Object.entries(cart);
     if (!entries.length) {
       list.innerHTML = `<div style="text-align:center; padding:24px 10px; color:var(--muted);">🛒 Sua sacola está vazia.<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">VER CARDÁPIO</button></div>`;
       document.getElementById("totals-box").innerHTML = "";
@@ -1282,4 +1311,3 @@
 </script>
 </body>
 </html>
-$
