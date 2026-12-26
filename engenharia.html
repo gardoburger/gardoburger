@@ -2,39 +2,41 @@
 <html lang="pt-BR">
 
 <!-- =========================================================================
-     MÓDULO 01: CABEÇALHO, PWA & DESIGN SYSTEM (CSS)
+     MÓDULO 01: CABEÇALHO, PWA & DESIGN SYSTEM GLASS COMPACTO (ENGENHARIA)
      ========================================================================= -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#0a0a0d">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="GARDO ENGENHARIA">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./icon-192.png">
-  <title>ENGENHARIA & FICHAS TÉCNICAS — GARDO BURGER</title>
+  <title>ENGENHARIA & ESTÚDIO — GARDO BURGER</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://wsrv.nl">
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@600;700;800;900&family=Orbitron:wght@700;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg: #000000;
-      --surface: #111114;
-      --surface-2: #18181d;
-      --border: #272730;
+      --surface: #0e0e12;
+      --surface-2: #16161d;
+      --border: #24242f;
       --orange: #FF4F00;
-      --orange-ring: rgba(255, 79, 0, 0.55);
+      --orange-ring: rgba(255, 79, 0, 0.45);
       --gold: #F5A623;
       --green: #22c55e;
       --red: #ef4444;
       --blue: #38bdf8;
       --text: #ffffff;
-      --muted: #d4d4de;
+      --muted: #a6a6b8;
       --font-title: 'Eurostile Extended', 'Eurostile', 'Michroma', sans-serif;
+      --font-f1: 'Orbitron', 'Roboto', sans-serif;
       --font-body: 'Roboto', sans-serif;
     }
 
@@ -42,21 +44,21 @@
     html, body {
       width: 100%; max-width: 100vw; height: 100%;
       overflow: hidden; overflow-x: hidden; overscroll-behavior: none;
-      background: #000000; color: var(--text);
-      font-family: var(--font-body); font-size: 15px; line-height: 1.4;
+      background: #000; color: var(--text); color-scheme: dark;
+      font-family: var(--font-body); font-size: 14px; line-height: 1.38;
       -webkit-font-smoothing: antialiased;
     }
     input, select, textarea, button, a { min-width: 0; max-width: 100%; }
 
     button, a {
       font-family: var(--font-body); font-weight: 900; text-decoration: none; cursor: pointer;
-      min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
-      text-align: center; white-space: normal; overflow-wrap: break-word; line-height: 1.2;
-      border-radius: 10px;
+      min-height: 36px; display: inline-flex; align-items: center; justify-content: center;
+      text-align: center; white-space: normal; overflow-wrap: break-word; line-height: 1.15;
+      border-radius: 9px;
       transition: transform 0.08s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
       user-select: none; -webkit-tap-highlight-color: transparent;
     }
-    button:active:not(:disabled), a:active { transform: scale(0.96); }
+    button:active:not(:disabled), a:active { transform: scale(0.97); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
     button:focus-visible, a:focus-visible, input:focus, select:focus, textarea:focus {
       outline: none !important; border-color: var(--orange) !important; box-shadow: 0 0 0 2px var(--orange-ring) !important;
@@ -64,9 +66,9 @@
 
     .live-bar {
       position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 9999;
-      width: min(94%, 640px); padding: 11px 15px; border-radius: 11px;
-      font-size: 13px; text-transform: uppercase; text-align: center;
-      display: none; pointer-events: none; font-weight: 900; box-shadow: 0 10px 28px rgba(0,0,0,0.9);
+      width: min(94%, 600px); padding: 10px 14px; border-radius: 11px;
+      font-size: 12.5px; text-transform: uppercase; text-align: center;
+      display: none; pointer-events: none; font-weight: 900; box-shadow: 0 10px 28px rgba(0,0,0,0.92);
     }
     .live-bar.show { display: block; pointer-events: auto; }
     .live-bar.ok { background: #22c55e; color: #052e16; border: 2px solid #86efac; }
@@ -74,135 +76,216 @@
 
     #eng-shell {
       position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%;
-      display: flex; flex-direction: column; overflow: hidden; background: #000000;
+      display: flex; flex-direction: column; overflow: hidden; background: #000;
     }
 
+    /* TOPO GLASS DO ECOSSISTEMA */
     .frozen-eco-top {
-      flex-shrink: 0; width: 100%; background: #000000;
-      border-bottom: 1.5px solid var(--border); padding: 7px 10px; z-index: 60;
+      flex-shrink: 0; width: 100%; background: rgba(10,10,13,0.98);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,79,0,0.35); padding: 5px 6px; z-index: 60;
     }
     .eco-nav {
       max-width: 1240px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
     }
     .eco-btn {
-      background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
-      padding: 6px 4px; font-size: 10.5px; text-transform: uppercase; min-height: 36px; border-radius: 9px; gap: 3px;
+      background: rgba(255,255,255,0.03); color: #9ca3af; border: 1px solid rgba(255,255,255,0.09);
+      flex-direction: column; gap: 2px; min-height: 40px; height: 40px; padding: 3px 2px;
+      font-size: 7.8px; text-transform: uppercase; border-radius: 9px; white-space: nowrap; overflow: hidden;
     }
-    .eco-btn:hover { color: #ffffff; border-color: var(--orange); }
-    .eco-btn.accent { color: #ffffff; border-color: rgba(255, 79, 0, 0.85); background: #1c0e08; }
-    @media (max-width: 560px) { .eco-btn { font-size: 9px; padding: 5px 2px; } }
+    .eco-btn .e-ico { font-size: 14px; line-height: 1; }
+    .eco-btn .e-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .eco-btn:hover { color: #fff; border-color: rgba(255,79,0,0.5); }
+    .eco-btn.accent { background: rgba(255,79,0,0.16); color: #ff8547; border-color: rgba(255,79,0,0.5); box-shadow: inset 0 -2px 0 var(--orange); }
 
     .eng-scroll-body {
       flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden;
       overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-      scroll-behavior: smooth; padding: 0 12px 90px; background: #000000;
+      padding: 0 10px 42px; background: #000;
     }
     .wrap { max-width: 1240px; margin: 0 auto; width: 100%; }
 
-    .eng-header { padding: 12px 0 6px; text-align: center; }
-    .hero-title { font-family: var(--font-title); font-size: clamp(18px, 4vw, 30px); letter-spacing: 1.5px; text-transform: uppercase; text-align: center; line-height: 1.15; font-weight: 900; }
-    .hero-title span { color: var(--orange); }
-    .hero-sub { text-align: center; color: var(--muted); font-size: 13px; margin-top: 3px; font-weight: 500; }
-
+    /* BARRA DE ABAS FIXA (GLASS) */
     .sticky-eng-nav {
-      position: sticky; top: 0; z-index: 55; background: rgba(0, 0, 0, 0.96);
-      backdrop-filter: blur(8px); margin: 0 -12px 12px; padding: 8px 12px 10px;
-      border-bottom: 2px solid var(--border); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.92);
+      position: sticky; top: 0; z-index: 55; background: rgba(8,8,11,0.97);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      margin: 0 -10px 10px; padding: 6px 8px; border-bottom: 1.5px solid var(--border);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.88);
     }
     .eng-nav {
       max-width: 1240px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+      background: #060609; padding: 3px; border-radius: 11px; border: 1px solid #1d1d26;
     }
-    @media (max-width: 720px) { .eng-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .e-tab {
-      background: var(--surface); color: var(--muted); border: 1.5px solid var(--border);
-      padding: 0 8px; height: 40px; min-height: 40px; font-size: 11.5px; text-transform: uppercase;
+      background: transparent; color: #9ca3af; border: 1px solid transparent;
+      flex-direction: column; gap: 2px; min-height: 40px; height: 40px; padding: 3px 2px;
+      font-size: 7.8px; text-transform: uppercase; border-radius: 8px; white-space: nowrap; overflow: hidden;
     }
-    .e-tab.active { background: var(--orange); color: #ffffff; border-color: var(--orange); box-shadow: 0 0 14px rgba(255,79,0,0.35); }
+    .e-tab .t-ico { font-size: 14.5px; line-height: 1; }
+    .e-tab .t-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .e-tab.active { background: rgba(255,79,0,0.16); color: #fff; border-color: rgba(255,79,0,0.5); box-shadow: inset 0 -2px 0 var(--orange); }
+    .e-tab.active .t-lbl { color: #ff8547; }
+
     .e-panel { display: none; }
-    .e-panel.active { display: block; animation: engFade 0.16s ease; }
-    @keyframes engFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .e-panel.active { display: block; animation: engFade 0.14s ease; }
+    @keyframes engFade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-    .loss-bar {
-      background: linear-gradient(135deg, #16100a 0%, #111114 100%);
-      border: 1.5px solid rgba(255, 79, 0, 0.55); border-radius: 13px;
-      padding: 11px 12px; margin-bottom: 12px;
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; align-items: end;
+    /* CABEÇALHO DE AÇÕES RÁPIDAS */
+    .eng-toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin: 8px 0 10px; padding: 9px 11px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
     }
-    @media (max-width: 820px) { .loss-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 440px) { .loss-bar { grid-template-columns: 1fr; } }
+    .eng-tb-title { font-family: var(--font-title); font-size: 13px; letter-spacing: 1px; color: #fff; }
+    .eng-tb-title span { color: var(--orange); }
+    .eng-tb-acts { display: flex; gap: 6px; flex-wrap: wrap; }
 
-    .split-master { display: grid; grid-template-columns: 340px 1fr; gap: 12px; align-items: start; }
+    /* BOTÕES GLASS PADRONIZADOS */
+    .g-btn {
+      padding: 0 10px; height: 34px; min-height: 34px; font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.3px; border-radius: 8px; gap: 5px; white-space: nowrap;
+    }
+    .g-btn.orange { background: rgba(255,79,0,0.14); color: #ff8c52; border: 1px solid rgba(255,79,0,0.42); }
+    .g-btn.green { background: rgba(34,197,94,0.14); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+    .g-btn.gold { background: rgba(245,166,35,0.14); color: #fbbf24; border: 1px solid rgba(245,166,35,0.42); }
+    .g-btn.blue { background: rgba(56,189,248,0.13); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.38); }
+    .g-btn.sec { background: rgba(255,255,255,0.04); color: #d4d4de; border: 1px solid rgba(255,255,255,0.12); }
+    .g-btn.red { background: rgba(239,68,68,0.11); color: #fca5a5; border: 1px solid rgba(239,68,68,0.34); }
+    .g-btn.solid-orange { background: var(--orange); color: #fff; border: 1px solid var(--orange); }
+    .g-btn.solid-green { background: var(--green); color: #052e16; border: 1px solid var(--green); }
+    .g-btn.full { width: 100%; height: 38px; min-height: 38px; font-size: 11px; }
+
+    /* BARRA DE SIMULAÇÃO COMPACTA */
+    .loss-bar {
+      background: linear-gradient(135deg, #140d08 0%, #0d0d11 100%);
+      border: 1px solid rgba(255,79,0,0.32); border-radius: 12px;
+      padding: 9px 10px; margin-bottom: 10px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    }
+    @media (max-width: 600px) { .loss-bar { grid-template-columns: 1fr; gap: 6px; } }
+
+    .split-master { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 10px; align-items: start; }
     @media (max-width: 920px) { .split-master { grid-template-columns: 1fr; } }
 
-    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 13px 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; width: 100%; }
-    .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
-    .card-head h3 { font-size: 14.5px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
-    .badge-pill { font-size: 10px; font-weight: 900; background: #050506; border: 1px solid var(--orange); color: var(--orange); padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+      padding: 11px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; width: 100%;
+    }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      padding-bottom: 7px; border-bottom: 1px solid #1e1e28;
+    }
+    .card-head h3 { font-size: 12.5px; text-transform: uppercase; color: #fff; font-weight: 900; letter-spacing: 0.4px; }
+    .badge-pill { font-size: 9.5px; font-weight: 900; background: #060609; border: 1px solid var(--orange); color: var(--orange); padding: 2px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
     .badge-pill.ok { border-color: var(--green); color: #4ade80; }
     .badge-pill.warn { border-color: var(--gold); color: #fbbf24; }
     .badge-pill.bad { border-color: var(--red); color: #f87171; }
 
-    .item-list-scroll { display: flex; flex-direction: column; gap: 7px; max-height: 580px; overflow-y: auto; padding-right: 2px; }
-    .item-pick-btn {
-      width: 100%; background: #07070a; border: 1.5px solid var(--border); border-left: 4px solid var(--border);
-      border-radius: 11px; padding: 10px 11px; display: flex; flex-direction: column; align-items: stretch; gap: 4px;
-      text-align: left; color: #fff; min-height: auto;
+    /* FILTRO DE CATEGORIAS EXATAS (CHIPS HORIZONTAIS) */
+    .cat-chips {
+      display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 5px; padding-bottom: 2px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
-    .item-pick-btn:hover { border-color: var(--orange); }
-    .item-pick-btn.active { background: #1a0f0a; border-color: var(--orange); border-left-color: var(--orange); box-shadow: 0 0 0 1px var(--orange-ring); }
-    .item-pick-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%; }
-    .item-pick-name { font-size: 13.5px; font-weight: 900; text-transform: uppercase; }
-    .item-pick-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); font-weight: 700; width: 100%; }
+    .cat-chips::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      flex: 0 0 auto; height: 30px; min-height: 30px; padding: 0 10px; border-radius: 999px;
+      background: #07070a; border: 1px solid var(--border); color: var(--muted);
+      font-size: 10px; text-transform: uppercase; white-space: nowrap;
+    }
+    .cat-chip.active { background: rgba(255,79,0,0.18); border-color: var(--orange); color: #fff; }
+
+    .item-list-scroll { display: flex; flex-direction: column; gap: 6px; max-height: 560px; overflow-y: auto; padding-right: 2px; }
+    .item-pick-btn {
+      width: 100%; background: #07070a; border: 1px solid var(--border); border-left: 3px solid var(--border);
+      border-radius: 10px; padding: 7px 8px; display: flex; align-items: center; gap: 8px;
+      text-align: left; color: #fff; min-height: 54px; justify-content: flex-start;
+    }
+    .item-pick-btn:hover { border-color: rgba(255,79,0,0.55); }
+    .item-pick-btn.active { background: #170d08; border-color: var(--orange); border-left-color: var(--orange); }
+    .item-pick-thumb {
+      width: 40px; height: 40px; min-width: 40px; border-radius: 7px; background: #040406;
+      border: 1px solid #1f1f28; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .item-pick-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .item-pick-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .item-pick-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .item-pick-name { font-size: 12px; font-weight: 900; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .item-pick-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+
+    /* PREVIEW VISÃO DO CLIENTE + ESTÚDIO DE FOTO */
+    .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+    @media (max-width: 760px) { .studio-grid { grid-template-columns: 1fr; } }
+
+    .client-preview-wrap {
+      background: #050507; border: 1px dashed rgba(255,79,0,0.45); border-radius: 12px; padding: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .client-card-sim {
+      background: #111114; border: 1px solid #26262f; border-radius: 12px; padding: 8px 9px;
+      display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 9px; align-items: center;
+    }
+    .client-card-sim.featured { border: 1.5px solid var(--gold); }
+    .sim-img-box {
+      position: relative; width: 84px; height: 84px; border-radius: 9px; background: #050506;
+      border: 1px solid #1f1f26; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .sim-img-box img { width: 100%; height: 100%; transition: transform 0.12s ease; }
+    .sim-tag { position: absolute; top: 3px; left: 3px; background: var(--orange); color: #fff; font-size: 6.5px; font-weight: 900; padding: 2px 4px; border-radius: 4px; text-transform: uppercase; }
+    .sim-tag.gold { background: var(--gold); color: #111; }
+
+    .range-row { display: grid; grid-template-columns: 62px 1fr 38px; align-items: center; gap: 6px; font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .range-row input[type="range"] { width: 100%; accent-color: var(--orange); height: 6px; cursor: pointer; }
 
     .bom-table-wrap { width: 100%; overflow-x: auto; }
-    .bom-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .bom-table th { background: #07070a; color: var(--muted); text-transform: uppercase; font-size: 10.5px; font-weight: 900; text-align: left; padding: 8px 7px; border-bottom: 1.5px solid var(--border); white-space: nowrap; }
-    .bom-table td { padding: 8px 7px; border-bottom: 1px solid #1e1e26; vertical-align: middle; }
+    .bom-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .bom-table th { background: #07070a; color: var(--muted); text-transform: uppercase; font-size: 9.5px; font-weight: 900; text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .bom-table td { padding: 7px 6px; border-bottom: 1px solid #1a1a22; vertical-align: middle; }
     .bom-table .r { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
-    .share-bar { width: 100%; height: 6px; background: #1e1e26; border-radius: 999px; overflow: hidden; margin-top: 3px; }
+    .share-bar { width: 100%; height: 5px; background: #1e1e26; border-radius: 999px; overflow: hidden; margin-top: 3px; }
     .share-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--orange)); border-radius: 999px; }
 
-    .summary-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .summary-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
     @media (max-width: 720px) { .summary-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .sum-box { background: #07070a; border: 1.5px solid var(--border); border-top: 3px solid var(--orange); border-radius: 11px; padding: 11px 9px; text-align: center; }
+    .sum-box { background: #07070a; border: 1px solid var(--border); border-top: 3px solid var(--orange); border-radius: 10px; padding: 9px 7px; text-align: center; }
     .sum-box.green { border-top-color: var(--green); }
     .sum-box.gold { border-top-color: var(--gold); }
     .sum-box.red { border-top-color: var(--red); }
     .sum-box.blue { border-top-color: var(--blue); }
-    .sum-k { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 800; }
-    .sum-v { font-size: clamp(18px, 2.5vw, 23px); font-weight: 900; color: #fff; margin-top: 3px; font-variant-numeric: tabular-nums; }
-    .sum-s { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+    .sum-k { font-size: 9.5px; color: var(--muted); text-transform: uppercase; font-weight: 800; }
+    .sum-v { font-size: clamp(16px, 2.2vw, 20px); font-weight: 900; color: #fff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .sum-s { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 2px; }
 
-    .verdict-box { border-radius: 11px; padding: 11px 12px; font-size: 13px; font-weight: 800; line-height: 1.4; border: 1.5px solid var(--border); background: #09090d; }
+    .verdict-box { border-radius: 10px; padding: 9px 11px; font-size: 12px; font-weight: 800; line-height: 1.38; border: 1px solid var(--border); background: #09090d; }
     .verdict-box.ok { border-color: var(--green); color: #86efac; background: #07190e; }
     .verdict-box.warn { border-color: var(--gold); color: #fde68a; background: #1c1406; }
     .verdict-box.bad { border-color: var(--red); color: #fca5a5; background: #1c080a; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    @media (max-width: 780px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    .field { display: flex; flex-direction: column; gap: 4px; width: 100%; }
-    .field label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 800; }
-    .input, select { width: 100%; background: #050506; border: 1.5px solid var(--border); color: #ffffff; padding: 9px 10px; border-radius: 10px; font-family: var(--font-body); font-size: 14px; font-weight: 700; min-height: 40px; }
-    .btn-orange { background: var(--orange); color: #fff; border: 1.5px solid var(--orange); padding: 9px 12px; font-size: 12.5px; text-transform: uppercase; width: 100%; }
-    .btn-green { background: var(--green); color: #052e16; border: 1.5px solid var(--green); padding: 9px 12px; font-size: 12.5px; text-transform: uppercase; width: 100%; }
-    .btn-gold { background: var(--gold); color: #111; border: 1.5px solid var(--gold); padding: 9px 12px; font-size: 12.5px; text-transform: uppercase; width: 100%; }
-    .btn-sec { background: var(--surface-2); color: #fff; border: 1.5px solid var(--border); padding: 9px 11px; font-size: 12px; text-transform: uppercase; width: 100%; }
-    .btn-del { background: #1f1215; color: #fca5a5; border: 1.5px solid var(--red); padding: 6px 10px; font-size: 11px; min-height: 32px; }
+    .field { display: flex; flex-direction: column; gap: 3px; width: 100%; }
+    .field label { font-size: 9.5px; color: var(--muted); text-transform: uppercase; font-weight: 800; letter-spacing: 0.3px; }
+    .input, select, textarea {
+      width: 100%; background: #060609; border: 1px solid var(--border); color: #fff;
+      padding: 6px 9px; border-radius: 9px; font-family: var(--font-body); font-size: 13px; font-weight: 700; min-height: 36px; height: 36px;
+    }
+    textarea.input { height: 58px; resize: none; font-weight: 500; }
+    .chk-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 11px; font-weight: 800; color: #e4e4ec; }
+    .chk-row label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .chk-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--orange); }
 
-    .login-box { max-width: 440px; margin: 32px auto; background: var(--surface); border: 2px solid var(--orange); border-radius: 15px; padding: 20px 16px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+    .login-box { max-width: 400px; margin: 40px auto; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 14px; padding: 18px 15px; display: flex; flex-direction: column; gap: 11px; text-align: center; }
     .pass-wrap { position: relative; width: 100%; display: flex; align-items: center; }
-    .pass-wrap .input { padding-right: 46px; }
-    .pass-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 36px; min-width: 36px; height: 34px; min-height: 34px; background: transparent; border: none; color: var(--muted); font-size: 17px; padding: 0; }
+    .pass-wrap .input { padding-right: 42px; }
+    .pass-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 32px; min-width: 32px; height: 30px; min-height: 30px; background: transparent; border: none; color: var(--muted); font-size: 15px; padding: 0; }
   </style>
 </head>
 
 <!-- =========================================================================
-     MÓDULO 02: CORPO (RAIO-X, VISÃO MACRO, COMPARADOR & LABORATÓRIO)
+     MÓDULO 02: CORPO (RAIO-X + ESTÚDIO VISUAL, MACRO, COMPARADOR & LAB)
      ========================================================================= -->
 <body>
   <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
@@ -210,19 +293,20 @@
   <div id="eng-shell">
     <header class="frozen-eco-top">
       <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
-        <a class="eco-btn" href="./">← CARDÁPIO</a>
-        <a class="eco-btn" href="./designer.html">🎨 DESIGNER</a>
-        <a class="eco-btn" href="./suporte.html">🛠️ SUPORTE</a>
-        <span class="eco-btn accent" aria-current="page">🧪 ENGENHARIA</span>
-        <a class="eco-btn" href="./paddock.html">🏆 PADDOCK</a>
+        <a class="eco-btn" href="./"><span class="e-ico">🍔</span><span class="e-lbl">CARDÁPIO</span></a>
+        <a class="eco-btn" href="./designer.html"><span class="e-ico">🎨</span><span class="e-lbl">DESIGNER</span></a>
+        <a class="eco-btn" href="./suporte.html"><span class="e-ico">🛠️</span><span class="e-lbl">SUPORTE</span></a>
+        <span class="eco-btn accent" aria-current="page"><span class="e-ico">🧪</span><span class="e-lbl">ENGENHARIA</span></span>
+        <a class="eco-btn" href="./paddock.html"><span class="e-ico">🏆</span><span class="e-lbl">PADDOCK</span></a>
       </nav>
     </header>
 
     <main class="eng-scroll-body">
       <div class="wrap">
-        <div id="login-screen" class="login-box">
-          <h1 class="hero-title" style="font-size:20px;">ENGENHARIA & <span>FICHAS</span></h1>
-          <p style="color:var(--muted); font-size:13.5px;">Cockpit analítico do <strong>Senhor Alan</strong> — composição destrinchada, CMV real, matriz de foco/válvula de escape e laboratório de novos burgers.</p>
+        <!-- TELA DE LOGIN (SÓ APARECE SE NÃO HOUVER SSO ATIVO) -->
+        <div id="login-screen" class="login-box" style="display:none;">
+          <h1 style="font-family:var(--font-title); font-size:16px;">ENGENHARIA <span style="color:var(--orange);">GARDO</span></h1>
+          <p style="color:var(--muted); font-size:12.5px;">Acesso direto sincronizado com o Ecossistema ADM.</p>
           <div class="field" style="text-align:left;">
             <label for="pin-input">Senha de Administrador</label>
             <div class="pass-wrap">
@@ -230,37 +314,28 @@
               <button type="button" class="pass-eye" aria-label="Mostrar ou ocultar senha" onclick="togglePassEye('pin-input', this)">👁️</button>
             </div>
           </div>
-          <button type="button" id="btn-login" class="btn-orange" onclick="doLogin()">🔓 ACESSAR ENGENHARIA</button>
+          <button type="button" id="btn-login" class="g-btn solid-orange full" onclick="doLogin()">🔓 ACESSAR ENGENHARIA</button>
         </div>
 
         <div id="eng-app" style="display:none;">
-          <div class="eng-header">
-            <h1 class="hero-title">ENGENHARIA <span>GARDO BURGER</span></h1>
-            <p class="hero-sub">Raio-X de Custo × CMV × Lucro Líquido Real • Sub-Receitas • Laboratório de Lançamentos</p>
-            <div style="margin-top:8px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-              <button type="button" id="btn-marco-zero" class="btn-gold" style="width:auto; padding:0 16px; min-height:36px; font-size:11.5px;" onclick="dispararMarcoZero()">
-                🔄 APLICAR MARCO ZERO (PREÇOS BASE & SUB-RECEITAS)
-              </button>
-              <button type="button" class="btn-sec" style="width:auto; padding:0 14px; min-height:36px; font-size:11.5px;" onclick="carregarDadosEngenharia(true)">
-                ⚡ ATUALIZAR DADOS
-              </button>
-            </div>
-          </div>
-
           <div class="sticky-eng-nav">
             <nav class="eng-nav">
-              <button type="button" class="e-tab active" onclick="openEngTab('raiox', this)">🍔 1. Raio-X & Composição</button>
-              <button type="button" class="e-tab" onclick="openEngTab('macro', this)">📊 2. Visão Macro & Foco</button>
-              <button type="button" class="e-tab" onclick="openEngTab('comparar', this)">⚖️ 3. Comparador A × B</button>
-              <button type="button" class="e-tab" onclick="openEngTab('lab', this)">🧪 4. Laboratório de Burgers</button>
+              <button type="button" class="e-tab active" onclick="openEngTab('raiox', this)"><span class="t-ico">🍔</span><span class="t-lbl">RAIO-X & EDIÇÃO</span></button>
+              <button type="button" class="e-tab" onclick="openEngTab('macro', this)"><span class="t-ico">📊</span><span class="t-lbl">VISÃO MACRO</span></button>
+              <button type="button" class="e-tab" onclick="openEngTab('comparar', this)"><span class="t-ico">⚖️</span><span class="t-lbl">COMPARADOR</span></button>
+              <button type="button" class="e-tab" onclick="openEngTab('lab', this)"><span class="t-ico">🧪</span><span class="t-lbl">LABORATÓRIO</span></button>
             </nav>
           </div>
 
-          <div class="loss-bar">
-            <div class="field">
-              <label for="cfg-perda-norm">🔥 Perda Categoria (Já no BD)</label>
-              <input type="number" id="cfg-perda-norm" class="input" value="0" disabled>
+          <div class="eng-toolbar">
+            <div class="eng-tb-title">ENGENHARIA & ESTÚDIO <span>GARDO</span></div>
+            <div class="eng-tb-acts">
+              <button type="button" id="btn-marco-zero" class="g-btn gold" onclick="dispararMarcoZero()">🔄 MARCO ZERO</button>
+              <button type="button" class="g-btn green" onclick="carregarDadosEngenharia(true)">⚡ ATUALIZAR</button>
             </div>
+          </div>
+
+          <div class="loss-bar">
             <div class="field">
               <label for="cfg-perda-acid">⚠️ Simular Perda Extra (%)</label>
               <input type="number" id="cfg-perda-acid" class="input" value="0" min="0" max="30" step="0.5" oninput="recalcAllViews()">
@@ -275,33 +350,114 @@
             </div>
           </div>
 
-          <!-- ABA 1 — RAIO-X DESTRINCHADO -->
+          <!-- ABA 1 — RAIO-X + ESTÚDIO VISUAL & EDIÇÃO DIRETA -->
           <section id="tab-raiox" class="e-panel active">
             <div class="split-master">
               <div class="card">
                 <div class="card-head">
-                  <h3>📋 ITENS MONTADOS</h3>
+                  <h3>📋 CATÁLOGO & FICHAS</h3>
                   <span class="badge-pill" id="lbl-qtd-itens">0 ITENS</span>
                 </div>
-                <input type="text" id="rx-search" class="input" placeholder="🔍 Buscar burger, molho, batata..." oninput="renderItemList()">
-                <select id="rx-cat-filter" class="input" onchange="renderItemList()">
-                  <option value="TODOS">Todos os Tipos</option>
-                  <option value="BURGER">🍔 Hambúrgueres</option>
-                  <option value="SUB">🥣 Molhos & Sub-Receitas</option>
-                  <option value="ACOMP">🍟 Batatas & Acomp.</option>
-                  <option value="LAB">🧪 Rascunhos do Lab</option>
-                </select>
+                <input type="text" id="rx-search" class="input" placeholder="🔍 Buscar burger, combo, molho..." oninput="renderItemList()">
+                <div class="cat-chips" id="rx-cat-chips"></div>
                 <div class="item-list-scroll" id="rx-item-list"></div>
               </div>
 
               <div id="rx-detail-col">
+                <!-- ESTÚDIO VISUAL & EDIÇÃO DIRETA DO CARDÁPIO -->
+                <div class="card" id="rx-studio-card" style="display:none; border-color:rgba(255,79,0,0.4);">
+                  <div class="card-head">
+                    <h3>🎨 ESTÚDIO VISUAL & EDIÇÃO DIRETA (VISÃO DO CLIENTE)</h3>
+                    <span class="badge-pill ok" id="ed-cat-badge">CARDÁPIO</span>
+                  </div>
+
+                  <div class="studio-grid">
+                    <!-- LADO ESQUERDO: PREVIEW REAL + MANIPULAÇÃO DE FOTO -->
+                    <div class="client-preview-wrap">
+                      <div style="font-size:10px; font-weight:900; color:var(--gold); text-transform:uppercase;">👁️ COMO O CLIENTE VÊ NO APP</div>
+                      <div class="client-card-sim" id="sim-card-box">
+                        <div class="sim-img-box">
+                          <img id="sim-img-el" src="" alt="Preview">
+                          <span class="sim-tag" id="sim-tag-el" style="display:none;"></span>
+                        </div>
+                        <div style="min-width:0; display:flex; flex-direction:column; gap:3px;">
+                          <div id="sim-name-el" style="font-size:13px; font-weight:900; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</div>
+                          <div id="sim-desc-el" style="font-size:11px; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">—</div>
+                          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:2px;">
+                            <div>
+                              <span id="sim-old-el" style="font-size:9.5px; color:#888; text-decoration:line-through; margin-right:4px;"></span>
+                              <strong id="sim-price-el" style="font-size:14.5px; color:var(--orange);">R$ 0,00</strong>
+                            </div>
+                            <span style="background:var(--orange); color:#fff; font-size:9.5px; font-weight:900; padding:4px 8px; border-radius:7px;">+ ADICIONAR</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label for="ed-img-url">URL DA FOTO (PROFISSIONAL)</label>
+                        <input type="text" id="ed-img-url" class="input" placeholder="https://..." oninput="updateStudioPreview()">
+                      </div>
+                      <div class="range-row">
+                        <span>🔍 ZOOM</span>
+                        <input type="range" id="ed-img-zoom" min="100" max="150" value="100" oninput="updateStudioPreview()">
+                        <span id="ed-zoom-lbl">100%</span>
+                      </div>
+                      <div class="range-row">
+                        <span>↔️ EIXO X</span>
+                        <input type="range" id="ed-img-x" min="0" max="100" value="50" oninput="updateStudioPreview()">
+                        <span id="ed-x-lbl">50%</span>
+                      </div>
+                      <div class="range-row">
+                        <span>↕️ EIXO Y</span>
+                        <input type="range" id="ed-img-y" min="0" max="100" value="50" oninput="updateStudioPreview()">
+                        <span id="ed-y-lbl">50%</span>
+                      </div>
+                      <button type="button" class="g-btn sec" onclick="resetFotoEnquadramento()">🎯 CENTRALIZAR FOTO (100%)</button>
+                    </div>
+
+                    <!-- LADO DIREITO: DADOS EDITÁVEIS -->
+                    <div style="display:flex; flex-direction:column; gap:7px;">
+                      <div class="field"><label for="ed-name">NOME NO CARDÁPIO *</label><input type="text" id="ed-name" class="input" style="text-transform:uppercase;" oninput="updateStudioPreview()"></div>
+                      <div class="grid-2">
+                        <div class="field">
+                          <label for="ed-cat">CATEGORIA EXATA *</label>
+                          <select id="ed-cat" onchange="updateStudioPreview()">
+                            <option value="Ofertas">🔥 Ofertas</option>
+                            <option value="Os Lendários">👑 Os Lendários</option>
+                            <option value="Pole Position">🏁 Pole Position</option>
+                            <option value="Pit Stop">⏱️ Pit Stop</option>
+                            <option value="Fritas & Adicionais">🍟 Fritas & Adicionais</option>
+                            <option value="Bebidas">🥤 Bebidas</option>
+                          </select>
+                        </div>
+                        <div class="field"><label for="ed-tag">TAG / SELO</label><input type="text" id="ed-tag" class="input" placeholder="EX: MAIS PEDIDO" oninput="updateStudioPreview()"></div>
+                      </div>
+                      <div class="grid-2">
+                        <div class="field"><label for="ed-price">PREÇO VENDA (R$) *</label><input type="text" inputmode="decimal" id="ed-price" class="input" oninput="updateStudioPreview()"></div>
+                        <div class="field"><label for="ed-old-price">PREÇO "DE:" (OPCIONAL)</label><input type="text" inputmode="decimal" id="ed-old-price" class="input" placeholder="Ex: 39,90" oninput="updateStudioPreview()"></div>
+                      </div>
+                      <div class="field"><label for="ed-desc">DESCRIÇÃO SENSORIAL (GATILHO)</label><textarea id="ed-desc" class="input" oninput="updateStudioPreview()"></textarea></div>
+                      <div class="chk-row">
+                        <label><input type="checkbox" id="ed-ativo" checked> Ativo no Site</label>
+                        <label><input type="checkbox" id="ed-pausado"> Esgotado</label>
+                        <label><input type="checkbox" id="ed-featured" onchange="updateStudioPreview()"> ⭐ Destaque</label>
+                      </div>
+                      <div class="grid-2" style="margin-top:2px;">
+                        <button type="button" class="g-btn gold full" onclick="aplicarPrecoIdealEdicao()">🎯 APLICAR PREÇO IDEAL</button>
+                        <button type="button" id="btn-save-item-studio" class="g-btn solid-green full" onclick="salvarEdicaoItemCardapio()">💾 SALVAR NO CARDÁPIO</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- RAIO-X DE CUSTO & COMPOSIÇÃO -->
                 <div class="card">
                   <div class="card-head">
                     <div>
                       <h3 id="rx-title">SELECIONE UM ITEM À ESQUERDA</h3>
-                      <div id="rx-sub" style="font-size:12px; color:var(--muted); margin-top:2px;">Visualize cada ingrediente e seu peso real no custo.</div>
+                      <div id="rx-sub" style="font-size:11.5px; color:var(--muted); margin-top:2px;">Visualize cada ingrediente e seu peso real no custo.</div>
                     </div>
-                    <button type="button" class="btn-orange" style="width:auto; padding:0 12px; min-height:36px; font-size:11.5px;" onclick="clonarAtualParaLab()">🧪 EDITAR / SIMULAR NO LAB</button>
+                    <button type="button" class="g-btn orange" onclick="clonarAtualParaLab()">🧪 SIMULAR NO LAB</button>
                   </div>
 
                   <div class="bom-table-wrap">
@@ -309,10 +465,10 @@
                       <thead>
                         <tr>
                           <th>Ingrediente / Insumo</th>
-                          <th class="r">Qtd Usada</th>
-                          <th class="r">Custo Unit.</th>
-                          <th class="r">Custo na Receita</th>
-                          <th class="r">% do Custo</th>
+                          <th class="r">Qtd</th>
+                          <th class="r">Unit.</th>
+                          <th class="r">Receita</th>
+                          <th class="r">%</th>
                         </tr>
                       </thead>
                       <tbody id="rx-bom-body"></tbody>
@@ -326,25 +482,25 @@
             </div>
           </section>
 
-          <!-- ABA 2 — VISÃO MACRO -->
+          <!-- ABA 2 — VISÃO MACRO (MATRIZ BCG CLICÁVEL) -->
           <section id="tab-macro" class="e-panel">
-            <div class="summary-4" id="macro-kpis" style="margin-bottom:12px;"></div>
+            <div class="summary-4" id="macro-kpis" style="margin-bottom:10px;"></div>
             <div class="grid-2">
-              <div class="card" style="border-top:4px solid var(--green);">
-                <div class="card-head"><h3>⭐ ESTRELAS (ALTA MARGEM + ALTO GIRO)</h3><span class="badge-pill ok">MANTER PADRÃO</span></div>
-                <div id="mat-estrelas" style="display:flex; flex-direction:column; gap:7px;"></div>
+              <div class="card" style="border-top:3px solid var(--green);">
+                <div class="card-head"><h3>⭐ ESTRELAS (ALTA MARGEM + GIRO)</h3><span class="badge-pill ok">MANTER</span></div>
+                <div id="mat-estrelas" style="display:flex; flex-direction:column; gap:6px;"></div>
               </div>
-              <div class="card" style="border-top:4px solid var(--blue);">
-                <div class="card-head"><h3>🎯 ONDE DAR FOCO (ALTA MARGEM + GIRO BAIXO)</h3><span class="badge-pill">IMPULSIONAR ADS</span></div>
-                <div id="mat-foco" style="display:flex; flex-direction:column; gap:7px;"></div>
+              <div class="card" style="border-top:3px solid var(--blue);">
+                <div class="card-head"><h3>🎯 ONDE DAR FOCO (MARGEM ALTA + GIRO BAIXO)</h3><span class="badge-pill">IMPULSIONAR</span></div>
+                <div id="mat-foco" style="display:flex; flex-direction:column; gap:6px;"></div>
               </div>
-              <div class="card" style="border-top:4px solid var(--gold);">
-                <div class="card-head"><h3>⚙️ VÁLVULA DE ESCAPE (ALTO GIRO + MARGEM MENOR)</h3><span class="badge-pill warn">ATRAÇÃO + UPSELL</span></div>
-                <div id="mat-valvula" style="display:flex; flex-direction:column; gap:7px;"></div>
+              <div class="card" style="border-top:3px solid var(--gold);">
+                <div class="card-head"><h3>⚙️ VÁLVULA DE ESCAPE (ALTO GIRO + MARGEM MENOR)</h3><span class="badge-pill warn">UPSELL</span></div>
+                <div id="mat-valvula" style="display:flex; flex-direction:column; gap:6px;"></div>
               </div>
-              <div class="card" style="border-top:4px solid var(--red);">
-                <div class="card-head"><h3>🚨 ALERTA DE CMV (REVISAR CUSTO OU PREÇO)</h3><span class="badge-pill bad">AÇÃO IMEDIATA</span></div>
-                <div id="mat-alerta" style="display:flex; flex-direction:column; gap:7px;"></div>
+              <div class="card" style="border-top:3px solid var(--red);">
+                <div class="card-head"><h3>🚨 ALERTA DE CMV (REVISAR CUSTO/PREÇO)</h3><span class="badge-pill bad">AÇÃO</span></div>
+                <div id="mat-alerta" style="display:flex; flex-direction:column; gap:6px;"></div>
               </div>
             </div>
           </section>
@@ -362,24 +518,34 @@
             </div>
           </section>
 
-          <!-- ABA 4 — LABORATÓRIO -->
+          <!-- ABA 4 — LABORATÓRIO + LANÇAMENTO DIRETO NO CARDÁPIO -->
           <section id="tab-lab" class="e-panel">
             <div class="card">
               <div class="card-head">
-                <h3>🧪 LABORATÓRIO DE COMPOSIÇÕES (SIMULADOR PRÉ-LANÇAMENTO)</h3>
-                <span class="badge-pill">NÃO ALTERA O SITE ATÉ VOCÊ DECIDIR</span>
+                <h3>🧪 LABORATÓRIO DE COMPOSIÇÕES & LANÇAMENTOS</h3>
+                <span class="badge-pill">SIMULE E LANCE EM 1 CLIQUE</span>
               </div>
               <div class="grid-4">
                 <div class="field"><label for="lab-nome">Nome da Composição *</label><input type="text" id="lab-nome" class="input" placeholder="Ex: X-GARDO DUPLO"></div>
-                <div class="field"><label for="lab-tipo">Tipo</label><select id="lab-tipo"><option value="BURGER">🍔 Hambúrguer</option><option value="SUB">🥣 Molho / Geleia</option><option value="ACOMP">🍟 Batata / Acomp.</option></select></div>
-                <div class="field"><label for="lab-preco">Preço de Venda Simulado (R$)</label><input type="text" inputmode="decimal" id="lab-preco" class="input" value="34,90" oninput="renderLabCalc()"></div>
-                <div class="field"><label>&nbsp;</label><button type="button" class="btn-sec" onclick="limparLab()">🧹 NOVA RECEITA DO ZERO</button></div>
+                <div class="field">
+                  <label for="lab-cat">Categoria no Cardápio</label>
+                  <select id="lab-cat">
+                    <option value="Os Lendários">👑 Os Lendários</option>
+                    <option value="Pole Position">🏁 Pole Position</option>
+                    <option value="Pit Stop">⏱️ Pit Stop</option>
+                    <option value="Ofertas">🔥 Ofertas</option>
+                    <option value="Fritas & Adicionais">🍟 Fritas & Adicionais</option>
+                    <option value="Bebidas">🥤 Bebidas</option>
+                  </select>
+                </div>
+                <div class="field"><label for="lab-preco">Preço Simulado (R$)</label><input type="text" inputmode="decimal" id="lab-preco" class="input" value="34,90" oninput="renderLabCalc()"></div>
+                <div class="field"><label>&nbsp;</label><button type="button" class="g-btn sec full" onclick="limparLab()">🧹 NOVA DO ZERO</button></div>
               </div>
 
-              <div class="grid-3" style="align-items:end; background:#07070a; padding:10px; border-radius:10px; border:1px solid var(--border);">
+              <div class="grid-3" style="align-items:end; background:#07070a; padding:9px; border-radius:10px; border:1px solid var(--border);">
                 <div class="field"><label for="lab-ins-sel">Insumo / Sub-Receita do BD</label><select id="lab-ins-sel"></select></div>
-                <div class="field"><label for="lab-ins-qtd">Quantidade Usada (g / ml / un)</label><input type="text" inputmode="decimal" id="lab-ins-qtd" class="input" placeholder="Ex: 130"></div>
-                <button type="button" class="btn-orange" onclick="addIngredienteLab()">➕ ADICIONAR INGREDIENTE</button>
+                <div class="field"><label for="lab-ins-qtd">Qtd Usada (g / ml / un)</label><input type="text" inputmode="decimal" id="lab-ins-qtd" class="input" placeholder="Ex: 130"></div>
+                <button type="button" class="g-btn orange full" onclick="addIngredienteLab()">➕ ADICIONAR INGREDIENTE</button>
               </div>
 
               <div class="bom-table-wrap">
@@ -388,8 +554,8 @@
                     <tr>
                       <th>Ingrediente</th>
                       <th class="r">Qtd</th>
-                      <th class="r">Custo Unit.</th>
-                      <th class="r">Custo Receita</th>
+                      <th class="r">Unit.</th>
+                      <th class="r">Receita</th>
                       <th class="r">%</th>
                       <th class="r">Ação</th>
                     </tr>
@@ -401,9 +567,10 @@
               <div class="summary-4" id="lab-summary-4"></div>
               <div id="lab-verdict" class="verdict-box"></div>
 
-              <div class="grid-2">
-                <button type="button" class="btn-green" onclick="salvarReceitaLab()">💾 SALVAR COMPOSIÇÃO NO LABORATÓRIO</button>
-                <button type="button" class="btn-gold" onclick="sugerirPrecoIdealLab()">🎯 APLICAR PREÇO IDEAL (MARGEM ALVO)</button>
+              <div class="grid-3">
+                <button type="button" class="g-btn gold full" onclick="sugerirPrecoIdealLab()">🎯 PREÇO IDEAL (20% LIQ)</button>
+                <button type="button" class="g-btn green full" onclick="salvarReceitaLab()">💾 SALVAR NO LAB</button>
+                <button type="button" id="btn-lab-launch" class="g-btn solid-orange full" onclick="lancarLabNoCardapio()">🚀 LANÇAR NO CARDÁPIO</button>
               </div>
             </div>
           </section>
@@ -413,16 +580,29 @@
   </div>
 
 <!-- =========================================================================
-     MÓDULO 03: SCRIPT ANALÍTICO COMPLETO (DRE REAL, MARCO ZERO & LAB)
+     MÓDULO 03: SCRIPT ANALÍTICO + SSO 0MS + ESTÚDIO VISUAL & EDIÇÃO DIRETA
      ========================================================================= -->
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
+  const ADM_SSO_KEY = "gardo_admin_pin_v1";
+  const SYNC_PULSE_KEY = "gardo_sync_ts";
   const LAB_STORAGE_KEY = "gardo_eng_lab_recipes_v1";
+  const CAT_LIST = [
+    { key: "TODOS", lbl: "📋 Todos" },
+    { key: "Ofertas", lbl: "🔥 Ofertas" },
+    { key: "Os Lendários", lbl: "👑 Os Lendários" },
+    { key: "Pole Position", lbl: "🏁 Pole Position" },
+    { key: "Pit Stop", lbl: "⏱️ Pit Stop" },
+    { key: "Fritas & Adicionais", lbl: "🍟 Fritas & Adic." },
+    { key: "Bebidas", lbl: "🥤 Bebidas" },
+    { key: "SUB", lbl: "🥣 Sub-Receitas" },
+    { key: "LAB", lbl: "🧪 Laboratório" }
+  ];
 
-  let ADMIN_PIN = "", toastTimer = null;
-  let INSUMOS = [], TODOS_ING = [], PRECIF = [], MENU_ITEMS = [], PEDIDOS = [], FICHAS_MAP = {}, PARAMS = {};
-  let ALL_RECIPES = [], LAB_RECIPES = [];
-  let selectedRecipeId = "", labDraftItems = [];
+  let syncChannel = null; try { syncChannel = new BroadcastChannel("gardo_sync"); } catch (e) {}
+  let ADMIN_PIN = (function(){ try { return localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) { return ""; } })();
+  let toastTimer = null, INSUMOS = [], TODOS_ING = [], PRECIF = [], MENU_ITEMS = [], PEDIDOS = [], FICHAS_MAP = {}, PARAMS = {};
+  let ALL_RECIPES = [], LAB_RECIPES = [], selectedRecipeId = "", activeCatFilter = "TODOS", labDraftItems = [];
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -432,22 +612,27 @@
   const escJs = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;").replace(/\r?\n/g, " ");
   const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
-  function togglePassEye(inputId, btn) {
-    const inp = document.getElementById(inputId);
-    if (!inp) return;
-    const isPass = inp.type === "password";
-    inp.type = isPass ? "text" : "password";
-    if (btn) btn.textContent = isPass ? "🙈" : "👁️";
+  function parseImgPos(raw) {
+    const s = String(raw || "").trim();
+    const m = s.match(/#gpos=(\d+),(\d+),(\d+)/i);
+    const cleanUrl = s.replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim();
+    return { cleanUrl, x: m ? Number(m[1]) : 50, y: m ? Number(m[2]) : 50, zoom: m ? Number(m[3]) : 100 };
+  }
+  function cdnImg(url, w) {
+    const { cleanUrl } = parseImgPos(url);
+    if (!cleanUrl) return "";
+    if (cleanUrl.startsWith("data:") || cleanUrl.startsWith("https://wsrv.nl/")) return cleanUrl;
+    return `https://wsrv.nl/?url=${encodeURIComponent(cleanUrl)}&w=${w || 360}&output=webp&q=85`;
   }
 
-  function toast(msg, isErr) {
-    const b = document.getElementById("live-bar");
-    if (!b) return;
-    b.textContent = (isErr ? "❌ " : "✅ ") + msg;
-    b.className = "live-bar show " + (isErr ? "err" : "ok");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3500 : 2400);
+  function broadcastEcossistema() {
+    const ts = String(Date.now());
+    try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {}
+    try { if (syncChannel) syncChannel.postMessage({ ts, source: "engenharia" }); } catch (e) {}
   }
+
+  function togglePassEye(inputId, btn) { const inp = document.getElementById(inputId); if (!inp) return; const p = inp.type === "password"; inp.type = p ? "text" : "password"; if (btn) btn.textContent = p ? "🙈" : "👁️"; }
+  function toast(msg, isErr) { const b = document.getElementById("live-bar"); if (!b) return; b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3400 : 2200); }
 
   function getGlobalParams() {
     const rateioFixo = Number(PARAMS.rateioFixoPct || 0.141) * 100;
@@ -485,52 +670,49 @@
     FICHAS_MAP = teleRes.fichas || {};
     loadLabFromStorage();
     buildAllRecipes();
+    renderCatChips();
     populateLabInsumosSelect();
     recalcAllViews();
-    if (showToast) toast("DADOS ATUALIZADOS DA PLANILHA!");
+    if (showToast) toast("DADOS ATUALIZADOS!");
     return teleRes;
   }
 
-  async function doLogin() {
-    const pin = (document.getElementById("pin-input")?.value || "").trim();
-    if (!pin) { toast("DIGITE A SENHA DE ADMINISTRADOR", true); return; }
+  async function doLogin(silent) {
+    const pin = silent ? ADMIN_PIN : (document.getElementById("pin-input")?.value || "").trim();
+    if (!pin) { document.getElementById("login-screen").style.display = "flex"; return; }
     const btn = document.getElementById("btn-login");
-    if (btn) { btn.disabled = true; btn.textContent = "⏳ CARREGANDO DADOS..."; }
+    if (btn && !silent) { btn.disabled = true; btn.textContent = "⏳ CARREGANDO..."; }
     ADMIN_PIN = pin;
     try {
       const teleRes = await carregarDadosEngenharia(false);
       if (!teleRes || !teleRes.ok) {
-        ADMIN_PIN = "";
+        ADMIN_PIN = ""; try { localStorage.removeItem(ADM_SSO_KEY); } catch (e) {}
+        document.getElementById("login-screen").style.display = "flex";
+        document.getElementById("eng-app").style.display = "none";
         if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR ENGENHARIA"; }
-        toast(teleRes?.error || "SENHA INCORRETA", true);
+        if (!silent) toast(teleRes?.error || "SENHA INCORRETA", true);
         return;
       }
+      try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {}
       document.getElementById("login-screen").style.display = "none";
       document.getElementById("eng-app").style.display = "block";
-      toast("ENGENHARIA GARDO CARREGADA, SENHOR ALAN!");
+      if (!silent) toast("ENGENHARIA LIBERADA!");
     } catch (e) {
-      ADMIN_PIN = "";
       if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR ENGENHARIA"; }
-      toast("ERRO DE CONEXÃO COM A PLANILHA", true);
+      if (!silent) toast("ERRO DE CONEXÃO", true);
     }
   }
 
   async function dispararMarcoZero() {
-    if (!confirm("Aplicar Marco Zero oficial nos 37 insumos e nos 5 rendimentos de sub-receitas agora?")) return;
+    if (!confirm("Aplicar Marco Zero oficial nos insumos e sub-receitas agora?")) return;
     const btn = document.getElementById("btn-marco-zero");
-    if (btn) { btn.disabled = true; btn.textContent = "⏳ APLICANDO MARCO ZERO..."; }
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ APLICANDO..."; }
     try {
       const r = await apiPost({ action: "aplicarMarcoZero" });
-      if (!r || !r.ok) {
-        toast("ERRO AO APLICAR MARCO ZERO: " + (r?.error || "FALHA"), true);
-      } else {
-        await carregarDadosEngenharia(false);
-        toast(`MARCO ZERO APLICADO (${r.atualizados} INSUMOS ATUALIZADOS)!`);
-      }
-    } catch (e) {
-      toast("ERRO DE CONEXÃO", true);
-    }
-    if (btn) { btn.disabled = false; btn.textContent = "🔄 APLICAR MARCO ZERO (PREÇOS BASE & SUB-RECEITAS)"; }
+      if (!r?.ok) toast("ERRO: " + (r?.error || "FALHA"), true);
+      else { await carregarDadosEngenharia(false); broadcastEcossistema(); toast(`MARCO ZERO APLICADO (${r.atualizados} INSUMOS)!`); }
+    } catch (e) { toast("ERRO DE CONEXÃO", true); }
+    if (btn) { btn.disabled = false; btn.textContent = "🔄 MARCO ZERO"; }
   }
 
   function openEngTab(id, btn) {
@@ -546,7 +728,6 @@
   function loadLabFromStorage() { try { const raw = localStorage.getItem(LAB_STORAGE_KEY); LAB_RECIPES = raw ? JSON.parse(raw) : []; } catch (e) { LAB_RECIPES = []; } }
   function saveLabToStorage() { try { localStorage.setItem(LAB_STORAGE_KEY, JSON.stringify(LAB_RECIPES)); } catch (e) {} }
   function findInsumoMaster(nome) { const n = norm(nome); return TODOS_ING.find(x => norm(x.nome) === n) || INSUMOS.find(x => norm(x.nome) === n) || null; }
-  function classifyRecipeType(name) { const n = norm(name); if (n.includes("sub-receita") || n.includes("molho") || n.includes("geleia") || n.includes("cream") || n.includes("blend") || n.includes("cebola caramelizada")) return "SUB"; if (n.includes("batata") || n.includes("frita") || n.includes("porcao")) return "ACOMP"; return "BURGER"; }
 
   function countSalesInOrders(name) {
     const target = norm(name); let qty = 0;
@@ -562,19 +743,22 @@
   }
 
   function buildAllRecipes() {
-    const list = [];
-    PRECIF.forEach((p, idx) => {
-      const nome = String(p.produto || "").trim(); if (!nome) return;
-      const menuMatch = MENU_ITEMS.find(m => norm(m.name) === norm(nome));
-      const venda = Number(p.precoGrid || menuMatch?.price || 0);
-      const fichaKey = Object.keys(FICHAS_MAP).find(k => norm(k) === norm(nome));
+    const list = [], usedMenuIds = new Set();
+    MENU_ITEMS.forEach(m => {
+      usedMenuIds.add(m.id);
+      const pr = PRECIF.find(p => norm(p.produto) === norm(m.name) || String(p.id) === String(m.id));
+      const fichaKey = Object.keys(FICHAS_MAP).find(k => norm(k) === norm(m.name));
       const rawIngs = fichaKey ? FICHAS_MAP[fichaKey] : [];
       const ingredientes = rawIngs.length ? rawIngs.map(ing => {
         const master = findInsumoMaster(ing.nome);
         const cUnit = master && Number(master.custoReal) > 0 ? Number(master.custoReal) : Number(ing.custoUnit || 0);
         return { nome: ing.nome, unid: master?.unid || ing.unid || "g", qtd: Number(ing.qtd || 0), custoUnit: cUnit };
-      }) : [{ nome: "Composição Consolidada (PRECIFICACAO)", unid: "un", qtd: 1, custoUnit: Number(p.cmvUnit || 0), isFallback: true }];
-      list.push({ id: "of-" + idx, nome, tipo: classifyRecipeType(nome), source: "OFICIAL", precoVenda: venda, vendas: countSalesInOrders(nome), ingredientes });
+      }) : (pr ? [{ nome: "CMV Consolidado (PRECIFICACAO)", unid: "un", qtd: 1, custoUnit: Number(pr.cmvUnit || 0), isFallback: true }] : []);
+      list.push({
+        id: "menu-" + m.id, menuId: m.id, menuObj: m,
+        nome: m.name, cat: m.cat || "Os Lendários", tipo: "MENU", source: "OFICIAL",
+        precoVenda: Number(m.price || 0), vendas: countSalesInOrders(m.name), ingredientes
+      });
     });
 
     Object.keys(FICHAS_MAP).forEach((k, idx) => {
@@ -584,12 +768,12 @@
         const cUnit = master && Number(master.custoReal) > 0 ? Number(master.custoReal) : Number(ing.custoUnit || 0);
         return { nome: ing.nome, unid: master?.unid || ing.unid || "g", qtd: Number(ing.qtd || 0), custoUnit: cUnit };
       });
-      if (ings.length) list.push({ id: "sub-" + idx, nome: k, tipo: "SUB", source: "OFICIAL", precoVenda: 0, vendas: 0, ingredientes: ings });
+      if (ings.length) list.push({ id: "sub-" + idx, nome: k, cat: "SUB", tipo: "SUB", source: "OFICIAL", precoVenda: 0, vendas: 0, ingredientes: ings });
     });
 
-    LAB_RECIPES.forEach(lr => list.push(Object.assign({}, lr, { source: "LAB", vendas: 0 })));
+    LAB_RECIPES.forEach(lr => list.push(Object.assign({}, lr, { cat: "LAB", source: "LAB", vendas: 0 })));
     ALL_RECIPES = list;
-    if (!selectedRecipeId && ALL_RECIPES.length) selectedRecipeId = ALL_RECIPES[0].id;
+    if (!selectedRecipeId || !ALL_RECIPES.some(r => r.id === selectedRecipeId)) selectedRecipeId = ALL_RECIPES[0]?.id || "";
   }
 
   function calcRecipeMetrics(rec) {
@@ -598,10 +782,9 @@
     (rec.ingredientes || []).forEach(ing => {
       const cLinha = Number(ing.qtd || 0) * Number(ing.custoUnit || 0);
       custoBase += cLinha;
-      if (!ing.isFallback && rec.tipo === "BURGER" && cLinha > 12) anomalias.push(`${ing.nome} (${fmt(cLinha)})`);
+      if (!ing.isFallback && rec.tipo !== "SUB" && cLinha > 15) anomalias.push(`${ing.nome} (${fmt(cLinha)})`);
     });
-    const custoExtra = custoBase * (p.perdaExtra / 100);
-    const cmvReal = custoBase + custoExtra;
+    const cmvReal = custoBase * (1 + p.perdaExtra / 100);
     const venda = Number(rec.precoVenda || 0);
     const impTaxVal = venda * ((p.imposto + p.taxaPag) / 100);
     const rateioFixoVal = venda * (p.rateioFixo / 100);
@@ -611,89 +794,337 @@
     const denomIdeal = 1 - ((p.rateioFixo + p.imposto + p.taxaPag + p.margemAlvo) / 100);
     const precoSugerido = denomIdeal > 0 ? (cmvReal / denomIdeal) : 0;
     const precoIfood = venda > 0 ? (venda / (1 - (p.taxaIfood / 100))) : 0;
-    return { custoBase, custoExtra, cmvReal, venda, impTaxVal, rateioFixoVal, cmvPct, lucroLiq, margemLiq, precoSugerido, precoIfood, cmvMeta: p.cmvMeta, anomalias };
+    return { custoBase, cmvReal, venda, impTaxVal, rateioFixoVal, cmvPct, lucroLiq, margemLiq, precoSugerido, precoIfood, cmvMeta: p.cmvMeta, anomalias };
   }
+
+  function renderCatChips() {
+    const el = document.getElementById("rx-cat-chips"); if (!el) return;
+    el.innerHTML = CAT_LIST.map(c => `<button type="button" class="cat-chip ${activeCatFilter === c.key ? 'active' : ''}" onclick="setCatFilter('${escJs(c.key)}')">${c.lbl}</button>`).join("");
+  }
+  function setCatFilter(cat) { activeCatFilter = cat; renderCatChips(); renderItemList(); }
 
   function recalcAllViews() { renderItemList(); renderSelectedDetail(); renderMacro(); populateComparadorSelects(); renderComparador(); renderLabCalc(); }
 
   function renderItemList() {
-    const q = norm(document.getElementById("rx-search")?.value || ""), cat = document.getElementById("rx-cat-filter")?.value || "TODOS";
-    const filtered = ALL_RECIPES.filter(r => (cat === "LAB" ? r.source === "LAB" : (cat === "TODOS" || r.tipo === cat)) && (!q || norm(r.nome).includes(q)));
+    const q = norm(document.getElementById("rx-search")?.value || "");
+    const filtered = ALL_RECIPES.filter(r => {
+      if (activeCatFilter !== "TODOS") {
+        if (activeCatFilter === "LAB" && r.source !== "LAB") return false;
+        else if (activeCatFilter === "SUB" && r.tipo !== "SUB") return false;
+        else if (activeCatFilter !== "LAB" && activeCatFilter !== "SUB" && r.cat !== activeCatFilter) return false;
+      }
+      return !q || norm(r.nome).includes(q) || norm(r.cat).includes(q);
+    });
     document.getElementById("lbl-qtd-itens").textContent = `${filtered.length} ITENS`;
     const box = document.getElementById("rx-item-list");
-    if (!filtered.length) { box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:14px; font-size:12.5px;">Nenhum item encontrado.</div>`; return; }
+    if (!filtered.length) { box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:14px; font-size:12px;">Nenhum item nesta categoria.</div>`; return; }
     box.innerHTML = filtered.map(r => {
-      const m = calcRecipeMetrics(r), cmvCor = r.tipo === "SUB" ? "#38bdf8" : (m.cmvPct <= m.cmvMeta ? "#4ade80" : (m.cmvPct <= 40 ? "#fbbf24" : "#f87171"));
+      const m = calcRecipeMetrics(r);
+      const cmvCor = r.tipo === "SUB" ? "#38bdf8" : (m.cmvReal === 0 ? "#a1a1aa" : (m.cmvPct <= m.cmvMeta ? "#4ade80" : (m.cmvPct <= 40 ? "#fbbf24" : "#f87171")));
+      const imgUrl = r.menuObj?.img ? cdnImg(r.menuObj.img, 120) : "";
+      const thumb = imgUrl ? `<img src="${imgUrl}" alt="">` : (r.source === "LAB" ? "🧪" : (r.tipo === "SUB" ? "🥣" : "🍔"));
       return `<button type="button" class="item-pick-btn ${r.id === selectedRecipeId ? 'active' : ''}" onclick="selectRecipe('${escJs(r.id)}')">
-        <div class="item-pick-top"><span class="item-pick-name">${r.source === 'LAB' ? '🧪 ' : (r.tipo === 'SUB' ? '🥣 ' : '🍔 ')}${esc(r.nome)}</span><span style="font-size:11.5px; font-weight:900; color:${cmvCor};">${r.tipo === 'SUB' ? 'LOTE ' + fmt(m.cmvReal) : 'CMV ' + m.cmvPct.toFixed(1) + '%'}</span></div>
-        <div class="item-pick-meta"><span>CMV: ${fmt(m.cmvReal)}</span><span>${r.tipo === 'SUB' ? 'Sub-Receita' : 'Venda: ' + fmt(m.venda)}</span><span style="color:${m.lucroLiq >= 0 ? '#4ade80' : '#f87171'};">${r.tipo === 'SUB' ? '' : 'Lucro: ' + fmt(m.lucroLiq)}</span></div>
+        <div class="item-pick-thumb">${thumb}</div>
+        <div class="item-pick-info">
+          <div class="item-pick-top">
+            <span class="item-pick-name">${esc(r.nome)}</span>
+            <span style="font-size:10.5px; font-weight:900; color:${cmvCor}; white-space:nowrap;">${r.tipo === 'SUB' ? fmt(m.cmvReal) : (m.cmvReal > 0 ? 'CMV ' + m.cmvPct.toFixed(1) + '%' : fmt(m.venda))}</span>
+          </div>
+          <div class="item-pick-meta">
+            <span>${esc(r.cat)}</span>
+            <span style="color:${m.lucroLiq >= 0 ? '#4ade80' : '#f87171'};">${r.tipo === 'SUB' ? 'Sub-Receita' : fmt(m.venda) + (m.cmvReal > 0 ? ' • Lq ' + fmt(m.lucroLiq) : '')}</span>
+          </div>
+        </div>
       </button>`;
     }).join("");
   }
 
   function selectRecipe(id) { selectedRecipeId = id; renderItemList(); renderSelectedDetail(); }
 
+  /* ESTÚDIO VISUAL & EDIÇÃO DIRETA */
+  function loadStudioForRecipe(rec) {
+    const card = document.getElementById("rx-studio-card");
+    if (!rec || !rec.menuObj) { card.style.display = "none"; return; }
+    card.style.display = "flex";
+    const m = rec.menuObj, pos = parseImgPos(m.img || "");
+    document.getElementById("ed-cat-badge").textContent = m.cat || "CARDÁPIO";
+    document.getElementById("ed-name").value = m.name || "";
+    document.getElementById("ed-cat").value = m.cat || "Os Lendários";
+    document.getElementById("ed-tag").value = m.tag || "";
+    document.getElementById("ed-price").value = fmtNum(m.price || 0);
+    document.getElementById("ed-old-price").value = m.precoAntigo ? fmtNum(m.precoAntigo) : "";
+    document.getElementById("ed-desc").value = m.desc || "";
+    document.getElementById("ed-ativo").checked = m.ativo !== false;
+    document.getElementById("ed-pausado").checked = !!m.pausado;
+    document.getElementById("ed-featured").checked = !!m.featured;
+    document.getElementById("ed-img-url").value = pos.cleanUrl;
+    document.getElementById("ed-img-zoom").value = pos.zoom;
+    document.getElementById("ed-img-x").value = pos.x;
+    document.getElementById("ed-img-y").value = pos.y;
+    updateStudioPreview();
+  }
+
+  function resetFotoEnquadramento() {
+    document.getElementById("ed-img-zoom").value = 100;
+    document.getElementById("ed-img-x").value = 50;
+    document.getElementById("ed-img-y").value = 50;
+    updateStudioPreview();
+  }
+
+  function updateStudioPreview() {
+    const name = document.getElementById("ed-name").value.trim() || "NOME DO ITEM";
+    const desc = document.getElementById("ed-desc").value.trim() || "Descrição do item no cardápio...";
+    const price = parseDec(document.getElementById("ed-price").value);
+    const oldP = parseDec(document.getElementById("ed-old-price").value);
+    const tag = document.getElementById("ed-tag").value.trim();
+    const feat = !!document.getElementById("ed-featured").checked;
+    const url = document.getElementById("ed-img-url").value.trim();
+    const zoom = Number(document.getElementById("ed-img-zoom").value || 100);
+    const x = Number(document.getElementById("ed-img-x").value || 50);
+    const y = Number(document.getElementById("ed-img-y").value || 50);
+
+    document.getElementById("ed-zoom-lbl").textContent = zoom + "%";
+    document.getElementById("ed-x-lbl").textContent = x + "%";
+    document.getElementById("ed-y-lbl").textContent = y + "%";
+    document.getElementById("sim-name-el").textContent = name;
+    document.getElementById("sim-desc-el").textContent = desc;
+    document.getElementById("sim-price-el").textContent = fmt(price);
+    document.getElementById("sim-old-el").textContent = oldP > 0 ? fmt(oldP) : "";
+    document.getElementById("sim-card-box").classList.toggle("featured", feat);
+
+    const tagEl = document.getElementById("sim-tag-el");
+    if (tag) { tagEl.style.display = "inline-block"; tagEl.textContent = tag; tagEl.className = "sim-tag" + (feat ? " gold" : ""); }
+    else tagEl.style.display = "none";
+
+    const imgEl = document.getElementById("sim-img-el");
+    if (url) {
+      imgEl.style.display = "block";
+      imgEl.src = cdnImg(url, 320);
+      imgEl.style.objectFit = zoom > 100 ? "cover" : "contain";
+      imgEl.style.objectPosition = `${x}% ${y}%`;
+      imgEl.style.transform = `scale(${(zoom / 100).toFixed(2)})`;
+    } else {
+      imgEl.style.display = "none";
+    }
+  }
+
+  function aplicarPrecoIdealEdicao() {
+    const rec = ALL_RECIPES.find(r => r.id === selectedRecipeId); if (!rec) return;
+    const m = calcRecipeMetrics(rec);
+    if (m.precoSugerido <= 0) { toast("SEM FICHA TÉCNICA PARA CALCULAR", true); return; }
+    document.getElementById("ed-price").value = fmtNum(m.precoSugerido);
+    updateStudioPreview();
+    toast("PREÇO IDEAL APLICADO! CLIQUE EM SALVAR.");
+  }
+
+  async function salvarEdicaoItemCardapio() {
+    const rec = ALL_RECIPES.find(r => r.id === selectedRecipeId); if (!rec || !rec.menuId) return;
+    const name = document.getElementById("ed-name").value.trim().toUpperCase();
+    const price = parseDec(document.getElementById("ed-price").value);
+    if (!name || price <= 0) { toast("INFORME NOME E PREÇO VÁLIDO", true); return; }
+    const oldP = parseDec(document.getElementById("ed-old-price").value);
+    const cleanUrl = document.getElementById("ed-img-url").value.trim().replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "");
+    const zoom = Number(document.getElementById("ed-img-zoom").value || 100), x = Number(document.getElementById("ed-img-x").value || 50), y = Number(document.getElementById("ed-img-y").value || 50);
+    const finalImg = cleanUrl ? (zoom !== 100 || x !== 50 || y !== 50 ? `${cleanUrl}#gpos=${x},${y},${zoom}` : cleanUrl) : "";
+
+    const btn = document.getElementById("btn-save-item-studio");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO..."; }
+    try {
+      const r = await apiPost({
+        action: "updateItem", id: rec.menuId, name,
+        cat: document.getElementById("ed-cat").value,
+        price, precoAntigo: oldP > 0 ? oldP : null,
+        tag: document.getElementById("ed-tag").value.trim().toUpperCase(),
+        desc: document.getElementById("ed-desc").value.trim(),
+        ativo: !!document.getElementById("ed-ativo").checked,
+        pausado: !!document.getElementById("ed-pausado").checked,
+        featured: !!document.getElementById("ed-featured").checked,
+        img: finalImg
+      });
+      if (!r?.ok) toast("ERRO AO SALVAR: " + (r?.error || "FALHA"), true);
+      else {
+        broadcastEcossistema();
+        await carregarDadosEngenharia(false);
+        toast("ITEM ATUALIZADO NO CARDÁPIO!");
+      }
+    } catch (e) { toast("ERRO DE CONEXÃO", true); }
+    if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR NO CARDÁPIO"; }
+  }
+
   function renderSelectedDetail() {
     const rec = ALL_RECIPES.find(r => r.id === selectedRecipeId) || ALL_RECIPES[0]; if (!rec) return;
     selectedRecipeId = rec.id;
+    loadStudioForRecipe(rec);
     const m = calcRecipeMetrics(rec), p = getGlobalParams();
     document.getElementById("rx-title").textContent = `${rec.source === 'LAB' ? '🧪 [LAB] ' : (rec.tipo === 'SUB' ? '🥣 ' : '🍔 ')}${rec.nome}`;
     document.getElementById("rx-sub").textContent = rec.tipo === "SUB"
-      ? `Custo Total do Lote: ${fmt(m.cmvReal)} (Perdas por categoria já incluídas no custo unitário)`
-      : `CMV: ${fmt(m.cmvReal)} • Imp+Taxas (${(p.imposto+p.taxaPag).toFixed(1)}%): ${fmt(m.impTaxVal)} • Rateio Fixo (${p.rateioFixo.toFixed(1)}%): ${fmt(m.rateioFixoVal)} • iFood (+23%): ${fmt(m.precoIfood)}`;
+      ? `Custo Total do Lote: ${fmt(m.cmvReal)}`
+      : `CMV: ${fmt(m.cmvReal)} • Imp+Taxas (${(p.imposto+p.taxaPag).toFixed(1)}%): ${fmt(m.impTaxVal)} • Rateio Fixo (${p.rateioFixo.toFixed(1)}%): ${fmt(m.rateioFixoVal)} • iFood: ${fmt(m.precoIfood)}`;
 
     const sortedIngs = (rec.ingredientes || []).slice().sort((a, b) => (b.qtd * b.custoUnit) - (a.qtd * a.custoUnit));
-    document.getElementById("rx-bom-body").innerHTML = sortedIngs.map(ing => {
+    document.getElementById("rx-bom-body").innerHTML = sortedIngs.length ? sortedIngs.map(ing => {
       const cRec = Number(ing.qtd || 0) * Number(ing.custoUnit || 0), pct = m.custoBase > 0 ? (cRec / m.custoBase) * 100 : 0;
-      const isAnom = !ing.isFallback && rec.tipo === "BURGER" && cRec > 12;
-      return `<tr style="${isAnom ? 'background:rgba(239,68,68,0.16);' : ''}">
-        <td><strong>${esc(ing.nome)}</strong>${isAnom ? ' <span style="color:#f87171; font-size:10.5px;">⚠️ CLIQUE EM MARCO ZERO</span>' : ''}<div class="share-bar"><div class="share-fill" style="width:${Math.min(100, pct).toFixed(0)}%;"></div></div></td>
+      return `<tr>
+        <td><strong>${esc(ing.nome)}</strong><div class="share-bar"><div class="share-fill" style="width:${Math.min(100, pct).toFixed(0)}%;"></div></div></td>
         <td class="r">${ing.qtd} ${esc(ing.unid || "")}</td>
         <td class="r">${ing.custoUnit < 0.1 ? fmt4(ing.custoUnit) : fmt(ing.custoUnit)}</td>
-        <td class="r" style="color:${isAnom ? '#f87171' : 'var(--gold)'};">${fmt(cRec)}</td>
+        <td class="r" style="color:var(--gold);">${fmt(cRec)}</td>
         <td class="r">${pct.toFixed(1)}%</td>
       </tr>`;
-    }).join("");
+    }).join("") : `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:12px;">Sem ficha técnica cadastrada na aba FICHAS_TEC. Use o Laboratório para simular.</td></tr>`;
 
     const cmvClass = m.cmvPct <= m.cmvMeta ? "green" : (m.cmvPct <= 40 ? "gold" : "red");
     document.getElementById("rx-summary-4").innerHTML = rec.tipo === "SUB"
-      ? `<div class="sum-box gold"><div class="sum-k">Custo do Lote</div><div class="sum-v">${fmt(m.cmvReal)}</div><div class="sum-s">${sortedIngs.length} insumos</div></div><div class="sum-box blue"><div class="sum-k">Maior Peso</div><div class="sum-v" style="font-size:14px;">${esc(sortedIngs[0]?.nome || "—")}</div><div class="sum-s">${fmt((sortedIngs[0]?.qtd||0)*(sortedIngs[0]?.custoUnit||0))}</div></div>`
-      : `<div class="sum-box gold"><div class="sum-k">CMV Real Unit.</div><div class="sum-v">${fmt(m.cmvReal)}</div><div class="sum-s">c/ perdas BD</div></div>
+      ? `<div class="sum-box gold"><div class="sum-k">Custo do Lote</div><div class="sum-v">${fmt(m.cmvReal)}</div><div class="sum-s">${sortedIngs.length} insumos</div></div><div class="sum-box blue"><div class="sum-k">Maior Peso</div><div class="sum-v" style="font-size:13px;">${esc(sortedIngs[0]?.nome || "—")}</div><div class="sum-s">${fmt((sortedIngs[0]?.qtd||0)*(sortedIngs[0]?.custoUnit||0))}</div></div>`
+      : `<div class="sum-box gold"><div class="sum-k">CMV Real</div><div class="sum-v">${fmt(m.cmvReal)}</div><div class="sum-s">c/ perdas BD</div></div>
          <div class="sum-box ${cmvClass}"><div class="sum-k">CMV (%)</div><div class="sum-v">${m.cmvPct.toFixed(1)}%</div><div class="sum-s">Meta: ≤ ${m.cmvMeta}%</div></div>
-         <div class="sum-box blue"><div class="sum-k">Venda / iFood</div><div class="sum-v">${fmt(m.venda)}</div><div class="sum-s">iFood: ${fmt(m.precoIfood)}</div></div>
-         <div class="sum-box ${m.lucroLiq > 0 ? 'green' : 'red'}"><div class="sum-k">Lucro Líquido Real</div><div class="sum-v">${fmt(m.lucroLiq)}</div><div class="sum-s">Margem: ${m.margemLiq.toFixed(1)}%</div></div>`;
+         <div class="sum-box blue"><div class="sum-k">Venda / Ideal</div><div class="sum-v">${fmt(m.venda)}</div><div class="sum-s">Ideal: ${fmt(m.precoSugerido)}</div></div>
+         <div class="sum-box ${m.lucroLiq > 0 ? 'green' : 'red'}"><div class="sum-k">Lucro Líquido</div><div class="sum-v">${fmt(m.lucroLiq)}</div><div class="sum-s">Margem: ${m.margemLiq.toFixed(1)}%</div></div>`;
 
-    const vBox = document.getElementById("rx-verdict"), topIng = sortedIngs[0], econ10 = topIng ? (topIng.qtd * topIng.custoUnit * 0.10) : 0;
-    if (rec.tipo === "SUB") { vBox.className = "verdict-box ok"; vBox.textContent = `🥣 SUB-RECEITA PRONTA: Negociando 10% no insumo líder (${topIng?.nome || '—'}), você reduz ${fmt(econ10)} por lote produzido.`; }
-    else if (m.anomalias.length) { vBox.className = "verdict-box bad"; vBox.textContent = `🚨 ANOMALIA DETECTADA: ${m.anomalias.join(", ")}. Clique no botão dourado "🔄 APLICAR MARCO ZERO" no topo para corrigir automaticamente os rendimentos e preços.`; }
-    else if (m.cmvPct <= m.cmvMeta) { vBox.className = "verdict-box ok"; vBox.textContent = `✅ ESTRELA DE MARGEM (CMV ${m.cmvPct.toFixed(1)}%): Lucro líquido real de ${fmt(m.lucroLiq)}/un já descontando 4% imposto, ${p.taxaPag}% taxa e ${p.rateioFixo.toFixed(1)}% de custos fixos. Negociando 10% em ${topIng?.nome || '—'} ganha +${fmt(econ10)}/un.`; }
-    else if (m.cmvPct <= 40.5) { vBox.className = "verdict-box warn"; vBox.textContent = `⚙️ VÁLVULA DE ESCAPE / TRAÇÃO (CMV ${m.cmvPct.toFixed(1)}%): Ainda gera ${fmt(m.lucroLiq)} livres (${m.margemLiq.toFixed(1)}%). Combine com upsell de Bacon/Molho/Batata para puxar o CMV médio do pedido para baixo.`; }
-    else { vBox.className = "verdict-box bad"; vBox.textContent = `🚨 ALERTA DE CMV (${m.cmvPct.toFixed(1)}%): Insumo líder é "${topIng?.nome || '—'}". Avalie ajustar a gramatura ou reajustar o preço para proteger a margem líquida.`; }
+    const vBox = document.getElementById("rx-verdict"), topIng = sortedIngs[0];
+    if (rec.tipo === "SUB") { vBox.className = "verdict-box ok"; vBox.textContent = `🥣 SUB-RECEITA PRONTA: Insumo líder é ${topIng?.nome || '—'}.`; }
+    else if (m.cmvReal === 0) { vBox.className = "verdict-box warn"; vBox.textContent = `ℹ️ Este item ainda não possui ficha técnica vinculada. Você já pode editar foto, nome, categoria e preço acima.`; }
+    else if (m.cmvPct <= m.cmvMeta) { vBox.className = "verdict-box ok"; vBox.textContent = `✅ ESTRELA DE MARGEM (CMV ${m.cmvPct.toFixed(1)}%): Lucro líquido real de ${fmt(m.lucroLiq)}/un já descontando impostos, taxas e custos fixos.`; }
+    else if (m.cmvPct <= 40.5) { vBox.className = "verdict-box warn"; vBox.textContent = `⚙️ VÁLVULA DE ESCAPE (CMV ${m.cmvPct.toFixed(1)}%): Gera ${fmt(m.lucroLiq)} livres. Combine com upsell de Bacon/Molho para elevar o ticket.`; }
+    else { vBox.className = "verdict-box bad"; vBox.textContent = `🚨 ALERTA DE CMV (${m.cmvPct.toFixed(1)}%): Preço ideal sugerido para 20% de margem líquida: ${fmt(m.precoSugerido)}.`; }
+  }
+
+  function jumpToItemFromMacro(id) {
+    selectedRecipeId = id;
+    activeCatFilter = "TODOS";
+    renderCatChips();
+    openEngTab("raiox", document.querySelectorAll(".e-tab")[0]);
+    renderItemList();
+    renderSelectedDetail();
+    toast("ITEM CARREGADO PARA EDIÇÃO!");
   }
 
   function renderMacro() {
-    const oficiais = ALL_RECIPES.filter(r => r.source === "OFICIAL" && r.tipo !== "SUB" && r.precoVenda > 0); if (!oficiais.length) return;
+    const oficiais = ALL_RECIPES.filter(r => r.source === "OFICIAL" && r.tipo !== "SUB" && r.precoVenda > 0 && calcRecipeMetrics(r).cmvReal > 0);
+    if (!oficiais.length) return;
     const metrics = oficiais.map(r => Object.assign({ rec: r }, calcRecipeMetrics(r)));
-    const avgCmv = metrics.reduce((a, x) => a + x.cmvPct, 0) / metrics.length, avgLucro = metrics.reduce((a, x) => a + x.lucroLiq, 0) / metrics.length, avgVendas = metrics.reduce((a, x) => a + x.rec.vendas, 0) / metrics.length;
+    const avgCmv = metrics.reduce((a, x) => a + x.cmvPct, 0) / metrics.length;
+    const avgLucro = metrics.reduce((a, x) => a + x.lucroLiq, 0) / metrics.length;
+    const avgVendas = metrics.reduce((a, x) => a + x.rec.vendas, 0) / metrics.length;
     const best = metrics.slice().sort((a, b) => b.lucroLiq - a.lucroLiq)[0];
-    document.getElementById("macro-kpis").innerHTML = `<div class="sum-box gold"><div class="sum-k">CMV Médio Cardápio</div><div class="sum-v">${avgCmv.toFixed(1)}%</div><div class="sum-s">Padrão real BD</div></div><div class="sum-box green"><div class="sum-k">Lucro Líq. Médio</div><div class="sum-v">${fmt(avgLucro)}</div><div class="sum-s">Já c/ Fixos + Imp.</div></div><div class="sum-box blue"><div class="sum-k">Campeão de Lucro</div><div class="sum-v" style="font-size:15px;">${esc(best.rec.nome)}</div><div class="sum-s">${fmt(best.lucroLiq)} / un</div></div><div class="sum-box"><div class="sum-k">Itens Analisados</div><div class="sum-v">${oficiais.length}</div><div class="sum-s">+ ${LAB_RECIPES.length} no Lab</div></div>`;
+
+    document.getElementById("macro-kpis").innerHTML = `
+      <div class="sum-box gold"><div class="sum-k">CMV Médio</div><div class="sum-v">${avgCmv.toFixed(1)}%</div><div class="sum-s">Cardápio real</div></div>
+      <div class="sum-box green"><div class="sum-k">Lucro Líq. Médio</div><div class="sum-v">${fmt(avgLucro)}</div><div class="sum-s">c/ Fixos + Imp.</div></div>
+      <div class="sum-box blue"><div class="sum-k">Campeão Lucro</div><div class="sum-v" style="font-size:13px;">${esc(best.rec.nome)}</div><div class="sum-s">${fmt(best.lucroLiq)} / un</div></div>
+      <div class="sum-box"><div class="sum-k">Analisados</div><div class="sum-v">${oficiais.length}</div><div class="sum-s">+ ${LAB_RECIPES.length} Lab</div></div>`;
+
     const estrelas = [], foco = [], valvula = [], alerta = [];
-    metrics.forEach(x => { const altaMargem = x.cmvPct <= x.cmvMeta, altoGiro = x.rec.vendas >= Math.max(1, avgVendas); if (altaMargem && altoGiro) estrelas.push(x); else if (altaMargem && !altoGiro) foco.push(x); else if (!altaMargem && altoGiro) valvula.push(x); else alerta.push(x); });
-    const renderGroup = (elId, arr, emptyTxt) => { const el = document.getElementById(elId); if (!el) return; el.innerHTML = arr.length ? arr.map(x => `<div style="display:flex; justify-content:space-between; align-items:center; background:#07070a; border:1px solid var(--border); border-radius:9px; padding:8px 10px; font-size:12.5px;"><div><strong>${esc(x.rec.nome)}</strong><div style="font-size:11px; color:var(--muted);">CMV ${x.cmvPct.toFixed(1)}% • Giro: ${x.rec.vendas} un</div></div><strong style="color:${x.lucroLiq>=0?'#4ade80':'#f87171'};">${fmt(x.lucroLiq)}</strong></div>`).join("") : `<div style="font-size:12px; color:var(--muted);">${emptyTxt}</div>`; };
-    renderGroup("mat-estrelas", estrelas, "Nenhum item neste quadrante."); renderGroup("mat-foco", foco, "Nenhum item neste quadrante."); renderGroup("mat-valvula", valvula, "Nenhum item em válvula de escape."); renderGroup("mat-alerta", alerta, "Nenhum item crítico de CMV!");
+    metrics.forEach(x => {
+      const altaMargem = x.cmvPct <= x.cmvMeta, altoGiro = x.rec.vendas >= Math.max(1, avgVendas);
+      if (altaMargem && altoGiro) estrelas.push(x);
+      else if (altaMargem && !altoGiro) foco.push(x);
+      else if (!altaMargem && altoGiro) valvula.push(x);
+      else alerta.push(x);
+    });
+    const renderGroup = (elId, arr, emptyTxt) => {
+      const el = document.getElementById(elId); if (!el) return;
+      el.innerHTML = arr.length ? arr.map(x => `<button type="button" onclick="jumpToItemFromMacro('${escJs(x.rec.id)}')" style="width:100%; justify-content:space-between; background:#07070a; border:1px solid var(--border); border-radius:9px; padding:8px 10px; font-size:12px; color:#fff; text-align:left;"><div><strong>${esc(x.rec.nome)}</strong><div style="font-size:10.5px; color:var(--muted);">CMV ${x.cmvPct.toFixed(1)}% • Giro: ${x.rec.vendas} un</div></div><strong style="color:${x.lucroLiq>=0?'#4ade80':'#f87171'};">${fmt(x.lucroLiq)} ›</strong></button>`).join("") : `<div style="font-size:11.5px; color:var(--muted);">${emptyTxt}</div>`;
+    };
+    renderGroup("mat-estrelas", estrelas, "Nenhum item neste quadrante.");
+    renderGroup("mat-foco", foco, "Nenhum item neste quadrante.");
+    renderGroup("mat-valvula", valvula, "Nenhum item em válvula de escape.");
+    renderGroup("mat-alerta", alerta, "Nenhum item crítico de CMV!");
   }
 
-  function populateComparadorSelects() { const sA = document.getElementById("cmp-a"), sB = document.getElementById("cmp-b"); if (!sA || !sB) return; const pA = sA.value, pB = sB.value, opts = ALL_RECIPES.map(r => `<option value="${esc(r.id)}">${r.source==='LAB'?'🧪 ':''}${esc(r.nome)}</option>`).join(""); sA.innerHTML = opts; sB.innerHTML = opts; if (pA && ALL_RECIPES.some(r => r.id === pA)) sA.value = pA; if (pB && ALL_RECIPES.some(r => r.id === pB)) sB.value = pB; else if (ALL_RECIPES.length > 1) sB.value = ALL_RECIPES[1].id; }
-  function renderComparador() { const rA = ALL_RECIPES.find(r => r.id === document.getElementById("cmp-a")?.value), rB = ALL_RECIPES.find(r => r.id === document.getElementById("cmp-b")?.value); if (!rA || !rB) return; const mA = calcRecipeMetrics(rA), mB = calcRecipeMetrics(rB); const cH = (r, m, l) => `<div class="card" style="margin-bottom:0; background:#07070a;"><div class="card-head"><h3>${l}: ${esc(r.nome)}</h3><span class="badge-pill">${r.source}</span></div><div style="font-size:13px; display:flex; flex-direction:column; gap:5px;"><div>CMV Real: <strong style="color:var(--gold);">${fmt(m.cmvReal)} (${m.cmvPct.toFixed(1)}%)</strong></div><div>Venda: <strong>${fmt(m.venda)}</strong> • iFood: <strong>${fmt(m.precoIfood)}</strong></div><div>Lucro Líquido Real: <strong style="color:${m.lucroLiq>=0?'#4ade80':'#f87171'}; font-size:16px;">${fmt(m.lucroLiq)} (${m.margemLiq.toFixed(1)}%)</strong></div></div></div>`; document.getElementById("cmp-cards-wrap").innerHTML = cH(rA, mA, "A") + cH(rB, mB, "B"); const diff = mA.lucroLiq - mB.lucroLiq, vBox = document.getElementById("cmp-verdict"); vBox.className = "verdict-box ok"; vBox.textContent = diff >= 0 ? `🏆 VENCEDOR: ${rA.nome} gera ${fmt(Math.abs(diff))} a mais de lucro líquido real por unidade do que ${rB.nome}.` : `🏆 VENCEDOR: ${rB.nome} gera ${fmt(Math.abs(diff))} a mais de lucro líquido real por unidade do que ${rA.nome}.`; }
+  function populateComparadorSelects() {
+    const sA = document.getElementById("cmp-a"), sB = document.getElementById("cmp-b"); if (!sA || !sB) return;
+    const pA = sA.value, pB = sB.value, opts = ALL_RECIPES.map(r => `<option value="${esc(r.id)}">${r.source==='LAB'?'🧪 ':''}${esc(r.nome)}</option>`).join("");
+    sA.innerHTML = opts; sB.innerHTML = opts;
+    if (pA && ALL_RECIPES.some(r => r.id === pA)) sA.value = pA;
+    if (pB && ALL_RECIPES.some(r => r.id === pB)) sB.value = pB; else if (ALL_RECIPES.length > 1) sB.value = ALL_RECIPES[1].id;
+  }
+  function renderComparador() {
+    const rA = ALL_RECIPES.find(r => r.id === document.getElementById("cmp-a")?.value), rB = ALL_RECIPES.find(r => r.id === document.getElementById("cmp-b")?.value);
+    if (!rA || !rB) return;
+    const mA = calcRecipeMetrics(rA), mB = calcRecipeMetrics(rB);
+    const cH = (r, m, l) => `<div class="card" style="margin-bottom:0; background:#07070a;"><div class="card-head"><h3>${l}: ${esc(r.nome)}</h3><span class="badge-pill">${esc(r.cat)}</span></div><div style="font-size:12.5px; display:flex; flex-direction:column; gap:5px;"><div>CMV Real: <strong style="color:var(--gold);">${fmt(m.cmvReal)} (${m.cmvPct.toFixed(1)}%)</strong></div><div>Venda: <strong>${fmt(m.venda)}</strong> • iFood: <strong>${fmt(m.precoIfood)}</strong></div><div>Lucro Líquido: <strong style="color:${m.lucroLiq>=0?'#4ade80':'#f87171'}; font-size:15px;">${fmt(m.lucroLiq)} (${m.margemLiq.toFixed(1)}%)</strong></div></div></div>`;
+    document.getElementById("cmp-cards-wrap").innerHTML = cH(rA, mA, "A") + cH(rB, mB, "B");
+    const diff = mA.lucroLiq - mB.lucroLiq, vBox = document.getElementById("cmp-verdict");
+    vBox.className = "verdict-box ok";
+    vBox.textContent = diff >= 0 ? `🏆 VENCEDOR: ${rA.nome} gera ${fmt(Math.abs(diff))} a mais de lucro líquido real por unidade do que ${rB.nome}.` : `🏆 VENCEDOR: ${rB.nome} gera ${fmt(Math.abs(diff))} a mais de lucro líquido real por unidade do que ${rA.nome}.`;
+  }
 
   function populateLabInsumosSelect() { const sel = document.getElementById("lab-ins-sel"); if (!sel) return; sel.innerHTML = TODOS_ING.map((i, idx) => `<option value="${idx}">${esc(i.nome)} (${i.custoReal < 0.1 ? fmt4(i.custoReal) : fmt(i.custoReal)}/${esc(i.unid)})</option>`).join(""); }
-  function clonarAtualParaLab() { const rec = ALL_RECIPES.find(r => r.id === selectedRecipeId); if (!rec) return; document.getElementById("lab-nome").value = rec.nome + " (TESTE)"; document.getElementById("lab-tipo").value = rec.tipo || "BURGER"; document.getElementById("lab-preco").value = fmtNum(rec.precoVenda || 0); labDraftItems = (rec.ingredientes || []).filter(x => !x.isFallback).map(x => Object.assign({}, x)); openEngTab("lab", document.querySelectorAll(".e-tab")[3]); renderLabCalc(); toast("COMPOSIÇÃO CLONADA PARA O LABORATÓRIO!"); }
+  function clonarAtualParaLab() {
+    const rec = ALL_RECIPES.find(r => r.id === selectedRecipeId); if (!rec) return;
+    document.getElementById("lab-nome").value = rec.nome + " (TESTE)";
+    if (rec.cat && rec.cat !== "SUB" && rec.cat !== "LAB") document.getElementById("lab-cat").value = rec.cat;
+    document.getElementById("lab-preco").value = fmtNum(rec.precoVenda || 0);
+    labDraftItems = (rec.ingredientes || []).filter(x => !x.isFallback).map(x => Object.assign({}, x));
+    openEngTab("lab", document.querySelectorAll(".e-tab")[3]); renderLabCalc(); toast("CLONADO PARA O LABORATÓRIO!");
+  }
   function limparLab() { document.getElementById("lab-nome").value = ""; document.getElementById("lab-preco").value = "34,90"; labDraftItems = []; renderLabCalc(); }
-  function addIngredienteLab() { const idx = Number(document.getElementById("lab-ins-sel")?.value ?? -1), ins = TODOS_ING[idx], qtd = parseDec(document.getElementById("lab-ins-qtd")?.value); if (!ins || qtd <= 0) { toast("SELECIONE UM INSUMO E INFORME A QUANTIDADE", true); return; } labDraftItems.push({ nome: ins.nome, unid: ins.unid || "g", qtd, custoUnit: Number(ins.custoReal || 0) }); document.getElementById("lab-ins-qtd").value = ""; renderLabCalc(); }
+  function addIngredienteLab() {
+    const idx = Number(document.getElementById("lab-ins-sel")?.value ?? -1), ins = TODOS_ING[idx], qtd = parseDec(document.getElementById("lab-ins-qtd")?.value);
+    if (!ins || qtd <= 0) { toast("SELECIONE INSUMO E QUANTIDADE", true); return; }
+    labDraftItems.push({ nome: ins.nome, unid: ins.unid || "g", qtd, custoUnit: Number(ins.custoReal || 0) });
+    document.getElementById("lab-ins-qtd").value = ""; renderLabCalc();
+  }
   function removerIngLab(idx) { labDraftItems.splice(idx, 1); renderLabCalc(); }
-  function renderLabCalc() { const mockRec = { nome: document.getElementById("lab-nome")?.value || "RASCUNHO", tipo: document.getElementById("lab-tipo")?.value || "BURGER", precoVenda: parseDec(document.getElementById("lab-preco")?.value), ingredientes: labDraftItems }; const m = calcRecipeMetrics(mockRec); document.getElementById("lab-bom-body").innerHTML = labDraftItems.length ? labDraftItems.map((ing, idx) => { const cRec = ing.qtd * ing.custoUnit, pct = m.custoBase > 0 ? (cRec / m.custoBase) * 100 : 0; return `<tr><td><strong>${esc(ing.nome)}</strong></td><td class="r">${ing.qtd} ${esc(ing.unid)}</td><td class="r">${ing.custoUnit < 0.1 ? fmt4(ing.custoUnit) : fmt(ing.custoUnit)}</td><td class="r" style="color:var(--gold);">${fmt(cRec)}</td><td class="r">${pct.toFixed(1)}%</td><td class="r"><button type="button" class="btn-del" onclick="removerIngLab(${idx})">✕</button></td></tr>`; }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:14px;">Adicione ingredientes acima para simular o custo real.</td></tr>`; const cmvClass = m.cmvPct <= m.cmvMeta ? "green" : (m.cmvPct <= 40 ? "gold" : "red"); document.getElementById("lab-summary-4").innerHTML = `<div class="sum-box gold"><div class="sum-k">CMV Real</div><div class="sum-v">${fmt(m.cmvReal)}</div><div class="sum-s">c/ perdas BD</div></div><div class="sum-box ${cmvClass}"><div class="sum-k">CMV (%)</div><div class="sum-v">${m.cmvPct.toFixed(1)}%</div><div class="sum-s">Meta: ≤ ${m.cmvMeta}%</div></div><div class="sum-box blue"><div class="sum-k">Sugerido / iFood</div><div class="sum-v">${fmt(m.precoSugerido)}</div><div class="sum-s">iFood: ${fmt(m.precoIfood)}</div></div><div class="sum-box ${m.lucroLiq > 0 ? 'green' : 'red'}"><div class="sum-k">Lucro Líquido Real</div><div class="sum-v">${fmt(m.lucroLiq)}</div><div class="sum-s">Margem: ${m.margemLiq.toFixed(1)}%</div></div>`; const vBox = document.getElementById("lab-verdict"); if (!labDraftItems.length) { vBox.className = "verdict-box"; vBox.textContent = "Monte sua receita acima para receber o veredito de viabilidade."; } else if (m.lucroLiq > 0 && m.cmvPct <= m.cmvMeta) { vBox.className = "verdict-box ok"; vBox.textContent = `✅ VALE A PENA LANÇAR! CMV em ${m.cmvPct.toFixed(1)}% com lucro líquido real de ${fmt(m.lucroLiq)}/un (${m.margemLiq.toFixed(1)}%).`; } else { vBox.className = "verdict-box warn"; vBox.textContent = `⚠️ AJUSTAR ANTES DE LANÇAR: CMV em ${m.cmvPct.toFixed(1)}% (Lucro: ${fmt(m.lucroLiq)}). Preço sugerido p/ 20% margem líquida: ${fmt(m.precoSugerido)}.`; } }
-  function sugerirPrecoIdealLab() { const m = calcRecipeMetrics({ tipo: document.getElementById("lab-tipo")?.value || "BURGER", precoVenda: 0, ingredientes: labDraftItems }); if (m.precoSugerido <= 0) { toast("ADICIONE INGREDIENTES PRIMEIRO", true); return; } document.getElementById("lab-preco").value = fmtNum(m.precoSugerido); renderLabCalc(); toast("PREÇO IDEAL APLICADO!"); }
-  function salvarReceitaLab() { const nome = (document.getElementById("lab-nome")?.value || "").trim().toUpperCase(); if (!nome || !labDraftItems.length) { toast("INFORME NOME E PELO MENOS 1 INGREDIENTE", true); return; } const obj = { id: "lab-" + Date.now(), nome, tipo: document.getElementById("lab-tipo")?.value || "BURGER", precoVenda: parseDec(document.getElementById("lab-preco")?.value), ingredientes: labDraftItems.map(x => Object.assign({}, x)) }; LAB_RECIPES.push(obj); saveLabToStorage(); buildAllRecipes(); selectedRecipeId = obj.id; recalcAllViews(); toast(`COMPOSIÇÃO "${nome}" SALVA NO LABORATÓRIO!`); }
+
+  function renderLabCalc() {
+    const mockRec = { nome: document.getElementById("lab-nome")?.value || "RASCUNHO", tipo: "MENU", precoVenda: parseDec(document.getElementById("lab-preco")?.value), ingredientes: labDraftItems };
+    const m = calcRecipeMetrics(mockRec);
+    document.getElementById("lab-bom-body").innerHTML = labDraftItems.length ? labDraftItems.map((ing, idx) => {
+      const cRec = ing.qtd * ing.custoUnit, pct = m.custoBase > 0 ? (cRec / m.custoBase) * 100 : 0;
+      return `<tr><td><strong>${esc(ing.nome)}</strong></td><td class="r">${ing.qtd} ${esc(ing.unid)}</td><td class="r">${ing.custoUnit < 0.1 ? fmt4(ing.custoUnit) : fmt(ing.custoUnit)}</td><td class="r" style="color:var(--gold);">${fmt(cRec)}</td><td class="r">${pct.toFixed(1)}%</td><td class="r"><button type="button" class="g-btn red" style="height:26px; min-height:26px; padding:0 7px;" onclick="removerIngLab(${idx})">✕</button></td></tr>`;
+    }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:12px;">Adicione ingredientes acima para simular o custo real.</td></tr>`;
+
+    const cmvClass = m.cmvPct <= m.cmvMeta ? "green" : (m.cmvPct <= 40 ? "gold" : "red");
+    document.getElementById("lab-summary-4").innerHTML = `
+      <div class="sum-box gold"><div class="sum-k">CMV Real</div><div class="sum-v">${fmt(m.cmvReal)}</div><div class="sum-s">c/ perdas BD</div></div>
+      <div class="sum-box ${cmvClass}"><div class="sum-k">CMV (%)</div><div class="sum-v">${m.cmvPct.toFixed(1)}%</div><div class="sum-s">Meta: ≤ ${m.cmvMeta}%</div></div>
+      <div class="sum-box blue"><div class="sum-k">Sugerido / iFood</div><div class="sum-v">${fmt(m.precoSugerido)}</div><div class="sum-s">iFood: ${fmt(m.precoIfood)}</div></div>
+      <div class="sum-box ${m.lucroLiq > 0 ? 'green' : 'red'}"><div class="sum-k">Lucro Líquido</div><div class="sum-v">${fmt(m.lucroLiq)}</div><div class="sum-s">Margem: ${m.margemLiq.toFixed(1)}%</div></div>`;
+
+    const vBox = document.getElementById("lab-verdict");
+    if (!labDraftItems.length) { vBox.className = "verdict-box"; vBox.textContent = "Monte sua receita acima para receber o veredito de viabilidade."; }
+    else if (m.lucroLiq > 0 && m.cmvPct <= m.cmvMeta) { vBox.className = "verdict-box ok"; vBox.textContent = `✅ VALE A PENA LANÇAR! CMV em ${m.cmvPct.toFixed(1)}% com lucro líquido de ${fmt(m.lucroLiq)}/un (${m.margemLiq.toFixed(1)}%).`; }
+    else { vBox.className = "verdict-box warn"; vBox.textContent = `⚠️ AJUSTAR ANTES DE LANÇAR: CMV em ${m.cmvPct.toFixed(1)}% (Lucro: ${fmt(m.lucroLiq)}). Preço sugerido p/ 20% líquido: ${fmt(m.precoSugerido)}.`; }
+  }
+
+  function sugerirPrecoIdealLab() {
+    const m = calcRecipeMetrics({ tipo: "MENU", precoVenda: 0, ingredientes: labDraftItems });
+    if (m.precoSugerido <= 0) { toast("ADICIONE INGREDIENTES PRIMEIRO", true); return; }
+    document.getElementById("lab-preco").value = fmtNum(m.precoSugerido); renderLabCalc(); toast("PREÇO IDEAL APLICADO!");
+  }
+  function salvarReceitaLab() {
+    const nome = (document.getElementById("lab-nome")?.value || "").trim().toUpperCase();
+    if (!nome || !labDraftItems.length) { toast("INFORME NOME E PELO MENOS 1 INGREDIENTE", true); return; }
+    const obj = { id: "lab-" + Date.now(), nome, cat: "LAB", tipo: "MENU", precoVenda: parseDec(document.getElementById("lab-preco")?.value), ingredientes: labDraftItems.map(x => Object.assign({}, x)) };
+    LAB_RECIPES.push(obj); saveLabToStorage(); buildAllRecipes(); selectedRecipeId = obj.id; recalcAllViews(); toast(`"${nome}" SALVO NO LABORATÓRIO!`);
+  }
+  async function lancarLabNoCardapio() {
+    const nome = (document.getElementById("lab-nome")?.value || "").trim().toUpperCase();
+    const cat = document.getElementById("lab-cat")?.value || "Os Lendários";
+    const price = parseDec(document.getElementById("lab-preco")?.value);
+    if (!nome || price <= 0) { toast("INFORME NOME E PREÇO VÁLIDO", true); return; }
+    if (!confirm(`Lançar "${nome}" (${fmt(price)}) diretamente na categoria "${cat}" do cardápio oficial?`)) return;
+    const desc = labDraftItems.length ? labDraftItems.map(i => i.nome).slice(0, 6).join(", ") : "Lançamento exclusivo GARDO BURGER.";
+    const btn = document.getElementById("btn-lab-launch");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ LANÇANDO..."; }
+    try {
+      const r = await apiPost({ action: "addItem", name: nome, cat, price, desc, tag: "NOVIDADE", featured: true });
+      if (!r?.ok) toast("ERRO AO LANÇAR: " + (r?.error || "FALHA"), true);
+      else {
+        broadcastEcossistema();
+        await carregarDadosEngenharia(false);
+        toast(`🚀 "${nome}" LANÇADO NO CARDÁPIO!`);
+      }
+    } catch (e) { toast("ERRO DE CONEXÃO", true); }
+    if (btn) { btn.disabled = false; btn.textContent = "🚀 LANÇAR NO CARDÁPIO"; }
+  }
+
+  /* AUTO-BOOT SSO 0MS */
+  if (ADMIN_PIN) doLogin(true);
+  else document.getElementById("login-screen").style.display = "flex";
+  if (syncChannel) syncChannel.onmessage = ev => { if (ADMIN_PIN && (!ev.data || ev.data.source !== "engenharia")) carregarDadosEngenharia(false); };
 </script>
 </body>
 </html>
