@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 
 <!-- =========================================================================
-     MÓDULO 01: CABEÇALHO, PWA & DESIGN SYSTEM GLASS COMPACTO (ENGENHARIA)
+     MÓDULO 01: CABEÇALHO, PWA & DESIGN SYSTEM GLASS COMPACTO (ZERO OVERFLOW)
      ========================================================================= -->
 <head>
   <meta charset="UTF-8">
@@ -14,12 +14,11 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./icon-192.png">
-  <title>ENGENHARIA & ESTÚDIO — GARDO BURGER</title>
+  <title>ENGENHARIA & CMV — GARDO BURGER</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://wsrv.nl">
-  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@600;700;800;900&family=Orbitron:wght@700;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Orbitron:wght@700;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -36,7 +35,6 @@
       --text: #ffffff;
       --muted: #a6a6b8;
       --font-title: 'Eurostile Extended', 'Eurostile', 'Michroma', sans-serif;
-      --font-f1: 'Orbitron', 'Roboto', sans-serif;
       --font-body: 'Roboto', sans-serif;
     }
 
@@ -48,26 +46,26 @@
       font-family: var(--font-body); font-size: 14px; line-height: 1.38;
       -webkit-font-smoothing: antialiased;
     }
-    input, select, textarea, button, a { min-width: 0; max-width: 100%; }
+    input, select, textarea, button, a, div, section { min-width: 0; max-width: 100%; }
 
     button, a {
       font-family: var(--font-body); font-weight: 900; text-decoration: none; cursor: pointer;
       min-height: 36px; display: inline-flex; align-items: center; justify-content: center;
       text-align: center; white-space: normal; overflow-wrap: break-word; line-height: 1.15;
       border-radius: 9px;
-      transition: transform 0.08s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      transition: transform 0.08s ease, border-color 0.14s ease, background 0.14s ease;
       user-select: none; -webkit-tap-highlight-color: transparent;
     }
     button:active:not(:disabled), a:active { transform: scale(0.97); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-    button:focus-visible, a:focus-visible, input:focus, select:focus, textarea:focus {
+    button:focus-visible, a:focus-visible, input:focus, select:focus {
       outline: none !important; border-color: var(--orange) !important; box-shadow: 0 0 0 2px var(--orange-ring) !important;
     }
 
     .live-bar {
       position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 9999;
-      width: min(94%, 600px); padding: 10px 14px; border-radius: 11px;
-      font-size: 12.5px; text-transform: uppercase; text-align: center;
+      width: min(94%, 560px); padding: 10px 14px; border-radius: 11px;
+      font-size: 12px; text-transform: uppercase; text-align: center;
       display: none; pointer-events: none; font-weight: 900; box-shadow: 0 10px 28px rgba(0,0,0,0.92);
     }
     .live-bar.show { display: block; pointer-events: auto; }
@@ -79,49 +77,51 @@
       display: flex; flex-direction: column; overflow: hidden; background: #000;
     }
 
-    /* TOPO GLASS DO ECOSSISTEMA */
+    /* TOPO GLASS DO ECOSSISTEMA (ALINHAMENTO PERFEITO EM 5 COLUNAS) */
     .frozen-eco-top {
       flex-shrink: 0; width: 100%; background: rgba(10,10,13,0.98);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255,79,0,0.35); padding: 5px 6px; z-index: 60;
     }
     .eco-nav {
-      max-width: 1240px; margin: 0 auto;
+      max-width: 1180px; margin: 0 auto;
       display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
     }
     .eco-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
       background: rgba(255,255,255,0.03); color: #9ca3af; border: 1px solid rgba(255,255,255,0.09);
-      flex-direction: column; gap: 2px; min-height: 40px; height: 40px; padding: 3px 2px;
-      font-size: 7.8px; text-transform: uppercase; border-radius: 9px; white-space: nowrap; overflow: hidden;
+      gap: 2px; min-height: 40px; height: 40px; padding: 3px 2px;
+      font-size: 7.4px; font-weight: 900; text-transform: uppercase; border-radius: 9px;
+      white-space: nowrap; overflow: hidden; width: 100%;
     }
     .eco-btn .e-ico { font-size: 14px; line-height: 1; }
     .eco-btn .e-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .eco-btn:hover { color: #fff; border-color: rgba(255,79,0,0.5); }
     .eco-btn.accent { background: rgba(255,79,0,0.16); color: #ff8547; border-color: rgba(255,79,0,0.5); box-shadow: inset 0 -2px 0 var(--orange); }
 
     .eng-scroll-body {
       flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden;
       overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-      padding: 0 10px 42px; background: #000;
+      padding: 0 8px 42px; background: #000;
     }
-    .wrap { max-width: 1240px; margin: 0 auto; width: 100%; }
+    .wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
 
-    /* BARRA DE ABAS FIXA (GLASS) */
+    /* BARRA DE 4 ABAS FIXA */
     .sticky-eng-nav {
       position: sticky; top: 0; z-index: 55; background: rgba(8,8,11,0.97);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      margin: 0 -10px 10px; padding: 6px 8px; border-bottom: 1.5px solid var(--border);
+      margin: 0 -8px 8px; padding: 6px 8px; border-bottom: 1.5px solid var(--border);
       box-shadow: 0 6px 18px rgba(0,0,0,0.88);
     }
     .eng-nav {
-      max-width: 1240px; margin: 0 auto;
+      max-width: 1180px; margin: 0 auto;
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
       background: #060609; padding: 3px; border-radius: 11px; border: 1px solid #1d1d26;
     }
     .e-tab {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
       background: transparent; color: #9ca3af; border: 1px solid transparent;
-      flex-direction: column; gap: 2px; min-height: 40px; height: 40px; padding: 3px 2px;
-      font-size: 7.8px; text-transform: uppercase; border-radius: 8px; white-space: nowrap; overflow: hidden;
+      gap: 2px; min-height: 40px; height: 40px; padding: 3px 2px;
+      font-size: 7.4px; text-transform: uppercase; border-radius: 8px; white-space: nowrap; overflow: hidden; width: 100%;
     }
     .e-tab .t-ico { font-size: 14.5px; line-height: 1; }
     .e-tab .t-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -132,19 +132,19 @@
     .e-panel.active { display: block; animation: engFade 0.14s ease; }
     @keyframes engFade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* CABEÇALHO DE AÇÕES RÁPIDAS */
+    /* BARRA DE AÇÕES COMPACTA */
     .eng-toolbar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-      margin: 8px 0 10px; padding: 9px 11px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin: 6px 0 8px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
     }
-    .eng-tb-title { font-family: var(--font-title); font-size: 13px; letter-spacing: 1px; color: #fff; }
+    .eng-tb-title { font-family: var(--font-title); font-size: 11.5px; letter-spacing: 0.6px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .eng-tb-title span { color: var(--orange); }
-    .eng-tb-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+    .eng-tb-acts { display: flex; gap: 5px; flex-shrink: 0; }
 
-    /* BOTÕES GLASS PADRONIZADOS */
+    /* BOTÕES GLASS */
     .g-btn {
-      padding: 0 10px; height: 34px; min-height: 34px; font-size: 10px; text-transform: uppercase;
-      letter-spacing: 0.3px; border-radius: 8px; gap: 5px; white-space: nowrap;
+      padding: 0 9px; height: 32px; min-height: 32px; font-size: 9.5px; text-transform: uppercase;
+      letter-spacing: 0.25px; border-radius: 8px; gap: 4px; white-space: nowrap;
     }
     .g-btn.orange { background: rgba(255,79,0,0.14); color: #ff8c52; border: 1px solid rgba(255,79,0,0.42); }
     .g-btn.green { background: rgba(34,197,94,0.14); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
@@ -153,139 +153,115 @@
     .g-btn.sec { background: rgba(255,255,255,0.04); color: #d4d4de; border: 1px solid rgba(255,255,255,0.12); }
     .g-btn.red { background: rgba(239,68,68,0.11); color: #fca5a5; border: 1px solid rgba(239,68,68,0.34); }
     .g-btn.solid-orange { background: var(--orange); color: #fff; border: 1px solid var(--orange); }
-    .g-btn.solid-green { background: var(--green); color: #052e16; border: 1px solid var(--green); }
-    .g-btn.full { width: 100%; height: 38px; min-height: 38px; font-size: 11px; }
+    .g-btn.full { width: 100%; height: 36px; min-height: 36px; font-size: 10.5px; }
 
-    /* BARRA DE SIMULAÇÃO COMPACTA */
+    /* SIMULADOR GLOBAL COMPACTO */
     .loss-bar {
       background: linear-gradient(135deg, #140d08 0%, #0d0d11 100%);
-      border: 1px solid rgba(255,79,0,0.32); border-radius: 12px;
-      padding: 9px 10px; margin-bottom: 10px;
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      border: 1px solid rgba(255,79,0,0.32); border-radius: 11px;
+      padding: 8px 9px; margin-bottom: 9px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
     }
-    @media (max-width: 600px) { .loss-bar { grid-template-columns: 1fr; gap: 6px; } }
 
-    .split-master { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 10px; align-items: start; }
-    @media (max-width: 920px) { .split-master { grid-template-columns: 1fr; } }
+    .split-master { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 9px; align-items: start; }
+    .split-master > * { min-width: 0; width: 100%; }
+    @media (max-width: 880px) { .split-master { grid-template-columns: 1fr; } }
 
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
-      padding: 11px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; width: 100%;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 9px; width: 100%; overflow: hidden;
     }
     .card-head {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
-      padding-bottom: 7px; border-bottom: 1px solid #1e1e28;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding-bottom: 6px; border-bottom: 1px solid #1e1e28;
     }
-    .card-head h3 { font-size: 12.5px; text-transform: uppercase; color: #fff; font-weight: 900; letter-spacing: 0.4px; }
-    .badge-pill { font-size: 9.5px; font-weight: 900; background: #060609; border: 1px solid var(--orange); color: var(--orange); padding: 2px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
+    .card-head h3 { font-size: 12px; text-transform: uppercase; color: #fff; font-weight: 900; letter-spacing: 0.3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .badge-pill { font-size: 9px; font-weight: 900; background: #060609; border: 1px solid var(--orange); color: var(--orange); padding: 2px 7px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
     .badge-pill.ok { border-color: var(--green); color: #4ade80; }
     .badge-pill.warn { border-color: var(--gold); color: #fbbf24; }
     .badge-pill.bad { border-color: var(--red); color: #f87171; }
 
-    /* FILTRO DE CATEGORIAS EXATAS (CHIPS HORIZONTAIS) */
+    /* FILTRO DE CATEGORIAS (CHIPS) */
     .cat-chips {
       display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 5px; padding-bottom: 2px;
-      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch; width: 100%;
     }
     .cat-chips::-webkit-scrollbar { display: none; }
     .cat-chip {
-      flex: 0 0 auto; height: 30px; min-height: 30px; padding: 0 10px; border-radius: 999px;
+      flex: 0 0 auto; height: 28px; min-height: 28px; padding: 0 9px; border-radius: 999px;
       background: #07070a; border: 1px solid var(--border); color: var(--muted);
-      font-size: 10px; text-transform: uppercase; white-space: nowrap;
+      font-size: 9.5px; text-transform: uppercase; white-space: nowrap;
     }
     .cat-chip.active { background: rgba(255,79,0,0.18); border-color: var(--orange); color: #fff; }
 
-    .item-list-scroll { display: flex; flex-direction: column; gap: 6px; max-height: 560px; overflow-y: auto; padding-right: 2px; }
+    .item-list-scroll { display: flex; flex-direction: column; gap: 5px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
+    @media (min-width: 881px) { .item-list-scroll { max-height: 580px; } }
     .item-pick-btn {
       width: 100%; background: #07070a; border: 1px solid var(--border); border-left: 3px solid var(--border);
-      border-radius: 10px; padding: 7px 8px; display: flex; align-items: center; gap: 8px;
-      text-align: left; color: #fff; min-height: 54px; justify-content: flex-start;
+      border-radius: 9px; padding: 7px 8px; display: flex; align-items: center; gap: 8px;
+      text-align: left; color: #fff; min-height: 48px; justify-content: flex-start; overflow: hidden;
     }
-    .item-pick-btn:hover { border-color: rgba(255,79,0,0.55); }
     .item-pick-btn.active { background: #170d08; border-color: var(--orange); border-left-color: var(--orange); }
-    .item-pick-thumb {
-      width: 40px; height: 40px; min-width: 40px; border-radius: 7px; background: #040406;
-      border: 1px solid #1f1f28; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 16px;
+    .item-pick-ico {
+      width: 32px; height: 32px; min-width: 32px; border-radius: 7px; background: #0f0f15;
+      border: 1px solid #1f1f28; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
     }
-    .item-pick-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .item-pick-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-    .item-pick-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .item-pick-name { font-size: 12px; font-weight: 900; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .item-pick-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .item-pick-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%; }
+    .item-pick-name { font-size: 11.5px; font-weight: 900; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .item-pick-meta { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); font-weight: 700; gap: 6px; }
 
-    /* PREVIEW VISÃO DO CLIENTE + ESTÚDIO DE FOTO */
-    .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
-    @media (max-width: 760px) { .studio-grid { grid-template-columns: 1fr; } }
-
-    .client-preview-wrap {
-      background: #050507; border: 1px dashed rgba(255,79,0,0.45); border-radius: 12px; padding: 10px;
-      display: flex; flex-direction: column; gap: 8px;
+    /* SIMULADOR DE PREÇO RÁPIDO (WHAT-IF) */
+    .whatif-bar {
+      background: #07070b; border: 1px dashed rgba(245,166,35,0.45); border-radius: 10px;
+      padding: 8px 9px; display: grid; grid-template-columns: 1fr auto; gap: 7px; align-items: end;
     }
-    .client-card-sim {
-      background: #111114; border: 1px solid #26262f; border-radius: 12px; padding: 8px 9px;
-      display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 9px; align-items: center;
-    }
-    .client-card-sim.featured { border: 1.5px solid var(--gold); }
-    .sim-img-box {
-      position: relative; width: 84px; height: 84px; border-radius: 9px; background: #050506;
-      border: 1px solid #1f1f26; overflow: hidden; display: flex; align-items: center; justify-content: center;
-    }
-    .sim-img-box img { width: 100%; height: 100%; transition: transform 0.12s ease; }
-    .sim-tag { position: absolute; top: 3px; left: 3px; background: var(--orange); color: #fff; font-size: 6.5px; font-weight: 900; padding: 2px 4px; border-radius: 4px; text-transform: uppercase; }
-    .sim-tag.gold { background: var(--gold); color: #111; }
 
-    .range-row { display: grid; grid-template-columns: 62px 1fr 38px; align-items: center; gap: 6px; font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
-    .range-row input[type="range"] { width: 100%; accent-color: var(--orange); height: 6px; cursor: pointer; }
-
-    .bom-table-wrap { width: 100%; overflow-x: auto; }
-    .bom-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .bom-table th { background: #07070a; color: var(--muted); text-transform: uppercase; font-size: 9.5px; font-weight: 900; text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    .bom-table td { padding: 7px 6px; border-bottom: 1px solid #1a1a22; vertical-align: middle; }
+    .bom-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .bom-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .bom-table th { background: #07070a; color: var(--muted); text-transform: uppercase; font-size: 9px; font-weight: 900; text-align: left; padding: 6px 5px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .bom-table td { padding: 6px 5px; border-bottom: 1px solid #1a1a22; vertical-align: middle; }
     .bom-table .r { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
-    .share-bar { width: 100%; height: 5px; background: #1e1e26; border-radius: 999px; overflow: hidden; margin-top: 3px; }
+    .share-bar { width: 100%; height: 4px; background: #1e1e26; border-radius: 999px; overflow: hidden; margin-top: 3px; }
     .share-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--orange)); border-radius: 999px; }
 
-    .summary-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
-    @media (max-width: 720px) { .summary-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .sum-box { background: #07070a; border: 1px solid var(--border); border-top: 3px solid var(--orange); border-radius: 10px; padding: 9px 7px; text-align: center; }
+    .summary-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 680px) { .summary-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .sum-box { background: #07070a; border: 1px solid var(--border); border-top: 3px solid var(--orange); border-radius: 9px; padding: 8px 6px; text-align: center; }
     .sum-box.green { border-top-color: var(--green); }
     .sum-box.gold { border-top-color: var(--gold); }
     .sum-box.red { border-top-color: var(--red); }
     .sum-box.blue { border-top-color: var(--blue); }
-    .sum-k { font-size: 9.5px; color: var(--muted); text-transform: uppercase; font-weight: 800; }
-    .sum-v { font-size: clamp(16px, 2.2vw, 20px); font-weight: 900; color: #fff; margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .sum-s { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+    .sum-k { font-size: 9px; color: var(--muted); text-transform: uppercase; font-weight: 800; }
+    .sum-v { font-size: clamp(15px, 3vw, 19px); font-weight: 900; color: #fff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .sum-s { font-size: 9.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
 
-    .verdict-box { border-radius: 10px; padding: 9px 11px; font-size: 12px; font-weight: 800; line-height: 1.38; border: 1px solid var(--border); background: #09090d; }
+    .verdict-box { border-radius: 9px; padding: 9px 10px; font-size: 11.5px; font-weight: 800; line-height: 1.38; border: 1px solid var(--border); background: #09090d; }
     .verdict-box.ok { border-color: var(--green); color: #86efac; background: #07190e; }
     .verdict-box.warn { border-color: var(--gold); color: #fde68a; background: #1c1406; }
     .verdict-box.bad { border-color: var(--red); color: #fca5a5; background: #1c080a; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
-    @media (max-width: 780px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .field { display: flex; flex-direction: column; gap: 3px; width: 100%; }
-    .field label { font-size: 9.5px; color: var(--muted); text-transform: uppercase; font-weight: 800; letter-spacing: 0.3px; }
-    .input, select, textarea {
+    .field label { font-size: 9px; color: var(--muted); text-transform: uppercase; font-weight: 800; letter-spacing: 0.25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .input, select {
       width: 100%; background: #060609; border: 1px solid var(--border); color: #fff;
-      padding: 6px 9px; border-radius: 9px; font-family: var(--font-body); font-size: 13px; font-weight: 700; min-height: 36px; height: 36px;
+      padding: 5px 8px; border-radius: 8px; font-family: var(--font-body); font-size: 12.5px; font-weight: 700; min-height: 34px; height: 34px;
     }
-    textarea.input { height: 58px; resize: none; font-weight: 500; }
-    .chk-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 11px; font-weight: 800; color: #e4e4ec; }
-    .chk-row label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
-    .chk-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--orange); }
 
-    .login-box { max-width: 400px; margin: 40px auto; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 14px; padding: 18px 15px; display: flex; flex-direction: column; gap: 11px; text-align: center; }
+    .login-box { max-width: 380px; margin: 40px auto; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 14px; padding: 18px 14px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
     .pass-wrap { position: relative; width: 100%; display: flex; align-items: center; }
-    .pass-wrap .input { padding-right: 42px; }
+    .pass-wrap .input { padding-right: 40px; }
     .pass-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 32px; min-width: 32px; height: 30px; min-height: 30px; background: transparent; border: none; color: var(--muted); font-size: 15px; padding: 0; }
   </style>
 </head>
 
 <!-- =========================================================================
-     MÓDULO 02: CORPO (RAIO-X + ESTÚDIO VISUAL, MACRO, COMPARADOR & LAB)
+     MÓDULO 02: CORPO (RAIO-X DE CUSTO, VISÃO MACRO, COMPARADOR & LAB)
      ========================================================================= -->
 <body>
   <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
@@ -303,24 +279,23 @@
 
     <main class="eng-scroll-body">
       <div class="wrap">
-        <!-- TELA DE LOGIN (SÓ APARECE SE NÃO HOUVER SSO ATIVO) -->
         <div id="login-screen" class="login-box" style="display:none;">
-          <h1 style="font-family:var(--font-title); font-size:16px;">ENGENHARIA <span style="color:var(--orange);">GARDO</span></h1>
-          <p style="color:var(--muted); font-size:12.5px;">Acesso direto sincronizado com o Ecossistema ADM.</p>
+          <h1 style="font-family:var(--font-title); font-size:15px;">ENGENHARIA <span style="color:var(--orange);">GARDO</span></h1>
+          <p style="color:var(--muted); font-size:12px;">Acesso sincronizado com o Ecossistema ADM.</p>
           <div class="field" style="text-align:left;">
             <label for="pin-input">Senha de Administrador</label>
             <div class="pass-wrap">
-              <input type="password" id="pin-input" class="input" autocomplete="current-password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') doLogin()">
-              <button type="button" class="pass-eye" aria-label="Mostrar ou ocultar senha" onclick="togglePassEye('pin-input', this)">👁️</button>
+              <input type="password" id="pin-input" class="input" autocomplete="current-password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') doLogin(false)">
+              <button type="button" class="pass-eye" aria-label="Mostrar senha" onclick="togglePassEye('pin-input', this)">👁️</button>
             </div>
           </div>
-          <button type="button" id="btn-login" class="g-btn solid-orange full" onclick="doLogin()">🔓 ACESSAR ENGENHARIA</button>
+          <button type="button" id="btn-login" class="g-btn solid-orange full" onclick="doLogin(false)">🔓 ACESSAR ENGENHARIA</button>
         </div>
 
         <div id="eng-app" style="display:none;">
           <div class="sticky-eng-nav">
             <nav class="eng-nav">
-              <button type="button" class="e-tab active" onclick="openEngTab('raiox', this)"><span class="t-ico">🍔</span><span class="t-lbl">RAIO-X & EDIÇÃO</span></button>
+              <button type="button" class="e-tab active" onclick="openEngTab('raiox', this)"><span class="t-ico">🍔</span><span class="t-lbl">RAIO-X CMV</span></button>
               <button type="button" class="e-tab" onclick="openEngTab('macro', this)"><span class="t-ico">📊</span><span class="t-lbl">VISÃO MACRO</span></button>
               <button type="button" class="e-tab" onclick="openEngTab('comparar', this)"><span class="t-ico">⚖️</span><span class="t-lbl">COMPARADOR</span></button>
               <button type="button" class="e-tab" onclick="openEngTab('lab', this)"><span class="t-ico">🧪</span><span class="t-lbl">LABORATÓRIO</span></button>
@@ -328,7 +303,7 @@
           </div>
 
           <div class="eng-toolbar">
-            <div class="eng-tb-title">ENGENHARIA & ESTÚDIO <span>GARDO</span></div>
+            <div class="eng-tb-title">ENGENHARIA <span>CMV & LUCRO</span></div>
             <div class="eng-tb-acts">
               <button type="button" id="btn-marco-zero" class="g-btn gold" onclick="dispararMarcoZero()">🔄 MARCO ZERO</button>
               <button type="button" class="g-btn green" onclick="carregarDadosEngenharia(true)">⚡ ATUALIZAR</button>
@@ -337,25 +312,25 @@
 
           <div class="loss-bar">
             <div class="field">
-              <label for="cfg-perda-acid">⚠️ Simular Perda Extra (%)</label>
+              <label for="cfg-perda-acid">⚠️ Perda Extra (%)</label>
               <input type="number" id="cfg-perda-acid" class="input" value="0" min="0" max="30" step="0.5" oninput="recalcAllViews()">
             </div>
             <div class="field">
-              <label for="cfg-taxa-pag">💳 Taxa Média Pagamento (%)</label>
+              <label for="cfg-taxa-pag">💳 Taxa Pag. (%)</label>
               <input type="number" id="cfg-taxa-pag" class="input" value="3.5" min="0" max="20" step="0.5" oninput="recalcAllViews()">
             </div>
             <div class="field">
-              <label for="cfg-cmv-meta">🎯 Meta CMV Saudável (%)</label>
+              <label for="cfg-cmv-meta">🎯 Meta CMV (%)</label>
               <input type="number" id="cfg-cmv-meta" class="input" value="32" min="15" max="60" step="1" oninput="recalcAllViews()">
             </div>
           </div>
 
-          <!-- ABA 1 — RAIO-X + ESTÚDIO VISUAL & EDIÇÃO DIRETA -->
+          <!-- ABA 1 — RAIO-X DE CUSTO & SIMULADOR DE PREÇO -->
           <section id="tab-raiox" class="e-panel active">
             <div class="split-master">
               <div class="card">
                 <div class="card-head">
-                  <h3>📋 CATÁLOGO & FICHAS</h3>
+                  <h3>📋 ITENS & FICHAS</h3>
                   <span class="badge-pill" id="lbl-qtd-itens">0 ITENS</span>
                 </div>
                 <input type="text" id="rx-search" class="input" placeholder="🔍 Buscar burger, combo, molho..." oninput="renderItemList()">
@@ -364,119 +339,45 @@
               </div>
 
               <div id="rx-detail-col">
-                <!-- ESTÚDIO VISUAL & EDIÇÃO DIRETA DO CARDÁPIO -->
-                <div class="card" id="rx-studio-card" style="display:none; border-color:rgba(255,79,0,0.4);">
-                  <div class="card-head">
-                    <h3>🎨 ESTÚDIO VISUAL & EDIÇÃO DIRETA (VISÃO DO CLIENTE)</h3>
-                    <span class="badge-pill ok" id="ed-cat-badge">CARDÁPIO</span>
-                  </div>
-
-                  <div class="studio-grid">
-                    <!-- LADO ESQUERDO: PREVIEW REAL + MANIPULAÇÃO DE FOTO -->
-                    <div class="client-preview-wrap">
-                      <div style="font-size:10px; font-weight:900; color:var(--gold); text-transform:uppercase;">👁️ COMO O CLIENTE VÊ NO APP</div>
-                      <div class="client-card-sim" id="sim-card-box">
-                        <div class="sim-img-box">
-                          <img id="sim-img-el" src="" alt="Preview">
-                          <span class="sim-tag" id="sim-tag-el" style="display:none;"></span>
-                        </div>
-                        <div style="min-width:0; display:flex; flex-direction:column; gap:3px;">
-                          <div id="sim-name-el" style="font-size:13px; font-weight:900; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</div>
-                          <div id="sim-desc-el" style="font-size:11px; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">—</div>
-                          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:2px;">
-                            <div>
-                              <span id="sim-old-el" style="font-size:9.5px; color:#888; text-decoration:line-through; margin-right:4px;"></span>
-                              <strong id="sim-price-el" style="font-size:14.5px; color:var(--orange);">R$ 0,00</strong>
-                            </div>
-                            <span style="background:var(--orange); color:#fff; font-size:9.5px; font-weight:900; padding:4px 8px; border-radius:7px;">+ ADICIONAR</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="field">
-                        <label for="ed-img-url">URL DA FOTO (PROFISSIONAL)</label>
-                        <input type="text" id="ed-img-url" class="input" placeholder="https://..." oninput="updateStudioPreview()">
-                      </div>
-                      <div class="range-row">
-                        <span>🔍 ZOOM</span>
-                        <input type="range" id="ed-img-zoom" min="100" max="150" value="100" oninput="updateStudioPreview()">
-                        <span id="ed-zoom-lbl">100%</span>
-                      </div>
-                      <div class="range-row">
-                        <span>↔️ EIXO X</span>
-                        <input type="range" id="ed-img-x" min="0" max="100" value="50" oninput="updateStudioPreview()">
-                        <span id="ed-x-lbl">50%</span>
-                      </div>
-                      <div class="range-row">
-                        <span>↕️ EIXO Y</span>
-                        <input type="range" id="ed-img-y" min="0" max="100" value="50" oninput="updateStudioPreview()">
-                        <span id="ed-y-lbl">50%</span>
-                      </div>
-                      <button type="button" class="g-btn sec" onclick="resetFotoEnquadramento()">🎯 CENTRALIZAR FOTO (100%)</button>
-                    </div>
-
-                    <!-- LADO DIREITO: DADOS EDITÁVEIS -->
-                    <div style="display:flex; flex-direction:column; gap:7px;">
-                      <div class="field"><label for="ed-name">NOME NO CARDÁPIO *</label><input type="text" id="ed-name" class="input" style="text-transform:uppercase;" oninput="updateStudioPreview()"></div>
-                      <div class="grid-2">
-                        <div class="field">
-                          <label for="ed-cat">CATEGORIA EXATA *</label>
-                          <select id="ed-cat" onchange="updateStudioPreview()">
-                            <option value="Ofertas">🔥 Ofertas</option>
-                            <option value="Os Lendários">👑 Os Lendários</option>
-                            <option value="Pole Position">🏁 Pole Position</option>
-                            <option value="Pit Stop">⏱️ Pit Stop</option>
-                            <option value="Fritas & Adicionais">🍟 Fritas & Adicionais</option>
-                            <option value="Bebidas">🥤 Bebidas</option>
-                          </select>
-                        </div>
-                        <div class="field"><label for="ed-tag">TAG / SELO</label><input type="text" id="ed-tag" class="input" placeholder="EX: MAIS PEDIDO" oninput="updateStudioPreview()"></div>
-                      </div>
-                      <div class="grid-2">
-                        <div class="field"><label for="ed-price">PREÇO VENDA (R$) *</label><input type="text" inputmode="decimal" id="ed-price" class="input" oninput="updateStudioPreview()"></div>
-                        <div class="field"><label for="ed-old-price">PREÇO "DE:" (OPCIONAL)</label><input type="text" inputmode="decimal" id="ed-old-price" class="input" placeholder="Ex: 39,90" oninput="updateStudioPreview()"></div>
-                      </div>
-                      <div class="field"><label for="ed-desc">DESCRIÇÃO SENSORIAL (GATILHO)</label><textarea id="ed-desc" class="input" oninput="updateStudioPreview()"></textarea></div>
-                      <div class="chk-row">
-                        <label><input type="checkbox" id="ed-ativo" checked> Ativo no Site</label>
-                        <label><input type="checkbox" id="ed-pausado"> Esgotado</label>
-                        <label><input type="checkbox" id="ed-featured" onchange="updateStudioPreview()"> ⭐ Destaque</label>
-                      </div>
-                      <div class="grid-2" style="margin-top:2px;">
-                        <button type="button" class="g-btn gold full" onclick="aplicarPrecoIdealEdicao()">🎯 APLICAR PREÇO IDEAL</button>
-                        <button type="button" id="btn-save-item-studio" class="g-btn solid-green full" onclick="salvarEdicaoItemCardapio()">💾 SALVAR NO CARDÁPIO</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- RAIO-X DE CUSTO & COMPOSIÇÃO -->
                 <div class="card">
                   <div class="card-head">
-                    <div>
-                      <h3 id="rx-title">SELECIONE UM ITEM À ESQUERDA</h3>
-                      <div id="rx-sub" style="font-size:11.5px; color:var(--muted); margin-top:2px;">Visualize cada ingrediente e seu peso real no custo.</div>
-                    </div>
-                    <button type="button" class="g-btn orange" onclick="clonarAtualParaLab()">🧪 SIMULAR NO LAB</button>
+                    <h3 id="rx-title">SELECIONE UM ITEM</h3>
+                    <span class="badge-pill" id="rx-cat-badge">CMV</span>
                   </div>
+                  <div id="rx-sub" style="font-size:11px; color:var(--muted);">Visualize cada ingrediente, peso no custo e lucro líquido real.</div>
+
+                  <!-- AÇÕES RÁPIDAS INTEGRADAS (DESIGNER + LAB) -->
+                  <div class="grid-2">
+                    <button type="button" class="g-btn orange full" onclick="clonarAtualParaLab()">🧪 SIMULAR NO LAB</button>
+                    <a class="g-btn blue full" href="./designer.html">🎨 EDITAR NO DESIGNER →</a>
+                  </div>
+
+                  <!-- SIMULADOR RÁPIDO DE PREÇO (WHAT-IF) -->
+                  <div class="whatif-bar" id="rx-whatif-box" style="display:none;">
+                    <div class="field">
+                      <label for="rx-sim-price">💡 SIMULAR NOVO PREÇO (R$) — NÃO ALTERA O SITE</label>
+                      <input type="text" inputmode="decimal" id="rx-sim-price" class="input" oninput="renderSelectedDetail(true)">
+                    </div>
+                    <button type="button" class="g-btn gold" onclick="resetSimPrice()">↺ ORIGINAL</button>
+                  </div>
+
+                  <div class="summary-4" id="rx-summary-4"></div>
+                  <div id="rx-verdict" class="verdict-box"></div>
 
                   <div class="bom-table-wrap">
                     <table class="bom-table">
                       <thead>
                         <tr>
-                          <th>Ingrediente / Insumo</th>
+                          <th>Ingrediente</th>
                           <th class="r">Qtd</th>
                           <th class="r">Unit.</th>
-                          <th class="r">Receita</th>
+                          <th class="r">Custo</th>
                           <th class="r">%</th>
                         </tr>
                       </thead>
                       <tbody id="rx-bom-body"></tbody>
                     </table>
                   </div>
-
-                  <div class="summary-4" id="rx-summary-4"></div>
-                  <div id="rx-verdict" class="verdict-box"></div>
                 </div>
               </div>
             </div>
@@ -484,23 +385,23 @@
 
           <!-- ABA 2 — VISÃO MACRO (MATRIZ BCG CLICÁVEL) -->
           <section id="tab-macro" class="e-panel">
-            <div class="summary-4" id="macro-kpis" style="margin-bottom:10px;"></div>
+            <div class="summary-4" id="macro-kpis" style="margin-bottom:9px;"></div>
             <div class="grid-2">
               <div class="card" style="border-top:3px solid var(--green);">
-                <div class="card-head"><h3>⭐ ESTRELAS (ALTA MARGEM + GIRO)</h3><span class="badge-pill ok">MANTER</span></div>
-                <div id="mat-estrelas" style="display:flex; flex-direction:column; gap:6px;"></div>
+                <div class="card-head"><h3>⭐ ESTRELAS (MARGEM + GIRO)</h3><span class="badge-pill ok">MANTER</span></div>
+                <div id="mat-estrelas" style="display:flex; flex-direction:column; gap:5px;"></div>
               </div>
               <div class="card" style="border-top:3px solid var(--blue);">
-                <div class="card-head"><h3>🎯 ONDE DAR FOCO (MARGEM ALTA + GIRO BAIXO)</h3><span class="badge-pill">IMPULSIONAR</span></div>
-                <div id="mat-foco" style="display:flex; flex-direction:column; gap:6px;"></div>
+                <div class="card-head"><h3>🎯 DAR FOCO (MARGEM ALTA)</h3><span class="badge-pill">ADS</span></div>
+                <div id="mat-foco" style="display:flex; flex-direction:column; gap:5px;"></div>
               </div>
               <div class="card" style="border-top:3px solid var(--gold);">
-                <div class="card-head"><h3>⚙️ VÁLVULA DE ESCAPE (ALTO GIRO + MARGEM MENOR)</h3><span class="badge-pill warn">UPSELL</span></div>
-                <div id="mat-valvula" style="display:flex; flex-direction:column; gap:6px;"></div>
+                <div class="card-head"><h3>⚙️ VÁLVULA DE ESCAPE</h3><span class="badge-pill warn">UPSELL</span></div>
+                <div id="mat-valvula" style="display:flex; flex-direction:column; gap:5px;"></div>
               </div>
               <div class="card" style="border-top:3px solid var(--red);">
-                <div class="card-head"><h3>🚨 ALERTA DE CMV (REVISAR CUSTO/PREÇO)</h3><span class="badge-pill bad">AÇÃO</span></div>
-                <div id="mat-alerta" style="display:flex; flex-direction:column; gap:6px;"></div>
+                <div class="card-head"><h3>🚨 ALERTA DE CMV</h3><span class="badge-pill bad">REVISAR</span></div>
+                <div id="mat-alerta" style="display:flex; flex-direction:column; gap:5px;"></div>
               </div>
             </div>
           </section>
@@ -508,7 +409,7 @@
           <!-- ABA 3 — COMPARADOR A × B -->
           <section id="tab-comparar" class="e-panel">
             <div class="card">
-              <div class="card-head"><h3>⚖️ COMPARADOR ESTRATÉGICO LADO A LADO</h3><span class="badge-pill">OFICIAL OU LAB</span></div>
+              <div class="card-head"><h3>⚖️ COMPARADOR A × B</h3><span class="badge-pill">OFICIAL OU LAB</span></div>
               <div class="grid-2">
                 <div class="field"><label for="cmp-a">Item A</label><select id="cmp-a" onchange="renderComparador()"></select></div>
                 <div class="field"><label for="cmp-b">Item B</label><select id="cmp-b" onchange="renderComparador()"></select></div>
@@ -518,34 +419,34 @@
             </div>
           </section>
 
-          <!-- ABA 4 — LABORATÓRIO + LANÇAMENTO DIRETO NO CARDÁPIO -->
+          <!-- ABA 4 — LABORATÓRIO -->
           <section id="tab-lab" class="e-panel">
             <div class="card">
               <div class="card-head">
-                <h3>🧪 LABORATÓRIO DE COMPOSIÇÕES & LANÇAMENTOS</h3>
-                <span class="badge-pill">SIMULE E LANCE EM 1 CLIQUE</span>
+                <h3>🧪 LABORATÓRIO DE RECEITAS</h3>
+                <span class="badge-pill">PRÉ-LANÇAMENTO</span>
               </div>
               <div class="grid-4">
-                <div class="field"><label for="lab-nome">Nome da Composição *</label><input type="text" id="lab-nome" class="input" placeholder="Ex: X-GARDO DUPLO"></div>
+                <div class="field"><label for="lab-nome">Nome *</label><input type="text" id="lab-nome" class="input" placeholder="Ex: X-GARDO DUPLO"></div>
                 <div class="field">
-                  <label for="lab-cat">Categoria no Cardápio</label>
+                  <label for="lab-cat">Categoria</label>
                   <select id="lab-cat">
                     <option value="Os Lendários">👑 Os Lendários</option>
                     <option value="Pole Position">🏁 Pole Position</option>
                     <option value="Pit Stop">⏱️ Pit Stop</option>
                     <option value="Ofertas">🔥 Ofertas</option>
-                    <option value="Fritas & Adicionais">🍟 Fritas & Adicionais</option>
+                    <option value="Fritas & Adicionais">🍟 Fritas & Adic.</option>
                     <option value="Bebidas">🥤 Bebidas</option>
                   </select>
                 </div>
-                <div class="field"><label for="lab-preco">Preço Simulado (R$)</label><input type="text" inputmode="decimal" id="lab-preco" class="input" value="34,90" oninput="renderLabCalc()"></div>
-                <div class="field"><label>&nbsp;</label><button type="button" class="g-btn sec full" onclick="limparLab()">🧹 NOVA DO ZERO</button></div>
+                <div class="field"><label for="lab-preco">Preço (R$)</label><input type="text" inputmode="decimal" id="lab-preco" class="input" value="34,90" oninput="renderLabCalc()"></div>
+                <div class="field"><label>&nbsp;</label><button type="button" class="g-btn sec full" onclick="limparLab()">🧹 ZERAR</button></div>
               </div>
 
-              <div class="grid-3" style="align-items:end; background:#07070a; padding:9px; border-radius:10px; border:1px solid var(--border);">
-                <div class="field"><label for="lab-ins-sel">Insumo / Sub-Receita do BD</label><select id="lab-ins-sel"></select></div>
-                <div class="field"><label for="lab-ins-qtd">Qtd Usada (g / ml / un)</label><input type="text" inputmode="decimal" id="lab-ins-qtd" class="input" placeholder="Ex: 130"></div>
-                <button type="button" class="g-btn orange full" onclick="addIngredienteLab()">➕ ADICIONAR INGREDIENTE</button>
+              <div class="grid-3" style="align-items:end; background:#07070a; padding:8px; border-radius:9px; border:1px solid var(--border);">
+                <div class="field"><label for="lab-ins-sel">Insumo / Sub-Receita</label><select id="lab-ins-sel"></select></div>
+                <div class="field"><label for="lab-ins-qtd">Qtd (g / ml / un)</label><input type="text" inputmode="decimal" id="lab-ins-qtd" class="input" placeholder="Ex: 130"></div>
+                <button type="button" class="g-btn orange full" onclick="addIngredienteLab()">➕ ADICIONAR</button>
               </div>
 
               <div class="bom-table-wrap">
@@ -555,9 +456,9 @@
                       <th>Ingrediente</th>
                       <th class="r">Qtd</th>
                       <th class="r">Unit.</th>
-                      <th class="r">Receita</th>
+                      <th class="r">Custo</th>
                       <th class="r">%</th>
-                      <th class="r">Ação</th>
+                      <th class="r">✕</th>
                     </tr>
                   </thead>
                   <tbody id="lab-bom-body"></tbody>
@@ -567,10 +468,9 @@
               <div class="summary-4" id="lab-summary-4"></div>
               <div id="lab-verdict" class="verdict-box"></div>
 
-              <div class="grid-3">
-                <button type="button" class="g-btn gold full" onclick="sugerirPrecoIdealLab()">🎯 PREÇO IDEAL (20% LIQ)</button>
+              <div class="grid-2">
+                <button type="button" class="g-btn gold full" onclick="sugerirPrecoIdealLab()">🎯 APLICAR PREÇO IDEAL</button>
                 <button type="button" class="g-btn green full" onclick="salvarReceitaLab()">💾 SALVAR NO LAB</button>
-                <button type="button" id="btn-lab-launch" class="g-btn solid-orange full" onclick="lancarLabNoCardapio()">🚀 LANÇAR NO CARDÁPIO</button>
               </div>
             </div>
           </section>
@@ -580,24 +480,27 @@
   </div>
 
 <!-- =========================================================================
-     MÓDULO 03: SCRIPT ANALÍTICO + SSO 0MS + ESTÚDIO VISUAL & EDIÇÃO DIRETA
+     MÓDULO 03: SCRIPT ANALÍTICO COM CACHE 0MS + SSO + ZERO OVERFLOW
      ========================================================================= -->
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const ADM_SSO_KEY = "gardo_admin_pin_v1";
+  const ENG_CACHE_KEY = "gardo_eng_cache_v1";
   const SYNC_PULSE_KEY = "gardo_sync_ts";
   const LAB_STORAGE_KEY = "gardo_eng_lab_recipes_v1";
+
   const CAT_LIST = [
     { key: "TODOS", lbl: "📋 Todos" },
     { key: "Ofertas", lbl: "🔥 Ofertas" },
-    { key: "Os Lendários", lbl: "👑 Os Lendários" },
-    { key: "Pole Position", lbl: "🏁 Pole Position" },
+    { key: "Os Lendários", lbl: "👑 Lendários" },
+    { key: "Pole Position", lbl: "🏁 Pole" },
     { key: "Pit Stop", lbl: "⏱️ Pit Stop" },
-    { key: "Fritas & Adicionais", lbl: "🍟 Fritas & Adic." },
+    { key: "Fritas & Adicionais", lbl: "🍟 Fritas" },
     { key: "Bebidas", lbl: "🥤 Bebidas" },
     { key: "SUB", lbl: "🥣 Sub-Receitas" },
-    { key: "LAB", lbl: "🧪 Laboratório" }
+    { key: "LAB", lbl: "🧪 Lab" }
   ];
+  const CAT_ICON_MAP = { "Ofertas": "🔥", "Os Lendários": "👑", "Pole Position": "🏁", "Pit Stop": "⏱️", "Fritas & Adicionais": "🍟", "Bebidas": "🥤", "SUB": "🥣", "LAB": "🧪" };
 
   let syncChannel = null; try { syncChannel = new BroadcastChannel("gardo_sync"); } catch (e) {}
   let ADMIN_PIN = (function(){ try { return localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) { return ""; } })();
@@ -612,27 +515,8 @@
   const escJs = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;").replace(/\r?\n/g, " ");
   const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
-  function parseImgPos(raw) {
-    const s = String(raw || "").trim();
-    const m = s.match(/#gpos=(\d+),(\d+),(\d+)/i);
-    const cleanUrl = s.replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "").trim();
-    return { cleanUrl, x: m ? Number(m[1]) : 50, y: m ? Number(m[2]) : 50, zoom: m ? Number(m[3]) : 100 };
-  }
-  function cdnImg(url, w) {
-    const { cleanUrl } = parseImgPos(url);
-    if (!cleanUrl) return "";
-    if (cleanUrl.startsWith("data:") || cleanUrl.startsWith("https://wsrv.nl/")) return cleanUrl;
-    return `https://wsrv.nl/?url=${encodeURIComponent(cleanUrl)}&w=${w || 360}&output=webp&q=85`;
-  }
-
-  function broadcastEcossistema() {
-    const ts = String(Date.now());
-    try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {}
-    try { if (syncChannel) syncChannel.postMessage({ ts, source: "engenharia" }); } catch (e) {}
-  }
-
-  function togglePassEye(inputId, btn) { const inp = document.getElementById(inputId); if (!inp) return; const p = inp.type === "password"; inp.type = p ? "text" : "password"; if (btn) btn.textContent = p ? "🙈" : "👁️"; }
-  function toast(msg, isErr) { const b = document.getElementById("live-bar"); if (!b) return; b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3400 : 2200); }
+  function togglePassEye(id, btn) { const inp = document.getElementById(id); if (!inp) return; const p = inp.type === "password"; inp.type = p ? "text" : "password"; if (btn) btn.textContent = p ? "🙈" : "👁️"; }
+  function toast(msg, isErr) { const b = document.getElementById("live-bar"); if (!b) return; b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3200 : 2100); }
 
   function getGlobalParams() {
     const rateioFixo = Number(PARAMS.rateioFixoPct || 0.141) * 100;
@@ -655,34 +539,52 @@
     return res.json();
   }
 
-  async function carregarDadosEngenharia(showToast) {
-    const [pubRes, teleRes] = await Promise.all([
-      fetch(API_URL + "?nocache=1&t=" + Date.now(), { redirect: "follow", cache: "no-store" }).then(r => r.json()).catch(() => null),
-      apiPost({ action: "getTelemetria" })
-    ]);
-    if (!teleRes || !teleRes.ok) return teleRes;
+  function applyEngPayload(teleRes, pubMenu) {
+    if (!teleRes || !teleRes.ok) return;
     INSUMOS = teleRes.insumos || [];
     TODOS_ING = teleRes.todosIngredientes || INSUMOS;
     PRECIF = teleRes.precificacao || [];
     PEDIDOS = teleRes.pedidos || [];
     PARAMS = teleRes.params || {};
-    MENU_ITEMS = (pubRes && pubRes.menu) ? pubRes.menu : [];
+    MENU_ITEMS = Array.isArray(pubMenu) ? pubMenu : (teleRes.menuTodos || []);
     FICHAS_MAP = teleRes.fichas || {};
     loadLabFromStorage();
     buildAllRecipes();
     renderCatChips();
     populateLabInsumosSelect();
     recalcAllViews();
-    if (showToast) toast("DADOS ATUALIZADOS!");
+  }
+
+  async function carregarDadosEngenharia(showToast) {
+    const teleRes = await apiPost({ action: "getTelemetria" });
+    if (!teleRes || !teleRes.ok) return teleRes;
+    try { localStorage.setItem(ENG_CACHE_KEY, JSON.stringify(teleRes)); } catch (e) {}
+    applyEngPayload(teleRes, teleRes.menuTodos || []);
+    if (showToast) toast("ENGENHARIA ATUALIZADA!");
     return teleRes;
   }
 
   async function doLogin(silent) {
     const pin = silent ? ADMIN_PIN : (document.getElementById("pin-input")?.value || "").trim();
     if (!pin) { document.getElementById("login-screen").style.display = "flex"; return; }
-    const btn = document.getElementById("btn-login");
-    if (btn && !silent) { btn.disabled = true; btn.textContent = "⏳ CARREGANDO..."; }
     ADMIN_PIN = pin;
+
+    /* ABERTURA INSTANTÂNEA 0MS VIA CACHE SE JÁ LOGADO */
+    let openedFromCache = false;
+    if (silent) {
+      try {
+        const cached = JSON.parse(localStorage.getItem(ENG_CACHE_KEY) || "null");
+        if (cached && cached.ok) {
+          document.getElementById("login-screen").style.display = "none";
+          document.getElementById("eng-app").style.display = "block";
+          applyEngPayload(cached, cached.menuTodos || []);
+          openedFromCache = true;
+        }
+      } catch (e) {}
+    }
+
+    const btn = document.getElementById("btn-login");
+    if (btn && !silent) { btn.disabled = true; btn.textContent = "⏳ ENTRANDO..."; }
     try {
       const teleRes = await carregarDadosEngenharia(false);
       if (!teleRes || !teleRes.ok) {
@@ -694,8 +596,10 @@
         return;
       }
       try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {}
-      document.getElementById("login-screen").style.display = "none";
-      document.getElementById("eng-app").style.display = "block";
+      if (!openedFromCache) {
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("eng-app").style.display = "block";
+      }
       if (!silent) toast("ENGENHARIA LIBERADA!");
     } catch (e) {
       if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR ENGENHARIA"; }
@@ -704,13 +608,13 @@
   }
 
   async function dispararMarcoZero() {
-    if (!confirm("Aplicar Marco Zero oficial nos insumos e sub-receitas agora?")) return;
+    if (!confirm("Aplicar Marco Zero oficial nos insumos e sub-receitas?")) return;
     const btn = document.getElementById("btn-marco-zero");
-    if (btn) { btn.disabled = true; btn.textContent = "⏳ APLICANDO..."; }
+    if (btn) { btn.disabled = true; btn.textContent = "⏳..."; }
     try {
       const r = await apiPost({ action: "aplicarMarcoZero" });
       if (!r?.ok) toast("ERRO: " + (r?.error || "FALHA"), true);
-      else { await carregarDadosEngenharia(false); broadcastEcossistema(); toast(`MARCO ZERO APLICADO (${r.atualizados} INSUMOS)!`); }
+      else { await carregarDadosEngenharia(false); toast(`MARCO ZERO APLICADO (${r.atualizados} INSUMOS)!`); }
     } catch (e) { toast("ERRO DE CONEXÃO", true); }
     if (btn) { btn.disabled = false; btn.textContent = "🔄 MARCO ZERO"; }
   }
@@ -743,9 +647,8 @@
   }
 
   function buildAllRecipes() {
-    const list = [], usedMenuIds = new Set();
+    const list = [];
     MENU_ITEMS.forEach(m => {
-      usedMenuIds.add(m.id);
       const pr = PRECIF.find(p => norm(p.produto) === norm(m.name) || String(p.id) === String(m.id));
       const fichaKey = Object.keys(FICHAS_MAP).find(k => norm(k) === norm(m.name));
       const rawIngs = fichaKey ? FICHAS_MAP[fichaKey] : [];
@@ -755,8 +658,7 @@
         return { nome: ing.nome, unid: master?.unid || ing.unid || "g", qtd: Number(ing.qtd || 0), custoUnit: cUnit };
       }) : (pr ? [{ nome: "CMV Consolidado (PRECIFICACAO)", unid: "un", qtd: 1, custoUnit: Number(pr.cmvUnit || 0), isFallback: true }] : []);
       list.push({
-        id: "menu-" + m.id, menuId: m.id, menuObj: m,
-        nome: m.name, cat: m.cat || "Os Lendários", tipo: "MENU", source: "OFICIAL",
+        id: "menu-" + m.id, nome: m.name, cat: m.cat || "Os Lendários", tipo: "MENU", source: "OFICIAL",
         precoVenda: Number(m.price || 0), vendas: countSalesInOrders(m.name), ingredientes
       });
     });
@@ -776,16 +678,12 @@
     if (!selectedRecipeId || !ALL_RECIPES.some(r => r.id === selectedRecipeId)) selectedRecipeId = ALL_RECIPES[0]?.id || "";
   }
 
-  function calcRecipeMetrics(rec) {
+  function calcRecipeMetrics(rec, overrideVenda) {
     const p = getGlobalParams();
-    let custoBase = 0; const anomalias = [];
-    (rec.ingredientes || []).forEach(ing => {
-      const cLinha = Number(ing.qtd || 0) * Number(ing.custoUnit || 0);
-      custoBase += cLinha;
-      if (!ing.isFallback && rec.tipo !== "SUB" && cLinha > 15) anomalias.push(`${ing.nome} (${fmt(cLinha)})`);
-    });
+    let custoBase = 0;
+    (rec.ingredientes || []).forEach(ing => { custoBase += Number(ing.qtd || 0) * Number(ing.custoUnit || 0); });
     const cmvReal = custoBase * (1 + p.perdaExtra / 100);
-    const venda = Number(rec.precoVenda || 0);
+    const venda = overrideVenda !== undefined ? Number(overrideVenda || 0) : Number(rec.precoVenda || 0);
     const impTaxVal = venda * ((p.imposto + p.taxaPag) / 100);
     const rateioFixoVal = venda * (p.rateioFixo / 100);
     const lucroLiq = venda - cmvReal - impTaxVal - rateioFixoVal;
@@ -794,7 +692,7 @@
     const denomIdeal = 1 - ((p.rateioFixo + p.imposto + p.taxaPag + p.margemAlvo) / 100);
     const precoSugerido = denomIdeal > 0 ? (cmvReal / denomIdeal) : 0;
     const precoIfood = venda > 0 ? (venda / (1 - (p.taxaIfood / 100))) : 0;
-    return { custoBase, cmvReal, venda, impTaxVal, rateioFixoVal, cmvPct, lucroLiq, margemLiq, precoSugerido, precoIfood, cmvMeta: p.cmvMeta, anomalias };
+    return { custoBase, cmvReal, venda, impTaxVal, rateioFixoVal, cmvPct, lucroLiq, margemLiq, precoSugerido, precoIfood, cmvMeta: p.cmvMeta };
   }
 
   function renderCatChips() {
@@ -803,7 +701,7 @@
   }
   function setCatFilter(cat) { activeCatFilter = cat; renderCatChips(); renderItemList(); }
 
-  function recalcAllViews() { renderItemList(); renderSelectedDetail(); renderMacro(); populateComparadorSelects(); renderComparador(); renderLabCalc(); }
+  function recalcAllViews() { renderItemList(); renderSelectedDetail(false); renderMacro(); populateComparadorSelects(); renderComparador(); renderLabCalc(); }
 
   function renderItemList() {
     const q = norm(document.getElementById("rx-search")?.value || "");
@@ -821,14 +719,13 @@
     box.innerHTML = filtered.map(r => {
       const m = calcRecipeMetrics(r);
       const cmvCor = r.tipo === "SUB" ? "#38bdf8" : (m.cmvReal === 0 ? "#a1a1aa" : (m.cmvPct <= m.cmvMeta ? "#4ade80" : (m.cmvPct <= 40 ? "#fbbf24" : "#f87171")));
-      const imgUrl = r.menuObj?.img ? cdnImg(r.menuObj.img, 120) : "";
-      const thumb = imgUrl ? `<img src="${imgUrl}" alt="">` : (r.source === "LAB" ? "🧪" : (r.tipo === "SUB" ? "🥣" : "🍔"));
+      const ico = CAT_ICON_MAP[r.cat] || "🍔";
       return `<button type="button" class="item-pick-btn ${r.id === selectedRecipeId ? 'active' : ''}" onclick="selectRecipe('${escJs(r.id)}')">
-        <div class="item-pick-thumb">${thumb}</div>
+        <div class="item-pick-ico">${ico}</div>
         <div class="item-pick-info">
           <div class="item-pick-top">
             <span class="item-pick-name">${esc(r.nome)}</span>
-            <span style="font-size:10.5px; font-weight:900; color:${cmvCor}; white-space:nowrap;">${r.tipo === 'SUB' ? fmt(m.cmvReal) : (m.cmvReal > 0 ? 'CMV ' + m.cmvPct.toFixed(1) + '%' : fmt(m.venda))}</span>
+            <span style="font-size:10px; font-weight:900; color:${cmvCor}; white-space:nowrap;">${r.tipo === 'SUB' ? fmt(m.cmvReal) : (m.cmvReal > 0 ? 'CMV ' + m.cmvPct.toFixed(1) + '%' : fmt(m.venda))}</span>
           </div>
           <div class="item-pick-meta">
             <span>${esc(r.cat)}</span>
@@ -839,127 +736,37 @@
     }).join("");
   }
 
-  function selectRecipe(id) { selectedRecipeId = id; renderItemList(); renderSelectedDetail(); }
-
-  /* ESTÚDIO VISUAL & EDIÇÃO DIRETA */
-  function loadStudioForRecipe(rec) {
-    const card = document.getElementById("rx-studio-card");
-    if (!rec || !rec.menuObj) { card.style.display = "none"; return; }
-    card.style.display = "flex";
-    const m = rec.menuObj, pos = parseImgPos(m.img || "");
-    document.getElementById("ed-cat-badge").textContent = m.cat || "CARDÁPIO";
-    document.getElementById("ed-name").value = m.name || "";
-    document.getElementById("ed-cat").value = m.cat || "Os Lendários";
-    document.getElementById("ed-tag").value = m.tag || "";
-    document.getElementById("ed-price").value = fmtNum(m.price || 0);
-    document.getElementById("ed-old-price").value = m.precoAntigo ? fmtNum(m.precoAntigo) : "";
-    document.getElementById("ed-desc").value = m.desc || "";
-    document.getElementById("ed-ativo").checked = m.ativo !== false;
-    document.getElementById("ed-pausado").checked = !!m.pausado;
-    document.getElementById("ed-featured").checked = !!m.featured;
-    document.getElementById("ed-img-url").value = pos.cleanUrl;
-    document.getElementById("ed-img-zoom").value = pos.zoom;
-    document.getElementById("ed-img-x").value = pos.x;
-    document.getElementById("ed-img-y").value = pos.y;
-    updateStudioPreview();
+  function selectRecipe(id) {
+    selectedRecipeId = id;
+    renderItemList();
+    renderSelectedDetail(false);
+    if (window.innerWidth <= 880) document.getElementById("rx-detail-col")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function resetFotoEnquadramento() {
-    document.getElementById("ed-img-zoom").value = 100;
-    document.getElementById("ed-img-x").value = 50;
-    document.getElementById("ed-img-y").value = 50;
-    updateStudioPreview();
-  }
-
-  function updateStudioPreview() {
-    const name = document.getElementById("ed-name").value.trim() || "NOME DO ITEM";
-    const desc = document.getElementById("ed-desc").value.trim() || "Descrição do item no cardápio...";
-    const price = parseDec(document.getElementById("ed-price").value);
-    const oldP = parseDec(document.getElementById("ed-old-price").value);
-    const tag = document.getElementById("ed-tag").value.trim();
-    const feat = !!document.getElementById("ed-featured").checked;
-    const url = document.getElementById("ed-img-url").value.trim();
-    const zoom = Number(document.getElementById("ed-img-zoom").value || 100);
-    const x = Number(document.getElementById("ed-img-x").value || 50);
-    const y = Number(document.getElementById("ed-img-y").value || 50);
-
-    document.getElementById("ed-zoom-lbl").textContent = zoom + "%";
-    document.getElementById("ed-x-lbl").textContent = x + "%";
-    document.getElementById("ed-y-lbl").textContent = y + "%";
-    document.getElementById("sim-name-el").textContent = name;
-    document.getElementById("sim-desc-el").textContent = desc;
-    document.getElementById("sim-price-el").textContent = fmt(price);
-    document.getElementById("sim-old-el").textContent = oldP > 0 ? fmt(oldP) : "";
-    document.getElementById("sim-card-box").classList.toggle("featured", feat);
-
-    const tagEl = document.getElementById("sim-tag-el");
-    if (tag) { tagEl.style.display = "inline-block"; tagEl.textContent = tag; tagEl.className = "sim-tag" + (feat ? " gold" : ""); }
-    else tagEl.style.display = "none";
-
-    const imgEl = document.getElementById("sim-img-el");
-    if (url) {
-      imgEl.style.display = "block";
-      imgEl.src = cdnImg(url, 320);
-      imgEl.style.objectFit = zoom > 100 ? "cover" : "contain";
-      imgEl.style.objectPosition = `${x}% ${y}%`;
-      imgEl.style.transform = `scale(${(zoom / 100).toFixed(2)})`;
-    } else {
-      imgEl.style.display = "none";
-    }
-  }
-
-  function aplicarPrecoIdealEdicao() {
+  function resetSimPrice() {
     const rec = ALL_RECIPES.find(r => r.id === selectedRecipeId); if (!rec) return;
-    const m = calcRecipeMetrics(rec);
-    if (m.precoSugerido <= 0) { toast("SEM FICHA TÉCNICA PARA CALCULAR", true); return; }
-    document.getElementById("ed-price").value = fmtNum(m.precoSugerido);
-    updateStudioPreview();
-    toast("PREÇO IDEAL APLICADO! CLIQUE EM SALVAR.");
+    document.getElementById("rx-sim-price").value = fmtNum(rec.precoVenda || 0);
+    renderSelectedDetail(true);
   }
 
-  async function salvarEdicaoItemCardapio() {
-    const rec = ALL_RECIPES.find(r => r.id === selectedRecipeId); if (!rec || !rec.menuId) return;
-    const name = document.getElementById("ed-name").value.trim().toUpperCase();
-    const price = parseDec(document.getElementById("ed-price").value);
-    if (!name || price <= 0) { toast("INFORME NOME E PREÇO VÁLIDO", true); return; }
-    const oldP = parseDec(document.getElementById("ed-old-price").value);
-    const cleanUrl = document.getElementById("ed-img-url").value.trim().replace(/#(gpos|gmob)=\d+,\d+,\d+/gi, "");
-    const zoom = Number(document.getElementById("ed-img-zoom").value || 100), x = Number(document.getElementById("ed-img-x").value || 50), y = Number(document.getElementById("ed-img-y").value || 50);
-    const finalImg = cleanUrl ? (zoom !== 100 || x !== 50 || y !== 50 ? `${cleanUrl}#gpos=${x},${y},${zoom}` : cleanUrl) : "";
-
-    const btn = document.getElementById("btn-save-item-studio");
-    if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO..."; }
-    try {
-      const r = await apiPost({
-        action: "updateItem", id: rec.menuId, name,
-        cat: document.getElementById("ed-cat").value,
-        price, precoAntigo: oldP > 0 ? oldP : null,
-        tag: document.getElementById("ed-tag").value.trim().toUpperCase(),
-        desc: document.getElementById("ed-desc").value.trim(),
-        ativo: !!document.getElementById("ed-ativo").checked,
-        pausado: !!document.getElementById("ed-pausado").checked,
-        featured: !!document.getElementById("ed-featured").checked,
-        img: finalImg
-      });
-      if (!r?.ok) toast("ERRO AO SALVAR: " + (r?.error || "FALHA"), true);
-      else {
-        broadcastEcossistema();
-        await carregarDadosEngenharia(false);
-        toast("ITEM ATUALIZADO NO CARDÁPIO!");
-      }
-    } catch (e) { toast("ERRO DE CONEXÃO", true); }
-    if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR NO CARDÁPIO"; }
-  }
-
-  function renderSelectedDetail() {
+  function renderSelectedDetail(keepSimInput) {
     const rec = ALL_RECIPES.find(r => r.id === selectedRecipeId) || ALL_RECIPES[0]; if (!rec) return;
     selectedRecipeId = rec.id;
-    loadStudioForRecipe(rec);
-    const m = calcRecipeMetrics(rec), p = getGlobalParams();
-    document.getElementById("rx-title").textContent = `${rec.source === 'LAB' ? '🧪 [LAB] ' : (rec.tipo === 'SUB' ? '🥣 ' : '🍔 ')}${rec.nome}`;
+
+    const whatIfBox = document.getElementById("rx-whatif-box"), simInp = document.getElementById("rx-sim-price");
+    if (rec.tipo === "SUB") { whatIfBox.style.display = "none"; }
+    else {
+      whatIfBox.style.display = "grid";
+      if (!keepSimInput && simInp) simInp.value = fmtNum(rec.precoVenda || 0);
+    }
+    const simVenda = (rec.tipo !== "SUB" && simInp) ? parseDec(simInp.value) : rec.precoVenda;
+    const m = calcRecipeMetrics(rec, simVenda), p = getGlobalParams();
+
+    document.getElementById("rx-title").textContent = `${CAT_ICON_MAP[rec.cat] || '🍔'} ${rec.nome}`;
+    document.getElementById("rx-cat-badge").textContent = rec.cat || "CMV";
     document.getElementById("rx-sub").textContent = rec.tipo === "SUB"
       ? `Custo Total do Lote: ${fmt(m.cmvReal)}`
-      : `CMV: ${fmt(m.cmvReal)} • Imp+Taxas (${(p.imposto+p.taxaPag).toFixed(1)}%): ${fmt(m.impTaxVal)} • Rateio Fixo (${p.rateioFixo.toFixed(1)}%): ${fmt(m.rateioFixoVal)} • iFood: ${fmt(m.precoIfood)}`;
+      : `Imp+Taxas (${(p.imposto+p.taxaPag).toFixed(1)}%): ${fmt(m.impTaxVal)} • Rateio Fixo (${p.rateioFixo.toFixed(1)}%): ${fmt(m.rateioFixoVal)} • iFood: ${fmt(m.precoIfood)}`;
 
     const sortedIngs = (rec.ingredientes || []).slice().sort((a, b) => (b.qtd * b.custoUnit) - (a.qtd * a.custoUnit));
     document.getElementById("rx-bom-body").innerHTML = sortedIngs.length ? sortedIngs.map(ing => {
@@ -971,32 +778,28 @@
         <td class="r" style="color:var(--gold);">${fmt(cRec)}</td>
         <td class="r">${pct.toFixed(1)}%</td>
       </tr>`;
-    }).join("") : `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:12px;">Sem ficha técnica cadastrada na aba FICHAS_TEC. Use o Laboratório para simular.</td></tr>`;
+    }).join("") : `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:12px;">Sem ficha técnica vinculada na aba FICHAS_TEC.</td></tr>`;
 
     const cmvClass = m.cmvPct <= m.cmvMeta ? "green" : (m.cmvPct <= 40 ? "gold" : "red");
     document.getElementById("rx-summary-4").innerHTML = rec.tipo === "SUB"
-      ? `<div class="sum-box gold"><div class="sum-k">Custo do Lote</div><div class="sum-v">${fmt(m.cmvReal)}</div><div class="sum-s">${sortedIngs.length} insumos</div></div><div class="sum-box blue"><div class="sum-k">Maior Peso</div><div class="sum-v" style="font-size:13px;">${esc(sortedIngs[0]?.nome || "—")}</div><div class="sum-s">${fmt((sortedIngs[0]?.qtd||0)*(sortedIngs[0]?.custoUnit||0))}</div></div>`
-      : `<div class="sum-box gold"><div class="sum-k">CMV Real</div><div class="sum-v">${fmt(m.cmvReal)}</div><div class="sum-s">c/ perdas BD</div></div>
-         <div class="sum-box ${cmvClass}"><div class="sum-k">CMV (%)</div><div class="sum-v">${m.cmvPct.toFixed(1)}%</div><div class="sum-s">Meta: ≤ ${m.cmvMeta}%</div></div>
-         <div class="sum-box blue"><div class="sum-k">Venda / Ideal</div><div class="sum-v">${fmt(m.venda)}</div><div class="sum-s">Ideal: ${fmt(m.precoSugerido)}</div></div>
-         <div class="sum-box ${m.lucroLiq > 0 ? 'green' : 'red'}"><div class="sum-k">Lucro Líquido</div><div class="sum-v">${fmt(m.lucroLiq)}</div><div class="sum-s">Margem: ${m.margemLiq.toFixed(1)}%</div></div>`;
+      ? `<div class="sum-box gold"><div class="sum-k">Custo Lote</div><div class="sum-v">${fmt(m.cmvReal)}</div><div class="sum-s">${sortedIngs.length} insumos</div></div><div class="sum-box blue"><div class="sum-k">Líder</div><div class="sum-v" style="font-size:12px;">${esc(sortedIngs[0]?.nome || "—")}</div><div class="sum-s">${fmt((sortedIngs[0]?.qtd||0)*(sortedIngs[0]?.custoUnit||0))}</div></div>`
+      : `<div class="sum-box gold"><div class="sum-k">CMV Real</div><div class="sum-v">${fmt(m.cmvReal)}</div><div class="sum-s">c/ perdas</div></div>
+         <div class="sum-box ${cmvClass}"><div class="sum-k">CMV (%)</div><div class="sum-v">${m.cmvPct.toFixed(1)}%</div><div class="sum-s">Meta ≤ ${m.cmvMeta}%</div></div>
+         <div class="sum-box blue"><div class="sum-k">Preço / Ideal</div><div class="sum-v">${fmt(m.venda)}</div><div class="sum-s">Ideal: ${fmt(m.precoSugerido)}</div></div>
+         <div class="sum-box ${m.lucroLiq > 0 ? 'green' : 'red'}"><div class="sum-k">Lucro Líq.</div><div class="sum-v">${fmt(m.lucroLiq)}</div><div class="sum-s">Margem ${m.margemLiq.toFixed(1)}%</div></div>`;
 
-    const vBox = document.getElementById("rx-verdict"), topIng = sortedIngs[0];
-    if (rec.tipo === "SUB") { vBox.className = "verdict-box ok"; vBox.textContent = `🥣 SUB-RECEITA PRONTA: Insumo líder é ${topIng?.nome || '—'}.`; }
-    else if (m.cmvReal === 0) { vBox.className = "verdict-box warn"; vBox.textContent = `ℹ️ Este item ainda não possui ficha técnica vinculada. Você já pode editar foto, nome, categoria e preço acima.`; }
+    const vBox = document.getElementById("rx-verdict");
+    if (rec.tipo === "SUB") { vBox.className = "verdict-box ok"; vBox.textContent = `🥣 SUB-RECEITA: Insumo líder é ${sortedIngs[0]?.nome || '—'}.`; }
+    else if (m.cmvReal === 0) { vBox.className = "verdict-box warn"; vBox.textContent = `ℹ️ Item sem ficha técnica vinculada. Para editar fotos, textos ou preços no site, use o botão 🎨 EDITAR NO DESIGNER.`; }
     else if (m.cmvPct <= m.cmvMeta) { vBox.className = "verdict-box ok"; vBox.textContent = `✅ ESTRELA DE MARGEM (CMV ${m.cmvPct.toFixed(1)}%): Lucro líquido real de ${fmt(m.lucroLiq)}/un já descontando impostos, taxas e custos fixos.`; }
     else if (m.cmvPct <= 40.5) { vBox.className = "verdict-box warn"; vBox.textContent = `⚙️ VÁLVULA DE ESCAPE (CMV ${m.cmvPct.toFixed(1)}%): Gera ${fmt(m.lucroLiq)} livres. Combine com upsell de Bacon/Molho para elevar o ticket.`; }
-    else { vBox.className = "verdict-box bad"; vBox.textContent = `🚨 ALERTA DE CMV (${m.cmvPct.toFixed(1)}%): Preço ideal sugerido para 20% de margem líquida: ${fmt(m.precoSugerido)}.`; }
+    else { vBox.className = "verdict-box bad"; vBox.textContent = `🚨 ALERTA DE CMV (${m.cmvPct.toFixed(1)}%): Preço ideal sugerido para 20% líquido: ${fmt(m.precoSugerido)}.`; }
   }
 
   function jumpToItemFromMacro(id) {
-    selectedRecipeId = id;
-    activeCatFilter = "TODOS";
-    renderCatChips();
+    selectedRecipeId = id; activeCatFilter = "TODOS"; renderCatChips();
     openEngTab("raiox", document.querySelectorAll(".e-tab")[0]);
-    renderItemList();
-    renderSelectedDetail();
-    toast("ITEM CARREGADO PARA EDIÇÃO!");
+    renderItemList(); renderSelectedDetail(false);
   }
 
   function renderMacro() {
@@ -1010,8 +813,8 @@
 
     document.getElementById("macro-kpis").innerHTML = `
       <div class="sum-box gold"><div class="sum-k">CMV Médio</div><div class="sum-v">${avgCmv.toFixed(1)}%</div><div class="sum-s">Cardápio real</div></div>
-      <div class="sum-box green"><div class="sum-k">Lucro Líq. Médio</div><div class="sum-v">${fmt(avgLucro)}</div><div class="sum-s">c/ Fixos + Imp.</div></div>
-      <div class="sum-box blue"><div class="sum-k">Campeão Lucro</div><div class="sum-v" style="font-size:13px;">${esc(best.rec.nome)}</div><div class="sum-s">${fmt(best.lucroLiq)} / un</div></div>
+      <div class="sum-box green"><div class="sum-k">Lucro Médio</div><div class="sum-v">${fmt(avgLucro)}</div><div class="sum-s">c/ Fixos+Imp</div></div>
+      <div class="sum-box blue"><div class="sum-k">Campeão</div><div class="sum-v" style="font-size:12px;">${esc(best.rec.nome)}</div><div class="sum-s">${fmt(best.lucroLiq)}/un</div></div>
       <div class="sum-box"><div class="sum-k">Analisados</div><div class="sum-v">${oficiais.length}</div><div class="sum-s">+ ${LAB_RECIPES.length} Lab</div></div>`;
 
     const estrelas = [], foco = [], valvula = [], alerta = [];
@@ -1024,7 +827,7 @@
     });
     const renderGroup = (elId, arr, emptyTxt) => {
       const el = document.getElementById(elId); if (!el) return;
-      el.innerHTML = arr.length ? arr.map(x => `<button type="button" onclick="jumpToItemFromMacro('${escJs(x.rec.id)}')" style="width:100%; justify-content:space-between; background:#07070a; border:1px solid var(--border); border-radius:9px; padding:8px 10px; font-size:12px; color:#fff; text-align:left;"><div><strong>${esc(x.rec.nome)}</strong><div style="font-size:10.5px; color:var(--muted);">CMV ${x.cmvPct.toFixed(1)}% • Giro: ${x.rec.vendas} un</div></div><strong style="color:${x.lucroLiq>=0?'#4ade80':'#f87171'};">${fmt(x.lucroLiq)} ›</strong></button>`).join("") : `<div style="font-size:11.5px; color:var(--muted);">${emptyTxt}</div>`;
+      el.innerHTML = arr.length ? arr.map(x => `<button type="button" onclick="jumpToItemFromMacro('${escJs(x.rec.id)}')" style="width:100%; justify-content:space-between; background:#07070a; border:1px solid var(--border); border-radius:9px; padding:7px 9px; font-size:11.5px; color:#fff; text-align:left;"><div><strong>${esc(x.rec.nome)}</strong><div style="font-size:10px; color:var(--muted);">CMV ${x.cmvPct.toFixed(1)}% • Giro: ${x.rec.vendas}</div></div><strong style="color:${x.lucroLiq>=0?'#4ade80':'#f87171'};">${fmt(x.lucroLiq)} ›</strong></button>`).join("") : `<div style="font-size:11px; color:var(--muted);">${emptyTxt}</div>`;
     };
     renderGroup("mat-estrelas", estrelas, "Nenhum item neste quadrante.");
     renderGroup("mat-foco", foco, "Nenhum item neste quadrante.");
@@ -1043,7 +846,7 @@
     const rA = ALL_RECIPES.find(r => r.id === document.getElementById("cmp-a")?.value), rB = ALL_RECIPES.find(r => r.id === document.getElementById("cmp-b")?.value);
     if (!rA || !rB) return;
     const mA = calcRecipeMetrics(rA), mB = calcRecipeMetrics(rB);
-    const cH = (r, m, l) => `<div class="card" style="margin-bottom:0; background:#07070a;"><div class="card-head"><h3>${l}: ${esc(r.nome)}</h3><span class="badge-pill">${esc(r.cat)}</span></div><div style="font-size:12.5px; display:flex; flex-direction:column; gap:5px;"><div>CMV Real: <strong style="color:var(--gold);">${fmt(m.cmvReal)} (${m.cmvPct.toFixed(1)}%)</strong></div><div>Venda: <strong>${fmt(m.venda)}</strong> • iFood: <strong>${fmt(m.precoIfood)}</strong></div><div>Lucro Líquido: <strong style="color:${m.lucroLiq>=0?'#4ade80':'#f87171'}; font-size:15px;">${fmt(m.lucroLiq)} (${m.margemLiq.toFixed(1)}%)</strong></div></div></div>`;
+    const cH = (r, m, l) => `<div class="card" style="margin-bottom:0; background:#07070a;"><div class="card-head"><h3>${l}: ${esc(r.nome)}</h3><span class="badge-pill">${esc(r.cat)}</span></div><div style="font-size:12px; display:flex; flex-direction:column; gap:4px;"><div>CMV Real: <strong style="color:var(--gold);">${fmt(m.cmvReal)} (${m.cmvPct.toFixed(1)}%)</strong></div><div>Venda: <strong>${fmt(m.venda)}</strong> • iFood: <strong>${fmt(m.precoIfood)}</strong></div><div>Lucro Líq.: <strong style="color:${m.lucroLiq>=0?'#4ade80':'#f87171'}; font-size:14.5px;">${fmt(m.lucroLiq)} (${m.margemLiq.toFixed(1)}%)</strong></div></div></div>`;
     document.getElementById("cmp-cards-wrap").innerHTML = cH(rA, mA, "A") + cH(rB, mB, "B");
     const diff = mA.lucroLiq - mB.lucroLiq, vBox = document.getElementById("cmp-verdict");
     vBox.className = "verdict-box ok";
@@ -1073,20 +876,20 @@
     const m = calcRecipeMetrics(mockRec);
     document.getElementById("lab-bom-body").innerHTML = labDraftItems.length ? labDraftItems.map((ing, idx) => {
       const cRec = ing.qtd * ing.custoUnit, pct = m.custoBase > 0 ? (cRec / m.custoBase) * 100 : 0;
-      return `<tr><td><strong>${esc(ing.nome)}</strong></td><td class="r">${ing.qtd} ${esc(ing.unid)}</td><td class="r">${ing.custoUnit < 0.1 ? fmt4(ing.custoUnit) : fmt(ing.custoUnit)}</td><td class="r" style="color:var(--gold);">${fmt(cRec)}</td><td class="r">${pct.toFixed(1)}%</td><td class="r"><button type="button" class="g-btn red" style="height:26px; min-height:26px; padding:0 7px;" onclick="removerIngLab(${idx})">✕</button></td></tr>`;
+      return `<tr><td><strong>${esc(ing.nome)}</strong></td><td class="r">${ing.qtd} ${esc(ing.unid)}</td><td class="r">${ing.custoUnit < 0.1 ? fmt4(ing.custoUnit) : fmt(ing.custoUnit)}</td><td class="r" style="color:var(--gold);">${fmt(cRec)}</td><td class="r">${pct.toFixed(1)}%</td><td class="r"><button type="button" class="g-btn red" style="height:24px; min-height:24px; padding:0 6px;" onclick="removerIngLab(${idx})">✕</button></td></tr>`;
     }).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:12px;">Adicione ingredientes acima para simular o custo real.</td></tr>`;
 
     const cmvClass = m.cmvPct <= m.cmvMeta ? "green" : (m.cmvPct <= 40 ? "gold" : "red");
     document.getElementById("lab-summary-4").innerHTML = `
-      <div class="sum-box gold"><div class="sum-k">CMV Real</div><div class="sum-v">${fmt(m.cmvReal)}</div><div class="sum-s">c/ perdas BD</div></div>
-      <div class="sum-box ${cmvClass}"><div class="sum-k">CMV (%)</div><div class="sum-v">${m.cmvPct.toFixed(1)}%</div><div class="sum-s">Meta: ≤ ${m.cmvMeta}%</div></div>
-      <div class="sum-box blue"><div class="sum-k">Sugerido / iFood</div><div class="sum-v">${fmt(m.precoSugerido)}</div><div class="sum-s">iFood: ${fmt(m.precoIfood)}</div></div>
-      <div class="sum-box ${m.lucroLiq > 0 ? 'green' : 'red'}"><div class="sum-k">Lucro Líquido</div><div class="sum-v">${fmt(m.lucroLiq)}</div><div class="sum-s">Margem: ${m.margemLiq.toFixed(1)}%</div></div>`;
+      <div class="sum-box gold"><div class="sum-k">CMV Real</div><div class="sum-v">${fmt(m.cmvReal)}</div><div class="sum-s">c/ perdas</div></div>
+      <div class="sum-box ${cmvClass}"><div class="sum-k">CMV (%)</div><div class="sum-v">${m.cmvPct.toFixed(1)}%</div><div class="sum-s">Meta ≤ ${m.cmvMeta}%</div></div>
+      <div class="sum-box blue"><div class="sum-k">Sugerido</div><div class="sum-v">${fmt(m.precoSugerido)}</div><div class="sum-s">iFood ${fmt(m.precoIfood)}</div></div>
+      <div class="sum-box ${m.lucroLiq > 0 ? 'green' : 'red'}"><div class="sum-k">Lucro Líq.</div><div class="sum-v">${fmt(m.lucroLiq)}</div><div class="sum-s">Margem ${m.margemLiq.toFixed(1)}%</div></div>`;
 
     const vBox = document.getElementById("lab-verdict");
     if (!labDraftItems.length) { vBox.className = "verdict-box"; vBox.textContent = "Monte sua receita acima para receber o veredito de viabilidade."; }
     else if (m.lucroLiq > 0 && m.cmvPct <= m.cmvMeta) { vBox.className = "verdict-box ok"; vBox.textContent = `✅ VALE A PENA LANÇAR! CMV em ${m.cmvPct.toFixed(1)}% com lucro líquido de ${fmt(m.lucroLiq)}/un (${m.margemLiq.toFixed(1)}%).`; }
-    else { vBox.className = "verdict-box warn"; vBox.textContent = `⚠️ AJUSTAR ANTES DE LANÇAR: CMV em ${m.cmvPct.toFixed(1)}% (Lucro: ${fmt(m.lucroLiq)}). Preço sugerido p/ 20% líquido: ${fmt(m.precoSugerido)}.`; }
+    else { vBox.className = "verdict-box warn"; vBox.textContent = `⚠️ AJUSTAR ANTES DE LANÇAR: CMV em ${m.cmvPct.toFixed(1)}% (Lucro: ${fmt(m.lucroLiq)}). Preço sugerido: ${fmt(m.precoSugerido)}.`; }
   }
 
   function sugerirPrecoIdealLab() {
@@ -1100,28 +903,8 @@
     const obj = { id: "lab-" + Date.now(), nome, cat: "LAB", tipo: "MENU", precoVenda: parseDec(document.getElementById("lab-preco")?.value), ingredientes: labDraftItems.map(x => Object.assign({}, x)) };
     LAB_RECIPES.push(obj); saveLabToStorage(); buildAllRecipes(); selectedRecipeId = obj.id; recalcAllViews(); toast(`"${nome}" SALVO NO LABORATÓRIO!`);
   }
-  async function lancarLabNoCardapio() {
-    const nome = (document.getElementById("lab-nome")?.value || "").trim().toUpperCase();
-    const cat = document.getElementById("lab-cat")?.value || "Os Lendários";
-    const price = parseDec(document.getElementById("lab-preco")?.value);
-    if (!nome || price <= 0) { toast("INFORME NOME E PREÇO VÁLIDO", true); return; }
-    if (!confirm(`Lançar "${nome}" (${fmt(price)}) diretamente na categoria "${cat}" do cardápio oficial?`)) return;
-    const desc = labDraftItems.length ? labDraftItems.map(i => i.nome).slice(0, 6).join(", ") : "Lançamento exclusivo GARDO BURGER.";
-    const btn = document.getElementById("btn-lab-launch");
-    if (btn) { btn.disabled = true; btn.textContent = "⏳ LANÇANDO..."; }
-    try {
-      const r = await apiPost({ action: "addItem", name: nome, cat, price, desc, tag: "NOVIDADE", featured: true });
-      if (!r?.ok) toast("ERRO AO LANÇAR: " + (r?.error || "FALHA"), true);
-      else {
-        broadcastEcossistema();
-        await carregarDadosEngenharia(false);
-        toast(`🚀 "${nome}" LANÇADO NO CARDÁPIO!`);
-      }
-    } catch (e) { toast("ERRO DE CONEXÃO", true); }
-    if (btn) { btn.disabled = false; btn.textContent = "🚀 LANÇAR NO CARDÁPIO"; }
-  }
 
-  /* AUTO-BOOT SSO 0MS */
+  /* AUTO-BOOT 0MS */
   if (ADMIN_PIN) doLogin(true);
   else document.getElementById("login-screen").style.display = "flex";
   if (syncChannel) syncChannel.onmessage = ev => { if (ADMIN_PIN && (!ev.data || ev.data.source !== "engenharia")) carregarDadosEngenharia(false); };
