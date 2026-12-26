@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 
 <!-- =========================================================================
-     MÓDULO 01: CABEÇALHO, PWA & DESIGN SYSTEM GLASS COMPACTO (ZERO OVERFLOW)
+     MÓDULO 01: CABEÇALHO, PWA & DESIGN SYSTEM GLASS COMPACTO (ZERO CORTES)
      ========================================================================= -->
 <head>
   <meta charset="UTF-8">
@@ -77,7 +77,7 @@
       display: flex; flex-direction: column; overflow: hidden; background: #000;
     }
 
-    /* TOPO GLASS DO ECOSSISTEMA (ALINHAMENTO PERFEITO EM 5 COLUNAS) */
+    /* TOPO GLASS DO ECOSSISTEMA */
     .frozen-eco-top {
       flex-shrink: 0; width: 100%; background: rgba(10,10,13,0.98);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -132,18 +132,23 @@
     .e-panel.active { display: block; animation: engFade 0.14s ease; }
     @keyframes engFade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* BARRA DE AÇÕES COMPACTA */
+    /* BARRA DE AÇÕES SEM CORTE (TÍTULO EM CIMA + 2 BOTÕES ABAIXO NO MOBILE) */
     .eng-toolbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      margin: 6px 0 8px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+      display: flex; flex-direction: column; gap: 7px;
+      margin: 6px 0 8px; padding: 9px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
     }
-    .eng-tb-title { font-family: var(--font-title); font-size: 11.5px; letter-spacing: 0.6px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .eng-tb-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .eng-tb-title { font-family: var(--font-title); font-size: 12px; letter-spacing: 0.6px; color: #fff; }
     .eng-tb-title span { color: var(--orange); }
-    .eng-tb-acts { display: flex; gap: 5px; flex-shrink: 0; }
+    .eng-tb-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+    @media (min-width: 680px) {
+      .eng-toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
+      .eng-tb-acts { width: auto; display: flex; }
+    }
 
     /* BOTÕES GLASS */
     .g-btn {
-      padding: 0 9px; height: 32px; min-height: 32px; font-size: 9.5px; text-transform: uppercase;
+      padding: 0 10px; height: 34px; min-height: 34px; font-size: 10px; text-transform: uppercase;
       letter-spacing: 0.25px; border-radius: 8px; gap: 4px; white-space: nowrap;
     }
     .g-btn.orange { background: rgba(255,79,0,0.14); color: #ff8c52; border: 1px solid rgba(255,79,0,0.42); }
@@ -172,10 +177,10 @@
       padding: 10px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 9px; width: 100%; overflow: hidden;
     }
     .card-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
       padding-bottom: 6px; border-bottom: 1px solid #1e1e28;
     }
-    .card-head h3 { font-size: 12px; text-transform: uppercase; color: #fff; font-weight: 900; letter-spacing: 0.3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card-head h3 { font-size: 12px; text-transform: uppercase; color: #fff; font-weight: 900; letter-spacing: 0.3px; line-height: 1.25; }
     .badge-pill { font-size: 9px; font-weight: 900; background: #060609; border: 1px solid var(--orange); color: var(--orange); padding: 2px 7px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
     .badge-pill.ok { border-color: var(--green); color: #4ade80; }
     .badge-pill.warn { border-color: var(--gold); color: #fbbf24; }
@@ -211,7 +216,19 @@
     .item-pick-name { font-size: 11.5px; font-weight: 900; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .item-pick-meta { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); font-weight: 700; gap: 6px; }
 
-    /* SIMULADOR DE PREÇO RÁPIDO (WHAT-IF) */
+    /* DIAGNÓSTICO EXECUTIVO 5 PASSOS À FRENTE */
+    .diag-card {
+      background: linear-gradient(150deg, #161007 0%, #0d0d12 75%);
+      border: 1.5px solid rgba(245,166,35,0.45); border-radius: 12px;
+      padding: 11px; margin-bottom: 9px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .diag-row {
+      display: flex; align-items: flex-start; gap: 8px; background: rgba(0,0,0,0.45);
+      border: 1px solid #22222c; border-radius: 9px; padding: 8px 9px; font-size: 11.5px; line-height: 1.38; color: #e4e4ee;
+    }
+    .diag-row strong { color: #fff; }
+    .diag-ico { font-size: 15px; line-height: 1.2; flex-shrink: 0; }
+
     .whatif-bar {
       background: #07070b; border: 1px dashed rgba(245,166,35,0.45); border-radius: 10px;
       padding: 8px 9px; display: grid; grid-template-columns: 1fr auto; gap: 7px; align-items: end;
@@ -247,7 +264,7 @@
     @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .field { display: flex; flex-direction: column; gap: 3px; width: 100%; }
-    .field label { font-size: 9px; color: var(--muted); text-transform: uppercase; font-weight: 800; letter-spacing: 0.25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .field label { font-size: 9px; color: var(--muted); text-transform: uppercase; font-weight: 800; letter-spacing: 0.2px; }
     .input, select {
       width: 100%; background: #060609; border: 1px solid var(--border); color: #fff;
       padding: 5px 8px; border-radius: 8px; font-family: var(--font-body); font-size: 12.5px; font-weight: 700; min-height: 34px; height: 34px;
@@ -261,7 +278,7 @@
 </head>
 
 <!-- =========================================================================
-     MÓDULO 02: CORPO (RAIO-X DE CUSTO, VISÃO MACRO, COMPARADOR & LAB)
+     MÓDULO 02: CORPO (RAIO-X DE CUSTO, VISÃO MACRO 5X, COMPARADOR & LAB)
      ========================================================================= -->
 <body>
   <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
@@ -303,24 +320,27 @@
           </div>
 
           <div class="eng-toolbar">
-            <div class="eng-tb-title">ENGENHARIA <span>CMV & LUCRO</span></div>
+            <div class="eng-tb-top">
+              <div class="eng-tb-title">ENGENHARIA <span>CMV & LUCRO</span></div>
+              <span class="badge-pill" id="eng-sync-badge" style="display:none;">⏳ SYNC...</span>
+            </div>
             <div class="eng-tb-acts">
               <button type="button" id="btn-marco-zero" class="g-btn gold" onclick="dispararMarcoZero()">🔄 MARCO ZERO</button>
-              <button type="button" class="g-btn green" onclick="carregarDadosEngenharia(true)">⚡ ATUALIZAR</button>
+              <button type="button" id="btn-eng-sync" class="g-btn green" onclick="carregarDadosEngenharia(true)">⚡ ATUALIZAR</button>
             </div>
           </div>
 
           <div class="loss-bar">
             <div class="field">
-              <label for="cfg-perda-acid">⚠️ Perda Extra (%)</label>
+              <label for="cfg-perda-acid">⚠️ PERDA (%)</label>
               <input type="number" id="cfg-perda-acid" class="input" value="0" min="0" max="30" step="0.5" oninput="recalcAllViews()">
             </div>
             <div class="field">
-              <label for="cfg-taxa-pag">💳 Taxa Pag. (%)</label>
+              <label for="cfg-taxa-pag">💳 TAXA (%)</label>
               <input type="number" id="cfg-taxa-pag" class="input" value="3.5" min="0" max="20" step="0.5" oninput="recalcAllViews()">
             </div>
             <div class="field">
-              <label for="cfg-cmv-meta">🎯 Meta CMV (%)</label>
+              <label for="cfg-cmv-meta">🎯 META CMV (%)</label>
               <input type="number" id="cfg-cmv-meta" class="input" value="32" min="15" max="60" step="1" oninput="recalcAllViews()">
             </div>
           </div>
@@ -346,16 +366,14 @@
                   </div>
                   <div id="rx-sub" style="font-size:11px; color:var(--muted);">Visualize cada ingrediente, peso no custo e lucro líquido real.</div>
 
-                  <!-- AÇÕES RÁPIDAS INTEGRADAS (DESIGNER + LAB) -->
                   <div class="grid-2">
                     <button type="button" class="g-btn orange full" onclick="clonarAtualParaLab()">🧪 SIMULAR NO LAB</button>
                     <a class="g-btn blue full" href="./designer.html">🎨 EDITAR NO DESIGNER →</a>
                   </div>
 
-                  <!-- SIMULADOR RÁPIDO DE PREÇO (WHAT-IF) -->
                   <div class="whatif-bar" id="rx-whatif-box" style="display:none;">
                     <div class="field">
-                      <label for="rx-sim-price">💡 SIMULAR NOVO PREÇO (R$) — NÃO ALTERA O SITE</label>
+                      <label for="rx-sim-price">💡 SIMULAR PREÇO (R$) — NÃO ALTERA O SITE</label>
                       <input type="text" inputmode="decimal" id="rx-sim-price" class="input" oninput="renderSelectedDetail(true)">
                     </div>
                     <button type="button" class="g-btn gold" onclick="resetSimPrice()">↺ ORIGINAL</button>
@@ -383,9 +401,19 @@
             </div>
           </section>
 
-          <!-- ABA 2 — VISÃO MACRO (MATRIZ BCG CLICÁVEL) -->
+          <!-- ABA 2 — VISÃO MACRO + DIAGNÓSTICO 5 PASSOS À FRENTE -->
           <section id="tab-macro" class="e-panel">
             <div class="summary-4" id="macro-kpis" style="margin-bottom:9px;"></div>
+
+            <!-- DIAGNÓSTICO EXECUTIVO AUTOMÁTICO -->
+            <div class="diag-card" id="macro-diag-card">
+              <div class="card-head" style="border-bottom-color:rgba(245,166,35,0.28);">
+                <h3>🧠 DIAGNÓSTICO EXECUTIVO (5 PASSOS À FRENTE)</h3>
+                <span class="badge-pill warn">ESCALA 10–15/DIA</span>
+              </div>
+              <div id="macro-diag-body" style="display:flex; flex-direction:column; gap:6px;"></div>
+            </div>
+
             <div class="grid-2">
               <div class="card" style="border-top:3px solid var(--green);">
                 <div class="card-head"><h3>⭐ ESTRELAS (MARGEM + GIRO)</h3><span class="badge-pill ok">MANTER</span></div>
@@ -480,13 +508,12 @@
   </div>
 
 <!-- =========================================================================
-     MÓDULO 03: SCRIPT ANALÍTICO COM CACHE 0MS + SSO + ZERO OVERFLOW
+     MÓDULO 03: SCRIPT ANALÍTICO + ABERTURA 0MS + DIAGNÓSTICO EXECUTIVO 5X
      ========================================================================= -->
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const ADM_SSO_KEY = "gardo_admin_pin_v1";
   const ENG_CACHE_KEY = "gardo_eng_cache_v1";
-  const SYNC_PULSE_KEY = "gardo_sync_ts";
   const LAB_STORAGE_KEY = "gardo_eng_lab_recipes_v1";
 
   const CAT_LIST = [
@@ -504,7 +531,7 @@
 
   let syncChannel = null; try { syncChannel = new BroadcastChannel("gardo_sync"); } catch (e) {}
   let ADMIN_PIN = (function(){ try { return localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) { return ""; } })();
-  let toastTimer = null, INSUMOS = [], TODOS_ING = [], PRECIF = [], MENU_ITEMS = [], PEDIDOS = [], FICHAS_MAP = {}, PARAMS = {};
+  let toastTimer = null, INSUMOS = [], TODOS_ING = [], PRECIF = [], MENU_ITEMS = [], PEDIDOS = [], FICHAS_MAP = {}, PARAMS = {}, CUSTOS_FIXOS = [];
   let ALL_RECIPES = [], LAB_RECIPES = [], selectedRecipeId = "", activeCatFilter = "TODOS", labDraftItems = [];
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
@@ -517,6 +544,12 @@
 
   function togglePassEye(id, btn) { const inp = document.getElementById(id); if (!inp) return; const p = inp.type === "password"; inp.type = p ? "text" : "password"; if (btn) btn.textContent = p ? "🙈" : "👁️"; }
   function toast(msg, isErr) { const b = document.getElementById("live-bar"); if (!b) return; b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3200 : 2100); }
+
+  function setSyncState(loading) {
+    const b = document.getElementById("eng-sync-badge"), btn = document.getElementById("btn-eng-sync");
+    if (b) b.style.display = loading ? "inline-flex" : "none";
+    if (btn) btn.textContent = loading ? "⏳ SYNC..." : "⚡ ATUALIZAR";
+  }
 
   function getGlobalParams() {
     const rateioFixo = Number(PARAMS.rateioFixoPct || 0.141) * 100;
@@ -539,14 +572,15 @@
     return res.json();
   }
 
-  function applyEngPayload(teleRes, pubMenu) {
+  function applyEngPayload(teleRes) {
     if (!teleRes || !teleRes.ok) return;
     INSUMOS = teleRes.insumos || [];
     TODOS_ING = teleRes.todosIngredientes || INSUMOS;
     PRECIF = teleRes.precificacao || [];
     PEDIDOS = teleRes.pedidos || [];
     PARAMS = teleRes.params || {};
-    MENU_ITEMS = Array.isArray(pubMenu) ? pubMenu : (teleRes.menuTodos || []);
+    CUSTOS_FIXOS = teleRes.custosFixos || [];
+    MENU_ITEMS = teleRes.menuTodos || [];
     FICHAS_MAP = teleRes.fichas || {};
     loadLabFromStorage();
     buildAllRecipes();
@@ -556,12 +590,17 @@
   }
 
   async function carregarDadosEngenharia(showToast) {
-    const teleRes = await apiPost({ action: "getTelemetria" });
-    if (!teleRes || !teleRes.ok) return teleRes;
-    try { localStorage.setItem(ENG_CACHE_KEY, JSON.stringify(teleRes)); } catch (e) {}
-    applyEngPayload(teleRes, teleRes.menuTodos || []);
-    if (showToast) toast("ENGENHARIA ATUALIZADA!");
-    return teleRes;
+    setSyncState(true);
+    try {
+      const teleRes = await apiPost({ action: "getTelemetria" });
+      if (!teleRes || !teleRes.ok) return teleRes;
+      try { localStorage.setItem(ENG_CACHE_KEY, JSON.stringify(teleRes)); } catch (e) {}
+      applyEngPayload(teleRes);
+      if (showToast) toast("ENGENHARIA ATUALIZADA!");
+      return teleRes;
+    } finally {
+      setSyncState(false);
+    }
   }
 
   async function doLogin(silent) {
@@ -569,17 +608,14 @@
     if (!pin) { document.getElementById("login-screen").style.display = "flex"; return; }
     ADMIN_PIN = pin;
 
-    /* ABERTURA INSTANTÂNEA 0MS VIA CACHE SE JÁ LOGADO */
-    let openedFromCache = false;
+    /* ABERTURA INSTANTÂNEA 0MS (MOSTRA A TELA NA HORA) */
     if (silent) {
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("eng-app").style.display = "block";
       try {
         const cached = JSON.parse(localStorage.getItem(ENG_CACHE_KEY) || "null");
-        if (cached && cached.ok) {
-          document.getElementById("login-screen").style.display = "none";
-          document.getElementById("eng-app").style.display = "block";
-          applyEngPayload(cached, cached.menuTodos || []);
-          openedFromCache = true;
-        }
+        if (cached && cached.ok) applyEngPayload(cached);
+        else document.getElementById("rx-item-list").innerHTML = `<div style="text-align:center; color:var(--gold); padding:18px; font-size:12px;">⏳ Carregando dados da planilha...</div>`;
       } catch (e) {}
     }
 
@@ -596,10 +632,8 @@
         return;
       }
       try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {}
-      if (!openedFromCache) {
-        document.getElementById("login-screen").style.display = "none";
-        document.getElementById("eng-app").style.display = "block";
-      }
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("eng-app").style.display = "block";
       if (!silent) toast("ENGENHARIA LIBERADA!");
     } catch (e) {
       if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR ENGENHARIA"; }
@@ -685,14 +719,15 @@
     const cmvReal = custoBase * (1 + p.perdaExtra / 100);
     const venda = overrideVenda !== undefined ? Number(overrideVenda || 0) : Number(rec.precoVenda || 0);
     const impTaxVal = venda * ((p.imposto + p.taxaPag) / 100);
+    const mcRs = venda - cmvReal - impTaxVal;
     const rateioFixoVal = venda * (p.rateioFixo / 100);
-    const lucroLiq = venda - cmvReal - impTaxVal - rateioFixoVal;
+    const lucroLiq = mcRs - rateioFixoVal;
     const margemLiq = venda > 0 ? (lucroLiq / venda) * 100 : 0;
     const cmvPct = venda > 0 ? (cmvReal / venda) * 100 : 0;
     const denomIdeal = 1 - ((p.rateioFixo + p.imposto + p.taxaPag + p.margemAlvo) / 100);
     const precoSugerido = denomIdeal > 0 ? (cmvReal / denomIdeal) : 0;
     const precoIfood = venda > 0 ? (venda / (1 - (p.taxaIfood / 100))) : 0;
-    return { custoBase, cmvReal, venda, impTaxVal, rateioFixoVal, cmvPct, lucroLiq, margemLiq, precoSugerido, precoIfood, cmvMeta: p.cmvMeta };
+    return { custoBase, cmvReal, venda, impTaxVal, mcRs, rateioFixoVal, cmvPct, lucroLiq, margemLiq, precoSugerido, precoIfood, cmvMeta: p.cmvMeta };
   }
 
   function renderCatChips() {
@@ -808,6 +843,7 @@
     const metrics = oficiais.map(r => Object.assign({ rec: r }, calcRecipeMetrics(r)));
     const avgCmv = metrics.reduce((a, x) => a + x.cmvPct, 0) / metrics.length;
     const avgLucro = metrics.reduce((a, x) => a + x.lucroLiq, 0) / metrics.length;
+    const avgMc = metrics.reduce((a, x) => a + x.mcRs, 0) / metrics.length;
     const avgVendas = metrics.reduce((a, x) => a + x.rec.vendas, 0) / metrics.length;
     const best = metrics.slice().sort((a, b) => b.lucroLiq - a.lucroLiq)[0];
 
@@ -816,6 +852,24 @@
       <div class="sum-box green"><div class="sum-k">Lucro Médio</div><div class="sum-v">${fmt(avgLucro)}</div><div class="sum-s">c/ Fixos+Imp</div></div>
       <div class="sum-box blue"><div class="sum-k">Campeão</div><div class="sum-v" style="font-size:12px;">${esc(best.rec.nome)}</div><div class="sum-s">${fmt(best.lucroLiq)}/un</div></div>
       <div class="sum-box"><div class="sum-k">Analisados</div><div class="sum-v">${oficiais.length}</div><div class="sum-s">+ ${LAB_RECIPES.length} Lab</div></div>`;
+
+    /* DIAGNÓSTICO EXECUTIVO 5 PASSOS À FRENTE */
+    const totalFixos = CUSTOS_FIXOS.reduce((a, c) => a + Number(c.valor || 0), 0) || (Number(PARAMS.metaMensal || 15000) * Number(PARAMS.rateioFixoPct || 0.141));
+    const diasMes = 22; // Qua a Dom
+    const eqUnMes = avgMc > 0 ? Math.ceil(totalFixos / avgMc) : 0;
+    const eqUnDia = Math.max(1, Math.ceil(eqUnMes / diasMes));
+    const lucro10Dia = (10 * diasMes * avgMc) - totalFixos;
+    const lucro15Dia = (15 * diasMes * avgMc) - totalFixos;
+    const acimaMeta = metrics.filter(x => x.cmvPct > x.cmvMeta);
+    const piorCmv = metrics.slice().sort((a, b) => b.cmvPct - a.cmvPct)[0];
+
+    const diagBox = document.getElementById("macro-diag-body");
+    if (diagBox) {
+      diagBox.innerHTML = `
+        <div class="diag-row"><span class="diag-ico">🏁</span><div><strong>Ponto de Equilíbrio:</strong> Vendendo <strong>${eqUnDia} burgers/dia</strong> (${eqUnMes}/mês em 22 dias de chapa), você paga 100% dos custos fixos (${fmt(totalFixos)}). Acima disso é lucro livre.</div></div>
+        <div class="diag-row"><span class="diag-ico">🚀</span><div><strong>Escala 10 → 15 pedidos/dia:</strong> Com sua margem de contribuição média (${fmt(avgMc)}/un), a <strong>10/dia</strong> sobram <strong style="color:#4ade80;">${fmt(Math.max(0, lucro10Dia))}/mês</strong>; a <strong>15/dia</strong> sobram <strong style="color:#4ade80;">${fmt(Math.max(0, lucro15Dia))}/mês</strong> livres.</div></div>
+        <div class="diag-row"><span class="diag-ico">🎯</span><div><strong>Gatilho de Lucro:</strong> ${acimaMeta.length} de ${oficiais.length} itens estão acima da meta de CMV (${metrics[0].cmvMeta}%). ${piorCmv ? `Priorize combo/upsell (Dobro de Bacon + Molho) junto com <strong>${esc(piorCmv.rec.nome)}</strong> (CMV ${piorCmv.cmvPct.toFixed(1)}%) para puxar a margem do pedido.` : ""}</div></div>`;
+    }
 
     const estrelas = [], foco = [], valvula = [], alerta = [];
     metrics.forEach(x => {
