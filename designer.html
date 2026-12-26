@@ -98,7 +98,7 @@
     .eco-btn .e-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .eco-btn.accent { background: rgba(255,79,0,0.16); color: #ff8547; border-color: rgba(255,79,0,0.5); box-shadow: inset 0 -2px 0 var(--orange); }
 
-    /* BARRA DE 5 ABAS FIXA FORA DO SCROLL (ALINHAMENTO 100% PERFEITO) */
+    /* BARRA DE 5 ABAS FIXA 100% ALINHADA */
     .sticky-des-nav {
       flex-shrink: 0; width: 100%; background: rgba(8,8,11,0.98);
       border-bottom: 1.5px solid var(--border); padding: 5px 6px; z-index: 55;
@@ -130,12 +130,12 @@
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       margin: 0 0 9px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
     }
-    .des-tb-title { font-family: var(--font-euro); font-size: 10.5px; letter-spacing: 0.4px; color: #fff; white-space: nowrap; }
-    .des-tb-title span { color: var(--orange); }
-    .sync-pill { display: inline-flex; align-items: center; gap: 5px; background: #060609; border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px; font-size: 9px; font-weight: 900; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
-    .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
-    .sync-pill.syncing .sync-dot { background: var(--gold); }
-    .sync-pill.err .sync-dot { background: var(--red); }
+    .des-tb-title { font-family: var(--font-euro); font-size: 10px; letter-spacing: 0.3px; color: #fff; line-height: 1.25; }
+    .des-tb-title span { color: var(--orange); display: block; }
+    .sync-pill { display: inline-flex; align-items: center; gap: 5px; background: #060609; border: 1px solid var(--border); border-radius: 999px; padding: 4px 8px; font-size: 9px; font-weight: 900; color: var(--muted); text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
+    .sync-dot { display: inline-block; width: 7px; height: 7px; min-width: 7px; flex-shrink: 0; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .sync-pill.syncing .sync-dot { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+    .sync-pill.err .sync-dot { background: var(--red); box-shadow: 0 0 6px var(--red); }
 
     .floating-action-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 70;
@@ -157,10 +157,9 @@
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; width: 100%; overflow: hidden; }
     .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid #1e1e28; }
-    .card-head h3 { font-size: 12px; text-transform: uppercase; color: #fff; font-weight: 900; line-height: 1.25; }
+    .card-head h3 { font-size: 11.5px; text-transform: uppercase; color: #fff; font-weight: 900; line-height: 1.25; }
     .badge-pill { font-size: 9px; font-weight: 900; background: #060609; border: 1px solid var(--orange); color: var(--orange); padding: 2px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
 
-    /* GRIDS: .row-2 e .row-3 NUNCA EMPILHAM NO MOBILE */
     .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; align-items: end; }
     .row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; align-items: end; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; width: 100%; align-items: end; }
@@ -177,7 +176,7 @@
     .upper-input { text-transform: uppercase; }
     textarea { resize: none; height: 60px; min-height: 60px; line-height: 1.35; }
 
-    /* PRESETS GARDO + LIVE STAGE */
+    /* PRESETS GARDO + LIVE STAGE (ZERO OVERFLOW) */
     .preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
     @media (min-width: 680px) { .preset-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .preset-btn {
@@ -189,16 +188,24 @@
 
     .live-stage {
       background: radial-gradient(circle at top, #18100a 0%, #050507 80%);
-      border: 1px dashed rgba(255,79,0,0.45); border-radius: 12px; padding: 10px;
-      display: flex; flex-direction: column; gap: 8px; align-items: center;
+      border: 1px dashed rgba(255,79,0,0.45); border-radius: 12px; padding: 9px;
+      display: flex; flex-direction: column; gap: 8px; align-items: center; overflow: hidden;
     }
     .live-stage-card {
-      width: 100%; max-width: 390px; border: 1px solid #26262f; padding: 9px;
-      display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 9px; align-items: center; text-align: left;
+      width: 100%; border: 1px solid #26262f; padding: 8px;
+      display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 8px; align-items: center; text-align: left; overflow: hidden;
     }
-    .live-stage-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: nowrap; }
-    .live-stage-price { font-size: 14.5px; font-weight: 900; white-space: nowrap; flex-shrink: 0; }
-    .live-stage-cta { font-size: 9.5px; font-weight: 900; padding: 6px 10px; white-space: nowrap; flex-shrink: 0; }
+    .live-stage-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 4px; width: 100%; min-width: 0; }
+    .live-stage-price { font-size: 13px; font-weight: 900; white-space: nowrap; flex-shrink: 0; }
+    .live-stage-cta { font-size: 8.5px; font-weight: 900; padding: 5px 7px; white-space: nowrap; flex-shrink: 0; }
+
+    /* EDITOR DE MENU INFERIOR (6 ABAS DO APP CLIENTE) */
+    .bnav-edit-row {
+      display: grid; grid-template-columns: 44px 1fr 78px; gap: 5px; align-items: center;
+      background: #07070a; border: 1px solid var(--border); border-radius: 8px; padding: 6px;
+    }
+    .bnav-edit-row input { height: 32px; min-height: 32px; padding: 4px 6px; font-size: 12px; }
+    .bnav-edit-row select { height: 32px; min-height: 32px; padding: 2px 5px; font-size: 10.5px; }
 
     /* SELETOR DE COR PRO + TRANSPARÊNCIA */
     .color-pro-wrap { background: #07070a; border: 1px solid var(--border); border-radius: 9px; padding: 7px; display: flex; flex-direction: column; gap: 6px; }
@@ -301,14 +308,14 @@
 
         <div id="des-app" style="display:none;">
           <div class="des-toolbar">
-            <div class="des-tb-title">ESTÚDIO <span>DESIGNER PRO</span></div>
-            <div style="display:flex; align-items:center; gap:5px;">
+            <div class="des-tb-title">ESTÚDIO<span>DESIGNER PRO</span></div>
+            <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
               <div class="sync-pill" id="sync-pill"><span class="sync-dot"></span><span id="sync-label">PRONTO</span></div>
               <button type="button" class="g-btn green" style="width:auto; height:30px; min-height:30px; font-size:9px; padding:0 8px;" onclick="recarregarDesigner(true)">🔄 SYNC</button>
             </div>
           </div>
 
-          <!-- MENU 1 — VISUAL, PALETA DA MARCA, TIPOGRAFIA, CAIXA ALTA & TRANSPARÊNCIA -->
+          <!-- MENU 1 — VISUAL, PRESETS, TIPOGRAFIA, CORES + CONTROLE TOTAL DE MENUS -->
           <section id="tab-identidade" class="d-panel active">
             <div class="card">
               <div class="card-head"><h3>✨ PRESETS GARDO & PREVIEW AO VIVO</h3><span class="badge-pill">PALETA OFICIAL</span></div>
@@ -320,18 +327,29 @@
               </div>
 
               <div class="live-stage">
-                <span style="font-size:9px; color:var(--muted); font-weight:900; text-transform:uppercase;">👁️ PREVIEW REAL (FONTES • CAIXA ALTA • TRANSPARÊNCIA)</span>
+                <span style="font-size:9px; color:var(--muted); font-weight:900; text-transform:uppercase;">👁️ PREVIEW REAL (ZERO ESTOURO)</span>
                 <div class="live-stage-card" id="fx-prev-card">
-                  <div style="width:74px; height:74px; border-radius:8px; background:#050506; border:1px solid #222; display:flex; align-items:center; justify-content:center; font-size:28px;">🍔</div>
-                  <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
-                    <div id="fx-prev-title" style="font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">X-Suzuka Artesanal</div>
-                    <div id="fx-prev-desc" style="font-size:11px; color:var(--muted); line-height:1.25;">Pão brioche, blend 130g e Molho Supremo</div>
+                  <div style="width:60px; height:60px; border-radius:8px; background:#050506; border:1px solid #222; display:flex; align-items:center; justify-content:center; font-size:26px;">🍔</div>
+                  <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+                    <div id="fx-prev-title" style="font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">X-Suzuka Artesanal</div>
+                    <div id="fx-prev-desc" style="font-size:10.5px; color:var(--muted); line-height:1.25;">Pão brioche, blend 130g e Molho Supremo</div>
                     <div class="live-stage-foot">
                       <span id="fx-prev-price" class="live-stage-price">R$ 39,90</span>
                       <span id="fx-prev-btn" class="live-stage-cta">+ Adicionar</span>
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
+
+            <!-- CONTROLE TOTAL DOS MENUS DO APP (6 ABAS + ESPAÇAMENTO) -->
+            <div class="card" style="border-color:rgba(255,79,0,0.4);">
+              <div class="card-head"><h3>🧭 CONTROLE TOTAL DOS MENUS & LAYOUT</h3><span class="badge-pill">NO-CODE</span></div>
+              <div id="bnav-editor-list" style="display:flex; flex-direction:column; gap:5px;"></div>
+              <div class="grid-3">
+                <div class="field"><div class="ctrl-head"><span>📏 Padding Card</span><span id="lbl-ly-pad">9px</span></div><input type="range" id="ed-ly-pad" min="4" max="18" value="9" class="gardo-range" oninput="updateFxPreview()"></div>
+                <div class="field"><div class="ctrl-head"><span>📐 Espaço Grid</span><span id="lbl-ly-gap">8px</span></div><input type="range" id="ed-ly-gap" min="4" max="18" value="8" class="gardo-range" oninput="updateFxPreview()"></div>
+                <div class="field"><div class="ctrl-head"><span>🔠 Escala Fonte</span><span id="lbl-ly-fs">100%</span></div><input type="range" id="ed-ly-fs" min="85" max="115" value="100" class="gardo-range" oninput="updateFxPreview()"></div>
               </div>
             </div>
 
@@ -398,7 +416,7 @@
             </div>
           </section>
 
-          <!-- MENU 2 — ESTÚDIO UNIFICADO DO CARDÁPIO (ALINHAMENTO PERFEITO) -->
+          <!-- MENU 2 — ESTÚDIO UNIFICADO DO CARDÁPIO -->
           <section id="tab-cardapio" class="d-panel">
             <div class="card" style="border-color:rgba(255,79,0,0.45);">
               <div class="card-head">
@@ -636,6 +654,7 @@
   let ADMIN_PIN = (function(){ try { return localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) { return ""; } })();
   let toastTimer = null, PUBLIC_DATA = { config: {}, menu: [], destaques: [] };
   let SITE_CFG = {}, INST_DATA = {}, customBlocksArr = [], customPopupsArr = [];
+
   const DEFAULT_MENU_CATS = [
     { id: "todos", name: "TODOS", icon: "📋", isTodos: true, active: true },
     { id: "cat-ofertas", name: "Ofertas", icon: "🔥", isTodos: false, active: true },
@@ -645,7 +664,18 @@
     { id: "cat-fritas", name: "Fritas & Adicionais", icon: "🍟", isTodos: false, active: true },
     { id: "cat-bebidas", name: "Bebidas", icon: "🥤", isTodos: false, active: true }
   ];
+
+  const DEFAULT_BNAV_TABS = [
+    { id: "inicio", icon: "🍔", label: "Início", active: true },
+    { id: "cupons", icon: "🎟️", label: "Cupons", active: true },
+    { id: "sacola", icon: "🛒", label: "Sacola", active: true },
+    { id: "paddock", icon: "🏆", label: "Paddock", active: true },
+    { id: "pedidos", icon: "🧾", label: "Pedidos", active: true },
+    { id: "perfil", icon: "👤", label: "Perfil", active: true }
+  ];
+
   let menuCatsArr = DEFAULT_MENU_CATS.map(c => Object.assign({}, c));
+  let bnavTabsArr = DEFAULT_BNAV_TABS.map(t => Object.assign({}, t));
   let itemStylesMap = {}, recentColors = ["#FF4F00", "#F5A623", "#111114", "#FFFFFF"];
   let desMenuCatFilter = "TODOS", recentColorCursor = 0;
   const IMG_SLOTS_STATE = {}, COLOR_STATE = {}, ALPHA_STATE = {}, POS9_STATE = {};
@@ -663,14 +693,22 @@
 
   function togglePassEye(id, btn) { const inp = document.getElementById(id); if (!inp) return; const p = inp.type === "password"; inp.type = p ? "text" : "password"; if (btn) btn.textContent = p ? "🙈" : "👁️"; }
   function toast(msg, isErr) { const b = document.getElementById("live-bar"); if (!b) return; b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3400 : 2200); }
+
   function setSyncStatus(mode, label) {
     const pill = document.getElementById("sync-pill"), lbl = document.getElementById("sync-label");
     if (!pill || !lbl) return;
     pill.className = "sync-pill" + (mode === "syncing" ? " syncing" : (mode === "err" ? " err" : ""));
     if (label) { lbl.textContent = label; return; }
-    if (mode === "ok") { const n = new Date(); lbl.textContent = `${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`; }
-    else lbl.textContent = mode === "syncing" ? "SYNC..." : "ERRO";
+    if (mode === "ok") {
+      try {
+        lbl.textContent = new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      } catch (e) {
+        const n = new Date();
+        lbl.textContent = `${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`;
+      }
+    } else lbl.textContent = mode === "syncing" ? "SYNC..." : "ERRO";
   }
+
   function broadcastEcossistema() {
     const ts = String(Date.now());
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(PUBLIC_DATA)); } catch (e) {}
@@ -730,7 +768,20 @@
   function getColorPro(key, fb) { return COLOR_STATE[key] || fb || "#FF4F00"; }
   function getAlphaPro(key, fb) { return ALPHA_STATE[key] !== undefined ? ALPHA_STATE[key] : (fb ?? 100); }
 
-  /* PRESETS DA PALETA GARDO + PREVIEW AO VIVO (FONTES + CAIXA ALTA + TRANSPARÊNCIA) */
+  /* CONTROLE TOTAL DOS 6 MENUS INFERIORES DO APP CLIENTE */
+  function renderBnavEditor() {
+    const box = document.getElementById("bnav-editor-list"); if (!box) return;
+    box.innerHTML = bnavTabsArr.map((t, idx) => `<div class="bnav-edit-row">
+      <input type="text" class="input" style="text-align:center;" value="${esc(t.icon)}" onchange="bnavTabsArr[${idx}].icon=this.value.trim()||'🍔'">
+      <input type="text" class="input" value="${esc(t.label)}" onchange="bnavTabsArr[${idx}].label=this.value.trim()||'Aba'">
+      <select class="input" onchange="bnavTabsArr[${idx}].active=(this.value==='true')">
+        <option value="true" ${t.active!==false?'selected':''}>Ativo</option>
+        <option value="false" ${t.active===false?'selected':''}>Oculto</option>
+      </select>
+    </div>`).join("");
+  }
+
+  /* PRESETS DA PALETA GARDO + PREVIEW AO VIVO */
   function applyThemePreset(primary, gold, surface, text, btnTxt, alphaCard, alphaBtn, radius, glow, btnStyle) {
     setColorProValue("themePrimary", primary, true);
     setColorProValue("themeGold", gold, true);
@@ -755,6 +806,13 @@
     const rad = Number(document.getElementById("ed-fx-radius")?.value ?? 12);
     const glow = Number(document.getElementById("ed-fx-glow")?.value ?? 35);
     const btnSt = document.getElementById("ed-fx-btn")?.value || "solid";
+    const pad = Number(document.getElementById("ed-ly-pad")?.value ?? 9);
+    const gap = Number(document.getElementById("ed-ly-gap")?.value ?? 8);
+    const fs = Number(document.getElementById("ed-ly-fs")?.value ?? 100);
+
+    const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setT("lbl-fx-radius", rad + "px"); setT("lbl-fx-glow", glow + "%");
+    setT("lbl-ly-pad", pad + "px"); setT("lbl-ly-gap", gap + "px"); setT("lbl-ly-fs", fs + "%");
 
     const fTitle = FONT_MAP[document.getElementById("ed-font-title")?.value || "euro"];
     const wTitle = document.getElementById("ed-wt-title")?.value || "800";
@@ -767,14 +825,12 @@
     const upBox = (document.getElementById("ed-up-box")?.value ?? "false") === "true";
     const upBtn = (document.getElementById("ed-up-btn")?.value ?? "true") === "true";
 
-    const lr = document.getElementById("lbl-fx-radius"), lg = document.getElementById("lbl-fx-glow");
-    if (lr) lr.textContent = rad + "px"; if (lg) lg.textContent = glow + "%";
-
     const card = document.getElementById("fx-prev-card"), tit = document.getElementById("fx-prev-title"), dsc = document.getElementById("fx-prev-desc"), pr = document.getElementById("fx-prev-price"), bt = document.getElementById("fx-prev-btn");
     if (card) {
       card.style.background = hexToRgba(s, sAlpha);
       card.style.borderColor = hexToRgba(bd, bdAlpha);
       card.style.borderRadius = rad + "px";
+      card.style.padding = Math.min(14, pad) + "px";
       card.style.boxShadow = glow > 0 ? `0 0 ${Math.round(glow * 0.25)}px ${hexToRgba(p, 40)}` : "none";
     }
     if (tit) { tit.style.fontFamily = fTitle; tit.style.fontWeight = wTitle; tit.style.color = hexToRgba(t, tAlpha); tit.style.textTransform = upTitle ? "uppercase" : "none"; }
@@ -866,6 +922,7 @@
     customBlocksArr = Array.isArray(SITE_CFG.customBlocks) ? SITE_CFG.customBlocks.slice() : [];
     customPopupsArr = Array.isArray(SITE_CFG.customPopups) ? SITE_CFG.customPopups.slice() : [];
     menuCatsArr = (Array.isArray(SITE_CFG.menuCategories) && SITE_CFG.menuCategories.length) ? SITE_CFG.menuCategories.map(c => Object.assign({}, c)) : DEFAULT_MENU_CATS.map(c => Object.assign({}, c));
+    bnavTabsArr = (Array.isArray(SITE_CFG.bnavTabs) && SITE_CFG.bnavTabs.length === 6) ? SITE_CFG.bnavTabs.map(t => Object.assign({}, t)) : DEFAULT_BNAV_TABS.map(t => Object.assign({}, t));
     renderDesignerAll();
   }
 
@@ -937,6 +994,7 @@
     sv("ed-font-body", sc.fontBody || "robo"); sv("ed-wt-body", sc.wtBody || "600");
     sv("ed-font-btn", sc.fontBtn || "mont"); sv("ed-wt-btn", sc.wtBtn || "800");
     sb("ed-up-title", sc.upTitle, true); sb("ed-up-box", sc.upBox, false); sb("ed-up-btn", sc.upBtn, true);
+    sv("ed-ly-pad", sc.lyPad ?? 9); sv("ed-ly-gap", sc.lyGap ?? 8); sv("ed-ly-fs", sc.lyFs ?? 100);
 
     mountColorPro("cp-wrap-primary", "themePrimary", sc.themePrimary || "#FF4F00", sc.alphaPrimary ?? 100);
     mountColorPro("cp-wrap-gold", "themeGold", sc.themeGold || "#F5A623", sc.alphaGold ?? 100);
@@ -945,6 +1003,7 @@
     mountColorPro("cp-wrap-btntxt", "themeBtnTxt", sc.themeBtnTxt || "#FFFFFF", sc.alphaBtnTxt ?? 100);
     mountColorPro("cp-wrap-border", "themeBorder", sc.themeBorder || "#26262F", sc.alphaBorder ?? 100);
     sv("ed-fx-radius", sc.fxRadius ?? 12); sv("ed-fx-glow", sc.fxGlow ?? 35); sv("ed-fx-btn", sc.fxBtn || "solid");
+    renderBnavEditor();
     updateFxPreview();
 
     renderMenuCatsAdmin(); syncCategorySelects(); renderDesCatFilterChips(); populateUnificadoSelect();
@@ -1141,6 +1200,10 @@
       fontBody: gv("ed-font-body") || "robo", wtBody: gv("ed-wt-body") || "600",
       fontBtn: gv("ed-font-btn") || "mont", wtBtn: gv("ed-wt-btn") || "800",
       upTitle: gb("ed-up-title"), upBox: gb("ed-up-box"), upBtn: gb("ed-up-btn"),
+      lyPad: Number(document.getElementById("ed-ly-pad")?.value ?? 9),
+      lyGap: Number(document.getElementById("ed-ly-gap")?.value ?? 8),
+      lyFs: Number(document.getElementById("ed-ly-fs")?.value ?? 100),
+      bnavTabs: bnavTabsArr,
       themePrimary: getColorPro("themePrimary","#FF4F00"), alphaPrimary: getAlphaPro("themePrimary",100),
       themeGold: getColorPro("themeGold","#F5A623"), alphaGold: getAlphaPro("themeGold",100),
       themeSurface: getColorPro("themeSurface","#111114"), alphaSurface: getAlphaPro("themeSurface",100),
@@ -1155,6 +1218,7 @@
       menuCategories: menuCatsArr, itemStyles: itemStylesMap, customBlocks: customBlocksArr, customPopups: customPopupsArr, updatedAt: Date.now()
     });
   }
+
   function buildInstFromDom() {
     const gv = id => (document.getElementById(id)?.value ?? "").trim();
     return Object.assign({}, INST_DATA, {
