@@ -86,7 +86,7 @@
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255,79,0,0.35); padding: 5px 6px; z-index: 60;
     }
-    .eco-nav { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+    .eco-nav { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; width: 100%; }
     .eco-btn {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       background: rgba(255,255,255,0.03); color: #9ca3af; border: 1px solid rgba(255,255,255,0.09);
@@ -98,31 +98,29 @@
     .eco-btn .e-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .eco-btn.accent { background: rgba(255,79,0,0.16); color: #ff8547; border-color: rgba(255,79,0,0.5); box-shadow: inset 0 -2px 0 var(--orange); }
 
-    .des-scroll-body {
-      flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden;
-      overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-      padding: 0 8px 86px; background: #000;
-    }
-    .wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
-
-    /* BARRA DE 5 ABAS FIXA */
+    /* BARRA DE 5 ABAS FIXA FORA DO SCROLL (ALINHAMENTO 100% PERFEITO) */
     .sticky-des-nav {
-      position: sticky; top: 0; z-index: 55; background: rgba(8,8,11,0.97);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      margin: 0 -8px 8px; padding: 6px 8px; border-bottom: 1.5px solid var(--border);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.88);
+      flex-shrink: 0; width: 100%; background: rgba(8,8,11,0.98);
+      border-bottom: 1.5px solid var(--border); padding: 5px 6px; z-index: 55;
     }
-    .des-nav { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; background: #060609; padding: 3px; border-radius: 11px; border: 1px solid #1d1d26; }
+    .des-nav { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; background: #060609; padding: 3px; border-radius: 11px; border: 1px solid #1d1d26; width: 100%; }
     .d-tab {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       background: transparent; color: #9ca3af; border: 1px solid transparent;
-      gap: 2px; min-height: 40px; height: 40px; padding: 3px 1px;
+      gap: 2px; min-height: 38px; height: 38px; padding: 3px 1px;
       font-size: 7.2px; text-transform: uppercase; border-radius: 8px; white-space: nowrap; overflow: hidden; width: 100%;
     }
-    .d-tab .t-ico { font-size: 14px; line-height: 1; }
+    .d-tab .t-ico { font-size: 13.5px; line-height: 1; }
     .d-tab .t-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .d-tab.active { background: rgba(255,79,0,0.16); color: #fff; border-color: rgba(255,79,0,0.5); box-shadow: inset 0 -2px 0 var(--orange); }
     .d-tab.active .t-lbl { color: #ff8547; }
+
+    .des-scroll-body {
+      flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden;
+      overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+      padding: 8px 8px 86px; background: #000;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
 
     .d-panel { display: none; }
     .d-panel.active { display: block; animation: desFadeIn 0.14s ease; }
@@ -130,11 +128,11 @@
 
     .des-toolbar {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      margin: 6px 0 9px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+      margin: 0 0 9px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
     }
-    .des-tb-title { font-family: var(--font-euro); font-size: 11px; letter-spacing: 0.5px; color: #fff; }
+    .des-tb-title { font-family: var(--font-euro); font-size: 10.5px; letter-spacing: 0.4px; color: #fff; white-space: nowrap; }
     .des-tb-title span { color: var(--orange); }
-    .sync-pill { display: inline-flex; align-items: center; gap: 5px; background: #060609; border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; font-size: 9.5px; font-weight: 900; color: var(--muted); text-transform: uppercase; }
+    .sync-pill { display: inline-flex; align-items: center; gap: 5px; background: #060609; border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px; font-size: 9px; font-weight: 900; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
     .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
     .sync-pill.syncing .sync-dot { background: var(--gold); }
     .sync-pill.err .sync-dot { background: var(--red); }
@@ -147,7 +145,7 @@
     .floating-action-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.6fr; gap: 7px; }
 
     /* BOTÕES GLASS */
-    .g-btn { padding: 0 10px; height: 36px; min-height: 36px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.25px; border-radius: 8px; gap: 4px; white-space: nowrap; width: 100%; }
+    .g-btn { padding: 0 8px; height: 36px; min-height: 36px; font-size: 9.8px; text-transform: uppercase; letter-spacing: 0.2px; border-radius: 8px; gap: 4px; white-space: nowrap; width: 100%; }
     .g-btn.orange { background: rgba(255,79,0,0.14); color: #ff8c52; border: 1px solid rgba(255,79,0,0.42); }
     .g-btn.green { background: rgba(34,197,94,0.14); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
     .g-btn.gold { background: rgba(245,166,35,0.14); color: #fbbf24; border: 1px solid rgba(245,166,35,0.42); }
@@ -162,16 +160,19 @@
     .card-head h3 { font-size: 12px; text-transform: uppercase; color: #fff; font-weight: 900; line-height: 1.25; }
     .badge-pill { font-size: 9px; font-weight: 900; background: #060609; border: 1px solid var(--orange); color: var(--orange); padding: 2px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
 
+    /* GRIDS: .row-2 e .row-3 NUNCA EMPILHAM NO MOBILE */
+    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; align-items: end; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; align-items: end; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; width: 100%; align-items: end; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; width: 100%; align-items: end; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; align-items: end; }
     @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .field { display: flex; flex-direction: column; gap: 3px; width: 100%; }
-    .field label { font-size: 9.5px; color: var(--muted); text-transform: uppercase; font-weight: 800; letter-spacing: 0.2px; }
+    .field label { font-size: 9px; color: var(--muted); text-transform: uppercase; font-weight: 800; letter-spacing: 0.2px; }
     .input, textarea, select {
       width: 100%; background: #060609; border: 1px solid var(--border); color: #fff;
-      padding: 6px 9px; border-radius: 8px; font-family: var(--font-robo); font-size: 13px; font-weight: 600; min-height: 36px; height: 36px;
+      padding: 6px 8px; border-radius: 8px; font-family: var(--font-robo); font-size: 12.5px; font-weight: 600; min-height: 36px; height: 36px;
     }
     .upper-input { text-transform: uppercase; }
     textarea { resize: none; height: 60px; min-height: 60px; line-height: 1.35; }
@@ -181,7 +182,7 @@
     @media (min-width: 680px) { .preset-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .preset-btn {
       flex-direction: column; gap: 4px; padding: 8px 6px; min-height: 52px; border-radius: 10px;
-      background: #07070a; border: 1px solid var(--border); color: #fff; font-size: 10px; text-transform: uppercase;
+      background: #07070a; border: 1px solid var(--border); color: #fff; font-size: 9.5px; text-transform: uppercase;
     }
     .preset-dots { display: inline-flex; gap: 4px; }
     .preset-dots span { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); }
@@ -193,18 +194,18 @@
     }
     .live-stage-card {
       width: 100%; max-width: 390px; border: 1px solid #26262f; padding: 9px;
-      display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 9px; align-items: center; text-align: left;
+      display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 9px; align-items: center; text-align: left;
     }
     .live-stage-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: nowrap; }
     .live-stage-price { font-size: 14.5px; font-weight: 900; white-space: nowrap; flex-shrink: 0; }
-    .live-stage-cta { font-size: 9.5px; font-weight: 900; padding: 6px 10px; white-space: nowrap; flex-shrink: 0; text-transform: uppercase; }
+    .live-stage-cta { font-size: 9.5px; font-weight: 900; padding: 6px 10px; white-space: nowrap; flex-shrink: 0; }
 
-    /* SELETOR DE COR PRO + TRANSPARÊNCIA (HEX + ALPHA) */
+    /* SELETOR DE COR PRO + TRANSPARÊNCIA */
     .color-pro-wrap { background: #07070a; border: 1px solid var(--border); border-radius: 9px; padding: 7px; display: flex; flex-direction: column; gap: 6px; }
     .color-pro-top { display: grid; grid-template-columns: 36px 1fr; gap: 6px; align-items: center; }
     .color-pro-picker { width: 36px; height: 32px; padding: 2px; background: #050506; border: 1px solid var(--border); border-radius: 7px; cursor: pointer; }
-    .color-pro-hex { font-family: monospace; text-transform: uppercase; text-align: center; height: 32px; min-height: 32px; font-size: 12.5px; }
-    .color-alpha-row { display: grid; grid-template-columns: 56px 1fr 34px; align-items: center; gap: 5px; font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .color-pro-hex { font-family: monospace; text-transform: uppercase; text-align: center; height: 32px; min-height: 32px; font-size: 12px; }
+    .color-alpha-row { display: grid; grid-template-columns: 52px 1fr 34px; align-items: center; gap: 5px; font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
     .color-recents-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
     .color-swatch-btn { height: 22px; min-height: 22px; border-radius: 5px; padding: 0; border: 1px solid rgba(255,255,255,0.28); font-size: 8px; color: #fff; text-shadow: 0 1px 2px #000; }
 
@@ -217,7 +218,6 @@
     .cat-chip { flex: 0 0 auto; height: 28px; min-height: 28px; padding: 0 9px; border-radius: 999px; background: #07070a; border: 1px solid var(--border); color: var(--muted); font-size: 9.5px; text-transform: uppercase; white-space: nowrap; }
     .cat-chip.active { background: rgba(255,79,0,0.18); border-color: var(--orange); color: #fff; }
 
-    /* ESTÚDIO DE IMAGEM */
     .img-box { background: #050506; border: 1px dashed #3a3a46; border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
     .target-toggle-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
     .tgt-btn { background: #0c0c10; color: var(--muted); border: 1px solid var(--border); height: 32px; min-height: 32px; font-size: 9.5px; }
@@ -274,6 +274,16 @@
       </nav>
     </header>
 
+    <div class="sticky-des-nav" id="sticky-des-nav" style="display:none;">
+      <nav class="des-nav">
+        <button type="button" class="d-tab active" onclick="openDesTab('identidade', this)"><span class="t-ico">🎨</span><span class="t-lbl">VISUAL & FX</span></button>
+        <button type="button" class="d-tab" onclick="openDesTab('cardapio', this)"><span class="t-ico">🍔</span><span class="t-lbl">CARDÁPIO</span></button>
+        <button type="button" class="d-tab" onclick="openDesTab('destaques', this)"><span class="t-ico">⭐</span><span class="t-lbl">DESTAQUES</span></button>
+        <button type="button" class="d-tab" onclick="openDesTab('popups', this)"><span class="t-ico">🪟</span><span class="t-lbl">POP-UPS</span></button>
+        <button type="button" class="d-tab" onclick="openDesTab('institucional', this)"><span class="t-ico">🏁</span><span class="t-lbl">GARDO</span></button>
+      </nav>
+    </div>
+
     <main class="des-scroll-body" id="des-scroll-body">
       <div class="wrap">
         <div id="login-screen" class="login-box" style="display:none;">
@@ -290,25 +300,15 @@
         </div>
 
         <div id="des-app" style="display:none;">
-          <div class="sticky-des-nav">
-            <nav class="des-nav">
-              <button type="button" class="d-tab active" onclick="openDesTab('identidade', this)"><span class="t-ico">🎨</span><span class="t-lbl">VISUAL & FX</span></button>
-              <button type="button" class="d-tab" onclick="openDesTab('cardapio', this)"><span class="t-ico">🍔</span><span class="t-lbl">CARDÁPIO</span></button>
-              <button type="button" class="d-tab" onclick="openDesTab('destaques', this)"><span class="t-ico">⭐</span><span class="t-lbl">DESTAQUES</span></button>
-              <button type="button" class="d-tab" onclick="openDesTab('popups', this)"><span class="t-ico">🪟</span><span class="t-lbl">POP-UPS</span></button>
-              <button type="button" class="d-tab" onclick="openDesTab('institucional', this)"><span class="t-ico">🏁</span><span class="t-lbl">GARDO</span></button>
-            </nav>
-          </div>
-
           <div class="des-toolbar">
             <div class="des-tb-title">ESTÚDIO <span>DESIGNER PRO</span></div>
-            <div style="display:flex; align-items:center; gap:6px;">
+            <div style="display:flex; align-items:center; gap:5px;">
               <div class="sync-pill" id="sync-pill"><span class="sync-dot"></span><span id="sync-label">PRONTO</span></div>
-              <button type="button" class="g-btn green" style="width:auto; height:30px; min-height:30px; font-size:9.5px;" onclick="recarregarDesigner(true)">🔄 SYNC</button>
+              <button type="button" class="g-btn green" style="width:auto; height:30px; min-height:30px; font-size:9px; padding:0 8px;" onclick="recarregarDesigner(true)">🔄 SYNC</button>
             </div>
           </div>
 
-          <!-- MENU 1 — VISUAL, PALETA DA MARCA, TIPOGRAFIA & TRANSPARÊNCIA -->
+          <!-- MENU 1 — VISUAL, PALETA DA MARCA, TIPOGRAFIA, CAIXA ALTA & TRANSPARÊNCIA -->
           <section id="tab-identidade" class="d-panel active">
             <div class="card">
               <div class="card-head"><h3>✨ PRESETS GARDO & PREVIEW AO VIVO</h3><span class="badge-pill">PALETA OFICIAL</span></div>
@@ -319,97 +319,66 @@
                 <button type="button" class="preset-btn" onclick="applyThemePreset('#FF4F00','#F5A623','#0B0B0F','#FFFFFF','#FF4F00',75,20,14,30,'glass')"><span class="preset-dots"><span style="background:#FF4F00"></span><span style="background:#18181F"></span></span><span>ASFALTO GLASS</span></button>
               </div>
 
-              <!-- LIVE PREVIEW CORRIGIDO -->
               <div class="live-stage">
-                <span style="font-size:9px; color:var(--muted); font-weight:900; text-transform:uppercase;">👁️ PREVIEW REAL (FONTES • CORES • TRANSPARÊNCIA)</span>
+                <span style="font-size:9px; color:var(--muted); font-weight:900; text-transform:uppercase;">👁️ PREVIEW REAL (FONTES • CAIXA ALTA • TRANSPARÊNCIA)</span>
                 <div class="live-stage-card" id="fx-prev-card">
-                  <div style="width:76px; height:76px; border-radius:8px; background:#050506; border:1px solid #222; display:flex; align-items:center; justify-content:center; font-size:30px;">🍔</div>
+                  <div style="width:74px; height:74px; border-radius:8px; background:#050506; border:1px solid #222; display:flex; align-items:center; justify-content:center; font-size:28px;">🍔</div>
                   <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
-                    <div id="fx-prev-title" style="font-size:13px; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">X-SUZUKA ARTESANAL</div>
+                    <div id="fx-prev-title" style="font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">X-Suzuka Artesanal</div>
                     <div id="fx-prev-desc" style="font-size:11px; color:var(--muted); line-height:1.25;">Pão brioche, blend 130g e Molho Supremo</div>
                     <div class="live-stage-foot">
                       <span id="fx-prev-price" class="live-stage-price">R$ 39,90</span>
-                      <span id="fx-prev-btn" class="live-stage-cta">+ ADICIONAR</span>
+                      <span id="fx-prev-btn" class="live-stage-cta">+ Adicionar</span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- TIPOGRAFIA OFICIAL (3 FONTES + SEMI-BOLD / BOLD) -->
+            <!-- TIPOGRAFIA OFICIAL + CAIXA ALTA -->
             <div class="card">
-              <div class="card-head"><h3>🔤 TIPOGRAFIA OFICIAL (EUROSTILE • MONTSERRAT • ROBOTO)</h3></div>
+              <div class="card-head"><h3>🔤 TIPOGRAFIA & CAIXA ALTA</h3></div>
               <div class="grid-3">
                 <div class="field">
-                  <label for="ed-font-title">Fonte dos Títulos</label>
-                  <select id="ed-font-title" onchange="updateFxPreview()">
-                    <option value="euro">Eurostile Extended</option>
-                    <option value="mont">Montserrat</option>
-                    <option value="robo">Roboto</option>
-                  </select>
-                  <select id="ed-wt-title" style="margin-top:4px;" onchange="updateFxPreview()">
-                    <option value="800">Bold (800)</option>
-                    <option value="600">Semi-Bold (600)</option>
-                  </select>
+                  <label for="ed-font-title">Fonte Títulos</label>
+                  <select id="ed-font-title" onchange="updateFxPreview()"><option value="euro">Eurostile Extended</option><option value="mont">Montserrat</option><option value="robo">Roboto</option></select>
+                  <select id="ed-wt-title" style="margin-top:4px;" onchange="updateFxPreview()"><option value="800">Bold (800)</option><option value="600">Semi-Bold (600)</option></select>
                 </div>
                 <div class="field">
-                  <label for="ed-font-body">Fonte das Descrições</label>
-                  <select id="ed-font-body" onchange="updateFxPreview()">
-                    <option value="robo">Roboto</option>
-                    <option value="mont">Montserrat</option>
-                    <option value="euro">Eurostile Extended</option>
-                  </select>
-                  <select id="ed-wt-body" style="margin-top:4px;" onchange="updateFxPreview()">
-                    <option value="600">Semi-Bold (600)</option>
-                    <option value="700">Bold (700)</option>
-                    <option value="400">Regular (400)</option>
-                  </select>
+                  <label for="ed-font-body">Fonte Descrições</label>
+                  <select id="ed-font-body" onchange="updateFxPreview()"><option value="robo">Roboto</option><option value="mont">Montserrat</option><option value="euro">Eurostile Extended</option></select>
+                  <select id="ed-wt-body" style="margin-top:4px;" onchange="updateFxPreview()"><option value="600">Semi-Bold (600)</option><option value="700">Bold (700)</option><option value="400">Regular (400)</option></select>
                 </div>
                 <div class="field">
-                  <label for="ed-font-btn">Fonte Preços & Botões</label>
-                  <select id="ed-font-btn" onchange="updateFxPreview()">
-                    <option value="mont">Montserrat</option>
-                    <option value="robo">Roboto</option>
-                    <option value="euro">Eurostile Extended</option>
-                  </select>
-                  <select id="ed-wt-btn" style="margin-top:4px;" onchange="updateFxPreview()">
-                    <option value="800">Bold (800)</option>
-                    <option value="600">Semi-Bold (600)</option>
-                  </select>
+                  <label for="ed-font-btn">Fonte Botões / Preços</label>
+                  <select id="ed-font-btn" onchange="updateFxPreview()"><option value="mont">Montserrat</option><option value="robo">Roboto</option><option value="euro">Eurostile Extended</option></select>
+                  <select id="ed-wt-btn" style="margin-top:4px;" onchange="updateFxPreview()"><option value="800">Bold (800)</option><option value="600">Semi-Bold (600)</option></select>
                 </div>
+              </div>
+              <div class="row-3">
+                <div class="field"><label for="ed-up-title">Títulos UPPER</label><select id="ed-up-title" onchange="updateFxPreview()"><option value="true">CAIXA ALTA</option><option value="false">Normal</option></select></div>
+                <div class="field"><label for="ed-up-box">Boxes UPPER</label><select id="ed-up-box" onchange="updateFxPreview()"><option value="false">Normal</option><option value="true">CAIXA ALTA</option></select></div>
+                <div class="field"><label for="ed-up-btn">Botões UPPER</label><select id="ed-up-btn" onchange="updateFxPreview()"><option value="true">CAIXA ALTA</option><option value="false">Normal</option></select></div>
               </div>
             </div>
 
-            <!-- CORES & TRANSPARÊNCIA EM TODAS AS ESTRUTURAS -->
+            <!-- CORES & TRANSPARÊNCIA -->
             <div class="card">
               <div class="card-head"><h3>🎨 CORES REAIS + TRANSPARÊNCIA (0%–100%)</h3></div>
               <div class="grid-3">
-                <div class="field"><label>Cor Principal (Botões/Preço)</label><div id="cp-wrap-primary"></div></div>
-                <div class="field"><label>Cor Dourada (Destaques)</label><div id="cp-wrap-gold"></div></div>
+                <div class="field"><label>Cor Principal</label><div id="cp-wrap-primary"></div></div>
+                <div class="field"><label>Cor Dourada</label><div id="cp-wrap-gold"></div></div>
                 <div class="field"><label>Fundo dos Cards</label><div id="cp-wrap-surface"></div></div>
               </div>
               <div class="grid-3">
-                <div class="field"><label>Cor dos Títulos</label><div id="cp-wrap-text"></div></div>
-                <div class="field"><label>Cor Texto do Botão</label><div id="cp-wrap-btntxt"></div></div>
-                <div class="field"><label>Borda dos Cards</label><div id="cp-wrap-border"></div></div>
+                <div class="field"><label>Cor Títulos</label><div id="cp-wrap-text"></div></div>
+                <div class="field"><label>Texto Botão</label><div id="cp-wrap-btntxt"></div></div>
+                <div class="field"><label>Borda Cards</label><div id="cp-wrap-border"></div></div>
               </div>
               <div class="grid-3">
-                <div class="field">
-                  <div class="ctrl-head"><span>📐 Arredondamento</span><span id="lbl-fx-radius">12px</span></div>
-                  <input type="range" id="ed-fx-radius" min="0" max="24" value="12" class="gardo-range" oninput="updateFxPreview()">
-                </div>
-                <div class="field">
-                  <div class="ctrl-head"><span>⚡ Brilho / Glow</span><span id="lbl-fx-glow">35%</span></div>
-                  <input type="range" id="ed-fx-glow" min="0" max="100" value="35" class="gardo-range" oninput="updateFxPreview()">
-                </div>
-                <div class="field">
-                  <label for="ed-fx-btn">Estilo dos Botões</label>
-                  <select id="ed-fx-btn" onchange="updateFxPreview()">
-                    <option value="solid">Sólido Vibrante</option>
-                    <option value="glass">Glass Translúcido</option>
-                    <option value="neon">Neon Outline</option>
-                  </select>
-                </div>
+                <div class="field"><div class="ctrl-head"><span>📐 Arredondamento</span><span id="lbl-fx-radius">12px</span></div><input type="range" id="ed-fx-radius" min="0" max="24" value="12" class="gardo-range" oninput="updateFxPreview()"></div>
+                <div class="field"><div class="ctrl-head"><span>⚡ Brilho / Glow</span><span id="lbl-fx-glow">35%</span></div><input type="range" id="ed-fx-glow" min="0" max="100" value="35" class="gardo-range" oninput="updateFxPreview()"></div>
+                <div class="field"><label for="ed-fx-btn">Estilo Botões</label><select id="ed-fx-btn" onchange="updateFxPreview()"><option value="solid">Sólido Vibrante</option><option value="glass">Glass Translúcido</option><option value="neon">Neon Outline</option></select></div>
               </div>
             </div>
 
@@ -429,7 +398,7 @@
             </div>
           </section>
 
-          <!-- MENU 2 — EDITOR UNIFICADO POR CLASSE (1 ÚNICO ESTÚDIO PARA TODO O CARDÁPIO) -->
+          <!-- MENU 2 — ESTÚDIO UNIFICADO DO CARDÁPIO (ALINHAMENTO PERFEITO) -->
           <section id="tab-cardapio" class="d-panel">
             <div class="card" style="border-color:rgba(255,79,0,0.45);">
               <div class="card-head">
@@ -437,20 +406,17 @@
                 <span class="badge-pill" id="des-menu-count">0 ITENS</span>
               </div>
 
-              <!-- FILTRO POR CATEGORIA + SELETOR ÚNICO DE ITEM -->
               <div class="cat-chips" id="des-cat-filter-chips"></div>
-              <div class="grid-2">
-                <div class="field">
-                  <label for="uni-item-sel">SELECIONE O ITEM PARA EDITAR</label>
-                  <select id="uni-item-sel" onchange="carregarItemNoEstudioUnificado()"></select>
-                </div>
-                <div class="grid-2">
-                  <button type="button" class="g-btn orange" onclick="iniciarNovoItemNoEstudio()">➕ NOVO ITEM</button>
-                  <button type="button" class="g-btn red" onclick="excluirItemUnificado()">🗑️ EXCLUIR</button>
-                </div>
+
+              <div class="field">
+                <label for="uni-item-sel">SELECIONE O ITEM PARA EDITAR</label>
+                <select id="uni-item-sel" onchange="carregarItemNoEstudioUnificado()"></select>
+              </div>
+              <div class="row-2">
+                <button type="button" class="g-btn orange" onclick="iniciarNovoItemNoEstudio()">➕ NOVO ITEM</button>
+                <button type="button" class="g-btn red" onclick="excluirItemUnificado()">🗑️ EXCLUIR</button>
               </div>
 
-              <!-- ORDEM DO ITEM SELECIONADO -->
               <div class="order-bar-4" id="uni-order-bar">
                 <button type="button" class="ord-btn" onclick="moverItemUnificado('top')">⏫ TOPO</button>
                 <button type="button" class="ord-btn" onclick="moverItemUnificado('up')">⬆️ SUBIR</button>
@@ -458,7 +424,6 @@
                 <button type="button" class="ord-btn" onclick="moverItemUnificado('bottom')">⏬ FIM</button>
               </div>
 
-              <!-- DADOS DO ITEM -->
               <input type="hidden" id="ed-id">
               <div class="grid-2">
                 <div class="field"><label for="ed-name">Nome *</label><input type="text" id="ed-name" class="input upper-input"></div>
@@ -472,27 +437,49 @@
               </div>
               <div class="grid-3">
                 <div class="field"><label for="ed-tag">Tag do Card</label><input type="text" id="ed-tag" class="input upper-input" placeholder="MAIS PEDIDO"></div>
-                <div class="field"><label for="ed-flag">Bandeira</label><select id="ed-flag"><option value="">Nenhuma</option><option value="crown">👑 Lendário</option><option value="check">🏁 Pista</option><option value="jp">🇯🇵 Japão</option><option value="it">🇮🇹 Itália</option><option value="us">🇺🇸 EUA</option><option value="br">🇧🇷 Brasil</option></select></div>
+                <div class="field">
+                  <label for="ed-flag">Bandeira / Pista F1</label>
+                  <select id="ed-flag">
+                    <option value="">Nenhuma</option>
+                    <option value="crown">👑 Lendário</option>
+                    <option value="check">🏁 Bandeira Quadriculada</option>
+                    <option value="br">🇧🇷 Brasil (Interlagos)</option>
+                    <option value="it">🇮🇹 Itália (Monza / Ímola)</option>
+                    <option value="jp">🇯🇵 Japão (Suzuka)</option>
+                    <option value="us">🇺🇸 EUA (Daytona / Miami)</option>
+                    <option value="mc">🇲🇨 Mônaco (Monte Carlo)</option>
+                    <option value="gb">🇬🇧 Reino Unido (Silverstone)</option>
+                    <option value="be">🇧🇪 Bélgica (Spa-Francorchamps)</option>
+                    <option value="de">🇩🇪 Alemanha (Nürburgring)</option>
+                    <option value="fr">🇫🇷 França (Le Mans)</option>
+                    <option value="es">🇪🇸 Espanha (Catalunha)</option>
+                    <option value="at">🇦🇹 Áustria (Red Bull Ring)</option>
+                    <option value="ca">🇨🇦 Canadá (Montreal)</option>
+                    <option value="au">🇦🇺 Austrália (Melbourne)</option>
+                    <option value="nl">🇳🇱 Holanda (Zandvoort)</option>
+                    <option value="mx">🇲🇽 México (Hermanos Rodríguez)</option>
+                    <option value="pt">🇵🇹 Portugal (Portimão)</option>
+                    <option value="ae">🇦🇪 Emirados (Abu Dhabi)</option>
+                  </select>
+                </div>
                 <div class="field"><label for="ed-feat">Destaque</label><select id="ed-feat"><option value="false">Normal</option><option value="true">⭐ Destaque</option></select></div>
               </div>
               <div class="field"><label for="ed-desc">Descrição</label><input type="text" id="ed-desc" class="input upper-input"></div>
 
-              <!-- ESTILO DA TAG & SELO (COM APLICAR PARA TODA A CLASSE) -->
-              <div class="grid-2">
-                <div class="field"><label>Posição Tag (9 Pontos)</label><div id="pos9-ed-tag"></div></div>
-                <div class="field"><label>Posição Selo (9 Pontos)</label><div id="pos9-ed-seal"></div></div>
+              <div class="row-2">
+                <div class="field"><label>Posição Tag</label><div id="pos9-ed-tag"></div></div>
+                <div class="field"><label>Posição Selo</label><div id="pos9-ed-seal"></div></div>
               </div>
               <div class="grid-2">
                 <div class="field"><label>Fundo Tag</label><div id="cp-wrap-ed-tag-bg"></div></div>
                 <div class="field"><label>Texto Tag</label><div id="cp-wrap-ed-tag-txt"></div></div>
               </div>
-              <div class="grid-3">
-                <div class="field"><label for="ed-selo-site">Selo Desktop</label><select id="ed-selo-site"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div>
-                <div class="field"><label for="ed-selo-mob">Selo Mobile</label><select id="ed-selo-mob"><option value="true">Exibir</option><option value="false">Ocultar</option></select></div>
+              <div class="row-3">
+                <div class="field"><label for="ed-selo-site">Selo Desk</label><select id="ed-selo-site"><option value="true">Sim</option><option value="false">Não</option></select></div>
+                <div class="field"><label for="ed-selo-mob">Selo Mob</label><select id="ed-selo-mob"><option value="true">Sim</option><option value="false">Não</option></select></div>
                 <div class="field"><label for="ed-selo-txt">Texto Selo</label><input type="text" id="ed-selo-txt" class="input upper-input" value="IMAGEM ILUSTRATIVA"></div>
               </div>
 
-              <!-- ESTÚDIO DE FOTO + FX -->
               <div class="img-box">
                 <div class="target-toggle-2"><button type="button" class="tgt-btn active" id="tgt-site-ed-img" onclick="switchImgTarget('ed-img','site')">🖥️ FOTO SITE</button><button type="button" class="tgt-btn" id="tgt-mob-ed-img" onclick="switchImgTarget('ed-img','mob')">📱 FOTO MOBILE</button></div>
                 <input type="text" id="raw-ed-img" class="input" placeholder="Cole URL ou código ImgBB..." oninput="handleImgBBInput('ed-img')"><input type="hidden" id="url-ed-img">
@@ -504,24 +491,22 @@
                   <div class="ctrl-head"><span>↔ Horizontal</span><span id="lbl-x-ed-img">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-x-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')">
                   <div class="ctrl-head"><span>↕ Vertical</span><span id="lbl-y-ed-img">50%</span></div><input type="range" min="0" max="100" value="50" id="pos-y-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')">
                   <div class="ctrl-head"><span>🔍 Zoom</span><span id="lbl-z-ed-img">100%</span></div><input type="range" min="40" max="300" value="100" id="pos-z-ed-img" class="gardo-range" oninput="updateImgFrame('ed-img')">
-                  <div class="grid-3">
+                  <div class="row-3">
                     <div class="field"><div class="ctrl-head"><span>☀️ Brilho</span><span id="lbl-fx-br">100%</span></div><input type="range" min="70" max="140" value="100" id="ed-fx-br" class="gardo-range" oninput="updateImgFrame('ed-img')"></div>
-                    <div class="field"><div class="ctrl-head"><span>🌓 Contraste</span><span id="lbl-fx-ct">100%</span></div><input type="range" min="70" max="140" value="100" id="ed-fx-ct" class="gardo-range" oninput="updateImgFrame('ed-img')"></div>
-                    <div class="field"><div class="ctrl-head"><span>🎨 Saturação</span><span id="lbl-fx-st">100%</span></div><input type="range" min="70" max="150" value="100" id="ed-fx-st" class="gardo-range" oninput="updateImgFrame('ed-img')"></div>
+                    <div class="field"><div class="ctrl-head"><span>🌓 Contr.</span><span id="lbl-fx-ct">100%</span></div><input type="range" min="70" max="140" value="100" id="ed-fx-ct" class="gardo-range" oninput="updateImgFrame('ed-img')"></div>
+                    <div class="field"><div class="ctrl-head"><span>🎨 Satur.</span><span id="lbl-fx-st">100%</span></div><input type="range" min="70" max="150" value="100" id="ed-fx-st" class="gardo-range" oninput="updateImgFrame('ed-img')"></div>
                   </div>
-                  <div class="grid-2"><button type="button" class="g-btn sec" onclick="resetImgFrame('ed-img')">↺ CENTRALIZAR</button><button type="button" class="g-btn red" onclick="removerImgSlot('ed-img')">🗑️ REMOVER FOTO</button></div>
+                  <div class="row-2"><button type="button" class="g-btn sec" onclick="resetImgFrame('ed-img')">↺ CENTRALIZAR</button><button type="button" class="g-btn red" onclick="removerImgSlot('ed-img')">🗑️ REMOVER</button></div>
                 </div>
               </div>
 
-              <!-- AÇÕES DE SALVAMENTO + APLICAR PARA TODA A CLASSE -->
-              <button type="button" id="btn-save-uni-item" class="g-btn solid-green" onclick="salvarItemUnificado()">💾 SALVAR ESTE ITEM NO CARDÁPIO</button>
-              <div class="grid-2">
-                <button type="button" class="g-btn gold" onclick="aplicarEstiloClasse('cat')">✨ APLICAR ESTILO P/ CATEGORIA</button>
-                <button type="button" class="g-btn blue" onclick="aplicarEstiloClasse('all')">🌐 APLICAR P/ TODO CARDÁPIO</button>
+              <button type="button" id="btn-save-uni-item" class="g-btn solid-green" onclick="salvarItemUnificado()">💾 SALVAR ESTE ITEM</button>
+              <div class="row-2">
+                <button type="button" class="g-btn gold" onclick="aplicarEstiloClasse('cat')">✨ P/ CATEGORIA</button>
+                <button type="button" class="g-btn blue" onclick="aplicarEstiloClasse('all')">🌐 P/ CARDÁPIO</button>
               </div>
             </div>
 
-            <!-- CATEGORIAS DO CARDÁPIO -->
             <div class="card">
               <div class="card-head"><h3>📂 CATEGORIAS DO CARDÁPIO</h3></div>
               <input type="hidden" id="cat-edit-idx">
@@ -530,24 +515,24 @@
                 <div class="field"><label for="cat-icon">Emoji</label><input type="text" id="cat-icon" class="input" value="🍔"></div>
                 <div class="field"><label for="cat-active">Status</label><select id="cat-active"><option value="true">Ativa</option><option value="false">Oculta</option></select></div>
               </div>
-              <div class="grid-2">
-                <button type="button" class="g-btn orange" onclick="salvarCategoriaMenu()">💾 SALVAR CATEGORIA</button>
+              <div class="row-2">
+                <button type="button" class="g-btn orange" onclick="salvarCategoriaMenu()">💾 SALVAR</button>
                 <button type="button" class="g-btn sec" onclick="limparFormCategoria()">🧹 LIMPAR</button>
               </div>
               <div class="list-stack" id="menu-cats-list"></div>
             </div>
           </section>
 
-          <!-- MENU 3 — DESTAQUES, BLOCOS & ENQUETE -->
+          <!-- MENU 3 — DESTAQUES & BLOCOS -->
           <section id="tab-destaques" class="d-panel">
             <div id="destaques-list"></div>
             <div class="card">
               <div class="card-head"><h3>🧩 BLOCOS LIVRES (CMS)</h3></div>
               <input type="hidden" id="cb-id">
-              <div class="grid-3">
+              <div class="row-3">
                 <div class="field"><label for="cb-ativo">Status</label><select id="cb-ativo"><option value="true">Ativo</option><option value="false">Oculto</option></select></div>
                 <div class="field"><label for="cb-pos">Posição</label><select id="cb-pos"><option value="TOPO">Topo</option><option value="RODAPE">Rodapé</option></select></div>
-                <div class="field"><label for="cb-device">Dispositivo</label><select id="cb-device"><option value="AMBOS">Ambos</option><option value="MOBILE">Mobile</option><option value="DESKTOP">Desktop</option></select></div>
+                <div class="field"><label for="cb-device">Disp.</label><select id="cb-device"><option value="AMBOS">Ambos</option><option value="MOBILE">Mobile</option><option value="DESKTOP">Desk</option></select></div>
               </div>
               <div class="grid-2"><div class="field"><label>Cor Destaque</label><div id="cp-wrap-cb-border"></div></div><div class="field"><label for="cb-badge">Badge</label><input type="text" id="cb-badge" class="input upper-input"></div></div>
               <div class="grid-2"><div class="field"><label for="cb-title">Título *</label><input type="text" id="cb-title" class="input upper-input"></div><div class="field"><label for="cb-btn-txt">Botão</label><input type="text" id="cb-btn-txt" class="input upper-input"></div></div>
@@ -557,7 +542,7 @@
                 <div class="field"><label for="cb-btn-val">Parâmetro</label><input type="text" id="cb-btn-val" class="input"></div>
                 <div class="field"><label for="cb-img">Imagem (ImgBB)</label><input type="text" id="cb-img" class="input"></div>
               </div>
-              <div class="grid-2"><button type="button" class="g-btn orange" onclick="salvarCustomBlock()">💾 PUBLICAR BLOCO</button><button type="button" class="g-btn sec" onclick="limparFormBlock()">🧹 LIMPAR</button></div>
+              <div class="row-2"><button type="button" class="g-btn orange" onclick="salvarCustomBlock()">💾 PUBLICAR</button><button type="button" class="g-btn sec" onclick="limparFormBlock()">🧹 LIMPAR</button></div>
               <div class="list-stack" id="custom-blocks-list"></div>
             </div>
           </section>
@@ -566,7 +551,7 @@
           <section id="tab-popups" class="d-panel">
             <div class="card" style="border-color:rgba(255,79,0,0.45);">
               <div class="card-head"><h3>🔥 CROSS-SELL DA SACOLA</h3><span class="badge-pill">CONVERSÃO</span></div>
-              <div class="grid-2">
+              <div class="row-2">
                 <div class="field"><label for="ed-cs-on">Status</label><select id="ed-cs-on"><option value="true">Ativo</option><option value="false">Desativado</option></select></div>
                 <div class="field"><label for="ed-cs-sec">Timer (Seg)</label><input type="number" id="ed-cs-sec" class="input" value="10" min="5" max="30"></div>
               </div>
@@ -578,10 +563,10 @@
 
             <div class="card">
               <div class="card-head"><h3>🏆 POP-UP BOAS-VINDAS PADDOCK</h3></div>
-              <div class="grid-3">
-                <div class="field"><label for="ed-wp-on">Status</label><select id="ed-wp-on"><option value="true">Ativa</option><option value="false">Desativada</option></select></div>
-                <div class="field"><label for="ed-wp-sec">Duração (Seg)</label><input type="number" id="ed-wp-sec" class="input" value="10" min="3" max="30"></div>
-                <div class="field"><label for="ed-cap-pct">Trava Desc. (%)</label><input type="number" id="ed-cap-pct" class="input" value="12" min="1" max="100"></div>
+              <div class="row-3">
+                <div class="field"><label for="ed-wp-on">Status</label><select id="ed-wp-on"><option value="true">Ativa</option><option value="false">Off</option></select></div>
+                <div class="field"><label for="ed-wp-sec">Seg.</label><input type="number" id="ed-wp-sec" class="input" value="10" min="3" max="30"></div>
+                <div class="field"><label for="ed-cap-pct">Trava %</label><input type="number" id="ed-cap-pct" class="input" value="12" min="1" max="100"></div>
               </div>
               <div class="field"><label for="ed-wp-title">Título</label><input type="text" id="ed-wp-title" class="input upper-input"></div>
               <div class="field"><label for="ed-wp-body">Mensagem</label><textarea id="ed-wp-body"></textarea></div>
@@ -590,15 +575,15 @@
             <div class="card">
               <div class="card-head"><h3>🪟 POP-UPS POR GATILHO</h3></div>
               <input type="hidden" id="cp-id">
-              <div class="grid-3">
+              <div class="row-3">
                 <div class="field"><label for="cp-ativo">Status</label><select id="cp-ativo"><option value="true">Ativa</option><option value="false">Oculta</option></select></div>
                 <div class="field"><label for="cp-trigger">Gatilho</label><select id="cp-trigger"><option value="ON_LOAD">Abertura</option><option value="ON_ADD_CART">Add Sacola</option><option value="ON_CART_OPEN">Abrir Sacola</option></select></div>
-                <div class="field"><label for="cp-freq">Frequência</label><select id="cp-freq"><option value="1X_SESSAO">1x sessão</option><option value="1X_DIA">1x dia</option><option value="SEMPRE">Sempre</option></select></div>
+                <div class="field"><label for="cp-freq">Freq.</label><select id="cp-freq"><option value="1X_SESSAO">1x sessão</option><option value="1X_DIA">1x dia</option><option value="SEMPRE">Sempre</option></select></div>
               </div>
               <div class="grid-2"><div class="field"><label>Cor da Borda</label><div id="cp-wrap-pop-border"></div></div><div class="field"><label for="cp-badge">Badge</label><input type="text" id="cp-badge" class="input upper-input"></div></div>
               <div class="grid-2"><div class="field"><label for="cp-title">Título *</label><input type="text" id="cp-title" class="input upper-input"></div><div class="field"><label for="cp-btn-txt">Botão</label><input type="text" id="cp-btn-txt" class="input upper-input" placeholder="OK"></div></div>
               <div class="field"><label for="cp-body">Mensagem *</label><textarea id="cp-body"></textarea></div>
-              <div class="grid-3"><button type="button" class="g-btn blue" onclick="previewPopupFromForm()">👁️ VER</button><button type="button" class="g-btn orange" onclick="salvarCustomPopup()">💾 SALVAR</button><button type="button" class="g-btn sec" onclick="limparFormPopup()">🧹 LIMPAR</button></div>
+              <div class="row-3"><button type="button" class="g-btn blue" onclick="previewPopupFromForm()">👁️ VER</button><button type="button" class="g-btn orange" onclick="salvarCustomPopup()">💾 SALVAR</button><button type="button" class="g-btn sec" onclick="limparFormPopup()">🧹 LIMPAR</button></div>
               <div class="list-stack" id="custom-popups-list"></div>
             </div>
           </section>
@@ -613,7 +598,7 @@
                 <div class="field"><label for="inst-whats">WhatsApp</label><input type="text" id="inst-whats" class="input"></div>
                 <div class="field"><label for="inst-gurl">Google Reviews</label><input type="text" id="inst-gurl" class="input"></div>
               </div>
-              <div class="grid-2"><div class="field"><label for="inst-gnota">Nota</label><input type="text" id="inst-gnota" class="input"></div><div class="field"><label for="inst-gmeta">Subtítulo</label><input type="text" id="inst-gmeta" class="input"></div></div>
+              <div class="row-2"><div class="field"><label for="inst-gnota">Nota</label><input type="text" id="inst-gnota" class="input"></div><div class="field"><label for="inst-gmeta">Subtítulo</label><input type="text" id="inst-gmeta" class="input"></div></div>
               <div class="grid-2"><div class="field"><label for="inst-ctit">Título Chef</label><input type="text" id="inst-ctit" class="input upper-input"></div><div class="field"><label for="inst-cimg">Foto Chef</label><input type="text" id="inst-cimg" class="input"></div></div>
               <div class="field"><label for="inst-cp1">História do Chef</label><textarea id="inst-cp1"></textarea></div>
             </div>
@@ -745,7 +730,7 @@
   function getColorPro(key, fb) { return COLOR_STATE[key] || fb || "#FF4F00"; }
   function getAlphaPro(key, fb) { return ALPHA_STATE[key] !== undefined ? ALPHA_STATE[key] : (fb ?? 100); }
 
-  /* PRESETS DA PALETA GARDO + PREVIEW AO VIVO (FONTES + CORES + TRANSPARÊNCIA) */
+  /* PRESETS DA PALETA GARDO + PREVIEW AO VIVO (FONTES + CAIXA ALTA + TRANSPARÊNCIA) */
   function applyThemePreset(primary, gold, surface, text, btnTxt, alphaCard, alphaBtn, radius, glow, btnStyle) {
     setColorProValue("themePrimary", primary, true);
     setColorProValue("themeGold", gold, true);
@@ -778,6 +763,10 @@
     const fBtn = FONT_MAP[document.getElementById("ed-font-btn")?.value || "mont"];
     const wBtn = document.getElementById("ed-wt-btn")?.value || "800";
 
+    const upTitle = (document.getElementById("ed-up-title")?.value ?? "true") === "true";
+    const upBox = (document.getElementById("ed-up-box")?.value ?? "false") === "true";
+    const upBtn = (document.getElementById("ed-up-btn")?.value ?? "true") === "true";
+
     const lr = document.getElementById("lbl-fx-radius"), lg = document.getElementById("lbl-fx-glow");
     if (lr) lr.textContent = rad + "px"; if (lg) lg.textContent = glow + "%";
 
@@ -788,11 +777,11 @@
       card.style.borderRadius = rad + "px";
       card.style.boxShadow = glow > 0 ? `0 0 ${Math.round(glow * 0.25)}px ${hexToRgba(p, 40)}` : "none";
     }
-    if (tit) { tit.style.fontFamily = fTitle; tit.style.fontWeight = wTitle; tit.style.color = hexToRgba(t, tAlpha); }
-    if (dsc) { dsc.style.fontFamily = fBody; dsc.style.fontWeight = wBody; }
+    if (tit) { tit.style.fontFamily = fTitle; tit.style.fontWeight = wTitle; tit.style.color = hexToRgba(t, tAlpha); tit.style.textTransform = upTitle ? "uppercase" : "none"; }
+    if (dsc) { dsc.style.fontFamily = fBody; dsc.style.fontWeight = wBody; dsc.style.textTransform = upBox ? "uppercase" : "none"; }
     if (pr) { pr.style.fontFamily = fBtn; pr.style.fontWeight = wBtn; pr.style.color = hexToRgba(p, 100); }
     if (bt) {
-      bt.style.fontFamily = fBtn; bt.style.fontWeight = wBtn;
+      bt.style.fontFamily = fBtn; bt.style.fontWeight = wBtn; bt.style.textTransform = upBtn ? "uppercase" : "none";
       bt.style.borderRadius = Math.max(4, rad - 4) + "px";
       if (btnSt === "glass") {
         bt.style.background = hexToRgba(p, Math.min(35, pAlpha));
@@ -891,25 +880,30 @@
     } catch (e) { setSyncStatus("err"); if (showToast) toast("ERRO AO SINCRONIZAR", true); }
   }
 
+  function showDesignerShell() {
+    document.getElementById("login-screen").style.display = "none";
+    document.getElementById("sticky-des-nav").style.display = "block";
+    document.getElementById("des-app").style.display = "block";
+    document.getElementById("floating-action-bar").style.display = "block";
+  }
+
   async function doLogin(silent) {
     const pin = silent ? ADMIN_PIN : (document.getElementById("pin-input")?.value || "").trim();
     if (!pin) { document.getElementById("login-screen").style.display = "flex"; return; }
     ADMIN_PIN = pin; loadRecentColors();
     if (silent) {
-      document.getElementById("login-screen").style.display = "none";
-      document.getElementById("des-app").style.display = "block";
-      document.getElementById("floating-action-bar").style.display = "block";
+      showDesignerShell();
       try { const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); if (cached?.ok) applyPublicData(cached); } catch (e) {}
-      recarregarDesigner(false); return;
+      recarregarDesigner(false);
+      return;
     }
     const btn = document.getElementById("btn-login"); if (btn) { btn.disabled = true; btn.textContent = "⏳ ENTRANDO..."; }
     const auth = await apiPost({ action: "login" });
     if (!auth?.ok) { ADMIN_PIN = ""; if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR DESIGNER"; } toast(auth?.error || "SENHA INCORRETA", true); return; }
     try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {}
-    document.getElementById("login-screen").style.display = "none";
-    document.getElementById("des-app").style.display = "block";
-    document.getElementById("floating-action-bar").style.display = "block";
-    await recarregarDesigner(false); toast("DESIGNER PRO LIBERADO!");
+    showDesignerShell();
+    await recarregarDesigner(false);
+    toast("DESIGNER PRO LIBERADO!");
   }
 
   function openDesTab(id, btn) {
@@ -942,6 +936,7 @@
     sv("ed-font-title", sc.fontTitle || "euro"); sv("ed-wt-title", sc.wtTitle || "800");
     sv("ed-font-body", sc.fontBody || "robo"); sv("ed-wt-body", sc.wtBody || "600");
     sv("ed-font-btn", sc.fontBtn || "mont"); sv("ed-wt-btn", sc.wtBtn || "800");
+    sb("ed-up-title", sc.upTitle, true); sb("ed-up-box", sc.upBox, false); sb("ed-up-btn", sc.upBtn, true);
 
     mountColorPro("cp-wrap-primary", "themePrimary", sc.themePrimary || "#FF4F00", sc.alphaPrimary ?? 100);
     mountColorPro("cp-wrap-gold", "themeGold", sc.themeGold || "#F5A623", sc.alphaGold ?? 100);
@@ -1015,7 +1010,7 @@
     document.getElementById("ed-selo-txt").value = st.sealText;
     document.getElementById("ed-fx-br").value = st.fx?.br || 100; document.getElementById("ed-fx-ct").value = st.fx?.ct || 100; document.getElementById("ed-fx-st").value = st.fx?.st || 100;
     document.getElementById("raw-ed-img").value = parseImgMeta(it.img || "").cleanUrl; loadImgSlot("ed-img", it.img || "");
-    document.getElementById("btn-save-uni-item").textContent = "💾 SALVAR ESTE ITEM NO CARDÁPIO";
+    document.getElementById("btn-save-uni-item").textContent = "💾 SALVAR ESTE ITEM";
   }
 
   function iniciarNovoItemNoEstudio() {
@@ -1024,7 +1019,7 @@
     document.getElementById("ed-ativo").value = "true"; document.getElementById("ed-pausado").value = "false";
     document.getElementById("ed-flag").value = ""; document.getElementById("ed-feat").value = "false";
     removerImgSlot("ed-img");
-    document.getElementById("btn-save-uni-item").textContent = "🍔 PUBLICAR NOVO ITEM NO CARDÁPIO";
+    document.getElementById("btn-save-uni-item").textContent = "🍔 PUBLICAR NOVO ITEM";
     document.getElementById("ed-name").focus();
   }
 
@@ -1045,7 +1040,7 @@
       res = await apiPost(Object.assign({ action: "addItem", ordem: (PUBLIC_DATA.menu?.length || 0) + 1 }, payload));
       if (res?.ok) { const newId = res.id || ("item-"+Date.now()); itemStylesMap[newId] = styleObj; PUBLIC_DATA.menu.push(Object.assign({ id: newId }, payload)); await salvarTudoDesigner(true); }
     }
-    if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR ESTE ITEM NO CARDÁPIO"; }
+    if (btn) { btn.disabled = false; btn.textContent = "💾 SALVAR ESTE ITEM"; }
     if (!res?.ok) { toast("ERRO AO SALVAR ITEM", true); return; }
     populateUnificadoSelect(); broadcastEcossistema(); toast(id ? "ITEM ATUALIZADO NO SITE!" : "NOVO ITEM PUBLICADO!");
   }
@@ -1055,7 +1050,7 @@
     const styleObj = { tagPos: getPos9("edTagPos","tl"), tagBg: getColorPro("edTagBg","#F5A623"), tagBgAlpha: getAlphaPro("edTagBg",100), tagColor: getColorPro("edTagTxt","#111111"), sealSite: document.getElementById("ed-selo-site").value==="true", sealMob: document.getElementById("ed-selo-mob").value==="true", sealText: document.getElementById("ed-selo-txt").value.trim().toUpperCase()||"IMAGEM ILUSTRATIVA", sealPos: getPos9("edSealPos","bc"), fx: getEdPhotoFx() };
     const alvos = (PUBLIC_DATA.menu || []).filter(it => scope === "all" || it.cat === catAtual);
     if (!alvos.length) return;
-    if (!confirm(`Aplicar este estilo (Tag, Selo e Filtros de Foto) para ${alvos.length} itens (${scope === "all" ? "TODO O CARDÁPIO" : catAtual})?`)) return;
+    if (!confirm(`Aplicar este estilo (Tag, Selo e FX de Foto) para ${alvos.length} itens (${scope === "all" ? "TODO O CARDÁPIO" : catAtual})?`)) return;
     alvos.forEach(it => { itemStylesMap[it.id] = Object.assign({}, styleObj); });
     await salvarTudoDesigner(true);
     toast(`ESTILO APLICADO EM ${alvos.length} ITENS!`);
@@ -1083,7 +1078,7 @@
   function renderMenuCatsAdmin() {
     const box = document.getElementById("menu-cats-list"); if (!box) return;
     const total = menuCatsArr.length;
-    box.innerHTML = menuCatsArr.map((c, idx) => `<div class="op-card ${c.active!==false?'st-pago':'st-cancelado'}"><div class="op-top"><span class="op-id">#${idx+1} ${esc(c.icon||"")} ${esc(c.name)}</span><span class="op-tag ${c.active!==false?'pago':'cancelado'}">${c.active!==false?'ATIVA':'OCULTA'}</span></div><div class="order-bar-4"><button type="button" class="ord-btn" ${idx===0?'disabled':''} onclick="moverCatOrdem(${idx},'top')">⏫</button><button type="button" class="ord-btn" ${idx===0?'disabled':''} onclick="moverCatOrdem(${idx},'up')">⬆️</button><button type="button" class="ord-btn" ${idx===total-1?'disabled':''} onclick="moverCatOrdem(${idx},'down')">⬇️</button><button type="button" class="ord-btn" ${idx===total-1?'disabled':''} onclick="moverCatOrdem(${idx},'bottom')">⏬</button></div><div class="grid-3"><button type="button" class="g-btn orange" onclick="editarCategoriaMenu(${idx})">✏️</button><button type="button" class="g-btn ${c.active!==false?'gold':'green'}" onclick="toggleCategoriaMenu(${idx})">${c.active!==false?'⏸':'▶'}</button><button type="button" class="g-btn red" onclick="removerCategoriaMenu(${idx})">🗑️</button></div></div>`).join("");
+    box.innerHTML = menuCatsArr.map((c, idx) => `<div class="op-card ${c.active!==false?'st-pago':'st-cancelado'}"><div class="op-top"><span class="op-id">#${idx+1} ${esc(c.icon||"")} ${esc(c.name)}</span><span class="op-tag ${c.active!==false?'pago':'cancelado'}">${c.active!==false?'ATIVA':'OCULTA'}</span></div><div class="order-bar-4"><button type="button" class="ord-btn" ${idx===0?'disabled':''} onclick="moverCatOrdem(${idx},'top')">⏫</button><button type="button" class="ord-btn" ${idx===0?'disabled':''} onclick="moverCatOrdem(${idx},'up')">⬆️</button><button type="button" class="ord-btn" ${idx===total-1?'disabled':''} onclick="moverCatOrdem(${idx},'down')">⬇️</button><button type="button" class="ord-btn" ${idx===total-1?'disabled':''} onclick="moverCatOrdem(${idx},'bottom')">⏬</button></div><div class="row-3"><button type="button" class="g-btn orange" onclick="editarCategoriaMenu(${idx})">✏️</button><button type="button" class="g-btn ${c.active!==false?'gold':'green'}" onclick="toggleCategoriaMenu(${idx})">${c.active!==false?'⏸':'▶'}</button><button type="button" class="g-btn red" onclick="removerCategoriaMenu(${idx})">🗑️</button></div></div>`).join("");
   }
   async function moverCatOrdem(idx, dir) { let t = dir==="top"?0:(dir==="up"?Math.max(0,idx-1):(dir==="down"?Math.min(menuCatsArr.length-1,idx+1):menuCatsArr.length-1)); if (t===idx) return; const [m] = menuCatsArr.splice(idx,1); menuCatsArr.splice(t,0,m); renderMenuCatsAdmin(); syncCategorySelects(); renderDesCatFilterChips(); await salvarTudoDesigner(true); toast("ORDEM ATUALIZADA!"); }
   function editarCategoriaMenu(idx) { const c = menuCatsArr[idx]; if (!c) return; document.getElementById("cat-edit-idx").value = String(idx); document.getElementById("cat-name").value = c.name||""; document.getElementById("cat-icon").value = c.icon||""; document.getElementById("cat-active").value = c.active!==false?"true":"false"; }
@@ -1096,7 +1091,7 @@
     const dests = [0, 1].map(i => destBase[i] || { id: "destaque-" + (i+1), ativo: false, tipoAcao: "anuncio", tag: "", titulo: "", desc: "", btnTexto: "", valorAcao: "", img: "" });
     document.getElementById("destaques-list").innerHTML = dests.map((d, idx) => {
       const slot = "dest-" + idx, m = parseImgMeta(d.img || ""); IMG_SLOTS_STATE[slot] = { cleanUrl: m.cleanUrl, target: "site", site: m.site, mob: m.mob };
-      return `<div class="card"><div class="card-head"><h3>⭐ DESTAQUE ${idx+1}</h3><span class="badge-pill">${d.ativo?'ATIVO':'OCULTO'}</span></div><div class="grid-3"><div class="field"><label>Status</label><select id="d-ativo-${idx}"><option value="true" ${d.ativo?'selected':''}>Ativo</option><option value="false" ${!d.ativo?'selected':''}>Oculto</option></select></div><div class="field"><label>Formato</label><select id="d-tipo-${idx}"><option value="anuncio" ${d.tipoAcao==='anuncio'||d.tipoAcao==='link'?'selected':''}>Anúncio</option><option value="item" ${d.tipoAcao==='item'?'selected':''}>Combo/Item</option><option value="cupom" ${d.tipoAcao==='cupom'?'selected':''}>Cupom</option></select></div><div class="field"><label>Tag</label><input type="text" id="d-tag-${idx}" class="input upper-input" value="${esc(d.tag)}"></div></div><div class="grid-2"><div class="field"><label>Título</label><input type="text" id="d-tit-${idx}" class="input upper-input" value="${esc(d.titulo)}"></div><div class="field"><label>Botão</label><input type="text" id="d-btn-${idx}" class="input upper-input" value="${esc(d.btnTexto||'ACESSAR')}"></div></div><div class="field"><label>Descrição</label><input type="text" id="d-desc-${idx}" class="input upper-input" value="${esc(d.desc)}"></div><div class="grid-2"><div class="field"><label>Link / ID / Cupom</label><input type="text" id="d-val-${idx}" class="input" value="${esc(d.valorAcao)}"></div><div class="field"><label>Imagem ImgBB</label><input type="text" id="raw-${slot}" class="input" value="${esc(m.cleanUrl)}" oninput="handleImgBBInput('${slot}')"><input type="hidden" id="url-${slot}" value="${esc(d.img||'')}"></div></div><div class="grid-2"><button type="button" class="g-btn orange" onclick="salvarDestaque('${escJs(d.id)}', ${idx})">💾 SALVAR</button><button type="button" class="g-btn red" onclick="excluirDestaque('${escJs(d.id)}', ${idx})">🗑️ OCULTAR</button></div></div>`;
+      return `<div class="card"><div class="card-head"><h3>⭐ DESTAQUE ${idx+1}</h3><span class="badge-pill">${d.ativo?'ATIVO':'OCULTO'}</span></div><div class="row-3"><div class="field"><label>Status</label><select id="d-ativo-${idx}"><option value="true" ${d.ativo?'selected':''}>Ativo</option><option value="false" ${!d.ativo?'selected':''}>Oculto</option></select></div><div class="field"><label>Formato</label><select id="d-tipo-${idx}"><option value="anuncio" ${d.tipoAcao==='anuncio'||d.tipoAcao==='link'?'selected':''}>Anúncio</option><option value="item" ${d.tipoAcao==='item'?'selected':''}>Combo/Item</option><option value="cupom" ${d.tipoAcao==='cupom'?'selected':''}>Cupom</option></select></div><div class="field"><label>Tag</label><input type="text" id="d-tag-${idx}" class="input upper-input" value="${esc(d.tag)}"></div></div><div class="grid-2"><div class="field"><label>Título</label><input type="text" id="d-tit-${idx}" class="input upper-input" value="${esc(d.titulo)}"></div><div class="field"><label>Botão</label><input type="text" id="d-btn-${idx}" class="input upper-input" value="${esc(d.btnTexto||'ACESSAR')}"></div></div><div class="field"><label>Descrição</label><input type="text" id="d-desc-${idx}" class="input upper-input" value="${esc(d.desc)}"></div><div class="grid-2"><div class="field"><label>Link / ID / Cupom</label><input type="text" id="d-val-${idx}" class="input" value="${esc(d.valorAcao)}"></div><div class="field"><label>Imagem ImgBB</label><input type="text" id="raw-${slot}" class="input" value="${esc(m.cleanUrl)}" oninput="handleImgBBInput('${slot}')"><input type="hidden" id="url-${slot}" value="${esc(d.img||'')}"></div></div><div class="row-2"><button type="button" class="g-btn orange" onclick="salvarDestaque('${escJs(d.id)}', ${idx})">💾 SALVAR</button><button type="button" class="g-btn red" onclick="excluirDestaque('${escJs(d.id)}', ${idx})">🗑️ OCULTAR</button></div></div>`;
     }).join("");
   }
   async function salvarDestaque(id, idx) {
@@ -1110,7 +1105,7 @@
   function limparFormBlock() { ["cb-id","cb-badge","cb-title","cb-body","cb-btn-txt","cb-btn-val","cb-img"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; }); setColorProValue("cbBorder", "#FF4F00", false); }
   function renderCustomBlocksList() {
     const box = document.getElementById("custom-blocks-list"); if (!box) return;
-    box.innerHTML = customBlocksArr.length ? customBlocksArr.map((b, idx) => `<div class="op-card ${b.ativo!==false?'st-pago':'st-cancelado'}"><div class="op-top"><span class="op-id">🧩 #${idx+1} ${esc(b.title)}</span><span class="op-tag info">${esc(b.pos||'TOPO')}</span></div><div class="grid-3"><button type="button" class="g-btn orange" onclick="editarCustomBlock('${escJs(b.id)}')">✏️</button><button type="button" class="g-btn ${b.ativo!==false?'gold':'green'}" onclick="toggleCustomBlock('${escJs(b.id)}')">${b.ativo!==false?'⏸':'▶'}</button><button type="button" class="g-btn red" onclick="excluirCustomBlock('${escJs(b.id)}')">🗑️</button></div></div>`).join("") : `<div style="text-align:center; color:var(--muted); font-size:11.5px;">Nenhum bloco livre criado.</div>`;
+    box.innerHTML = customBlocksArr.length ? customBlocksArr.map((b, idx) => `<div class="op-card ${b.ativo!==false?'st-pago':'st-cancelado'}"><div class="op-top"><span class="op-id">🧩 #${idx+1} ${esc(b.title)}</span><span class="op-tag info">${esc(b.pos||'TOPO')}</span></div><div class="row-3"><button type="button" class="g-btn orange" onclick="editarCustomBlock('${escJs(b.id)}')">✏️</button><button type="button" class="g-btn ${b.ativo!==false?'gold':'green'}" onclick="toggleCustomBlock('${escJs(b.id)}')">${b.ativo!==false?'⏸':'▶'}</button><button type="button" class="g-btn red" onclick="excluirCustomBlock('${escJs(b.id)}')">🗑️</button></div></div>`).join("") : `<div style="text-align:center; color:var(--muted); font-size:11.5px;">Nenhum bloco livre criado.</div>`;
   }
   function editarCustomBlock(id) { const b = customBlocksArr.find(x => x.id === id); if (!b) return; ["cb-id","cb-badge","cb-title","cb-body","cb-btn-txt","cb-btn-val","cb-img"].forEach((k,i) => { document.getElementById(k).value = [b.id,b.badge,b.title,b.body,b.btnTxt,b.btnVal,b.img][i] || ""; }); setColorProValue("cbBorder", b.borderColor||"#FF4F00", false); }
   async function salvarCustomBlock() { const title = document.getElementById("cb-title").value.trim().toUpperCase(); if (!title) { toast("INFORME O TÍTULO", true); return; } const exId = document.getElementById("cb-id").value.trim(), imgRaw = document.getElementById("cb-img").value.trim(), obj = { id: exId || ("blk-"+Date.now()), ativo: document.getElementById("cb-ativo").value === "true", pos: document.getElementById("cb-pos").value, device: document.getElementById("cb-device").value, borderColor: getColorPro("cbBorder","#FF4F00"), badge: document.getElementById("cb-badge").value.trim().toUpperCase(), title, body: document.getElementById("cb-body").value.trim(), btnTxt: document.getElementById("cb-btn-txt").value.trim().toUpperCase(), btnAction: document.getElementById("cb-btn-action").value, btnVal: document.getElementById("cb-btn-val").value.trim(), img: imgRaw ? (extractImgBB(imgRaw)||imgRaw) : "" }; const idx = customBlocksArr.findIndex(x => x.id === obj.id); if (idx !== -1) customBlocksArr[idx] = obj; else customBlocksArr.push(obj); renderCustomBlocksList(); limparFormBlock(); await salvarTudoDesigner(true); toast("BLOCO PUBLICADO!"); }
@@ -1145,6 +1140,7 @@
       fontTitle: gv("ed-font-title") || "euro", wtTitle: gv("ed-wt-title") || "800",
       fontBody: gv("ed-font-body") || "robo", wtBody: gv("ed-wt-body") || "600",
       fontBtn: gv("ed-font-btn") || "mont", wtBtn: gv("ed-wt-btn") || "800",
+      upTitle: gb("ed-up-title"), upBox: gb("ed-up-box"), upBtn: gb("ed-up-btn"),
       themePrimary: getColorPro("themePrimary","#FF4F00"), alphaPrimary: getAlphaPro("themePrimary",100),
       themeGold: getColorPro("themeGold","#F5A623"), alphaGold: getAlphaPro("themeGold",100),
       themeSurface: getColorPro("themeSurface","#111114"), alphaSurface: getAlphaPro("themeSurface",100),
