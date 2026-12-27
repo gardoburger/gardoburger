@@ -500,7 +500,7 @@
     </div>
   </div>
 
-  <!-- POP-UP DE PAGAMENTO FINAL -->
+  <!-- POP-UP DE PAGAMENTO FINAL (COM CAMPO DE INDICAÇÃO 1º PEDIDO) -->
   <div class="dyn-popup-bg" id="payment-popup-bg" onclick="if(event.target===this) closePaymentPopup()">
     <div class="dyn-popup-card" style="border-color:var(--green);">
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePaymentPopup()">✕</button>
@@ -508,6 +508,11 @@
         <span class="confirm-badge done">💳 PAGAMENTO DO PEDIDO</span>
         <h3 style="font-family:var(--font-title); font-size:15px; color:#fff;">VALOR FINAL ATUALIZADO</h3>
         <div class="totals" id="pay-pop-totals" style="background:#07070a; border:1px solid var(--border); border-radius:10px; padding:10px;"></div>
+        <div class="field" style="text-align:left; background:#07070a; border:1px dashed rgba(245,166,35,0.45); border-radius:10px; padding:9px;">
+          <label for="cust-ref-code" style="color:var(--gold);">🏁 CÓDIGO DE INDICAÇÃO (OPCIONAL • 1º PEDIDO)</label>
+          <input type="text" id="cust-ref-code" class="input upper-input" placeholder="EX: GARDO-LUCAS" oninput="saveState()">
+          <span style="font-size:10.5px; color:var(--muted); line-height:1.3;">Indicado por um amigo? Cole o código dele aqui para os pontos caírem automaticamente no Paddock após o pagamento.</span>
+        </div>
         <div id="pay-pop-slot" style="width:100%;"></div>
         <button type="button" class="btn-whatsapp" id="btn-confirm-final-order" onclick="finalizeAndDispatchOrder()">✅ FINALIZAR PEDIDO</button>
         <button type="button" class="btn-sec" onclick="closePaymentPopup()">← VOLTAR À SACOLA</button>
@@ -1252,7 +1257,7 @@
     gUrl: EMP_GOOGLE_URL, gNota: "5.0", gMeta: "Nota máxima no Google • Clientes reais em Goiânia",
     reviews: [
       { nome: "Cliente Google", texto: "O X-Suzuka é surreal! Carne suculenta no ponto certo, chegou super quente e o Molho Supremo faz toda a diferença." },
-      { nome: "Cliente Google", texto: "Melhor hambúrguer artesanal do Urias Magalhães. Entrega muito rápida, embalagem caprichada e a Batata Suprema é viciante." },
+      { nome: "Cliente Google", texto: "Melhor hambúrguer artesanal do Urias Magalhães. Entrega muito rápida, embalagem caprichada e o bacon no ponto perfeito." },
       { nome: "Cliente Google", texto: "Atendimento excelente no WhatsApp e o pão brioche selado na manteiga dá outro nível ao lanche. Recomendo demais!" }
     ],
     pillars: [
@@ -1432,7 +1437,7 @@
     if (cBox && cImg) { if (d.chefImg) { cImg.src = d.chefImg; cBox.classList.add("show"); } else { cImg.removeAttribute("src"); cBox.classList.remove("show"); } }
   }
 
-  /* CÁLCULO AUTOMÁTICO DE DISTÂNCIA (3 FAIXAS + MODO CHUVA + TEMPO ESTIMADO) */
+  /* CÁLCULO AUTOMÁTICO DE DISTÂNCIA */
   function haversineRoadKm(lat1, lng1, lat2, lng2) {
     const R = 6371, rad = x => x * Math.PI / 180;
     const dLat = rad(lat2 - lat1), dLng = rad(lng2 - lng1);
@@ -1759,7 +1764,7 @@
     openBottomTab("sacola");
   }
 
-  /* BUSCA DE ENDEREÇO COM BRASILAPI V2 + FALLBACK VIACEP/NOMINATIM */
+  /* BUSCA DE ENDEREÇO */
   function buscarEnderecoDinamico(ctx) {
     const ids = ctx === "paddock" ? { s: "pd-addr-search", l: "pd-addr-suggest-list", m: "pd-cep-msg", cep: "pd-cli-cep", rua: "pd-cli-rua", bai: "pd-cli-bairro" }
       : (ctx === "edit" ? { s: "ed-addr-search", l: "ed-addr-suggest-list", m: "ed-cep-msg", cep: "ed-cli-cep", rua: "ed-cli-rua", bai: "ed-cli-bairro" }
@@ -2004,7 +2009,6 @@
   function addCrossSellItem(id, btn) { pauseCrossSellTimer(); addItem(id); if (btn) { btn.textContent = "✓ ADICIONADO"; btn.disabled = true; btn.className = "btn-green cs-add-btn"; } }
   function proceedAfterCrossSell() { clearInterval(csTimer); document.getElementById("crosssell-popup-bg").classList.remove("open"); openPaymentPopup(); }
 
-  /* CHECKOUT AUTOMÁTICO PAGBANK (LINK DIRETO COM VALOR EXATO) */
   async function gerarLinkPagBankCartao(valor) {
     const box = document.getElementById("pb-auto-slot");
     if (!box) return;
@@ -2072,6 +2076,7 @@
     isSubmittingOrder = true; csShownForOrder = false;
     const fin = calcCartFinancials();
     const phone = document.getElementById("cust-phone").value.trim(), name = document.getElementById("cust-name").value.trim().toUpperCase(), cpf = document.getElementById("cust-cpf").value.trim();
+    const refCode = (document.getElementById("cust-ref-code")?.value || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
     const now = new Date(), dataStr = now.toLocaleDateString("pt-BR"), horaStr = now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
     const pedidoId = "G-" + String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0") + String(now.getSeconds()).padStart(2, "0");
     let servicoStr = orderMode === "delivery" ? "Entrega" : "Retirar na loja";
@@ -2085,18 +2090,21 @@
     }
     const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Pix";
     const val1 = isSplit ? Math.max(0, Math.min(fin.finalVal, parseDec(document.getElementById("pay-val-1")?.value || 0))) : fin.finalVal, val2 = isSplit ? Math.max(0, Number((fin.finalVal - val1).toFixed(2))) : 0;
-    const troco = orderMode === "retirada" ? document.getElementById("cust-troco").value.trim() : "", obs = document.getElementById("cust-obs").value.trim();
+    const troco = orderMode === "retirada" ? document.getElementById("cust-troco").value.trim() : "";
+    const obsRaw = document.getElementById("cust-obs").value.trim();
+    const obs = refCode ? (obsRaw ? `${obsRaw} | [REF:${refCode}]` : `[REF:${refCode}]`) : obsRaw;
     const paySummary = isSplit ? `${pay} (R$ ${fmtNum(val1)}) + ${pay2} (R$ ${fmtNum(val2)})` : pay;
     let prodBlock = "", itensTele = [];
     Object.entries(cart).forEach(([id, q]) => { const it = MENU.find(x => x.id === id); if (!it) return; prodBlock += `${q}x ${it.name} - R$ ${fmtNum(it.price * q)}\n`; itensTele.push({ id: it.id, name: it.name, cat: it.cat, price: it.price, qty: q }); });
     const deliveryStr = orderMode === "retirada" ? "0,00" : ((fin.isConsult || fin.isUnset) ? "A consultar" : fmtNum(fin.freightVal)), totalStr = (fin.isConsult || fin.isUnset) ? `${fmtNum(Math.max(0, fin.sub - fin.discTotal))} + Frete` : fmtNum(fin.finalVal);
 
-    const payload = { action: "registrarPedido", pedidoId, cliente: name, whatsapp: phone, cpf, servico: servicoStr, itens: itensTele, cupom: activeCoupon || "", subtotal: Number(fin.sub.toFixed(2)), desconto: Number(fin.discTotal.toFixed(2)), frete: Number(fin.freightVal.toFixed(2)), total: Number(fin.finalVal.toFixed(2)), pagamento: paySummary, bairro: bairroGeo, cep: cepGeo, rua: ruaGeo, numero: numGeo, complemento: compGeo, referencia: refGeo, lat: latGeo, lng: lngGeo };
+    const payload = { action: "registrarPedido", pedidoId, cliente: name, whatsapp: phone, cpf, refCode, servico: servicoStr, itens: itensTele, cupom: activeCoupon || "", subtotal: Number(fin.sub.toFixed(2)), desconto: Number(fin.discTotal.toFixed(2)), frete: Number(fin.freightVal.toFixed(2)), total: Number(fin.finalVal.toFixed(2)), pagamento: paySummary, bairro: bairroGeo, cep: cepGeo, rua: ruaGeo, numero: numGeo, complemento: compGeo, referencia: refGeo ? `${refGeo}${refCode ? " [REF:" + refCode + "]" : ""}` : (refCode ? `[REF:${refCode}]` : ""), lat: latGeo, lng: lngGeo };
     const comanda = montarComandaOficial({ pedidoId, dataStr, horaStr, servico: servicoStr, cliente: name, whatsapp: phone, regiao: regiaoGeo, cep: cepGeo, rua: ruaGeo, numero: numGeo, complemento: compGeo, bairro: bairroGeo, referencia: refGeo, pagamento: paySummary, troco, status: "PENDENTE", obs, prodBlock, subtotal: fin.sub, desconto: fin.discTotal, deliveryStr, totalStr });
     lastOrderWaUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(comanda)}`;
 
     try { const arr = JSON.parse(localStorage.getItem(MY_ORDERS_KEY) || "[]"); arr.unshift(pedidoId); localStorage.setItem(MY_ORDERS_KEY, JSON.stringify([...new Set(arr)].slice(0, 20))); } catch (e) {}
-    cart = {}; activeCoupon = null; syncCouponInputUI(); saveState(); renderMenu();
+    cart = {}; activeCoupon = null; const refEl = document.getElementById("cust-ref-code"); if (refEl) refEl.value = "";
+    syncCouponInputUI(); saveState(); renderMenu();
 
     fetch(API_URL, { method: "POST", redirect: "follow", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
       .then(() => { broadcastEcossistema("cardapio"); carregarMeusPedidos(); }).catch(() => {}).finally(() => { isSubmittingOrder = false; });
@@ -2225,7 +2233,7 @@
   }
   function pedirNovamente(pedidoId) { const p = myOrdersCache.find(x => x.id === pedidoId); if (!p || !Array.isArray(p.itens)) return; p.itens.forEach(it => { const m = MENU.find(x => x.id === it.id && x.ativo && !x.pausado); if (m) cart[m.id] = (cart[m.id] || 0) + Number(it.qty || 1); }); saveState(); renderMenu(); openBottomTab("sacola"); }
 
-  /* CENTRAL GERENCIAL ADM (5 ABAS: PEDIDOS, PEDIDO ADM, CUPONS, MSGS, PAINÉIS) */
+  /* CENTRAL GERENCIAL ADM */
   function openAdmAuth() {
     if (!ADMIN_PIN) { try { ADMIN_PIN = localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) {} }
     if (ADMIN_PIN) { openAppView("adm"); return; }
@@ -2262,7 +2270,6 @@
     });
   }
 
-  /* ABA ADM 2: PEDIDO MANUAL */
   function admPopulateManualItems(force) {
     const sel = document.getElementById("adm-m-item");
     if (!sel || (!force && document.activeElement === sel)) return;
@@ -2372,7 +2379,6 @@
     toast(`PEDIDO ${stFinal} REGISTRADO!`); broadcastEcossistema("adm"); await refreshAdmLive(false); switchAdmTab("live");
   }
 
-  /* ABA ADM 3: CUPONS */
   function admCupomExpiraIso(c) {
     if (!c) return "";
     if (c.expiraExpediente) return String(c.expiraExpediente).slice(0, 10);
@@ -2450,7 +2456,6 @@
     delete CUPONS[code]; admRenderCupons(); broadcastEcossistema("adm"); toast("CUPOM EXCLUÍDO!");
   }
 
-  /* ABA ADM 4: MSGS & POP-UP */
   function renderExtraMsgsAdm() {
     const box = document.getElementById("adm-extra-msgs-list"), arr = Array.isArray(SITE_CFG.admExtraMsgs) ? SITE_CFG.admExtraMsgs : [];
     if (!box) return;
@@ -2495,7 +2500,6 @@
   }
   function handleAdmSearchInput(el) { if (!el) return; const raw = el.value.trim(); if (/^\+?55[\s\d()-]{8,}$/.test(raw)) el.value = formatWhatsGardo(raw, true); renderAdmLiveOrders(); }
 
-  /* ABA ADM 1: FILA AO VIVO + ATRIBUIR FRETE & ENVIAR LINK PAGBANK */
   async function refreshAdmLive(showToast) {
     if (!ADMIN_PIN) return;
     try {
@@ -2625,6 +2629,7 @@
         freightVer: 2,
         addrSearched: (document.getElementById("addr-search")?.value || "").trim(),
         cart, orderMode, activeCoupon,
+        refCode: (document.getElementById("cust-ref-code")?.value || "").trim().toUpperCase(),
         name: document.getElementById("cust-name").value,
         cpf: document.getElementById("cust-cpf").value,
         phone: document.getElementById("cust-phone").value,
@@ -2645,28 +2650,37 @@
   }
   function loadState() {
     try {
-      const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (!d) return;
-      if (d.cart) cart = d.cart;
-      if (d.orderMode) orderMode = d.orderMode;
-      activeCoupon = (d.activeCoupon && isCouponEligible(d.activeCoupon)) ? d.activeCoupon : null;
-      syncCouponInputUI();
-      ["name","cpf","phone","cep","rua","bairro","num","comp","ref","troco","obs"].forEach(k => {
-        const el = document.getElementById("cust-" + k); if (el && d[k]) el.value = d[k];
-      });
-      setMode(orderMode, true);
-      if (d.pay) { const pEl = document.getElementById("pay-method"); if (pEl && Array.from(pEl.options).some(o => o.value === d.pay)) pEl.value = d.pay; }
-      if (d.freightVer === 2 && d.addrSearched && d.lat && d.lng) {
-        const sEl = document.getElementById("addr-search"); if (sEl) sEl.value = d.addrSearched;
-        document.getElementById("cust-lat").value = d.lat;
-        document.getElementById("cust-lng").value = d.lng;
-        atualizarFreteAutomaticoPorCoords(d.lat, d.lng);
-      } else {
-        document.getElementById("cust-lat").value = "";
-        document.getElementById("cust-lng").value = "";
-        document.getElementById("freight-select").value = "";
-        lastCalcDistKm = null;
-        isFreightTier3 = false;
-        updateFreightAutoCardUI();
+      const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (d) {
+        if (d.cart) cart = d.cart;
+        if (d.orderMode) orderMode = d.orderMode;
+        activeCoupon = (d.activeCoupon && isCouponEligible(d.activeCoupon)) ? d.activeCoupon : null;
+        syncCouponInputUI();
+        ["name","cpf","phone","cep","rua","bairro","num","comp","ref","troco","obs"].forEach(k => {
+          const el = document.getElementById("cust-" + k); if (el && d[k]) el.value = d[k];
+        });
+        if (d.refCode) { const rc = document.getElementById("cust-ref-code"); if (rc) rc.value = d.refCode; }
+        setMode(orderMode, true);
+        if (d.pay) { const pEl = document.getElementById("pay-method"); if (pEl && Array.from(pEl.options).some(o => o.value === d.pay)) pEl.value = d.pay; }
+        if (d.freightVer === 2 && d.addrSearched && d.lat && d.lng) {
+          const sEl = document.getElementById("addr-search"); if (sEl) sEl.value = d.addrSearched;
+          document.getElementById("cust-lat").value = d.lat;
+          document.getElementById("cust-lng").value = d.lng;
+          atualizarFreteAutomaticoPorCoords(d.lat, d.lng);
+        } else {
+          document.getElementById("cust-lat").value = "";
+          document.getElementById("cust-lng").value = "";
+          document.getElementById("freight-select").value = "";
+          lastCalcDistKm = null;
+          isFreightTier3 = false;
+          updateFreightAutoCardUI();
+        }
+      }
+      /* CAPTURA AUTOMÁTICA DE CÓDIGO DE INDICAÇÃO NA URL (?ref=GARDO-...) */
+      const urlRef = new URLSearchParams(window.location.search).get("ref");
+      if (urlRef) {
+        const rc = document.getElementById("cust-ref-code");
+        if (rc) { rc.value = urlRef.trim().toUpperCase().replace(/[^A-Z0-9-]/g, ""); saveState(); }
       }
     } catch (e) {}
   }
