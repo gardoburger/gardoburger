@@ -250,18 +250,19 @@
     /* PADDOCK PREMIUM CLIENTE */
     .pd-hero-card { background: linear-gradient(155deg, #1b1407 0%, #0e0e12 72%); border: 1.5px solid rgba(245,166,35,0.65); border-radius: 16px; padding: 14px 12px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 10px; box-shadow: 0 10px 28px rgba(0,0,0,0.65); }
     .pd-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .pd-tier-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(245,166,35,0.14); border: 1px solid rgba(245,166,35,0.45); color: var(--gold); padding: 3px 9px; border-radius: 999px; font-family: var(--font-accent); font-size: 10px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; }
-    .pd-user-name { font-family: var(--font-accent); font-size: 17px; font-weight: 900; color: #fff; margin-top: 5px; line-height: 1.15; letter-spacing: 0.2px; }
+    .pd-tier-badge { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; background: rgba(245,166,35,0.14); border: 1px solid rgba(245,166,35,0.45); color: var(--gold); padding: 6px 11px; border-radius: 11px; font-family: var(--font-accent); font-size: 10.5px; font-weight: 900; letter-spacing: 0.4px; text-transform: uppercase; line-height: 1.2; }
+    .pd-tier-badge .pd-tier-sub { color: #fde68a; font-size: 9.5px; font-weight: 800; }
+    .pd-user-name { font-family: var(--font-accent); font-size: 17px; font-weight: 900; color: #fff; margin-top: 7px; line-height: 1.15; letter-spacing: 0.2px; }
     .pd-top-acts { display: flex; gap: 5px; flex-shrink: 0; }
     .pd-ico-btn { width: 34px; min-width: 34px; height: 32px; min-height: 32px; padding: 0; border-radius: 9px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #fff; font-size: 14px; }
     .pd-exit-btn { width: auto; height: 32px; min-height: 32px; padding: 0 10px; border-radius: 9px; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.4); color: #fca5a5; font-size: 10.5px; font-weight: 900; }
 
     .pd-kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .pd-kpi-card { background: rgba(7,7,10,0.88); border: 1px solid var(--border); border-radius: 12px; padding: 10px 10px 9px; display: flex; flex-direction: column; gap: 4px; text-align: left; }
+    .pd-kpi-card { background: rgba(7,7,10,0.88); border: 1px solid var(--border); border-radius: 12px; padding: 10px 10px 9px; display: flex; flex-direction: column; gap: 5px; text-align: left; }
     .pd-kpi-card.pts { border-top: 2.5px solid var(--gold); }
     .pd-kpi-card.cb { border-top: 2.5px solid var(--green); }
-    .pd-kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-    .pd-kpi-lbl { font-family: var(--font-accent); font-size: 9.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .pd-kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: nowrap; }
+    .pd-kpi-lbl { font-family: var(--font-accent); font-size: 9.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
     .pd-kpi-val { font-family: var(--font-accent); font-size: 21px; font-weight: 900; color: #fff; line-height: 1.1; letter-spacing: -0.3px; }
     .pd-kpi-card.cb .pd-kpi-val { color: #4ade80; }
     .pd-kpi-sub { font-size: 10.5px; color: var(--muted); font-weight: 500; }
@@ -270,9 +271,10 @@
     .pd-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .pd-sec-lbl { font-family: var(--font-accent); font-size: 10.5px; font-weight: 800; color: #e4e4ec; text-transform: uppercase; letter-spacing: 0.5px; }
 
-    .pd-prog-wrap { background: rgba(7,7,10,0.72); border: 1px solid #22222b; border-radius: 11px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; }
-    .pd-prog-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: #e4e4ec; font-weight: 700; }
-    .pd-prog-bar { width: 100%; height: 7px; background: #1e1e26; border-radius: 999px; overflow: hidden; }
+    .pd-prog-wrap { background: rgba(7,7,10,0.72); border: 1px solid #22222b; border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .pd-prog-top { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; font-size: 11.5px; color: #e4e4ec; font-weight: 700; line-height: 1.25; }
+    .pd-prog-miss { color: var(--orange); font-weight: 900; font-size: 11px; }
+    .pd-prog-bar { width: 100%; height: 7px; background: #1e1e26; border-radius: 999px; overflow: hidden; margin-top: 2px; }
     .pd-prog-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold)); border-radius: 999px; transition: width 0.35s ease; }
 
     .cluster-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; align-items: stretch; }
@@ -284,6 +286,20 @@
     .cluster-pill.active { border: 1.5px solid var(--gold); background: linear-gradient(180deg, rgba(245,166,35,0.22) 0%, rgba(255,79,0,0.08) 100%); box-shadow: 0 0 12px rgba(245,166,35,0.22); }
     .cluster-pill.active .cl-name { color: #fff; }
     .cluster-pill.active .cl-min { color: #fde68a; }
+
+    /* LINHA DO TEMPO DE RECOMPENSAS POR PONTOS */
+    .pd-tl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+    .pd-tl-box { position: relative; padding: 4px 0 2px; }
+    .pd-tl-track { position: absolute; left: 9%; right: 9%; top: 34px; height: 6px; background: #24242f; border-radius: 999px; overflow: hidden; z-index: 1; }
+    .pd-tl-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold)); border-radius: 999px; transition: width 0.35s ease; }
+    .pd-tl-nodes { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+    .pd-tl-node { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+    .pd-tl-pts { font-family: var(--font-accent); font-size: 8.5px; font-weight: 900; color: var(--muted); white-space: nowrap; }
+    .pd-tl-node.unlocked .pd-tl-pts { color: var(--gold); }
+    .pd-tl-circle { width: 28px; height: 28px; border-radius: 50%; background: #14141b; border: 2px solid #323240; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+    .pd-tl-node.unlocked .pd-tl-circle { background: rgba(34,197,94,0.18); border-color: var(--green); box-shadow: 0 0 10px rgba(34,197,94,0.35); }
+    .pd-tl-lbl { font-size: 8.5px; font-weight: 800; color: #a6a6b8; line-height: 1.15; }
+    .pd-tl-node.unlocked .pd-tl-lbl { color: #fff; }
 
     .pd-ref-card { background: linear-gradient(145deg, #160d07 0%, #0e0e12 75%); border: 1px solid rgba(255,79,0,0.5); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
     .pd-ref-code-box { background: #060609; border: 1px dashed var(--orange); border-radius: 10px; padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -1252,7 +1268,7 @@
       </div>
     </div>
   </div>
-     <script>
+<script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const WHATSAPP_NUM = "5562982851065";
   const LOJA_GEO = { lat: -16.6432, lng: -49.2869, nome: "GARDO BURGER", end: "Rua Tupi, Qd 27 Lt 23, Setor Urias Magalhaes, Goiania - GO" };
@@ -1262,11 +1278,18 @@
   const DIAS_EXTENSO = ["DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"];
 
   const CLUSTERS_5 = [
-    { nome: "COBRE", ico: "🔸️", minPts: 0, pct: 0 },
+    { nome: "COBRE", ico: "🔶", minPts: 0, pct: 0 },
     { nome: "BRONZE", ico: "🥉", minPts: 50, pct: 3 },
     { nome: "PRATA", ico: "🥈", minPts: 120, pct: 5 },
     { nome: "OURO", ico: "🥇", minPts: 220, pct: 8 },
     { nome: "RUBI", ico: "💰", minPts: 350, pct: 12 }
+  ];
+  const REWARD_TIMELINE = [
+    { pts: 50, label: "Molho Extra", shortPts: "50 pts" },
+    { pts: 65, label: "Bacon Duplo", shortPts: "65 pts" },
+    { pts: 100, label: "5% OFF", shortPts: "100 pts" },
+    { pts: 150, label: "8% OFF", shortPts: "150 pts" },
+    { pts: 200, label: "12% OFF", shortPts: "200+ pts" }
   ];
   function getClusterByMonthPts(ptsMes) { let cur = CLUSTERS_5[0]; CLUSTERS_5.forEach(c => { if (Number(ptsMes || 0) >= c.minPts) cur = c; }); return cur; }
 
@@ -2195,11 +2218,15 @@
     },
     clusters: {
       t: "👑 NÍVEIS VIP (DESCONTO FIXO)",
-      b: "Quanto mais pontos você acumula no mês atual, maior o seu nível e o <strong>desconto fixo automático</strong> aplicado em todos os seus pedidos:<br><br>♣️ <strong>COBRE:</strong> 0+ pts (0% OFF)<br>♦️ <strong>BRONZE:</strong> 50+ pts (3% OFF fixo)<br>♥️ <strong>PRATA:</strong> 120+ pts (5% OFF fixo)<br>♠️ <strong>OURO:</strong> 220+ pts (8% OFF fixo)<br>💰 <strong>RUBI:</strong> 350+ pts (12% OFF fixo)"
+      b: "Quanto mais pontos você acumula no mês atual, maior o seu nível e o <strong>desconto fixo automático</strong> aplicado em todos os seus pedidos:<br><br>🔶 <strong>COBRE:</strong> 0+ pts (0% OFF)<br>🥉 <strong>BRONZE:</strong> 50+ pts (3% OFF fixo)<br>🥈 <strong>PRATA:</strong> 120+ pts (5% OFF fixo)<br>🥇 <strong>OURO:</strong> 220+ pts (8% OFF fixo)<br>💰 <strong>RUBI:</strong> 350+ pts (12% OFF fixo)"
+    },
+    recompensas: {
+      t: "🎁 LINHA DO TEMPO DE RECOMPENSAS",
+      b: "Conforme seus <strong>Pontos Ativos</strong> crescem, você destrava recompensas exclusivas para resgatar no seu pedido:<br><br>• <strong>50 pts:</strong> Molho Supremo Extra<br>• <strong>65 pts:</strong> Bacon Duplo<br>• <strong>100 pts:</strong> 5% OFF no pedido<br>• <strong>150 pts:</strong> 8% OFF no pedido<br>• <strong>200+ pts:</strong> 12% OFF no pedido<br><br>Os cadeados (🔒) abrem automaticamente (🔓) assim que você atinge cada meta!"
     },
     indique: {
       t: "🏁 INDIQUE & GANHE",
-      b: "Envie seu código pessoal para amigos que ainda não pediram na GARDO BURGER.<br><br>Quando eles fizerem o <strong>1º pedido</strong> colando seu código (ou acessando pelo seu link), seus pontos extras caem <strong>automaticamente</strong> na sua conta assim que o pedido for pago!"
+      b: "Envie seu código pessoal para amigos que ainda não pediram na GARDO BURGER.<br><br>Quando eles fizerem o <strong>1º pedido</strong> colando seu código (ou acessando pelo seu link), você pode ganhar de <strong>15 a 50 pontos</strong> automaticamente na sua conta assim que o pedido for pago!"
     },
     extrato: {
       t: "🧾 HISTÓRICO DE PONTOS & CASHBACK",
@@ -2287,6 +2314,23 @@
     const progPct = nextCl ? Math.min(100, Math.round((ptsMes / nextCl.minPts) * 100)) : 100;
     const refCode = getClientRefCode(cli?.nome);
 
+    const maxTlPts = REWARD_TIMELINE[REWARD_TIMELINE.length - 1].pts;
+    const tlPct = Math.min(100, Math.round((pts / maxTlPts) * 100));
+    const timelineHtml = `
+      <div class="pd-tl-box">
+        <div class="pd-tl-track"><div class="pd-tl-fill" style="width:${tlPct}%;"></div></div>
+        <div class="pd-tl-nodes">
+          ${REWARD_TIMELINE.map(step => {
+            const unl = pts >= step.pts;
+            return `<div class="pd-tl-node ${unl ? 'unlocked' : ''}">
+              <span class="pd-tl-pts">${step.shortPts}</span>
+              <span class="pd-tl-circle">${unl ? '🔓' : '🔒'}</span>
+              <span class="pd-tl-lbl">${step.label}</span>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>`;
+
     const clustersHtml = `<div class="cluster-grid">${CLUSTERS_5.map(c => `
       <div class="cluster-pill ${c.nome === cl.nome ? 'active' : ''}">
         <span class="cl-ico">${c.ico}</span>
@@ -2312,7 +2356,10 @@
       <div class="pd-hero-card">
         <div class="pd-top-row">
           <div style="min-width:0;">
-            <span class="pd-tier-badge">${cl.ico} NÍVEL ${cl.nome} • ${cl.pct}% OFF FIXO</span>
+            <span class="pd-tier-badge">
+              <span>${cl.ico} NÍVEL ${cl.nome}</span>
+              <span class="pd-tier-sub">${cl.pct}% OFF FIXO</span>
+            </span>
             <div class="pd-user-name">${esc(cli?.nome || "PILOTO VIP")}</div>
           </div>
           <div class="pd-top-acts">
@@ -2343,7 +2390,7 @@
         <div class="pd-prog-wrap">
           <div class="pd-prog-top">
             <span>${nextCl ? `Próximo nível: <strong style="color:var(--gold);">${nextCl.ico} ${nextCl.nome} (${nextCl.pct}% OFF)</strong>` : "👑 <strong style='color:var(--gold);'>NÍVEL MÁXIMO ATINGIDO (12% OFF)!</strong>"}</span>
-            <span style="color:var(--orange); font-weight:900;">${nextCl ? `Faltam ${faltaPts} pts` : "100%"}</span>
+            <span class="pd-prog-miss">${nextCl ? `Faltam ${faltaPts} pts` : "100% concluído"}</span>
           </div>
           <div class="pd-prog-bar"><div class="pd-prog-fill" style="width:${progPct}%;"></div></div>
         </div>
@@ -2359,12 +2406,20 @@
         <button type="button" class="btn-orange" style="min-height:40px; font-family:var(--font-accent); letter-spacing:0.4px;" onclick="abrirEdicaoPerfilCliente()">✏️ ATUALIZAR DADOS & SENHA</button>
       </div>
 
+      <div class="pd-tl-card">
+        <div class="pd-sec-head">
+          <span class="pd-sec-lbl">🎁 LINHA DO TEMPO DE RECOMPENSAS</span>
+          <button type="button" class="pd-info-btn" aria-label="Sobre recompensas" onclick="openPaddockHelp('recompensas')">i</button>
+        </div>
+        ${timelineHtml}
+      </div>
+
       <div class="pd-ref-card">
         <div class="pd-sec-head">
           <span class="pd-sec-lbl" style="color:var(--gold);">🏁 INDIQUE AMIGOS & GANHE PONTOS</span>
           <button type="button" class="pd-info-btn" aria-label="Sobre indicação" onclick="openPaddockHelp('indique')">i</button>
         </div>
-        <p style="font-size:12px; color:var(--muted); line-height:1.38;">Compartilhe seu código pessoal. Quando um amigo fizer o <strong>1º pedido</strong> na GARDO BURGER, seus pontos caem automaticamente!</p>
+        <p style="font-size:12px; color:var(--muted); line-height:1.38;">Compartilhe seu código pessoal. Quando um amigo fizer o <strong>1º pedido</strong> na GARDO BURGER, você pode ganhar de <strong>15 a 50 pontos</strong> automaticamente!</p>
         <div class="pd-ref-code-box">
           <span class="pd-ref-code">${esc(refCode)}</span>
           <button type="button" class="btn-sec" style="width:auto; min-height:32px; height:32px; padding:0 11px; font-size:10.5px;" onclick="copiarCodigoIndicacaoCliente('${escJs(refCode)}')">📋 COPIAR</button>
@@ -2898,5 +2953,3 @@
 </script>
 </body>
 </html>
-
-     
