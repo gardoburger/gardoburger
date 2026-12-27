@@ -186,6 +186,19 @@
     .upper-input { text-transform: uppercase; }
     textarea { resize: none; height: 60px; min-height: 60px; line-height: 1.35; }
 
+    .pd-toggle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .pd-toggle-item {
+      display: flex; align-items: center; gap: 7px; background: #060609;
+      border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px;
+      font-size: 10.5px; font-weight: 800; color: #e4e4ec; cursor: pointer;
+    }
+    .pd-toggle-item input { width: 16px; height: 16px; accent-color: var(--orange); flex-shrink: 0; }
+    .tl-step-edit {
+      display: grid; grid-template-columns: 74px 1fr; gap: 6px; align-items: center;
+      background: #060609; border: 1px solid var(--border); border-radius: 8px; padding: 6px;
+    }
+    .tl-step-edit input { height: 32px; min-height: 32px; padding: 4px 7px; font-size: 11.5px; }
+
     /* PRESETS GARDO + LIVE STAGE + ANIMAÇÕES */
     .preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
     @media (min-width: 680px) { .preset-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -213,7 +226,6 @@
     .live-stage-price { font-size: 13px; font-weight: 900; white-space: nowrap; flex-shrink: 0; }
     .live-stage-cta { font-size: 8.5px; font-weight: 900; padding: 5px 7px; white-space: nowrap; flex-shrink: 0; }
 
-    /* ANIMAÇÕES DO PREVIEW AO VIVO */
     @keyframes gFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
     @keyframes gPulse { 0%,100%{box-shadow:0 0 0 0 rgba(255,79,0,0.5)} 50%{box-shadow:0 0 18px 2px rgba(255,79,0,0.45)} }
     @keyframes gBounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
@@ -376,7 +388,7 @@
               </div>
             </div>
 
-            <!-- NOVO: ESTÚDIO DE ANIMAÇÕES & EFEITOS GLOBAIS (MOTION FX) -->
+            <!-- ESTÚDIO DE ANIMAÇÕES & EFEITOS GLOBAIS (MOTION FX) -->
             <div class="card" style="border-color:rgba(245,166,35,0.45);">
               <div class="card-head">
                 <h3 class="help-title" onclick="showHelp('motion')">🎬 ANIMAÇÕES & EFEITOS GLOBAIS <i class="help-dot">i</i></h3>
@@ -663,8 +675,59 @@
             </div>
           </section>
 
-          <!-- MENU 4 — POP-UPS & CROSS-SELL -->
+          <!-- MENU 4 — POP-UPS, PADDOCK UI & CROSS-SELL -->
           <section id="tab-popups" class="d-panel">
+            <!-- CONTROLE TOTAL DO PADDOCK DO CLIENTE -->
+            <div class="card" style="border-color:rgba(245,166,35,0.6);">
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('paddockUi')">🏆 PADDOCK DO CLIENTE (UI & CONTROLE TOTAL) <i class="help-dot">i</i></h3>
+                <span class="badge-pill">NO-CODE</span>
+              </div>
+
+              <div class="pd-toggle-grid">
+                <label class="pd-toggle-item"><input type="checkbox" id="pd-ui-kpi-pts" checked> Card Pontos Ativos</label>
+                <label class="pd-toggle-item"><input type="checkbox" id="pd-ui-kpi-cb" checked> Card Cashback</label>
+                <label class="pd-toggle-item"><input type="checkbox" id="pd-ui-prog" checked> Barra de Progresso</label>
+                <label class="pd-toggle-item"><input type="checkbox" id="pd-ui-clusters" checked> Trilha de Níveis</label>
+                <label class="pd-toggle-item"><input type="checkbox" id="pd-ui-tl" checked> Linha do Tempo</label>
+                <label class="pd-toggle-item"><input type="checkbox" id="pd-ui-ref" checked> Indique & Ganhe</label>
+                <label class="pd-toggle-item" style="grid-column:1/-1;"><input type="checkbox" id="pd-ui-ext" checked> Extrato de Movimentações</label>
+              </div>
+
+              <div class="grid-3">
+                <div class="field">
+                  <label for="pd-ui-info-mode">Botões (i)</label>
+                  <select id="pd-ui-info-mode">
+                    <option value="compact">Discreto (16px)</option>
+                    <option value="modal">Modal Detalhado</option>
+                    <option value="hidden">Ocultar (i)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pd-ui-prog-mode">Barra Progresso</label>
+                  <select id="pd-ui-prog-mode" onchange="togglePdCustomGoalInput()">
+                    <option value="tier">Até Próximo Nível</option>
+                    <option value="custom">Meta Manual (Pts)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pd-ui-prog-goal">Meta Manual</label>
+                  <input type="number" id="pd-ui-prog-goal" class="input" min="10" max="5000" value="350">
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="field"><label for="pd-ui-ref-min">Indique Mín (Pts)</label><input type="number" id="pd-ui-ref-min" class="input" min="0" max="500" value="15"></div>
+                <div class="field"><label for="pd-ui-ref-max">Indique Máx (Pts)</label><input type="number" id="pd-ui-ref-max" class="input" min="1" max="500" value="50"></div>
+                <div class="field"><label for="pd-ui-prog-show-pct">Exibir %</label><select id="pd-ui-prog-show-pct"><option value="true">Sim</option><option value="false">Não</option></select></div>
+              </div>
+
+              <div class="field">
+                <label>Marcos da Linha do Tempo (Pontos + Prêmio)</label>
+                <div id="pd-tl-editor-list" style="display:flex; flex-direction:column; gap:5px;"></div>
+              </div>
+            </div>
+
             <div class="card" style="border-color:rgba(255,79,0,0.45);">
               <div class="card-head"><h3 class="help-title" onclick="showHelp('crosssell')">🔥 CROSS-SELL DA SACOLA <i class="help-dot">i</i></h3><span class="badge-pill">CONVERSÃO</span></div>
               <div class="row-2">
@@ -764,6 +827,7 @@
     cardapio: { t: "🍔 ESTÚDIO UNIFICADO DO CARDÁPIO", b: "1 único editor para todos os produtos: filtre por categoria, selecione o item, ajuste foto (Zoom/X/Y/Brilho/Contraste/Saturação), Tag, Selo e Bandeira F1. Você pode salvar só o item ou replicar o estilo para toda a categoria ou cardápio em 1 clique." },
     cats: { t: "📂 CATEGORIAS DO CARDÁPIO", b: "Crie, renomeie, troque emojis, reordene ou oculte as abas de categorias exibidas no topo do cardápio." },
     blocos: { t: "🧩 BLOCOS LIVRES (CMS)", b: "Crie banners promocionais personalizados no topo ou rodapé do cardápio com botão de ação direta (aplicar cupom, abrir sacola, WhatsApp ou link)." },
+    paddockUi: { t: "🏆 PADDOCK DO CLIENTE (UI & CONTROLE TOTAL)", b: "Controla tudo o que aparece na aba Paddock do cliente: visibilidade de cada card, modo dos botões (i), cálculo da barra de progresso (próximo nível ou meta manual), faixa de indicação (ex.: 15 a 50 pts) e os 5 marcos da Linha do Tempo." },
     crosssell: { t: "🔥 CROSS-SELL DA SACOLA", b: "Configura a oferta automática que aparece antes do pagamento (ex: Dobro de Bacon e Molho Extra) com timer configurável para aumentar o ticket médio." },
     welcome: { t: "🏆 POP-UP BOAS-VINDAS PADDOCK", b: "Define a mensagem inicial de incentivo ao cadastro no clube de pontos, duração do timer e trava máxima de desconto combinado." },
     popups: { t: "🪟 POP-UPS POR GATILHO", b: "Cria avisos e ofertas que disparam automaticamente em momentos estratégicos (ao abrir o site, adicionar item ou abrir a sacola)." },
@@ -805,8 +869,17 @@
     { id: "perfil", icon: "👤", label: "Perfil", active: true }
   ];
 
+  const DEFAULT_PADDOCK_TIMELINE = [
+    { pts: 50, label: "Molho Extra" },
+    { pts: 65, label: "Bacon Duplo" },
+    { pts: 100, label: "5% OFF" },
+    { pts: 150, label: "8% OFF" },
+    { pts: 200, label: "12% OFF" }
+  ];
+
   let menuCatsArr = DEFAULT_MENU_CATS.map(c => Object.assign({}, c));
   let bnavTabsArr = DEFAULT_BNAV_TABS.map(t => Object.assign({}, t));
+  let pdTimelineArr = DEFAULT_PADDOCK_TIMELINE.map(s => Object.assign({}, s));
   let itemStylesMap = {}, recentColors = ["#FF4F00", "#F5A623", "#111114", "#FFFFFF"];
   let desMenuCatFilter = "TODOS", recentColorCursor = 0;
   const IMG_SLOTS_STATE = {}, COLOR_STATE = {}, ALPHA_STATE = {}, POS9_STATE = {};
@@ -891,6 +964,20 @@
         <option value="true" ${t.active!==false?'selected':''}>Ativo</option>
         <option value="false" ${t.active===false?'selected':''}>Oculto</option>
       </select>
+    </div>`).join("");
+  }
+
+  function togglePdCustomGoalInput() {
+    const mode = document.getElementById("pd-ui-prog-mode")?.value || "tier";
+    const inp = document.getElementById("pd-ui-prog-goal");
+    if (inp) inp.disabled = mode !== "custom";
+  }
+
+  function renderPaddockTimelineEditor() {
+    const box = document.getElementById("pd-tl-editor-list"); if (!box) return;
+    box.innerHTML = pdTimelineArr.map((s, idx) => `<div class="tl-step-edit">
+      <input type="number" class="input" min="1" max="5000" value="${Number(s.pts || 0)}" onchange="pdTimelineArr[${idx}].pts=Math.max(1,Number(this.value||0))">
+      <input type="text" class="input" value="${esc(s.label || "")}" placeholder="Prêmio" onchange="pdTimelineArr[${idx}].label=this.value.trim()||'Prêmio'">
     </div>`).join("");
   }
 
@@ -1037,6 +1124,8 @@
     customPopupsArr = Array.isArray(SITE_CFG.customPopups) ? SITE_CFG.customPopups.slice() : [];
     menuCatsArr = (Array.isArray(SITE_CFG.menuCategories) && SITE_CFG.menuCategories.length) ? SITE_CFG.menuCategories.map(c => Object.assign({}, c)) : DEFAULT_MENU_CATS.map(c => Object.assign({}, c));
     bnavTabsArr = (Array.isArray(SITE_CFG.bnavTabs) && SITE_CFG.bnavTabs.length === 6) ? SITE_CFG.bnavTabs.map(t => Object.assign({}, t)) : DEFAULT_BNAV_TABS.map(t => Object.assign({}, t));
+    const pui = (SITE_CFG.paddockUi && typeof SITE_CFG.paddockUi === "object") ? SITE_CFG.paddockUi : {};
+    pdTimelineArr = (Array.isArray(pui.timeline) && pui.timeline.length === 5) ? pui.timeline.map(s => Object.assign({}, s)) : DEFAULT_PADDOCK_TIMELINE.map(s => Object.assign({}, s));
     renderDesignerAll();
   }
 
@@ -1121,6 +1210,24 @@
 
     renderMenuCatsAdmin(); syncCategorySelects(); renderDesCatFilterChips(); populateUnificadoSelect();
     mountColorPro("cp-wrap-cb-border", "cbBorder", "#FF4F00", 100); renderDestaques(); renderCustomBlocksList();
+
+    const pui = (sc.paddockUi && typeof sc.paddockUi === "object") ? sc.paddockUi : {};
+    const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = v !== false; };
+    setChk("pd-ui-kpi-pts", pui.kpiPts);
+    setChk("pd-ui-kpi-cb", pui.kpiCashback);
+    setChk("pd-ui-prog", pui.progressBar);
+    setChk("pd-ui-clusters", pui.clustersGrid);
+    setChk("pd-ui-tl", pui.rewardTimeline);
+    setChk("pd-ui-ref", pui.referralCard);
+    setChk("pd-ui-ext", pui.extractCard);
+    sv("pd-ui-info-mode", pui.infoMode || "compact");
+    sv("pd-ui-prog-mode", pui.progressMode || "tier");
+    sv("pd-ui-prog-goal", pui.progressGoal || 350);
+    sv("pd-ui-ref-min", pui.refMinPts ?? 15);
+    sv("pd-ui-ref-max", pui.refMaxPts ?? 50);
+    sb("pd-ui-prog-show-pct", pui.showProgressPct, true);
+    togglePdCustomGoalInput();
+    renderPaddockTimelineEditor();
 
     sb("ed-cs-on", sc.crossSellOn, true); sv("ed-cs-sec", sc.crossSellSec || 10);
     const csOpts = `<option value="">Automático (Bacon/Molho)</option>` + (PUBLIC_DATA.menu || []).filter(m => m.ativo).map(m => `<option value="${esc(m.id)}">${esc(m.name)} (${fmt(m.price)})</option>`).join("");
@@ -1283,6 +1390,26 @@
 
   function buildSiteCfgFromDom() {
     const gv = id => (document.getElementById(id)?.value ?? "").trim(), gb = id => (document.getElementById(id)?.value ?? "true") === "true";
+    const chk = (id, fb) => { const el = document.getElementById(id); return el ? !!el.checked : fb; };
+    const refMin = Math.max(0, Number(gv("pd-ui-ref-min") || 15));
+    const refMax = Math.max(refMin, Number(gv("pd-ui-ref-max") || 50));
+    const paddockUi = {
+      kpiPts: chk("pd-ui-kpi-pts", true),
+      kpiCashback: chk("pd-ui-kpi-cb", true),
+      progressBar: chk("pd-ui-prog", true),
+      clustersGrid: chk("pd-ui-clusters", true),
+      rewardTimeline: chk("pd-ui-tl", true),
+      referralCard: chk("pd-ui-ref", true),
+      extractCard: chk("pd-ui-ext", true),
+      infoMode: gv("pd-ui-info-mode") || "compact",
+      progressMode: gv("pd-ui-prog-mode") || "tier",
+      progressGoal: Math.max(10, Number(gv("pd-ui-prog-goal") || 350)),
+      showProgressPct: gb("pd-ui-prog-show-pct"),
+      refMinPts: refMin,
+      refMaxPts: refMax,
+      timeline: pdTimelineArr.map(s => ({ pts: Math.max(1, Number(s.pts || 0)), label: String(s.label || "Prêmio").trim() }))
+    };
+
     return Object.assign({}, SITE_CFG, {
       slogan: gv("ed-site-slogan").toUpperCase() || "POTÊNCIA NO SABOR • VELOCIDADE NO DELIVERY",
       secDestTitle: gv("ed-site-sec-dest").toUpperCase() || "DESTAQUES DO DIA",
@@ -1299,6 +1426,7 @@
       lyGap: Number(document.getElementById("ed-ly-gap")?.value ?? 8),
       lyFs: Number(document.getElementById("ed-ly-fs")?.value ?? 100),
       bnavTabs: bnavTabsArr,
+      paddockUi,
       themePrimary: getColorPro("themePrimary","#FF4F00"), alphaPrimary: getAlphaPro("themePrimary",100),
       themeGold: getColorPro("themeGold","#F5A623"), alphaGold: getAlphaPro("themeGold",100),
       themeSurface: getColorPro("themeSurface","#111114"), alphaSurface: getAlphaPro("themeSurface",100),
