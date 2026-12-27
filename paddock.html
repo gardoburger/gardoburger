@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 
 <!-- =========================================================================
-     MÓDULO 01: CABEÇALHO, PWA & DESIGN SYSTEM GLASS COMPACTO (PADDOCK PRO)
+     MÓDULO 01: CABEÇALHO, PWA & DESIGN SYSTEM GLASS PRO (PADDOCK CENTRAL IA)
      ========================================================================= -->
 <head>
   <meta charset="UTF-8">
@@ -14,7 +14,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./icon-192.png">
-  <title>PADDOCK GARDO PRO — CLUBE, CRM & CASHBACK</title>
+  <title>PADDOCK GARDO PRO — CENTRAL IA, CRM & CASHBACK</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,19 +96,19 @@
     .eco-btn .e-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .eco-btn.accent { background: rgba(255,79,0,0.16); color: #ff8547; border-color: rgba(255,79,0,0.5); box-shadow: inset 0 -2px 0 var(--orange); }
 
-    /* BARRA DE 5 ABAS FIXA 100% ALINHADA */
+    /* BARRA DE 6 ABAS FIXA 100% ALINHADA */
     .sticky-pad-nav {
       flex-shrink: 0; width: 100%; background: rgba(8,8,11,0.98);
       border-bottom: 1.5px solid var(--border); padding: 5px 6px; z-index: 55;
     }
-    .pad-nav { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; background: #060609; padding: 3px; border-radius: 11px; border: 1px solid #1d1d26; width: 100%; }
+    .pad-nav { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; background: #060609; padding: 3px; border-radius: 11px; border: 1px solid #1d1d26; width: 100%; }
     .p-tab {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       background: transparent; color: #9ca3af; border: 1px solid transparent;
       gap: 2px; min-height: 38px; height: 38px; padding: 3px 1px;
-      font-size: 7.2px; text-transform: uppercase; border-radius: 8px; white-space: nowrap; overflow: hidden; width: 100%;
+      font-size: 6.7px; text-transform: uppercase; border-radius: 8px; white-space: nowrap; overflow: hidden; width: 100%;
     }
-    .p-tab .t-ico { font-size: 13.5px; line-height: 1; }
+    .p-tab .t-ico { font-size: 13px; line-height: 1; }
     .p-tab .t-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .p-tab.active { background: rgba(255,79,0,0.16); color: #fff; border-color: rgba(255,79,0,0.5); box-shadow: inset 0 -2px 0 var(--orange); }
     .p-tab.active .t-lbl { color: #ff8547; }
@@ -160,6 +160,17 @@
     .badge-pill.gold { border-color: var(--gold); color: var(--gold); }
     .badge-pill.ok { border-color: var(--green); color: #4ade80; }
     .badge-pill.bad { border-color: var(--red); color: #f87171; }
+    .badge-pill.blue { border-color: var(--blue); color: #7dd3fc; }
+
+    /* GATILHO DE AJUDA ⓘ IGUAL AO DESIGNER */
+    .help-title { cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: color 0.15s ease; }
+    .help-title:hover { color: var(--gold) !important; }
+    .help-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 15px; height: 15px; min-width: 15px; border-radius: 50%;
+      background: rgba(245,166,35,0.18); border: 1px solid rgba(245,166,35,0.55);
+      color: #fbbf24; font-size: 9.5px; font-weight: 900; font-style: normal; line-height: 1; flex-shrink: 0;
+    }
 
     .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; align-items: end; }
     .row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; align-items: end; }
@@ -176,28 +187,32 @@
     }
     .upper-input { text-transform: uppercase; }
 
-    /* KPIS COMPACTOS */
+    /* KPIS & RADAR IA */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
     @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .kpi-box { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--orange); border-radius: 10px; padding: 9px 7px; text-align: center; }
     .kpi-box.gold { border-top-color: var(--gold); }
     .kpi-box.green { border-top-color: var(--green); }
     .kpi-box.blue { border-top-color: var(--blue); }
+    .kpi-box.red { border-top-color: var(--red); }
     .kpi-k { font-size: 9px; color: var(--muted); text-transform: uppercase; font-weight: 800; }
     .kpi-v { font-size: clamp(16px, 3vw, 20px); font-weight: 900; color: #fff; margin-top: 2px; font-variant-numeric: tabular-nums; }
     .kpi-s { font-size: 9.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
 
-    /* CHIPS DE CLUSTER */
+    .radar-item {
+      background: #060609; border: 1px solid var(--border); border-radius: 10px; padding: 9px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .radar-item.pos { border-left: 3px solid var(--green); }
+    .radar-item.ret { border-left: 3px solid var(--gold); }
+    .radar-item.chm { border-left: 3px solid var(--red); }
+
     .cat-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 5px; padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .cat-chips::-webkit-scrollbar { display: none; }
     .cat-chip { flex: 0 0 auto; height: 28px; min-height: 28px; padding: 0 9px; border-radius: 999px; background: #07070a; border: 1px solid var(--border); color: var(--muted); font-size: 9.5px; text-transform: uppercase; white-space: nowrap; }
     .cat-chip.active { background: rgba(245,166,35,0.18); border-color: var(--gold); color: #fff; }
 
-    /* CARDS DE CLIENTE (CRM) */
-    .cli-card {
-      background: #060609; border: 1px solid var(--border); border-left: 3px solid var(--gold);
-      border-radius: 11px; padding: 9px; display: flex; flex-direction: column; gap: 7px;
-    }
+    .cli-card { background: #060609; border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 11px; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
     .cli-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
     .cli-name { font-size: 13px; font-weight: 900; color: #fff; text-transform: uppercase; }
     .cli-sub { font-size: 10.5px; color: var(--muted); font-weight: 600; margin-top: 1px; }
@@ -224,6 +239,17 @@
 <body>
   <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
 
+  <!-- POP-UP DE AJUDA / LEGENDA DESCRITIVA ⓘ -->
+  <div class="modal-bg" id="help-modal-bg" onclick="if(event.target===this) closeHelp()">
+    <div class="modal-box" style="max-width:380px;">
+      <button type="button" class="modal-x" onclick="closeHelp()">✕</button>
+      <span class="badge-pill gold" style="align-self:flex-start;">ⓘ GUIA ESTRATÉGICO</span>
+      <h3 id="help-modal-title" style="font-family:var(--font-title); font-size:13px; color:#fff;">TÍTULO</h3>
+      <p id="help-modal-body" style="font-size:12.5px; color:var(--muted); line-height:1.45;"></p>
+      <button type="button" class="g-btn orange" onclick="closeHelp()">ENTENDI</button>
+    </div>
+  </div>
+
   <div id="pad-shell">
     <header class="frozen-eco-top">
       <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
@@ -237,7 +263,8 @@
 
     <div class="sticky-pad-nav" id="sticky-pad-nav" style="display:none;">
       <nav class="pad-nav">
-        <button type="button" class="p-tab active" onclick="openPadTab('visao', this)"><span class="t-ico">📊</span><span class="t-lbl">VISÃO</span></button>
+        <button type="button" class="p-tab active" onclick="openPadTab('paineis', this)"><span class="t-ico">🧠</span><span class="t-lbl">PAINÉIS IA</span></button>
+        <button type="button" class="p-tab" onclick="openPadTab('visao', this)"><span class="t-ico">🛡️</span><span class="t-lbl">ESCUDO</span></button>
         <button type="button" class="p-tab" onclick="openPadTab('clientes', this)"><span class="t-ico">👥</span><span class="t-lbl">CLIENTES</span></button>
         <button type="button" class="p-tab" onclick="openPadTab('pontos', this)"><span class="t-ico">⭐</span><span class="t-lbl">PONTOS</span></button>
         <button type="button" class="p-tab" onclick="openPadTab('cashback', this)"><span class="t-ico">💸</span><span class="t-lbl">CASHBACK</span></button>
@@ -249,7 +276,7 @@
       <div class="wrap">
         <div id="login-screen" class="login-box" style="display:none;">
           <h1 style="font-family:var(--font-title); font-size:15px;">PADDOCK <span style="color:var(--gold);">GARDO PRO</span></h1>
-          <p style="color:var(--muted); font-size:12px;">Clube de Vantagens, CRM de Clientes, Pontos e Cashback Blindado.</p>
+          <p style="color:var(--muted); font-size:12px;">Central de Inteligência, CRM de Clientes, Pontos e Cashback Blindado.</p>
           <div class="field" style="text-align:left;">
             <label for="pin-input">Senha de Administrador</label>
             <div class="pass-wrap">
@@ -262,32 +289,67 @@
 
         <div id="pad-app" style="display:none;">
           <div class="pad-toolbar">
-            <div class="pad-tb-title">PADDOCK GARDO<span>CLUBE & CASHBACK</span></div>
+            <div class="pad-tb-title">PADDOCK GARDO<span>CENTRAL IA & CLUBE</span></div>
             <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
               <div class="sync-pill" id="sync-pill"><span class="sync-dot"></span><span id="sync-label">PRONTO</span></div>
               <button type="button" class="g-btn green" style="width:auto; height:30px; min-height:30px; font-size:9px; padding:0 8px;" onclick="carregarDadosPaddock(true)">🔄 SYNC</button>
             </div>
           </div>
 
-          <!-- ABA 1 — VISÃO GERAL & ESCUDO FINANCEIRO -->
-          <section id="tab-visao" class="p-panel active">
+          <!-- ABA 1 — PAINÉIS IA (VISÃO PANORÂMICA & TOMADA DE DECISÃO) -->
+          <section id="tab-paineis" class="p-panel active">
+            <div class="kpi-grid" id="ia-kpis"></div>
+
+            <!-- RADAR 1: POSITIVAR O CLIENTE -->
+            <div class="card" style="border-top:3px solid var(--green);">
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('positivar')">🟢 POSITIVAR CLIENTE (VIP & 5★ GOOGLE) <i class="help-dot">i</i></h3>
+                <span class="badge-pill ok" id="lbl-ia-pos">0 ALVOS</span>
+              </div>
+              <div id="ia-list-pos" style="display:flex; flex-direction:column; gap:6px;"></div>
+            </div>
+
+            <!-- RADAR 2: RETER O CLIENTE -->
+            <div class="card" style="border-top:3px solid var(--gold);">
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('reter')">🟡 RETER CLIENTE (QUASE SUBINDO / SALDO PARADO) <i class="help-dot">i</i></h3>
+                <span class="badge-pill gold" id="lbl-ia-ret">0 ALVOS</span>
+              </div>
+              <div id="ia-list-ret" style="display:flex; flex-direction:column; gap:6px;"></div>
+            </div>
+
+            <!-- RADAR 3: CHAMAR O CLIENTE (RESGATE) -->
+            <div class="card" style="border-top:3px solid var(--red);">
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('chamar')">🔴 CHAMAR CLIENTE (RESGATE DE RECORRÊNCIA) <i class="help-dot">i</i></h3>
+                <span class="badge-pill bad" id="lbl-ia-chm">0 ALVOS</span>
+              </div>
+              <div id="ia-list-chm" style="display:flex; flex-direction:column; gap:6px;"></div>
+            </div>
+          </section>
+
+          <!-- ABA 2 — ESCUDO FINANCEIRO & AÇÕES EM MASSA -->
+          <section id="tab-visao" class="p-panel">
             <div class="kpi-grid" id="pad-kpis"></div>
 
             <div class="card" style="border-color:rgba(34,197,94,0.45);">
               <div class="card-head">
-                <h3>🛡️ ESCUDO DE MARGEM (PROTEÇÃO DE CAIXA)</h3>
+                <h3 class="help-title" onclick="showHelp('escudo')">🛡️ ESCUDO DE MARGEM (PROTEÇÃO DE CAIXA) <i class="help-dot">i</i></h3>
                 <span class="badge-pill ok">ANTI-PREJUÍZO</span>
               </div>
               <div class="grid-3">
-                <div class="field"><label for="cfg-cap-total">Trava Máx. Desconto Total (%)</label><input type="number" id="cfg-cap-total" class="input" value="12" min="5" max="30" oninput="renderEscudoDiagnostico()"></div>
-                <div class="field"><label for="cfg-ped-min">Pedido Mínimo p/ Resgate (R$)</label><input type="number" id="cfg-ped-min" class="input" value="35" min="15" max="150" oninput="renderEscudoDiagnostico()"></div>
+                <div class="field"><label for="cfg-cap-total">Trava Máx. Desconto (%)</label><input type="number" id="cfg-cap-total" class="input" value="12" min="5" max="30" oninput="renderEscudoDiagnostico()"></div>
+                <div class="field"><label for="cfg-ped-min">Pedido Mínimo Resgate (R$)</label><input type="number" id="cfg-ped-min" class="input" value="35" min="15" max="150" oninput="renderEscudoDiagnostico()"></div>
                 <div class="field"><label for="cfg-acum-cupom">Acumular com Cupom?</label><select id="cfg-acum-cupom" onchange="renderEscudoDiagnostico()"><option value="false">Não (Mais Seguro)</option><option value="true">Sim (Respeitando Trava)</option></select></div>
               </div>
               <div id="escudo-verdict" class="verdict-box ok"></div>
             </div>
 
             <div class="card">
-              <div class="card-head"><h3>⚡ AÇÕES EM MASSA (CAMPANHAS RELÂMPAGO)</h3><span class="badge-pill gold">GATILHO</span></div>
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('massa')">⚡ AÇÕES EM MASSA (CAMPANHAS RELÂMPAGO) <i class="help-dot">i</i></h3>
+                <span class="badge-pill gold">GATILHO</span>
+              </div>
               <div class="grid-3">
                 <div class="field"><label for="mass-cluster">Público Alvo</label><select id="mass-cluster"><option value="TODOS">Todos os Clientes</option><option value="GRID">🏁 Grid de Largada</option><option value="PIT">⚙️ Pit Lane</option><option value="POLE">🥇 Pole Position</option><option value="LENDA">👑 Lenda do Paddock</option></select></div>
                 <div class="field"><label for="mass-pts">Bonificar Pontos (+)</label><input type="number" id="mass-pts" class="input" value="20" min="0" max="500"></div>
@@ -297,11 +359,11 @@
             </div>
           </section>
 
-          <!-- ABA 2 — GUIA CLIENTES (CRM COMPLETO) -->
+          <!-- ABA 3 — GUIA CLIENTES (CRM COMPLETO) -->
           <section id="tab-clientes" class="p-panel">
             <div class="card">
               <div class="card-head">
-                <h3>👥 BASE DE CLIENTES CADASTRADOS</h3>
+                <h3 class="help-title" onclick="showHelp('clientes')">👥 BASE DE CLIENTES CADASTRADOS <i class="help-dot">i</i></h3>
                 <span class="badge-pill gold" id="lbl-cli-count">0 CLIENTES</span>
               </div>
               <div class="row-2">
@@ -313,10 +375,13 @@
             </div>
           </section>
 
-          <!-- ABA 3 — PROGRAMA DE PONTOS & CLUSTERS F1 -->
+          <!-- ABA 4 — PROGRAMA DE PONTOS & CLUSTERS F1 -->
           <section id="tab-pontos" class="p-panel">
             <div class="card">
-              <div class="card-head"><h3>⭐ MECÂNICA DE PONTOS & VALIDADE FIFO</h3><span class="badge-pill">RECORRÊNCIA</span></div>
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('pontos')">⭐ MECÂNICA DE PONTOS & VALIDADE FIFO <i class="help-dot">i</i></h3>
+                <span class="badge-pill">RECORRÊNCIA</span>
+              </div>
               <div class="grid-4">
                 <div class="field"><label for="pts-ativo">Status Pontos</label><select id="pts-ativo"><option value="true">Ativo</option><option value="false">Pausado</option></select></div>
                 <div class="field"><label for="pts-por-real">Pts por R$ 1,00</label><input type="number" id="pts-por-real" class="input" value="1" min="1" max="10"></div>
@@ -331,7 +396,7 @@
             </div>
 
             <div class="card">
-              <div class="card-head"><h3>🏆 4 CLUSTERS DO PADDOCK (RÉGUA DE EVOLUÇÃO)</h3></div>
+              <div class="card-head"><h3 class="help-title" onclick="showHelp('clusters')">🏆 4 CLUSTERS DO PADDOCK <i class="help-dot">i</i></h3></div>
               <div class="grid-2">
                 <div class="field"><label>🏁 Grid de Largada (Pts Mín / Benefício)</label><div class="row-2"><input type="number" id="cl-grid-pts" class="input" value="0" disabled><input type="text" id="cl-grid-ben" class="input" value="Acúmulo 1x"></div></div>
                 <div class="field"><label>⚙️ Pit Lane (Pts Mín / Benefício)</label><div class="row-2"><input type="number" id="cl-pit-pts" class="input" value="150"><input type="text" id="cl-pit-ben" class="input" value="Molho Extra 1x/mês"></div></div>
@@ -341,10 +406,13 @@
             </div>
           </section>
 
-          <!-- ABA 4 — SISTEMA DE CASHBACK PRO -->
+          <!-- ABA 5 — SISTEMA DE CASHBACK PRO -->
           <section id="tab-cashback" class="p-panel">
             <div class="card" style="border-color:rgba(245,166,35,0.45);">
-              <div class="card-head"><h3>💸 MOTOR DE CASHBACK PRO (MODELO GRANDES REDES)</h3><span class="badge-pill gold">ALTA RETENÇÃO</span></div>
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('cashback')">💸 MOTOR DE CASHBACK PRO <i class="help-dot">i</i></h3>
+                <span class="badge-pill gold">ALTA RETENÇÃO</span>
+              </div>
               <div class="grid-3">
                 <div class="field"><label for="cb-ativo">Status Cashback</label><select id="cb-ativo" onchange="renderCashbackSim()"><option value="true">Ativo</option><option value="false">Desativado</option></select></div>
                 <div class="field"><label for="cb-pct">Retorno por Pedido (%)</label><input type="number" id="cb-pct" class="input" value="5" min="1" max="15" step="0.5" oninput="renderCashbackSim()"></div>
@@ -359,10 +427,13 @@
             </div>
           </section>
 
-          <!-- ABA 5 — MISSÕES & GATILHOS GAMIFICADOS -->
+          <!-- ABA 6 — MISSÕES & GATILHOS GAMIFICADOS -->
           <section id="tab-missoes" class="p-panel">
             <div class="card">
-              <div class="card-head"><h3>🏁 MISSÕES DO PADDOCK (AUMENTO DE FREQUÊNCIA)</h3><span class="badge-pill">GAMIFICAÇÃO</span></div>
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('missoes')">🏁 MISSÕES DO PADDOCK <i class="help-dot">i</i></h3>
+                <span class="badge-pill">GAMIFICAÇÃO</span>
+              </div>
               <div class="grid-2">
                 <div class="field"><label for="m1-on">🔥 Missão 3 Pedidos no Mês</label><select id="m1-on"><option value="true">Ativa (+50 pts)</option><option value="false">Inativa</option></select></div>
                 <div class="field"><label for="m2-on">🤝 Indique um Piloto</label><select id="m2-on"><option value="true">Ativa (R$ 5,00 Cashback)</option><option value="false">Inativa</option></select></div>
@@ -378,7 +449,7 @@
     <div id="floating-action-bar" class="floating-action-bar" style="display:none;">
       <div class="floating-action-inner">
         <button type="button" class="g-btn sec" onclick="carregarDadosPaddock(true)">↺ RECARREGAR</button>
-        <button type="button" id="btn-save-paddock" class="g-btn solid-green" onclick="salvarConfigPaddock()">💾 SALVAR & PUBLICAR PADDOCK</button>
+        <button type="button" id="btn-save-paddock" class="g-btn solid-green" onclick="salvarConfigPaddock()">💾 SALVAR & PUBLICAR</button>
       </div>
     </div>
   </div>
@@ -422,6 +493,29 @@
   const ADM_SSO_KEY = "gardo_admin_pin_v1";
   const PAD_CACHE_KEY = "gardo_paddock_cache_v1";
   const SYNC_PULSE_KEY = "gardo_sync_ts";
+  const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews";
+
+  /* GUIA INTERATIVO ⓘ EM CADA TÍTULO DO PADDOCK */
+  const HELP_DOCS = {
+    positivar: { t: "🟢 POSITIVAR O CLIENTE", b: "Identifica automaticamente seus clientes VIPs e compradores recentes para enviar agradecimento personalizado e convite para avaliação 5★ no Google — gerando prova social e fidelidade imediata." },
+    reter: { t: "🟡 RETER O CLIENTE", b: "Encontra clientes que estão a poucos pontos de subir de nível (Pit Lane, Pole ou Lenda) ou com saldo de cashback parado. Um aviso rápido no WhatsApp puxa o próximo pedido sem precisar dar desconto extra." },
+    chamar: { t: "🔴 CHAMAR O CLIENTE (RESGATE)", b: "Detecta clientes cadastrados que compraram antes mas estão inativos há mais de 14 dias. Gera a mensagem pronta com gatilho de volta e estima o faturamento recuperável em caixa." },
+    escudo: { t: "🛡️ ESCUDO DE MARGEM", b: "Blindagem financeira do clube: define o teto máximo de desconto combinado por pedido, pedido mínimo para resgate e bloqueio de acúmulo com cupom para o Paddock nunca corroer seu lucro líquido." },
+    massa: { t: "⚡ AÇÕES EM MASSA", b: "Permite bonificar pontos ou cashback para um cluster inteiro (ex: todos os clientes da Lenda ou do Grid) em 1 clique para criar picos de demanda em dias mais fracos." },
+    clientes: { t: "👥 BASE DE CLIENTES (CRM)", b: "Lista completa de todos os clientes cadastrados e extraídos dos pedidos. Você tem autonomia total para inserir, editar ou zerar pontos e cashback, além de mover qualquer cliente de cluster manualmente." },
+    pontos: { t: "⭐ MECÂNICA DE PONTOS & FIFO", b: "Configura quantos pontos o cliente ganha por R$ 1,00 gasto, validade FIFO (pontos antigos vencem primeiro se não usados), multiplicador da Quarta Audaciosa (2x) e as 3 faixas de resgate." },
+    clusters: { t: "🏆 4 CLUSTERS DO PADDOCK", b: "Régua de evolução inspirada na F1 (Grid → Pit Lane → Pole → Lenda). Quanto mais o cliente pede, maior o status e os benefícios exclusivos que o mantêm comprando direto no seu site." },
+    cashback: { t: "💸 MOTOR DE CASHBACK PRO", b: "Inspirado em grandes redes: devolve uma porcentagem segura (ex: 5%) com expiração rápida (15–20 dias), pedido mínimo e limite de uso por compra — criando urgência real de retorno." },
+    missoes: { t: "🏁 MISSÕES DO PADDOCK", b: "Desafios gamificados (3 pedidos no mês, Indique um Piloto, Aniversariante e Avaliação 5★) que estimulam frequência e indicação orgânica." }
+  };
+
+  function showHelp(key) {
+    const h = HELP_DOCS[key]; if (!h) return;
+    document.getElementById("help-modal-title").textContent = h.t;
+    document.getElementById("help-modal-body").textContent = h.b;
+    document.getElementById("help-modal-bg").classList.add("open");
+  }
+  function closeHelp() { document.getElementById("help-modal-bg").classList.remove("open"); }
 
   const CLUSTERS = [
     { id: "TODOS", lbl: "📋 Todos", ico: "📋" },
@@ -491,6 +585,15 @@
     return "GRID";
   }
 
+  function parseOrderDate(raw) {
+    if (!raw) return 0;
+    const d = new Date(raw);
+    if (!isNaN(d.getTime())) return d.getTime();
+    const m = String(raw).match(/(\d{2})\/(\d{2})\/(\d{4})/);
+    if (m) return new Date(`${m[3]}-${m[2]}-${m[1]}T18:00:00`).getTime();
+    return 0;
+  }
+
   function mergeClientsFromData(savedList, pedidos) {
     const map = {};
     (Array.isArray(savedList) ? savedList : []).forEach(c => {
@@ -499,19 +602,20 @@
         fone: f, nome: String(c.nome || "CLIENTE").toUpperCase(),
         pts: Math.max(0, Number(c.pts || 0)), cashback: Math.max(0, Number(c.cashback || 0)),
         cluster: c.cluster || inferCluster(c.pts), pedidos: Number(c.pedidos || 0),
-        totalGasto: Number(c.totalGasto || 0), manualCluster: !!c.manualCluster
+        totalGasto: Number(c.totalGasto || 0), lastOrderTs: Number(c.lastOrderTs || 0), manualCluster: !!c.manualCluster
       };
     });
     (Array.isArray(pedidos) ? pedidos : []).forEach(p => {
       if (String(p.status || "").toUpperCase() === "CANCELADO") return;
       const f = cleanFone(p.telefone || p.whatsapp || p.fone); if (!f) return;
-      const val = parseDec(p.total || p.valor || 0);
+      const val = parseDec(p.total || p.valor || 0), ts = parseOrderDate(p.data || p.createdAt || p.timestamp);
       if (!map[f]) {
         const estPts = Math.floor(val * Number(PAD_CFG.ptsPorReal || 1));
-        map[f] = { fone: f, nome: String(p.cliente || "CLIENTE").toUpperCase(), pts: estPts, cashback: 0, cluster: inferCluster(estPts), pedidos: 1, totalGasto: val, manualCluster: false };
+        map[f] = { fone: f, nome: String(p.cliente || "CLIENTE").toUpperCase(), pts: estPts, cashback: 0, cluster: inferCluster(estPts), pedidos: 1, totalGasto: val, lastOrderTs: ts, manualCluster: false };
       } else {
         if (!map[f].pedidos) map[f].pedidos = 1;
         if (!map[f].totalGasto) map[f].totalGasto = val;
+        if (ts > (map[f].lastOrderTs || 0)) map[f].lastOrderTs = ts;
       }
     });
     return Object.values(map).sort((a, b) => (b.pts + b.cashback * 10) - (a.pts + a.cashback * 10));
@@ -551,28 +655,20 @@
     const pin = silent ? ADMIN_PIN : (document.getElementById("pin-input")?.value || "").trim();
     if (!pin) { document.getElementById("login-screen").style.display = "flex"; return; }
     ADMIN_PIN = pin;
-
     if (silent) {
       showPaddockShell();
-      try {
-        const cached = JSON.parse(localStorage.getItem(PAD_CACHE_KEY) || "null");
-        if (cached?.teleRes?.ok) applyPaddockPayload(cached.pubData, cached.teleRes);
-      } catch (e) {}
-      carregarDadosPaddock(false);
-      return;
+      try { const cached = JSON.parse(localStorage.getItem(PAD_CACHE_KEY) || "null"); if (cached?.teleRes?.ok) applyPaddockPayload(cached.pubData, cached.teleRes); } catch (e) {}
+      carregarDadosPaddock(false); return;
     }
-
     const btn = document.getElementById("btn-login"); if (btn) { btn.disabled = true; btn.textContent = "⏳ ENTRANDO..."; }
     const res = await carregarDadosPaddock(false);
     if (!res?.ok) {
       ADMIN_PIN = ""; try { localStorage.removeItem(ADM_SSO_KEY); } catch (e) {}
       if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR PADDOCK"; }
-      toast(res?.error || "SENHA INCORRETA", true);
-      return;
+      toast(res?.error || "SENHA INCORRETA", true); return;
     }
     try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {}
-    showPaddockShell();
-    toast("PADDOCK PRO LIBERADO!");
+    showPaddockShell(); toast("PADDOCK PRO LIBERADO!");
   }
 
   function openPadTab(id, btn) {
@@ -585,33 +681,23 @@
 
   function renderPaddockAll() {
     const c = PAD_CFG || {}, sv = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; }, sb = (id, v, d) => { const el = document.getElementById(id); if (el) el.value = (v === undefined ? d : !!v) ? "true" : "false"; };
-
     sv("cfg-cap-total", c.capTotalPct ?? SITE_CFG.maxDiscountCapPct ?? 12);
     sv("cfg-ped-min", c.pedMinResgate ?? 35);
     sb("cfg-acum-cupom", c.acumularCupom, false);
-
-    sb("pts-ativo", c.ptsAtivo, true);
-    sv("pts-por-real", c.ptsPorReal ?? 1);
-    sv("pts-validade", c.ptsValidadeDias ?? 60);
-    sv("pts-bonus-quarta", c.ptsBonusQuarta ?? 2);
+    sb("pts-ativo", c.ptsAtivo, true); sv("pts-por-real", c.ptsPorReal ?? 1);
+    sv("pts-validade", c.ptsValidadeDias ?? 60); sv("pts-bonus-quarta", c.ptsBonusQuarta ?? 2);
     sv("t1-pts", c.t1Pts ?? 50); sv("t1-pct", c.t1Pct ?? 5);
     sv("t2-pts", c.t2Pts ?? 100); sv("t2-pct", c.t2Pct ?? 8);
     sv("t3-pts", c.t3Pts ?? 200); sv("t3-pct", c.t3Pct ?? 12);
-
     sv("cl-grid-ben", c.clGridBen || "Acúmulo 1x");
     sv("cl-pit-pts", c.clPitPts ?? 150); sv("cl-pit-ben", c.clPitBen || "Molho Extra 1x/mês");
     sv("cl-pole-pts", c.clPolePts ?? 400); sv("cl-pole-ben", c.clPoleBen || "Cashback +1% Extra");
     sv("cl-lenda-pts", c.clLendaPts ?? 800); sv("cl-lenda-ben", c.clLendaBen || "VIP + Prioridade Chapa");
-
-    sb("cb-ativo", c.cbAtivo, true);
-    sv("cb-pct", c.cbPct ?? 5);
-    sv("cb-expira", c.cbExpiraDias ?? 20);
-    sv("cb-min-ped", c.cbMinPed ?? 35);
-    sv("cb-max-uso", c.cbMaxUsoPct ?? 20);
-    sv("cb-teto-rs", c.cbTetoRs ?? 15);
-
+    sb("cb-ativo", c.cbAtivo, true); sv("cb-pct", c.cbPct ?? 5); sv("cb-expira", c.cbExpiraDias ?? 20);
+    sv("cb-min-ped", c.cbMinPed ?? 35); sv("cb-max-uso", c.cbMaxUsoPct ?? 20); sv("cb-teto-rs", c.cbTetoRs ?? 15);
     sb("m1-on", c.m1On, true); sb("m2-on", c.m2On, true); sb("m3-on", c.m3On, true); sb("m4-on", c.m4On, true);
 
+    renderPaineisIA();
     renderKpis();
     renderEscudoDiagnostico();
     renderClusterChips();
@@ -619,11 +705,75 @@
     renderCashbackSim();
   }
 
+  /* =====================================================================
+     PAINÉIS IA — VISÃO PANORÂMICA (POSITIVAR • RETER • CHAMAR)
+     ===================================================================== */
+  function renderPaineisIA() {
+    const now = Date.now(), dayMs = 86400000;
+    const pitPts = Number(PAD_CFG.clPitPts || 150), polePts = Number(PAD_CFG.clPolePts || 400), lendaPts = Number(PAD_CFG.clLendaPts || 800);
+
+    const positivar = [], reter = [], chamar = [];
+    CLIENTS.forEach(c => {
+      const daysSince = c.lastOrderTs > 0 ? Math.floor((now - c.lastOrderTs) / dayMs) : 0;
+      const proxMeta = c.pts < pitPts ? pitPts : (c.pts < polePts ? polePts : (c.pts < lendaPts ? lendaPts : 0));
+      const falta = proxMeta > 0 ? (proxMeta - c.pts) : 0;
+
+      if (daysSince >= 14 || (c.pedidos > 0 && c.lastOrderTs === 0)) {
+        chamar.push({ c, motivo: daysSince >= 14 ? `Sumido há ${daysSince} dias` : "Cliente antigo p/ reativar", ticket: c.totalGasto > 0 ? (c.totalGasto / Math.max(1, c.pedidos)) : 40 });
+      } else if ((falta > 0 && falta <= 45) || c.cashback >= 2) {
+        reter.push({ c, motivo: c.cashback >= 2 ? `Tem ${fmt(c.cashback)} de Cashback parado` : `Faltam só ${falta} pts p/ subir de nível` });
+      }
+      if (c.cluster === "POLE" || c.cluster === "LENDA" || c.totalGasto >= 80 || (daysSince > 0 && daysSince <= 3)) {
+        positivar.push({ c, motivo: daysSince <= 3 && c.lastOrderTs > 0 ? "Comprou recentemente — pedir 5★ Google" : `Cliente VIP (${fmt(c.totalGasto)} acumulados)` });
+      }
+    });
+
+    const caixaResgatavel = chamar.reduce((a, x) => a + x.ticket, 0);
+    const kpiBox = document.getElementById("ia-kpis");
+    if (kpiBox) {
+      kpiBox.innerHTML = `
+        <div class="kpi-box green"><div class="kpi-k">Positivar (VIP)</div><div class="kpi-v">${positivar.length}</div><div class="kpi-s">Avaliação 5★</div></div>
+        <div class="kpi-box gold"><div class="kpi-k">Reter Agora</div><div class="kpi-v">${reter.length}</div><div class="kpi-s">Saldo / Nível</div></div>
+        <div class="kpi-box red"><div class="kpi-k">Chamar (Sumidos)</div><div class="kpi-v">${chamar.length}</div><div class="kpi-s">+14 dias sem pedir</div></div>
+        <div class="kpi-box blue"><div class="kpi-k">Caixa Resgatável</div><div class="kpi-v">${fmt(caixaResgatavel)}</div><div class="kpi-s">Estimativa 1 ped.</div></div>`;
+    }
+
+    document.getElementById("lbl-ia-pos").textContent = `${positivar.length} ALVOS`;
+    document.getElementById("lbl-ia-ret").textContent = `${reter.length} ALVOS`;
+    document.getElementById("lbl-ia-chm").textContent = `${chamar.length} ALVOS`;
+
+    const drawRadar = (elId, arr, cls, emptyTxt, msgBuilder, btnLbl, btnCls) => {
+      const el = document.getElementById(elId); if (!el) return;
+      el.innerHTML = arr.length ? arr.slice(0, 6).map(x => {
+        const msg = encodeURIComponent(msgBuilder(x));
+        return `<div class="radar-item ${cls}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <div><strong style="font-size:12px;">${esc(x.c.nome)}</strong><div style="font-size:10.5px; color:var(--muted);">${esc(x.motivo)}</div></div>
+            <span class="badge-pill gold">${x.c.pts} pts</span>
+          </div>
+          <div class="row-2">
+            <a class="g-btn ${btnCls}" href="https://wa.me/55${esc(x.c.fone)}?text=${msg}" target="_blank" rel="noopener">${btnLbl}</a>
+            <button type="button" class="g-btn sec" onclick="abrirModalCliente('${escJs(x.c.fone)}')">✏️ GERENCIAR</button>
+          </div>
+        </div>`;
+      }).join("") : `<div style="font-size:11.5px; color:var(--muted);">${emptyTxt}</div>`;
+    };
+
+    drawRadar("ia-list-pos", positivar, "pos", "Nenhum cliente VIP ou recente para positivar agora.",
+      x => `Fala ${x.c.nome}! Tudo bem? Aqui é o Alan da GARDO BURGER 🍔🔥 Obrigado por estar sempre no nosso Paddock! Se curtiu seu último burger, deixa uma avaliação 5★ pra gente no Google? Leva 15 segundinhos e ainda rende +40 pts no clube: ${GOOGLE_REVIEWS_URL}`,
+      "⭐ PEDIR 5★ ZAP", "green");
+
+    drawRadar("ia-list-ret", reter, "ret", "Nenhum cliente próximo de subir de nível ou com cashback parado.",
+      x => `Fala ${x.c.nome}! Aqui é da GARDO BURGER 🍔🔥 Passando pra avisar que você já tem ${x.c.pts} pontos${x.c.cashback > 0 ? ` e ${fmt(x.c.cashback)} de cashback` : ""} ativos no Paddock! Garante seu burger artesanal hoje em https://gardoburger.com.br/`,
+      "🎯 ATIVAR NO ZAP", "gold");
+
+    drawRadar("ia-list-chm", chamar, "chm", "Excelente! Nenhum cliente inativo há mais de 14 dias.",
+      x => `Fala ${x.c.nome}! Bateu saudade do seu burger artesanal na chapa da GARDO BURGER 🍔🔥 Hoje estamos com o grid aberto até 23h e seus ${x.c.pts} pontos continuam te esperando! Pede aqui rapidinho: https://gardoburger.com.br/`,
+      "🚀 CHAMAR NO ZAP", "orange");
+  }
+
   function renderKpis() {
-    const totalCli = CLIENTS.length;
-    const totalPts = CLIENTS.reduce((a, x) => a + Number(x.pts || 0), 0);
-    const totalCb = CLIENTS.reduce((a, x) => a + Number(x.cashback || 0), 0);
-    const vips = CLIENTS.filter(x => x.cluster === "POLE" || x.cluster === "LENDA").length;
+    const totalCli = CLIENTS.length, totalPts = CLIENTS.reduce((a, x) => a + Number(x.pts || 0), 0), totalCb = CLIENTS.reduce((a, x) => a + Number(x.cashback || 0), 0), vips = CLIENTS.filter(x => x.cluster === "POLE" || x.cluster === "LENDA").length;
     const el = document.getElementById("pad-kpis"); if (!el) return;
     el.innerHTML = `
       <div class="kpi-box"><div class="kpi-k">Clientes Clube</div><div class="kpi-v">${totalCli}</div><div class="kpi-s">${vips} VIPs (Pole/Lenda)</div></div>
@@ -633,38 +783,22 @@
   }
 
   function renderEscudoDiagnostico() {
-    const cap = Number(document.getElementById("cfg-cap-total")?.value || 12);
-    const minPed = Number(document.getElementById("cfg-ped-min")?.value || 35);
-    const acum = document.getElementById("cfg-acum-cupom")?.value === "true";
+    const cap = Number(document.getElementById("cfg-cap-total")?.value || 12), minPed = Number(document.getElementById("cfg-ped-min")?.value || 35), acum = document.getElementById("cfg-acum-cupom")?.value === "true";
     const box = document.getElementById("escudo-verdict"); if (!box) return;
-    if (cap <= 15 && !acum) {
-      box.className = "verdict-box ok";
-      box.textContent = `🛡️ CAIXA BLINDADO: Com trava de ${cap}%, pedido mínimo de ${fmt(minPed)} e sem acumular cupom, sua margem líquida permanece protegida mesmo com 100% de resgates.`;
-    } else {
-      box.className = "verdict-box warn";
-      box.textContent = `⚠️ ATENÇÃO À MARGEM: Trava em ${cap}%${acum ? " + acúmulo de cupom liberado" : ""}. Recomendado manter trava ≤ 12% e sem acúmulo para proteger o lucro líquido.`;
-    }
+    if (cap <= 15 && !acum) { box.className = "verdict-box ok"; box.textContent = `🛡️ CAIXA BLINDADO: Com trava de ${cap}%, pedido mínimo de ${fmt(minPed)} e sem acumular cupom, sua margem líquida permanece protegida mesmo com 100% de resgates.`; }
+    else { box.className = "verdict-box warn"; box.textContent = `⚠️ ATENÇÃO À MARGEM: Trava em ${cap}%${acum ? " + acúmulo de cupom liberado" : ""}. Recomendado manter trava ≤ 12% e sem acúmulo para proteger o lucro líquido.`; }
   }
 
   function renderCashbackSim() {
-    const ativo = document.getElementById("cb-ativo")?.value === "true";
-    const pct = parseDec(document.getElementById("cb-pct")?.value || 5);
-    const exp = Number(document.getElementById("cb-expira")?.value || 20);
-    const minP = Number(document.getElementById("cb-min-ped")?.value || 35);
-    const maxUso = Number(document.getElementById("cb-max-uso")?.value || 20);
-    const teto = Number(document.getElementById("cb-teto-rs")?.value || 15);
+    const ativo = document.getElementById("cb-ativo")?.value === "true", pct = parseDec(document.getElementById("cb-pct")?.value || 5), exp = Number(document.getElementById("cb-expira")?.value || 20), minP = Number(document.getElementById("cb-min-ped")?.value || 35), maxUso = Number(document.getElementById("cb-max-uso")?.value || 20), teto = Number(document.getElementById("cb-teto-rs")?.value || 15);
     const box = document.getElementById("cb-sim-verdict"); if (!box) return;
     if (!ativo) { box.className = "verdict-box warn"; box.textContent = "⏸️ Cashback pausado no momento."; return; }
-    const ganhoEx = 45 * (pct / 100);
     box.className = "verdict-box ok";
-    box.textContent = `💸 SIMULAÇÃO REAL: Em um pedido de R$ 45,00, o cliente ganha ${fmt(ganhoEx)} de volta para usar em até ${exp} dias (pedido mín. ${fmt(minP)}, limite de ${maxUso}% ou teto de ${fmt(teto)}). Isso força o retorno em menos de 3 semanas!`;
+    box.textContent = `💸 SIMULAÇÃO REAL: Em um pedido de R$ 45,00, o cliente ganha ${fmt(45 * (pct / 100))} de volta para usar em até ${exp} dias (pedido mín. ${fmt(minP)}, limite de ${maxUso}% ou teto de ${fmt(teto)}).`;
   }
 
   /* CRM DE CLIENTES */
-  function renderClusterChips() {
-    const el = document.getElementById("cli-cluster-chips"); if (!el) return;
-    el.innerHTML = CLUSTERS.map(c => `<button type="button" class="cat-chip ${activeClusterFilter === c.id ? 'active' : ''}" onclick="setClusterFilter('${c.id}')">${c.lbl}</button>`).join("");
-  }
+  function renderClusterChips() { const el = document.getElementById("cli-cluster-chips"); if (!el) return; el.innerHTML = CLUSTERS.map(c => `<button type="button" class="cat-chip ${activeClusterFilter === c.id ? 'active' : ''}" onclick="setClusterFilter('${c.id}')">${c.lbl}</button>`).join(""); }
   function setClusterFilter(id) { activeClusterFilter = id; renderClusterChips(); renderClientesList(); }
 
   function renderClientesList() {
@@ -672,19 +806,13 @@
     const filtered = CLIENTS.filter(c => (activeClusterFilter === "TODOS" || c.cluster === activeClusterFilter) && (!q || norm(c.nome).includes(q) || c.fone.includes(q)));
     const cnt = document.getElementById("lbl-cli-count"); if (cnt) cnt.textContent = `${filtered.length} CLIENTES`;
     const box = document.getElementById("cli-list-wrap"); if (!box) return;
-    if (!filtered.length) { box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:16px; font-size:12px;">Nenhum cliente encontrado. Cadastre manualmente ou aguarde pedidos.</div>`; return; }
+    if (!filtered.length) { box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:16px; font-size:12px;">Nenhum cliente encontrado.</div>`; return; }
 
     box.innerHTML = filtered.map(c => {
       const clObj = CLUSTERS.find(x => x.id === c.cluster) || CLUSTERS[1];
       const msgZap = encodeURIComponent(`Olá ${c.nome}! Aqui é da GARDO BURGER 🍔🔥 Você tem ${c.pts} pontos${c.cashback > 0 ? ` e ${fmt(c.cashback)} de cashback` : ""} no Paddock Gardo esperando por você hoje em https://gardoburger.com.br/`);
       return `<div class="cli-card">
-        <div class="cli-top">
-          <div>
-            <div class="cli-name">${esc(c.nome)}</div>
-            <div class="cli-sub">📱 ${esc(c.fone)} • ${c.pedidos || 0} ped. (${fmt(c.totalGasto || 0)})</div>
-          </div>
-          <span class="badge-pill gold">${clObj.ico} ${clObj.id}</span>
-        </div>
+        <div class="cli-top"><div><div class="cli-name">${esc(c.nome)}</div><div class="cli-sub">📱 ${esc(c.fone)} • ${c.pedidos || 0} ped. (${fmt(c.totalGasto || 0)})</div></div><span class="badge-pill gold">${clObj.ico} ${clObj.id}</span></div>
         <div class="cli-stats">
           <div><div class="cli-stat-k">Pontos</div><div class="cli-stat-v" style="color:var(--gold);">${c.pts}</div></div>
           <div><div class="cli-stat-k">Cashback</div><div class="cli-stat-v" style="color:#4ade80;">${fmt(c.cashback)}</div></div>
@@ -692,7 +820,7 @@
         </div>
         <div class="row-2">
           <button type="button" class="g-btn orange" onclick="abrirModalCliente('${escJs(c.fone)}')">✏️ EDITAR / PONTOS</button>
-          <a class="g-btn green" href="https://wa.me/55${esc(c.fone)}?text=${msgZap}" target="_blank" rel="noopener">💬 REATIVAR ZAP</a>
+          <a class="g-btn green" href="https://wa.me/55${esc(c.fone)}?text=${msgZap}" target="_blank" rel="noopener">💬 CHAMAR ZAP</a>
         </div>
       </div>`;
     }).join("");
@@ -700,64 +828,46 @@
 
   function abrirModalCliente(fone) {
     const c = CLIENTS.find(x => x.fone === fone);
-    document.getElementById("mc-key").value = c ? c.fone : "";
-    document.getElementById("mc-id-lbl").textContent = c ? "EDITAR" : "NOVO";
-    document.getElementById("mc-nome").value = c ? c.nome : "";
-    document.getElementById("mc-fone").value = c ? c.fone : "";
-    document.getElementById("mc-cluster").value = c ? c.cluster : "GRID";
-    document.getElementById("mc-pts").value = c ? c.pts : 0;
+    document.getElementById("mc-key").value = c ? c.fone : ""; document.getElementById("mc-id-lbl").textContent = c ? "EDITAR" : "NOVO";
+    document.getElementById("mc-nome").value = c ? c.nome : ""; document.getElementById("mc-fone").value = c ? c.fone : "";
+    document.getElementById("mc-cluster").value = c ? c.cluster : "GRID"; document.getElementById("mc-pts").value = c ? c.pts : 0;
     document.getElementById("mc-cb").value = c ? fmtNum(c.cashback) : "0,00";
     document.getElementById("cli-modal-bg").classList.add("open");
   }
   function fecharModalCliente() { document.getElementById("cli-modal-bg").classList.remove("open"); }
-  function ajustarSaldoModal(dPts, dCb) {
-    const pEl = document.getElementById("mc-pts"), cEl = document.getElementById("mc-cb");
-    pEl.value = Math.max(0, Number(pEl.value || 0) + dPts);
-    cEl.value = fmtNum(Math.max(0, parseDec(cEl.value) + dCb));
-  }
+  function ajustarSaldoModal(dPts, dCb) { const pEl = document.getElementById("mc-pts"), cEl = document.getElementById("mc-cb"); pEl.value = Math.max(0, Number(pEl.value || 0) + dPts); cEl.value = fmtNum(Math.max(0, parseDec(cEl.value) + dCb)); }
   function zerarSaldoModal() { document.getElementById("mc-pts").value = 0; document.getElementById("mc-cb").value = "0,00"; }
 
   async function salvarClienteModal() {
-    const oldKey = document.getElementById("mc-key").value.trim();
-    const nome = document.getElementById("mc-nome").value.trim().toUpperCase();
-    const fone = cleanFone(document.getElementById("mc-fone").value);
+    const oldKey = document.getElementById("mc-key").value.trim(), nome = document.getElementById("mc-nome").value.trim().toUpperCase(), fone = cleanFone(document.getElementById("mc-fone").value);
     if (!nome || fone.length < 10) { toast("INFORME NOME E WHATSAPP VÁLIDO", true); return; }
-    const pts = Math.max(0, Number(document.getElementById("mc-pts").value || 0));
-    const cashback = Math.max(0, parseDec(document.getElementById("mc-cb").value));
-    const cluster = document.getElementById("mc-cluster").value || "GRID";
-
+    const pts = Math.max(0, Number(document.getElementById("mc-pts").value || 0)), cashback = Math.max(0, parseDec(document.getElementById("mc-cb").value)), cluster = document.getElementById("mc-cluster").value || "GRID";
     const idx = CLIENTS.findIndex(x => x.fone === (oldKey || fone));
-    const obj = { fone, nome, pts, cashback, cluster, manualCluster: true, pedidos: idx !== -1 ? CLIENTS[idx].pedidos : 0, totalGasto: idx !== -1 ? CLIENTS[idx].totalGasto : 0 };
+    const obj = { fone, nome, pts, cashback, cluster, manualCluster: true, pedidos: idx !== -1 ? CLIENTS[idx].pedidos : 0, totalGasto: idx !== -1 ? CLIENTS[idx].totalGasto : 0, lastOrderTs: idx !== -1 ? CLIENTS[idx].lastOrderTs : Date.now() };
     if (idx !== -1) CLIENTS[idx] = obj; else CLIENTS.unshift(obj);
-    fecharModalCliente(); renderKpis(); renderClientesList();
-    await salvarConfigPaddock(true);
-    toast(`CLIENTE "${nome}" SALVO!`);
+    fecharModalCliente(); renderPaineisIA(); renderKpis(); renderClientesList();
+    await salvarConfigPaddock(true); toast(`CLIENTE "${nome}" SALVO!`);
   }
 
   async function excluirClienteModal() {
     const key = document.getElementById("mc-key").value.trim();
     if (!key || !confirm("Excluir este cliente do Clube Paddock?")) return;
     CLIENTS = CLIENTS.filter(x => x.fone !== key);
-    fecharModalCliente(); renderKpis(); renderClientesList();
-    await salvarConfigPaddock(true);
-    toast("CLIENTE REMOVIDO!");
+    fecharModalCliente(); renderPaineisIA(); renderKpis(); renderClientesList();
+    await salvarConfigPaddock(true); toast("CLIENTE REMOVIDO!");
   }
 
   async function aplicarBonusEmMassa() {
-    const cl = document.getElementById("mass-cluster").value;
-    const addPts = Math.max(0, Number(document.getElementById("mass-pts").value || 0));
-    const addCb = Math.max(0, parseDec(document.getElementById("mass-cb").value));
+    const cl = document.getElementById("mass-cluster").value, addPts = Math.max(0, Number(document.getElementById("mass-pts").value || 0)), addCb = Math.max(0, parseDec(document.getElementById("mass-cb").value));
     if (addPts === 0 && addCb === 0) { toast("INFORME PONTOS OU CASHBACK", true); return; }
     const alvos = CLIENTS.filter(c => cl === "TODOS" || c.cluster === cl);
     if (!alvos.length) { toast("NENHUM CLIENTE NESTE GRUPO", true); return; }
     if (!confirm(`Bonificar ${alvos.length} clientes com +${addPts} pts e +${fmt(addCb)} de cashback?`)) return;
     alvos.forEach(c => { c.pts = Number(c.pts || 0) + addPts; c.cashback = Number(c.cashback || 0) + addCb; if (!c.manualCluster) c.cluster = inferCluster(c.pts); });
-    renderKpis(); renderClientesList();
-    await salvarConfigPaddock(true);
-    toast(`BÔNUS APLICADO EM ${alvos.length} CLIENTES!`);
+    renderPaineisIA(); renderKpis(); renderClientesList();
+    await salvarConfigPaddock(true); toast(`BÔNUS APLICADO EM ${alvos.length} CLIENTES!`);
   }
 
-  /* SALVAMENTO GLOBAL NA PLANILHA */
   async function salvarConfigPaddock(silent) {
     const gv = id => (document.getElementById(id)?.value ?? "").trim(), gb = id => (document.getElementById(id)?.value ?? "true") === "true";
     PAD_CFG = {
@@ -778,11 +888,8 @@
     const btn = document.getElementById("btn-save-paddock");
     if (btn && !silent) { btn.disabled = true; btn.textContent = "⏳ SALVANDO..."; }
     setSyncStatus("syncing");
-    const r = await apiPost({
-      action: "updateConfigBatch",
-      items: { paddockConfig: JSON.stringify(PAD_CFG), paddockClients: JSON.stringify(CLIENTS) }
-    });
-    if (btn && !silent) { btn.disabled = false; btn.textContent = "💾 SALVAR & PUBLICAR PADDOCK"; }
+    const r = await apiPost({ action: "updateConfigBatch", items: { paddockConfig: JSON.stringify(PAD_CFG), paddockClients: JSON.stringify(CLIENTS) } });
+    if (btn && !silent) { btn.disabled = false; btn.textContent = "💾 SALVAR & PUBLICAR"; }
     if (!r?.ok) { setSyncStatus("err"); toast("ERRO AO SALVAR PADDOCK", true); return; }
     broadcastEcossistema(); setSyncStatus("ok");
     if (!silent) toast("PADDOCK PUBLICADO COM SUCESSO!");
