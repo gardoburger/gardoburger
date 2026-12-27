@@ -241,7 +241,7 @@
     .coupon-ticket { background: #08080b; border: 1.5px dashed var(--orange); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 6px; }
     .coupon-code-pill { font-family: var(--font-title); font-size: 14.5px; color: var(--gold); letter-spacing: 1px; }
 
-    /* PADDOCK PREMIUM CLIENTE — MINI-BARRA SUPERIOR 100% LARGURA */
+    /* PADDOCK PREMIUM CLIENTE — FAIXA SUPERIOR 100% SIMÉTRICA SEM ESTOURO */
     .pd-hero-card { background: linear-gradient(155deg, #1b1407 0%, #0e0e12 72%); border: 1.5px solid rgba(245,166,35,0.65); border-radius: 16px; padding: 14px 12px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 10px; box-shadow: 0 10px 28px rgba(0,0,0,0.65); }
     .pd-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .pd-tier-badge { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; background: rgba(245,166,35,0.14); border: 1px solid rgba(245,166,35,0.45); color: var(--gold); padding: 6px 11px; border-radius: 11px; font-family: var(--font-accent); font-size: 10.5px; font-weight: 900; letter-spacing: 0.4px; text-transform: uppercase; line-height: 1.2; }
@@ -252,22 +252,30 @@
     .pd-exit-btn { width: auto; height: 32px; min-height: 32px; padding: 0 10px; border-radius: 9px; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.4); color: #fca5a5; font-size: 10.5px; font-weight: 900; }
 
     .pd-kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .pd-kpi-card { background: rgba(7,7,10,0.88); border: 1px solid var(--border); border-radius: 12px; padding: 0 10px 10px; display: flex; flex-direction: column; gap: 6px; text-align: left; overflow: hidden; }
+    .pd-kpi-card {
+      background: rgba(7,7,10,0.88);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 0 10px;
+      display: flex; flex-direction: column; gap: 6px;
+      text-align: left; overflow: hidden;
+    }
     .pd-kpi-card.pts { border-top: 2.5px solid var(--gold); }
     .pd-kpi-card.cb { border-top: 2.5px solid var(--green); }
 
     .pd-info-bar {
-      width: calc(100% + 20px); margin: 0 -10px;
-      padding: 5px 10px;
-      background: rgba(255,255,255,0.04);
+      width: 100%; margin: 0;
+      padding: 6px 10px;
+      border: none;
       border-bottom: 1px solid rgba(255,255,255,0.08);
-      color: #d4d4de; font-family: var(--font-accent); font-size: 8.8px; font-weight: 800;
-      letter-spacing: 0.35px; text-transform: uppercase;
-      display: flex; align-items: center; justify-content: flex-start; gap: 5px;
-      min-height: 24px; border-radius: 0;
+      border-radius: 0;
+      font-family: var(--font-accent); font-size: 9px; font-weight: 900;
+      letter-spacing: 0.4px; text-transform: uppercase;
+      display: flex; align-items: center; justify-content: flex-start; gap: 6px;
+      min-height: 26px;
     }
-    .pd-kpi-card.pts .pd-info-bar { background: rgba(245,166,35,0.09); border-bottom-color: rgba(245,166,35,0.22); color: #fde68a; }
-    .pd-kpi-card.cb .pd-info-bar { background: rgba(34,197,94,0.09); border-bottom-color: rgba(34,197,94,0.22); color: #86efac; }
+    .pd-kpi-card.pts .pd-info-bar { background: rgba(245,166,35,0.12); border-bottom-color: rgba(245,166,35,0.25); color: #fde68a; }
+    .pd-kpi-card.cb .pd-info-bar { background: rgba(34,197,94,0.12); border-bottom-color: rgba(34,197,94,0.25); color: #86efac; }
     .pd-info-ico {
       display: inline-flex; align-items: center; justify-content: center;
       width: 14px; height: 14px; border-radius: 50%;
@@ -275,7 +283,12 @@
       color: #ff9d6e; font-size: 9px; font-weight: 900; line-height: 1; flex-shrink: 0;
     }
 
-    .pd-kpi-lbl { font-family: var(--font-accent); font-size: 10.5px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; }
+    .pd-kpi-body { padding: 2px 10px 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .pd-kpi-lbl {
+      font-family: var(--font-accent); font-size: clamp(9.2px, 2.5vw, 10.6px);
+      font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: 0.2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
     .pd-kpi-val { font-family: var(--font-accent); font-size: 21px; font-weight: 900; color: #fff; line-height: 1.1; letter-spacing: -0.3px; }
     .pd-kpi-card.cb .pd-kpi-val { color: #4ade80; }
     .pd-kpi-sub { font-size: 10.5px; color: var(--muted); font-weight: 500; }
@@ -1282,7 +1295,7 @@
     const extHtml = (extrato || []).slice(0, 8).map(e => { const isCb = String(e.moeda || e.tipo || "").toUpperCase().includes("CASHBACK"), valNum = Number(isCb ? (e.cashback ?? e.pontos ?? 0) : (e.pontos ?? 0)), valTxt = isCb ? `${valNum >= 0 ? "+" : "-"}${fmt(Math.abs(valNum))}` : `${valNum >= 0 ? "+" : ""}${valNum} pts`; return `<div class="pd-ext-row"><div style="min-width:0;"><div style="font-size:12px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(e.obs || e.origem || "MOVIMENTAÇÃO")}</div><div style="font-size:10.5px; color:var(--muted);">${fmtDataBr(e.data)}</div></div><strong style="font-family:var(--font-accent); font-size:12.5px; white-space:nowrap; color:${valNum >= 0 ? '#4ade80' : '#f87171'};">${valTxt}</strong></div>`; }).join("");
 
     const showPts = pui.kpiPts !== false, showCb = pui.kpiCashback !== false;
-    const kpiGridHtml = (showPts || showCb) ? `<div class="pd-kpi-grid" style="${(showPts && showCb) ? '' : 'grid-template-columns:1fr;'}">${showPts ? `<div class="pd-kpi-card pts">${infoBar("pontos", "Informação sobre pontos")}<span class="pd-kpi-lbl">🏆 PONTOS ATIVOS</span><div class="pd-kpi-val">${pts} <span style="font-size:12px; color:var(--gold); font-weight:800;">pts</span></div><div class="pd-kpi-sub">No mês atual: <strong style="color:#fff;">${ptsMes} pts</strong></div></div>` : ""}${showCb ? `<div class="pd-kpi-card cb">${infoBar("cashback", "Informação sobre cashback")}<span class="pd-kpi-lbl">💵 CASHBACK</span><div class="pd-kpi-val">${fmt(cashback)}</div><div class="pd-kpi-sub">${cashback > 0 ? "Disponível p/ usar" : "Ganhe nos pedidos"}</div></div>` : ""}</div>` : "";
+    const kpiGridHtml = (showPts || showCb) ? `<div class="pd-kpi-grid" style="${(showPts && showCb) ? '' : 'grid-template-columns:1fr;'}">${showPts ? `<div class="pd-kpi-card pts">${infoBar("pontos", "Informação sobre pontos")}<div class="pd-kpi-body"><span class="pd-kpi-lbl">🏆 PONTOS ATIVOS</span><div class="pd-kpi-val">${pts} <span style="font-size:12px; color:var(--gold); font-weight:800;">pts</span></div><div class="pd-kpi-sub">No mês atual: <strong style="color:#fff;">${ptsMes} pts</strong></div></div></div>` : ""}${showCb ? `<div class="pd-kpi-card cb">${infoBar("cashback", "Informação sobre cashback")}<div class="pd-kpi-body"><span class="pd-kpi-lbl">💵 CASHBACK</span><div class="pd-kpi-val">${fmt(cashback)}</div><div class="pd-kpi-sub">${cashback > 0 ? "Disponível p/ usar" : "Ganhe nos pedidos"}</div></div></div>` : ""}</div>` : "";
     const progLabel = isCustomGoal ? `Meta mensal: <strong style="color:var(--gold);">${ptsMes} / ${goalPts} pts</strong>` : (nextCl ? `Próximo nível: <strong style="color:var(--gold);">${nextCl.ico} ${nextCl.nome} (${nextCl.pct}% OFF)</strong>` : "👑 <strong style='color:var(--gold);'>NÍVEL MÁXIMO ATINGIDO (12% OFF)!</strong>");
     const progMiss = isCustomGoal ? (ptsMes >= goalPts ? "Meta batida!" : `Faltam ${Math.max(0, goalPts - ptsMes)} pts`) : (nextCl ? `Faltam ${faltaPts} pts` : "100% concluído");
 
@@ -1328,14 +1341,14 @@
     const sel = document.getElementById("adm-live-filter");
     if (fDate) { document.getElementById("adm-filter-month").value = ""; if (sel) sel.value = "TODOS"; }
     renderAdmLiveOrders();
-    if (!admOrdersCache.length) refreshAdmLive(false);
+    refreshAdmLive(false);
   }
   function onAdmMonthFilterChange() {
     const fMonth = document.getElementById("adm-filter-month")?.value || "";
     const sel = document.getElementById("adm-live-filter");
     if (fMonth) { document.getElementById("adm-filter-date").value = ""; if (sel) sel.value = "TODOS"; }
     renderAdmLiveOrders();
-    if (!admOrdersCache.length) refreshAdmLive(false);
+    refreshAdmLive(false);
   }
 
   function admPopulateManualItems(force) { const sel = document.getElementById("adm-m-item"); if (!sel || (!force && document.activeElement === sel)) return; const prev = sel.value, ativos = activeMenu(), ordered = []; ORDEM_CATS.forEach(cat => ativos.filter(m => m.cat === cat).forEach(m => ordered.push(m))); ativos.forEach(m => { if (!ordered.some(x => x.id === m.id)) ordered.push(m); }); let o = ordered.length ? "" : `<option value="">Nenhum item ativo</option>`; [...new Set(ordered.map(m => m.cat))].forEach(cat => { o += `<optgroup label="${esc(String(cat || "OUTROS").toUpperCase())}">`; ordered.filter(m => m.cat === cat).forEach(m => { o += `<option value="${esc(m.id)}" data-price="${m.price}" data-cat="${esc(m.cat)}" data-name="${esc(m.name)}">${esc(m.name)} (${fmt(m.price)})</option>`; }); o += `</optgroup>`; }); if (sel.innerHTML !== o) { sel.innerHTML = o; if (prev && Array.from(sel.options).some(x => x.value === prev)) sel.value = prev; } admAtualizarTotalManual(); }
