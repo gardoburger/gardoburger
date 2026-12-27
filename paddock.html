@@ -143,7 +143,7 @@
     .floating-action-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.6fr; gap: 7px; }
 
     /* BOTÕES GLASS */
-    .g-btn { padding: 0 8px; height: 36px; min-height: 36px; font-size: 9.8px; text-transform: uppercase; letter-spacing: 0.2px; border-radius: 8px; gap: 4px; white-space: nowrap; width: 100%; }
+    .g-btn { padding: 0 8px; height: 36px; min-height: 36px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.2px; border-radius: 8px; gap: 4px; white-space: nowrap; width: 100%; }
     .g-btn.orange { background: rgba(255,79,0,0.14); color: #ff8c52; border: 1px solid rgba(255,79,0,0.42); }
     .g-btn.green { background: rgba(34,197,94,0.14); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
     .g-btn.gold { background: rgba(245,166,35,0.14); color: #fbbf24; border: 1px solid rgba(245,166,35,0.42); }
@@ -162,7 +162,7 @@
     .badge-pill.bad { border-color: var(--red); color: #f87171; }
     .badge-pill.blue { border-color: var(--blue); color: #7dd3fc; }
 
-    /* GATILHO DE AJUDA ⓘ IGUAL AO DESIGNER */
+    /* GATILHO DE AJUDA ⓘ */
     .help-title { cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: color 0.15s ease; }
     .help-title:hover { color: var(--gold) !important; }
     .help-dot {
@@ -199,13 +199,15 @@
     .kpi-v { font-size: clamp(16px, 3vw, 20px); font-weight: 900; color: #fff; margin-top: 2px; font-variant-numeric: tabular-nums; }
     .kpi-s { font-size: 9.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
 
-    .radar-item {
-      background: #060609; border: 1px solid var(--border); border-radius: 10px; padding: 9px;
-      display: flex; flex-direction: column; gap: 6px;
-    }
+    .radar-item { background: #060609; border: 1px solid var(--border); border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 6px; }
     .radar-item.pos { border-left: 3px solid var(--green); }
     .radar-item.ret { border-left: 3px solid var(--gold); }
     .radar-item.chm { border-left: 3px solid var(--red); }
+
+    .danger-zone {
+      background: rgba(239,68,68,0.06); border: 1px dashed rgba(239,68,68,0.4);
+      border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 7px; margin-top: 4px;
+    }
 
     .cat-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 5px; padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .cat-chips::-webkit-scrollbar { display: none; }
@@ -300,7 +302,6 @@
           <section id="tab-paineis" class="p-panel active">
             <div class="kpi-grid" id="ia-kpis"></div>
 
-            <!-- RADAR 1: POSITIVAR O CLIENTE -->
             <div class="card" style="border-top:3px solid var(--green);">
               <div class="card-head">
                 <h3 class="help-title" onclick="showHelp('positivar')">🟢 POSITIVAR CLIENTE (VIP & 5★ GOOGLE) <i class="help-dot">i</i></h3>
@@ -309,7 +310,6 @@
               <div id="ia-list-pos" style="display:flex; flex-direction:column; gap:6px;"></div>
             </div>
 
-            <!-- RADAR 2: RETER O CLIENTE -->
             <div class="card" style="border-top:3px solid var(--gold);">
               <div class="card-head">
                 <h3 class="help-title" onclick="showHelp('reter')">🟡 RETER CLIENTE (QUASE SUBINDO / SALDO PARADO) <i class="help-dot">i</i></h3>
@@ -318,7 +318,6 @@
               <div id="ia-list-ret" style="display:flex; flex-direction:column; gap:6px;"></div>
             </div>
 
-            <!-- RADAR 3: CHAMAR O CLIENTE (RESGATE) -->
             <div class="card" style="border-top:3px solid var(--red);">
               <div class="card-head">
                 <h3 class="help-title" onclick="showHelp('chamar')">🔴 CHAMAR CLIENTE (RESGATE DE RECORRÊNCIA) <i class="help-dot">i</i></h3>
@@ -328,9 +327,23 @@
             </div>
           </section>
 
-          <!-- ABA 2 — ESCUDO FINANCEIRO & AÇÕES EM MASSA -->
+          <!-- ABA 2 — CONTROLE GERAL, ESCUDO FINANCEIRO & ZERAR EM MASSA -->
           <section id="tab-visao" class="p-panel">
             <div class="kpi-grid" id="pad-kpis"></div>
+
+            <!-- NOVO: INTERRUPTOR GERAL & VISIBILIDADE NO APP DO CLIENTE -->
+            <div class="card" style="border-color:rgba(255,79,0,0.5);">
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('visibilidade')">🎛️ CONTROLE GERAL & VISIBILIDADE NO APP <i class="help-dot">i</i></h3>
+                <span class="badge-pill" id="lbl-clube-status">ATIVO</span>
+              </div>
+              <div class="grid-4">
+                <div class="field"><label for="cfg-clube-ativo">Clube Paddock</label><select id="cfg-clube-ativo" onchange="updateClubeStatusBadge()"><option value="true">🟢 Ativo</option><option value="false">🔴 Desativado</option></select></div>
+                <div class="field"><label for="cfg-clube-visivel">Visível p/ Cliente?</label><select id="cfg-clube-visivel" onchange="updateClubeStatusBadge()"><option value="true">👁️ Visível no App</option><option value="false">🙈 Oculto (Bastidores)</option></select></div>
+                <div class="field"><label for="cfg-cb-visivel">Cashback na Sacola</label><select id="cfg-cb-visivel"><option value="true">👁️ Exibir</option><option value="false">🙈 Ocultar</option></select></div>
+                <div class="field"><label for="cfg-mis-visivel">Missões no App</label><select id="cfg-mis-visivel"><option value="true">👁️ Exibir</option><option value="false">🙈 Ocultar</option></select></div>
+              </div>
+            </div>
 
             <div class="card" style="border-color:rgba(34,197,94,0.45);">
               <div class="card-head">
@@ -345,10 +358,11 @@
               <div id="escudo-verdict" class="verdict-box ok"></div>
             </div>
 
+            <!-- AÇÕES EM MASSA: BONIFICAR OU ZERAR EM MASSA (TEMPORADA F1) -->
             <div class="card">
               <div class="card-head">
-                <h3 class="help-title" onclick="showHelp('massa')">⚡ AÇÕES EM MASSA (CAMPANHAS RELÂMPAGO) <i class="help-dot">i</i></h3>
-                <span class="badge-pill gold">GATILHO</span>
+                <h3 class="help-title" onclick="showHelp('massa')">⚡ AÇÕES EM MASSA & RESET DE TEMPORADA <i class="help-dot">i</i></h3>
+                <span class="badge-pill gold">LOTE</span>
               </div>
               <div class="grid-3">
                 <div class="field"><label for="mass-cluster">Público Alvo</label><select id="mass-cluster"><option value="TODOS">Todos os Clientes</option><option value="GRID">🏁 Grid de Largada</option><option value="PIT">⚙️ Pit Lane</option><option value="POLE">🥇 Pole Position</option><option value="LENDA">👑 Lenda do Paddock</option></select></div>
@@ -356,10 +370,19 @@
                 <div class="field"><label for="mass-cb">Bonificar Cashback (R$)</label><input type="text" inputmode="decimal" id="mass-cb" class="input" value="0,00"></div>
               </div>
               <button type="button" class="g-btn gold" onclick="aplicarBonusEmMassa()">🎁 DISTRIBUIR BÔNUS PARA O GRUPO</button>
+
+              <div class="danger-zone">
+                <div style="font-size:10px; font-weight:900; color:#fca5a5; text-transform:uppercase;">🧹 ZERAR SALDOS EM MASSA (PÚBLICO SELECIONADO ACIMA)</div>
+                <div class="row-3">
+                  <button type="button" class="g-btn red" onclick="zerarEmMassa('pts')">🧹 ZERAR PTS</button>
+                  <button type="button" class="g-btn red" onclick="zerarEmMassa('cb')">🧹 ZERAR CB</button>
+                  <button type="button" class="g-btn red" onclick="zerarEmMassa('all')">☢️ ZERAR TUDO</button>
+                </div>
+              </div>
             </div>
           </section>
 
-          <!-- ABA 3 — GUIA CLIENTES (CRM COMPLETO) -->
+          <!-- ABA 3 — GUIA CLIENTES (CRM COMPLETO COM ZERAR 1-CLIQUE) -->
           <section id="tab-clientes" class="p-panel">
             <div class="card">
               <div class="card-head">
@@ -386,12 +409,13 @@
                 <div class="field"><label for="pts-ativo">Status Pontos</label><select id="pts-ativo"><option value="true">Ativo</option><option value="false">Pausado</option></select></div>
                 <div class="field"><label for="pts-por-real">Pts por R$ 1,00</label><input type="number" id="pts-por-real" class="input" value="1" min="1" max="10"></div>
                 <div class="field"><label for="pts-validade">Validade FIFO (Dias)</label><input type="number" id="pts-validade" class="input" value="60" min="15" max="365"></div>
-                <div class="field"><label for="pts-bonus-quarta">Multiplicador Quarta</label><select id="pts-bonus-quarta"><option value="2">2x (Quarta Audaciosa)</option><option value="1.5">1.5x</option><option value="1">1x (Normal)</option></select></div>
+                <div class="field"><label for="pts-bonus-cad">Bônus 1º Cadastro</label><input type="number" id="pts-bonus-cad" class="input" value="20" min="0" max="200"></div>
               </div>
-              <div class="grid-3">
-                <div class="field"><label>Faixa 1 (Pts / % OFF)</label><div class="row-2"><input type="number" id="t1-pts" class="input" value="50"><input type="number" id="t1-pct" class="input" value="5"></div></div>
-                <div class="field"><label>Faixa 2 (Pts / % OFF)</label><div class="row-2"><input type="number" id="t2-pts" class="input" value="100"><input type="number" id="t2-pct" class="input" value="8"></div></div>
-                <div class="field"><label>Faixa 3 (Pts / % OFF)</label><div class="row-2"><input type="number" id="t3-pts" class="input" value="200"><input type="number" id="t3-pct" class="input" value="12"></div></div>
+              <div class="grid-4">
+                <div class="field"><label for="pts-bonus-quarta">Multiplicador Quarta</label><select id="pts-bonus-quarta"><option value="2">2x (Quarta Audaciosa)</option><option value="1.5">1.5x</option><option value="1">1x (Normal)</option></select></div>
+                <div class="field"><label>Faixa 1 (Pts / %)</label><div class="row-2"><input type="number" id="t1-pts" class="input" value="50"><input type="number" id="t1-pct" class="input" value="5"></div></div>
+                <div class="field"><label>Faixa 2 (Pts / %)</label><div class="row-2"><input type="number" id="t2-pts" class="input" value="100"><input type="number" id="t2-pct" class="input" value="8"></div></div>
+                <div class="field"><label>Faixa 3 (Pts / %)</label><div class="row-2"><input type="number" id="t3-pts" class="input" value="200"><input type="number" id="t3-pct" class="input" value="12"></div></div>
               </div>
             </div>
 
@@ -500,11 +524,12 @@
     positivar: { t: "🟢 POSITIVAR O CLIENTE", b: "Identifica automaticamente seus clientes VIPs e compradores recentes para enviar agradecimento personalizado e convite para avaliação 5★ no Google — gerando prova social e fidelidade imediata." },
     reter: { t: "🟡 RETER O CLIENTE", b: "Encontra clientes que estão a poucos pontos de subir de nível (Pit Lane, Pole ou Lenda) ou com saldo de cashback parado. Um aviso rápido no WhatsApp puxa o próximo pedido sem precisar dar desconto extra." },
     chamar: { t: "🔴 CHAMAR O CLIENTE (RESGATE)", b: "Detecta clientes cadastrados que compraram antes mas estão inativos há mais de 14 dias. Gera a mensagem pronta com gatilho de volta e estima o faturamento recuperável em caixa." },
+    visibilidade: { t: "🎛️ CONTROLE GERAL & VISIBILIDADE", b: "Liga ou desliga o Paddock inteiro e controla se ele aparece para o cliente no cardápio. Deixar 'Ativo + Oculto (Bastidores)' permite acumular dados e testar antes de liberar ao público." },
     escudo: { t: "🛡️ ESCUDO DE MARGEM", b: "Blindagem financeira do clube: define o teto máximo de desconto combinado por pedido, pedido mínimo para resgate e bloqueio de acúmulo com cupom para o Paddock nunca corroer seu lucro líquido." },
-    massa: { t: "⚡ AÇÕES EM MASSA", b: "Permite bonificar pontos ou cashback para um cluster inteiro (ex: todos os clientes da Lenda ou do Grid) em 1 clique para criar picos de demanda em dias mais fracos." },
-    clientes: { t: "👥 BASE DE CLIENTES (CRM)", b: "Lista completa de todos os clientes cadastrados e extraídos dos pedidos. Você tem autonomia total para inserir, editar ou zerar pontos e cashback, além de mover qualquer cliente de cluster manualmente." },
-    pontos: { t: "⭐ MECÂNICA DE PONTOS & FIFO", b: "Configura quantos pontos o cliente ganha por R$ 1,00 gasto, validade FIFO (pontos antigos vencem primeiro se não usados), multiplicador da Quarta Audaciosa (2x) e as 3 faixas de resgate." },
-    clusters: { t: "🏆 4 CLUSTERS DO PADDOCK", b: "Régua de evolução inspirada na F1 (Grid → Pit Lane → Pole → Lenda). Quanto mais o cliente pede, maior o status e os benefícios exclusivos que o mantêm comprando direto no seu site." },
+    massa: { t: "⚡ AÇÕES EM MASSA & TEMPORADA", b: "Bonifica pontos/cashback para um cluster inteiro ou zera saldos em lote (ex: virada de Temporada F1), evitando acúmulo infinito de passivo." },
+    clientes: { t: "👥 BASE DE CLIENTES (CRM)", b: "Lista completa de todos os clientes cadastrados e extraídos dos pedidos. Você tem autonomia total para inserir, editar, zerar em 1 clique ou mover qualquer cliente de cluster manualmente." },
+    pontos: { t: "⭐ MECÂNICA DE PONTOS & FIFO", b: "Configura quantos pontos o cliente ganha por R$ 1,00 gasto, bônus de 1º cadastro, validade FIFO (pontos antigos vencem primeiro), multiplicador da Quarta Audaciosa (2x) e as 3 faixas de resgate." },
+    clusters: { t: "🏆 4 CLUSTERS DO PADDOCK", b: "Régua de evolução inspirada na F1 (Grid → Pit Lane → Pole → Lenda). Quanto mais o cliente pede, maior o status e os benefícios exclusivos." },
     cashback: { t: "💸 MOTOR DE CASHBACK PRO", b: "Inspirado em grandes redes: devolve uma porcentagem segura (ex: 5%) com expiração rápida (15–20 dias), pedido mínimo e limite de uso por compra — criando urgência real de retorno." },
     missoes: { t: "🏁 MISSÕES DO PADDOCK", b: "Desafios gamificados (3 pedidos no mês, Indique um Piloto, Aniversariante e Avaliação 5★) que estimulam frequência e indicação orgânica." }
   };
@@ -679,13 +704,29 @@
     const sb = document.getElementById("pad-scroll-body"); if (sb) sb.scrollTop = 0;
   }
 
+  function updateClubeStatusBadge() {
+    const ativo = document.getElementById("cfg-clube-ativo")?.value === "true";
+    const vis = document.getElementById("cfg-clube-visivel")?.value === "true";
+    const b = document.getElementById("lbl-clube-status"); if (!b) return;
+    if (!ativo) { b.textContent = "DESATIVADO"; b.className = "badge-pill bad"; }
+    else if (!vis) { b.textContent = "BASTIDORES (OCULTO)"; b.className = "badge-pill gold"; }
+    else { b.textContent = "ATIVO & VISÍVEL"; b.className = "badge-pill ok"; }
+  }
+
   function renderPaddockAll() {
     const c = PAD_CFG || {}, sv = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; }, sb = (id, v, d) => { const el = document.getElementById(id); if (el) el.value = (v === undefined ? d : !!v) ? "true" : "false"; };
+    sb("cfg-clube-ativo", c.clubeAtivo, true);
+    sb("cfg-clube-visivel", c.clubeVisivel, true);
+    sb("cfg-cb-visivel", c.cbVisivel, true);
+    sb("cfg-mis-visivel", c.misVisivel, true);
+
     sv("cfg-cap-total", c.capTotalPct ?? SITE_CFG.maxDiscountCapPct ?? 12);
     sv("cfg-ped-min", c.pedMinResgate ?? 35);
     sb("cfg-acum-cupom", c.acumularCupom, false);
+
     sb("pts-ativo", c.ptsAtivo, true); sv("pts-por-real", c.ptsPorReal ?? 1);
-    sv("pts-validade", c.ptsValidadeDias ?? 60); sv("pts-bonus-quarta", c.ptsBonusQuarta ?? 2);
+    sv("pts-validade", c.ptsValidadeDias ?? 60); sv("pts-bonus-cad", c.ptsBonusCad ?? 20);
+    sv("pts-bonus-quarta", c.ptsBonusQuarta ?? 2);
     sv("t1-pts", c.t1Pts ?? 50); sv("t1-pct", c.t1Pct ?? 5);
     sv("t2-pts", c.t2Pts ?? 100); sv("t2-pct", c.t2Pct ?? 8);
     sv("t3-pts", c.t3Pts ?? 200); sv("t3-pct", c.t3Pct ?? 12);
@@ -697,6 +738,7 @@
     sv("cb-min-ped", c.cbMinPed ?? 35); sv("cb-max-uso", c.cbMaxUsoPct ?? 20); sv("cb-teto-rs", c.cbTetoRs ?? 15);
     sb("m1-on", c.m1On, true); sb("m2-on", c.m2On, true); sb("m3-on", c.m3On, true); sb("m4-on", c.m4On, true);
 
+    updateClubeStatusBadge();
     renderPaineisIA();
     renderKpis();
     renderEscudoDiagnostico();
@@ -705,14 +747,12 @@
     renderCashbackSim();
   }
 
-  /* =====================================================================
-     PAINÉIS IA — VISÃO PANORÂMICA (POSITIVAR • RETER • CHAMAR)
-     ===================================================================== */
+  /* PAINÉIS IA — VISÃO PANORÂMICA (POSITIVAR • RETER • CHAMAR) */
   function renderPaineisIA() {
     const now = Date.now(), dayMs = 86400000;
     const pitPts = Number(PAD_CFG.clPitPts || 150), polePts = Number(PAD_CFG.clPolePts || 400), lendaPts = Number(PAD_CFG.clLendaPts || 800);
-
     const positivar = [], reter = [], chamar = [];
+
     CLIENTS.forEach(c => {
       const daysSince = c.lastOrderTs > 0 ? Math.floor((now - c.lastOrderTs) / dayMs) : 0;
       const proxMeta = c.pts < pitPts ? pitPts : (c.pts < polePts ? polePts : (c.pts < lendaPts ? lendaPts : 0));
@@ -797,7 +837,7 @@
     box.textContent = `💸 SIMULAÇÃO REAL: Em um pedido de R$ 45,00, o cliente ganha ${fmt(45 * (pct / 100))} de volta para usar em até ${exp} dias (pedido mín. ${fmt(minP)}, limite de ${maxUso}% ou teto de ${fmt(teto)}).`;
   }
 
-  /* CRM DE CLIENTES */
+  /* CRM DE CLIENTES (COM ZERAR INDIVIDUAL EM 1 CLIQUE) */
   function renderClusterChips() { const el = document.getElementById("cli-cluster-chips"); if (!el) return; el.innerHTML = CLUSTERS.map(c => `<button type="button" class="cat-chip ${activeClusterFilter === c.id ? 'active' : ''}" onclick="setClusterFilter('${c.id}')">${c.lbl}</button>`).join(""); }
   function setClusterFilter(id) { activeClusterFilter = id; renderClusterChips(); renderClientesList(); }
 
@@ -818,12 +858,22 @@
           <div><div class="cli-stat-k">Cashback</div><div class="cli-stat-v" style="color:#4ade80;">${fmt(c.cashback)}</div></div>
           <div><div class="cli-stat-k">Cluster</div><div class="cli-stat-v" style="font-size:11px;">${clObj.id}</div></div>
         </div>
-        <div class="row-2">
-          <button type="button" class="g-btn orange" onclick="abrirModalCliente('${escJs(c.fone)}')">✏️ EDITAR / PONTOS</button>
-          <a class="g-btn green" href="https://wa.me/55${esc(c.fone)}?text=${msgZap}" target="_blank" rel="noopener">💬 CHAMAR ZAP</a>
+        <div class="row-3">
+          <button type="button" class="g-btn orange" onclick="abrirModalCliente('${escJs(c.fone)}')">✏️ EDITAR</button>
+          <button type="button" class="g-btn red" onclick="zerarClienteRapido('${escJs(c.fone)}')">🧹 ZERAR</button>
+          <a class="g-btn green" href="https://wa.me/55${esc(c.fone)}?text=${msgZap}" target="_blank" rel="noopener">💬 ZAP</a>
         </div>
       </div>`;
     }).join("");
+  }
+
+  async function zerarClienteRapido(fone) {
+    const c = CLIENTS.find(x => x.fone === fone); if (!c) return;
+    if (!confirm(`Zerar 100% dos pontos (${c.pts} pts) e cashback (${fmt(c.cashback)}) de ${c.nome}?`)) return;
+    c.pts = 0; c.cashback = 0; if (!c.manualCluster) c.cluster = "GRID";
+    renderPaineisIA(); renderKpis(); renderClientesList();
+    await salvarConfigPaddock(true);
+    toast(`SALDO DE ${c.nome} ZERADO!`);
   }
 
   function abrirModalCliente(fone) {
@@ -836,7 +886,7 @@
   }
   function fecharModalCliente() { document.getElementById("cli-modal-bg").classList.remove("open"); }
   function ajustarSaldoModal(dPts, dCb) { const pEl = document.getElementById("mc-pts"), cEl = document.getElementById("mc-cb"); pEl.value = Math.max(0, Number(pEl.value || 0) + dPts); cEl.value = fmtNum(Math.max(0, parseDec(cEl.value) + dCb)); }
-  function zerarSaldoModal() { document.getElementById("mc-pts").value = 0; document.getElementById("mc-cb").value = "0,00"; }
+  function zerarSaldoModal() { document.getElementById("mc-pts").value = 0; document.getElementById("mc-cb").value = "0,00"; toast("CAMPOS ZERADOS — CLIQUE EM SALVAR!"); }
 
   async function salvarClienteModal() {
     const oldKey = document.getElementById("mc-key").value.trim(), nome = document.getElementById("mc-nome").value.trim().toUpperCase(), fone = cleanFone(document.getElementById("mc-fone").value);
@@ -868,11 +918,29 @@
     await salvarConfigPaddock(true); toast(`BÔNUS APLICADO EM ${alvos.length} CLIENTES!`);
   }
 
+  async function zerarEmMassa(modo) {
+    const cl = document.getElementById("mass-cluster").value;
+    const alvos = CLIENTS.filter(c => cl === "TODOS" || c.cluster === cl);
+    if (!alvos.length) { toast("NENHUM CLIENTE NESTE GRUPO", true); return; }
+    const desc = modo === "pts" ? "PONTOS" : (modo === "cb" ? "CASHBACK" : "PONTOS + CASHBACK (NOVA TEMPORADA)");
+    if (!confirm(`⚠️ ATENÇÃO: Zerar ${desc} de ${alvos.length} cliente(s) (${cl}) agora?`)) return;
+    alvos.forEach(c => {
+      if (modo === "pts" || modo === "all") { c.pts = 0; if (!c.manualCluster) c.cluster = "GRID"; }
+      if (modo === "cb" || modo === "all") { c.cashback = 0; }
+    });
+    renderPaineisIA(); renderKpis(); renderClientesList();
+    await salvarConfigPaddock(true);
+    toast(`${desc} ZERADO EM ${alvos.length} CLIENTE(S)!`);
+  }
+
   async function salvarConfigPaddock(silent) {
     const gv = id => (document.getElementById(id)?.value ?? "").trim(), gb = id => (document.getElementById(id)?.value ?? "true") === "true";
     PAD_CFG = {
+      clubeAtivo: gb("cfg-clube-ativo"), clubeVisivel: gb("cfg-clube-visivel"),
+      cbVisivel: gb("cfg-cb-visivel"), misVisivel: gb("cfg-mis-visivel"),
       capTotalPct: Number(gv("cfg-cap-total") || 12), pedMinResgate: Number(gv("cfg-ped-min") || 35), acumularCupom: gb("cfg-acum-cupom"),
-      ptsAtivo: gb("pts-ativo"), ptsPorReal: Number(gv("pts-por-real") || 1), ptsValidadeDias: Number(gv("pts-validade") || 60), ptsBonusQuarta: Number(gv("pts-bonus-quarta") || 2),
+      ptsAtivo: gb("pts-ativo"), ptsPorReal: Number(gv("pts-por-real") || 1), ptsValidadeDias: Number(gv("pts-validade") || 60),
+      ptsBonusCad: Number(gv("pts-bonus-cad") || 20), ptsBonusQuarta: Number(gv("pts-bonus-quarta") || 2),
       t1Pts: Number(gv("t1-pts") || 50), t1Pct: Number(gv("t1-pct") || 5),
       t2Pts: Number(gv("t2-pts") || 100), t2Pct: Number(gv("t2-pct") || 8),
       t3Pts: Number(gv("t3-pts") || 200), t3Pct: Number(gv("t3-pct") || 12),
