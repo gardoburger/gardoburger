@@ -681,7 +681,6 @@
         <div id="loyalty-box" class="loyalty-box" style="display:none;"><div class="loyalty-head"><span class="loyalty-title" id="loyalty-cluster-title">🏆 PADDOCK GARDO</span><span class="loyalty-pts" id="loyalty-pts-val">0 PTS</span></div><div class="loyalty-progress"><div class="loyalty-progress-fill" id="loyalty-progress-fill" style="width:0%;"></div></div><div id="loyalty-meta-txt" style="font-size:11px; color:var(--muted);"></div></div>
       </div>
 
-      <!-- CUPOM + INDICAÇÃO JUNTOS NA SACOLA -->
       <div class="cart-block">
         <div class="cart-block-head"><span class="cart-block-title">🎟️ Cupom & Indicação</span><button type="button" class="cart-block-action" onclick="openBottomTab('cupons')">Ver cupons ›</button></div>
         <div class="field"><label for="coupon-input" style="white-space:nowrap;">CUPOM DESCONTO</label><input type="text" id="coupon-input" class="input upper-input" placeholder="DIGITE O CUPOM DESCONTO"></div>
@@ -811,6 +810,7 @@
         </div>
 
         <div id="adm-panel-msgs" class="adm-subpanel">
+          <div class="app-card" style="border-color:var(--blue);"><h3 style="font-size:13px; text-transform:uppercase; color:#7dd3fc;">📡 MACRODROID (ALERTA NOVO PEDIDO)</h3><div class="field"><label for="adm-macro-url">URL WEBHOOK MACRODROID</label><input type="url" id="adm-macro-url" class="input input-compact" placeholder="https://trigger.macrodroid.com/.../gardo-novo-pedido"></div><span style="font-size:10.5px; color:var(--muted);">No MacroDroid, crie o gatilho <strong>Webhook</strong> e cole a URL aqui para acionar a macro <strong>01 - Notificação</strong>[span_2](start_span)[span_2](end_span).</span></div>
           <div class="app-card" style="border-color:var(--green);"><h3 style="font-size:13px; text-transform:uppercase; color:#4ade80;">🛡️ TRAVA DE DESCONTO</h3><label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-cap-on" style="width:18px; height:18px; accent-color:var(--green);"> Ativar trava máxima</label><div class="field"><label for="adm-cap-pct">LIMITE (%)</label><input type="number" id="adm-cap-pct" min="1" max="100" value="12"></div></div>
           <div class="app-card" style="border-color:var(--orange);"><h3 style="font-size:13px; text-transform:uppercase; color:var(--gold);">🏆 POP-UP INICIAL</h3><label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-wp-on" style="width:18px; height:18px; accent-color:var(--orange);"> Ativar pop-up</label><div class="two-col"><div class="field"><label for="adm-wp-sec">SEG.</label><input type="number" id="adm-wp-sec" min="3" max="30" value="10"></div><button type="button" class="adm-act row sec" onclick="testarWelcomePopupAdm()">👁️ TESTAR</button></div><div class="field"><label for="adm-wp-title">TÍTULO</label><input type="text" id="adm-wp-title" class="input upper-input"></div><div class="field"><label for="adm-wp-body">TEXTO</label><textarea id="adm-wp-body" class="input"></textarea></div></div>
           <div class="app-card"><h3 style="font-size:13px; text-transform:uppercase; color:var(--gold);">✏️ MENSAGENS PADRÃO</h3><div class="field"><label for="msg-tpl-chapa">NA CHAPA</label><textarea id="msg-tpl-chapa" class="input"></textarea></div><div class="field"><label for="msg-tpl-pix">PIX PENDENTE</label><textarea id="msg-tpl-pix" class="input"></textarea></div><div class="field"><label for="msg-tpl-rota">ROTA ENTREGA</label><textarea id="msg-tpl-rota" class="input"></textarea></div><div class="field"><label for="msg-tpl-pronto">PRONTO RETIRADA</label><textarea id="msg-tpl-pronto" class="input"></textarea></div><div class="field"><label for="msg-tpl-entregue">ENTREGUE</label><textarea id="msg-tpl-entregue" class="input"></textarea></div></div>
@@ -823,13 +823,14 @@
   </div>
 
   <div class="adm-login-bg" id="adm-login-bg" onclick="if(event.target===this) closeAdmAuth()"><div class="adm-login-box"><button type="button" class="item-modal-x" onclick="closeAdmAuth()">✕</button><div class="item-modal-body" style="padding-top:18px;"><h3 style="font-family:var(--font-title); font-size:15px; text-align:center;">🔐 ACESSO ADM</h3><div class="field"><label for="adm-pin-input">SENHA</label><div class="pass-wrap"><input type="password" id="adm-pin-input" class="input" onkeydown="if(event.key==='Enter') unlockAdmCentral()"><button type="button" class="pass-eye" onclick="togglePassEye('adm-pin-input', this)">👁️</button></div></div><button type="button" class="btn-orange" onclick="unlockAdmCentral()">🔓 ENTRAR</button></div></div></div>
+
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const WHATSAPP_NUM = "5562982851065";
   const LOJA_GEO = { lat: -16.6432, lng: -49.2869, nome: "GARDO BURGER", end: "Rua Tupi, Qd 27 Lt 23, Setor Urias Magalhaes, Goiania - GO" };
   const ORDEM_CATS = ["Ofertas", "Os Lendários", "Pole Position", "Pit Stop", "Fritas & Adicionais", "Bebidas"];
   const CAT_ICONS = { "Ofertas": "🔥", "Os Lendários": "👑", "Pole Position": "🏁", "Pit Stop": "⏱️", "Fritas & Adicionais": "🍟", "Bebidas": "🥤" };
-  const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", MY_ORDERS_KEY = "gardo_my_orders_v1", MY_ORDERS_CACHE_KEY = "gardo_my_orders_cache_v1", ADM_ORDERS_CACHE_KEY = "gardo_adm_orders_cache_v1", PADDOCK_CLI_KEY = "gardo_paddock_auth_v2", ADM_SSO_KEY = "gardo_admin_pin_v1", WP_SEEN_KEY = "gardo_wp_seen_day";
+  const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", MY_ORDERS_KEY = "gardo_my_orders_v1", MY_ORDERS_CACHE_KEY = "gardo_my_orders_cache_v1", ADM_ORDERS_CACHE_KEY = "gardo_adm_orders_cache_v1", PRINTED_ORDERS_KEY = "gardo_printed_orders_v1", NOTIFIED_ORDERS_KEY = "gardo_notified_orders_v1", PADDOCK_CLI_KEY = "gardo_paddock_auth_v2", ADM_SSO_KEY = "gardo_admin_pin_v1", WP_SEEN_KEY = "gardo_wp_seen_day";
   const DIAS_EXTENSO = ["DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"];
 
   const CLUSTERS_5 = [
@@ -866,6 +867,7 @@
     themePrimary: "#FF4F00", themeGold: "#F5A623", crossSellOn: true, crossSellSec: 10,
     crossSellItem1: "", crossSellItem2: "", up2Key: "BACON", up3Key: "MOLHO", sealMob: true, sealText: "IMAGEM ILUSTRATIVA",
     loyaltyOn: true, maxDiscountCapOn: true, maxDiscountCapPct: 12,
+    macrodroidWebhookUrl: "",
     welcomeOn: true, welcomeSec: 10,
     welcomeTitle: "GANHE ATÉ 12% OFF FIXO!",
     welcomeBody: "Faça seu cadastro rápido (leva 20 segundos) para acumular pontos, liberar ofertas exclusivas do Paddock Gardo e repetir pedidos em 1 clique.",
@@ -991,6 +993,142 @@
   async function admApiPost(payload, extCtrl) {
     try { return await fetchJsonFast(API_URL, Object.assign({ pin: ADMIN_PIN }, payload), 18000, extCtrl); }
     catch (e) { return { ok: false, aborted: e && e.name === "AbortError", error: "Conexão lenta ou indisponível." }; }
+  }
+
+  /* CONTROLE ANTI-DUPLICIDADE DE IMPRESSÃO & MACRODROID */
+  function readIdSet(key) {
+    try { const arr = JSON.parse(localStorage.getItem(key) || "[]"); return new Set(Array.isArray(arr) ? arr : []); }
+    catch (e) { return new Set(); }
+  }
+  function saveIdSet(key, setObj) {
+    try { localStorage.setItem(key, JSON.stringify(Array.from(setObj).slice(-250))); } catch (e) {}
+  }
+
+  function prepararTextoTermicoEscPos(str) {
+    return String(str || "")
+      .replace(/—|–/g, "-")
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201C\u201D]/g, '"')
+      .replace(/º/g, "o")
+      .replace(/ª/g, "a")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^\x09\x0A\x0D\x20-\x7E]/g, " ")
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+  }
+
+  function textoParaBase64Ascii(str) {
+    const clean = prepararTextoTermicoEscPos(str);
+    const bytes = new TextEncoder().encode(clean);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  async function copiarTextoComFallback(txt) {
+    const payload = String(txt || "");
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(payload);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = payload;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function montarTextoComandaAdm(p) {
+    const prodBlock = Array.isArray(p.itens) && p.itens.length
+      ? p.itens.map(it => `${it.qty}x ${it.name} - R$ ${fmtNum(Number(it.price || 0) * Number(it.qty || 1))}`).join("\n") + "\n"
+      : String(p.resumo || "").replace(/\s*\|\s*/g, "\n") + "\n";
+    const raw = montarComandaOficial({
+      pedidoId: p.id, dataStr: fmtDataBr(p.data), horaStr: p.hora, servico: p.servico,
+      cliente: p.cliente, whatsapp: p.whatsapp, regiao: p.bairro, cep: p.cep,
+      rua: p.enderecoCompleto || p.bairro, numero: "", complemento: "", bairro: p.bairro,
+      referencia: "", pagamento: p.pagamento, troco: "", status: p.status, obs: "",
+      prodBlock, subtotal: p.subtotal || p.total, desconto: p.desconto || 0,
+      deliveryStr: fmtNum(p.frete || 0), totalStr: fmtNum(p.total || 0)
+    });
+    return prepararTextoTermicoEscPos(raw);
+  }
+
+  async function imprimirComandaTermicaAdm(pedidoId, opts) {
+    const p = admOrdersCache.find(x => x.id === pedidoId);
+    if (!p) return;
+    const isAuto = !!(opts && opts.auto);
+    const printedSet = readIdSet(PRINTED_ORDERS_KEY);
+    if (isAuto && printedSet.has(pedidoId)) return;
+
+    const txt = montarTextoComandaAdm(p);
+    let disparou = false;
+    let fallbackTimer = null;
+
+    const onBlur = () => {
+      disparou = true;
+      clearTimeout(fallbackTimer);
+      window.removeEventListener("blur", onBlur);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+    const onVis = () => { if (document.hidden) onBlur(); };
+
+    window.addEventListener("blur", onBlur);
+    document.addEventListener("visibilitychange", onVis);
+
+    try {
+      const b64 = textoParaBase64Ascii(txt);
+      printedSet.add(pedidoId);
+      saveIdSet(PRINTED_ORDERS_KEY, printedSet);
+      toast(isAuto ? `GATILHO RAWBT: ${pedidoId}` : "ENVIANDO PARA RAWBT...");
+      window.location.href = "rawbt:base64," + b64;
+    } catch (e) {
+      disparou = false;
+    }
+
+    fallbackTimer = setTimeout(async () => {
+      window.removeEventListener("blur", onBlur);
+      document.removeEventListener("visibilitychange", onVis);
+      if (disparou) return;
+      const copiou = await copiarTextoComFallback(txt);
+      if (isAuto) {
+        toast(`RAWBT NÃO ABRIU (${pedidoId}). COMANDA COPIADA.`, true);
+        return;
+      }
+      const msg = copiou
+        ? "RawBT não respondeu. Comanda COPIADA — deseja tentar imprimir novamente?"
+        : "Falha ao abrir RawBT e copiar. Deseja tentar imprimir novamente?";
+      if (confirm(msg)) {
+        printedSet.delete(pedidoId);
+        saveIdSet(PRINTED_ORDERS_KEY, printedSet);
+        imprimirComandaTermicaAdm(pedidoId);
+      } else if (copiou) {
+        toast("COMANDA COPIADA! COLE NO RAWBT.");
+      }
+    }, 1800);
+  }
+
+  function dispararMacrodroidNovoPedido(pedido) {
+    const baseUrl = String(SITE_CFG.macrodroidWebhookUrl || "").trim();
+    if (!baseUrl || !pedido || !pedido.id) return;
+    const notifiedSet = readIdSet(NOTIFIED_ORDERS_KEY);
+    if (notifiedSet.has(pedido.id)) return;
+    notifiedSet.add(pedido.id);
+    saveIdSet(NOTIFIED_ORDERS_KEY, notifiedSet);
+
+    const sep = baseUrl.includes("?") ? "&" : "?";
+    const url = `${baseUrl}${sep}pedido=${encodeURIComponent(pedido.id)}&cliente=${encodeURIComponent(pedido.cliente || "")}&total=${encodeURIComponent(Number(pedido.total || 0).toFixed(2))}`;
+    try { fetch(url, { method: "GET", mode: "no-cors", keepalive: true }).catch(() => {}); } catch (e) {}
   }
 
   function mergeEmpData(raw) {
@@ -1197,7 +1335,7 @@
   function openPaymentPopup() { const fin = calcCartFinancials(); document.getElementById("pay-pop-totals").innerHTML = buildTotalsHtml(fin); const pay = document.getElementById("pay-method").value, isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Pix", val1 = Math.max(0, Math.min(fin.finalVal, parseDec(document.getElementById("pay-val-1")?.value || 0))), val2 = Math.max(0, Number((fin.finalVal - val1).toFixed(2))), pixVal = pay === "Pix" ? (isSplit ? val1 : fin.finalVal) : (isSplit && pay2 === "Pix" ? val2 : 0), cardVal = pay.includes("Cartão") ? (isSplit ? val1 : fin.finalVal) : (isSplit && pay2.includes("Cartão") ? val2 : 0), noAmt = fin.isConsult || fin.isUnset, slot = document.getElementById("pay-pop-slot"); let html = "", triggerAutoCard = false; if ((pay === "Pix" || (isSplit && pay2 === "Pix")) && PAGAMENTO.pixChave) { currentPixCode = generatePixPayload(PAGAMENTO.pixChave, PAGAMENTO.pixNome, PAGAMENTO.pixCidade, noAmt ? 0 : pixVal); html += `<div class="pay-box"><strong style="color:#4ade80; font-size:12px;">PIX AUTOMÁTICO — ${noAmt ? "A CONFIRMAR" : fmt(pixVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR CÓDIGO PIX</button><p style="font-size:11.5px; color:var(--muted);">Após pagar, clique abaixo em <strong>FINALIZAR PEDIDO</strong> e envie o comprovante no WhatsApp.</p></div>`; } if (pay.includes("Cartão") || (isSplit && pay2.includes("Cartão"))) { if (!noAmt && cardVal >= 1) { triggerAutoCard = true; html += `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">CARTÃO PAGBANK — ${fmt(cardVal)}</strong><div id="pb-auto-slot" style="width:100%;"></div></div>`; } else html += `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO</strong><p style="font-size:12px; color:var(--muted);">Assim que confirmarmos o frete, enviaremos o link oficial PagBank no seu WhatsApp.</p></div>`; } if (!html) { const troco = document.getElementById("cust-troco").value.trim(); html = `<div class="pay-box" style="border-color:var(--orange);"><strong style="color:var(--gold); font-size:12px;">PAGAMENTO EM DINHEIRO (RETIRADA)</strong><p style="font-size:12px; color:var(--muted);">Total: <strong>${fin.totalText}</strong>${troco ? `<br>Troco para: ${esc(troco)}` : ""}</p></div>`; } slot.innerHTML = html; document.getElementById("payment-popup-bg").classList.add("open"); if (triggerAutoCard) gerarLinkPagBankCartao(cardVal); }
   function closePaymentPopup() { document.getElementById("payment-popup-bg").classList.remove("open"); csShownForOrder = false; }
 
-  function montarComandaOficial(d) { const isRet = String(d.servico || "").toUpperCase().includes("RETIRAR"), endBlock = isRet ? "" : `Região: ${d.regiao}\n${d.cep ? "CEP: " + d.cep + "\n" : ""}Endereço: ${d.rua}, Nº ${d.numero || "S/N"}${d.complemento ? " - " + d.complemento : ""}\nBairro: ${d.bairro}\n${d.referencia ? "Referência: " + d.referencia + "\n" : ""}`, stPag = String(d.status || "").toUpperCase() === "PAGO" ? "PAGAMENTO CONFIRMADO — Liberado para produção" : "PAGAMENTO PENDENTE — Aguardando confirmação para entrar em produção"; return `==============================\nGARDO BURGER\nPOTENCIA NO SABOR\nVELOCIDADE NO DELIVERY\n(62) 98285-1065\n==============================\nPEDIDO ${d.pedidoId}\n==============================\n📅 ${d.dataStr} 🕒 ${d.horaStr}\n\nTipo de serviço: ${d.servico}\n\nNome: ${d.cliente}\nTelefone: ${d.whatsapp}\n${endBlock}Pagamento: ${d.pagamento}${d.troco ? " (Troco: " + d.troco + ")" : ""}\n\nStatus: ${stPag}\n${d.obs ? "\nObs: " + d.obs + "\n" : ""}\n📝 Produtos\n${d.prodBlock}\nSubtotal: R$ ${fmtNum(d.subtotal)}${d.desconto > 0 ? "\nDesconto: -R$ " + fmtNum(d.desconto) : ""}\nDelivery: R$ ${d.deliveryStr}\nTotal: R$ ${d.totalStr}\n==============================\nOBRIGADO PELA PREFERENCIA!\n==============================`; }
+  function montarComandaOficial(d) { const isRet = String(d.servico || "").toUpperCase().includes("RETIRAR"), endBlock = isRet ? "" : `Região: ${d.regiao}\n${d.cep ? "CEP: " + d.cep + "\n" : ""}Endereço: ${d.rua}, Nº ${d.numero || "S/N"}${d.complemento ? " - " + d.complemento : ""}\nBairro: ${d.bairro}\n${d.referencia ? "Referência: " + d.referencia + "\n" : ""}`, stPag = String(d.status || "").toUpperCase() === "PAGO" ? "PAGAMENTO CONFIRMADO - Liberado para producao" : "PAGAMENTO PENDENTE - Aguardando confirmacao para entrar em producao"; return `==============================\nGARDO BURGER\nPOTENCIA NO SABOR\nVELOCIDADE NO DELIVERY\n(62) 98285-1065\n==============================\nPEDIDO ${d.pedidoId}\n==============================\n${d.dataStr} • ${d.horaStr}\n\nTipo de servico: ${d.servico}\n\nNome: ${d.cliente}\nTelefone: ${d.whatsapp}\n${endBlock}Pagamento: ${d.pagamento}${d.troco ? " (Troco: " + d.troco + ")" : ""}\n\nStatus: ${stPag}\n${d.obs ? "\nObs: " + d.obs + "\n" : ""}\nProdutos\n${d.prodBlock}\nSubtotal: R$ ${fmtNum(d.subtotal)}${d.desconto > 0 ? "\nDesconto: -R$ " + fmtNum(d.desconto) : ""}\nDelivery: R$ ${d.deliveryStr}\nTotal: R$ ${d.totalStr}\n==============================\nOBRIGADO PELA PREFERENCIA!\n==============================`; }
 
   function finalizeAndDispatchOrder() {
     if (isSubmittingOrder) return; document.getElementById("payment-popup-bg").classList.remove("open"); isSubmittingOrder = true; csShownForOrder = false;
@@ -1347,8 +1485,8 @@
   function renderExtraMsgsAdm() { const box = document.getElementById("adm-extra-msgs-list"), arr = Array.isArray(SITE_CFG.admExtraMsgs) ? SITE_CFG.admExtraMsgs : []; if (!box) return; if (!arr.length) { box.innerHTML = `<div style="font-size:12px; color:var(--muted); text-align:center;">Nenhuma mensagem extra cadastrada.</div>`; return; } box.innerHTML = arr.map((m, idx) => `<div class="extra-msg-row"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:12px; color:var(--gold);">${esc(m.titulo)}</strong><button type="button" class="btn-trash-ico" style="width:32px; min-width:32px; height:32px; min-height:32px; font-size:14px;" onclick="removeExtraMsgAdm(${idx})">🗑️</button></div><div style="font-size:11.5px; color:var(--muted); white-space:pre-line;">${esc(m.texto)}</div></div>`).join(""); }
   function addExtraMsgAdm() { const tEl = document.getElementById("new-extra-title"), txEl = document.getElementById("new-extra-text"), titulo = (tEl?.value || "").trim().toUpperCase(), texto = (txEl?.value || "").trim(); if (!titulo || !texto) { toast("INFORME O NOME E O TEXTO DA MENSAGEM", true); return; } if (!Array.isArray(SITE_CFG.admExtraMsgs)) SITE_CFG.admExtraMsgs = []; SITE_CFG.admExtraMsgs.push({ titulo, texto }); tEl.value = ""; txEl.value = ""; renderExtraMsgsAdm(); toast("ADICIONADA! CLIQUE EM SALVAR TUDO."); }
   function removeExtraMsgAdm(idx) { if (!Array.isArray(SITE_CFG.admExtraMsgs)) return; SITE_CFG.admExtraMsgs.splice(idx, 1); renderExtraMsgsAdm(); toast("REMOVIDA! CLIQUE EM SALVAR TUDO."); }
-  function loadAdmMsgInputs() { const m = Object.assign({}, DEFAULT_ADM_MSGS, SITE_CFG.admMsgs || {}); document.getElementById("adm-cap-on").checked = SITE_CFG.maxDiscountCapOn !== false; document.getElementById("adm-cap-pct").value = Number(SITE_CFG.maxDiscountCapPct || 12); document.getElementById("adm-wp-on").checked = SITE_CFG.welcomeOn !== false; document.getElementById("adm-wp-sec").value = Number(SITE_CFG.welcomeSec || 10); document.getElementById("adm-wp-title").value = SITE_CFG.welcomeTitle || DEFAULT_SITE_CFG.welcomeTitle; document.getElementById("adm-wp-body").value = SITE_CFG.welcomeBody || DEFAULT_SITE_CFG.welcomeBody; document.getElementById("msg-tpl-chapa").value = m.CHAPA; document.getElementById("msg-tpl-pix").value = m.PIX; document.getElementById("msg-tpl-rota").value = m.ROTA; document.getElementById("msg-tpl-pronto").value = m.PRONTO; document.getElementById("msg-tpl-entregue").value = m.ENTREGUE; renderExtraMsgsAdm(); }
-  async function salvarMensagensAdm() { SITE_CFG.maxDiscountCapOn = !!document.getElementById("adm-cap-on").checked; SITE_CFG.maxDiscountCapPct = Math.max(1, Math.min(100, Number(document.getElementById("adm-cap-pct").value || 12))); SITE_CFG.welcomeOn = !!document.getElementById("adm-wp-on").checked; SITE_CFG.welcomeSec = Math.max(3, Number(document.getElementById("adm-wp-sec").value || 10)); SITE_CFG.welcomeTitle = (document.getElementById("adm-wp-title").value.trim() || DEFAULT_SITE_CFG.welcomeTitle).toUpperCase(); SITE_CFG.welcomeBody = document.getElementById("adm-wp-body").value.trim() || DEFAULT_SITE_CFG.welcomeBody; SITE_CFG.admMsgs = { CHAPA: document.getElementById("msg-tpl-chapa").value.trim() || DEFAULT_ADM_MSGS.CHAPA, PIX: document.getElementById("msg-tpl-pix").value.trim() || DEFAULT_ADM_MSGS.PIX, ROTA: document.getElementById("msg-tpl-rota").value.trim() || DEFAULT_ADM_MSGS.ROTA, PRONTO: document.getElementById("msg-tpl-pronto").value.trim() || DEFAULT_ADM_MSGS.PRONTO, ENTREGUE: document.getElementById("msg-tpl-entregue").value.trim() || DEFAULT_ADM_MSGS.ENTREGUE }; const r = await admApiPost({ action: "updateConfig", key: "siteCustomConfig", value: JSON.stringify(SITE_CFG) }); if (r?.ok) { broadcastEcossistema("adm"); toast("CONFIGURAÇÕES SALVAS!"); } else toast("ERRO AO SALVAR", true); }
+  function loadAdmMsgInputs() { const m = Object.assign({}, DEFAULT_ADM_MSGS, SITE_CFG.admMsgs || {}); document.getElementById("adm-macro-url").value = SITE_CFG.macrodroidWebhookUrl || ""; document.getElementById("adm-cap-on").checked = SITE_CFG.maxDiscountCapOn !== false; document.getElementById("adm-cap-pct").value = Number(SITE_CFG.maxDiscountCapPct || 12); document.getElementById("adm-wp-on").checked = SITE_CFG.welcomeOn !== false; document.getElementById("adm-wp-sec").value = Number(SITE_CFG.welcomeSec || 10); document.getElementById("adm-wp-title").value = SITE_CFG.welcomeTitle || DEFAULT_SITE_CFG.welcomeTitle; document.getElementById("adm-wp-body").value = SITE_CFG.welcomeBody || DEFAULT_SITE_CFG.welcomeBody; document.getElementById("msg-tpl-chapa").value = m.CHAPA; document.getElementById("msg-tpl-pix").value = m.PIX; document.getElementById("msg-tpl-rota").value = m.ROTA; document.getElementById("msg-tpl-pronto").value = m.PRONTO; document.getElementById("msg-tpl-entregue").value = m.ENTREGUE; renderExtraMsgsAdm(); }
+  async function salvarMensagensAdm() { SITE_CFG.macrodroidWebhookUrl = (document.getElementById("adm-macro-url")?.value || "").trim(); SITE_CFG.maxDiscountCapOn = !!document.getElementById("adm-cap-on").checked; SITE_CFG.maxDiscountCapPct = Math.max(1, Math.min(100, Number(document.getElementById("adm-cap-pct").value || 12))); SITE_CFG.welcomeOn = !!document.getElementById("adm-wp-on").checked; SITE_CFG.welcomeSec = Math.max(3, Number(document.getElementById("adm-wp-sec").value || 10)); SITE_CFG.welcomeTitle = (document.getElementById("adm-wp-title").value.trim() || DEFAULT_SITE_CFG.welcomeTitle).toUpperCase(); SITE_CFG.welcomeBody = document.getElementById("adm-wp-body").value.trim() || DEFAULT_SITE_CFG.welcomeBody; SITE_CFG.admMsgs = { CHAPA: document.getElementById("msg-tpl-chapa").value.trim() || DEFAULT_ADM_MSGS.CHAPA, PIX: document.getElementById("msg-tpl-pix").value.trim() || DEFAULT_ADM_MSGS.PIX, ROTA: document.getElementById("msg-tpl-rota").value.trim() || DEFAULT_ADM_MSGS.ROTA, PRONTO: document.getElementById("msg-tpl-pronto").value.trim() || DEFAULT_ADM_MSGS.PRONTO, ENTREGUE: document.getElementById("msg-tpl-entregue").value.trim() || DEFAULT_ADM_MSGS.ENTREGUE }; const r = await admApiPost({ action: "updateConfig", key: "siteCustomConfig", value: JSON.stringify(SITE_CFG) }); if (r?.ok) { broadcastEcossistema("adm"); toast("CONFIGURAÇÕES SALVAS!"); } else toast("ERRO AO SALVAR", true); }
   function handleAdmSearchInput(el) { if (!el) return; const raw = el.value.trim(); if (/^\+?55[\s\d()-]{8,}$/.test(raw)) el.value = formatWhatsGardo(raw, true); renderAdmLiveOrders(); }
 
   async function refreshAdmLive(showToast, forceNow) {
@@ -1364,12 +1502,22 @@
       const r = await admApiPost({ action: "getTelemetria" }, myCtrl);
       if (r?.aborted) return;
       if (!r?.ok) { if (String(r?.error || "").toLowerCase().includes("senha")) logoutAdmSession(); return; }
-      admOrdersCache = r.pedidos || []; saveAdmOrdersCache();
+      const nextOrders = r.pedidos || [];
+      const ids = nextOrders.map(p => p.id);
+      if (firstAdmLoad) {
+        knownAdmIds = new Set(ids);
+        firstAdmLoad = false;
+      } else {
+        const novos = nextOrders.filter(p => p && p.id && !knownAdmIds.has(p.id) && p.status !== "CANCELADO");
+        if (novos.length) {
+          toast("🚨 NOVO PEDIDO NA CHAPA!");
+          novos.forEach(p => dispararMacrodroidNovoPedido(p));
+        }
+        ids.forEach(id => knownAdmIds.add(id));
+      }
+      admOrdersCache = nextOrders; saveAdmOrdersCache();
       if (r.clientes) admIndexClientesCRM(r.clientes);
       if (r.leads) admIndexClientesCRM(r.leads);
-      const ids = admOrdersCache.map(p => p.id);
-      if (firstAdmLoad) { knownAdmIds = new Set(ids); firstAdmLoad = false; }
-      else { if (ids.some(id => !knownAdmIds.has(id))) toast("🚨 NOVO PEDIDO NA CHAPA!"); ids.forEach(id => knownAdmIds.add(id)); }
       renderAdmLiveOrders();
       if (showToast) toast("FILA ATUALIZADA!");
     } catch (e) {} finally {
@@ -1407,6 +1555,7 @@
     const prev = p ? p.etapa : null;
     if (p) { p.etapa = etapa; saveAdmOrdersCache(); renderAdmLiveOrders(); }
     toast(`ETAPA: ${etapa}`);
+    if (etapa === "NA_CHAPA") imprimirComandaTermicaAdm(pedidoId, { auto: true });
     const r = await admApiPost({ action: "updateOrderEtapa", pedidoId, etapa });
     if (r?.ok) { broadcastEcossistema("adm"); }
     else { if (p && prev !== null) { p.etapa = prev; saveAdmOrdersCache(); renderAdmLiveOrders(); } toast("ERRO AO ATUALIZAR ETAPA", true); }
@@ -1416,6 +1565,7 @@
     const prev = p ? p.status : null;
     if (p) { p.status = status; saveAdmOrdersCache(); renderAdmLiveOrders(); }
     toast(`STATUS: ${status}`);
+    if (status === "PAGO") imprimirComandaTermicaAdm(pedidoId, { auto: true });
     const r = await admApiPost({ action: "updateOrderStatus", pedidoId, status });
     if (r?.ok) { broadcastEcossistema("adm"); }
     else { if (p && prev !== null) { p.status = prev; saveAdmOrdersCache(); renderAdmLiveOrders(); } toast("ERRO AO ATUALIZAR STATUS", true); }
@@ -1445,96 +1595,6 @@
 
   function abrirRotaEntrega(pedidoId) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const addr = p.enderecoCompleto || `${p.bairro}, Goiania, GO`; let url = `https://m.uber.com/ul/?action=setPickup&pickup[latitude]=${LOJA_GEO.lat}&pickup[longitude]=${LOJA_GEO.lng}&pickup[nickname]=${encodeURIComponent(LOJA_GEO.nome)}&pickup[formatted_address]=${encodeURIComponent(LOJA_GEO.end)}&dropoff[nickname]=${encodeURIComponent(p.cliente || "Cliente Gardo")}&dropoff[formatted_address]=${encodeURIComponent(addr)}`; if (p.lat && p.lng) url += `&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lng}`; window.open(url, "_blank", "noopener"); }
   function enviarMsgPreDefinida(pedidoId, tipo) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const tel = cleanWhatsDigits(p.whatsapp, true); if (tel.length < 10) { toast("TELEFONE INVÁLIDO", true); return; } const tpls = Object.assign({}, DEFAULT_ADM_MSGS, SITE_CFG.admMsgs || {}); const txt = String(tpls[tipo] || tpls.CHAPA).replace(/\{NOME\}/g, p.cliente || "").replace(/\{PEDIDO\}/g, p.id || "").replace(/\{TOTAL\}/g, fmt(p.total)).replace(/\{PIX\}/g, PAGAMENTO.pixChave || ""); window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(txt)}`, "_blank", "noopener"); }
-
-  function textoParaBase64Utf8(str) {
-    const bytes = new TextEncoder().encode(String(str || ""));
-    let bin = "";
-    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin);
-  }
-
-  async function copiarTextoComFallback(txt) {
-    const payload = String(txt || "");
-    try {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        await navigator.clipboard.writeText(payload);
-        return true;
-      }
-    } catch (e) {}
-    try {
-      const ta = document.createElement("textarea");
-      ta.value = payload;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      return !!ok;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function montarTextoComandaAdm(p) {
-    const prodBlock = Array.isArray(p.itens) && p.itens.length
-      ? p.itens.map(it => `${it.qty}x ${it.name} - R$ ${fmtNum(Number(it.price || 0) * Number(it.qty || 1))}`).join("\n") + "\n"
-      : String(p.resumo || "").replace(/\s*\|\s*/g, "\n") + "\n";
-    return montarComandaOficial({
-      pedidoId: p.id, dataStr: fmtDataBr(p.data), horaStr: p.hora, servico: p.servico,
-      cliente: p.cliente, whatsapp: p.whatsapp, regiao: p.bairro, cep: p.cep,
-      rua: p.enderecoCompleto || p.bairro, numero: "", complemento: "", bairro: p.bairro,
-      referencia: "", pagamento: p.pagamento, troco: "", status: p.status, obs: "",
-      prodBlock, subtotal: p.subtotal || p.total, desconto: p.desconto || 0,
-      deliveryStr: fmtNum(p.frete || 0), totalStr: fmtNum(p.total || 0)
-    }).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
-  }
-
-  async function imprimirComandaTermicaAdm(pedidoId) {
-    const p = admOrdersCache.find(x => x.id === pedidoId);
-    if (!p) return;
-    const txt = montarTextoComandaAdm(p);
-    let disparou = false;
-    let fallbackTimer = null;
-
-    const onBlur = () => {
-      disparou = true;
-      clearTimeout(fallbackTimer);
-      window.removeEventListener("blur", onBlur);
-      document.removeEventListener("visibilitychange", onVis);
-    };
-    const onVis = () => {
-      if (document.hidden) onBlur();
-    };
-
-    window.addEventListener("blur", onBlur);
-    document.addEventListener("visibilitychange", onVis);
-
-    try {
-      const b64 = textoParaBase64Utf8(txt);
-      toast("ENVIANDO PARA RAWBT...");
-      window.location.href = "rawbt:base64," + b64;
-    } catch (e) {
-      disparou = false;
-    }
-
-    fallbackTimer = setTimeout(async () => {
-      window.removeEventListener("blur", onBlur);
-      document.removeEventListener("visibilitychange", onVis);
-      if (disparou) return;
-
-      const copiou = await copiarTextoComFallback(txt);
-      const msg = copiou
-        ? "RawBT não respondeu. Comanda COPIADA — deseja tentar imprimir novamente?"
-        : "Falha ao abrir RawBT e copiar. Deseja tentar imprimir novamente?";
-      if (confirm(msg)) {
-        imprimirComandaTermicaAdm(pedidoId);
-      } else if (copiou) {
-        toast("COMANDA COPIADA! COLE NO RAWBT.");
-      }
-    }, 1800);
-  }
 
   function crc16(str) { let c = 0xFFFF; for (let i = 0; i < str.length; i++) { c ^= str.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) : (c << 1); } return (c & 0xFFFF).toString(16).toUpperCase().padStart(4, "0"); }
   function emvField(id, v) { return id + String(v.length).padStart(2, "0") + v; }
