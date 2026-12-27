@@ -85,7 +85,7 @@
       border-bottom: 1px solid rgba(255,79,0,0.35); padding: 5px 6px; z-index: 60;
     }
     .eco-nav { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; width: 100%; }
-       .eco-btn {
+    .eco-btn {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       background: rgba(255,255,255,0.03); color: #9ca3af; border: 1px solid rgba(255,255,255,0.09);
       gap: 2px; min-height: 40px; height: 40px; padding: 3px 2px;
@@ -209,6 +209,12 @@
       border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 7px; margin-top: 4px;
     }
 
+    .ref-box {
+      background: #060609; border: 1px solid rgba(245,166,35,0.35);
+      border-left: 3px solid var(--gold); border-radius: 10px; padding: 9px;
+      display: flex; flex-direction: column; gap: 7px; margin-top: 2px;
+    }
+
     .cat-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 5px; padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .cat-chips::-webkit-scrollbar { display: none; }
     .cat-chip { flex: 0 0 auto; height: 28px; min-height: 28px; padding: 0 9px; border-radius: 999px; background: #07070a; border: 1px solid var(--border); color: var(--muted); font-size: 9.5px; text-transform: uppercase; white-space: nowrap; }
@@ -259,8 +265,8 @@
         <a class="eco-btn" href="./designer.html"><span class="e-ico">🎨</span><span class="e-lbl">DESIGNER</span></a>
         <a class="eco-btn" href="./suporte.html"><span class="e-ico">🛠️</span><span class="e-lbl">SUPORTE</span></a>
         <a class="eco-btn" href="./engenharia.html"><span class="e-ico">🧪</span><span class="e-lbl">ENGENHARIA</span></a>
-           <span class="eco-btn accent" aria-current="page"><span class="e-ico">🏆</span><span class="e-lbl">PADDOCK</span></span>
-      <a class="eco-btn" href="./motor.html"><span class="e-ico">🚀</span><span class="e-lbl">MOTOR</span></a>
+        <span class="eco-btn accent" aria-current="page"><span class="e-ico">🏆</span><span class="e-lbl">PADDOCK</span></span>
+        <a class="eco-btn" href="./motor.html"><span class="e-ico">🚀</span><span class="e-lbl">MOTOR</span></a>
       </nav>
     </header>
 
@@ -299,7 +305,7 @@
             </div>
           </div>
 
-          <!-- ABA 1 — PAINÉIS IA (VISÃO PANORÂMICA & TOMADA DE DECISÃO) -->
+          <!-- ABA 1 — PAINÉIS IA -->
           <section id="tab-paineis" class="p-panel active">
             <div class="kpi-grid" id="ia-kpis"></div>
 
@@ -332,7 +338,6 @@
           <section id="tab-visao" class="p-panel">
             <div class="kpi-grid" id="pad-kpis"></div>
 
-            <!-- NOVO: INTERRUPTOR GERAL & VISIBILIDADE NO APP DO CLIENTE -->
             <div class="card" style="border-color:rgba(255,79,0,0.5);">
               <div class="card-head">
                 <h3 class="help-title" onclick="showHelp('visibilidade')">🎛️ CONTROLE GERAL & VISIBILIDADE NO APP <i class="help-dot">i</i></h3>
@@ -359,7 +364,6 @@
               <div id="escudo-verdict" class="verdict-box ok"></div>
             </div>
 
-            <!-- AÇÕES EM MASSA: BONIFICAR OU ZERAR EM MASSA (TEMPORADA F1) -->
             <div class="card">
               <div class="card-head">
                 <h3 class="help-title" onclick="showHelp('massa')">⚡ AÇÕES EM MASSA & RESET DE TEMPORADA <i class="help-dot">i</i></h3>
@@ -383,7 +387,7 @@
             </div>
           </section>
 
-          <!-- ABA 3 — GUIA CLIENTES (CRM COMPLETO COM ZERAR 1-CLIQUE) -->
+          <!-- ABA 3 — GUIA CLIENTES -->
           <section id="tab-clientes" class="p-panel">
             <div class="card">
               <div class="card-head">
@@ -461,9 +465,44 @@
               </div>
               <div class="grid-2">
                 <div class="field"><label for="m1-on">🔥 Missão 3 Pedidos no Mês</label><select id="m1-on"><option value="true">Ativa (+50 pts)</option><option value="false">Inativa</option></select></div>
-                <div class="field"><label for="m2-on">🤝 Indique um Piloto</label><select id="m2-on"><option value="true">Ativa (R$ 5,00 Cashback)</option><option value="false">Inativa</option></select></div>
+                <div class="field"><label for="m2-on">🤝 Indique um Piloto</label><select id="m2-on" onchange="renderRefSim()"><option value="true">Ativa (1º Pedido Pago)</option><option value="false">Inativa</option></select></div>
                 <div class="field"><label for="m3-on">🎂 Aniversariante do Mês</label><select id="m3-on"><option value="true">Ativa (+80 pts Bônus)</option><option value="false">Inativa</option></select></div>
                 <div class="field"><label for="m4-on">⭐ Avaliação 5★ no Google</label><select id="m4-on"><option value="true">Ativa (+40 pts)</option><option value="false">Inativa</option></select></div>
+              </div>
+
+              <div class="ref-box">
+                <div style="font-size:10px; font-weight:900; color:var(--gold); text-transform:uppercase;">🏁 REGRA DE RECOMPENSA — INDIQUE UM PILOTO</div>
+                <div class="grid-4">
+                  <div class="field">
+                    <label for="m2-tipo">Modalidade</label>
+                    <select id="m2-tipo" onchange="toggleRefFields(); renderRefSim()">
+                      <option value="PONTOS">Pontos (pts)</option>
+                      <option value="CASHBACK">Cashback (R$)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="m2-pts">Pontos Indicação</label>
+                    <input type="number" id="m2-pts" class="input" value="25" min="1" max="500" oninput="renderRefSim()">
+                  </div>
+                  <div class="field">
+                    <label for="m2-pts-min">Faixa Mín (pts)</label>
+                    <input type="number" id="m2-pts-min" class="input" value="15" min="0" max="500" oninput="renderRefSim()">
+                  </div>
+                  <div class="field">
+                    <label for="m2-pts-max">Faixa Máx (pts)</label>
+                    <input type="number" id="m2-pts-max" class="input" value="50" min="1" max="500" oninput="renderRefSim()">
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="m2-cb">Valor Cashback (R$)</label>
+                    <input type="text" inputmode="decimal" id="m2-cb" class="input" value="5,00" oninput="renderRefSim()">
+                  </div>
+                  <div class="field">
+                    <label>Resumo da Regra</label>
+                    <div id="m2-sim-verdict" class="verdict-box ok" style="padding:7px 9px; font-size:11px;"></div>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
@@ -513,6 +552,7 @@
       </div>
     </div>
   </div>
+
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const ADM_SSO_KEY = "gardo_admin_pin_v1";
@@ -520,19 +560,18 @@
   const SYNC_PULSE_KEY = "gardo_sync_ts";
   const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews";
 
-  /* GUIA INTERATIVO ⓘ EM CADA TÍTULO DO PADDOCK */
   const HELP_DOCS = {
-    positivar: { t: "🟢 POSITIVAR O CLIENTE", b: "Identifica automaticamente seus clientes VIPs e compradores recentes para enviar agradecimento personalizado e convite para avaliação 5★ no Google — gerando prova social e fidelidade imediata." },
-    reter: { t: "🟡 RETER O CLIENTE", b: "Encontra clientes que estão a poucos pontos de subir de nível (Pit Lane, Pole ou Lenda) ou com saldo de cashback parado. Um aviso rápido no WhatsApp puxa o próximo pedido sem precisar dar desconto extra." },
-    chamar: { t: "🔴 CHAMAR O CLIENTE (RESGATE)", b: "Detecta clientes cadastrados que compraram antes mas estão inativos há mais de 14 dias. Gera a mensagem pronta com gatilho de volta e estima o faturamento recuperável em caixa." },
-    visibilidade: { t: "🎛️ CONTROLE GERAL & VISIBILIDADE", b: "Liga ou desliga o Paddock inteiro e controla se ele aparece para o cliente no cardápio. Deixar 'Ativo + Oculto (Bastidores)' permite acumular dados e testar antes de liberar ao público." },
-    escudo: { t: "🛡️ ESCUDO DE MARGEM", b: "Blindagem financeira do clube: define o teto máximo de desconto combinado por pedido, pedido mínimo para resgate e bloqueio de acúmulo com cupom para o Paddock nunca corroer seu lucro líquido." },
-    massa: { t: "⚡ AÇÕES EM MASSA & TEMPORADA", b: "Bonifica pontos/cashback para um cluster inteiro ou zera saldos em lote (ex: virada de Temporada F1), evitando acúmulo infinito de passivo." },
-    clientes: { t: "👥 BASE DE CLIENTES (CRM)", b: "Lista completa de todos os clientes cadastrados e extraídos dos pedidos. Você tem autonomia total para inserir, editar, zerar em 1 clique ou mover qualquer cliente de cluster manualmente." },
-    pontos: { t: "⭐ MECÂNICA DE PONTOS & FIFO", b: "Configura quantos pontos o cliente ganha por R$ 1,00 gasto, bônus de 1º cadastro, validade FIFO (pontos antigos vencem primeiro), multiplicador da Quarta Audaciosa (2x) e as 3 faixas de resgate." },
-    clusters: { t: "🏆 4 CLUSTERS DO PADDOCK", b: "Régua de evolução inspirada na F1 (Grid → Pit Lane → Pole → Lenda). Quanto mais o cliente pede, maior o status e os benefícios exclusivos." },
-    cashback: { t: "💸 MOTOR DE CASHBACK PRO", b: "Inspirado em grandes redes: devolve uma porcentagem segura (ex: 5%) com expiração rápida (15–20 dias), pedido mínimo e limite de uso por compra — criando urgência real de retorno." },
-    missoes: { t: "🏁 MISSÕES DO PADDOCK", b: "Desafios gamificados (3 pedidos no mês, Indique um Piloto, Aniversariante e Avaliação 5★) que estimulam frequência e indicação orgânica." }
+    positivar: { t: "🟢 POSITIVAR O CLIENTE", b: "Identifica automaticamente seus clientes VIPs e compradores recentes para enviar agradecimento personalizado e convite para avaliação 5★ no Google." },
+    reter: { t: "🟡 RETER O CLIENTE", b: "Encontra clientes que estão a poucos pontos de subir de nível ou com saldo de cashback parado." },
+    chamar: { t: "🔴 CHAMAR O CLIENTE (RESGATE)", b: "Detecta clientes cadastrados que compraram antes mas estão inativos há mais de 14 dias." },
+    visibilidade: { t: "🎛️ CONTROLE GERAL & VISIBILIDADE", b: "Liga ou desliga o Paddock inteiro e controla se ele aparece para o cliente no cardápio." },
+    escudo: { t: "🛡️ ESCUDO DE MARGEM", b: "Blindagem financeira do clube: define o teto máximo de desconto combinado por pedido, pedido mínimo para resgate e bloqueio de acúmulo com cupom." },
+    massa: { t: "⚡ AÇÕES EM MASSA & TEMPORADA", b: "Bonifica pontos/cashback para um cluster inteiro ou zera saldos em lote (ex: virada de Temporada F1)." },
+    clientes: { t: "👥 BASE DE CLIENTES (CRM)", b: "Lista completa de clientes cadastrados e extraídos dos pedidos com edição, zerar em 1 clique e movimentação de cluster." },
+    pontos: { t: "⭐ MECÂNICA DE PONTOS & FIFO", b: "Configura quantos pontos o cliente ganha por R$ 1,00 gasto, bônus de 1º cadastro, validade FIFO e multiplicador da Quarta Audaciosa." },
+    clusters: { t: "🏆 4 CLUSTERS DO PADDOCK", b: "Régua de evolução inspirada na F1 (Grid → Pit Lane → Pole → Lenda)." },
+    cashback: { t: "💸 MOTOR DE CASHBACK PRO", b: "Devolve uma porcentagem segura com expiração rápida, pedido mínimo e limite de uso por compra." },
+    missoes: { t: "🏁 MISSÕES DO PADDOCK", b: "Desafios gamificados. Em Indique um Piloto, você pode escolher entre Pontos (faixa de 15 a 50 pts) ou Cashback (R$) para o 1º pedido pago do indicado." }
   };
 
   function showHelp(key) {
@@ -714,6 +753,34 @@
     else { b.textContent = "ATIVO & VISÍVEL"; b.className = "badge-pill ok"; }
   }
 
+  function toggleRefFields() {
+    const tipo = document.getElementById("m2-tipo")?.value || "PONTOS";
+    const isPts = tipo === "PONTOS";
+    ["m2-pts", "m2-pts-min", "m2-pts-max"].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = !isPts; });
+    const cbEl = document.getElementById("m2-cb"); if (cbEl) cbEl.disabled = isPts;
+  }
+
+  function renderRefSim() {
+    const on = document.getElementById("m2-on")?.value === "true";
+    const tipo = document.getElementById("m2-tipo")?.value || "PONTOS";
+    const pts = Math.max(0, Number(document.getElementById("m2-pts")?.value || 25));
+    const minP = Math.max(0, Number(document.getElementById("m2-pts-min")?.value || 15));
+    const maxP = Math.max(minP, Number(document.getElementById("m2-pts-max")?.value || 50));
+    const cb = Math.max(0, parseDec(document.getElementById("m2-cb")?.value || 5));
+    const box = document.getElementById("m2-sim-verdict"); if (!box) return;
+    if (!on) { box.className = "verdict-box warn"; box.textContent = "⏸️ Indicação pausada no 1º pedido."; return; }
+    if (tipo === "PONTOS") {
+      const fora = pts < minP || pts > maxP;
+      box.className = fora ? "verdict-box warn" : "verdict-box ok";
+      box.textContent = fora
+        ? `⚠️ ${pts} pts fora da faixa configurada (${minP} a ${maxP} pts).`
+        : `🏁 +${pts} pts automáticos ao indicador (faixa ${minP}–${maxP} pts).`;
+    } else {
+      box.className = "verdict-box ok";
+      box.textContent = `💵 +${fmt(cb)} de cashback ao indicador no 1º pedido pago.`;
+    }
+  }
+
   function renderPaddockAll() {
     const c = PAD_CFG || {}, sv = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; }, sb = (id, v, d) => { const el = document.getElementById(id); if (el) el.value = (v === undefined ? d : !!v) ? "true" : "false"; };
     sb("cfg-clube-ativo", c.clubeAtivo, true);
@@ -738,8 +805,15 @@
     sb("cb-ativo", c.cbAtivo, true); sv("cb-pct", c.cbPct ?? 5); sv("cb-expira", c.cbExpiraDias ?? 20);
     sv("cb-min-ped", c.cbMinPed ?? 35); sv("cb-max-uso", c.cbMaxUsoPct ?? 20); sv("cb-teto-rs", c.cbTetoRs ?? 15);
     sb("m1-on", c.m1On, true); sb("m2-on", c.m2On, true); sb("m3-on", c.m3On, true); sb("m4-on", c.m4On, true);
+    sv("m2-tipo", c.m2Tipo || "PONTOS");
+    sv("m2-pts", c.m2Pts ?? 25);
+    sv("m2-pts-min", c.m2PtsMin ?? 15);
+    sv("m2-pts-max", c.m2PtsMax ?? 50);
+    sv("m2-cb", fmtNum(c.m2Cashback ?? 5));
 
     updateClubeStatusBadge();
+    toggleRefFields();
+    renderRefSim();
     renderPaineisIA();
     renderKpis();
     renderEscudoDiagnostico();
@@ -748,7 +822,6 @@
     renderCashbackSim();
   }
 
-  /* PAINÉIS IA — VISÃO PANORÂMICA (POSITIVAR • RETER • CHAMAR) */
   function renderPaineisIA() {
     const now = Date.now(), dayMs = 86400000;
     const pitPts = Number(PAD_CFG.clPitPts || 150), polePts = Number(PAD_CFG.clPolePts || 400), lendaPts = Number(PAD_CFG.clLendaPts || 800);
@@ -838,7 +911,6 @@
     box.textContent = `💸 SIMULAÇÃO REAL: Em um pedido de R$ 45,00, o cliente ganha ${fmt(45 * (pct / 100))} de volta para usar em até ${exp} dias (pedido mín. ${fmt(minP)}, limite de ${maxUso}% ou teto de ${fmt(teto)}).`;
   }
 
-  /* CRM DE CLIENTES (COM ZERAR INDIVIDUAL EM 1 CLIQUE) */
   function renderClusterChips() { const el = document.getElementById("cli-cluster-chips"); if (!el) return; el.innerHTML = CLUSTERS.map(c => `<button type="button" class="cat-chip ${activeClusterFilter === c.id ? 'active' : ''}" onclick="setClusterFilter('${c.id}')">${c.lbl}</button>`).join(""); }
   function setClusterFilter(id) { activeClusterFilter = id; renderClusterChips(); renderClientesList(); }
 
@@ -936,6 +1008,8 @@
 
   async function salvarConfigPaddock(silent) {
     const gv = id => (document.getElementById(id)?.value ?? "").trim(), gb = id => (document.getElementById(id)?.value ?? "true") === "true";
+    const m2Min = Math.max(0, Number(gv("m2-pts-min") || 15));
+    const m2Max = Math.max(m2Min, Number(gv("m2-pts-max") || 50));
     PAD_CFG = {
       clubeAtivo: gb("cfg-clube-ativo"), clubeVisivel: gb("cfg-clube-visivel"),
       cbVisivel: gb("cfg-cb-visivel"), misVisivel: gb("cfg-mis-visivel"),
@@ -951,6 +1025,11 @@
       cbAtivo: gb("cb-ativo"), cbPct: parseDec(gv("cb-pct") || 5), cbExpiraDias: Number(gv("cb-expira") || 20),
       cbMinPed: Number(gv("cb-min-ped") || 35), cbMaxUsoPct: Number(gv("cb-max-uso") || 20), cbTetoRs: Number(gv("cb-teto-rs") || 15),
       m1On: gb("m1-on"), m2On: gb("m2-on"), m3On: gb("m3-on"), m4On: gb("m4-on"),
+      m2Tipo: gv("m2-tipo") || "PONTOS",
+      m2Pts: Math.max(0, Number(gv("m2-pts") || 25)),
+      m2PtsMin: m2Min,
+      m2PtsMax: m2Max,
+      m2Cashback: Math.max(0, parseDec(gv("m2-cb") || 5)),
       updatedAt: Date.now()
     };
 
