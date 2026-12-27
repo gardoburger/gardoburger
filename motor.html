@@ -159,12 +159,13 @@
 
     .xp-export-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-bottom: 9px; }
 
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; width: 100%; overflow: hidden; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; width: 100%; overflow: visible; }
     .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid #1e1e28; }
     .card-head h3 { font-size: 11.5px; text-transform: uppercase; color: #fff; font-weight: 900; line-height: 1.25; }
     .badge-pill { font-size: 9px; font-weight: 900; background: #060609; border: 1px solid var(--orange); color: var(--orange); padding: 2px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
     .badge-pill.ok { border-color: var(--green); color: #4ade80; }
     .badge-pill.gold { border-color: var(--gold); color: var(--gold); }
+    .badge-pill.bad { border-color: var(--red); color: #f87171; }
 
     .help-title { cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: color 0.15s ease; }
     .help-title:hover { color: var(--orange) !important; }
@@ -174,6 +175,31 @@
       background: rgba(255,79,0,0.18); border: 1px solid rgba(255,79,0,0.55);
       color: #ff8c52; font-size: 9.5px; font-weight: 900; font-style: normal; line-height: 1; flex-shrink: 0;
     }
+
+    /* BUSCA DINÂMICA CRM (NOME OU TELEFONE) */
+    .crm-search-wrap { position: relative; width: 100%; }
+    .crm-dropdown {
+      position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 80;
+      background: #121218; border: 1.5px solid var(--orange); border-radius: 10px;
+      max-height: 210px; overflow-y: auto; display: none; box-shadow: 0 12px 28px rgba(0,0,0,0.92);
+    }
+    .crm-dropdown.open { display: block; }
+    .crm-opt {
+      width: 100%; min-height: 40px; padding: 8px 10px; background: transparent; border: none;
+      border-bottom: 1px solid #1e1e28; border-radius: 0; color: #fff; text-align: left;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px;
+    }
+    .crm-opt:last-child { border-bottom: none; }
+    .crm-opt:hover { background: rgba(255,79,0,0.16); }
+    .crm-opt-sub { font-size: 10px; color: var(--muted); font-weight: 600; display: block; }
+    .crm-opt-pts { font-size: 9.5px; color: var(--gold); font-weight: 900; white-space: nowrap; }
+
+    .paddock-status-bar {
+      border-radius: 8px; padding: 7px 9px; font-size: 11px; font-weight: 800;
+      display: none; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .paddock-status-bar.ok { display: flex; background: #07190e; border: 1px solid var(--green); color: #86efac; }
+    .paddock-status-bar.warn { display: flex; background: #1c1006; border: 1px solid var(--gold); color: #fde68a; }
 
     .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; align-items: end; }
     .row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; align-items: end; }
@@ -400,9 +426,16 @@
                 <h3 class="help-title" onclick="showHelp('google5')">⭐ MÁQUINA DE AVALIAÇÕES 5★ GOOGLE <i class="help-dot">i</i></h3>
                 <span class="badge-pill gold">SEO LOCAL</span>
               </div>
+              <div class="field">
+                <label for="g-crm-search">🔍 BUSCA RÁPIDA CRM (NOME OU TELEFONE)</label>
+                <div class="crm-search-wrap">
+                  <input type="text" id="g-crm-search" class="input" placeholder="Digite nome ou parte do WhatsApp..." oninput="buscarCrmDinamico('g', this.value)" onfocus="buscarCrmDinamico('g', this.value)">
+                  <div class="crm-dropdown" id="g-crm-drop"></div>
+                </div>
+              </div>
               <div class="grid-2">
                 <div class="field">
-                  <label for="g-cli-tel">WhatsApp (Busca CRM) <span id="g-crm-tag" class="crm-tag">✓ CRM</span></label>
+                  <label for="g-cli-tel">WhatsApp <span id="g-crm-tag" class="crm-tag">✓ CRM</span></label>
                   <input type="tel" id="g-cli-tel" class="input" maxlength="22" placeholder="Ex: (62)993080815" oninput="handleWhatsField(this,'g-cli-nome','g-crm-tag',false)" onblur="handleWhatsField(this,'g-cli-nome','g-crm-tag',true)">
                 </div>
                 <div class="field"><label for="g-cli-nome">Nome do Cliente</label><input type="text" id="g-cli-nome" class="input" placeholder="Ex: Carlos"></div>
@@ -428,9 +461,16 @@
                 <div class="sel-card" onclick="selectReat(1, this)"><h4>02 / PADDOCK EXPIRANDO</h4><p>Avisa que pontos/cashback vão vencer.</p></div>
                 <div class="sel-card" onclick="selectReat(2, this)"><h4>03 / QUARTA OU CHUVA</h4><p>Acelera vendas em dias mais leves.</p></div>
               </div>
+              <div class="field">
+                <label for="r-crm-search">🔍 BUSCA RÁPIDA CRM (NOME OU TELEFONE)</label>
+                <div class="crm-search-wrap">
+                  <input type="text" id="r-crm-search" class="input" placeholder="Digite nome ou parte do WhatsApp..." oninput="buscarCrmDinamico('r', this.value)" onfocus="buscarCrmDinamico('r', this.value)">
+                  <div class="crm-dropdown" id="r-crm-drop"></div>
+                </div>
+              </div>
               <div class="grid-2">
                 <div class="field">
-                  <label for="r-cli-tel">WhatsApp (Busca CRM) <span id="r-crm-tag" class="crm-tag">✓ CRM</span></label>
+                  <label for="r-cli-tel">WhatsApp <span id="r-crm-tag" class="crm-tag">✓ CRM</span></label>
                   <input type="tel" id="r-cli-tel" class="input" maxlength="22" placeholder="Ex: (62)993080815" oninput="handleWhatsField(this,'r-cli-nome','r-crm-tag',false)" onblur="handleWhatsField(this,'r-cli-nome','r-crm-tag',true)">
                 </div>
                 <div class="field"><label for="r-cli-nome">Nome do Cliente</label><input type="text" id="r-cli-nome" class="input" placeholder="Ex: Mariana"></div>
@@ -443,25 +483,36 @@
             </div>
           </section>
 
-          <!-- ENGRENAGEM 4 — TRAÇÃO VIRAL -->
+          <!-- ENGRENAGEM 4 — TRAÇÃO VIRAL (INTEGRADO AO PADDOCK AUTOMÁTICO) -->
           <section id="tab-viral" class="m-panel">
             <div class="card">
               <div class="card-head">
-                <h3 class="help-title" onclick="showHelp('viral')">🏁 INDIQUE & GANHE (TRAÇÃO VIRAL) <i class="help-dot">i</i></h3>
-                <span class="badge-pill ok">ORGÂNICO</span>
+                <h3 class="help-title" onclick="showHelp('viral')">🏁 INDIQUE & GANHE (CRÉDITO AUTOMÁTICO) <i class="help-dot">i</i></h3>
+                <span class="badge-pill ok">PADDOCK SYNC</span>
               </div>
+              <div class="field">
+                <label for="v-crm-search">🔍 BUSCAR INDICADOR NO PADDOCK (NOME OU TELEFONE)</label>
+                <div class="crm-search-wrap">
+                  <input type="text" id="v-crm-search" class="input" placeholder="Digite nome ou parte do WhatsApp..." oninput="buscarCrmDinamico('v', this.value)" onfocus="buscarCrmDinamico('v', this.value)">
+                  <div class="crm-dropdown" id="v-crm-drop"></div>
+                </div>
+              </div>
+              <div id="v-paddock-status" class="paddock-status-bar"></div>
               <div class="grid-2">
                 <div class="field">
-                  <label for="v-cli-tel">WhatsApp (Busca CRM) <span id="v-crm-tag" class="crm-tag">✓ CRM</span></label>
+                  <label for="v-cli-tel">WhatsApp do Indicador <span id="v-crm-tag" class="crm-tag">✓ CRM</span></label>
                   <input type="tel" id="v-cli-tel" class="input" maxlength="22" placeholder="Ex: (62)993080815" oninput="handleWhatsField(this,'v-cli-nome','v-crm-tag',false,true)" onblur="handleWhatsField(this,'v-cli-nome','v-crm-tag',true,true)">
                 </div>
                 <div class="field"><label for="v-cli-nome">Nome do Indicador</label><input type="text" id="v-cli-nome" class="input" placeholder="Ex: Lucas" oninput="atualizarPreviewViral()"></div>
               </div>
               <div class="field"><label for="v-msg-tpl">Convite (use {NOME} e {CODIGO})</label><textarea id="v-msg-tpl" oninput="atualizarPreviewViral()"></textarea></div>
-              <div class="kpi-box"><div style="font-size:10px; color:var(--orange); font-weight:900;">CÓDIGO GERADO:</div><div id="v-code-preview" style="font-family:var(--font-f1); font-size:20px; color:#fff; margin-top:2px;">GARDO-VIP</div></div>
+              <div class="kpi-box">
+                <div style="font-size:10px; color:var(--orange); font-weight:900;">CÓDIGO AUTOMÁTICO VINCULADO AO PADDOCK:</div>
+                <div id="v-code-preview" style="font-family:var(--font-f1); font-size:20px; color:#fff; margin-top:2px;">GARDO-VIP</div>
+              </div>
               <div class="row-2">
-                <button type="button" class="g-btn solid-green" onclick="dispararViral()">💬 ENVIAR CÓDIGO</button>
-                <button type="button" id="btn-save-m4" class="g-btn sec" onclick="salvarMotorCompleto(this)">💾 SALVAR</button>
+                <button type="button" id="btn-send-viral" class="g-btn solid-green" onclick="dispararViral()">💬 VINCULAR & ENVIAR</button>
+                <button type="button" id="btn-save-m4" class="g-btn sec" onclick="salvarMotorCompleto(this)">💾 SALVAR MODELO</button>
               </div>
             </div>
           </section>
@@ -530,7 +581,7 @@
     ranking: { t: "🏆 COMPLEMENTO ATIVO NO SITE", b: "Mostra exatamente quais palavras-chave estão publicadas hoje no código do seu site, ordenadas por peso de conversão local (bairro + intenção de pedido + produto artesanal)." },
     google5: { t: "⭐ MÁQUINA DE AVALIAÇÕES 5★", b: "Dispara o convite pós-entrega no WhatsApp do cliente já puxando o nome pelo CRM. Quanto mais avaliações 5★ no Google, mais alto a GARDO BURGER aparece no mapa sem pagar anúncio." },
     reativar: { t: "🔥 RADAR DE REATIVAÇÃO", b: "3 campanhas prontas (Inativo 15d, Pontos/Cashback Expirando e Quarta/Chuva) para puxar recompra rápida nos dias de movimento mais leve." },
-    viral: { t: "🏁 INDIQUE & GANHE", b: "Gera automaticamente um código pessoal (ex: GARDO-LUCAS) para o cliente indicar amigos e ganhar pontos/cashback no Paddock sem custo de mídia paga." },
+    viral: { t: "🏁 INDIQUE & GANHE (AUTOMÁTICO)", b: "Gera o código pessoal do cliente (ex: GARDO-LUCAS), verifica se ele está cadastrado no Paddock e grava o vínculo CÓDIGO → WHATSAPP na planilha. Quando o amigo colar o código na pop-up do pedido e pagar, os pontos caem sozinhos." },
     utm: { t: "🔗 GERADOR DE LINKS UTM (GA4)", b: "Cria links rastreáveis para Instagram Bio, Stories, Meta Ads, WhatsApp e Panfletos. Assim o Google Analytics (G-NNYPDQ2C7V) mostra exatamente qual canal trouxe mais pedidos." }
   };
 
@@ -550,7 +601,7 @@
   let toastTimer = null, selectedPeriod = "now 1-d", activeReatIdx = 0;
   let generatedCombos = [], activeSiteKeywords = [], activeSeoUpdatedAt = DEFAULT_LOCK_START;
   let seoCicloLiberado = false, seoProximaDataStr = "", lastExportWhatsText = "";
-  let isLoadingMotor = false, clientesMap = new Map();
+  let isLoadingMotor = false, clientesMap = new Map(), paddockSet = new Set(), REF_CODES = {};
 
   let MOTOR_DATA = {
     produtos: "hamburguer artesanal\ndelivery hamburguer aberto agora\nmelhor hamburgueria\nx-interlagos\nx-suzuka\nx-daytona\nx-monza\npedir lanche artesanal",
@@ -564,10 +615,11 @@
       "Atenção no Paddock, {NOME}! ⚠️🏁\n\nSeus pontos e cashback no Paddock Gardo estão chegando perto do vencimento. Aproveite para fazer seu pedido hoje e usar seu saldo!\n\n🍔 Cardápio: https://gardoburger.com.br/",
       "Fala, {NOME}! 🌧️🍔 Tempo perfeito para não sair de casa e receber um GARDO BURGER quentinho e suculento na porta!\n\nEntrega expressa saindo agora do Setor Urias Magalhães:\nhttps://gardoburger.com.br/"
     ],
-    viralTpl: "Fala, {NOME}! 🏁 Quer ganhar pontos extras no Paddock Gardo?\n\nIndique a GARDO BURGER para seus amigos com o seu código pessoal *{CODIGO}*.\n\nÉ só eles informarem seu código no pedido pelo nosso cardápio: https://gardoburger.com.br/ 🍔🔥"
+    viralTpl: "Fala, {NOME}! 🏁 Quer ganhar pontos extras no Paddock Gardo?\n\nIndique a GARDO BURGER para seus amigos com o seu código pessoal *{CODIGO}*.\n\nÉ só eles colarem seu código na hora do pedido em https://gardoburger.com.br/ e seus pontos caem automaticamente! 🍔🔥"
   };
 
   const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const escJs = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
   const escXml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
   const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   function isoTodaySp() { return new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); }
@@ -607,13 +659,71 @@
   function formatWhatsInputEl(el, autoFixNine) { if (!el) return ""; const f = formatWhatsGardo(el.value, !!autoFixNine); el.value = f; return cleanWhatsDigits(f, !!autoFixNine); }
   function cleanPhone(raw) { const d = cleanWhatsDigits(raw, true); return d.length >= 10 ? "55" + d : ""; }
 
-  function indexarClientesCRM(lista) {
+  /* INDEXAÇÃO & BUSCA DINÂMICA CRM (NOME OU TELEFONE) */
+  function indexarClientesCRM(lista, fromPaddock) {
     if (!Array.isArray(lista)) return;
     lista.forEach(c => {
       const key = cleanWhatsDigits(c.whatsapp || c.telefone || c.fone || c.tel || c.chave || "", true);
-      if (key.length >= 10) clientesMap.set(key, c);
+      if (key.length < 10) return;
+      if (fromPaddock) paddockSet.add(key);
+      const prev = clientesMap.get(key) || {};
+      clientesMap.set(key, Object.assign({}, prev, c, {
+        fone: key,
+        nome: String(c.nome || prev.nome || "CLIENTE").trim(),
+        pts: c.pts !== undefined ? Number(c.pts) : (prev.pts || 0),
+        inPaddock: fromPaddock || !!prev.inPaddock
+      }));
     });
   }
+
+  function buscarCrmDinamico(prefix, rawQuery) {
+    const drop = document.getElementById(prefix + "-crm-drop"); if (!drop) return;
+    const q = norm(rawQuery), qNum = String(rawQuery || "").replace(/\D/g, "");
+    const all = Array.from(clientesMap.values());
+    const matches = all.filter(c => {
+      if (!q && !qNum) return true;
+      return norm(c.nome).includes(q) || (qNum && c.fone.includes(qNum));
+    }).sort((a, b) => (b.inPaddock ? 1 : 0) - (a.inPaddock ? 1 : 0) || (b.pts || 0) - (a.pts || 0)).slice(0, 8);
+
+    if (!matches.length) { drop.classList.remove("open"); return; }
+    drop.innerHTML = matches.map(c => `<button type="button" class="crm-opt" onclick="selecionarClienteCrm('${prefix}','${escJs(c.fone)}')">
+      <div><strong>${esc(c.nome)}</strong><span class="crm-opt-sub">${formatWhatsGardo(c.fone, true)}</span></div>
+      <span class="crm-opt-pts">${c.inPaddock ? `🏆 ${c.pts || 0} pts` : "SEM PADDOCK"}</span>
+    </button>`).join("");
+    drop.classList.add("open");
+  }
+
+  function selecionarClienteCrm(prefix, fone) {
+    const c = clientesMap.get(fone); if (!c) return;
+    const telEl = document.getElementById(prefix + "-cli-tel"), nomeEl = document.getElementById(prefix + "-cli-nome"), tag = document.getElementById(prefix + "-crm-tag"), searchEl = document.getElementById(prefix + "-crm-search"), drop = document.getElementById(prefix + "-crm-drop");
+    if (telEl) telEl.value = formatWhatsGardo(c.fone, true);
+    if (nomeEl) nomeEl.value = c.nome;
+    if (tag) tag.classList.add("show");
+    if (searchEl) searchEl.value = `${c.nome} — ${formatWhatsGardo(c.fone, true)}`;
+    if (drop) drop.classList.remove("open");
+    if (prefix === "v") { atualizarPreviewViral(); atualizarStatusPaddockViral(c.fone); }
+  }
+
+  document.addEventListener("click", ev => {
+    if (!ev.target.closest(".crm-search-wrap")) {
+      document.querySelectorAll(".crm-dropdown.open").forEach(d => d.classList.remove("open"));
+    }
+  });
+
+  function atualizarStatusPaddockViral(foneDigits) {
+    const box = document.getElementById("v-paddock-status"); if (!box) return;
+    const key = cleanWhatsDigits(foneDigits, true);
+    if (key.length < 10) { box.className = "paddock-status-bar"; return; }
+    const cli = clientesMap.get(key);
+    if (cli && (cli.inPaddock || paddockSet.has(key))) {
+      box.className = "paddock-status-bar ok";
+      box.innerHTML = `<span>🏆 CADASTRADO NO PADDOCK (${cli.pts || 0} pts) — CRÉDITO AUTOMÁTICO LIBERADO</span>`;
+    } else {
+      box.className = "paddock-status-bar warn";
+      box.innerHTML = `<span>⚠️ NÃO CADASTRADO NO PADDOCK — pontos só caem após cadastro no clube</span>`;
+    }
+  }
+
   function handleWhatsField(el, nomeInputId, tagId, autoFixNine, updateViral) {
     const digits = formatWhatsInputEl(el, autoFixNine), tag = document.getElementById(tagId);
     const key = cleanWhatsDigits(digits, true), cli = key.length >= 10 ? clientesMap.get(key) : null;
@@ -621,8 +731,8 @@
       const nomeEl = document.getElementById(nomeInputId);
       if (nomeEl && !nomeEl.value.trim()) nomeEl.value = cli.nome;
       if (tag) tag.classList.add("show");
-      if (updateViral) atualizarPreviewViral();
     } else if (tag) tag.classList.remove("show");
+    if (updateViral) { atualizarPreviewViral(); atualizarStatusPaddockViral(key); }
   }
 
   function showMotorShell() {
@@ -633,16 +743,16 @@
 
   function aplicarDadosRecebidos(data, forceInputs) {
     if (!data?.ok) return;
-    if (data.clientes) indexarClientesCRM(data.clientes);
+    if (data.clientes) indexarClientesCRM(data.clientes, false);
     if (data.config) {
       if (data.config.paddockClients) {
-        try { indexarClientesCRM(typeof data.config.paddockClients === "string" ? JSON.parse(data.config.paddockClients) : data.config.paddockClients); } catch (e) {}
+        try { indexarClientesCRM(typeof data.config.paddockClients === "string" ? JSON.parse(data.config.paddockClients) : data.config.paddockClients, true); } catch (e) {}
+      }
+      if (data.config.gardoRefCodes) {
+        try { REF_CODES = typeof data.config.gardoRefCodes === "string" ? JSON.parse(data.config.gardoRefCodes) : (data.config.gardoRefCodes || {}); } catch (e) { REF_CODES = {}; }
       }
       if (data.config.gardoMotorTracao) {
-        try {
-          const parsed = JSON.parse(data.config.gardoMotorTracao);
-          MOTOR_DATA = Object.assign(MOTOR_DATA, parsed);
-        } catch (e) {}
+        try { MOTOR_DATA = Object.assign(MOTOR_DATA, JSON.parse(data.config.gardoMotorTracao)); } catch (e) {}
       }
       if (data.config.gardoSeoDinamico) {
         try {
@@ -676,27 +786,19 @@
     const pin = silent ? ADMIN_PIN : (document.getElementById("pin-input")?.value || "").trim();
     if (!pin) { document.getElementById("login-screen").style.display = "flex"; return; }
     ADMIN_PIN = pin;
-
     if (silent) {
       showMotorShell();
       try { const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); if (cached?.ok) aplicarDadosRecebidos(cached, true); } catch (e) {}
-      carregarDadosSalvos(false);
-      return;
+      carregarDadosSalvos(false); return;
     }
-
     const btn = document.getElementById("btn-login"); if (btn) { btn.disabled = true; btn.textContent = "⏳ ENTRANDO..."; }
     try {
       const r = await (await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "login", pin }) })).json();
       if (!r?.ok) { ADMIN_PIN = ""; if (btn) { btn.disabled = false; btn.textContent = "🔓 ACIONAR MOTOR"; } toast(r?.error || "SENHA INCORRETA", true); return; }
       try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {}
       gardoPageView("/motor-de-tracao", "GARDO BURGER — Motor de Tração");
-      showMotorShell();
-      await carregarDadosSalvos(true);
-      toast("MOTOR DE TRAÇÃO LIBERADO!");
-    } catch (e) {
-      if (btn) { btn.disabled = false; btn.textContent = "🔓 ACIONAR MOTOR"; }
-      toast("ERRO DE CONEXÃO", true);
-    }
+      showMotorShell(); await carregarDadosSalvos(true); toast("MOTOR DE TRAÇÃO LIBERADO!");
+    } catch (e) { if (btn) { btn.disabled = false; btn.textContent = "🔓 ACIONAR MOTOR"; } toast("ERRO DE CONEXÃO", true); }
   }
 
   function preencherCampos() {
@@ -795,14 +897,27 @@
   }
   async function atualizarRankingAtivo() { await carregarDadosSalvos(true); toast("RANKING ATUALIZADO!"); }
 
-  /* DISPAROS WHATSAPP (5★, REATIVAÇÃO, VIRAL) */
+  /* DISPAROS WHATSAPP (5★, REATIVAÇÃO, VIRAL + VÍNCULO AUTOMÁTICO gardoRefCodes) */
   function dispararAvaliacao() { const nome = document.getElementById("g-cli-nome").value.trim() || "piloto", tel = cleanPhone(document.getElementById("g-cli-tel").value); if (!tel) { toast("INFORME O WHATSAPP", true); return; } window.open(`https://wa.me/${tel}?text=${encodeURIComponent(document.getElementById("g-msg-tpl").value.replace(/\{NOME\}/g, nome).replace(/\{LINK\}/g, document.getElementById("g-link-rev").value.trim()))}`, "_blank", "noopener"); }
   function selectReat(idx, card) { activeReatIdx = idx; document.querySelectorAll("#tab-reativar .sel-card").forEach(c => c.classList.remove("selected")); card.classList.add("selected"); document.getElementById("r-msg-tpl").value = MOTOR_DATA.reatTpls[idx] || ""; }
   function updateCurrentReatTpl() { MOTOR_DATA.reatTpls[activeReatIdx] = document.getElementById("r-msg-tpl").value; }
   function dispararReativacao() { const nome = document.getElementById("r-cli-nome").value.trim() || "piloto", tel = cleanPhone(document.getElementById("r-cli-tel").value); if (!tel) { toast("INFORME O WHATSAPP", true); return; } window.open(`https://wa.me/${tel}?text=${encodeURIComponent(document.getElementById("r-msg-tpl").value.replace(/\{NOME\}/g, nome))}`, "_blank", "noopener"); }
   function gerarCodigoViral(nome) { return "GARDO-" + (String(nome || "VIP").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 7) || "VIP"); }
   function atualizarPreviewViral() { document.getElementById("v-code-preview").textContent = gerarCodigoViral(document.getElementById("v-cli-nome").value.trim()); }
-  function dispararViral() { const nome = document.getElementById("v-cli-nome").value.trim() || "piloto", tel = cleanPhone(document.getElementById("v-cli-tel").value); if (!tel) { toast("INFORME O WHATSAPP", true); return; } const cod = gerarCodigoViral(nome); window.open(`https://wa.me/${tel}?text=${encodeURIComponent(document.getElementById("v-msg-tpl").value.replace(/\{NOME\}/g, nome).replace(/\{CODIGO\}/g, cod))}`, "_blank", "noopener"); }
+
+  async function dispararViral() {
+    const nome = document.getElementById("v-cli-nome").value.trim() || "piloto";
+    const fone11 = cleanWhatsDigits(document.getElementById("v-cli-tel").value, true);
+    if (fone11.length < 10) { toast("INFORME O WHATSAPP DO INDICADOR", true); return; }
+    const cod = gerarCodigoViral(nome);
+    REF_CODES[cod] = { fone: fone11, nome: nome.toUpperCase(), createdAt: Date.now() };
+    try {
+      await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateConfig", key: "gardoRefCodes", value: JSON.stringify(REF_CODES), pin: ADMIN_PIN }) });
+      broadcastEcossistema();
+      toast(`CÓDIGO ${cod} VINCULADO AO PADDOCK!`);
+    } catch (e) {}
+    window.open(`https://wa.me/55${fone11}?text=${encodeURIComponent(document.getElementById("v-msg-tpl").value.replace(/\{NOME\}/g, nome).replace(/\{CODIGO\}/g, cod))}`, "_blank", "noopener");
+  }
 
   async function salvarMotorCompleto(btn) {
     const orig = btn.textContent; btn.disabled = true; btn.textContent = "⏳...";
