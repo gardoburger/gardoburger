@@ -246,9 +246,50 @@
     .app-card.login-top { border-color: var(--orange); background: linear-gradient(155deg, #1a0d07 0%, #111 65%); }
     .coupon-ticket { background: #08080b; border: 1.5px dashed var(--orange); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 6px; }
     .coupon-code-pill { font-family: var(--font-title); font-size: 14.5px; color: var(--gold); letter-spacing: 1px; }
-    .cluster-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
-    .cluster-pill { background: #07070a; border: 1px solid var(--border); border-radius: 8px; padding: 5px 2px; text-align: center; font-size: 8.5px; font-weight: 900; color: #9ca3af; display: flex; flex-direction: column; gap: 2px; }
-    .cluster-pill.active { border-color: var(--gold); color: #fff; background: rgba(245,166,35,0.18); }
+
+    /* PADDOCK PREMIUM CLIENTE */
+    .pd-hero-card { background: linear-gradient(155deg, #1b1407 0%, #0e0e12 72%); border: 1.5px solid rgba(245,166,35,0.65); border-radius: 16px; padding: 14px 12px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 10px; box-shadow: 0 10px 28px rgba(0,0,0,0.65); }
+    .pd-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .pd-tier-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(245,166,35,0.14); border: 1px solid rgba(245,166,35,0.45); color: var(--gold); padding: 3px 9px; border-radius: 999px; font-family: var(--font-accent); font-size: 10px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; }
+    .pd-user-name { font-family: var(--font-accent); font-size: 17px; font-weight: 900; color: #fff; margin-top: 5px; line-height: 1.15; letter-spacing: 0.2px; }
+    .pd-top-acts { display: flex; gap: 5px; flex-shrink: 0; }
+    .pd-ico-btn { width: 34px; min-width: 34px; height: 32px; min-height: 32px; padding: 0; border-radius: 9px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #fff; font-size: 14px; }
+    .pd-exit-btn { width: auto; height: 32px; min-height: 32px; padding: 0 10px; border-radius: 9px; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.4); color: #fca5a5; font-size: 10.5px; font-weight: 900; }
+
+    .pd-kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pd-kpi-card { background: rgba(7,7,10,0.88); border: 1px solid var(--border); border-radius: 12px; padding: 10px 10px 9px; display: flex; flex-direction: column; gap: 4px; text-align: left; }
+    .pd-kpi-card.pts { border-top: 2.5px solid var(--gold); }
+    .pd-kpi-card.cb { border-top: 2.5px solid var(--green); }
+    .pd-kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .pd-kpi-lbl { font-family: var(--font-accent); font-size: 9.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .pd-kpi-val { font-family: var(--font-accent); font-size: 21px; font-weight: 900; color: #fff; line-height: 1.1; letter-spacing: -0.3px; }
+    .pd-kpi-card.cb .pd-kpi-val { color: #4ade80; }
+    .pd-kpi-sub { font-size: 10.5px; color: var(--muted); font-weight: 500; }
+
+    .pd-info-btn { width: 19px; min-width: 19px; height: 19px; min-height: 19px; padding: 0; border-radius: 50%; background: rgba(255,79,0,0.16); border: 1px solid rgba(255,79,0,0.55); color: #ff8c52; font-family: var(--font-body); font-size: 10.5px; font-weight: 900; line-height: 1; flex-shrink: 0; }
+    .pd-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .pd-sec-lbl { font-family: var(--font-accent); font-size: 10.5px; font-weight: 800; color: #e4e4ec; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .pd-prog-wrap { background: rgba(7,7,10,0.72); border: 1px solid #22222b; border-radius: 11px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .pd-prog-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: #e4e4ec; font-weight: 700; }
+    .pd-prog-bar { width: 100%; height: 7px; background: #1e1e26; border-radius: 999px; overflow: hidden; }
+    .pd-prog-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold)); border-radius: 999px; transition: width 0.35s ease; }
+
+    .cluster-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; align-items: stretch; }
+    .cluster-pill { background: #08080c; border: 1px solid #24242f; border-radius: 10px; padding: 8px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px; min-height: 76px; }
+    .cluster-pill .cl-ico { font-size: 16px; line-height: 1; }
+    .cluster-pill .cl-name { font-family: var(--font-accent); font-size: 8.5px; font-weight: 900; color: #d4d4de; letter-spacing: 0.2px; line-height: 1.1; }
+    .cluster-pill .cl-pct { font-family: var(--font-body); font-size: 9px; font-weight: 900; color: var(--gold); line-height: 1.1; }
+    .cluster-pill .cl-min { font-size: 8px; font-weight: 700; color: #8c8c9e; line-height: 1.1; }
+    .cluster-pill.active { border: 1.5px solid var(--gold); background: linear-gradient(180deg, rgba(245,166,35,0.22) 0%, rgba(255,79,0,0.08) 100%); box-shadow: 0 0 12px rgba(245,166,35,0.22); }
+    .cluster-pill.active .cl-name { color: #fff; }
+    .cluster-pill.active .cl-min { color: #fde68a; }
+
+    .pd-ref-card { background: linear-gradient(145deg, #160d07 0%, #0e0e12 75%); border: 1px solid rgba(255,79,0,0.5); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .pd-ref-code-box { background: #060609; border: 1px dashed var(--orange); border-radius: 10px; padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pd-ref-code { font-family: var(--font-accent); font-size: 16px; font-weight: 900; color: #fff; letter-spacing: 1px; }
+    .pd-ext-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #1e1e26; }
+    .pd-ext-row:last-child { border-bottom: none; padding-bottom: 0; }
 
     .track-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 4px 0; }
     .track-step { background: #070709; border: 1px solid var(--border); border-radius: 9px; padding: 7px 3px; text-align: center; font-size: 9.5px; font-weight: 900; color: #71717a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; line-height: 1.15; }
@@ -592,6 +633,19 @@
         <div class="field"><label for="rs-nova">NOVA SENHA *</label><div class="pass-wrap"><input type="password" id="rs-nova" class="input" placeholder="Mínimo 4 dígitos"><button type="button" class="pass-eye" onclick="togglePassEye('rs-nova', this)">👁️</button></div></div>
         <button type="button" class="btn-green" onclick="executarResetSenha()">✅ SALVAR NOVA SENHA</button>
         <a class="btn-sec" href="https://wa.me/5562982851065?text=Ol%C3%A1%20GARDO%20BURGER!%20Esqueci%20minha%20senha%20e%20troquei%20de%20WhatsApp." target="_blank" rel="noopener">💬 TROQUEI DE NÚMERO (SUPORTE)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE INFORMAÇÕES DO CLUBE PADDOCK (ⓘ) -->
+  <div class="dyn-popup-bg" id="paddock-help-modal" onclick="if(event.target===this) closePaddockHelp()">
+    <div class="dyn-popup-card" style="border-color:var(--gold); max-width:380px;">
+      <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePaddockHelp()">✕</button>
+      <div class="item-modal-body" style="padding-top:18px; gap:10px;">
+        <span class="confirm-badge" style="margin:0; align-self:flex-start;">ⓘ CLUBE PADDOCK GARDO</span>
+        <h3 id="pd-help-title" style="font-family:var(--font-accent); font-size:15px; color:#fff; font-weight:900;">TÍTULO</h3>
+        <div id="pd-help-body" style="font-size:13px; color:#d4d4de; line-height:1.5;"></div>
+        <button type="button" class="btn-orange" onclick="closePaddockHelp()">ENTENDI</button>
       </div>
     </div>
   </div>
@@ -1198,7 +1252,7 @@
       </div>
     </div>
   </div>
-<script>
+     <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const WHATSAPP_NUM = "5562982851065";
   const LOJA_GEO = { lat: -16.6432, lng: -49.2869, nome: "GARDO BURGER", end: "Rua Tupi, Qd 27 Lt 23, Setor Urias Magalhaes, Goiania - GO" };
@@ -1208,10 +1262,10 @@
   const DIAS_EXTENSO = ["DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"];
 
   const CLUSTERS_5 = [
-    { nome: "COBRE", ico: "♣️", minPts: 0, pct: 0 },
-    { nome: "BRONZE", ico: "♦️", minPts: 50, pct: 3 },
-    { nome: "PRATA", ico: "♥️", minPts: 120, pct: 5 },
-    { nome: "OURO", ico: "♠️", minPts: 220, pct: 8 },
+    { nome: "COBRE", ico: "🔸️", minPts: 0, pct: 0 },
+    { nome: "BRONZE", ico: "🥉", minPts: 50, pct: 3 },
+    { nome: "PRATA", ico: "🥈", minPts: 120, pct: 5 },
+    { nome: "OURO", ico: "🥇", minPts: 220, pct: 8 },
     { nome: "RUBI", ico: "💰", minPts: 350, pct: 12 }
   ];
   function getClusterByMonthPts(ptsMes) { let cur = CLUSTERS_5[0]; CLUSTERS_5.forEach(c => { if (Number(ptsMes || 0) >= c.minPts) cur = c; }); return cur; }
@@ -2129,7 +2183,50 @@
     openBottomTab("paddock");
   }
 
-  /* ABA 4: PADDOCK */
+  /* ABA 4: PADDOCK PREMIUM CLIENTE */
+  const PADDOCK_CLIENT_HELP = {
+    pontos: {
+      t: "🏆 PONTOS PADDOCK",
+      b: "A cada pedido pago diretamente pelo nosso site, você acumula pontos automaticamente.<br><br>• <strong>Quarta em Dobro:</strong> pedidos às quartas multiplicam seus pontos.<br>• <strong>Classificação Mensal:</strong> os pontos ganhos no mês definem seu Nível VIP e seu desconto fixo automático."
+    },
+    cashback: {
+      t: "💵 SALDO DE CASHBACK",
+      b: "Parte do valor dos seus pedidos volta como <strong>dinheiro na conta</strong> (Cashback) para você abater nos próximos pedidos.<br><br>Fique de olho no saldo e aproveite antes do vencimento para economizar ainda mais na chapa!"
+    },
+    clusters: {
+      t: "👑 NÍVEIS VIP (DESCONTO FIXO)",
+      b: "Quanto mais pontos você acumula no mês atual, maior o seu nível e o <strong>desconto fixo automático</strong> aplicado em todos os seus pedidos:<br><br>♣️ <strong>COBRE:</strong> 0+ pts (0% OFF)<br>♦️ <strong>BRONZE:</strong> 50+ pts (3% OFF fixo)<br>♥️ <strong>PRATA:</strong> 120+ pts (5% OFF fixo)<br>♠️ <strong>OURO:</strong> 220+ pts (8% OFF fixo)<br>💰 <strong>RUBI:</strong> 350+ pts (12% OFF fixo)"
+    },
+    indique: {
+      t: "🏁 INDIQUE & GANHE",
+      b: "Envie seu código pessoal para amigos que ainda não pediram na GARDO BURGER.<br><br>Quando eles fizerem o <strong>1º pedido</strong> colando seu código (ou acessando pelo seu link), seus pontos extras caem <strong>automaticamente</strong> na sua conta assim que o pedido for pago!"
+    },
+    extrato: {
+      t: "🧾 HISTÓRICO DE PONTOS & CASHBACK",
+      b: "Aqui você acompanha com transparência total todos os créditos de pedidos pagos, bônus de indicação, cashback recebido e resgates realizados no Clube Paddock."
+    }
+  };
+
+  function openPaddockHelp(key) {
+    const h = PADDOCK_CLIENT_HELP[key]; if (!h) return;
+    document.getElementById("pd-help-title").textContent = h.t;
+    document.getElementById("pd-help-body").innerHTML = h.b;
+    document.getElementById("paddock-help-modal").classList.add("open");
+  }
+  function closePaddockHelp() { document.getElementById("paddock-help-modal").classList.remove("open"); }
+
+  function getClientRefCode(nome) {
+    return "GARDO-" + (String(nome || "VIP").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 7) || "VIP");
+  }
+  function copiarCodigoIndicacaoCliente(code) {
+    navigator.clipboard.writeText(code).then(() => toast(`CÓDIGO ${code} COPIADO!`));
+  }
+  function compartilharIndicacaoWhats(code) {
+    const link = `https://gardoburger.com.br/?ref=${encodeURIComponent(code)}`;
+    const txt = `Bora pedir um hambúrguer artesanal de respeito na GARDO BURGER? 🍔🔥\n\nPeça pelo meu link oficial (ou use meu código *${code}* no 1º pedido):\n${link}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+  }
+
   function openResetPassModal() { document.getElementById("reset-pass-modal").classList.add("open"); }
   function closeResetPassModal() { document.getElementById("reset-pass-modal").classList.remove("open"); }
   async function executarResetSenha() {
@@ -2180,10 +2277,108 @@
     document.getElementById("paddock-auth-wrap").style.display = "none"; document.getElementById("paddock-edit-card").style.display = "none";
     const box = document.getElementById("paddock-profile-box"); box.style.display = "block";
     if (bloqueado) { box.innerHTML = `<div class="app-card" style="text-align:center;"><h3>🔒 Paddock Pausado</h3><button type="button" class="btn-sec" onclick="sairPaddockCliente()">SAIR</button></div>`; return; }
-    const pts = Number(cli?.pontos || 0), ptsMes = Number(cli?.pontosMes ?? 0), cl = getClusterByMonthPts(ptsMes);
-    const clustersHtml = `<div class="cluster-grid">${CLUSTERS_5.map(c => `<div class="cluster-pill ${c.nome === cl.nome ? 'active' : ''}"><span>${c.ico} ${c.nome}</span><span>${c.pct}% OFF</span><span>${c.minPts}+</span></div>`).join("")}</div>`;
-    const extHtml = (extrato || []).slice(0, 6).map(e => `<div style="display:flex; justify-content:space-between; font-size:11.5px; padding:4px 0; border-bottom:1px solid #222;"><span>${fmtDataBr(e.data)} • ${esc(e.obs || e.origem)}</span><strong style="color:${e.pontos >= 0 ? '#4ade80' : '#f87171'};">${e.pontos >= 0 ? '+' : ''}${e.pontos}</strong></div>`).join("");
-    box.innerHTML = `<div class="app-card gold"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><div><div style="font-size:10.5px; color:var(--gold); font-weight:900;">${cl.ico} CLUSTER ${cl.nome} • ${cl.pct}% OFF</div><strong style="font-size:15px;">${esc(cli?.nome || "PILOTO")}</strong></div><div style="display:flex; gap:5px;"><button type="button" class="btn-sec" style="width:auto; padding:0 8px; min-height:30px; font-size:10px;" onclick="loadPaddockClienteAuto()">🔄</button><button type="button" class="btn-del-fast" style="width:auto; padding:0 8px; min-height:30px; font-size:10px;" onclick="sairPaddockCliente()">SAIR</button></div></div><div style="display:flex; align-items:baseline; justify-content:space-between;"><div style="font-family:var(--font-f1); font-size:24px; color:#fff;">${pts} <span style="font-size:12px; color:var(--gold);">PTS (30D)</span></div><span style="font-size:11px; color:var(--muted);">Mês atual: <strong>${ptsMes} pts</strong></span></div>${clustersHtml}<button type="button" class="btn-orange" style="min-height:36px;" onclick="abrirEdicaoPerfilCliente()">✏️ ATUALIZAR DADOS / SENHA</button></div><div class="app-card"><h4 style="font-size:12px; text-transform:uppercase;">🧾 Últimos Lançamentos</h4>${extHtml || '<div style="font-size:12px; color:var(--muted);">Sem movimentações.</div>'}</div>`;
+
+    const pts = Number(cli?.pontos || 0);
+    const ptsMes = Number(cli?.pontosMes ?? 0);
+    const cashback = Number(cli?.cashback ?? cli?.saldoCashback ?? 0);
+    const cl = getClusterByMonthPts(ptsMes);
+    const nextCl = CLUSTERS_5.find(c => c.minPts > ptsMes) || null;
+    const faltaPts = nextCl ? Math.max(0, nextCl.minPts - ptsMes) : 0;
+    const progPct = nextCl ? Math.min(100, Math.round((ptsMes / nextCl.minPts) * 100)) : 100;
+    const refCode = getClientRefCode(cli?.nome);
+
+    const clustersHtml = `<div class="cluster-grid">${CLUSTERS_5.map(c => `
+      <div class="cluster-pill ${c.nome === cl.nome ? 'active' : ''}">
+        <span class="cl-ico">${c.ico}</span>
+        <span class="cl-name">${c.nome}</span>
+        <span class="cl-pct">${c.pct}% OFF</span>
+        <span class="cl-min">${c.minPts}+ pts</span>
+      </div>`).join("")}</div>`;
+
+    const extHtml = (extrato || []).slice(0, 8).map(e => {
+      const isCb = String(e.moeda || e.tipo || "").toUpperCase().includes("CASHBACK");
+      const valNum = Number(isCb ? (e.cashback ?? e.pontos ?? 0) : (e.pontos ?? 0));
+      const valTxt = isCb ? `${valNum >= 0 ? "+" : "-"}${fmt(Math.abs(valNum))}` : `${valNum >= 0 ? "+" : ""}${valNum} pts`;
+      return `<div class="pd-ext-row">
+        <div style="min-width:0;">
+          <div style="font-size:12px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(e.obs || e.origem || "MOVIMENTAÇÃO")}</div>
+          <div style="font-size:10.5px; color:var(--muted);">${fmtDataBr(e.data)}</div>
+        </div>
+        <strong style="font-family:var(--font-accent); font-size:12.5px; white-space:nowrap; color:${valNum >= 0 ? '#4ade80' : '#f87171'};">${valTxt}</strong>
+      </div>`;
+    }).join("");
+
+    box.innerHTML = `
+      <div class="pd-hero-card">
+        <div class="pd-top-row">
+          <div style="min-width:0;">
+            <span class="pd-tier-badge">${cl.ico} NÍVEL ${cl.nome} • ${cl.pct}% OFF FIXO</span>
+            <div class="pd-user-name">${esc(cli?.nome || "PILOTO VIP")}</div>
+          </div>
+          <div class="pd-top-acts">
+            <button type="button" class="pd-ico-btn" aria-label="Atualizar saldo" onclick="loadPaddockClienteAuto()">🔄</button>
+            <button type="button" class="pd-exit-btn" onclick="sairPaddockCliente()">SAIR</button>
+          </div>
+        </div>
+
+        <div class="pd-kpi-grid">
+          <div class="pd-kpi-card pts">
+            <div class="pd-kpi-head">
+              <span class="pd-kpi-lbl">🏆 PONTOS ATIVOS</span>
+              <button type="button" class="pd-info-btn" aria-label="Sobre pontos" onclick="openPaddockHelp('pontos')">i</button>
+            </div>
+            <div class="pd-kpi-val">${pts} <span style="font-size:12px; color:var(--gold); font-weight:800;">pts</span></div>
+            <div class="pd-kpi-sub">No mês atual: <strong style="color:#fff;">${ptsMes} pts</strong></div>
+          </div>
+          <div class="pd-kpi-card cb">
+            <div class="pd-kpi-head">
+              <span class="pd-kpi-lbl">💵 CASHBACK</span>
+              <button type="button" class="pd-info-btn" aria-label="Sobre cashback" onclick="openPaddockHelp('cashback')">i</button>
+            </div>
+            <div class="pd-kpi-val">${fmt(cashback)}</div>
+            <div class="pd-kpi-sub">${cashback > 0 ? "Disponível p/ usar" : "Ganhe nos pedidos"}</div>
+          </div>
+        </div>
+
+        <div class="pd-prog-wrap">
+          <div class="pd-prog-top">
+            <span>${nextCl ? `Próximo nível: <strong style="color:var(--gold);">${nextCl.ico} ${nextCl.nome} (${nextCl.pct}% OFF)</strong>` : "👑 <strong style='color:var(--gold);'>NÍVEL MÁXIMO ATINGIDO (12% OFF)!</strong>"}</span>
+            <span style="color:var(--orange); font-weight:900;">${nextCl ? `Faltam ${faltaPts} pts` : "100%"}</span>
+          </div>
+          <div class="pd-prog-bar"><div class="pd-prog-fill" style="width:${progPct}%;"></div></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <div class="pd-sec-head">
+            <span class="pd-sec-lbl">👑 TRILHA DE VANTAGENS DO MÊS</span>
+            <button type="button" class="pd-info-btn" aria-label="Sobre níveis VIP" onclick="openPaddockHelp('clusters')">i</button>
+          </div>
+          ${clustersHtml}
+        </div>
+
+        <button type="button" class="btn-orange" style="min-height:40px; font-family:var(--font-accent); letter-spacing:0.4px;" onclick="abrirEdicaoPerfilCliente()">✏️ ATUALIZAR DADOS & SENHA</button>
+      </div>
+
+      <div class="pd-ref-card">
+        <div class="pd-sec-head">
+          <span class="pd-sec-lbl" style="color:var(--gold);">🏁 INDIQUE AMIGOS & GANHE PONTOS</span>
+          <button type="button" class="pd-info-btn" aria-label="Sobre indicação" onclick="openPaddockHelp('indique')">i</button>
+        </div>
+        <p style="font-size:12px; color:var(--muted); line-height:1.38;">Compartilhe seu código pessoal. Quando um amigo fizer o <strong>1º pedido</strong> na GARDO BURGER, seus pontos caem automaticamente!</p>
+        <div class="pd-ref-code-box">
+          <span class="pd-ref-code">${esc(refCode)}</span>
+          <button type="button" class="btn-sec" style="width:auto; min-height:32px; height:32px; padding:0 11px; font-size:10.5px;" onclick="copiarCodigoIndicacaoCliente('${escJs(refCode)}')">📋 COPIAR</button>
+        </div>
+        <button type="button" class="btn-green" style="min-height:38px;" onclick="compartilharIndicacaoWhats('${escJs(refCode)}')">💬 COMPARTILHAR NO WHATSAPP</button>
+      </div>
+
+      <div class="app-card">
+        <div class="pd-sec-head" style="padding-bottom:6px; border-bottom:1px solid #1e1e26;">
+          <span class="pd-sec-lbl">🧾 EXTRATO DE MOVIMENTAÇÕES</span>
+          <button type="button" class="pd-info-btn" aria-label="Sobre extrato" onclick="openPaddockHelp('extrato')">i</button>
+        </div>
+        ${extHtml || '<div style="font-size:12.5px; color:var(--muted); text-align:center; padding:10px 0;">Nenhuma movimentação registrada ainda. Faça seu próximo pedido para pontuar!</div>'}
+      </div>`;
   }
   function abrirEdicaoPerfilCliente() { if (!loggedClientData) return; document.getElementById("ed-cli-name").value = (loggedClientData.nome || "").toUpperCase(); document.getElementById("ed-cli-phone").value = formatWhatsGardo(loggedClientData.whatsapp || "", true); document.getElementById("ed-cli-cep").value = loggedClientData.cep || ""; document.getElementById("ed-cli-rua").value = (loggedClientData.rua || "").toUpperCase(); document.getElementById("ed-cli-bairro").value = (loggedClientData.bairro || "").toUpperCase(); document.getElementById("ed-cli-num").value = (loggedClientData.numero || "").toUpperCase(); document.getElementById("ed-cli-comp").value = (loggedClientData.complemento || "").toUpperCase(); document.getElementById("ed-cli-newpass").value = ""; document.getElementById("paddock-edit-card").style.display = "flex"; }
   function fecharEdicaoPerfilCliente() { document.getElementById("paddock-edit-card").style.display = "none"; }
@@ -2703,3 +2898,5 @@
 </script>
 </body>
 </html>
+
+     
