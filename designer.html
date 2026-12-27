@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 
 <!-- =========================================================================
-     MÓDULO 01: CABEÇALHO, PWA, FONTES OFICIAIS & DESIGN SYSTEM GLASS PRO
+     MÓDULO 01: CABEÇALHO, PWA, FONTES OFICIAIS & DESIGN SYSTEM GLASS PRO + FX
      ========================================================================= -->
 <head>
   <meta charset="UTF-8">
@@ -160,6 +160,16 @@
     .card-head h3 { font-size: 11.5px; text-transform: uppercase; color: #fff; font-weight: 900; line-height: 1.25; }
     .badge-pill { font-size: 9px; font-weight: 900; background: #060609; border: 1px solid var(--orange); color: var(--orange); padding: 2px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
 
+    /* GATILHO DE AJUDA INTERATIVA EM CADA TÍTULO */
+    .help-title { cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: color 0.15s ease; }
+    .help-title:hover { color: var(--orange) !important; }
+    .help-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 15px; height: 15px; min-width: 15px; border-radius: 50%;
+      background: rgba(255,79,0,0.18); border: 1px solid rgba(255,79,0,0.55);
+      color: #ff8c52; font-size: 9.5px; font-weight: 900; font-style: normal; line-height: 1; flex-shrink: 0;
+    }
+
     .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; align-items: end; }
     .row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; align-items: end; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; width: 100%; align-items: end; }
@@ -176,7 +186,7 @@
     .upper-input { text-transform: uppercase; }
     textarea { resize: none; height: 60px; min-height: 60px; line-height: 1.35; }
 
-    /* PRESETS GARDO + LIVE STAGE (ZERO OVERFLOW) */
+    /* PRESETS GARDO + LIVE STAGE + ANIMAÇÕES */
     .preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
     @media (min-width: 680px) { .preset-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .preset-btn {
@@ -191,6 +201,10 @@
       border: 1px dashed rgba(255,79,0,0.45); border-radius: 12px; padding: 9px;
       display: flex; flex-direction: column; gap: 8px; align-items: center; overflow: hidden;
     }
+    .live-stage.bg-carbon { background: repeating-linear-gradient(45deg, #0b0b0e 0 6px, #050507 6px 12px); }
+    .live-stage.bg-ambient { background: radial-gradient(circle at 50% 0%, rgba(255,79,0,0.28) 0%, #050507 75%); }
+    .live-stage.bg-pure { background: #000000; }
+
     .live-stage-card {
       width: 100%; border: 1px solid #26262f; padding: 8px;
       display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 8px; align-items: center; text-align: left; overflow: hidden;
@@ -199,7 +213,14 @@
     .live-stage-price { font-size: 13px; font-weight: 900; white-space: nowrap; flex-shrink: 0; }
     .live-stage-cta { font-size: 8.5px; font-weight: 900; padding: 5px 7px; white-space: nowrap; flex-shrink: 0; }
 
-    /* EDITOR DE MENU INFERIOR (6 ABAS DO APP CLIENTE) */
+    /* ANIMAÇÕES DO PREVIEW AO VIVO */
+    @keyframes gFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+    @keyframes gPulse { 0%,100%{box-shadow:0 0 0 0 rgba(255,79,0,0.5)} 50%{box-shadow:0 0 18px 2px rgba(255,79,0,0.45)} }
+    @keyframes gBounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+    .fx-anim-float { animation: gFloat 2.4s ease-in-out infinite; }
+    .fx-anim-pulse { animation: gPulse 2s ease-in-out infinite; }
+    .fx-anim-bounce { animation: gBounce 1.8s ease-in-out infinite; }
+
     .bnav-edit-row {
       display: grid; grid-template-columns: 44px 1fr 78px; gap: 5px; align-items: center;
       background: #07070a; border: 1px solid var(--border); border-radius: 8px; padding: 6px;
@@ -207,7 +228,6 @@
     .bnav-edit-row input { height: 32px; min-height: 32px; padding: 4px 6px; font-size: 12px; }
     .bnav-edit-row select { height: 32px; min-height: 32px; padding: 2px 5px; font-size: 10.5px; }
 
-    /* SELETOR DE COR PRO + TRANSPARÊNCIA */
     .color-pro-wrap { background: #07070a; border: 1px solid var(--border); border-radius: 9px; padding: 7px; display: flex; flex-direction: column; gap: 6px; }
     .color-pro-top { display: grid; grid-template-columns: 36px 1fr; gap: 6px; align-items: center; }
     .color-pro-picker { width: 36px; height: 32px; padding: 2px; background: #050506; border: 1px solid var(--border); border-radius: 7px; cursor: pointer; }
@@ -270,6 +290,17 @@
 <body>
   <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
 
+  <!-- POP-UP DE AJUDA / LEGENDA DESCRITIVA AO CLICAR NOS TÍTULOS -->
+  <div class="modal-bg" id="help-modal-bg" onclick="if(event.target===this) closeHelp()">
+    <div class="modal-box" style="border-color:var(--gold); text-align:left; align-items:stretch;">
+      <button type="button" class="modal-x" onclick="closeHelp()">✕</button>
+      <span class="badge-pill" style="align-self:flex-start; border-color:var(--gold); color:var(--gold);">ⓘ GUIA DO CONTROLE</span>
+      <h3 id="help-modal-title" style="font-family:var(--font-euro); font-size:13.5px; color:#fff;">TÍTULO</h3>
+      <p id="help-modal-body" style="font-size:12.5px; color:var(--muted); line-height:1.45;"></p>
+      <button type="button" class="g-btn orange" onclick="closeHelp()">ENTENDI</button>
+    </div>
+  </div>
+
   <div id="des-shell">
     <header class="frozen-eco-top">
       <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
@@ -315,10 +346,13 @@
             </div>
           </div>
 
-          <!-- MENU 1 — VISUAL, PRESETS, TIPOGRAFIA, CORES + CONTROLE TOTAL DE MENUS -->
+          <!-- MENU 1 — VISUAL, PRESETS, MOTION FX, MENUS, TIPOGRAFIA & CORES -->
           <section id="tab-identidade" class="d-panel active">
             <div class="card">
-              <div class="card-head"><h3>✨ PRESETS GARDO & PREVIEW AO VIVO</h3><span class="badge-pill">PALETA OFICIAL</span></div>
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('presets')">✨ PRESETS GARDO & PREVIEW <i class="help-dot">i</i></h3>
+                <span class="badge-pill">PALETA OFICIAL</span>
+              </div>
               <div class="preset-grid">
                 <button type="button" class="preset-btn" onclick="applyThemePreset('#FF4F00','#F5A623','#111114','#FFFFFF','#FFFFFF',100,100,12,40,'solid')"><span class="preset-dots"><span style="background:#FF4F00"></span><span style="background:#F5A623"></span></span><span>GARDO F1</span></button>
                 <button type="button" class="preset-btn" onclick="applyThemePreset('#F5A623','#FF4F00','#14110B','#FFFFFF','#111111',95,100,14,35,'solid')"><span class="preset-dots"><span style="background:#F5A623"></span><span style="background:#FF4F00"></span></span><span>CARBON GOLD</span></button>
@@ -326,10 +360,10 @@
                 <button type="button" class="preset-btn" onclick="applyThemePreset('#FF4F00','#F5A623','#0B0B0F','#FFFFFF','#FF4F00',75,20,14,30,'glass')"><span class="preset-dots"><span style="background:#FF4F00"></span><span style="background:#18181F"></span></span><span>ASFALTO GLASS</span></button>
               </div>
 
-              <div class="live-stage">
-                <span style="font-size:9px; color:var(--muted); font-weight:900; text-transform:uppercase;">👁️ PREVIEW REAL (ZERO ESTOURO)</span>
+              <div class="live-stage" id="fx-live-stage">
+                <span style="font-size:9px; color:var(--muted); font-weight:900; text-transform:uppercase;">👁️ PREVIEW AO VIVO (ANIMAÇÕES • CORES • FONTES)</span>
                 <div class="live-stage-card" id="fx-prev-card">
-                  <div style="width:60px; height:60px; border-radius:8px; background:#050506; border:1px solid #222; display:flex; align-items:center; justify-content:center; font-size:26px;">🍔</div>
+                  <div id="fx-prev-ico" style="width:60px; height:60px; border-radius:8px; background:#050506; border:1px solid #222; display:flex; align-items:center; justify-content:center; font-size:26px;">🍔</div>
                   <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
                     <div id="fx-prev-title" style="font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">X-Suzuka Artesanal</div>
                     <div id="fx-prev-desc" style="font-size:10.5px; color:var(--muted); line-height:1.25;">Pão brioche, blend 130g e Molho Supremo</div>
@@ -342,20 +376,80 @@
               </div>
             </div>
 
-            <!-- CONTROLE TOTAL DOS MENUS DO APP (6 ABAS + ESPAÇAMENTO) -->
+            <!-- NOVO: ESTÚDIO DE ANIMAÇÕES & EFEITOS GLOBAIS (MOTION FX) -->
+            <div class="card" style="border-color:rgba(245,166,35,0.45);">
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('motion')">🎬 ANIMAÇÕES & EFEITOS GLOBAIS <i class="help-dot">i</i></h3>
+                <span class="badge-pill">MOTION FX</span>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label class="help-title" onclick="showHelp('animCard')">Animação dos Cards <i class="help-dot">i</i></label>
+                  <select id="ed-anim-card" onchange="updateFxPreview()">
+                    <option value="none">Estático (Padrão)</option>
+                    <option value="float">Elevação Suave (Float)</option>
+                    <option value="pulse">Pulso de Borda Neon</option>
+                    <option value="cascade">Entrada em Cascata</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="help-title" onclick="showHelp('animIcon')">Animação dos Ícones <i class="help-dot">i</i></label>
+                  <select id="ed-anim-icon" onchange="updateFxPreview()">
+                    <option value="none">Estático</option>
+                    <option value="float">Flutuação Suave</option>
+                    <option value="bounce">Salto Vivo (Bounce)</option>
+                    <option value="pulse">Pulso de Destaque</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="field">
+                  <label class="help-title" onclick="showHelp('fxSacola')">Efeito Página Sacola <i class="help-dot">i</i></label>
+                  <select id="ed-fx-sacola">
+                    <option value="solid">Padrão Sólido</option>
+                    <option value="glass">Glass Blur Premium</option>
+                    <option value="neon">Borda Neon Ativa</option>
+                    <option value="drawer">Entrada Deslizante</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="help-title" onclick="showHelp('fxBg')">Fundo Global do Site <i class="help-dot">i</i></label>
+                  <select id="ed-fx-bg" onchange="updateFxPreview()">
+                    <option value="pure">Preto Absoluto (#000)</option>
+                    <option value="ambient">Luz Brasa no Topo</option>
+                    <option value="carbon">Grade Carbono F1</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="help-title" onclick="showHelp('animSpeed')">Velocidade FX <i class="help-dot">i</i></label>
+                  <select id="ed-anim-speed">
+                    <option value="fast">Rápida (F1)</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="smooth">Suave</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONTROLE TOTAL DOS MENUS & ESPAÇAMENTO -->
             <div class="card" style="border-color:rgba(255,79,0,0.4);">
-              <div class="card-head"><h3>🧭 CONTROLE TOTAL DOS MENUS & LAYOUT</h3><span class="badge-pill">NO-CODE</span></div>
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('menus')">🧭 MENUS INFERIORES & ESPAÇAMENTO <i class="help-dot">i</i></h3>
+                <span class="badge-pill">NO-CODE</span>
+              </div>
               <div id="bnav-editor-list" style="display:flex; flex-direction:column; gap:5px;"></div>
               <div class="grid-3">
-                <div class="field"><div class="ctrl-head"><span>📏 Padding Card</span><span id="lbl-ly-pad">9px</span></div><input type="range" id="ed-ly-pad" min="4" max="18" value="9" class="gardo-range" oninput="updateFxPreview()"></div>
-                <div class="field"><div class="ctrl-head"><span>📐 Espaço Grid</span><span id="lbl-ly-gap">8px</span></div><input type="range" id="ed-ly-gap" min="4" max="18" value="8" class="gardo-range" oninput="updateFxPreview()"></div>
-                <div class="field"><div class="ctrl-head"><span>🔠 Escala Fonte</span><span id="lbl-ly-fs">100%</span></div><input type="range" id="ed-ly-fs" min="85" max="115" value="100" class="gardo-range" oninput="updateFxPreview()"></div>
+                <div class="field"><div class="ctrl-head"><span class="help-title" onclick="showHelp('padCard')">📏 Padding Card <i class="help-dot">i</i></span><span id="lbl-ly-pad">9px</span></div><input type="range" id="ed-ly-pad" min="4" max="18" value="9" class="gardo-range" oninput="updateFxPreview()"></div>
+                <div class="field"><div class="ctrl-head"><span class="help-title" onclick="showHelp('gapGrid')">📐 Espaço Grid <i class="help-dot">i</i></span><span id="lbl-ly-gap">8px</span></div><input type="range" id="ed-ly-gap" min="4" max="18" value="8" class="gardo-range" oninput="updateFxPreview()"></div>
+                <div class="field"><div class="ctrl-head"><span class="help-title" onclick="showHelp('scaleFont')">🔠 Escala Fonte <i class="help-dot">i</i></span><span id="lbl-ly-fs">100%</span></div><input type="range" id="ed-ly-fs" min="85" max="115" value="100" class="gardo-range" oninput="updateFxPreview()"></div>
               </div>
             </div>
 
             <!-- TIPOGRAFIA OFICIAL + CAIXA ALTA -->
             <div class="card">
-              <div class="card-head"><h3>🔤 TIPOGRAFIA & CAIXA ALTA</h3></div>
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('typo')">🔤 TIPOGRAFIA & CAIXA ALTA <i class="help-dot">i</i></h3>
+              </div>
               <div class="grid-3">
                 <div class="field">
                   <label for="ed-font-title">Fonte Títulos</label>
@@ -382,7 +476,9 @@
 
             <!-- CORES & TRANSPARÊNCIA -->
             <div class="card">
-              <div class="card-head"><h3>🎨 CORES REAIS + TRANSPARÊNCIA (0%–100%)</h3></div>
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('colors')">🎨 CORES REAIS + TRANSPARÊNCIA <i class="help-dot">i</i></h3>
+              </div>
               <div class="grid-3">
                 <div class="field"><label>Cor Principal</label><div id="cp-wrap-primary"></div></div>
                 <div class="field"><label>Cor Dourada</label><div id="cp-wrap-gold"></div></div>
@@ -401,7 +497,9 @@
             </div>
 
             <div class="card">
-              <div class="card-head"><h3>✍️ TEXTOS DO TOPO, BADGES & RODAPÉ</h3></div>
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('texts')">✍️ TEXTOS DO TOPO, BADGES & RODAPÉ <i class="help-dot">i</i></h3>
+              </div>
               <div class="grid-2">
                 <div class="field"><label for="ed-site-slogan">Slogan Principal</label><input type="text" id="ed-site-slogan" class="input upper-input"></div>
                 <div class="field"><label for="ed-site-sec-dest">Título Destaques</label><input type="text" id="ed-site-sec-dest" class="input upper-input"></div>
@@ -420,7 +518,7 @@
           <section id="tab-cardapio" class="d-panel">
             <div class="card" style="border-color:rgba(255,79,0,0.45);">
               <div class="card-head">
-                <h3>🍔 ESTÚDIO UNIFICADO DO CARDÁPIO</h3>
+                <h3 class="help-title" onclick="showHelp('cardapio')">🍔 ESTÚDIO UNIFICADO DO CARDÁPIO <i class="help-dot">i</i></h3>
                 <span class="badge-pill" id="des-menu-count">0 ITENS</span>
               </div>
 
@@ -526,7 +624,7 @@
             </div>
 
             <div class="card">
-              <div class="card-head"><h3>📂 CATEGORIAS DO CARDÁPIO</h3></div>
+              <div class="card-head"><h3 class="help-title" onclick="showHelp('cats')">📂 CATEGORIAS DO CARDÁPIO <i class="help-dot">i</i></h3></div>
               <input type="hidden" id="cat-edit-idx">
               <div class="grid-3">
                 <div class="field"><label for="cat-name">Nome *</label><input type="text" id="cat-name" class="input" placeholder="Ex: Combos"></div>
@@ -545,7 +643,7 @@
           <section id="tab-destaques" class="d-panel">
             <div id="destaques-list"></div>
             <div class="card">
-              <div class="card-head"><h3>🧩 BLOCOS LIVRES (CMS)</h3></div>
+              <div class="card-head"><h3 class="help-title" onclick="showHelp('blocos')">🧩 BLOCOS LIVRES (CMS) <i class="help-dot">i</i></h3></div>
               <input type="hidden" id="cb-id">
               <div class="row-3">
                 <div class="field"><label for="cb-ativo">Status</label><select id="cb-ativo"><option value="true">Ativo</option><option value="false">Oculto</option></select></div>
@@ -568,7 +666,7 @@
           <!-- MENU 4 — POP-UPS & CROSS-SELL -->
           <section id="tab-popups" class="d-panel">
             <div class="card" style="border-color:rgba(255,79,0,0.45);">
-              <div class="card-head"><h3>🔥 CROSS-SELL DA SACOLA</h3><span class="badge-pill">CONVERSÃO</span></div>
+              <div class="card-head"><h3 class="help-title" onclick="showHelp('crosssell')">🔥 CROSS-SELL DA SACOLA <i class="help-dot">i</i></h3><span class="badge-pill">CONVERSÃO</span></div>
               <div class="row-2">
                 <div class="field"><label for="ed-cs-on">Status</label><select id="ed-cs-on"><option value="true">Ativo</option><option value="false">Desativado</option></select></div>
                 <div class="field"><label for="ed-cs-sec">Timer (Seg)</label><input type="number" id="ed-cs-sec" class="input" value="10" min="5" max="30"></div>
@@ -580,7 +678,7 @@
             </div>
 
             <div class="card">
-              <div class="card-head"><h3>🏆 POP-UP BOAS-VINDAS PADDOCK</h3></div>
+              <div class="card-head"><h3 class="help-title" onclick="showHelp('welcome')">🏆 POP-UP BOAS-VINDAS PADDOCK <i class="help-dot">i</i></h3></div>
               <div class="row-3">
                 <div class="field"><label for="ed-wp-on">Status</label><select id="ed-wp-on"><option value="true">Ativa</option><option value="false">Off</option></select></div>
                 <div class="field"><label for="ed-wp-sec">Seg.</label><input type="number" id="ed-wp-sec" class="input" value="10" min="3" max="30"></div>
@@ -591,7 +689,7 @@
             </div>
 
             <div class="card">
-              <div class="card-head"><h3>🪟 POP-UPS POR GATILHO</h3></div>
+              <div class="card-head"><h3 class="help-title" onclick="showHelp('popups')">🪟 POP-UPS POR GATILHO <i class="help-dot">i</i></h3></div>
               <input type="hidden" id="cp-id">
               <div class="row-3">
                 <div class="field"><label for="cp-ativo">Status</label><select id="cp-ativo"><option value="true">Ativa</option><option value="false">Oculta</option></select></div>
@@ -609,7 +707,7 @@
           <!-- MENU 5 — PÁGINA INSTITUCIONAL GARDO -->
           <section id="tab-institucional" class="d-panel">
             <div class="card">
-              <div class="card-head"><h3>🏁 TOPO, REDES & GOOGLE REVIEWS</h3></div>
+              <div class="card-head"><h3 class="help-title" onclick="showHelp('gardo')">🏁 TOPO, REDES & GOOGLE REVIEWS <i class="help-dot">i</i></h3></div>
               <div class="field"><label for="inst-slogan">Slogan</label><input type="text" id="inst-slogan" class="input"></div>
               <div class="grid-3">
                 <div class="field"><label for="inst-insta">Instagram</label><input type="text" id="inst-insta" class="input"></div>
@@ -646,6 +744,39 @@
   const SYNC_PULSE_KEY = "gardo_sync_ts";
   const RECENTS_COLORS_KEY = "gardo_designer_recent_colors_v1";
   const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews";
+
+  /* DICIONÁRIO DE POP-UPS EXPLICATIVAS (CLIQUE EM QUALQUER TÍTULO ⓘ) */
+  const HELP_DOCS = {
+    presets: { t: "✨ PRESETS GARDO & PREVIEW", b: "Aplica combinações prontas da paleta oficial da marca (Laranja #FF4F00, Dourado #F5A623 e Carbono) em todas as 6 camadas de cor, transparência e estilo de botão. O Preview abaixo mostra em tempo real como o card ficará para o cliente." },
+    motion: { t: "🎬 ANIMAÇÕES & EFEITOS GLOBAIS", b: "Controla a vida visual do site inteiro: movimento dos cards de hambúrgueres, animação dos ícones, estilo de abertura da página da Sacola e atmosfera de fundo do aplicativo." },
+    animCard: { t: "ANIMAÇÃO DOS CARDS", b: "Define o comportamento visual de todos os cards de produtos no cardápio: estático, flutuação suave, pulso neon nas bordas ou entrada em cascata ao rolar." },
+    animIcon: { t: "ANIMAÇÃO DOS ÍCONES", b: "Aplica movimento sutil nos ícones das abas, badges e miniaturas do menu para chamar atenção para promoções e botões principais." },
+    fxSacola: { t: "EFEITO PÁGINA DA SACOLA", b: "Altera o acabamento visual da tela de Checkout/Sacola do cliente: Sólido tradicional, Glass Blur translúcido, Borda Neon ativa ou entrada deslizante." },
+    fxBg: { t: "FUNDO GLOBAL DO SITE", b: "Define o plano de fundo principal do aplicativo: Preto Absoluto (#000), Luz Brasa suave no topo (#FF4F00) ou textura Grade Carbono inspirada em automobilismo." },
+    animSpeed: { t: "VELOCIDADE DAS ANIMAÇÕES", b: "Ajusta o ritmo de todas as transições e efeitos do site: Rápida (estilo F1), Normal ou Suave." },
+    menus: { t: "🧭 MENUS INFERIORES & ESPAÇAMENTO", b: "Permite renomear, trocar o emoji ou ocultar qualquer uma das 6 abas do menu inferior do cliente (Início, Cupons, Sacola, Paddock, Pedidos, Perfil) e ajustar a densidade do layout." },
+    padCard: { t: "📏 PADDING CARD", b: "Controla o respiro interno dentro de cada card de produto (em pixels). Valores menores deixam o card mais compacto para caber mais itens na tela do celular." },
+    gapGrid: { t: "📐 ESPAÇO GRID", b: "Define a distância vertical e horizontal entre um card e outro na vitrine do cardápio." },
+    scaleFont: { t: "🔠 ESCALA FONTE", b: "Aumenta ou reduz proporcionalmente o tamanho de todos os textos do cardápio (de 85% a 115%) de uma única vez." },
+    typo: { t: "🔤 TIPOGRAFIA & CAIXA ALTA", b: "Escolhe entre as 3 fontes oficiais da GARDO (Eurostile Extended, Montserrat e Roboto), seus pesos (Semi-Bold/Bold) e liga ou desliga CAIXA ALTA separadamente para títulos, descrições e botões." },
+    colors: { t: "🎨 CORES REAIS + TRANSPARÊNCIA", b: "Manipulação total de cada camada de cor em código HEX com barra de opacidade (0% a 100%) para criar efeitos Glass em cards, bordas e botões, além de 4 cores recentes." },
+    texts: { t: "✍️ TEXTOS DO TOPO, BADGES & RODAPÉ", b: "Edita o slogan principal, subdescrição, avisos de Loja Aberta/Fechada, texto do botão da Sacola e rodapé institucional." },
+    cardapio: { t: "🍔 ESTÚDIO UNIFICADO DO CARDÁPIO", b: "1 único editor para todos os produtos: filtre por categoria, selecione o item, ajuste foto (Zoom/X/Y/Brilho/Contraste/Saturação), Tag, Selo e Bandeira F1. Você pode salvar só o item ou replicar o estilo para toda a categoria ou cardápio em 1 clique." },
+    cats: { t: "📂 CATEGORIAS DO CARDÁPIO", b: "Crie, renomeie, troque emojis, reordene ou oculte as abas de categorias exibidas no topo do cardápio." },
+    blocos: { t: "🧩 BLOCOS LIVRES (CMS)", b: "Crie banners promocionais personalizados no topo ou rodapé do cardápio com botão de ação direta (aplicar cupom, abrir sacola, WhatsApp ou link)." },
+    crosssell: { t: "🔥 CROSS-SELL DA SACOLA", b: "Configura a oferta automática que aparece antes do pagamento (ex: Dobro de Bacon e Molho Extra) com timer configurável para aumentar o ticket médio." },
+    welcome: { t: "🏆 POP-UP BOAS-VINDAS PADDOCK", b: "Define a mensagem inicial de incentivo ao cadastro no clube de pontos, duração do timer e trava máxima de desconto combinado." },
+    popups: { t: "🪟 POP-UPS POR GATILHO", b: "Cria avisos e ofertas que disparam automaticamente em momentos estratégicos (ao abrir o site, adicionar item ou abrir a sacola)." },
+    gardo: { t: "🏁 PÁGINA INSTITUCIONAL GARDO", b: "Edita links de redes sociais, nota do Google Reviews, título, foto e história da página institucional." }
+  };
+
+  function showHelp(key) {
+    const h = HELP_DOCS[key]; if (!h) return;
+    document.getElementById("help-modal-title").textContent = h.t;
+    document.getElementById("help-modal-body").textContent = h.b;
+    document.getElementById("help-modal-bg").classList.add("open");
+  }
+  function closeHelp() { document.getElementById("help-modal-bg").classList.remove("open"); }
 
   let syncChannel = null;
   try { syncChannel = new BroadcastChannel("gardo_sync"); } catch (e) {}
@@ -700,12 +831,8 @@
     pill.className = "sync-pill" + (mode === "syncing" ? " syncing" : (mode === "err" ? " err" : ""));
     if (label) { lbl.textContent = label; return; }
     if (mode === "ok") {
-      try {
-        lbl.textContent = new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      } catch (e) {
-        const n = new Date();
-        lbl.textContent = `${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`;
-      }
+      try { lbl.textContent = new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", second: "2-digit" }); }
+      catch (e) { const n = new Date(); lbl.textContent = `${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`; }
     } else lbl.textContent = mode === "syncing" ? "SYNC..." : "ERRO";
   }
 
@@ -717,7 +844,7 @@
   }
   document.addEventListener("input", ev => { const t = ev.target; if (t && t.classList && t.classList.contains("upper-input")) { const s = t.selectionStart, e = t.selectionEnd, up = t.value.toUpperCase(); if (t.value !== up) { t.value = up; try { t.setSelectionRange(s, e); } catch (err) {} } } });
 
-  /* SELETOR DE COR PRO + TRANSPARÊNCIA (HEX + ALPHA 0-100%) */
+  /* SELETOR DE COR PRO + TRANSPARÊNCIA */
   function hexToRgba(hex, alphaPct) {
     const c = normalizeHex(hex) || "#FF4F00";
     const r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
@@ -748,27 +875,13 @@
     </div>`;
     refreshAllRecentSwatches();
   }
-  function setColorProValue(key, hex, rec) {
-    const c = normalizeHex(hex); if (!c) return;
-    COLOR_STATE[key] = c;
-    const pk = document.getElementById("cp-pk-" + key), hx = document.getElementById("cp-hx-" + key);
-    if (pk) pk.value = c; if (hx) hx.value = c;
-    if (rec) pushRecentColor(c);
-    if (key.startsWith("theme")) updateFxPreview();
-  }
-  function setAlphaProValue(key, val) {
-    const a = Math.max(0, Math.min(100, Number(val ?? 100)));
-    ALPHA_STATE[key] = a;
-    const al = document.getElementById("cp-al-" + key), lb = document.getElementById("cp-al-lbl-" + key);
-    if (al) al.value = a; if (lb) lb.textContent = a + "%";
-    if (key.startsWith("theme")) updateFxPreview();
-  }
+  function setColorProValue(key, hex, rec) { const c = normalizeHex(hex); if (!c) return; COLOR_STATE[key] = c; const pk = document.getElementById("cp-pk-" + key), hx = document.getElementById("cp-hx-" + key); if (pk) pk.value = c; if (hx) hx.value = c; if (rec) pushRecentColor(c); if (key.startsWith("theme")) updateFxPreview(); }
+  function setAlphaProValue(key, val) { const a = Math.max(0, Math.min(100, Number(val ?? 100))); ALPHA_STATE[key] = a; const al = document.getElementById("cp-al-" + key), lb = document.getElementById("cp-al-lbl-" + key); if (al) al.value = a; if (lb) lb.textContent = a + "%"; if (key.startsWith("theme")) updateFxPreview(); }
   function onHexType(key, raw) { const c = normalizeHex(raw); if (!c) return; COLOR_STATE[key] = c; const pk = document.getElementById("cp-pk-" + key); if (pk) pk.value = c; if (key.startsWith("theme")) updateFxPreview(); }
   function onHexCommit(key, raw) { const c = normalizeHex(raw); if (c) setColorProValue(key, c, true); else { const hx = document.getElementById("cp-hx-" + key); if (hx) hx.value = COLOR_STATE[key] || "#FF4F00"; } }
   function getColorPro(key, fb) { return COLOR_STATE[key] || fb || "#FF4F00"; }
   function getAlphaPro(key, fb) { return ALPHA_STATE[key] !== undefined ? ALPHA_STATE[key] : (fb ?? 100); }
 
-  /* CONTROLE TOTAL DOS 6 MENUS INFERIORES DO APP CLIENTE */
   function renderBnavEditor() {
     const box = document.getElementById("bnav-editor-list"); if (!box) return;
     box.innerHTML = bnavTabsArr.map((t, idx) => `<div class="bnav-edit-row">
@@ -781,7 +894,6 @@
     </div>`).join("");
   }
 
-  /* PRESETS DA PALETA GARDO + PREVIEW AO VIVO */
   function applyThemePreset(primary, gold, surface, text, btnTxt, alphaCard, alphaBtn, radius, glow, btnStyle) {
     setColorProValue("themePrimary", primary, true);
     setColorProValue("themeGold", gold, true);
@@ -810,6 +922,10 @@
     const gap = Number(document.getElementById("ed-ly-gap")?.value ?? 8);
     const fs = Number(document.getElementById("ed-ly-fs")?.value ?? 100);
 
+    const animCard = document.getElementById("ed-anim-card")?.value || "none";
+    const animIcon = document.getElementById("ed-anim-icon")?.value || "none";
+    const fxBg = document.getElementById("ed-fx-bg")?.value || "ambient";
+
     const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     setT("lbl-fx-radius", rad + "px"); setT("lbl-fx-glow", glow + "%");
     setT("lbl-ly-pad", pad + "px"); setT("lbl-ly-gap", gap + "px"); setT("lbl-ly-fs", fs + "%");
@@ -825,13 +941,20 @@
     const upBox = (document.getElementById("ed-up-box")?.value ?? "false") === "true";
     const upBtn = (document.getElementById("ed-up-btn")?.value ?? "true") === "true";
 
-    const card = document.getElementById("fx-prev-card"), tit = document.getElementById("fx-prev-title"), dsc = document.getElementById("fx-prev-desc"), pr = document.getElementById("fx-prev-price"), bt = document.getElementById("fx-prev-btn");
+    const stage = document.getElementById("fx-live-stage");
+    if (stage) { stage.className = "live-stage bg-" + fxBg; }
+
+    const card = document.getElementById("fx-prev-card"), ico = document.getElementById("fx-prev-ico"), tit = document.getElementById("fx-prev-title"), dsc = document.getElementById("fx-prev-desc"), pr = document.getElementById("fx-prev-price"), bt = document.getElementById("fx-prev-btn");
     if (card) {
+      card.className = "live-stage-card" + (animCard === "float" ? " fx-anim-float" : (animCard === "pulse" ? " fx-anim-pulse" : ""));
       card.style.background = hexToRgba(s, sAlpha);
       card.style.borderColor = hexToRgba(bd, bdAlpha);
       card.style.borderRadius = rad + "px";
       card.style.padding = Math.min(14, pad) + "px";
       card.style.boxShadow = glow > 0 ? `0 0 ${Math.round(glow * 0.25)}px ${hexToRgba(p, 40)}` : "none";
+    }
+    if (ico) {
+      ico.className = animIcon === "float" ? "fx-anim-float" : (animIcon === "bounce" ? "fx-anim-bounce" : (animIcon === "pulse" ? "fx-anim-pulse" : ""));
     }
     if (tit) { tit.style.fontFamily = fTitle; tit.style.fontWeight = wTitle; tit.style.color = hexToRgba(t, tAlpha); tit.style.textTransform = upTitle ? "uppercase" : "none"; }
     if (dsc) { dsc.style.fontFamily = fBody; dsc.style.fontWeight = wBody; dsc.style.textTransform = upBox ? "uppercase" : "none"; }
@@ -840,20 +963,11 @@
       bt.style.fontFamily = fBtn; bt.style.fontWeight = wBtn; bt.style.textTransform = upBtn ? "uppercase" : "none";
       bt.style.borderRadius = Math.max(4, rad - 4) + "px";
       if (btnSt === "glass") {
-        bt.style.background = hexToRgba(p, Math.min(35, pAlpha));
-        bt.style.color = hexToRgba(p, 100);
-        bt.style.border = `1px solid ${hexToRgba(p, 75)}`;
-        bt.style.boxShadow = "none";
+        bt.style.background = hexToRgba(p, Math.min(35, pAlpha)); bt.style.color = hexToRgba(p, 100); bt.style.border = `1px solid ${hexToRgba(p, 75)}`; bt.style.boxShadow = "none";
       } else if (btnSt === "neon") {
-        bt.style.background = "transparent";
-        bt.style.color = hexToRgba(btCol, btAlpha);
-        bt.style.border = `1.5px solid ${hexToRgba(p, 100)}`;
-        bt.style.boxShadow = `0 0 10px ${hexToRgba(p, 60)}`;
+        bt.style.background = "transparent"; bt.style.color = hexToRgba(btCol, btAlpha); bt.style.border = `1.5px solid ${hexToRgba(p, 100)}`; bt.style.boxShadow = `0 0 10px ${hexToRgba(p, 60)}`;
       } else {
-        bt.style.background = hexToRgba(p, pAlpha);
-        bt.style.color = (p === "#FFFFFF" && btCol === "#FFFFFF") ? "#111111" : hexToRgba(btCol, btAlpha);
-        bt.style.border = `1px solid ${hexToRgba(p, pAlpha)}`;
-        bt.style.boxShadow = "none";
+        bt.style.background = hexToRgba(p, pAlpha); bt.style.color = (p === "#FFFFFF" && btCol === "#FFFFFF") ? "#111111" : hexToRgba(btCol, btAlpha); bt.style.border = `1px solid ${hexToRgba(p, pAlpha)}`; bt.style.boxShadow = "none";
       }
     }
   }
@@ -951,16 +1065,13 @@
     if (silent) {
       showDesignerShell();
       try { const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); if (cached?.ok) applyPublicData(cached); } catch (e) {}
-      recarregarDesigner(false);
-      return;
+      recarregarDesigner(false); return;
     }
     const btn = document.getElementById("btn-login"); if (btn) { btn.disabled = true; btn.textContent = "⏳ ENTRANDO..."; }
     const auth = await apiPost({ action: "login" });
     if (!auth?.ok) { ADMIN_PIN = ""; if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR DESIGNER"; } toast(auth?.error || "SENHA INCORRETA", true); return; }
     try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {}
-    showDesignerShell();
-    await recarregarDesigner(false);
-    toast("DESIGNER PRO LIBERADO!");
+    showDesignerShell(); await recarregarDesigner(false); toast("DESIGNER PRO LIBERADO!");
   }
 
   function openDesTab(id, btn) {
@@ -990,6 +1101,9 @@
     sv("ed-site-btn-cart", sc.btnCartText || "VER MEU PEDIDO");
     sv("ed-site-footer", sc.footer || "GARDO BURGER • Setor Urias Magalhães, Goiânia - GO • Quarta a Domingo, 18h30 às 23h00");
 
+    sv("ed-anim-card", sc.animCard || "none"); sv("ed-anim-icon", sc.animIcon || "none");
+    sv("ed-fx-sacola", sc.fxSacola || "solid"); sv("ed-fx-bg", sc.fxBg || "pure"); sv("ed-anim-speed", sc.animSpeed || "normal");
+
     sv("ed-font-title", sc.fontTitle || "euro"); sv("ed-wt-title", sc.wtTitle || "800");
     sv("ed-font-body", sc.fontBody || "robo"); sv("ed-wt-body", sc.wtBody || "600");
     sv("ed-font-btn", sc.fontBtn || "mont"); sv("ed-wt-btn", sc.wtBtn || "800");
@@ -1003,8 +1117,7 @@
     mountColorPro("cp-wrap-btntxt", "themeBtnTxt", sc.themeBtnTxt || "#FFFFFF", sc.alphaBtnTxt ?? 100);
     mountColorPro("cp-wrap-border", "themeBorder", sc.themeBorder || "#26262F", sc.alphaBorder ?? 100);
     sv("ed-fx-radius", sc.fxRadius ?? 12); sv("ed-fx-glow", sc.fxGlow ?? 35); sv("ed-fx-btn", sc.fxBtn || "solid");
-    renderBnavEditor();
-    updateFxPreview();
+    renderBnavEditor(); updateFxPreview();
 
     renderMenuCatsAdmin(); syncCategorySelects(); renderDesCatFilterChips(); populateUnificadoSelect();
     mountColorPro("cp-wrap-cb-border", "cbBorder", "#FF4F00", 100); renderDestaques(); renderCustomBlocksList();
@@ -1018,18 +1131,9 @@
     renderInstitucional();
   }
 
-  /* EDITOR UNIFICADO POR CLASSE (CARDÁPIO) */
-  function syncCategorySelects() {
-    const cats = menuCatsArr.filter(c => !c.isTodos), sel = document.getElementById("ed-cat"); if (!sel) return;
-    const prev = sel.value;
-    sel.innerHTML = cats.map(c => `<option value="${esc(c.name)}">${esc(c.icon ? c.icon + " " : "")}${esc(c.name)}</option>`).join("");
-    if (prev && cats.some(c => c.name === prev)) sel.value = prev;
-  }
-  function renderDesCatFilterChips() {
-    const el = document.getElementById("des-cat-filter-chips"); if (!el) return;
-    const cats = [{ name: "TODOS", icon: "📋" }, ...menuCatsArr.filter(c => !c.isTodos)];
-    el.innerHTML = cats.map(c => `<button type="button" class="cat-chip ${desMenuCatFilter === c.name ? 'active' : ''}" onclick="setDesMenuCatFilter('${escJs(c.name)}')">${esc(c.icon||"")} ${esc(c.name)}</button>`).join("");
-  }
+  /* EDITOR UNIFICADO POR CLASSE */
+  function syncCategorySelects() { const cats = menuCatsArr.filter(c => !c.isTodos), sel = document.getElementById("ed-cat"); if (!sel) return; const prev = sel.value; sel.innerHTML = cats.map(c => `<option value="${esc(c.name)}">${esc(c.icon ? c.icon + " " : "")}${esc(c.name)}</option>`).join(""); if (prev && cats.some(c => c.name === prev)) sel.value = prev; }
+  function renderDesCatFilterChips() { const el = document.getElementById("des-cat-filter-chips"); if (!el) return; const cats = [{ name: "TODOS", icon: "📋" }, ...menuCatsArr.filter(c => !c.isTodos)]; el.innerHTML = cats.map(c => `<button type="button" class="cat-chip ${desMenuCatFilter === c.name ? 'active' : ''}" onclick="setDesMenuCatFilter('${escJs(c.name)}')">${esc(c.icon||"")} ${esc(c.name)}</button>`).join(""); }
   function setDesMenuCatFilter(cat) { desMenuCatFilter = cat; renderDesCatFilterChips(); populateUnificadoSelect(); }
 
   function populateUnificadoSelect() {
@@ -1050,22 +1154,15 @@
     const id = document.getElementById("uni-item-sel")?.value, it = (PUBLIC_DATA.menu || []).find(x => x.id === id);
     if (!it) { iniciarNovoItemNoEstudio(); return; }
     const st = getItemStyle(id); syncCategorySelects();
-    document.getElementById("ed-id").value = it.id;
-    document.getElementById("ed-name").value = it.name || "";
-    document.getElementById("ed-cat").value = it.cat || "Os Lendários";
-    document.getElementById("ed-price").value = it.price || "";
-    document.getElementById("ed-old").value = it.precoAntigo || "";
-    document.getElementById("ed-ativo").value = it.ativo !== false ? "true" : "false";
-    document.getElementById("ed-pausado").value = it.pausado ? "true" : "false";
-    document.getElementById("ed-tag").value = it.tag || "";
-    document.getElementById("ed-flag").value = it.flag || "";
-    document.getElementById("ed-feat").value = it.featured ? "true" : "false";
+    document.getElementById("ed-id").value = it.id; document.getElementById("ed-name").value = it.name || "";
+    document.getElementById("ed-cat").value = it.cat || "Os Lendários"; document.getElementById("ed-price").value = it.price || "";
+    document.getElementById("ed-old").value = it.precoAntigo || ""; document.getElementById("ed-ativo").value = it.ativo !== false ? "true" : "false";
+    document.getElementById("ed-pausado").value = it.pausado ? "true" : "false"; document.getElementById("ed-tag").value = it.tag || "";
+    document.getElementById("ed-flag").value = it.flag || ""; document.getElementById("ed-feat").value = it.featured ? "true" : "false";
     document.getElementById("ed-desc").value = it.desc || "";
     mountPos9("pos9-ed-tag", "edTagPos", st.tagPos); mountPos9("pos9-ed-seal", "edSealPos", st.sealPos);
-    mountColorPro("cp-wrap-ed-tag-bg", "edTagBg", st.tagBg, st.tagBgAlpha);
-    mountColorPro("cp-wrap-ed-tag-txt", "edTagTxt", st.tagColor, 100);
-    document.getElementById("ed-selo-site").value = st.sealSite ? "true" : "false";
-    document.getElementById("ed-selo-mob").value = st.sealMob ? "true" : "false";
+    mountColorPro("cp-wrap-ed-tag-bg", "edTagBg", st.tagBg, st.tagBgAlpha); mountColorPro("cp-wrap-ed-tag-txt", "edTagTxt", st.tagColor, 100);
+    document.getElementById("ed-selo-site").value = st.sealSite ? "true" : "false"; document.getElementById("ed-selo-mob").value = st.sealMob ? "true" : "false";
     document.getElementById("ed-selo-txt").value = st.sealText;
     document.getElementById("ed-fx-br").value = st.fx?.br || 100; document.getElementById("ed-fx-ct").value = st.fx?.ct || 100; document.getElementById("ed-fx-st").value = st.fx?.st || 100;
     document.getElementById("raw-ed-img").value = parseImgMeta(it.img || "").cleanUrl; loadImgSlot("ed-img", it.img || "");
@@ -1073,13 +1170,10 @@
   }
 
   function iniciarNovoItemNoEstudio() {
-    document.getElementById("ed-id").value = "";
-    ["ed-name","ed-price","ed-old","ed-tag","ed-desc"].forEach(k => document.getElementById(k).value = "");
+    document.getElementById("ed-id").value = ""; ["ed-name","ed-price","ed-old","ed-tag","ed-desc"].forEach(k => document.getElementById(k).value = "");
     document.getElementById("ed-ativo").value = "true"; document.getElementById("ed-pausado").value = "false";
     document.getElementById("ed-flag").value = ""; document.getElementById("ed-feat").value = "false";
-    removerImgSlot("ed-img");
-    document.getElementById("btn-save-uni-item").textContent = "🍔 PUBLICAR NOVO ITEM";
-    document.getElementById("ed-name").focus();
+    removerImgSlot("ed-img"); document.getElementById("btn-save-uni-item").textContent = "🍔 PUBLICAR NOVO ITEM"; document.getElementById("ed-name").focus();
   }
 
   async function salvarItemUnificado() {
@@ -1111,8 +1205,7 @@
     if (!alvos.length) return;
     if (!confirm(`Aplicar este estilo (Tag, Selo e FX de Foto) para ${alvos.length} itens (${scope === "all" ? "TODO O CARDÁPIO" : catAtual})?`)) return;
     alvos.forEach(it => { itemStylesMap[it.id] = Object.assign({}, styleObj); });
-    await salvarTudoDesigner(true);
-    toast(`ESTILO APLICADO EM ${alvos.length} ITENS!`);
+    await salvarTudoDesigner(true); toast(`ESTILO APLICADO EM ${alvos.length} ITENS!`);
   }
 
   async function moverItemUnificado(dir) {
@@ -1196,6 +1289,8 @@
       subDesc: gv("ed-site-desc"), badgeOpen: gv("ed-site-badge-open").toUpperCase() || "GRID ABERTO AGORA",
       badgeClosed: gv("ed-site-badge-closed").toUpperCase() || "ESTAMOS NO BOX AJUSTANDO A COZINHA",
       btnCartText: gv("ed-site-btn-cart").toUpperCase() || "VER MEU PEDIDO", footer: gv("ed-site-footer"),
+      animCard: gv("ed-anim-card") || "none", animIcon: gv("ed-anim-icon") || "none",
+      fxSacola: gv("ed-fx-sacola") || "solid", fxBg: gv("ed-fx-bg") || "pure", animSpeed: gv("ed-anim-speed") || "normal",
       fontTitle: gv("ed-font-title") || "euro", wtTitle: gv("ed-wt-title") || "800",
       fontBody: gv("ed-font-body") || "robo", wtBody: gv("ed-wt-body") || "600",
       fontBtn: gv("ed-font-btn") || "mont", wtBtn: gv("ed-wt-btn") || "800",
