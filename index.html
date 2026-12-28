@@ -1817,17 +1817,29 @@
   document.addEventListener("visibilitychange", handleAppWakeUp);
 
   async function syncSheetRealtime(noCache) { if (isSyncingSheet) return; isSyncingSheet = true; try { const d = await fetchJsonFast(API_URL + (noCache ? "?nocache=1&t=" : "?t=") + Date.now(), null, 15000); if (d?.ok) applySheetPayload(d, false); } catch (e) {} finally { isSyncingSheet = false; } }
+    function checkInitialRoute() {
+    const urlAba = (new URLSearchParams(window.location.search).get("aba") || window.location.hash.replace("#", "")).toLowerCase();
+    if (["paddock", "cupons", "sacola", "pedidos"].includes(urlAba)) {
+      openBottomTab(urlAba);
+      return true;
+    }
+    return false;
+  }
+  window.addEventListener("hashchange", checkInitialRoute);
+
   async function initFromSheet() {
+    const abriuRota = checkInitialRoute();
     renderEmpresaPage(); hydrateMyOrdersCache(); hydrateAdmOrdersCache();
     let hasCache = false;
     try { const raw = localStorage.getItem(CACHE_KEY); if (raw) { const d = JSON.parse(raw); if (d?.ok) { applySheetPayload(d, true); hasCache = true; } } } catch (e) {}
     try { const d = await fetchJsonFast(API_URL + "?nocache=1&t=" + Date.now(), null, 15000); if (d?.ok) applySheetPayload(d, !hasCache); } catch (e) {}
-    setTimeout(() => openWelcomePaddockPopup(false), 1200);
+    if (!abriuRota) setTimeout(() => openWelcomePaddockPopup(false), 1200);
     setInterval(() => { if (!document.hidden && !document.getElementById("app-adm")?.classList.contains("active-view")) { syncSheetRealtime(false); if (activeBottomTab === "pedidos") carregarMeusPedidos(); } }, 15000);
     if (syncChannel) syncChannel.onmessage = ev => { if (!ev.data || ev.data.source !== "cardapio") { syncSheetRealtime(true); if (activeBottomTab === "pedidos") carregarMeusPedidos(); if (document.getElementById("app-adm")?.classList.contains("active-view")) refreshAdmLive(false, true); } };
     window.addEventListener("storage", ev => { if (ev.key === SYNC_PULSE_KEY) { syncSheetRealtime(true); if (activeBottomTab === "pedidos") carregarMeusPedidos(); } });
   }
   initFromSheet();
+
 </script>
 </body>
 </html>
