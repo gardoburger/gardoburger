@@ -1750,7 +1750,11 @@
     saveAdmOrdersCache();
     renderAdmLiveOrders();
     toast("PEDIDO EXCLUÍDO!");
-    const r = await admApiPost({ action: "deleteOrder", pedidoId });
+    let r = null;
+    for (let tent = 1; tent <= 2; tent++) {
+      r = await admApiPost({ action: "deleteOrder", pedidoId });
+      if (r?.ok) break;
+    }
     if (r?.ok) { broadcastEcossistema("adm"); }
     else {
       deletedAdmIds.delete(pedidoId);
@@ -1811,7 +1815,6 @@
     }
   }
   document.addEventListener("visibilitychange", handleAppWakeUp);
-  window.addEventListener("focus", handleAppWakeUp);
 
   async function syncSheetRealtime(noCache) { if (isSyncingSheet) return; isSyncingSheet = true; try { const d = await fetchJsonFast(API_URL + (noCache ? "?nocache=1&t=" : "?t=") + Date.now(), null, 15000); if (d?.ok) applySheetPayload(d, false); } catch (e) {} finally { isSyncingSheet = false; } }
   async function initFromSheet() {
