@@ -824,7 +824,7 @@
         </div>
 
         <div id="adm-panel-msgs" class="adm-subpanel">
-          <div class="app-card" style="border-color:var(--blue);"><h3 style="font-size:13px; text-transform:uppercase; color:#7dd3fc;">📡 MACRODROID (ALERTA NOVO PEDIDO)</h3><div class="field"><label for="adm-macro-url">URL WEBHOOK MACRODROID</label><input type="url" id="adm-macro-url" class="input input-compact" placeholder="https://trigger.macrodroid.com/f339ea72-432d-4996-9087-98249e13cd43/gardo-novo-pedido"></div><button type="button" id="adm-macro-test-btn" class="adm-act row blue" onclick="testarWebhookMacrodroidAdm()">🔔 TESTAR MACRODROID AGORA</button><span style="font-size:10.5px; color:var(--muted);">No MacroDroid, use o gatilho <strong>Webhook</strong> com o identificador <code>gardo-novo-pedido</code> (sem chaves) para acionar a macro <strong>01 - Notificação</strong>.</span></div>
+          <div class="app-card" style="border-color:var(--blue);"><h3 style="font-size:13px; text-transform:uppercase; color:#7dd3fc;">📡 MACRODROID (ALERTA SERVIDOR)</h3><div class="field"><label for="adm-macro-url">URL WEBHOOK MACRODROID</label><input type="url" id="adm-macro-url" class="input input-compact" placeholder="https://trigger.macrodroid.com/f339ea72-432d-4996-9087-98249e13cd43/gardo-novo-pedido"></div><button type="button" id="adm-macro-test-btn" class="adm-act row blue" onclick="testarWebhookMacrodroidAdm()">🔔 TESTAR MACRODROID AGORA</button><span style="font-size:10.5px; color:var(--muted);">O alerta automático de novos pedidos agora dispara direto do servidor (funciona com celular bloqueado e sem duplicar fala).</span></div>
           <div class="app-card" style="border-color:var(--green);"><h3 style="font-size:13px; text-transform:uppercase; color:#4ade80;">🛡️ TRAVA DE DESCONTO</h3><label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-cap-on" style="width:18px; height:18px; accent-color:var(--green);"> Ativar trava máxima</label><div class="field"><label for="adm-cap-pct">LIMITE (%)</label><input type="number" id="adm-cap-pct" min="1" max="100" value="12"></div></div>
           <div class="app-card" style="border-color:var(--orange);"><h3 style="font-size:13px; text-transform:uppercase; color:var(--gold);">🏆 POP-UP INICIAL</h3><label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-wp-on" style="width:18px; height:18px; accent-color:var(--orange);"> Ativar pop-up</label><div class="two-col"><div class="field"><label for="adm-wp-sec">SEG.</label><input type="number" id="adm-wp-sec" min="3" max="30" value="10"></div><button type="button" class="adm-act row sec" onclick="testarWelcomePopupAdm()">👁️ TESTAR</button></div><div class="field"><label for="adm-wp-title">TÍTULO</label><input type="text" id="adm-wp-title" class="input upper-input"></div><div class="field"><label for="adm-wp-body">TEXTO</label><textarea id="adm-wp-body" class="input"></textarea></div></div>
           <div class="app-card"><h3 style="font-size:13px; text-transform:uppercase; color:var(--gold);">✏️ MENSAGENS PADRÃO</h3><div class="field"><label for="msg-tpl-chapa">NA CHAPA</label><textarea id="msg-tpl-chapa" class="input"></textarea></div><div class="field"><label for="msg-tpl-pix">PIX PENDENTE</label><textarea id="msg-tpl-pix" class="input"></textarea></div><div class="field"><label for="msg-tpl-rota">ROTA ENTREGA</label><textarea id="msg-tpl-rota" class="input"></textarea></div><div class="field"><label for="msg-tpl-pronto">PRONTO RETIRADA</label><textarea id="msg-tpl-pronto" class="input"></textarea></div><div class="field"><label for="msg-tpl-entregue">ENTREGUE</label><textarea id="msg-tpl-entregue" class="input"></textarea></div></div>
@@ -844,9 +844,8 @@
   const LOJA_GEO = { lat: -16.6432, lng: -49.2869, nome: "GARDO BURGER", end: "Rua Tupi, Qd 27 Lt 23, Setor Urias Magalhaes, Goiania - GO" };
   const ORDEM_CATS = ["Ofertas", "Os Lendários", "Pole Position", "Pit Stop", "Fritas & Adicionais", "Bebidas"];
   const CAT_ICONS = { "Ofertas": "🔥", "Os Lendários": "👑", "Pole Position": "🏁", "Pit Stop": "⏱️", "Fritas & Adicionais": "🍟", "Bebidas": "🥤" };
-  const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", MY_ORDERS_KEY = "gardo_my_orders_v1", MY_ORDERS_CACHE_KEY = "gardo_my_orders_cache_v1", ADM_ORDERS_CACHE_KEY = "gardo_adm_orders_cache_v1", PRINTED_ORDERS_KEY = "gardo_printed_orders_v1", NOTIFIED_ORDERS_KEY = "gardo_notified_orders_v1", PADDOCK_CLI_KEY = "gardo_paddock_auth_v2", ADM_SSO_KEY = "gardo_admin_pin_v1", WP_SEEN_KEY = "gardo_wp_seen_day";
+  const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", MY_ORDERS_KEY = "gardo_my_orders_v1", MY_ORDERS_CACHE_KEY = "gardo_my_orders_cache_v1", ADM_ORDERS_CACHE_KEY = "gardo_adm_orders_cache_v1", PRINTED_ORDERS_KEY = "gardo_printed_orders_v1", PADDOCK_CLI_KEY = "gardo_paddock_auth_v2", ADM_SSO_KEY = "gardo_admin_pin_v1", WP_SEEN_KEY = "gardo_wp_seen_day";
   const ADM_POLL_MS = 8000;
-  let lastMacroTriggerTs = 0;
   const DIAS_EXTENSO = ["DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"];
 
   const CLUSTERS_5 = [
@@ -938,7 +937,7 @@
   let myOrdersTab = "agora", myOrdersCache = [], addrSearchTimer = null, addrSuggestionsMap = { cart: [], paddock: [], edit: [] };
   let csTimer = null, csRemainingMs = 10000, csPaused = false, csShownForOrder = false;
   let wpTimer = null, wpRemainingMs = 10000, wpPaused = false;
-  let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), firstAdmLoad = true, loggedClientData = null;
+  let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), deletedAdmIds = new Set(), firstAdmLoad = true, loggedClientData = null;
   let extraMsgTargetPedidoId = "", lastCalcDistKm = null, isFreightTier3 = false, empRawInstitucional = null;
   let admManualCart = [], admClientesMap = new Map();
   let isFetchingAdmLive = false, isFetchingMyOrders = false, admFetchCtrl = null, admLastErrorMsg = "", admLastSyncStr = "";
@@ -1024,7 +1023,7 @@
     catch (e) { return { ok: false, aborted: e && e.name === "AbortError", error: "Conexão lenta ou indisponível." }; }
   }
 
-  /* CONTROLE ANTI-DUPLICIDADE: IMPRESSÃO RAWBT & MACRODROID */
+  /* CONTROLE ANTI-DUPLICIDADE: IMPRESSÃO RAWBT & TESTE MACRODROID */
   function readIdSet(key) {
     try { const arr = JSON.parse(localStorage.getItem(key) || "[]"); return new Set(Array.isArray(arr) ? arr : []); }
     catch (e) { return new Set(); }
@@ -1086,22 +1085,6 @@
       ? `${sep}pedido=${encodeURIComponent(meta.pedidoId)}&cliente=${encodeURIComponent(meta.cliente || "")}&total=${encodeURIComponent(Number(meta.total || 0).toFixed(2))}&t=${Date.now()}`
       : `${sep}teste=1&t=${Date.now()}`;
     try { fetch(cleanUrl + q, { method: "GET", mode: "no-cors" }).catch(() => {}); } catch (e) {}
-  }
-
-  function dispararMacrodroidNovoPedido(pedidosNovos) {
-    const lista = Array.isArray(pedidosNovos) ? pedidosNovos : (pedidosNovos ? [pedidosNovos] : []);
-    if (!lista.length) return;
-    const baseUrl = String(SITE_CFG.macrodroidWebhookUrl || DEFAULT_MACRO_URL).trim();
-    const notifiedSet = readIdSet(NOTIFIED_ORDERS_KEY);
-    const pendentes = lista.filter(p => p && p.id && !notifiedSet.has(p.id));
-    if (!pendentes.length) return;
-    pendentes.forEach(p => notifiedSet.add(p.id));
-    saveIdSet(NOTIFIED_ORDERS_KEY, notifiedSet);
-    const now = Date.now();
-    if (now - lastMacroTriggerTs < 12000) return;
-    lastMacroTriggerTs = now;
-    const ultimo = pendentes[pendentes.length - 1];
-    dispararWebhookMacrodroid(baseUrl, { pedidoId: ultimo.id, cliente: ultimo.cliente || "", total: ultimo.total || 0 });
   }
 
   function testarWebhookMacrodroidAdm() {
@@ -1666,20 +1649,18 @@
       }
       admLastErrorMsg = "";
       admLastSyncStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      const nextOrders = Array.isArray(r.pedidos) ? r.pedidos : [];
+      const rawOrders = Array.isArray(r.pedidos) ? r.pedidos : [];
+      const serverIds = new Set(rawOrders.map(p => p.id));
+      deletedAdmIds.forEach(delId => { if (!serverIds.has(delId)) deletedAdmIds.delete(delId); });
+      const nextOrders = rawOrders.filter(p => p && p.id && !deletedAdmIds.has(p.id));
       const ids = nextOrders.map(p => p.id);
-      const hoje = isoToday();
-      const notifiedSet = readIdSet(NOTIFIED_ORDERS_KEY);
-      const novos = nextOrders.filter(p => {
-        const pIso = normAnyDate(p.data) || String(p.data || "").slice(0, 10);
-        return p && p.id && pIso === hoje && p.status !== "CANCELADO" && p.etapa === "RECEBIDO" && !notifiedSet.has(p.id);
-      });
-      if (novos.length) {
-        toast("🚨 NOVO PEDIDO NA CHAPA!");
-        dispararMacrodroidNovoPedido(novos);
+      if (firstAdmLoad) {
+        knownAdmIds = new Set(ids);
+        firstAdmLoad = false;
+      } else {
+        if (ids.some(id => !knownAdmIds.has(id))) toast("🚨 NOVO PEDIDO NA CHAPA!");
+        ids.forEach(id => knownAdmIds.add(id));
       }
-      ids.forEach(id => knownAdmIds.add(id));
-      firstAdmLoad = false;
       admOrdersCache = nextOrders; saveAdmOrdersCache();
       if (r.clientes) admIndexClientesCRM(r.clientes);
       if (r.leads) admIndexClientesCRM(r.leads);
@@ -1703,6 +1684,7 @@
       return db.localeCompare(da);
     });
     const list = sorted.filter(p => {
+      if (!p || deletedAdmIds.has(p.id)) return false;
       const pIso = normAnyDate(p.data) || String(p.data || "").slice(0, 10);
       if (fDate && pIso !== fDate) return false;
       if (fMonth && !pIso.startsWith(fMonth)) return false;
@@ -1763,13 +1745,20 @@
   async function excluirPedidoAdm(pedidoId) {
     if (!confirm(`Excluir permanentemente o pedido ${pedidoId}?`)) return;
     const backup = admOrdersCache.slice();
+    deletedAdmIds.add(pedidoId);
     admOrdersCache = admOrdersCache.filter(x => x.id !== pedidoId);
     saveAdmOrdersCache();
     renderAdmLiveOrders();
     toast("PEDIDO EXCLUÍDO!");
     const r = await admApiPost({ action: "deleteOrder", pedidoId });
     if (r?.ok) { broadcastEcossistema("adm"); }
-    else { admOrdersCache = backup; saveAdmOrdersCache(); renderAdmLiveOrders(); toast("ERRO AO EXCLUIR PEDIDO", true); }
+    else {
+      deletedAdmIds.delete(pedidoId);
+      admOrdersCache = backup;
+      saveAdmOrdersCache();
+      renderAdmLiveOrders();
+      toast("ERRO AO EXCLUIR PEDIDO", true);
+    }
   }
 
   function abrirRotaEntrega(pedidoId) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const addr = p.enderecoCompleto || `${p.bairro}, Goiania, GO`; let url = `https://m.uber.com/ul/?action=setPickup&pickup[latitude]=${LOJA_GEO.lat}&pickup[longitude]=${LOJA_GEO.lng}&pickup[nickname]=${encodeURIComponent(LOJA_GEO.nome)}&pickup[formatted_address]=${encodeURIComponent(LOJA_GEO.end)}&dropoff[nickname]=${encodeURIComponent(p.cliente || "Cliente Gardo")}&dropoff[formatted_address]=${encodeURIComponent(addr)}`; if (p.lat && p.lng) url += `&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lng}`; window.open(url, "_blank", "noopener"); }
@@ -1812,6 +1801,17 @@
       if (urlRef) { const rc = document.getElementById("cust-ref-code"); if (rc) { rc.value = urlRef.trim().toUpperCase().replace(/[^A-Z0-9-]/g, ""); saveState(); } }
     } catch (e) {}
   }
+
+  function handleAppWakeUp() {
+    if (document.hidden) return;
+    if (document.getElementById("app-adm")?.classList.contains("active-view") && ADMIN_PIN) {
+      refreshAdmLive(false, true);
+    } else if (activeBottomTab === "pedidos") {
+      carregarMeusPedidos();
+    }
+  }
+  document.addEventListener("visibilitychange", handleAppWakeUp);
+  window.addEventListener("focus", handleAppWakeUp);
 
   async function syncSheetRealtime(noCache) { if (isSyncingSheet) return; isSyncingSheet = true; try { const d = await fetchJsonFast(API_URL + (noCache ? "?nocache=1&t=" : "?t=") + Date.now(), null, 15000); if (d?.ok) applySheetPayload(d, false); } catch (e) {} finally { isSyncingSheet = false; } }
   async function initFromSheet() {
