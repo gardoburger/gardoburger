@@ -127,6 +127,7 @@
     .adm-cup-badge { font-size: 9.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
     .adm-cup-badge.on { background: rgba(34,197,94,0.14); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
     .adm-cup-badge.off { background: rgba(239,68,68,0.12); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    .adm-sync-meta { font-size: 10.5px; color: var(--muted); text-align: center; font-weight: 700; padding: 2px 0; }
 
     .pos-tl { top: 4px; left: 4px; } .pos-bc { bottom: 4px; left: 50%; transform: translateX(-50%); }
     .gardo-selo-ilustrativa { position: absolute; background: rgba(10,10,12,0.9); color: #fff; border: 1px solid rgba(255,79,0,0.72); font-size: 6.5px; font-weight: 900; text-transform: uppercase; padding: 2px 4px; border-radius: 4px; z-index: 6; pointer-events: none; line-height: 1; white-space: nowrap; }
@@ -336,13 +337,13 @@
     .btn-whatsapp { width: 100%; background: #25D366; color: #052e16; border: none; padding: 12px; border-radius: 11px; font-size: 13.5px; text-transform: uppercase; }
     .btn-link-subtle { background: transparent; border: none; color: var(--gold); font-size: 11.5px; text-decoration: underline; min-height: 28px; padding: 2px 6px; }
 
-    .pay-box { background: #08080a; border: 1.5px solid var(--green); border-radius: 11px; padding: 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 7px; width: 100%; }
+    .pay-box { background: #08080a; border: 1.5px solid var(--green); border-radius: 11px; padding: 9px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
     .pay-box.pagbank { border-color: #38bdf8; }
-    .pix-qr { width: 155px; height: 155px; background: #fff; padding: 6px; border-radius: 9px; }
-    .totals { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700; width: 100%; }
+    .pix-qr { width: clamp(104px, 18vh, 134px); height: clamp(104px, 18vh, 134px); background: #fff; padding: 5px; border-radius: 8px; }
+    .totals { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; width: 100%; }
     .totals-row { display: flex; justify-content: space-between; color: var(--muted); }
     .totals-row.discount { color: #4ade80; font-weight: 900; }
-    .totals-row.grand { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 2px; font-size: 17px; color: #fff; font-weight: 900; }
+    .totals-row.grand { border-top: 1px solid var(--border); padding-top: 6px; margin-top: 1px; font-size: 16px; color: #fff; font-weight: 900; }
     .loyalty-box { background: linear-gradient(155deg, #190d06 0%, #0d0d10 100%); border: 1px solid var(--orange); border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
     .loyalty-head { display: flex; justify-content: space-between; align-items: center; }
     .loyalty-title { font-size: 11px; color: var(--gold); font-weight: 900; }
@@ -352,9 +353,12 @@
     .split-pay-box { background: #08080c; border: 1px solid var(--border); border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
     .split-rest-pill { background: #141418; border: 1px dashed var(--orange); border-radius: 8px; padding: 6px; font-size: 11px; color: #ff9d6e; text-align: center; font-weight: 800; }
 
-    .item-modal-bg, .adm-login-bg, .dyn-popup-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.94); z-index: 9990; display: none; pointer-events: none; align-items: center; justify-content: center; padding: 14px 12px; }
+    .item-modal-bg, .adm-login-bg, .dyn-popup-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.94); z-index: 9990; display: none; pointer-events: none; align-items: center; justify-content: center; padding: 10px 12px; }
     .item-modal-bg.open, .adm-login-bg.open, .dyn-popup-bg.open { display: flex; pointer-events: auto; }
-    .item-modal-card, .adm-login-box, .dyn-popup-card { position: relative; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; max-width: 410px; width: 100%; max-height: 88vh; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
+    .item-modal-card, .adm-login-box, .dyn-popup-card { position: relative; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; max-width: 410px; width: 100%; max-height: 92dvh; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
+    .dyn-popup-card.pay-dyn { overflow: hidden; }
+    .pay-dyn-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 13px 10px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
+    .pay-dyn-footer { flex-shrink: 0; padding: 9px 13px 11px; border-top: 1px solid var(--border); background: #0d0d11; display: flex; flex-direction: column; gap: 6px; }
     .item-modal-x { position: absolute; top: 8px; right: 8px; z-index: 15; width: 32px; min-width: 32px; height: 32px; min-height: 32px; border-radius: 50%; padding: 0; background: rgba(12,12,14,0.9); border: 1.5px solid var(--orange); color: #fff; font-size: 15px; }
     .item-modal-img { position: relative; width: 100%; height: 175px; background: #050506; padding: 8px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); overflow: hidden; flex-shrink: 0; }
     .item-modal-img img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; }
@@ -523,16 +527,19 @@
     </div>
   </div>
 
+  <!-- POP-UP DE PAGAMENTO DINÂMICO (BOTÃO FINALIZAR SEMPRE VISÍVEL NO RODAPÉ FIXO) -->
   <div class="dyn-popup-bg" id="payment-popup-bg" onclick="if(event.target===this) closePaymentPopup()">
-    <div class="dyn-popup-card" style="border-color:var(--green);">
+    <div class="dyn-popup-card pay-dyn" style="border-color:var(--green);">
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePaymentPopup()">✕</button>
-      <div class="item-modal-body" style="text-align:center; padding-top:16px; gap:10px;">
+      <div class="pay-dyn-scroll">
         <span class="confirm-badge done">💳 PAGAMENTO DO PEDIDO</span>
-        <h3 style="font-family:var(--font-title); font-size:15px; color:#fff;">VALOR FINAL ATUALIZADO</h3>
-        <div class="totals" id="pay-pop-totals" style="background:#07070a; border:1px solid var(--border); border-radius:10px; padding:10px;"></div>
+        <h3 style="font-family:var(--font-title); font-size:14px; color:#fff;">VALOR FINAL ATUALIZADO</h3>
+        <div class="totals" id="pay-pop-totals" style="background:#07070a; border:1px solid var(--border); border-radius:10px; padding:8px 10px;"></div>
         <div id="pay-pop-slot" style="width:100%;"></div>
-        <button type="button" class="btn-whatsapp" id="btn-confirm-final-order" onclick="finalizeAndDispatchOrder()">✅ FINALIZAR PEDIDO</button>
-        <button type="button" class="btn-sec" onclick="closePaymentPopup()">← VOLTAR À SACOLA</button>
+      </div>
+      <div class="pay-dyn-footer">
+        <button type="button" class="btn-whatsapp" id="btn-confirm-final-order" style="min-height:44px; padding:10px;" onclick="finalizeAndDispatchOrder()">✅ FINALIZAR PEDIDO</button>
+        <button type="button" class="btn-sec" style="min-height:34px; padding:5px 10px;" onclick="closePaymentPopup()">← VOLTAR À SACOLA</button>
       </div>
     </div>
   </div>
@@ -781,13 +788,14 @@
             </div>
             <div class="two-col">
               <select id="adm-live-filter" class="input input-compact" onchange="renderAdmLiveOrders()">
-                <option value="ATIVOS" selected>🔥 Ativos (Hoje)</option>
-                <option value="MES">📅 Mês Atual</option>
+                <option value="MES" selected>📅 Mês Atual</option>
+                <option value="ATIVOS">🔥 Ativos (Hoje)</option>
                 <option value="PENDENTE">⏳ Pendentes</option>
                 <option value="TODOS">📋 Todos</option>
               </select>
               <button type="button" id="adm-btn-refresh-live" class="adm-act row orange" onclick="atualizarTudoAdmOnline()">🔄 ATUALIZAR</button>
             </div>
+            <div id="adm-sync-meta" class="adm-sync-meta"></div>
           </div>
           <div id="adm-live-list"></div>
         </div>
@@ -933,7 +941,7 @@
   let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), firstAdmLoad = true, loggedClientData = null;
   let extraMsgTargetPedidoId = "", lastCalcDistKm = null, isFreightTier3 = false, empRawInstitucional = null;
   let admManualCart = [], admClientesMap = new Map();
-  let isFetchingAdmLive = false, isFetchingMyOrders = false, admFetchCtrl = null, admLastErrorMsg = "";
+  let isFetchingAdmLive = false, isFetchingMyOrders = false, admFetchCtrl = null, admLastErrorMsg = "", admLastSyncStr = "";
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -959,7 +967,7 @@
     const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
     try {
       const opts = bodyObj
-        ? { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(bodyObj) }
+        ? { method: "POST", redirect: "follow", cache: "no-store", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(bodyObj) }
         : { method: "GET", redirect: "follow", cache: "no-store" };
       if (ctrl) opts.signal = ctrl.signal;
       const res = await fetch(url, opts);
@@ -1012,7 +1020,7 @@
   function isClientLoggedIn() { return !!getSavedClientAuth(); }
 
   async function admApiPost(payload, extCtrl) {
-    try { return await fetchJsonFast(API_URL, Object.assign({ pin: ADMIN_PIN }, payload), 20000, extCtrl); }
+    try { return await fetchJsonFast(API_URL + "?t=" + Date.now(), Object.assign({ pin: ADMIN_PIN }, payload), 20000, extCtrl); }
     catch (e) { return { ok: false, aborted: e && e.name === "AbortError", error: "Conexão lenta ou indisponível." }; }
   }
 
@@ -1389,7 +1397,7 @@
   function addCrossSellItem(id, btn) { pauseCrossSellTimer(); addItem(id); if (btn) { btn.textContent = "✓ ADICIONADO"; btn.disabled = true; btn.className = "btn-green cs-add-btn"; } }
   function proceedAfterCrossSell() { clearInterval(csTimer); document.getElementById("crosssell-popup-bg").classList.remove("open"); openPaymentPopup(); }
 
-  async function gerarLinkPagBankCartao(valor) { const box = document.getElementById("pb-auto-slot"); if (!box) return; box.innerHTML = `<p style="font-size:12px; color:var(--gold);">⏳ Gerando link PagBank de <strong>${fmt(valor)}</strong>...</p>`; try { const cli = (document.getElementById("cust-name")?.value || "Cliente").trim().toUpperCase(), r = await fetchJsonFast(API_URL, { action: "criarCheckoutPagBank", valor: Number(valor.toFixed(2)), descricao: `GARDO BURGER - ${cli}` }, 12000); if (r?.ok && r.payUrl) box.innerHTML = `<a class="btn-blue" href="${escAttr(r.payUrl)}" target="_blank" rel="noopener">💳 PAGAR ${fmt(valor)} NO CARTÃO</a><p style="font-size:11px; color:var(--muted); margin-top:4px;">Link oficial PagBank com valor exato. Após pagar, clique em <strong>FINALIZAR PEDIDO</strong>.</p>`; else box.innerHTML = `<p style="font-size:11.5px; color:var(--muted);">Enviaremos o link do cartão no seu WhatsApp para liberar na chapa.</p>`; } catch (e) { box.innerHTML = `<p style="font-size:11.5px; color:var(--muted);">Enviaremos o link do cartão no seu WhatsApp para liberar na chapa.</p>`; } }
+  async function gerarLinkPagBankCartao(valor) { const box = document.getElementById("pb-auto-slot"); if (!box) return; box.innerHTML = `<p style="font-size:12px; color:var(--gold);">⏳ Gerando link PagBank de <strong>${fmt(valor)}</strong>...</p>`; try { const cli = (document.getElementById("cust-name")?.value || "Cliente").trim().toUpperCase(), r = await fetchJsonFast(API_URL, { action: "criarCheckoutPagBank", valor: Number(valor.toFixed(2)), descricao: `GARDO BURGER - ${cli}` }, 12000); if (r?.ok && r.payUrl) box.innerHTML = `<a class="btn-blue" href="${escAttr(r.payUrl)}" target="_blank" rel="noopener">💳 PAGAR ${fmt(valor)} NO CARTÃO</a><p style="font-size:11px; color:var(--muted); margin-top:4px;">Link oficial PagBank com valor exato. Após pagar, toque em <strong>FINALIZAR PEDIDO</strong> abaixo.</p>`; else box.innerHTML = `<p style="font-size:11.5px; color:var(--muted);">Enviaremos o link do cartão no seu WhatsApp para liberar na chapa.</p>`; } catch (e) { box.innerHTML = `<p style="font-size:11.5px; color:var(--muted);">Enviaremos o link do cartão no seu WhatsApp para liberar na chapa.</p>`; } }
 
   function openPaymentPopup() {
     try {
@@ -1404,23 +1412,25 @@
       if (pay === "Pix") {
         try {
           currentPixCode = generatePixPayload(pixChaveStr, PAGAMENTO.pixNome, PAGAMENTO.pixCidade, noAmt ? 0 : fin.finalVal);
-          html += `<div class="pay-box"><strong style="color:#4ade80; font-size:12px;">PIX AUTOMÁTICO — ${noAmt ? "A CONFIRMAR" : fmt(fin.finalVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR CÓDIGO PIX</button><p style="font-size:11.5px; color:var(--muted);">Após pagar, clique abaixo em <strong>FINALIZAR PEDIDO</strong> e envie o comprovante no WhatsApp.</p></div>`;
+          html += `<div class="pay-box"><strong style="color:#4ade80; font-size:11.5px;">PIX AUTOMÁTICO — ${noAmt ? "A CONFIRMAR" : fmt(fin.finalVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" style="min-height:36px; padding:6px 10px;" onclick="copyPix()">📋 COPIAR CÓDIGO PIX</button><p style="font-size:11px; color:var(--muted); line-height:1.3;">Após pagar, toque em <strong>FINALIZAR PEDIDO</strong> abaixo e envie o comprovante no WhatsApp.</p></div>`;
         } catch (errPix) {
           currentPixCode = pixChaveStr;
-          html += `<div class="pay-box"><strong style="color:#4ade80; font-size:12px;">CHAVE PIX — ${noAmt ? "A CONFIRMAR" : fmt(fin.finalVal)}</strong><p style="font-size:13px; color:#fff; font-weight:900;">${esc(pixChaveStr)}</p><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR CHAVE PIX</button><p style="font-size:11.5px; color:var(--muted);">Após pagar, clique em <strong>FINALIZAR PEDIDO</strong> e envie o comprovante no WhatsApp.</p></div>`;
+          html += `<div class="pay-box"><strong style="color:#4ade80; font-size:11.5px;">CHAVE PIX — ${noAmt ? "A CONFIRMAR" : fmt(fin.finalVal)}</strong><p style="font-size:13px; color:#fff; font-weight:900;">${esc(pixChaveStr)}</p><button type="button" class="btn-green" style="min-height:36px; padding:6px 10px;" onclick="copyPix()">📋 COPIAR CHAVE PIX</button><p style="font-size:11px; color:var(--muted); line-height:1.3;">Após pagar, toque em <strong>FINALIZAR PEDIDO</strong> abaixo e envie o comprovante no WhatsApp.</p></div>`;
         }
       } else if (pay.includes("Cartão")) {
         if (!noAmt && fin.finalVal >= 1) {
           triggerAutoCard = true;
-          html += `<div class="pay-box pagbank"><strong style="color:#38bdf8; font-size:12px;">CARTÃO PAGBANK — ${fmt(fin.finalVal)}</strong><div id="pb-auto-slot" style="width:100%;"></div></div>`;
+          html += `<div class="pay-box pagbank"><strong style="color:#38bdf8; font-size:11.5px;">CARTÃO PAGBANK — ${fmt(fin.finalVal)}</strong><div id="pb-auto-slot" style="width:100%;"></div></div>`;
         } else {
-          html += `<div class="pay-box pagbank"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO</strong><p style="font-size:12px; color:var(--muted);">Assim que confirmarmos o frete, enviaremos o link oficial PagBank no seu WhatsApp.</p></div>`;
+          html += `<div class="pay-box pagbank"><strong style="color:#38bdf8; font-size:11.5px;">PAGAMENTO NO CARTÃO</strong><p style="font-size:11.5px; color:var(--muted);">Assim que confirmarmos o frete, enviaremos o link oficial PagBank no seu WhatsApp.</p></div>`;
         }
       } else {
         const troco = document.getElementById("cust-troco").value.trim();
-        html = `<div class="pay-box" style="border-color:var(--orange);"><strong style="color:var(--gold); font-size:12px;">PAGAMENTO EM DINHEIRO (RETIRADA)</strong><p style="font-size:12px; color:var(--muted);">Total: <strong>${fin.totalText}</strong>${troco ? `<br>Troco para: ${esc(troco)}` : ""}</p></div>`;
+        html = `<div class="pay-box" style="border-color:var(--orange);"><strong style="color:var(--gold); font-size:11.5px;">PAGAMENTO EM DINHEIRO (RETIRADA)</strong><p style="font-size:12px; color:var(--muted);">Total: <strong>${fin.totalText}</strong>${troco ? `<br>Troco para: ${esc(troco)}` : ""}</p></div>`;
       }
       slot.innerHTML = html;
+      const sc = document.querySelector("#payment-popup-bg .pay-dyn-scroll");
+      if (sc) sc.scrollTop = 0;
       document.getElementById("payment-popup-bg").classList.add("open");
       if (triggerAutoCard) gerarLinkPagBankCartao(fin.finalVal);
     } catch (e) {
@@ -1446,19 +1456,22 @@
     const deliveryStr = orderMode === "retirada" ? "0,00" : ((fin.isConsult || fin.isUnset) ? "A consultar" : fmtNum(fin.freightVal)), totalStr = (fin.isConsult || fin.isUnset) ? `${fmtNum(Math.max(0, fin.sub - fin.discTotal))} + Frete` : fmtNum(fin.finalVal);
     const payload = { action: "registrarPedido", pedidoId, cliente: name, whatsapp: phone, cpf, refCode, servico: servicoStr, itens: itensTele, cupom: activeCoupon || "", subtotal: Number(fin.sub.toFixed(2)), desconto: Number(fin.discTotal.toFixed(2)), frete: Number(fin.freightVal.toFixed(2)), total: Number(fin.finalVal.toFixed(2)), pagamento: pay, bairro: bairroGeo, cep: cepGeo, rua: ruaGeo, numero: numGeo, complemento: compGeo, referencia: refGeo ? `${refGeo}${refCode ? " [REF:" + refCode + "]" : ""}` : (refCode ? `[REF:${refCode}]` : ""), lat: latGeo, lng: lngGeo };
 
-    let sentOk = false;
+    let sentOk = false, errMsg = "";
     for (let tent = 1; tent <= 2; tent++) {
       try {
-        const res = await fetchJsonFast(API_URL, payload, 16000);
-        if (res && res.ok !== false) { sentOk = true; break; }
-      } catch (e) {}
+        const res = await fetchJsonFast(API_URL + "?t=" + Date.now(), payload, 18000);
+        if (res && res.ok === true) { sentOk = true; break; }
+        errMsg = (res && res.error) ? String(res.error) : "";
+      } catch (e) {
+        errMsg = "Conexão lenta.";
+      }
     }
 
     if (btnConfirm) { btnConfirm.disabled = false; btnConfirm.textContent = "✅ FINALIZAR PEDIDO"; }
     isSubmittingOrder = false;
 
     if (!sentOk) {
-      toast("CONEXÃO INSTÁVEL! TOQUE EM FINALIZAR NOVAMENTE.", true);
+      toast((errMsg ? errMsg + " " : "") + "TOQUE EM FINALIZAR NOVAMENTE.", true);
       return;
     }
 
@@ -1553,7 +1566,7 @@
     if (!ids.length && !zap) { myOrdersCache = []; renderMyOrders(); return; }
     isFetchingMyOrders = true;
     try {
-      const r = await fetchJsonFast(API_URL, { action: "buscarMeusPedidos", pedidoIds: ids.slice(0, 20), whatsapp: zap }, 15000);
+      const r = await fetchJsonFast(API_URL + "?t=" + Date.now(), { action: "buscarMeusPedidos", pedidoIds: ids.slice(0, 20), whatsapp: zap }, 15000);
       if (r?.ok) { myOrdersCache = r.pedidos || []; saveMyOrdersCache(); renderMyOrders(); }
     } catch (e) {} finally { isFetchingMyOrders = false; }
   }
@@ -1642,7 +1655,7 @@
     const myCtrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
     admFetchCtrl = myCtrl;
     try {
-      const r = await admApiPost({ action: "getTelemetria" }, myCtrl);
+      const r = await admApiPost({ action: "getTelemetria", nocache: 1 }, myCtrl);
       if (r?.aborted) return;
       if (!r?.ok) {
         if (String(r?.error || "").toLowerCase().includes("senha")) { logoutAdmSession(); return; }
@@ -1652,6 +1665,7 @@
         return;
       }
       admLastErrorMsg = "";
+      admLastSyncStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       const nextOrders = Array.isArray(r.pedidos) ? r.pedidos : [];
       const ids = nextOrders.map(p => p.id);
       const hoje = isoToday();
@@ -1682,7 +1696,7 @@
   async function atribuirFreteEEnviarLinkAdm(pedidoId) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const tel = cleanWhatsDigits(p.whatsapp, true); if (tel.length < 10) { toast("WHATSAPP DO CLIENTE INVÁLIDO", true); return; } const baseSemFrete = Math.max(0, Number(p.subtotal || 0) > 0 ? (Number(p.subtotal) - Number(p.desconto || 0)) : (Number(p.total || 0) - Number(p.frete || 0))), freteStr = prompt(`🚚 Pedido ${p.id} (${p.cliente})\nItens (com desc.): ${fmt(baseSemFrete)}\nDigite o valor do FRETE (R$) para atualizar e gerar o link PagBank:`, fmtNum(p.frete || 0)); if (freteStr === null) return; const novoFrete = Math.max(0, parseDec(freteStr)), novoTotal = Number((baseSemFrete + novoFrete).toFixed(2)); if (novoTotal < 1) { toast("VALOR TOTAL INVÁLIDO", true); return; } toast("⏳ ATUALIZANDO FRETE E GERANDO LINK PAGBANK..."); await admApiPost({ action: "updateOrderFrete", pedidoId: p.id, frete: novoFrete, total: novoTotal }); p.frete = novoFrete; p.total = novoTotal; saveAdmOrdersCache(); renderAdmLiveOrders(); try { const r = await fetchJsonFast(API_URL, { action: "criarCheckoutPagBank", valor: novoTotal, ref: p.id, descricao: `GARDO BURGER ${p.id} - ${p.cliente}` }, 12000); if (!r?.ok || !r.payUrl) { toast(r?.error || "ERRO AO GERAR LINK PAGBANK", true); return; } try { navigator.clipboard.writeText(r.payUrl); } catch (e) {} const msg = `Olá ${p.cliente}! 💳 Segue o link oficial PagBank do seu pedido *${p.id}*:\n• Frete: ${novoFrete === 0 ? "Grátis" : fmt(novoFrete)}\n• *Total: ${fmt(novoTotal)}*\n\n${r.payUrl}\n\nAssim que confirmar o pagamento, já mandamos pra chapa! 🔥`; toast("LINK GERADO E COPIADO! ABRINDO WHATSAPP..."); window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(msg)}`, "_blank", "noopener"); broadcastEcossistema("adm"); } catch (e) { toast("FALHA AO GERAR LINK PAGBANK", true); } }
 
   function renderAdmLiveOrders() {
-    const f = document.getElementById("adm-live-filter")?.value || "ATIVOS", hoje = isoToday(), qRaw = (document.getElementById("adm-search-q")?.value || "").trim(), qNorm = normStr(qRaw), qDigits = cleanWhatsDigits(qRaw, true), fDate = document.getElementById("adm-filter-date")?.value || "", fMonth = document.getElementById("adm-filter-month")?.value || "";
+    const f = document.getElementById("adm-live-filter")?.value || "MES", hoje = isoToday(), qRaw = (document.getElementById("adm-search-q")?.value || "").trim(), qNorm = normStr(qRaw), qDigits = cleanWhatsDigits(qRaw, true), fDate = document.getElementById("adm-filter-date")?.value || "", fMonth = document.getElementById("adm-filter-month")?.value || "";
     const sorted = admOrdersCache.slice().sort((a, b) => {
       const da = (normAnyDate(a.data) || String(a.data || "").slice(0, 10)) + " " + String(a.hora || "00:00");
       const db = (normAnyDate(b.data) || String(b.data || "").slice(0, 10)) + " " + String(b.hora || "00:00");
@@ -1699,7 +1713,9 @@
         if (f === "ATIVOS") return pIso === hoje && p.status !== "CANCELADO" && !["ENTREGUE", "RETIRADO"].includes(p.etapa);
       }
       return true;
-    }).slice(0, 50);
+    }).slice(0, 60);
+    const metaEl = document.getElementById("adm-sync-meta");
+    if (metaEl) metaEl.textContent = isFetchingAdmLive && !admOrdersCache.length ? "⏳ Sincronizando pedidos..." : `${list.length} pedido(s) exibido(s)${admLastSyncStr ? " • Atualizado às " + admLastSyncStr : ""}`;
     const box = document.getElementById("adm-live-list");
     const errBanner = admLastErrorMsg ? `<div class="app-card" style="border-color:var(--red); background:#1f0b0e; color:#fca5a5; text-align:center; font-size:12px;">⚠️ ${esc(admLastErrorMsg)}</div>` : "";
     if (!list.length) {
