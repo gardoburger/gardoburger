@@ -811,7 +811,7 @@
         </div>
 
         <div id="adm-panel-msgs" class="adm-subpanel">
-          <div class="app-card" style="border-color:var(--blue);"><h3 style="font-size:13px; text-transform:uppercase; color:#7dd3fc;">📡 MACRODROID (ALERTA NOVO PEDIDO)</h3><div class="field"><label for="adm-macro-url">URL WEBHOOK MACRODROID</label><input type="url" id="adm-macro-url" class="input input-compact" placeholder="https://trigger.macrodroid.com/f339ea72-432d-4996-9087-98249e13cd43/gardo-novo-pedido"></div><button type="button" id="adm-macro-test-btn" class="adm-act row blue" onclick="testarWebhookMacrodroidAdm()">🔔 TESTAR MACRODROID AGORA</button><span style="font-size:10.5px; color:var(--muted);">No MacroDroid, use o gatilho <strong>Webhook</strong> com o identificador <code>gardo-novo-pedido</code> (sem chaves) para acionar a macro <strong>01 - Notificação</strong>[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span).</span></div>
+          <div class="app-card" style="border-color:var(--blue);"><h3 style="font-size:13px; text-transform:uppercase; color:#7dd3fc;">📡 MACRODROID (ALERTA NOVO PEDIDO)</h3><div class="field"><label for="adm-macro-url">URL WEBHOOK MACRODROID</label><input type="url" id="adm-macro-url" class="input input-compact" placeholder="https://trigger.macrodroid.com/f339ea72-432d-4996-9087-98249e13cd43/gardo-novo-pedido"></div><button type="button" id="adm-macro-test-btn" class="adm-act row blue" onclick="testarWebhookMacrodroidAdm()">🔔 TESTAR MACRODROID AGORA</button><span style="font-size:10.5px; color:var(--muted);">No MacroDroid, use o gatilho <strong>Webhook</strong> com o identificador <code>gardo-novo-pedido</code> (sem chaves) para acionar a macro <strong>01 - Notificação</strong>.</span></div>
           <div class="app-card" style="border-color:var(--green);"><h3 style="font-size:13px; text-transform:uppercase; color:#4ade80;">🛡️ TRAVA DE DESCONTO</h3><label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-cap-on" style="width:18px; height:18px; accent-color:var(--green);"> Ativar trava máxima</label><div class="field"><label for="adm-cap-pct">LIMITE (%)</label><input type="number" id="adm-cap-pct" min="1" max="100" value="12"></div></div>
           <div class="app-card" style="border-color:var(--orange);"><h3 style="font-size:13px; text-transform:uppercase; color:var(--gold);">🏆 POP-UP INICIAL</h3><label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-wp-on" style="width:18px; height:18px; accent-color:var(--orange);"> Ativar pop-up</label><div class="two-col"><div class="field"><label for="adm-wp-sec">SEG.</label><input type="number" id="adm-wp-sec" min="3" max="30" value="10"></div><button type="button" class="adm-act row sec" onclick="testarWelcomePopupAdm()">👁️ TESTAR</button></div><div class="field"><label for="adm-wp-title">TÍTULO</label><input type="text" id="adm-wp-title" class="input upper-input"></div><div class="field"><label for="adm-wp-body">TEXTO</label><textarea id="adm-wp-body" class="input"></textarea></div></div>
           <div class="app-card"><h3 style="font-size:13px; text-transform:uppercase; color:var(--gold);">✏️ MENSAGENS PADRÃO</h3><div class="field"><label for="msg-tpl-chapa">NA CHAPA</label><textarea id="msg-tpl-chapa" class="input"></textarea></div><div class="field"><label for="msg-tpl-pix">PIX PENDENTE</label><textarea id="msg-tpl-pix" class="input"></textarea></div><div class="field"><label for="msg-tpl-rota">ROTA ENTREGA</label><textarea id="msg-tpl-rota" class="input"></textarea></div><div class="field"><label for="msg-tpl-pronto">PRONTO RETIRADA</label><textarea id="msg-tpl-pronto" class="input"></textarea></div><div class="field"><label for="msg-tpl-entregue">ENTREGUE</label><textarea id="msg-tpl-entregue" class="input"></textarea></div></div>
@@ -1293,7 +1293,7 @@
     try { if (c.gardoInstitucional) empRawInstitucional = JSON.parse(c.gardoInstitucional); } catch (e) {}
     if (!Array.isArray(SITE_CFG.admExtraMsgs)) SITE_CFG.admExtraMsgs = [];
     HORARIO = { modoManual: String(c.modoManual || "AUTO").trim().toUpperCase(), diasAbertos: String(c.diasAbertos || "0,3,4,5,6").split(",").map(s => s.trim()).filter(Boolean).map(Number), abertura: cleanHHMM(c.abertura, "18:30"), fechamento: cleanHHMM(c.fechamento, "23:00"), horariosPorDia: hPorDia, textoHorario: c.textoHorario || "QUA A DOM 18H30 ÀS 23H00" };
-    PAGAMENTO = { pixChave: c.pixChave || "+5562982851065", pixNome: "ALAN CLEI PAIVA LIZARDO", pixCidade: "GOIANIA", pagbankLink: c.pagbankLink || "" };
+    PAGAMENTO = { pixChave: String(c.pixChave ?? "+5562982851065").trim() || "+5562982851065", pixNome: "ALAN CLEI PAIVA LIZARDO", pixCidade: "GOIANIA", pagbankLink: String(c.pagbankLink || "").trim() };
     if (c.logoUrl) { const m = parseImgMeta(c.logoUrl), el = document.getElementById("brand-logo"); el.src = cdnImg(m.cleanUrl, 200); el.classList.add("show"); }
     CUPONS = data.cupons || {}; MENU = (data.menu || []).slice().sort((a, b) => Number(a.ordem ?? 9999) - Number(b.ordem ?? 9999)); DESTAQUES = data.destaques || [];
     window.PADDOCK_REGRAS_SITE = data.paddockRegras || { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10 };
@@ -1381,7 +1381,51 @@
   function proceedAfterCrossSell() { clearInterval(csTimer); document.getElementById("crosssell-popup-bg").classList.remove("open"); openPaymentPopup(); }
 
   async function gerarLinkPagBankCartao(valor) { const box = document.getElementById("pb-auto-slot"); if (!box) return; box.innerHTML = `<p style="font-size:12px; color:var(--gold);">⏳ Gerando link PagBank de <strong>${fmt(valor)}</strong>...</p>`; try { const cli = (document.getElementById("cust-name")?.value || "Cliente").trim().toUpperCase(), r = await fetchJsonFast(API_URL, { action: "criarCheckoutPagBank", valor: Number(valor.toFixed(2)), descricao: `GARDO BURGER - ${cli}` }, 12000); if (r?.ok && r.payUrl) box.innerHTML = `<a class="btn-blue" href="${escAttr(r.payUrl)}" target="_blank" rel="noopener">💳 PAGAR ${fmt(valor)} NO CARTÃO</a><p style="font-size:11px; color:var(--muted); margin-top:4px;">Link oficial PagBank com valor exato. Após pagar, clique em <strong>FINALIZAR PEDIDO</strong>.</p>`; else box.innerHTML = `<p style="font-size:11.5px; color:var(--muted);">Enviaremos o link do cartão no seu WhatsApp para liberar na chapa.</p>`; } catch (e) { box.innerHTML = `<p style="font-size:11.5px; color:var(--muted);">Enviaremos o link do cartão no seu WhatsApp para liberar na chapa.</p>`; } }
-  function openPaymentPopup() { const fin = calcCartFinancials(); document.getElementById("pay-pop-totals").innerHTML = buildTotalsHtml(fin); const pay = document.getElementById("pay-method").value || "Pix", isSplit = !!document.getElementById("pay-split-toggle")?.checked, pay2 = document.getElementById("pay-method-2")?.value || "Pix", val1 = Math.max(0, Math.min(fin.finalVal, parseDec(document.getElementById("pay-val-1")?.value || 0))), val2 = Math.max(0, Number((fin.finalVal - val1).toFixed(2))), pixVal = pay === "Pix" ? (isSplit ? val1 : fin.finalVal) : (isSplit && pay2 === "Pix" ? val2 : 0), cardVal = pay.includes("Cartão") ? (isSplit ? val1 : fin.finalVal) : (isSplit && pay2.includes("Cartão") ? val2 : 0), noAmt = fin.isConsult || fin.isUnset, slot = document.getElementById("pay-pop-slot"); let html = "", triggerAutoCard = false; if ((pay === "Pix" || (isSplit && pay2 === "Pix")) && PAGAMENTO.pixChave) { currentPixCode = generatePixPayload(PAGAMENTO.pixChave, PAGAMENTO.pixNome, PAGAMENTO.pixCidade, noAmt ? 0 : pixVal); html += `<div class="pay-box"><strong style="color:#4ade80; font-size:12px;">PIX AUTOMÁTICO — ${noAmt ? "A CONFIRMAR" : fmt(pixVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR CÓDIGO PIX</button><p style="font-size:11.5px; color:var(--muted);">Após pagar, clique abaixo em <strong>FINALIZAR PEDIDO</strong> e envie o comprovante no WhatsApp.</p></div>`; } if (pay.includes("Cartão") || (isSplit && pay2.includes("Cartão"))) { if (!noAmt && cardVal >= 1) { triggerAutoCard = true; html += `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">CARTÃO PAGBANK — ${fmt(cardVal)}</strong><div id="pb-auto-slot" style="width:100%;"></div></div>`; } else html += `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO</strong><p style="font-size:12px; color:var(--muted);">Assim que confirmarmos o frete, enviaremos o link oficial PagBank no seu WhatsApp.</p></div>`; } if (!html) { const troco = document.getElementById("cust-troco").value.trim(); html = `<div class="pay-box" style="border-color:var(--orange);"><strong style="color:var(--gold); font-size:12px;">PAGAMENTO EM DINHEIRO (RETIRADA)</strong><p style="font-size:12px; color:var(--muted);">Total: <strong>${fin.totalText}</strong>${troco ? `<br>Troco para: ${esc(troco)}` : ""}</p></div>`; } slot.innerHTML = html; document.getElementById("payment-popup-bg").classList.add("open"); if (triggerAutoCard) gerarLinkPagBankCartao(cardVal); }
+
+  function openPaymentPopup() {
+    try {
+      const fin = calcCartFinancials();
+      document.getElementById("pay-pop-totals").innerHTML = buildTotalsHtml(fin);
+      const pay = document.getElementById("pay-method").value || "Pix";
+      const isSplit = !!document.getElementById("pay-split-toggle")?.checked;
+      const pay2 = document.getElementById("pay-method-2")?.value || "Pix";
+      const val1 = Math.max(0, Math.min(fin.finalVal, parseDec(document.getElementById("pay-val-1")?.value || 0)));
+      const val2 = Math.max(0, Number((fin.finalVal - val1).toFixed(2)));
+      const pixVal = pay === "Pix" ? (isSplit ? val1 : fin.finalVal) : (isSplit && pay2 === "Pix" ? val2 : 0);
+      const cardVal = pay.includes("Cartão") ? (isSplit ? val1 : fin.finalVal) : (isSplit && pay2.includes("Cartão") ? val2 : 0);
+      const noAmt = fin.isConsult || fin.isUnset;
+      const slot = document.getElementById("pay-pop-slot");
+      const pixChaveStr = String(PAGAMENTO.pixChave ?? "+5562982851065").trim() || "+5562982851065";
+      let html = "", triggerAutoCard = false;
+
+      if (pay === "Pix" || (isSplit && pay2 === "Pix")) {
+        try {
+          currentPixCode = generatePixPayload(pixChaveStr, PAGAMENTO.pixNome, PAGAMENTO.pixCidade, noAmt ? 0 : pixVal);
+          html += `<div class="pay-box"><strong style="color:#4ade80; font-size:12px;">PIX AUTOMÁTICO — ${noAmt ? "A CONFIRMAR" : fmt(pixVal)}</strong><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR CÓDIGO PIX</button><p style="font-size:11.5px; color:var(--muted);">Após pagar, clique abaixo em <strong>FINALIZAR PEDIDO</strong> e envie o comprovante no WhatsApp.</p></div>`;
+        } catch (errPix) {
+          currentPixCode = pixChaveStr;
+          html += `<div class="pay-box"><strong style="color:#4ade80; font-size:12px;">CHAVE PIX — ${noAmt ? "A CONFIRMAR" : fmt(pixVal)}</strong><p style="font-size:13px; color:#fff; font-weight:900;">${esc(pixChaveStr)}</p><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR CHAVE PIX</button><p style="font-size:11.5px; color:var(--muted);">Após pagar, clique em <strong>FINALIZAR PEDIDO</strong> e envie o comprovante no WhatsApp.</p></div>`;
+        }
+      }
+      if (pay.includes("Cartão") || (isSplit && pay2.includes("Cartão"))) {
+        if (!noAmt && cardVal >= 1) {
+          triggerAutoCard = true;
+          html += `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">CARTÃO PAGBANK — ${fmt(cardVal)}</strong><div id="pb-auto-slot" style="width:100%;"></div></div>`;
+        } else {
+          html += `<div class="pay-box pagbank" style="margin-top:6px;"><strong style="color:#38bdf8; font-size:12px;">PAGAMENTO NO CARTÃO</strong><p style="font-size:12px; color:var(--muted);">Assim que confirmarmos o frete, enviaremos o link oficial PagBank no seu WhatsApp.</p></div>`;
+        }
+      }
+      if (!html) {
+        const troco = document.getElementById("cust-troco").value.trim();
+        html = `<div class="pay-box" style="border-color:var(--orange);"><strong style="color:var(--gold); font-size:12px;">PAGAMENTO EM DINHEIRO (RETIRADA)</strong><p style="font-size:12px; color:var(--muted);">Total: <strong>${fin.totalText}</strong>${troco ? `<br>Troco para: ${esc(troco)}` : ""}</p></div>`;
+      }
+      slot.innerHTML = html;
+      document.getElementById("payment-popup-bg").classList.add("open");
+      if (triggerAutoCard) gerarLinkPagBankCartao(cardVal);
+    } catch (e) {
+      toast("ERRO AO ABRIR PAGAMENTO", true);
+    }
+  }
   function closePaymentPopup() { document.getElementById("payment-popup-bg").classList.remove("open"); csShownForOrder = false; }
 
   function montarComandaOficial(d) { const isRet = String(d.servico || "").toUpperCase().includes("RETIRAR"), endBlock = isRet ? "" : `Região: ${d.regiao}\n${d.cep ? "CEP: " + d.cep + "\n" : ""}Endereço: ${d.rua}, Nº ${d.numero || "S/N"}${d.complemento ? " - " + d.complemento : ""}\nBairro: ${d.bairro}\n${d.referencia ? "Referência: " + d.referencia + "\n" : ""}`, stPag = String(d.status || "").toUpperCase() === "PAGO" ? "PAGAMENTO CONFIRMADO - Liberado para producao" : "PAGAMENTO PENDENTE - Aguardando confirmacao para entrar em producao"; return `==============================\nGARDO BURGER\nPOTENCIA NO SABOR\nVELOCIDADE NO DELIVERY\n(62) 98285-1065\n==============================\nPEDIDO ${d.pedidoId}\n==============================\n${d.dataStr} • ${d.horaStr}\n\nTipo de servico: ${d.servico}\n\nNome: ${d.cliente}\nTelefone: ${d.whatsapp}\n${endBlock}Pagamento: ${d.pagamento}${d.troco ? " (Troco: " + d.troco + ")" : ""}\n\nStatus: ${stPag}\n${d.obs ? "\nObs: " + d.obs + "\n" : ""}\nProdutos\n${d.prodBlock}\nSubtotal: R$ ${fmtNum(d.subtotal)}${d.desconto > 0 ? "\nDesconto: -R$ " + fmtNum(d.desconto) : ""}\nDelivery: R$ ${d.deliveryStr}\nTotal: R$ ${d.totalStr}\n==============================\nOBRIGADO PELA PREFERENCIA!\n==============================`; }
@@ -1552,17 +1596,18 @@
       if (!r?.ok) { if (String(r?.error || "").toLowerCase().includes("senha")) logoutAdmSession(); return; }
       const nextOrders = r.pedidos || [];
       const ids = nextOrders.map(p => p.id);
-      if (firstAdmLoad) {
-        knownAdmIds = new Set(ids);
-        firstAdmLoad = false;
-      } else {
-        const novos = nextOrders.filter(p => p && p.id && !knownAdmIds.has(p.id) && p.status !== "CANCELADO");
-        if (novos.length) {
-          toast("🚨 NOVO PEDIDO NA CHAPA!");
-          novos.forEach(p => dispararMacrodroidNovoPedido(p));
-        }
-        ids.forEach(id => knownAdmIds.add(id));
+      const hoje = isoToday();
+      const notifiedSet = readIdSet(NOTIFIED_ORDERS_KEY);
+      const novos = nextOrders.filter(p => {
+        const pIso = normAnyDate(p.data) || String(p.data || "").slice(0, 10);
+        return p && p.id && pIso === hoje && p.status !== "CANCELADO" && p.etapa === "RECEBIDO" && !notifiedSet.has(p.id);
+      });
+      if (novos.length) {
+        toast("🚨 NOVO PEDIDO NA CHAPA!");
+        novos.forEach(p => dispararMacrodroidNovoPedido(p));
       }
+      ids.forEach(id => knownAdmIds.add(id));
+      firstAdmLoad = false;
       admOrdersCache = nextOrders; saveAdmOrdersCache();
       if (r.clientes) admIndexClientesCRM(r.clientes);
       if (r.leads) admIndexClientesCRM(r.leads);
@@ -1645,8 +1690,18 @@
   function enviarMsgPreDefinida(pedidoId, tipo) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const tel = cleanWhatsDigits(p.whatsapp, true); if (tel.length < 10) { toast("TELEFONE INVÁLIDO", true); return; } const tpls = Object.assign({}, DEFAULT_ADM_MSGS, SITE_CFG.admMsgs || {}); const txt = String(tpls[tipo] || tpls.CHAPA).replace(/\{NOME\}/g, p.cliente || "").replace(/\{PEDIDO\}/g, p.id || "").replace(/\{TOTAL\}/g, fmt(p.total)).replace(/\{PIX\}/g, PAGAMENTO.pixChave || ""); window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(txt)}`, "_blank", "noopener"); }
 
   function crc16(str) { let c = 0xFFFF; for (let i = 0; i < str.length; i++) { c ^= str.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) : (c << 1); } return (c & 0xFFFF).toString(16).toUpperCase().padStart(4, "0"); }
-  function emvField(id, v) { return id + String(v.length).padStart(2, "0") + v; }
-  function generatePixPayload(chave, nome, cidade, valor) { const mai = emvField("26", emvField("00", "br.gov.bcb.pix") + emvField("01", chave.trim())); let p = "000201" + mai + "520400005303986"; if (valor > 0) p += emvField("54", valor.toFixed(2)); p += "5802BR" + emvField("59", (nome || "GARDO BURGER").slice(0, 25)) + emvField("60", (cidade || "GOIANIA").slice(0, 15)) + emvField("62", emvField("05", "***")) + "6304"; return p + crc16(p); }
+  function emvField(id, v) { const s = String(v ?? ""); return id + String(s.length).padStart(2, "0") + s; }
+  function generatePixPayload(chave, nome, cidade, valor) {
+    const ch = String(chave ?? "").trim();
+    const nm = String(nome || "GARDO BURGER").trim().slice(0, 25);
+    const cd = String(cidade || "GOIANIA").trim().slice(0, 15);
+    const v = Number(valor || 0);
+    const mai = emvField("26", emvField("00", "br.gov.bcb.pix") + emvField("01", ch));
+    let p = "000201" + mai + "520400005303986";
+    if (v > 0) p += emvField("54", v.toFixed(2));
+    p += "5802BR" + emvField("59", nm) + emvField("60", cd) + emvField("62", emvField("05", "***")) + "6304";
+    return p + crc16(p);
+  }
   function copyPix() { if (currentPixCode) navigator.clipboard.writeText(currentPixCode).then(() => toast("CÓDIGO PIX COPIADO!")); }
 
   function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ freightVer: 2, addrSearched: (document.getElementById("addr-search")?.value || "").trim(), cart, orderMode, activeCoupon, refCode: (document.getElementById("cust-ref-code")?.value || "").trim().toUpperCase(), name: document.getElementById("cust-name").value, cpf: document.getElementById("cust-cpf").value, phone: document.getElementById("cust-phone").value, freight: document.getElementById("freight-select").value, cep: document.getElementById("cust-cep").value, rua: document.getElementById("cust-rua").value, bairro: document.getElementById("cust-bairro").value, num: document.getElementById("cust-num").value, comp: document.getElementById("cust-comp").value, ref: document.getElementById("cust-ref").value, lat: document.getElementById("cust-lat").value, lng: document.getElementById("cust-lng").value, pay: document.getElementById("pay-method").value, troco: document.getElementById("cust-troco").value, obs: document.getElementById("cust-obs").value })); } catch (e) {} }
