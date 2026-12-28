@@ -540,18 +540,18 @@
   <div class="dyn-popup-bg" id="order-done-popup-bg" onclick="if(event.target===this) closeOrderDonePopup()">
     <div class="dyn-popup-card" style="border-color:var(--orange);">
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeOrderDonePopup()">✕</button>
-      <div class="item-modal-body" style="text-align:center; padding-top:18px; gap:9px;">
+      <div class="item-modal-body" style="text-align:center; padding-top:18px; gap:10px;">
         <span class="confirm-badge" id="done-pop-badge">⏳ PEDIDO RECEBIDO • AGUARDANDO PAGAMENTO</span>
-        <h3 style="font-family:var(--font-title); font-size:15.5px; color:#fff;" id="done-pop-id">PEDIDO #G-000000</h3>
-        <p style="font-size:12.5px; color:var(--muted); line-height:1.4;">Seu pedido foi recebido! Envie a comanda no WhatsApp (junto com o comprovante, se for Pix) para liberarmos na chapa:</p>
-        <button type="button" class="btn-whatsapp" onclick="openWhatsAppFromDonePopup()">💬 ENVIAR COMANDA NO WHATSAPP</button>
-        <div id="done-pop-cad-slot" style="display:none; flex-direction:column; gap:6px; border-top:1px solid var(--border); padding-top:9px;">
-          <p style="font-size:11.5px; color:var(--gold); font-weight:800;">🏆 Quer acumular pontos e ganhar até 12% OFF fixo no mês?</p>
-          <button type="button" class="btn-orange" onclick="irParaCadastroPosPedido()">🏆 CADASTRAR NO PADDOCK AGORA</button>
-          <button type="button" class="btn-link-subtle" onclick="closeOrderDonePopup()">Cadastrar depois • Acompanhar pedido</button>
+        <h3 style="font-family:var(--font-title); font-size:17px; color:#fff; letter-spacing:1px;" id="done-pop-id">PEDIDO #G-000000</h3>
+        <p style="font-size:12.5px; color:var(--muted); line-height:1.4;">Envie a comanda no WhatsApp (com o comprovante, se for Pix) para liberarmos na chapa:</p>
+        <button type="button" class="btn-whatsapp" style="min-height:46px; font-size:13.5px;" onclick="openWhatsAppFromDonePopup()">💬 ENVIAR COMANDA NO WHATSAPP</button>
+        <button type="button" id="done-pop-track-btn" class="btn-orange" style="min-height:44px; font-size:13px;" onclick="closeOrderDonePopup()">🧾 ACOMPANHAR MEU PEDIDO AO VIVO</button>
+        <div id="done-pop-cad-slot" style="display:none; flex-direction:column; gap:7px; background:#09090d; border:1px dashed rgba(245,166,35,0.55); border-radius:11px; padding:10px;">
+          <span style="font-size:11.5px; color:var(--gold); font-weight:900;">🏆 CLUBE PADDOCK GARDO</span>
+          <p style="font-size:11.5px; color:var(--muted); line-height:1.3;">Acumule pontos e libere até <strong>12% OFF fixo</strong> no mês em 20 segundos.</p>
+          <button type="button" class="btn-gold" style="min-height:36px; font-size:11.5px;" onclick="irParaCadastroPosPedido()">🏆 CADASTRAR NO PADDOCK</button>
         </div>
-        <button type="button" id="done-pop-track-btn" class="btn-orange" onclick="closeOrderDonePopup()">🧾 ACOMPANHAR MEU PEDIDO AO VIVO</button>
-        <button type="button" class="btn-sec" onclick="irParaConhecerGardo()">🏁 CONHEÇA A GARDO</button>
+        <button type="button" class="btn-sec" style="min-height:36px; font-size:11px; opacity:0.85;" onclick="irParaConhecerGardo()">🏁 CONHEÇA A GARDO</button>
       </div>
     </div>
   </div>
@@ -832,7 +832,8 @@
   const ORDEM_CATS = ["Ofertas", "Os Lendários", "Pole Position", "Pit Stop", "Fritas & Adicionais", "Bebidas"];
   const CAT_ICONS = { "Ofertas": "🔥", "Os Lendários": "👑", "Pole Position": "🏁", "Pit Stop": "⏱️", "Fritas & Adicionais": "🍟", "Bebidas": "🥤" };
   const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", MY_ORDERS_KEY = "gardo_my_orders_v1", MY_ORDERS_CACHE_KEY = "gardo_my_orders_cache_v1", ADM_ORDERS_CACHE_KEY = "gardo_adm_orders_cache_v1", PRINTED_ORDERS_KEY = "gardo_printed_orders_v1", NOTIFIED_ORDERS_KEY = "gardo_notified_orders_v1", PADDOCK_CLI_KEY = "gardo_paddock_auth_v2", ADM_SSO_KEY = "gardo_admin_pin_v1", WP_SEEN_KEY = "gardo_wp_seen_day";
-  const ADM_POLL_MS = 6000;
+  const ADM_POLL_MS = 4000;
+  let lastMacroTriggerTs = 0;
   const DIAS_EXTENSO = ["DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"];
 
   const CLUSTERS_5 = [
@@ -1071,19 +1072,23 @@
     const q = meta && meta.pedidoId
       ? `${sep}pedido=${encodeURIComponent(meta.pedidoId)}&cliente=${encodeURIComponent(meta.cliente || "")}&total=${encodeURIComponent(Number(meta.total || 0).toFixed(2))}&t=${Date.now()}`
       : `${sep}teste=1&t=${Date.now()}`;
-    const finalUrl = cleanUrl + q;
-    try { fetch(finalUrl, { method: "GET", mode: "no-cors", keepalive: true }).catch(() => {}); } catch (e) {}
-    try { const img = new Image(); img.referrerPolicy = "no-referrer"; img.src = finalUrl; } catch (e) {}
+    try { fetch(cleanUrl + q, { method: "GET", mode: "no-cors", keepalive: true }).catch(() => {}); } catch (e) {}
   }
 
-  function dispararMacrodroidNovoPedido(pedido) {
-    if (!pedido || !pedido.id) return;
+  function dispararMacrodroidNovoPedido(pedidosNovos) {
+    const lista = Array.isArray(pedidosNovos) ? pedidosNovos : (pedidosNovos ? [pedidosNovos] : []);
+    if (!lista.length) return;
     const baseUrl = String(SITE_CFG.macrodroidWebhookUrl || DEFAULT_MACRO_URL).trim();
     const notifiedSet = readIdSet(NOTIFIED_ORDERS_KEY);
-    if (notifiedSet.has(pedido.id)) return;
-    notifiedSet.add(pedido.id);
+    const pendentes = lista.filter(p => p && p.id && !notifiedSet.has(p.id));
+    if (!pendentes.length) return;
+    pendentes.forEach(p => notifiedSet.add(p.id));
     saveIdSet(NOTIFIED_ORDERS_KEY, notifiedSet);
-    dispararWebhookMacrodroid(baseUrl, { pedidoId: pedido.id, cliente: pedido.cliente || "", total: pedido.total || 0 });
+    const now = Date.now();
+    if (now - lastMacroTriggerTs < 12000) return;
+    lastMacroTriggerTs = now;
+    const ultimo = pendentes[pendentes.length - 1];
+    dispararWebhookMacrodroid(baseUrl, { pedidoId: ultimo.id, cliente: ultimo.cliente || "", total: ultimo.total || 0 });
   }
 
   function testarWebhookMacrodroidAdm() {
@@ -1446,13 +1451,12 @@
     saveMyOrdersCache();
     cart = {}; activeCoupon = null; const refEl = document.getElementById("cust-ref-code"); if (refEl) refEl.value = ""; syncCouponInputUI(); saveState(); renderMenu();
     fetch(API_URL, { method: "POST", redirect: "follow", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).then(() => { broadcastEcossistema("cardapio"); carregarMeusPedidos(); }).catch(() => {}).finally(() => { isSubmittingOrder = false; });
-    const logged = isClientLoggedIn(); document.getElementById("done-pop-badge").textContent = (pay === "Dinheiro" && !isSplit) ? "⏳ PEDIDO RECEBIDO • AGUARDANDO CONFIRMAÇÃO" : "⏳ PEDIDO RECEBIDO • AGUARDANDO PAGAMENTO"; document.getElementById("done-pop-id").textContent = `PEDIDO ${pedidoId}`; document.getElementById("done-pop-cad-slot").style.display = logged ? "none" : "flex"; document.getElementById("done-pop-track-btn").style.display = logged ? "inline-flex" : "none"; document.getElementById("order-done-popup-bg").classList.add("open"); openBottomTab("pedidos");
+    const logged = isClientLoggedIn(); document.getElementById("done-pop-badge").textContent = (pay === "Dinheiro" && !isSplit) ? "⏳ PEDIDO RECEBIDO • AGUARDANDO CONFIRMAÇÃO" : "⏳ PEDIDO RECEBIDO • AGUARDANDO PAGAMENTO"; document.getElementById("done-pop-id").textContent = `PEDIDO ${pedidoId}`; document.getElementById("done-pop-cad-slot").style.display = logged ? "none" : "flex"; document.getElementById("done-pop-track-btn").style.display = "inline-flex"; document.getElementById("order-done-popup-bg").classList.add("open"); openBottomTab("pedidos");
   }
   function openWhatsAppFromDonePopup() { if (lastOrderWaUrl) window.open(lastOrderWaUrl, "_blank", "noopener"); closeOrderDonePopup(); }
   function closeOrderDonePopup() { document.getElementById("order-done-popup-bg").classList.remove("open"); }
   function irParaConhecerGardo() { closeOrderDonePopup(); openAppView("empresa"); }
   function irParaCadastroPosPedido() { closeOrderDonePopup(); const p = document.getElementById("cust-phone").value.trim(), n = document.getElementById("cust-name").value.trim().toUpperCase(), c = document.getElementById("cust-cpf").value.trim(); if (p) document.getElementById("pd-cli-phone").value = p; if (n) document.getElementById("pd-cli-name").value = n; if (c && !isSentinelCpf(c)) document.getElementById("pd-cli-cpf").value = c; openBottomTab("paddock"); }
-
   const PADDOCK_CLIENT_HELP = {
     pontos: { t: "🏆 PONTOS PADDOCK", b: "A cada pedido pago diretamente pelo nosso site, você acumula pontos automaticamente.<br><br>• <strong>Quarta em Dobro:</strong> pedidos às quartas multiplicam seus pontos.<br>• <strong>Classificação Mensal:</strong> os pontos ganhos no mês definem seu Nível VIP e seu desconto fixo automático." },
     cashback: { t: "💵 SALDO DE CASHBACK", b: "Parte do valor dos seus pedidos volta como <strong>dinheiro na conta</strong> (Cashback) para você abater nos próximos pedidos." },
@@ -1522,9 +1526,30 @@
     const zap = logged ? cleanWhatsDigits(auth.whatsapp || "", true) : "";
     if (!ids.length && !zap) { myOrdersCache = []; renderMyOrders(); return; }
     isFetchingMyOrders = true;
-    try { const r = await fetchJsonFast(API_URL, { action: "buscarMeusPedidos", pedidoIds: logged ? ids : ids.slice(0, 1), whatsapp: zap }, 15000); if (r?.ok) { myOrdersCache = r.pedidos || []; saveMyOrdersCache(); renderMyOrders(); } } catch (e) {} finally { isFetchingMyOrders = false; }
+    try {
+      const r = await fetchJsonFast(API_URL, { action: "buscarMeusPedidos", pedidoIds: ids.slice(0, 20), whatsapp: zap }, 15000);
+      if (r?.ok) { myOrdersCache = r.pedidos || []; saveMyOrdersCache(); renderMyOrders(); }
+    } catch (e) {} finally { isFetchingMyOrders = false; }
   }
-  function renderMyOrders() { const box = document.getElementById("my-orders-list"), logged = isClientLoggedIn(), isFinal = p => ["ENTREGUE", "RETIRADO"].includes(p.etapa) || p.status === "CANCELADO"; let list = myOrdersCache.filter(p => myOrdersTab === "agora" ? !isFinal(p) : isFinal(p)); if (!logged) list = list.slice(0, 1); if (!list.length) { box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted); padding:20px;">${myOrdersTab === "agora" ? "Nenhum pedido em andamento no momento." : "Seu histórico está vazio."}<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">🍔 FAZER PEDIDO</button>${!logged ? `<button type="button" class="btn-sec" onclick="openBottomTab('paddock')">🏆 ENTRAR NO PADDOCK (HISTÓRICO)</button>` : ""}</div>`; return; } box.innerHTML = list.map(p => { const isRet = String(p.servico || "").includes("RETIRAR"), steps = isRet ? [["RECEBIDO","⏳","Recebido"],["NA_CHAPA","🔥","Na Chapa"],["PRONTO_RETIRADA","🛍️","Pronto"],["RETIRADO","✅","Retirado"]] : [["RECEBIDO","⏳","Recebido"],["NA_CHAPA","🔥","Na Chapa"],["SAIU_ENTREGA","🛵","Rota Entrega"],["ENTREGUE","✅","Entregue"]], curIdx = Math.max(0, steps.findIndex(s => s[0] === p.etapa)); return `<div class="app-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div style="min-width:0;"><strong style="font-size:14px;">${esc(p.id)}</strong><div style="font-size:11px; color:var(--muted);">📅 ${fmtDataBr(p.data)} • 🕒 ${esc(p.hora)}</div></div><strong style="color:var(--gold); font-size:15.5px; white-space:nowrap;">${fmt(p.total)}</strong></div><div style="font-size:12px; color:var(--muted);">${esc(p.resumo)}</div><div class="track-steps">${steps.map((s, i) => `<div class="track-step ${i < curIdx ? 'done' : (i === curIdx ? 'now' : '')}"><span class="st-ico">${s[1]}</span><span>${s[2]}</span></div>`).join("")}</div><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><span style="font-size:11.5px; color:${p.status === 'PAGO' ? '#4ade80' : '#fbbf24'}; font-weight:900;">Pagamento: ${esc(p.status)}</span>${logged ? `<button type="button" class="btn-sec" style="width:auto; min-height:32px; padding:0 10px; font-size:11px;" onclick="pedirNovamente('${escJs(p.id)}')">🔁 PEDIR NOVAMENTE</button>` : ""}</div></div>`; }).join(""); }
+  function renderMyOrders() {
+    const box = document.getElementById("my-orders-list"), logged = isClientLoggedIn(), expHoje = getExpedienteBaseIsoSite();
+    const isFinal = p => ["ENTREGUE", "RETIRADO"].includes(p.etapa) || p.status === "CANCELADO";
+    let list = myOrdersCache.filter(p => {
+      if (!logged) {
+        const pIso = normAnyDate(p.data) || String(p.data || "").slice(0, 10);
+        return pIso === expHoje || !isFinal(p);
+      }
+      return myOrdersTab === "agora" ? !isFinal(p) : isFinal(p);
+    });
+    if (!list.length) {
+      box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted); padding:20px;">${myOrdersTab === "agora" ? "Nenhum pedido em andamento no momento." : "Seu histórico está vazio."}<br><br><button type="button" class="btn-orange" onclick="openBottomTab('inicio')">🍔 FAZER PEDIDO</button>${!logged ? `<button type="button" class="btn-sec" onclick="openBottomTab('paddock')">🏆 ENTRAR NO PADDOCK (HISTÓRICO)</button>` : ""}</div>`;
+      return;
+    }
+    box.innerHTML = list.map(p => {
+      const isRet = String(p.servico || "").includes("RETIRAR"), steps = isRet ? [["RECEBIDO","⏳","Recebido"],["NA_CHAPA","🔥","Na Chapa"],["PRONTO_RETIRADA","🛍️","Pronto"],["RETIRADO","✅","Retirado"]] : [["RECEBIDO","⏳","Recebido"],["NA_CHAPA","🔥","Na Chapa"],["SAIU_ENTREGA","🛵","Rota Entrega"],["ENTREGUE","✅","Entregue"]], curIdx = Math.max(0, steps.findIndex(s => s[0] === p.etapa));
+      return `<div class="app-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div style="min-width:0;"><strong style="font-size:14px;">${esc(p.id)}</strong><div style="font-size:11px; color:var(--muted);">📅 ${fmtDataBr(p.data)} • 🕒 ${esc(p.hora)}</div></div><strong style="color:var(--gold); font-size:15.5px; white-space:nowrap;">${fmt(p.total)}</strong></div><div style="font-size:12px; color:var(--muted);">${esc(p.resumo)}</div><div class="track-steps">${steps.map((s, i) => `<div class="track-step ${i < curIdx ? 'done' : (i === curIdx ? 'now' : '')}"><span class="st-ico">${s[1]}</span><span>${s[2]}</span></div>`).join("")}</div><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><span style="font-size:11.5px; color:${p.status === 'PAGO' ? '#4ade80' : '#fbbf24'}; font-weight:900;">Pagamento: ${esc(p.status)}</span>${logged ? `<button type="button" class="btn-sec" style="width:auto; min-height:32px; padding:0 10px; font-size:11px;" onclick="pedirNovamente('${escJs(p.id)}')">🔁 PEDIR NOVAMENTE</button>` : ""}</div></div>`;
+    }).join("");
+  }
   function pedirNovamente(pedidoId) { const p = myOrdersCache.find(x => x.id === pedidoId); if (!p || !Array.isArray(p.itens)) return; p.itens.forEach(it => { const m = MENU.find(x => x.id === it.id && x.ativo && !x.pausado); if (m) cart[m.id] = (cart[m.id] || 0) + Number(it.qty || 1); }); saveState(); renderMenu(); openBottomTab("sacola"); }
 
   function hydrateAdmOrdersCache() { if (admOrdersCache.length) return; try { const raw = JSON.parse(localStorage.getItem(ADM_ORDERS_CACHE_KEY) || "null"); if (Array.isArray(raw)) admOrdersCache = raw; } catch (e) {} }
@@ -1604,7 +1629,7 @@
       });
       if (novos.length) {
         toast("🚨 NOVO PEDIDO NA CHAPA!");
-        novos.forEach(p => dispararMacrodroidNovoPedido(p));
+        dispararMacrodroidNovoPedido(novos);
       }
       ids.forEach(id => knownAdmIds.add(id));
       firstAdmLoad = false;
