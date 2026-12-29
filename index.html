@@ -100,6 +100,12 @@
     .adm-tab-btn.active .t-lbl { color: #ff8547; }
     .adm-subpanel { display: none; } .adm-subpanel.active { display: block; }
 
+    .adm-status-bar { max-width: 1180px; margin: 5px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; align-items: center; }
+    .adm-status-btn { min-height: 30px; height: 30px; padding: 0 6px; border-radius: 8px; font-size: 9px; text-transform: uppercase; letter-spacing: 0.3px; gap: 4px; background: rgba(255, 255, 255, 0.04); color: #b8b8c6; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .adm-status-btn.open.is-cur { background: rgba(34, 197, 94, 0.18); color: #4ade80; border-color: var(--green); box-shadow: inset 0 -2px 0 var(--green); }
+    .adm-status-btn.auto.is-cur { background: rgba(245, 166, 35, 0.18); color: #fbbf24; border-color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); }
+    .adm-status-btn.closed.is-cur { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: var(--red); box-shadow: inset 0 -2px 0 var(--red); }
+
     .adm-order-card { background: #09090d; border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
     .adm-order-card.st-pago { border-left-color: var(--green); }
     .adm-order-card.st-cancelado { border-left-color: var(--red); opacity: 0.65; }
@@ -527,7 +533,6 @@
     </div>
   </div>
 
-  <!-- POP-UP DE PAGAMENTO DINÂMICO (BOTÃO FINALIZAR SEMPRE VISÍVEL NO RODAPÉ FIXO) -->
   <div class="dyn-popup-bg" id="payment-popup-bg" onclick="if(event.target===this) closePaymentPopup()">
     <div class="dyn-popup-card pay-dyn" style="border-color:var(--green);">
       <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePaymentPopup()">✕</button>
@@ -749,6 +754,7 @@
       <button type="button" class="bnav-btn" id="bnav-perfil" onclick="openAppView('empresa')"><span class="bnav-ico">👤</span><span>Perfil</span></button>
     </nav>
   </div>
+
   <div id="app-empresa">
     <div class="frozen-header"><div class="frozen-inner"><div class="emp-cmd-left"><span class="emp-cmd-tag">🏁 PIT STOP GARDO</span><span class="emp-cmd-title">QUERO MONTAR MEU GRID</span></div><button type="button" class="emp-cmd-btn" onclick="openAppView('cardapio')">🍔 FAZER PEDIDO →</button></div></div>
     <div class="scroll-body" id="empresa-scroll"><div class="scroll-inner emp-wrap"><header class="emp-top-hero" id="emp-topo"><span class="emp-status-pill"><span class="emp-dot"></span> COZINHA CRONOMETRADA • SETOR URIAS MAGALHÃES, GOIÂNIA</span><h1 class="emp-hero-title">GARDO <span>BURGER</span></h1><p class="emp-slogan" id="v-slogan">Potência no Sabor • Velocidade no Delivery.</p></header><section id="social-top-slot"></section><h2 class="emp-sec-outer">PROVA SOCIAL • AVALIAÇÕES NO GOOGLE</h2><div class="emp-g-bar"><div class="emp-g-left"><div class="emp-score-badge"><div class="emp-score" id="v-g-nota">5.0</div></div><div><div class="emp-stars">★★★★★</div><div class="emp-g-meta" id="v-g-meta">Nota máxima no Google • Clientes reais em Goiânia</div></div></div><a class="emp-g-cta" id="v-g-url" href="https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews" target="_blank" rel="noopener">⭐ VER AVALIAÇÕES NO GOOGLE</a></div><div class="emp-rev-track" id="v-reviews-grid"></div><h2 class="emp-sec-outer" id="radar-entrega">RADAR DE ENTREGA & GEOLOCALIZAÇÃO</h2><div class="emp-geo-grid"><div class="emp-map-wrap"><div class="emp-map-stage"><iframe title="Mapa Base Operacional GARDO BURGER" loading="lazy" src="https://www.google.com/maps?q=Rua+Tupi,+Setor+Urias+Magalhaes,+Goiania,+GO&output=embed"></iframe><div class="emp-radar-hud"><div class="emp-radar-ring"></div><div class="emp-radar-ring r2"></div><div class="emp-radar-pin"></div></div></div><div class="emp-map-foot"><span>📡 RADAR F1 • RAIO EXPRESSO 7 KM</span><span>BASE: SETOR URIAS MAGALHÃES</span></div></div><div class="emp-radar-panel"><div><h3>🔍 VERIFIQUE SEU SETOR</h3><p style="font-size:11.5px; color:var(--muted); margin-top:2px;">Digite o nome do seu bairro em Goiânia:</p></div><input type="text" id="radar-input" list="setores-gardo" class="input upper-input" placeholder="EX: GOIÂNIA 2..." oninput="checkSetorRadar()"><datalist id="setores-gardo"></datalist><div class="emp-radar-res" id="radar-res"><span>📍 Base Operacional: <strong>Rua Tupi, Setor Urias Magalhães</strong></span></div><div class="emp-radar-actions"><button type="button" class="btn-orange" onclick="openAppView('cardapio')">⭐ FAZER PEDIDO</button><a class="btn-sec" href="https://www.google.com/maps/search/?api=1&query=Rua+Tupi,+Qd+27+-+Lt+23,+Setor+Urias+Magalhaes,+Goiania+-+GO" target="_blank" rel="noopener">📍 TRAÇAR ROTA</a></div></div></div><h2 class="emp-sec-outer">ENGENHARIA GARDO BURGER</h2><div class="emp-grid-3" id="v-eng-grid"></div><h2 class="emp-sec-outer">O CHEF & A CURADORIA</h2><div class="emp-chef-card"><div class="emp-chef-info"><h3 id="v-chef-title">ALAN LIZARDO</h3><p id="v-chef-p1"></p><p id="v-chef-p2" style="display:none;"></p></div><div><div class="emp-chef-photo" id="v-chef-photo-box"><img id="v-chef-img" src="" alt="Chef GARDO BURGER"></div><div class="emp-chef-kpis"><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">100%</div><div class="emp-chef-kpi-lbl">Blend Artesanal</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">0%</div><div class="emp-chef-kpi-lbl">Conservantes</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">7 KM</div><div class="emp-chef-kpi-lbl">Entrega Expressa</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">18H30</div><div class="emp-chef-kpi-lbl">Qua a Domingo</div></div></div></div></div><button type="button" class="emp-priv-card" onclick="openAppView('privacy')"><div class="emp-priv-left"><div class="emp-priv-ico">🔒</div><div><div class="emp-priv-t">SEGURANÇA & POLÍTICA DE PRIVACIDADE (LGPD)</div><div class="emp-priv-s">Transparência total sobre seus dados.</div></div></div><span class="emp-priv-btn">🔒 LER POLÍTICA →</span></button><footer class="emp-footer-bar">GARDO BURGER • Setor Urias Magalhães, Goiânia - GO</footer></div></div>
@@ -777,6 +783,11 @@
             <button type="button" class="adm-tab-btn" id="adm-tab-msgs" onclick="switchAdmTab('msgs')"><span class="t-ico">💬</span><span class="t-lbl">MSGS</span></button>
             <button type="button" class="adm-tab-btn" id="adm-tab-modulos" onclick="switchAdmTab('modulos')"><span class="t-ico">🛠️</span><span class="t-lbl">PAINÉIS</span></button>
           </nav>
+          <div class="adm-status-bar" role="group" aria-label="Status da loja">
+            <button type="button" class="adm-status-btn open" id="adm-st-ABERTO" onclick="admSetStoreMode('ABERTO')">🟢 ABERTO</button>
+            <button type="button" class="adm-status-btn auto" id="adm-st-AUTO" onclick="admSetStoreMode('AUTO')">⏱️ AUTO</button>
+            <button type="button" class="adm-status-btn closed" id="adm-st-FECHADO" onclick="admSetStoreMode('FECHADO')">🔴 FECHADO</button>
+          </div>
         </div>
 
         <div id="adm-panel-live" class="adm-subpanel active">
@@ -941,6 +952,7 @@
   let extraMsgTargetPedidoId = "", lastCalcDistKm = null, isFreightTier3 = false, empRawInstitucional = null;
   let admManualCart = [], admClientesMap = new Map();
   let isFetchingAdmLive = false, isFetchingMyOrders = false, admFetchCtrl = null, admLastErrorMsg = "", admLastSyncStr = "";
+  let isUpdatingStoreMode = false;
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1023,7 +1035,6 @@
     catch (e) { return { ok: false, aborted: e && e.name === "AbortError", error: "Conexão lenta ou indisponível." }; }
   }
 
-  /* CONTROLE ANTI-DUPLICIDADE: IMPRESSÃO RAWBT & TESTE MACRODROID */
   function readIdSet(key) {
     try { const arr = JSON.parse(localStorage.getItem(key) || "[]"); return new Set(Array.isArray(arr) ? arr : []); }
     catch (e) { return new Set(); }
@@ -1265,13 +1276,45 @@
     else if (tab === "pedidos") { hydrateMyOrdersCache(); renderMyOrders(); carregarMeusPedidos(); }
   }
 
+  function syncAdmStoreModeUI() {
+    const cur = String(HORARIO.modoManual || "AUTO").trim().toUpperCase();
+    ["ABERTO", "AUTO", "FECHADO"].forEach(m => {
+      const btn = document.getElementById("adm-st-" + m);
+      if (btn) btn.classList.toggle("is-cur", cur === m);
+    });
+  }
+
+  async function admSetStoreMode(modo) {
+    if (isUpdatingStoreMode || !ADMIN_PIN) return;
+    const alvo = String(modo || "AUTO").toUpperCase();
+    const prev = HORARIO.modoManual;
+    isUpdatingStoreMode = true;
+    HORARIO.modoManual = alvo;
+    syncAdmStoreModeUI();
+    updateStoreStatusUI();
+    toast(`STATUS: ${alvo}`);
+    try {
+      const r = await admApiPost({ action: "updateConfig", key: "modoManual", value: alvo });
+      if (!r?.ok) {
+        HORARIO.modoManual = prev;
+        syncAdmStoreModeUI();
+        updateStoreStatusUI();
+        toast("ERRO AO ALTERAR STATUS", true);
+        return;
+      }
+      broadcastEcossistema("adm");
+    } finally {
+      isUpdatingStoreMode = false;
+    }
+  }
+
   function openAppView(view) {
     const v = String(view || "cardapio").toLowerCase(), elCard = document.getElementById("app-cardapio"), elEmp = document.getElementById("app-empresa"), elPriv = document.getElementById("app-privacy"), elAdm = document.getElementById("app-adm"), fabW = document.getElementById("fab-whats-mobile");
     [elEmp, elPriv, elAdm].forEach(el => el?.classList.remove("active-view"));
     if (v === "cardapio") { elCard.style.display = "block"; fabW?.classList.add("show"); stopAdmLive(); }
     else if (v === "empresa") { elCard.style.display = "none"; elEmp.classList.add("active-view"); fabW?.classList.remove("show"); stopAdmLive(); renderEmpresaPage(); }
     else if (v === "privacy") { elCard.style.display = "none"; elPriv.classList.add("active-view"); fabW?.classList.remove("show"); stopAdmLive(); }
-    else if (v === "adm") { if (!ADMIN_PIN) { openAdmAuth(); return; } elCard.style.display = "none"; elAdm.classList.add("active-view"); fabW?.classList.remove("show"); loadAdmMsgInputs(); admPopulateManualItems(true); admRenderCupons(); hydrateAdmOrdersCache(); renderAdmLiveOrders(); startAdmLive(); }
+    else if (v === "adm") { if (!ADMIN_PIN) { openAdmAuth(); return; } elCard.style.display = "none"; elAdm.classList.add("active-view"); fabW?.classList.remove("show"); loadAdmMsgInputs(); syncAdmStoreModeUI(); admPopulateManualItems(true); admRenderCupons(); hydrateAdmOrdersCache(); renderAdmLiveOrders(); startAdmLive(); }
   }
 
   function isCouponValidNow(c) { if (!c || !c.ativo) return false; const exp = c.expiraExpediente ? String(c.expiraExpediente).slice(0, 10) : ""; return !(exp && exp < getExpedienteBaseIsoSite()); }
@@ -1294,6 +1337,7 @@
     try { if (c.gardoInstitucional) empRawInstitucional = JSON.parse(c.gardoInstitucional); } catch (e) {}
     if (!Array.isArray(SITE_CFG.admExtraMsgs)) SITE_CFG.admExtraMsgs = [];
     HORARIO = { modoManual: String(c.modoManual || "AUTO").trim().toUpperCase(), diasAbertos: String(c.diasAbertos || "0,3,4,5,6").split(",").map(s => s.trim()).filter(Boolean).map(Number), abertura: cleanHHMM(c.abertura, "18:30"), fechamento: cleanHHMM(c.fechamento, "23:00"), horariosPorDia: hPorDia, textoHorario: c.textoHorario || "QUA A DOM 18H30 ÀS 23H00" };
+    syncAdmStoreModeUI();
     PAGAMENTO = { pixChave: String(c.pixChave ?? "+5562982851065").trim() || "+5562982851065", pixNome: "ALAN CLEI PAIVA LIZARDO", pixCidade: "GOIANIA", pagbankLink: String(c.pagbankLink || "").trim() };
     if (c.logoUrl) { const m = parseImgMeta(c.logoUrl), el = document.getElementById("brand-logo"); el.src = cdnImg(m.cleanUrl, 200); el.classList.add("show"); }
     CUPONS = data.cupons || {}; MENU = (data.menu || []).slice().sort((a, b) => Number(a.ordem ?? 9999) - Number(b.ordem ?? 9999)); DESTAQUES = data.destaques || [];
@@ -1479,6 +1523,7 @@
   function closeOrderDonePopup() { document.getElementById("order-done-popup-bg").classList.remove("open"); }
   function irParaConhecerGardo() { closeOrderDonePopup(); openAppView("empresa"); }
   function irParaCadastroPosPedido() { closeOrderDonePopup(); const p = document.getElementById("cust-phone").value.trim(), n = document.getElementById("cust-name").value.trim().toUpperCase(), c = document.getElementById("cust-cpf").value.trim(); if (p) document.getElementById("pd-cli-phone").value = p; if (n) document.getElementById("pd-cli-name").value = n; if (c && !isSentinelCpf(c)) document.getElementById("pd-cli-cpf").value = c; openBottomTab("paddock"); }
+
   const PADDOCK_CLIENT_HELP = {
     pontos: { t: "🏆 PONTOS PADDOCK", b: "A cada pedido pago diretamente pelo nosso site, você acumula pontos automaticamente.<br><br>• <strong>Quarta em Dobro:</strong> pedidos às quartas multiplicam seus pontos.<br>• <strong>Classificação Mensal:</strong> os pontos ganhos no mês definem seu Nível VIP e seu desconto fixo automático." },
     cashback: { t: "💵 SALDO DE CASHBACK", b: "Parte do valor dos seus pedidos volta como <strong>dinheiro na conta</strong> (Cashback) para você abater nos próximos pedidos." },
@@ -1817,7 +1862,8 @@
   document.addEventListener("visibilitychange", handleAppWakeUp);
 
   async function syncSheetRealtime(noCache) { if (isSyncingSheet) return; isSyncingSheet = true; try { const d = await fetchJsonFast(API_URL + (noCache ? "?nocache=1&t=" : "?t=") + Date.now(), null, 15000); if (d?.ok) applySheetPayload(d, false); } catch (e) {} finally { isSyncingSheet = false; } }
-    function checkInitialRoute() {
+
+  function checkInitialRoute() {
     const urlAba = (new URLSearchParams(window.location.search).get("aba") || window.location.hash.replace("#", "")).toLowerCase();
     if (["paddock", "cupons", "sacola", "pedidos"].includes(urlAba)) {
       openBottomTab(urlAba);
@@ -1839,7 +1885,6 @@
     window.addEventListener("storage", ev => { if (ev.key === SYNC_PULSE_KEY) { syncSheetRealtime(true); if (activeBottomTab === "pedidos") carregarMeusPedidos(); } });
   }
   initFromSheet();
-
 </script>
 </body>
 </html>
