@@ -740,12 +740,9 @@
         <div style="font-size:11px; color:var(--muted); text-align:center;">ℹ️ Aceito apenas 1 cupom por pedido.</div>
         <div id="coupon-msg" style="font-size:11.5px; font-weight:800; text-align:center;"></div>
         <div class="field" style="border-top:1px solid #1e1e26; padding-top:9px; margin-top:2px;">
-          <label for="cust-ref-code" style="color:var(--orange); flex-direction:column; align-items:flex-start; gap:1px; line-height:1.25;">
-            <span>🏁 CÓDIGO DE INDICAÇÃO</span>
-            <span style="font-size:9px; color:var(--muted);">(OPCIONAL • 1º PEDIDO)</span>
-          </label>
+          <label for="cust-ref-code" style="color:var(--orange); white-space:nowrap;">🏁 CÓDIGO DE INDICAÇÃO <span style="font-size:9px; color:var(--muted); font-weight:700;">(OPCIONAL)</span></label>
           <input type="text" id="cust-ref-code" class="input upper-input" placeholder="EX: GARDO-LUCAS" oninput="saveState()">
-          <span style="font-size:10.5px; color:var(--muted); line-height:1.3;">Indicado por um amigo? Cole o código dele aqui para os pontos caírem automaticamente no Paddock após o pagamento.</span>
+          <span style="font-size:10.5px; color:var(--muted); line-height:1.3;">Pontos caem após o pagamento do 1º pedido.</span>
         </div>
       </div>
 
@@ -887,7 +884,18 @@
             </div>
             <button type="button" class="adm-act row blue" onclick="admSalvarClienteCRM()">👤 SALVAR CLIENTE NO CRM</button>
             <div class="field"><label for="adm-m-item">ITEM DO CARDÁPIO *</label><select id="adm-m-item" class="input-compact" onchange="admAtualizarTotalManual()"></select></div>
-            <div class="three-col"><div class="field"><label for="adm-m-qty">QTD</label><input type="number" id="adm-m-qty" class="input input-compact" value="1" min="1" oninput="admAtualizarTotalManual()"></div><div class="field"><label for="adm-m-frete">FRETE (R$)</label><input type="text" inputmode="decimal" id="adm-m-frete" class="input input-compact" value="5,00" oninput="admAtualizarTotalManual()"></div><div class="field"><label for="adm-m-desc">DESC. (R$)</label><input type="text" inputmode="decimal" id="adm-m-desc" class="input input-compact" value="0" oninput="admAtualizarTotalManual()"></div></div>
+            <div class="three-col">
+              <div class="field">
+                <label for="adm-m-qty">QTD</label>
+                <div class="qty-ctrl" style="width:100%; justify-content:space-between;">
+                  <button type="button" class="qty-btn" onclick="admStepManualQty(-1)">−</button>
+                  <input type="number" id="adm-m-qty" class="input input-compact" value="1" min="1" style="width:44px; height:28px; min-height:28px; border:none; background:transparent; text-align:center; padding:0;" oninput="admAtualizarTotalManual()">
+                  <button type="button" class="qty-btn" onclick="admStepManualQty(1)">+</button>
+                </div>
+              </div>
+              <div class="field"><label for="adm-m-frete">FRETE (R$)</label><input type="text" inputmode="decimal" id="adm-m-frete" class="input input-compact" value="5,00" oninput="admAtualizarTotalManual()"></div>
+              <div class="field"><label for="adm-m-desc">DESC. (R$)</label><input type="text" inputmode="decimal" id="adm-m-desc" class="input input-compact" value="0" oninput="admAtualizarTotalManual()"></div>
+            </div>
             <div id="adm-m-cart-box" class="adm-m-cart"></div>
             <button type="button" class="adm-act row sec" onclick="admAddManualItem()">➕ ADICIONAR ITEM NA COMANDA</button>
             <div class="field"><label for="adm-m-pag">FORMA DE PAGAMENTO</label><select id="adm-m-pag" class="input-compact" onchange="admAtualizarTotalManual()"><option value="Pix">Pix</option><option value="Cartão de Crédito">Cartão de Crédito</option><option value="Cartão de Débito">Cartão de Débito</option><option value="Dinheiro">Dinheiro</option></select></div>
@@ -902,7 +910,7 @@
         </div>
 
         <div id="adm-panel-msgs" class="adm-subpanel">
-          <div class="app-card" style="border-color:var(--blue);"><h3 style="font-size:13px; text-transform:uppercase; color:#7dd3fc;">📡 MACRODROID (ALERTA SERVIDOR)</h3><div class="field"><label for="adm-macro-url">URL WEBHOOK MACRODROID</label><input type="url" id="adm-macro-url" class="input input-compact" placeholder="https://trigger.macrodroid.com/f339ea72-432d-4996-9087-98249e13cd43/gardo-novo-pedido"></div><button type="button" id="adm-macro-test-btn" class="adm-act row blue" onclick="testarWebhookMacrodroidAdm()">🔔 TESTAR MACRODROID AGORA</button><span style="font-size:10.5px; color:var(--muted);">O alerta automático de novos pedidos agora dispara direto do servidor (funciona com celular bloqueado e sem duplicar fala).</span></div>
+          <div class="app-card" style="border-color:var(--blue);"><h3 style="font-size:13px; text-transform:uppercase; color:#7dd3fc;">📡 MACRODROID (ALERTA SERVIDOR)</h3><div class="field"><label for="adm-macro-url">URL WEBHOOK MACRODROID</label><input type="url" id="adm-macro-url" class="input input-compact" placeholder="https://trigger.macrodroid.com/f339ea72-432d-4996-9087-98249e13cd43/gardo-novo-pedido"></div><button type="button" id="adm-macro-test-btn" class="adm-act row blue" onclick="testarWebhookMacrodroidAdm()">🔔 TESTAR MACRODROID AGORA</button><span style="font-size:10.5px; color:var(--muted);">O alerta automático de novos pedidos dispara direto do servidor (funciona com celular bloqueado e sem duplicar fala).</span></div>
           <div class="app-card" style="border-color:var(--green);"><h3 style="font-size:13px; text-transform:uppercase; color:#4ade80;">🛡️ TRAVA DE DESCONTO</h3><label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-cap-on" style="width:18px; height:18px; accent-color:var(--green);"> Ativar trava máxima</label><div class="field"><label for="adm-cap-pct">LIMITE (%)</label><input type="number" id="adm-cap-pct" min="1" max="100" value="12"></div></div>
           <div class="app-card" style="border-color:var(--orange);"><h3 style="font-size:13px; text-transform:uppercase; color:var(--gold);">🏆 POP-UP INICIAL</h3><label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-wp-on" style="width:18px; height:18px; accent-color:var(--orange);"> Ativar pop-up</label><div class="two-col"><div class="field"><label for="adm-wp-sec">SEG.</label><input type="number" id="adm-wp-sec" min="3" max="30" value="10"></div><button type="button" class="adm-act row sec" onclick="testarWelcomePopupAdm()">👁️ TESTAR</button></div><div class="field"><label for="adm-wp-title">TÍTULO</label><input type="text" id="adm-wp-title" class="input upper-input"></div><div class="field"><label for="adm-wp-body">TEXTO</label><textarea id="adm-wp-body" class="input"></textarea></div></div>
           <div class="app-card"><h3 style="font-size:13px; text-transform:uppercase; color:var(--gold);">✏️ MENSAGENS PADRÃO</h3><div class="field"><label for="msg-tpl-chapa">NA CHAPA</label><textarea id="msg-tpl-chapa" class="input"></textarea></div><div class="field"><label for="msg-tpl-pix">PIX PENDENTE</label><textarea id="msg-tpl-pix" class="input"></textarea></div><div class="field"><label for="msg-tpl-rota">ROTA ENTREGA</label><textarea id="msg-tpl-rota" class="input"></textarea></div><div class="field"><label for="msg-tpl-pronto">PRONTO RETIRADA</label><textarea id="msg-tpl-pronto" class="input"></textarea></div><div class="field"><label for="msg-tpl-entregue">ENTREGUE</label><textarea id="msg-tpl-entregue" class="input"></textarea></div></div>
@@ -1290,7 +1298,7 @@
     const alvo = String(modo || "AUTO").toUpperCase(), prev = HORARIO.modoManual || "AUTO";
     isUpdatingStoreMode = true;
     HORARIO.modoManual = alvo;
-    recentCfgUntil = Date.now() + 18000;
+    recentCfgUntil = Date.now() + 60000;
     syncAdmStoreModeUI();
     updateStoreStatusUI();
     try {
@@ -1339,8 +1347,9 @@
     const snap = JSON.stringify({ v: data.versaoDados || "", c: data.config, m: data.menu, d: data.destaques, cp: data.cupons, pd: data.paddockRegras });
     if (!isFirstLoad && snap === LAST_SNAPSHOT) { updateStoreStatusUI(); return; }
     LAST_SNAPSHOT = snap;
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
-    const c = data.config || {};
+    const c = Object.assign({}, data.config || {});
+    if (Date.now() < recentCfgUntil && HORARIO.modoManual) c.modoManual = HORARIO.modoManual;
+    try { const outCache = Object.assign({}, data, { config: c }); localStorage.setItem(CACHE_KEY, JSON.stringify(outCache)); } catch (e) {}
     let hPorDia = {}; try { if (c.horariosPorDia) hPorDia = JSON.parse(c.horariosPorDia); } catch (e) {}
     try { if (c.freteConfig) FRETE_CFG = Object.assign(FRETE_CFG, JSON.parse(c.freteConfig)); } catch (e) {}
     try { if (c.siteCustomConfig) { const sc = typeof c.siteCustomConfig === "string" ? JSON.parse(c.siteCustomConfig) : c.siteCustomConfig; if (sc && typeof sc === "object") { SITE_CFG = Object.assign({}, DEFAULT_SITE_CFG, sc); SITE_CFG.paddockUi = Object.assign({}, DEFAULT_SITE_CFG.paddockUi, (sc.paddockUi && typeof sc.paddockUi === "object") ? sc.paddockUi : {}); } } } catch (e) {}
@@ -1610,6 +1619,30 @@
       if (r?.ok) { myOrdersCache = r.pedidos || []; saveMyOrdersCache(); renderMyOrders(); }
     } catch (e) {} finally { isFetchingMyOrders = false; }
   }
+  async function alterarServicoClientePedido(pedidoId, novoServico) {
+    const p = myOrdersCache.find(x => x.id === pedidoId);
+    if (!p) return;
+    const isEntrega = String(novoServico).toUpperCase().includes("ENTR");
+    let endTxt = p.enderecoCompleto || p.bairro || "";
+    if (isEntrega) {
+      const digitado = prompt("Confirme o endereço completo para entrega:", endTxt || "SETOR URIAS MAGALHÃES, GOIÂNIA");
+      if (digitado === null) return;
+      endTxt = String(digitado).trim().toUpperCase();
+    }
+    const prevServ = p.servico, prevBairro = p.bairro, prevEnd = p.enderecoCompleto;
+    p.servico = isEntrega ? "Entrega" : "Retirar na loja";
+    p.bairro = isEntrega ? (endTxt || "URIAS MAGALHÃES") : "RETIRADA NA LOJA";
+    p.enderecoCompleto = isEntrega ? endTxt : "RETIRADA NA LOJA";
+    saveMyOrdersCache();
+    renderMyOrders();
+    toast(`SERVIÇO: ${p.servico.toUpperCase()}`);
+    try {
+      const r = await fetchJsonFast(API_URL + "?t=" + Date.now(), { action: "updateOrderServico", pedidoId, servico: p.servico, bairro: p.bairro, enderecoCompleto: p.enderecoCompleto }, 12000);
+      if (r?.ok) { broadcastEcossistema("cardapio"); }
+    } catch (e) {}
+    const admP = admOrdersCache.find(x => x.id === pedidoId);
+    if (admP) { admP.servico = p.servico; admP.bairro = p.bairro; admP.enderecoCompleto = p.enderecoCompleto; saveAdmOrdersCache(); }
+  }
   function renderMyOrders() {
     const box = document.getElementById("my-orders-list"), logged = isClientLoggedIn(), expHoje = getExpedienteBaseIsoSite();
     const isFinal = p => ["ENTREGUE", "RETIRADO"].includes(p.etapa) || p.status === "CANCELADO";
@@ -1625,8 +1658,9 @@
       return;
     }
     box.innerHTML = list.map(p => {
-      const isRet = String(p.servico || "").includes("RETIRAR"), steps = isRet ? [["RECEBIDO","⏳","Recebido"],["NA_CHAPA","🔥","Na Chapa"],["PRONTO_RETIRADA","🛍️","Pronto"],["RETIRADO","✅","Retirado"]] : [["RECEBIDO","⏳","Recebido"],["NA_CHAPA","🔥","Na Chapa"],["SAIU_ENTREGA","🛵","Rota Entrega"],["ENTREGUE","✅","Entregue"]], curIdx = Math.max(0, steps.findIndex(s => s[0] === p.etapa));
-      return `<div class="app-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div style="min-width:0;"><strong style="font-size:14px;">${esc(p.id)}</strong><div style="font-size:11px; color:var(--muted);">📅 ${fmtDataBr(p.data)} • 🕒 ${esc(p.hora)}</div></div><strong style="color:var(--gold); font-size:15.5px; white-space:nowrap;">${fmt(p.total)}</strong></div><div style="font-size:12px; color:var(--muted);">${esc(p.resumo)}</div><div class="track-steps">${steps.map((s, i) => `<div class="track-step ${i < curIdx ? 'done' : (i === curIdx ? 'now' : '')}"><span class="st-ico">${s[1]}</span><span>${s[2]}</span></div>`).join("")}</div><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><span style="font-size:11.5px; color:${p.status === 'PAGO' ? '#4ade80' : '#fbbf24'}; font-weight:900;">Pagamento: ${esc(p.status)}</span>${logged ? `<button type="button" class="btn-sec" style="width:auto; min-height:32px; padding:0 10px; font-size:11px;" onclick="pedirNovamente('${escJs(p.id)}')">🔁 PEDIR NOVAMENTE</button>` : ""}</div></div>`;
+      const isRet = String(p.servico || "").toUpperCase().includes("RETIRAR"), steps = isRet ? [["RECEBIDO","⏳","Recebido"],["NA_CHAPA","🔥","Na Chapa"],["PRONTO_RETIRADA","🛍️","Pronto"],["RETIRADO","✅","Retirado"]] : [["RECEBIDO","⏳","Recebido"],["NA_CHAPA","🔥","Na Chapa"],["SAIU_ENTREGA","🛵","Rota Entrega"],["ENTREGUE","✅","Entregue"]], curIdx = Math.max(0, steps.findIndex(s => s[0] === p.etapa));
+      const canSwitch = !isFinal(p);
+      return `<div class="app-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div style="min-width:0;"><strong style="font-size:14px;">${esc(p.id)}</strong><div style="font-size:11px; color:var(--muted);">📅 ${fmtDataBr(p.data)} • 🕒 ${esc(p.hora)} • <strong>${esc(p.servico)}</strong></div></div><strong style="color:var(--gold); font-size:15.5px; white-space:nowrap;">${fmt(p.total)}</strong></div><div style="font-size:12px; color:var(--muted);">${esc(p.resumo)}</div><div class="track-steps">${steps.map((s, i) => `<div class="track-step ${i < curIdx ? 'done' : (i === curIdx ? 'now' : '')}"><span class="st-ico">${s[1]}</span><span>${s[2]}</span></div>`).join("")}</div><div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;"><span style="font-size:11.5px; color:${p.status === 'PAGO' ? '#4ade80' : '#fbbf24'}; font-weight:900;">Pagamento: ${esc(p.status)}</span><div style="display:flex; gap:6px;">${canSwitch ? `<button type="button" class="btn-sec" style="width:auto; min-height:32px; padding:0 9px; font-size:10.5px;" onclick="alterarServicoClientePedido('${escJs(p.id)}','${isRet ? "ENTREGA" : "RETIRAR NA LOJA"}')">${isRet ? "🚚 MUDAR P/ ENTREGA" : "🏪 MUDAR P/ RETIRADA"}</button>` : ""}${logged ? `<button type="button" class="btn-sec" style="width:auto; min-height:32px; padding:0 10px; font-size:11px;" onclick="pedirNovamente('${escJs(p.id)}')">🔁 PEDIR NOVAMENTE</button>` : ""}</div></div></div>`;
     }).join("");
   }
   function pedirNovamente(pedidoId) { const p = myOrdersCache.find(x => x.id === pedidoId); if (!p || !Array.isArray(p.itens)) return; p.itens.forEach(it => { const m = MENU.find(x => x.id === it.id && x.ativo && !x.pausado); if (m) cart[m.id] = (cart[m.id] || 0) + Number(it.qty || 1); }); saveState(); renderMenu(); openBottomTab("sacola"); }
@@ -1659,6 +1693,12 @@
   }
 
   function admPopulateManualItems(force) { const sel = document.getElementById("adm-m-item"); if (!sel || (!force && document.activeElement === sel)) return; const prev = sel.value, ativos = activeMenu(), ordered = []; ORDEM_CATS.forEach(cat => ativos.filter(m => m.cat === cat).forEach(m => ordered.push(m))); ativos.forEach(m => { if (!ordered.some(x => x.id === m.id)) ordered.push(m); }); let o = ordered.length ? "" : `<option value="">Nenhum item ativo</option>`; [...new Set(ordered.map(m => m.cat))].forEach(cat => { o += `<optgroup label="${esc(String(cat || "OUTROS").toUpperCase())}">`; ordered.filter(m => m.cat === cat).forEach(m => { o += `<option value="${esc(m.id)}" data-price="${m.price}" data-cat="${esc(m.cat)}" data-name="${esc(m.name)}">${esc(m.name)} (${fmt(m.price)})</option>`; }); o += `</optgroup>`; }); if (sel.innerHTML !== o) { sel.innerHTML = o; if (prev && Array.from(sel.options).some(x => x.value === prev)) sel.value = prev; } admAtualizarTotalManual(); }
+  function admStepManualQty(delta) {
+    const el = document.getElementById("adm-m-qty");
+    if (!el) return;
+    el.value = String(Math.max(1, (parseInt(el.value, 10) || 1) + Number(delta || 0)));
+    admAtualizarTotalManual();
+  }
   function admSetManualServico(tipo) {
     const isRet = String(tipo || "").toUpperCase().includes("RETIR");
     const hid = document.getElementById("adm-m-servico");
@@ -1882,6 +1922,22 @@
 
   async function atribuirFreteEEnviarLinkAdm(pedidoId) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const tel = cleanWhatsDigits(p.whatsapp, true); if (tel.length < 10) { toast("WHATSAPP DO CLIENTE INVÁLIDO", true); return; } const baseSemFrete = Math.max(0, Number(p.subtotal || 0) > 0 ? (Number(p.subtotal) - Number(p.desconto || 0)) : (Number(p.total || 0) - Number(p.frete || 0))), freteStr = prompt(`🚚 Pedido ${p.id} (${p.cliente})\nItens (com desc.): ${fmt(baseSemFrete)}\nDigite o valor do FRETE (R$) para atualizar e gerar o link PagBank:`, fmtNum(p.frete || 0)); if (freteStr === null) return; const novoFrete = Math.max(0, parseDec(freteStr)), novoTotal = Number((baseSemFrete + novoFrete).toFixed(2)); if (novoTotal < 1) { toast("VALOR TOTAL INVÁLIDO", true); return; } toast("⏳ ATUALIZANDO FRETE E GERANDO LINK PAGBANK..."); await admApiPost({ action: "updateOrderFrete", pedidoId: p.id, frete: novoFrete, total: novoTotal }); p.frete = novoFrete; p.total = novoTotal; saveAdmOrdersCache(); renderAdmLiveOrders(); try { const r = await fetchJsonFast(API_URL, { action: "criarCheckoutPagBank", valor: novoTotal, ref: p.id, descricao: `GARDO BURGER ${p.id} - ${p.cliente}` }, 12000); if (!r?.ok || !r.payUrl) { toast(r?.error || "ERRO AO GERAR LINK PAGBANK", true); return; } try { navigator.clipboard.writeText(r.payUrl); } catch (e) {} const msg = `Olá ${p.cliente}! 💳 Segue o link oficial PagBank do seu pedido *${p.id}*:\n• Frete: ${novoFrete === 0 ? "Grátis" : fmt(novoFrete)}\n• *Total: ${fmt(novoTotal)}*\n\n${r.payUrl}\n\nAssim que confirmar o pagamento, já mandamos pra chapa! 🔥`; toast("LINK GERADO E COPIADO! ABRINDO WHATSAPP..."); window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(msg)}`, "_blank", "noopener"); broadcastEcossistema("adm"); } catch (e) { toast("FALHA AO GERAR LINK PAGBANK", true); } }
 
+  async function mudarServicoPedidoAdm(pedidoId, novoServico) {
+    const p = admOrdersCache.find(x => x.id === pedidoId);
+    if (!p) return;
+    const isEntrega = String(novoServico).toUpperCase().includes("ENTR");
+    const prevServ = p.servico, prevBairro = p.bairro, prevEnd = p.enderecoCompleto;
+    p.servico = isEntrega ? "Entrega" : "Retirar na loja";
+    p.bairro = isEntrega ? (p.bairro && !String(p.bairro).toUpperCase().includes("RETIR") ? p.bairro : "URIAS MAGALHÃES") : "RETIRADA NA LOJA";
+    if (!isEntrega) p.enderecoCompleto = "RETIRADA NA LOJA";
+    saveAdmOrdersCache();
+    renderAdmLiveOrders();
+    toast(`SERVIÇO: ${p.servico.toUpperCase()}`);
+    const r = await admApiPost({ action: "updateOrderServico", pedidoId, servico: p.servico, bairro: p.bairro, enderecoCompleto: p.enderecoCompleto || p.bairro });
+    if (r?.ok) { broadcastEcossistema("adm"); }
+    else { p.servico = prevServ; p.bairro = prevBairro; p.enderecoCompleto = prevEnd; saveAdmOrdersCache(); renderAdmLiveOrders(); }
+  }
+
   function renderAdmLiveOrders() {
     const f = document.getElementById("adm-live-filter")?.value || "MES", hoje = isoToday(), qRaw = (document.getElementById("adm-search-q")?.value || "").trim(), qNorm = normStr(qRaw), qDigits = cleanWhatsDigits(qRaw, true), fDate = document.getElementById("adm-filter-date")?.value || "", fMonth = document.getElementById("adm-filter-month")?.value || "";
     const sorted = admOrdersCache.slice().sort((a, b) => {
@@ -1910,7 +1966,7 @@
       box.innerHTML = errBanner + `<div class="app-card" style="text-align:center; color:var(--muted);">${isFetchingAdmLive && !admOrdersCache.length ? "⏳ Carregando pedidos..." : "Nenhum pedido encontrado."}</div>`;
       return;
     }
-    box.innerHTML = errBanner + list.map(p => { const isRet = String(p.servico || "").includes("RETIRAR"), stCls = p.status === "PAGO" ? "st-pago" : (p.status === "CANCELADO" ? "st-cancelado" : ""), etapasBtns = isRet ? `<button type="button" class="adm-act orange ${p.etapa==='NA_CHAPA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')"><span class="t-ico">🔥</span><span class="t-lbl">NA CHAPA</span></button><button type="button" class="adm-act blue ${p.etapa==='PRONTO_RETIRADA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','PRONTO_RETIRADA')"><span class="t-ico">🛍️</span><span class="t-lbl">PRONTO</span></button><button type="button" class="adm-act green ${p.etapa==='RETIRADO'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','RETIRADO')"><span class="t-ico">✅</span><span class="t-lbl">RETIRADO</span></button>` : `<button type="button" class="adm-act orange ${p.etapa==='NA_CHAPA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')"><span class="t-ico">🔥</span><span class="t-lbl">NA CHAPA</span></button><button type="button" class="adm-act blue ${p.etapa==='SAIU_ENTREGA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','SAIU_ENTREGA')"><span class="t-ico">🛵</span><span class="t-lbl">EM ROTA</span></button><button type="button" class="adm-act green ${p.etapa==='ENTREGUE'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','ENTREGUE')"><span class="t-ico">✅</span><span class="t-lbl">ENTREGUE</span></button>`; return `<div class="adm-order-card ${stCls}"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:13.5px;">${esc(p.id)} • ${esc(p.cliente)}</strong><span style="font-size:10.5px; font-weight:900; color:var(--gold); white-space:nowrap;">📅 ${fmtDataBr(p.data)} 🕒 ${esc(p.hora)}</span></div><div style="font-size:11.5px; color:var(--muted); line-height:1.38;">📱 ${esc(p.whatsapp)} • <strong>${esc(p.servico)}</strong> • ${esc(p.enderecoCompleto || p.bairro)}<br>🍔 <strong style="color:#fff;">${esc(p.resumo)}</strong><br>💳 ${esc(p.pagamento)} • Frete: <strong>${fmt(p.frete || 0)}</strong> • <strong style="color:#4ade80;">${fmt(p.total)}</strong> • <span style="color:var(--orange);">${esc(p.status)} / ${esc(p.etapa)}</span></div><div class="adm-act-grid-3">${etapasBtns}</div><div class="adm-act-grid-2">${p.status !== "PAGO" ? `<button type="button" class="adm-act green" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PAGO')"><span class="t-ico">✅</span><span class="t-lbl">MARCAR PAGO</span></button>` : `<button type="button" class="adm-act gold" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PENDENTE')"><span class="t-ico">⏳</span><span class="t-lbl">PENDENTE</span></button>`}<button type="button" class="adm-act blue" onclick="atribuirFreteEEnviarLinkAdm('${escJs(p.id)}')"><span class="t-ico">💳</span><span class="t-lbl">FRETE & LINK</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act orange" onclick="abrirRotaEntrega('${escJs(p.id)}')"><span class="t-ico">📍</span><span class="t-lbl">UBER ENVIOS</span></button><button type="button" class="adm-act sec" onclick="imprimirComandaTermicaAdm('${escJs(p.id)}')"><span class="t-ico">🖨️</span><span class="t-lbl">IMPRIMIR</span></button></div><div class="adm-act-grid-3"><button type="button" class="adm-act sec" onclick="enviarMsgPreDefinida('${escJs(p.id)}','CHAPA')"><span class="t-ico">💬</span><span class="t-lbl">MSG CHAPA</span></button><button type="button" class="adm-act sec" onclick="enviarMsgPreDefinida('${escJs(p.id)}','${isRet ? "ENTREGUE" : "ROTA"}')"><span class="t-ico">${isRet ? "⭐" : "🛵"}</span><span class="t-lbl">${isRet ? "AVALIAÇÃO" : "MSG ROTA"}</span></button><button type="button" class="adm-act gold" onclick="openExtraMsgModal('${escJs(p.id)}')"><span class="t-ico">📨</span><span class="t-lbl">MSG EXTRA</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act red" onclick="cancelarPedidoAdm('${escJs(p.id)}')"><span class="t-ico">🚫</span><span class="t-lbl">CANCELAR</span></button><button type="button" class="adm-act red" onclick="excluirPedidoAdm('${escJs(p.id)}')"><span class="t-ico">🗑️</span><span class="t-lbl">EXCLUIR</span></button></div></div>`; }).join("");
+    box.innerHTML = errBanner + list.map(p => { const isRet = String(p.servico || "").toUpperCase().includes("RETIR"), stCls = p.status === "PAGO" ? "st-pago" : (p.status === "CANCELADO" ? "st-cancelado" : ""), etapasBtns = isRet ? `<button type="button" class="adm-act orange ${p.etapa==='NA_CHAPA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')"><span class="t-ico">🔥</span><span class="t-lbl">NA CHAPA</span></button><button type="button" class="adm-act blue ${p.etapa==='PRONTO_RETIRADA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','PRONTO_RETIRADA')"><span class="t-ico">🛍️</span><span class="t-lbl">PRONTO</span></button><button type="button" class="adm-act green ${p.etapa==='RETIRADO'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','RETIRADO')"><span class="t-ico">✅</span><span class="t-lbl">RETIRADO</span></button>` : `<button type="button" class="adm-act orange ${p.etapa==='NA_CHAPA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')"><span class="t-ico">🔥</span><span class="t-lbl">NA CHAPA</span></button><button type="button" class="adm-act blue ${p.etapa==='SAIU_ENTREGA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','SAIU_ENTREGA')"><span class="t-ico">🛵</span><span class="t-lbl">EM ROTA</span></button><button type="button" class="adm-act green ${p.etapa==='ENTREGUE'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','ENTREGUE')"><span class="t-ico">✅</span><span class="t-lbl">ENTREGUE</span></button>`; return `<div class="adm-order-card ${stCls}"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:13.5px;">${esc(p.id)} • ${esc(p.cliente)}</strong><span style="font-size:10.5px; font-weight:900; color:var(--gold); white-space:nowrap;">📅 ${fmtDataBr(p.data)} 🕒 ${esc(p.hora)}</span></div><div style="font-size:11.5px; color:var(--muted); line-height:1.38;">📱 ${esc(p.whatsapp)} • <strong>${esc(p.servico)}</strong> • ${esc(p.enderecoCompleto || p.bairro)}<br>🍔 <strong style="color:#fff;">${esc(p.resumo)}</strong><br>💳 ${esc(p.pagamento)} • Frete: <strong>${fmt(p.frete || 0)}</strong> • <strong style="color:#4ade80;">${fmt(p.total)}</strong> • <span style="color:var(--orange);">${esc(p.status)} / ${esc(p.etapa)}</span></div><div class="adm-act-grid-3">${etapasBtns}</div><div class="adm-act-grid-2">${p.status !== "PAGO" ? `<button type="button" class="adm-act green" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PAGO')"><span class="t-ico">✅</span><span class="t-lbl">MARCAR PAGO</span></button>` : `<button type="button" class="adm-act gold" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PENDENTE')"><span class="t-ico">⏳</span><span class="t-lbl">PENDENTE</span></button>`}<button type="button" class="adm-act blue" onclick="atribuirFreteEEnviarLinkAdm('${escJs(p.id)}')"><span class="t-ico">💳</span><span class="t-lbl">FRETE & LINK</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act orange" onclick="abrirRotaEntrega('${escJs(p.id)}')"><span class="t-ico">📍</span><span class="t-lbl">UBER ENVIOS</span></button><button type="button" class="adm-act sec" onclick="imprimirComandaTermicaAdm('${escJs(p.id)}')"><span class="t-ico">🖨️</span><span class="t-lbl">IMPRIMIR</span></button></div><div class="adm-act-grid-3"><button type="button" class="adm-act sec" onclick="enviarMsgPreDefinida('${escJs(p.id)}','CHAPA')"><span class="t-ico">💬</span><span class="t-lbl">MSG CHAPA</span></button><button type="button" class="adm-act sec" onclick="enviarMsgPreDefinida('${escJs(p.id)}','${isRet ? "ENTREGUE" : "ROTA"}')"><span class="t-ico">${isRet ? "⭐" : "🛵"}</span><span class="t-lbl">${isRet ? "AVALIAÇÃO" : "MSG ROTA"}</span></button><button type="button" class="adm-act gold" onclick="openExtraMsgModal('${escJs(p.id)}')"><span class="t-ico">📨</span><span class="t-lbl">MSG EXTRA</span></button></div><div class="adm-act-grid-3"><button type="button" class="adm-act blue" onclick="mudarServicoPedidoAdm('${escJs(p.id)}','${isRet ? "ENTREGA" : "RETIRAR NA LOJA"}')"><span class="t-ico">${isRet ? "🚚" : "🏪"}</span><span class="t-lbl">${isRet ? "P/ ENTREGA" : "P/ RETIRADA"}</span></button><button type="button" class="adm-act red" onclick="cancelarPedidoAdm('${escJs(p.id)}')"><span class="t-ico">🚫</span><span class="t-lbl">CANCELAR</span></button><button type="button" class="adm-act red" onclick="excluirPedidoAdm('${escJs(p.id)}')"><span class="t-ico">🗑️</span><span class="t-lbl">EXCLUIR</span></button></div></div>`; }).join("");
   }
 
   function openExtraMsgModal(pedidoId) { extraMsgTargetPedidoId = pedidoId; const p = admOrdersCache.find(x => x.id === pedidoId), arr = Array.isArray(SITE_CFG.admExtraMsgs) ? SITE_CFG.admExtraMsgs : []; document.getElementById("extra-msg-target-lbl").textContent = p ? `Enviar para ${p.cliente} (${p.id}):` : "Selecione a mensagem:"; const listEl = document.getElementById("extra-msg-picker-list"); listEl.innerHTML = !arr.length ? `<div style="font-size:12px; color:var(--muted); text-align:center; padding:10px;">Nenhuma mensagem extra cadastrada.<br>Adicione na aba <strong>💬 MSGS</strong>.</div>` : arr.map((m, i) => `<button type="button" class="btn-orange" onclick="sendExtraMsgToOrder(${i})">📨 ${esc(m.titulo)}</button>`).join(""); document.getElementById("extra-msg-modal").classList.add("open"); }
@@ -2061,7 +2117,7 @@
     try { const d = await fetchJsonFast(API_URL + "?nocache=1&t=" + Date.now(), null, 15000); if (d?.ok) applySheetPayload(d, !hasCache); } catch (e) {}
     if (!abriuRota) setTimeout(() => openWelcomePaddockPopup(false), 1200);
     setInterval(() => { if (!document.hidden) updateStoreStatusUI(); }, 3000);
-    setInterval(() => { if (!document.hidden && !document.getElementById("app-adm")?.classList.contains("active-view")) { syncSheetRealtime(false); if (activeBottomTab === "pedidos") carregarMeusPedidos(); } }, 6000);
+    setInterval(() => { if (!document.hidden && !document.getElementById("app-adm")?.classList.contains("active-view")) { syncSheetRealtime(false); if (activeBottomTab === "pedidos") carregarMeusPedidos(); } }, 3500);
     if (syncChannel) syncChannel.onmessage = ev => { if (!ev.data || ev.data.source !== "cardapio") { LAST_SNAPSHOT = ""; syncSheetRealtime(true); if (activeBottomTab === "pedidos") carregarMeusPedidos(); if (document.getElementById("app-adm")?.classList.contains("active-view")) refreshAdmLive(false, true); } };
     window.addEventListener("storage", ev => { if (ev.key === SYNC_PULSE_KEY) { LAST_SNAPSHOT = ""; syncSheetRealtime(true); if (activeBottomTab === "pedidos") carregarMeusPedidos(); if (document.getElementById("app-adm")?.classList.contains("active-view")) refreshAdmLive(false, true); } });
   }
