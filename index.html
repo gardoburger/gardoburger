@@ -69,6 +69,14 @@
     .bnav-badge { position: absolute; top: 2px; right: 10%; background: var(--orange); color: #fff; font-size: 8.5px; font-weight: 900; min-width: 15px; height: 15px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 3px; border: 1.5px solid #000; }
     .bnav-badge.show { display: inline-flex; }
 
+    @keyframes sacolaPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 79, 0, 0.72); }
+      50% { transform: scale(1.16); box-shadow: 0 0 0 7px rgba(255, 79, 0, 0); }
+    }
+    .bnav-btn.has-items { color: #ff9d6e; background: rgba(255,79,0,0.14); }
+    .bnav-btn.has-items .bnav-ico { animation: sacolaPulse 1.35s ease-in-out infinite; border-radius: 999px; }
+    .bnav-badge.show { animation: sacolaPulse 1.35s ease-in-out infinite; }
+
     .fab-whats-mobile { position: fixed; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); right: 10px; width: 36px; min-width: 36px; height: 36px; min-height: 36px; border-radius: 50%; background: rgba(10, 22, 15, 0.85); border: 1px solid rgba(37, 211, 102, 0.55); opacity: 0.72; z-index: 88; padding: 0; display: none; }
     .fab-whats-mobile.show { display: inline-flex; }
     .fab-whats-mobile:active { opacity: 1; }
@@ -324,7 +332,7 @@
     .cart-item:last-child { border-bottom: none; padding-bottom: 0; }
     .cart-item-name { font-size: 13.5px; text-transform: uppercase; }
     .cart-item-price { font-size: 12.5px; color: var(--muted); }
-    .field { display: flex; flex-direction: column; gap: 3px; width: 100%; min-width: 0; }
+    .field { display: flex; flex-direction: column; gap: 3px; width: 100%; min-width: 0; position: relative; }
     .field label { font-size: 10px; color: #d4d4de; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; display: flex; justify-content: space-between; align-items: center; gap: 4px; }
     .field input, .field select, .field textarea, .input { width: 100%; background: #07070a; border: 1.5px solid var(--border); color: #fff; padding: 6px 9px; border-radius: 9px; font-family: var(--font-body); font-size: 13px; font-weight: 600; min-height: 36px; height: 36px; }
     .upper-input { text-transform: uppercase !important; }
@@ -356,8 +364,6 @@
     .loyalty-pts { font-family: var(--font-f1); font-size: 14px; color: #fff; }
     .loyalty-progress { width: 100%; height: 6px; background: #26262c; border-radius: 999px; overflow: hidden; }
     .loyalty-progress-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold)); }
-    .split-pay-box { background: #08080c; border: 1px solid var(--border); border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
-    .split-rest-pill { background: #141418; border: 1px dashed var(--orange); border-radius: 8px; padding: 6px; font-size: 11px; color: #ff9d6e; text-align: center; font-weight: 800; }
 
     .item-modal-bg, .adm-login-bg, .dyn-popup-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.94); z-index: 9990; display: none; pointer-events: none; align-items: center; justify-content: center; padding: 10px 12px; }
     .item-modal-bg.open, .adm-login-bg.open, .dyn-popup-bg.open { display: flex; pointer-events: auto; }
@@ -503,6 +509,19 @@
 
   <div class="item-modal-bg" id="item-modal-bg" onclick="if(event.target===this) closeItemModal()"><div class="item-modal-card" id="item-modal-card"></div></div>
 
+  <div class="dyn-popup-bg" id="print-share-modal" onclick="if(event.target===this) closePrintShareModal()">
+    <div class="dyn-popup-card" style="border-color:var(--orange);">
+      <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePrintShareModal()">✕</button>
+      <div class="item-modal-body" style="padding-top:18px; gap:10px; text-align:center;">
+        <span class="confirm-badge" id="print-share-badge">🖨️ COMANDA GERADA</span>
+        <h3 style="font-family:var(--font-title); font-size:14px; color:#fff;">ENVIAR COMANDA AO CLIENTE?</h3>
+        <p id="print-share-desc" style="font-size:12px; color:var(--muted); line-height:1.38;"></p>
+        <button type="button" class="btn-whatsapp" onclick="confirmSendComandaCliente()">💬 SIM, ENVIAR NO WHATSAPP</button>
+        <button type="button" class="btn-sec" onclick="closePrintShareModal()">NÃO, APENAS IMPRIMIR</button>
+      </div>
+    </div>
+  </div>
+
   <div class="dyn-popup-bg" id="paddock-welcome-popup-bg" onclick="if(event.target===this) closeWelcomePaddockPopup()">
     <div class="dyn-popup-card" style="border-color:var(--orange);" onpointerdown="pauseWelcomeTimer()">
       <div class="cs-timer-bar"><div class="cs-timer-fill" id="wp-timer-fill"></div></div>
@@ -632,7 +651,6 @@
       </div>
     </div>
   </div>
-
   <!-- APP DO CLIENTE -->
   <div id="app-cardapio">
     <div class="hero" id="hero-header">
@@ -814,16 +832,28 @@
         <div id="adm-panel-manual" class="adm-subpanel">
           <div class="app-card" style="margin-bottom:0;">
             <h3 style="font-size:12.5px; text-transform:uppercase; color:var(--gold); text-align:center;">📝 LANÇAR PEDIDO MANUAL</h3>
-            <div class="two-col"><div class="field"><label for="adm-m-tel">WHATSAPP (CRM) <span id="adm-m-crm-tag" class="adm-crm-tag">✓ CRM</span></label><input type="tel" id="adm-m-tel" class="input input-compact" maxlength="22" placeholder="(62)993080815" oninput="admHandleManualPhone(false)" onblur="admHandleManualPhone(true)"></div><div class="field"><label for="adm-m-canal">CANAL</label><select id="adm-m-canal" class="input-compact"><option value="WHATSAPP">WhatsApp</option><option value="BALCÃO">Balcão / Retirada</option><option value="APP EXTERNO">App Externo</option></select></div></div>
-            <div class="field"><label for="adm-m-cli">NOME DO CLIENTE *</label><input type="text" id="adm-m-cli" class="input upper-input"></div>
+            <div class="two-col">
+              <div class="field">
+                <label for="adm-m-tel">WHATSAPP (CRM) <span id="adm-m-crm-tag" class="adm-crm-tag">✓ CRM</span></label>
+                <input type="tel" id="adm-m-tel" class="input input-compact" maxlength="22" placeholder="(62)993080815" oninput="admHandleManualPhone(false)" onblur="admHandleManualPhone(true)" onpaste="setTimeout(()=>admHandleManualPhone(true),0)">
+              </div>
+              <div class="field">
+                <label for="adm-m-canal">CANAL</label>
+                <select id="adm-m-canal" class="input-compact"><option value="WHATSAPP">WhatsApp</option><option value="BALCÃO">Balcão / Retirada</option><option value="APP EXTERNO">App Externo</option></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="adm-m-cli">NOME DO CLIENTE (BUSCA CRM) *</label>
+              <input type="text" id="adm-m-cli" class="input upper-input" placeholder="DIGITE O NOME PARA BUSCAR NO CRM..." oninput="admHandleManualNameSearch()">
+              <div id="adm-m-suggest-list" class="addr-suggest-list"></div>
+            </div>
             <div class="two-col"><div class="field"><label for="adm-m-bairro">BAIRRO / RETIRADA</label><input type="text" id="adm-m-bairro" class="input input-compact upper-input" value="URIAS MAGALHÃES"></div><div class="field"><label for="adm-m-end">ENDEREÇO / REF.</label><input type="text" id="adm-m-end" class="input input-compact upper-input"></div></div>
             <button type="button" class="adm-act row blue" onclick="admSalvarClienteCRM()">👤 SALVAR CLIENTE NO CRM</button>
             <div class="field"><label for="adm-m-item">ITEM DO CARDÁPIO *</label><select id="adm-m-item" class="input-compact" onchange="admAtualizarTotalManual()"></select></div>
             <div class="three-col"><div class="field"><label for="adm-m-qty">QTD</label><input type="number" id="adm-m-qty" class="input input-compact" value="1" min="1" oninput="admAtualizarTotalManual()"></div><div class="field"><label for="adm-m-frete">FRETE (R$)</label><input type="text" inputmode="decimal" id="adm-m-frete" class="input input-compact" value="5,00" oninput="admAtualizarTotalManual()"></div><div class="field"><label for="adm-m-desc">DESC. (R$)</label><input type="text" inputmode="decimal" id="adm-m-desc" class="input input-compact" value="0" oninput="admAtualizarTotalManual()"></div></div>
             <div id="adm-m-cart-box" class="adm-m-cart"></div>
             <button type="button" class="adm-act row sec" onclick="admAddManualItem()">➕ ADICIONAR ITEM NA COMANDA</button>
-            <div class="field"><label for="adm-m-pag">FORMA DE PAGAMENTO PRINCIPAL</label><select id="adm-m-pag" class="input-compact" onchange="admAtualizarTotalManual()"><option value="Pix">Pix</option><option value="Cartão de Crédito">Cartão de Crédito</option><option value="Cartão de Débito">Cartão de Débito</option><option value="Dinheiro">Dinheiro</option></select></div>
-            <div class="split-pay-box"><label style="display:flex; align-items:center; gap:7px; font-size:11px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-m-split" style="width:16px; height:16px; accent-color:var(--orange);" onchange="admToggleManualSplit()"> 💳 DIVIDIR EM 2 FORMAS</label><div id="adm-m-split-fields" style="display:none; flex-direction:column; gap:6px;"><div class="two-col"><div class="field"><label for="adm-m-val1">VALOR 1ª FORMA</label><input type="text" inputmode="decimal" id="adm-m-val1" class="input input-compact" oninput="admAtualizarTotalManual()"></div><div class="field"><label for="adm-m-pag2">2ª FORMA</label><select id="adm-m-pag2" class="input-compact" onchange="admAtualizarTotalManual()"><option value="Dinheiro">Dinheiro</option><option value="Pix">Pix</option><option value="Cartão de Crédito">Cartão Crédito</option><option value="Cartão de Débito">Cartão Débito</option></select></div></div><div class="split-rest-pill" id="adm-m-split-rest">Restante: R$ 0,00</div></div></div>
+            <div class="field"><label for="adm-m-pag">FORMA DE PAGAMENTO</label><select id="adm-m-pag" class="input-compact" onchange="admAtualizarTotalManual()"><option value="Pix">Pix</option><option value="Cartão de Crédito">Cartão de Crédito</option><option value="Cartão de Débito">Cartão de Débito</option><option value="Dinheiro">Dinheiro</option></select></div>
             <div class="adm-m-total"><span>TOTAL CALCULADO:</span><span id="adm-m-total-prev" style="color:#4ade80; font-size:15px;">R$ 0,00</span></div>
             <div class="adm-act-grid-2"><button type="button" id="adm-btn-m-pago" class="adm-act row green" onclick="admLancarPedidoManual('PAGO')">✅ REGISTRAR PAGO</button><button type="button" id="adm-btn-m-pend" class="adm-act row gold" onclick="admLancarPedidoManual('PENDENTE')">⏳ PENDENTE</button></div>
           </div>
@@ -835,7 +865,7 @@
         </div>
 
         <div id="adm-panel-msgs" class="adm-subpanel">
-          <div class="app-card" style="border-color:var(--blue);"><h3 style="font-size:13px; text-transform:uppercase; color:#7dd3fc;">📡 MACRODROID (ALERTA SERVIDOR)</h3><div class="field"><label for="adm-macro-url">URL WEBHOOK MACRODROID</label><input type="url" id="adm-macro-url" class="input input-compact" placeholder="https://trigger.macrodroid.com/f339ea72-432d-4996-9087-98249e13cd43/gardo-novo-pedido"></div><button type="button" id="adm-macro-test-btn" class="adm-act row blue" onclick="testarWebhookMacrodroidAdm()">🔔 TESTAR MACRODROID AGORA</button><span style="font-size:10.5px; color:var(--muted);">O alerta automático de novos pedidos agora dispara direto do servidor (funciona com celular bloqueado e sem duplicar fala).</span></div>
+          <div class="app-card" style="border-color:var(--blue);"><h3 style="font-size:13px; text-transform:uppercase; color:#7dd3fc;">📡 MACRODROID (ALERTA SERVIDOR)</h3><div class="field"><label for="adm-macro-url">URL WEBHOOK MACRODROID</label><input type="url" id="adm-macro-url" class="input input-compact" placeholder="https://trigger.macrodroid.com/f339ea72-432d-4996-9087-98249e13cd43/gardo-novo-pedido"></div><button type="button" id="adm-macro-test-btn" class="adm-act row blue" onclick="testarWebhookMacrodroidAdm()">🔔 TESTAR MACRODROID AGORA</button><span style="font-size:10.5px; color:var(--muted);">O alerta automático de novos pedidos dispara direto do servidor (funciona com celular bloqueado e sem duplicar fala).</span></div>
           <div class="app-card" style="border-color:var(--green);"><h3 style="font-size:13px; text-transform:uppercase; color:#4ade80;">🛡️ TRAVA DE DESCONTO</h3><label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-cap-on" style="width:18px; height:18px; accent-color:var(--green);"> Ativar trava máxima</label><div class="field"><label for="adm-cap-pct">LIMITE (%)</label><input type="number" id="adm-cap-pct" min="1" max="100" value="12"></div></div>
           <div class="app-card" style="border-color:var(--orange);"><h3 style="font-size:13px; text-transform:uppercase; color:var(--gold);">🏆 POP-UP INICIAL</h3><label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-wp-on" style="width:18px; height:18px; accent-color:var(--orange);"> Ativar pop-up</label><div class="two-col"><div class="field"><label for="adm-wp-sec">SEG.</label><input type="number" id="adm-wp-sec" min="3" max="30" value="10"></div><button type="button" class="adm-act row sec" onclick="testarWelcomePopupAdm()">👁️ TESTAR</button></div><div class="field"><label for="adm-wp-title">TÍTULO</label><input type="text" id="adm-wp-title" class="input upper-input"></div><div class="field"><label for="adm-wp-body">TEXTO</label><textarea id="adm-wp-body" class="input"></textarea></div></div>
           <div class="app-card"><h3 style="font-size:13px; text-transform:uppercase; color:var(--gold);">✏️ MENSAGENS PADRÃO</h3><div class="field"><label for="msg-tpl-chapa">NA CHAPA</label><textarea id="msg-tpl-chapa" class="input"></textarea></div><div class="field"><label for="msg-tpl-pix">PIX PENDENTE</label><textarea id="msg-tpl-pix" class="input"></textarea></div><div class="field"><label for="msg-tpl-rota">ROTA ENTREGA</label><textarea id="msg-tpl-rota" class="input"></textarea></div><div class="field"><label for="msg-tpl-pronto">PRONTO RETIRADA</label><textarea id="msg-tpl-pronto" class="input"></textarea></div><div class="field"><label for="msg-tpl-entregue">ENTREGUE</label><textarea id="msg-tpl-entregue" class="input"></textarea></div></div>
@@ -856,7 +886,7 @@
   const ORDEM_CATS = ["Ofertas", "Os Lendários", "Pole Position", "Pit Stop", "Fritas & Adicionais", "Bebidas"];
   const CAT_ICONS = { "Ofertas": "🔥", "Os Lendários": "👑", "Pole Position": "🏁", "Pit Stop": "⏱️", "Fritas & Adicionais": "🍟", "Bebidas": "🥤" };
   const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", MY_ORDERS_KEY = "gardo_my_orders_v1", MY_ORDERS_CACHE_KEY = "gardo_my_orders_cache_v1", ADM_ORDERS_CACHE_KEY = "gardo_adm_orders_cache_v1", PRINTED_ORDERS_KEY = "gardo_printed_orders_v1", PADDOCK_CLI_KEY = "gardo_paddock_auth_v2", ADM_SSO_KEY = "gardo_admin_pin_v1", WP_SEEN_KEY = "gardo_wp_seen_day";
-  const ADM_POLL_MS = 8000;
+  const ADM_POLL_MS = 4500;
   const DIAS_EXTENSO = ["DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"];
 
   const CLUSTERS_5 = [
@@ -942,15 +972,15 @@
   window.PADDOCK_REGRAS_SITE = { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10 };
 
   let ADMIN_PIN = (function(){ try { return localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) { return ""; } })();
-  let CUPONS = {}, MENU = [], DESTAQUES = [], toastTimer = null, LAST_SNAPSHOT = "", isSyncingSheet = false;
+  let CUPONS = {}, MENU = [], DESTAQUES = [], toastTimer = null, LAST_SNAPSHOT = "", isSyncingSheet = false, lastStoreOpenState = null;
   let cart = {}, currentCat = "todos", activeBottomTab = "inicio", orderMode = "delivery", activeCoupon = null, lojaAberta = true;
   let currentPixCode = "", lastOrderWaUrl = "", isSubmittingOrder = false, activeCliente = null, lastCrmLookupPhone = "";
   let myOrdersTab = "agora", myOrdersCache = [], addrSearchTimer = null, addrSuggestionsMap = { cart: [], paddock: [], edit: [] };
   let csTimer = null, csRemainingMs = 10000, csPaused = false, csShownForOrder = false;
   let wpTimer = null, wpRemainingMs = 10000, wpPaused = false;
   let admLiveTimer = null, admOrdersCache = [], knownAdmIds = new Set(), deletedAdmIds = new Set(), firstAdmLoad = true, loggedClientData = null;
-  let extraMsgTargetPedidoId = "", lastCalcDistKm = null, isFreightTier3 = false, empRawInstitucional = null;
-  let admManualCart = [], admClientesMap = new Map();
+  let extraMsgTargetPedidoId = "", pendingPrintPedidoId = "", lastCalcDistKm = null, isFreightTier3 = false, empRawInstitucional = null;
+  let admManualCart = [], admClientesMap = new Map(), admManualSuggests = [];
   let isFetchingAdmLive = false, isFetchingMyOrders = false, admFetchCtrl = null, admLastErrorMsg = "", admLastSyncStr = "";
   let isUpdatingStoreMode = false;
 
@@ -1035,90 +1065,46 @@
     catch (e) { return { ok: false, aborted: e && e.name === "AbortError", error: "Conexão lenta ou indisponível." }; }
   }
 
-  function readIdSet(key) {
-    try { const arr = JSON.parse(localStorage.getItem(key) || "[]"); return new Set(Array.isArray(arr) ? arr : []); }
-    catch (e) { return new Set(); }
-  }
-  function saveIdSet(key, setObj) {
-    try { localStorage.setItem(key, JSON.stringify(Array.from(setObj).slice(-300))); } catch (e) {}
-  }
+  function readIdSet(key) { try { const arr = JSON.parse(localStorage.getItem(key) || "[]"); return new Set(Array.isArray(arr) ? arr : []); } catch (e) { return new Set(); } }
+  function saveIdSet(key, setObj) { try { localStorage.setItem(key, JSON.stringify(Array.from(setObj).slice(-300))); } catch (e) {} }
 
   function prepararTextoTermicoEscPos(str) {
-    return String(str || "")
-      .replace(/—|–/g, "-")
-      .replace(/[\u2018\u2019]/g, "'")
-      .replace(/[\u201C\u201D]/g, '"')
-      .replace(/º/g, "o")
-      .replace(/ª/g, "a")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^\x09\x0A\x0D\x20-\x7E]/g, " ")
-      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+    return String(str || "").replace(/—|–/g, "-").replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/º/g, "o").replace(/ª/g, "a").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x09\x0A\x0D\x20-\x7E]/g, " ").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
   }
-
-  function textoParaBase64Ascii(str) {
-    const clean = prepararTextoTermicoEscPos(str);
-    const bytes = new TextEncoder().encode(clean);
-    let bin = "";
-    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin);
-  }
-
+  function textoParaBase64Ascii(str) { const clean = prepararTextoTermicoEscPos(str); const bytes = new TextEncoder().encode(clean); let bin = ""; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); return btoa(bin); }
   async function copiarTextoComFallback(txt) {
     const payload = String(txt || "");
-    try {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        await navigator.clipboard.writeText(payload);
-        return true;
-      }
-    } catch (e) {}
-    try {
-      const ta = document.createElement("textarea");
-      ta.value = payload;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      return !!ok;
-    } catch (e) {
-      return false;
-    }
+    try { if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") { await navigator.clipboard.writeText(payload); return true; } } catch (e) {}
+    try { const ta = document.createElement("textarea"); ta.value = payload; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); document.body.removeChild(ta); return !!ok; } catch (e) { return false; }
   }
 
   function dispararWebhookMacrodroid(urlBase, meta) {
-    const cleanUrl = String(urlBase || "").trim();
-    if (!cleanUrl) return;
+    const cleanUrl = String(urlBase || "").trim(); if (!cleanUrl) return;
     const sep = cleanUrl.includes("?") ? "&" : "?";
-    const q = meta && meta.pedidoId
-      ? `${sep}pedido=${encodeURIComponent(meta.pedidoId)}&cliente=${encodeURIComponent(meta.cliente || "")}&total=${encodeURIComponent(Number(meta.total || 0).toFixed(2))}&t=${Date.now()}`
-      : `${sep}teste=1&t=${Date.now()}`;
+    const q = meta && meta.pedidoId ? `${sep}pedido=${encodeURIComponent(meta.pedidoId)}&cliente=${encodeURIComponent(meta.cliente || "")}&total=${encodeURIComponent(Number(meta.total || 0).toFixed(2))}&t=${Date.now()}` : `${sep}teste=1&t=${Date.now()}`;
     try { fetch(cleanUrl + q, { method: "GET", mode: "no-cors" }).catch(() => {}); } catch (e) {}
   }
+  function testarWebhookMacrodroidAdm() { const inp = document.getElementById("adm-macro-url"); const url = (inp && inp.value.trim()) || SITE_CFG.macrodroidWebhookUrl || DEFAULT_MACRO_URL; SITE_CFG.macrodroidWebhookUrl = url; dispararWebhookMacrodroid(url, { pedidoId: "TESTE-ADM", cliente: "GARDO BURGER", total: 0 }); toast("SINAL ENVIADO AO MACRODROID!"); }
 
-  function testarWebhookMacrodroidAdm() {
-    const inp = document.getElementById("adm-macro-url");
-    const url = (inp && inp.value.trim()) || SITE_CFG.macrodroidWebhookUrl || DEFAULT_MACRO_URL;
-    SITE_CFG.macrodroidWebhookUrl = url;
-    dispararWebhookMacrodroid(url, { pedidoId: "TESTE-ADM", cliente: "GARDO BURGER", total: 0 });
-    toast("SINAL ENVIADO AO MACRODROID!");
-  }
-
-  function montarTextoComandaAdm(p) {
+  function montarComandaCondicional(p) {
+    const isPago = String(p.status || "").toUpperCase() === "PAGO";
+    const isRet = String(p.servico || "").toUpperCase().includes("RETIRAR");
     const prodBlock = Array.isArray(p.itens) && p.itens.length
       ? p.itens.map(it => `${it.qty}x ${it.name} - R$ ${fmtNum(Number(it.price || 0) * Number(it.qty || 1))}`).join("\n") + "\n"
       : String(p.resumo || "").replace(/\s*\|\s*/g, "\n") + "\n";
-    const raw = montarComandaOficial({
-      pedidoId: p.id, dataStr: fmtDataBr(p.data), horaStr: p.hora, servico: p.servico,
-      cliente: p.cliente, whatsapp: p.whatsapp, regiao: p.bairro, cep: p.cep,
-      rua: p.enderecoCompleto || p.bairro, numero: "", complemento: "", bairro: p.bairro,
-      referencia: "", pagamento: p.pagamento, troco: "", status: p.status, obs: "",
-      prodBlock, subtotal: p.subtotal || p.total, desconto: p.desconto || 0,
-      deliveryStr: fmtNum(p.frete || 0), totalStr: fmtNum(p.total || 0)
-    });
-    return prepararTextoTermicoEscPos(raw);
+    const endBlock = isRet ? "" : `Região: ${p.bairro}\n${p.cep ? "CEP: " + p.cep + "\n" : ""}Endereço: ${p.enderecoCompleto || p.bairro}\n`;
+    const statusBlock = isPago ? "" : `\nStatus: PAGAMENTO PENDENTE - Pix: ${PAGAMENTO.pixChave || "+5562982851065"}\n`;
+    return `==============================\nGARDO BURGER\nPOTENCIA NO SABOR\nVELOCIDADE NO DELIVERY\n(62) 98285-1065\n==============================\nPEDIDO ${p.id}\n==============================\n${fmtDataBr(p.data)} • ${p.hora}\n\nTipo de servico: ${p.servico}\n\nNome: ${p.cliente}\nTelefone: ${p.whatsapp}\n${endBlock}Pagamento: ${p.pagamento}${statusBlock}\nProdutos\n${prodBlock}\nSubtotal: R$ ${fmtNum(p.subtotal || p.total)}${Number(p.desconto || 0) > 0 ? "\nDesconto: -R$ " + fmtNum(p.desconto) : ""}\nDelivery: R$ ${fmtNum(p.frete || 0)}\nTotal: R$ ${fmtNum(p.total || 0)}\n==============================\nOBRIGADO PELA PREFERENCIA!\n==============================`;
+  }
+
+  function closePrintShareModal() { pendingPrintPedidoId = ""; document.getElementById("print-share-modal")?.classList.remove("open"); }
+  function confirmSendComandaCliente() {
+    const p = admOrdersCache.find(x => x.id === pendingPrintPedidoId);
+    closePrintShareModal();
+    if (!p) return;
+    const tel = cleanWhatsDigits(p.whatsapp, true);
+    if (tel.length < 10) { toast("TELEFONE DO CLIENTE INVÁLIDO", true); return; }
+    window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(montarComandaCondicional(p))}`, "_blank", "noopener");
   }
 
   async function imprimirComandaTermicaAdm(pedidoId, opts) {
@@ -1128,50 +1114,36 @@
     const printedSet = readIdSet(PRINTED_ORDERS_KEY);
     if (isAuto && printedSet.has(pedidoId)) return;
 
-    const txt = montarTextoComandaAdm(p);
-    let disparou = false;
-    let fallbackTimer = null;
-
-    const onBlur = () => {
-      disparou = true;
-      clearTimeout(fallbackTimer);
-      window.removeEventListener("blur", onBlur);
-      document.removeEventListener("visibilitychange", onVis);
-    };
+    const txt = prepararTextoTermicoEscPos(montarComandaCondicional(p));
+    let disparou = false, fallbackTimer = null;
+    const onBlur = () => { disparou = true; clearTimeout(fallbackTimer); window.removeEventListener("blur", onBlur); document.removeEventListener("visibilitychange", onVis); };
     const onVis = () => { if (document.hidden) onBlur(); };
-
     window.addEventListener("blur", onBlur);
     document.addEventListener("visibilitychange", onVis);
 
     try {
       const b64 = textoParaBase64Ascii(txt);
-      printedSet.add(pedidoId);
-      saveIdSet(PRINTED_ORDERS_KEY, printedSet);
+      printedSet.add(pedidoId); saveIdSet(PRINTED_ORDERS_KEY, printedSet);
       toast(isAuto ? `GATILHO RAWBT: ${pedidoId}` : "ENVIANDO PARA RAWBT...");
       window.location.href = "rawbt:base64," + b64;
-    } catch (e) {
-      disparou = false;
+    } catch (e) { disparou = false; }
+
+    if (!isAuto) {
+      pendingPrintPedidoId = pedidoId;
+      const isPago = String(p.status || "").toUpperCase() === "PAGO";
+      const badge = document.getElementById("print-share-badge");
+      const desc = document.getElementById("print-share-desc");
+      if (badge) { badge.className = "confirm-badge" + (isPago ? " done" : ""); badge.textContent = isPago ? "✅ PAGAMENTO CONFIRMADO" : "⏳ PIX PENDENTE"; }
+      if (desc) desc.textContent = isPago ? `Enviar comanda padrão do pedido ${p.id} para ${p.cliente} (sem aviso de pendente)?` : `Enviar comanda do pedido ${p.id} para ${p.cliente} incluindo a chave Pix (${PAGAMENTO.pixChave || "+5562982851065"})?`;
+      document.getElementById("print-share-modal")?.classList.add("open");
     }
 
     fallbackTimer = setTimeout(async () => {
-      window.removeEventListener("blur", onBlur);
-      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("blur", onBlur); document.removeEventListener("visibilitychange", onVis);
       if (disparou) return;
       const copiou = await copiarTextoComFallback(txt);
-      if (isAuto) {
-        toast(`RAWBT NÃO ABRIU (${pedidoId}). COMANDA COPIADA.`, true);
-        return;
-      }
-      const msg = copiou
-        ? "RawBT não respondeu. Comanda COPIADA — deseja tentar imprimir novamente?"
-        : "Falha ao abrir RawBT e copiar. Deseja tentar imprimir novamente?";
-      if (confirm(msg)) {
-        printedSet.delete(pedidoId);
-        saveIdSet(PRINTED_ORDERS_KEY, printedSet);
-        imprimirComandaTermicaAdm(pedidoId);
-      } else if (copiou) {
-        toast("COMANDA COPIADA! COLE NO RAWBT.");
-      }
+      if (isAuto) { toast(`RAWBT NÃO ABRIU (${pedidoId}). COMANDA COPIADA.`, true); return; }
+      if (copiou) toast("COMANDA COPIADA! COLE NO RAWBT.");
     }, 1800);
   }
 
@@ -1269,6 +1241,7 @@
     });
     document.getElementById("hero-header").style.display = tab === "inicio" ? "block" : "none";
     document.querySelectorAll(".bnav-btn").forEach(b => b.classList.remove("active")); document.getElementById("bnav-" + tab)?.classList.add("active");
+    updateCartBadge();
     const appEl = document.getElementById("app-cardapio"); if (appEl) appEl.scrollTop = 0;
     if (tab === "cupons") renderCuponsVitrine();
     else if (tab === "sacola") { renderPayOptions(); syncCouponInputUI(); renderLoyaltyBox(); renderCart(); }
@@ -1278,40 +1251,25 @@
 
   function syncAdmStoreModeUI() {
     const cur = String(HORARIO.modoManual || "AUTO").trim().toUpperCase();
-    ["ABERTO", "AUTO", "FECHADO"].forEach(m => {
-      const btn = document.getElementById("adm-st-" + m);
-      if (btn) btn.classList.toggle("is-cur", cur === m);
-    });
+    ["ABERTO", "AUTO", "FECHADO"].forEach(m => { const btn = document.getElementById("adm-st-" + m); if (btn) btn.classList.toggle("is-cur", cur === m); });
   }
 
   async function admSetStoreMode(modo) {
     if (isUpdatingStoreMode || !ADMIN_PIN) return;
-    const alvo = String(modo || "AUTO").toUpperCase();
-    const prev = HORARIO.modoManual;
-    isUpdatingStoreMode = true;
-    HORARIO.modoManual = alvo;
-    syncAdmStoreModeUI();
-    updateStoreStatusUI();
-    toast(`STATUS: ${alvo}`);
+    const alvo = String(modo || "AUTO").toUpperCase(), prev = HORARIO.modoManual;
+    isUpdatingStoreMode = true; HORARIO.modoManual = alvo; syncAdmStoreModeUI(); updateStoreStatusUI(); toast(`STATUS: ${alvo}`);
     try {
       const r = await admApiPost({ action: "updateConfig", key: "modoManual", value: alvo });
-      if (!r?.ok) {
-        HORARIO.modoManual = prev;
-        syncAdmStoreModeUI();
-        updateStoreStatusUI();
-        toast("ERRO AO ALTERAR STATUS", true);
-        return;
-      }
+      if (!r?.ok) { HORARIO.modoManual = prev; syncAdmStoreModeUI(); updateStoreStatusUI(); toast("ERRO AO ALTERAR STATUS", true); return; }
+      LAST_SNAPSHOT = "";
       broadcastEcossistema("adm");
-    } finally {
-      isUpdatingStoreMode = false;
-    }
+    } finally { isUpdatingStoreMode = false; }
   }
 
   function openAppView(view) {
     const v = String(view || "cardapio").toLowerCase(), elCard = document.getElementById("app-cardapio"), elEmp = document.getElementById("app-empresa"), elPriv = document.getElementById("app-privacy"), elAdm = document.getElementById("app-adm"), fabW = document.getElementById("fab-whats-mobile");
     [elEmp, elPriv, elAdm].forEach(el => el?.classList.remove("active-view"));
-    if (v === "cardapio") { elCard.style.display = "block"; fabW?.classList.add("show"); stopAdmLive(); }
+    if (v === "cardapio") { elCard.style.display = "block"; fabW?.classList.add("show"); stopAdmLive(); syncSheetRealtime(true); }
     else if (v === "empresa") { elCard.style.display = "none"; elEmp.classList.add("active-view"); fabW?.classList.remove("show"); stopAdmLive(); renderEmpresaPage(); }
     else if (v === "privacy") { elCard.style.display = "none"; elPriv.classList.add("active-view"); fabW?.classList.remove("show"); stopAdmLive(); }
     else if (v === "adm") { if (!ADMIN_PIN) { openAdmAuth(); return; } elCard.style.display = "none"; elAdm.classList.add("active-view"); fabW?.classList.remove("show"); loadAdmMsgInputs(); syncAdmStoreModeUI(); admPopulateManualItems(true); admRenderCupons(); hydrateAdmOrdersCache(); renderAdmLiveOrders(); startAdmLive(); }
@@ -1326,7 +1284,7 @@
   function applySheetPayload(data, isFirstLoad) {
     if (!data || !data.ok) return;
     const snap = JSON.stringify({ v: data.versaoDados || "", c: data.config, m: data.menu, d: data.destaques, cp: data.cupons, pd: data.paddockRegras });
-    if (!isFirstLoad && snap === LAST_SNAPSHOT) return;
+    if (!isFirstLoad && snap === LAST_SNAPSHOT) { updateStoreStatusUI(); return; }
     LAST_SNAPSHOT = snap;
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
     const c = data.config || {};
@@ -1354,7 +1312,7 @@
   function limparCupom() { activeCoupon = null; const inp = document.getElementById("coupon-input"), msg = document.getElementById("coupon-msg"); if (inp) inp.value = ""; if (msg) msg.textContent = ""; saveState(); renderCart(); toast("CUPOM REMOVIDO!"); }
   function renderFreteUI() { const f = FRETE_CFG, pEl = document.getElementById("freight-pills"), rainAdd = f.rainOn ? Math.max(0, Number(f.rainVal || 0)) : 0, v1 = Number(f.f1Val || 0) + rainAdd, v2 = Number(f.f2Val || 0) + rainAdd; if (pEl) { pEl.innerHTML = `<span class="info-pill">${esc(f.f1Label)}: ${v1 === 0 ? "Grátis" : fmt(v1)}</span><span class="info-pill">${esc(f.f2Label)}: ${v2 === 0 ? "Grátis" : fmt(v2)}</span>`; if (f.rainOn && rainAdd > 0) pEl.innerHTML += `<span class="info-pill" style="grid-column:1/-1; border-color:var(--blue); color:#7dd3fc;">🌧️ TAXA CHUVA ATIVA (+${fmt(rainAdd)}) • ⏱️ ${esc(f.tempoEntrega || "35-50 min")}</span>`; if (f.freeOn && Number(f.freeMin || 0) > 0) pEl.innerHTML += `<span class="info-pill" style="grid-column:1/-1; border-color:var(--green); color:#4ade80;">🚚 FRETE GRÁTIS ACIMA DE ${fmt(f.freeMin)}${f.freeScope === "F1" ? " (" + esc(f.f1Label) + ")" : ""}</span>`; } const lat = document.getElementById("cust-lat")?.value, lng = document.getElementById("cust-lng")?.value; if (lat && lng) atualizarFreteAutomaticoPorCoords(lat, lng); else updateFreightAutoCardUI(); }
   function checkFreeFreight(sub, selValue) { if (!FRETE_CFG.freeOn || orderMode !== "delivery" || !selValue) return { active: false, eligible: false, missing: 0, min: 0 }; const min = Number(FRETE_CFG.freeMin || 0); if (min <= 0) return { active: false, eligible: false, missing: 0, min: 0 }; const [rawVal, rawLbl] = String(selValue || "").split("|"); if (rawVal === "consultar") return { active: true, eligible: false, missing: 0, min, blockedScope: true }; const isF1 = String(rawLbl || "").toLowerCase().includes(String(FRETE_CFG.f1Label || "4 km").toLowerCase()); if (FRETE_CFG.freeScope === "F1" && !isF1) return { active: true, eligible: false, missing: 0, min, blockedScope: true }; return { active: true, eligible: sub >= min, missing: Math.max(0, min - sub), min, blockedScope: false }; }
-  function updateStoreStatusUI() { lojaAberta = checkStoreOpen(); const b = document.getElementById("status-badge"); b.classList.remove("loading"); if (lojaAberta) { b.classList.remove("closed"); b.innerHTML = `<span class="status-lines"><span class="status-main">${esc(SITE_CFG.badgeOpen || "GRID ABERTO")}</span><span class="status-sub">${esc(HORARIO.textoHorario)}</span></span>`; } else { b.classList.add("closed"); b.innerHTML = `<span class="status-lines"><span class="status-main">${esc(SITE_CFG.badgeClosed || "FECHADO")}</span><span class="status-sub">${esc(getNextOpenMessage())}</span></span>`; } }
+  function updateStoreStatusUI() { lojaAberta = checkStoreOpen(); const b = document.getElementById("status-badge"); b.classList.remove("loading"); if (lojaAberta) { b.classList.remove("closed"); b.innerHTML = `<span class="status-lines"><span class="status-main">${esc(SITE_CFG.badgeOpen || "GRID ABERTO")}</span><span class="status-sub">${esc(HORARIO.textoHorario)}</span></span>`; } else { b.classList.add("closed"); b.innerHTML = `<span class="status-lines"><span class="status-main">${esc(SITE_CFG.badgeClosed || "FECHADO")}</span><span class="status-sub">${esc(getNextOpenMessage())}</span></span>`; } if (lastStoreOpenState !== null && lastStoreOpenState !== lojaAberta && activeBottomTab === "inicio") renderMenu(); lastStoreOpenState = lojaAberta; }
   function calcItemPoints(price) { const pd = window.PADDOCK_REGRAS_SITE || {}; if (!pd.ativo || pd.ocultarSaldoSite || !pd.resgateAtivo) return 0; return Math.floor(Number(price || 0) / 10) * Number(pd.ptsPor10Delivery || 10); }
   function renderTabs() { const ativos = activeMenu(), cats = ORDEM_CATS.filter(c => ativos.some(i => i.cat === c)); ativos.forEach(i => { if (i.cat && !cats.includes(i.cat)) cats.push(i.cat); }); let html = `<button type="button" class="tab-btn ${currentCat === 'todos' ? 'active' : ''}" onclick="filterCat('todos')">📋 TODOS</button>`; cats.forEach(c => { html += `<button type="button" class="tab-btn ${currentCat === c ? 'active' : ''}" onclick="filterCat('${escJs(c)}')">${CAT_ICONS[c] || '🍔'} ${esc(c)}</button>`; }); document.getElementById("tabs").innerHTML = html; }
   function renderDestaquesHtml() { if (currentCat !== "todos") return ""; const ativos = (DESTAQUES || []).filter(d => d && d.ativo).slice(0, 2); if (!ativos.length) return ""; let html = `${SITE_CFG.secDestTitle ? `<div class="section-title">${esc(SITE_CFG.secDestTitle)}</div>` : ""}<div class="destaques-grid ${ativos.length === 1 ? 'single' : ''}">`; ativos.forEach(d => { const tipo = String(d.tipoAcao || "anuncio").toLowerCase(), linkedItem = (tipo === "item" && d.valorAcao) ? MENU.find(x => x.id === d.valorAcao) : null, finalImg = d.img || (linkedItem ? linkedItem.img : ""), imgHtml = finalImg ? `<div class="dest-img-wrap">${renderSmartImg(finalImg, d.titulo, 640)}</div>` : ""; let ctaHtml = ""; if (tipo === "cupom") { const cupCode = String(d.valorAcao || d.titulo || "GARDO10").trim().toUpperCase(); ctaHtml = `<button type="button" class="dest-btn" onclick="aplicarCupomVitrine('${escJs(cupCode)}')">${esc(d.btnTexto || 'USAR CUPOM')} • ${esc(cupCode)}</button>`; } else if (tipo === "item" && linkedItem) ctaHtml = !lojaAberta ? `<button type="button" class="btn-paused" style="width:100%; max-width:none;" onclick="toast('${escJs(getNextOpenMessage())}', true)">LOJA FECHADA</button>` : `<button type="button" class="dest-btn" onclick="addItem('${escJs(linkedItem.id)}'); toast('ADICIONADO À SACOLA!')">${esc(d.btnTexto || '+ ADICIONAR')} • ${fmt(linkedItem.price)}</button>`; else if (d.valorAcao) ctaHtml = `<button type="button" class="dest-btn" onclick="window.open('${escJs(d.valorAcao)}','_blank','noopener')">${esc(d.btnTexto || 'ACESSAR AGORA')}</button>`; html += `<div class="dest-card">${imgHtml}<div class="dest-body">${d.tag ? `<span class="dest-tag">${esc(d.tag)}</span>` : ""}<div class="dest-title">${esc(d.titulo || "DESTAQUE")}</div>${d.desc ? `<div class="dest-desc">${esc(d.desc)}</div>` : ""}${ctaHtml}</div></div>`; }); return html + `</div>`; }
@@ -1362,7 +1320,7 @@
   function filterCat(cat) { currentCat = cat; renderMenu(); }
   function addItem(id) { const it = MENU.find(i => i.id === id); if (!lojaAberta) { toast(getNextOpenMessage(), true); return; } if (!it || it.pausado) return; cart[id] = (cart[id] || 0) + 1; saveState(); renderMenu(); if (activeBottomTab === "sacola") renderCart(); }
   function remItem(id) { if (!cart[id]) return; cart[id]--; if (cart[id] <= 0) delete cart[id]; if (activeCoupon && !isCouponEligible(activeCoupon)) { activeCoupon = null; syncCouponInputUI(); } saveState(); renderMenu(); if (activeBottomTab === "sacola") renderCart(); }
-  function updateCartBadge() { const c = Object.values(cart).reduce((a, b) => a + b, 0), el = document.getElementById("bnav-cart-badge"); if (el) { el.textContent = c; el.classList.toggle("show", c > 0); } }
+  function updateCartBadge() { const c = Object.values(cart).reduce((a, b) => a + b, 0), el = document.getElementById("bnav-cart-badge"), btn = document.getElementById("bnav-sacola"); if (el) { el.textContent = c; el.classList.toggle("show", c > 0); } if (btn) btn.classList.toggle("has-items", c > 0 && activeBottomTab !== "sacola"); }
   function getSubtotal() { return Object.entries(cart).reduce((a, [id, q]) => { const it = MENU.find(x => x.id === id); return a + (it ? it.price * q : 0); }, 0); }
   function getRawCouponDiscount(sub) { if (!activeCoupon) return 0; const c = CUPONS[activeCoupon]; if (!isCouponValidNow(c) || sub < Number(c.minimo || 0)) return 0; return c.tipo === "porcentagem" ? (sub * c.valor) / 100 : Math.min(c.valor, sub); }
   function getClusterDiscount(sub) { const cl = getClusterByMonthPts(activeCliente?.pontosMes ?? activeCliente?.pontos ?? 0); return cl.pct > 0 ? Number(((sub * cl.pct) / 100).toFixed(2)) : 0; }
@@ -1647,15 +1605,47 @@
   }
 
   function admPopulateManualItems(force) { const sel = document.getElementById("adm-m-item"); if (!sel || (!force && document.activeElement === sel)) return; const prev = sel.value, ativos = activeMenu(), ordered = []; ORDEM_CATS.forEach(cat => ativos.filter(m => m.cat === cat).forEach(m => ordered.push(m))); ativos.forEach(m => { if (!ordered.some(x => x.id === m.id)) ordered.push(m); }); let o = ordered.length ? "" : `<option value="">Nenhum item ativo</option>`; [...new Set(ordered.map(m => m.cat))].forEach(cat => { o += `<optgroup label="${esc(String(cat || "OUTROS").toUpperCase())}">`; ordered.filter(m => m.cat === cat).forEach(m => { o += `<option value="${esc(m.id)}" data-price="${m.price}" data-cat="${esc(m.cat)}" data-name="${esc(m.name)}">${esc(m.name)} (${fmt(m.price)})</option>`; }); o += `</optgroup>`; }); if (sel.innerHTML !== o) { sel.innerHTML = o; if (prev && Array.from(sel.options).some(x => x.value === prev)) sel.value = prev; } admAtualizarTotalManual(); }
-  function admHandleManualPhone(autoFixNine) { const el = document.getElementById("adm-m-tel"); if (!el) return; const digits = formatWhatsInputEl(el, autoFixNine), key = cleanWhatsDigits(digits, true), tag = document.getElementById("adm-m-crm-tag"), cli = key.length >= 10 ? admClientesMap.get(key) : null; if (cli) { if (cli.nome && !document.getElementById("adm-m-cli").value.trim()) document.getElementById("adm-m-cli").value = String(cli.nome).toUpperCase(); if (cli.bairro) document.getElementById("adm-m-bairro").value = String(cli.bairro).toUpperCase(); const endParts = [cli.rua, cli.numero ? "Nº " + cli.numero : "", cli.complemento, cli.referencia].filter(Boolean).join(" - "); if (endParts && !document.getElementById("adm-m-end").value.trim()) document.getElementById("adm-m-end").value = endParts.toUpperCase(); if (tag) tag.classList.add("show"); } else if (tag) tag.classList.remove("show"); }
+  function admApplyClientToManualForm(cli) {
+    if (!cli) return;
+    const telEl = document.getElementById("adm-m-tel");
+    if (telEl && cli.whatsapp) telEl.value = formatWhatsGardo(cli.whatsapp, true);
+    if (cli.nome) document.getElementById("adm-m-cli").value = String(cli.nome).toUpperCase();
+    if (cli.bairro) document.getElementById("adm-m-bairro").value = String(cli.bairro).toUpperCase();
+    const endParts = [cli.rua, cli.numero ? "Nº " + cli.numero : "", cli.complemento, cli.referencia].filter(Boolean).join(" - ");
+    if (endParts) document.getElementById("adm-m-end").value = endParts.toUpperCase();
+    document.getElementById("adm-m-crm-tag")?.classList.add("show");
+    document.getElementById("adm-m-suggest-list")?.classList.remove("show");
+  }
+  function admHandleManualPhone(autoFixNine) {
+    const el = document.getElementById("adm-m-tel"); if (!el) return;
+    const digits = formatWhatsInputEl(el, autoFixNine), key = cleanWhatsDigits(digits, true), tag = document.getElementById("adm-m-crm-tag");
+    const cli = key.length >= 10 ? (admClientesMap.get(key) || Array.from(admClientesMap.values()).find(c => cleanWhatsDigits(c.whatsapp || "", true).endsWith(key.slice(-8)))) : null;
+    if (cli) admApplyClientToManualForm(cli);
+    else if (tag) tag.classList.remove("show");
+  }
+  function admHandleManualNameSearch() {
+    const inp = document.getElementById("adm-m-cli"), listEl = document.getElementById("adm-m-suggest-list");
+    if (!inp || !listEl) return;
+    const q = normStr(inp.value);
+    if (q.length < 2) { listEl.classList.remove("show"); return; }
+    const seen = new Set(), matches = [];
+    admClientesMap.forEach(c => {
+      const k = String(c.nome || "") + "|" + cleanWhatsDigits(c.whatsapp || "", true);
+      if (!seen.has(k) && normStr(c.nome).includes(q)) { seen.add(k); matches.push(c); }
+    });
+    admManualSuggests = matches.slice(0, 6);
+    if (!admManualSuggests.length) { listEl.classList.remove("show"); return; }
+    listEl.innerHTML = admManualSuggests.map((c, i) => `<button type="button" class="addr-suggest-item" onclick="admSelectClientSuggest(${i})">👤 ${esc(String(c.nome || "").toUpperCase())} — <span style="color:var(--gold);">${esc(formatWhatsGardo(c.whatsapp || "", true))}</span></button>`).join("");
+    listEl.classList.add("show");
+  }
+  function admSelectClientSuggest(idx) { const cli = admManualSuggests[idx]; if (cli) admApplyClientToManualForm(cli); }
   async function admSalvarClienteCRM() { const telEl = document.getElementById("adm-m-tel"), digits = formatWhatsInputEl(telEl, true), nome = document.getElementById("adm-m-cli").value.trim().toUpperCase(), bairro = document.getElementById("adm-m-bairro").value.trim().toUpperCase(), rua = document.getElementById("adm-m-end").value.trim().toUpperCase(); if (digits.length < 10 || !nome) { toast("INFORME WHATSAPP E NOME", true); return; } const cliObj = { whatsapp: formatWhatsGardo(digits, true), nome, bairro, rua }; admClientesMap.set(digits, Object.assign({}, admClientesMap.get(digits) || {}, cliObj)); document.getElementById("adm-m-crm-tag")?.classList.add("show"); const r = await admApiPost(Object.assign({ action: "upsertCliente" }, cliObj)); if (!r?.ok) { toast("ERRO AO SALVAR NO CRM", true); return; } broadcastEcossistema("adm"); toast(`CLIENTE ${nome} SALVO NO CRM!`); }
   function admRenderManualCart() { const box = document.getElementById("adm-m-cart-box"); if (!box) return; if (!admManualCart.length) { box.style.display = "none"; box.innerHTML = ""; } else { box.style.display = "flex"; box.innerHTML = admManualCart.map((it, idx) => `<div class="adm-m-cart-row"><span><strong>${it.qty}x</strong> ${esc(it.name)} — ${fmt(it.price * it.qty)}</span><button type="button" class="adm-m-cart-del" onclick="admRemoverManualItem(${idx})">✕</button></div>`).join(""); } admAtualizarTotalManual(); }
   function admAddManualItem() { const sel = document.getElementById("adm-m-item"), opt = sel?.options?.[sel.selectedIndex]; if (!opt?.value) { toast("SELECIONE UM ITEM", true); return; } const qty = Math.max(1, parseInt(document.getElementById("adm-m-qty").value, 10) || 1), price = parseDec(opt.getAttribute("data-price")), id = opt.value, name = opt.getAttribute("data-name") || opt.textContent, cat = opt.getAttribute("data-cat") || "", ex = admManualCart.find(x => x.id === id); if (ex) ex.qty += qty; else admManualCart.push({ id, name, cat, price, qty }); document.getElementById("adm-m-qty").value = "1"; admRenderManualCart(); toast(`+${qty}x ${name} NA COMANDA`); }
   function admRemoverManualItem(idx) { admManualCart.splice(idx, 1); admRenderManualCart(); }
   function admGetManualItems() { if (admManualCart.length) return admManualCart.map(x => Object.assign({}, x)); const sel = document.getElementById("adm-m-item"), opt = sel?.options?.[sel.selectedIndex]; if (!opt?.value) return []; return [{ id: opt.value, name: opt.getAttribute("data-name") || opt.textContent, cat: opt.getAttribute("data-cat") || "", price: parseDec(opt.getAttribute("data-price")), qty: Math.max(1, parseInt(document.getElementById("adm-m-qty").value, 10) || 1) }]; }
-  function admToggleManualSplit() { const on = !!document.getElementById("adm-m-split")?.checked; document.getElementById("adm-m-split-fields").style.display = on ? "flex" : "none"; admAtualizarTotalManual(); }
-  function admAtualizarTotalManual() { const el = document.getElementById("adm-m-total-prev"); if (!el) return; const sub = admGetManualItems().reduce((a, it) => a + (Number(it.price || 0) * Number(it.qty || 1)), 0), total = Math.max(0, sub - parseDec(document.getElementById("adm-m-desc")?.value)) + parseDec(document.getElementById("adm-m-frete")?.value); el.textContent = fmt(total); const restEl = document.getElementById("adm-m-split-rest"); if (restEl && document.getElementById("adm-m-split")?.checked) { const v1 = Math.max(0, Math.min(total, parseDec(document.getElementById("adm-m-val1")?.value || 0))), v2 = Math.max(0, Number((total - v1).toFixed(2))); restEl.textContent = `Restante (${document.getElementById("adm-m-pag2")?.value || "Dinheiro"}): ${fmt(v2)}`; } }
-  async function admLancarPedidoManual(statusInicial) { const telEl = document.getElementById("adm-m-tel"), phoneFormatted = formatWhatsGardo(telEl.value, true); telEl.value = phoneFormatted; const cli = document.getElementById("adm-m-cli").value.trim().toUpperCase(), itens = admGetManualItems(); if (!cli || !itens.length) { toast("INFORME CLIENTE E PELO MENOS 1 ITEM", true); return; } const subtotal = itens.reduce((a, it) => a + (Number(it.price || 0) * Number(it.qty || 1)), 0), frete = parseDec(document.getElementById("adm-m-frete").value), desconto = parseDec(document.getElementById("adm-m-desc").value), totalVal = Number((Math.max(0, subtotal - desconto) + frete).toFixed(2)), pag1 = document.getElementById("adm-m-pag").value, isSplit = !!document.getElementById("adm-m-split")?.checked, pag2 = document.getElementById("adm-m-pag2")?.value || "Dinheiro", val1 = isSplit ? Math.max(0, Math.min(totalVal, parseDec(document.getElementById("adm-m-val1")?.value || 0))) : totalVal, val2 = isSplit ? Math.max(0, Number((totalVal - val1).toFixed(2))) : 0; if (isSplit && (val1 <= 0 || val2 <= 0)) { toast("INFORME UM VALOR VÁLIDO NA 1ª FORMA", true); return; } const paySummary = isSplit ? `${pag1} (R$ ${fmtNum(val1)}) + ${pag2} (R$ ${fmtNum(val2)})` : pag1, bairro = document.getElementById("adm-m-bairro").value.trim().toUpperCase(), rua = document.getElementById("adm-m-end").value.trim().toUpperCase(), stFinal = statusInicial === "PENDENTE" ? "PENDENTE" : "PAGO", btn = document.getElementById(stFinal === "PAGO" ? "adm-btn-m-pago" : "adm-btn-m-pend"); if (btn) btn.disabled = true; const r = await admApiPost({ action: "addPedidoManual", canal: document.getElementById("adm-m-canal").value, cliente: cli, whatsapp: phoneFormatted, servico: bairro.includes("RETIRAD") ? "RETIRAR NA LOJA" : "ENTREGA", bairro: bairro || "URIAS MAGALHÃES", rua, itens, subtotal: Number(subtotal.toFixed(2)), desconto: Number(desconto.toFixed(2)), frete: Number(frete.toFixed(2)), total: totalVal, pagamento: paySummary, pagamento1: pag1, valor1: Number(val1.toFixed(2)), pagamento2: isSplit ? pag2 : "", valor2: Number(val2.toFixed(2)), status: stFinal }); if (btn) btn.disabled = false; if (!r?.ok) { toast("ERRO AO REGISTRAR: " + (r?.error || "FALHA"), true); return; } admManualCart = []; admRenderManualCart(); ["adm-m-cli", "adm-m-tel", "adm-m-end", "adm-m-val1"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; }); const sp = document.getElementById("adm-m-split"); if (sp) { sp.checked = false; admToggleManualSplit(); } document.getElementById("adm-m-crm-tag")?.classList.remove("show"); document.getElementById("adm-m-qty").value = "1"; document.getElementById("adm-m-desc").value = "0"; toast(`PEDIDO ${stFinal} REGISTRADO!`); broadcastEcossistema("adm"); await refreshAdmLive(false, true); switchAdmTab("live"); }
+  function admAtualizarTotalManual() { const el = document.getElementById("adm-m-total-prev"); if (!el) return; const sub = admGetManualItems().reduce((a, it) => a + (Number(it.price || 0) * Number(it.qty || 1)), 0), total = Math.max(0, sub - parseDec(document.getElementById("adm-m-desc")?.value)) + parseDec(document.getElementById("adm-m-frete")?.value); el.textContent = fmt(total); }
+  async function admLancarPedidoManual(statusInicial) { const telEl = document.getElementById("adm-m-tel"), phoneFormatted = formatWhatsGardo(telEl.value, true); telEl.value = phoneFormatted; const cli = document.getElementById("adm-m-cli").value.trim().toUpperCase(), itens = admGetManualItems(); if (!cli || !itens.length) { toast("INFORME CLIENTE E PELO MENOS 1 ITEM", true); return; } const subtotal = itens.reduce((a, it) => a + (Number(it.price || 0) * Number(it.qty || 1)), 0), frete = parseDec(document.getElementById("adm-m-frete").value), desconto = parseDec(document.getElementById("adm-m-desc").value), totalVal = Number((Math.max(0, subtotal - desconto) + frete).toFixed(2)), pag1 = document.getElementById("adm-m-pag").value, bairro = document.getElementById("adm-m-bairro").value.trim().toUpperCase(), rua = document.getElementById("adm-m-end").value.trim().toUpperCase(), stFinal = statusInicial === "PENDENTE" ? "PENDENTE" : "PAGO", btn = document.getElementById(stFinal === "PAGO" ? "adm-btn-m-pago" : "adm-btn-m-pend"); if (btn) btn.disabled = true; const r = await admApiPost({ action: "addPedidoManual", canal: document.getElementById("adm-m-canal").value, cliente: cli, whatsapp: phoneFormatted, servico: bairro.includes("RETIRAD") ? "RETIRAR NA LOJA" : "ENTREGA", bairro: bairro || "URIAS MAGALHÃES", rua, itens, subtotal: Number(subtotal.toFixed(2)), desconto: Number(desconto.toFixed(2)), frete: Number(frete.toFixed(2)), total: totalVal, pagamento: pag1, status: stFinal }); if (btn) btn.disabled = false; if (!r?.ok) { toast("ERRO AO REGISTRAR: " + (r?.error || "FALHA"), true); return; } admManualCart = []; admRenderManualCart(); ["adm-m-cli", "adm-m-tel", "adm-m-end"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; }); document.getElementById("adm-m-crm-tag")?.classList.remove("show"); document.getElementById("adm-m-suggest-list")?.classList.remove("show"); document.getElementById("adm-m-qty").value = "1"; document.getElementById("adm-m-desc").value = "0"; toast(`PEDIDO ${stFinal} REGISTRADO!`); broadcastEcossistema("adm"); await refreshAdmLive(false, true); switchAdmTab("live"); }
 
   function admCupomExpiraIso(c) { if (!c) return ""; if (c.expiraExpediente) return String(c.expiraExpediente).slice(0, 10); return shiftIsoDate(normAnyDate(c.criadoEm) || getExpedienteBaseIsoSite(), Math.min(5, Math.max(1, parseInt(c.validadeDias, 10) || 1)) - 1); }
   function admRenderCupons() { const box = document.getElementById("adm-cupons-list"); if (!box) return; const expBase = getExpedienteBaseIsoSite(), entries = Object.entries(CUPONS || {}); if (!entries.length) { box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted); margin-bottom:0;">Nenhum cupom cadastrado.</div>`; return; } box.innerHTML = entries.map(([code, c]) => { const dias = Math.min(5, Math.max(1, parseInt(c.validadeDias, 10) || 1)), expIso = admCupomExpiraIso(c), vencido = !!(expIso && expIso < expBase), ativoEf = !!c.ativo && !vencido; return `<div class="adm-order-card ${ativoEf ? 'st-pago' : 'st-cancelado'}" style="opacity:1;"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:13px;">🎟️ ${esc(code)} • ${esc(c.desc)}</strong><span class="adm-cup-badge ${ativoEf ? 'on' : 'off'}">${vencido ? 'EXPIRADO' : (c.ativo ? 'ATIVO' : 'INATIVO')}</span></div><div style="font-size:11.5px; color:var(--muted);">Mínimo: <strong>${fmt(c.minimo || 0)}</strong> • Validade: <strong>${dias}d</strong> (até ${fmtDataBr(expIso)}) • ${c.usoUnico ? '<strong>ÚNICO</strong>' : 'Recorrente'}</div><div class="adm-act-grid-3"><button type="button" class="adm-act ${c.ativo ? 'gold' : 'green'}" onclick="admToggleCupom('${escJs(code)}', ${!c.ativo})"><span class="t-ico">${c.ativo ? '⏸' : '▶'}</span><span class="t-lbl">${c.ativo ? 'DESATIVAR' : 'ATIVAR'}</span></button><button type="button" class="adm-act orange" onclick="admAbrirModalCupom('${escJs(code)}')"><span class="t-ico">✏️</span><span class="t-lbl">EDITAR</span></button><button type="button" class="adm-act red" onclick="admExcluirCupom('${escJs(code)}')"><span class="t-ico">🗑️</span><span class="t-lbl">EXCLUIR</span></button></div></div>`; }).join(""); }
@@ -1853,10 +1843,13 @@
 
   function handleAppWakeUp() {
     if (document.hidden) return;
+    updateStoreStatusUI();
     if (document.getElementById("app-adm")?.classList.contains("active-view") && ADMIN_PIN) {
       refreshAdmLive(false, true);
     } else if (activeBottomTab === "pedidos") {
       carregarMeusPedidos();
+    } else {
+      syncSheetRealtime(true);
     }
   }
   document.addEventListener("visibilitychange", handleAppWakeUp);
@@ -1875,14 +1868,15 @@
 
   async function initFromSheet() {
     const abriuRota = checkInitialRoute();
-    renderEmpresaPage(); hydrateMyOrdersCache(); hydrateAdmOrdersCache();
+    renderEmpresaPage(); hydrateMyOrdersCache(); hydrateAdmOrdersCache(); updateCartBadge();
     let hasCache = false;
     try { const raw = localStorage.getItem(CACHE_KEY); if (raw) { const d = JSON.parse(raw); if (d?.ok) { applySheetPayload(d, true); hasCache = true; } } } catch (e) {}
     try { const d = await fetchJsonFast(API_URL + "?nocache=1&t=" + Date.now(), null, 15000); if (d?.ok) applySheetPayload(d, !hasCache); } catch (e) {}
     if (!abriuRota) setTimeout(() => openWelcomePaddockPopup(false), 1200);
-    setInterval(() => { if (!document.hidden && !document.getElementById("app-adm")?.classList.contains("active-view")) { syncSheetRealtime(false); if (activeBottomTab === "pedidos") carregarMeusPedidos(); } }, 15000);
-    if (syncChannel) syncChannel.onmessage = ev => { if (!ev.data || ev.data.source !== "cardapio") { syncSheetRealtime(true); if (activeBottomTab === "pedidos") carregarMeusPedidos(); if (document.getElementById("app-adm")?.classList.contains("active-view")) refreshAdmLive(false, true); } };
-    window.addEventListener("storage", ev => { if (ev.key === SYNC_PULSE_KEY) { syncSheetRealtime(true); if (activeBottomTab === "pedidos") carregarMeusPedidos(); } });
+    setInterval(() => { if (!document.hidden) updateStoreStatusUI(); }, 3000);
+    setInterval(() => { if (!document.hidden && !document.getElementById("app-adm")?.classList.contains("active-view")) { syncSheetRealtime(false); if (activeBottomTab === "pedidos") carregarMeusPedidos(); } }, 6000);
+    if (syncChannel) syncChannel.onmessage = ev => { if (!ev.data || ev.data.source !== "cardapio") { LAST_SNAPSHOT = ""; syncSheetRealtime(true); if (activeBottomTab === "pedidos") carregarMeusPedidos(); if (document.getElementById("app-adm")?.classList.contains("active-view")) refreshAdmLive(false, true); } };
+    window.addEventListener("storage", ev => { if (ev.key === SYNC_PULSE_KEY) { LAST_SNAPSHOT = ""; syncSheetRealtime(true); if (activeBottomTab === "pedidos") carregarMeusPedidos(); if (document.getElementById("app-adm")?.classList.contains("active-view")) refreshAdmLive(false, true); } });
   }
   initFromSheet();
 </script>
