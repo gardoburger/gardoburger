@@ -664,7 +664,6 @@
       </div>
     </div>
   </div>
-
   <!-- APP DO CLIENTE -->
   <div id="app-cardapio">
     <div class="hero" id="hero-header">
@@ -846,6 +845,11 @@
         <div id="adm-panel-manual" class="adm-subpanel">
           <div class="app-card" style="margin-bottom:0;">
             <h3 style="font-size:12.5px; text-transform:uppercase; color:var(--gold); text-align:center;">📝 LANÇAR PEDIDO MANUAL</h3>
+            <div class="two-col" style="margin-bottom:2px;">
+              <button type="button" class="toggle-btn active" id="adm-m-btn-del" onclick="admSetManualServico('ENTREGA')">🚚 ENTREGA</button>
+              <button type="button" class="toggle-btn" id="adm-m-btn-ret" onclick="admSetManualServico('RETIRAR NA LOJA')">🏪 RETIRADA</button>
+            </div>
+            <input type="hidden" id="adm-m-servico" value="ENTREGA">
             <div class="two-col">
               <div class="field">
                 <label for="adm-m-tel">WHATSAPP (CRM) <span id="adm-m-crm-tag" class="adm-crm-tag">✓ CRM</span></label>
@@ -877,7 +881,7 @@
               <input type="hidden" id="adm-m-lat">
               <input type="hidden" id="adm-m-lng">
               <div class="two-col">
-                <div class="field"><label for="adm-m-bairro">BAIRRO / RETIRADA</label><input type="text" id="adm-m-bairro" class="input input-compact upper-input" value="URIAS MAGALHÃES"></div>
+                <div class="field"><label for="adm-m-bairro">BAIRRO / SETOR</label><input type="text" id="adm-m-bairro" class="input input-compact upper-input" value="URIAS MAGALHÃES"></div>
                 <div class="field"><label for="adm-m-end">ENDEREÇO / REF.</label><input type="text" id="adm-m-end" class="input input-compact upper-input"></div>
               </div>
             </div>
@@ -911,7 +915,6 @@
   </div>
 
   <div class="adm-login-bg" id="adm-login-bg" onclick="if(event.target===this) closeAdmAuth()"><div class="adm-login-box"><button type="button" class="item-modal-x" onclick="closeAdmAuth()">✕</button><div class="item-modal-body" style="padding-top:18px;"><h3 style="font-family:var(--font-title); font-size:15px; text-align:center;">🔐 ACESSO ADM</h3><div class="field"><label for="adm-pin-input">SENHA</label><div class="pass-wrap"><input type="password" id="adm-pin-input" class="input" onkeydown="if(event.key==='Enter') unlockAdmCentral()"><button type="button" class="pass-eye" onclick="togglePassEye('adm-pin-input', this)">👁️</button></div></div><button type="button" class="btn-orange" onclick="unlockAdmCentral()">🔓 ENTRAR</button></div></div></div>
-
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const DEFAULT_MACRO_URL = "https://trigger.macrodroid.com/f339ea72-432d-4996-9087-98249e13cd43/gardo-novo-pedido";
@@ -1006,7 +1009,7 @@
   window.PADDOCK_REGRAS_SITE = { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10 };
 
   let ADMIN_PIN = (function(){ try { return localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) { return ""; } })();
-  let CUPONS = {}, MENU = [], DESTAQUES = [], toastTimer = null, LAST_SNAPSHOT = "", isSyncingSheet = false, lastStoreOpenState = null;
+  let CUPONS = {}, MENU = [], DESTAQUES = [], toastTimer = null, LAST_SNAPSHOT = "", isSyncingSheet = false, lastStoreOpenState = null, recentCfgUntil = 0;
   let cart = {}, currentCat = "todos", activeBottomTab = "inicio", orderMode = "delivery", activeCoupon = null, lojaAberta = true;
   let currentPixCode = "", lastOrderWaUrl = "", isSubmittingOrder = false, activeCliente = null, lastCrmLookupPhone = "";
   let myOrdersTab = "agora", myOrdersCache = [], addrSearchTimer = null, addrSuggestionsMap = { cart: [], paddock: [], edit: [] };
@@ -1141,13 +1144,10 @@
     window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(montarComandaCondicional(p))}`, "_blank", "noopener");
   }
 
-  async function imprimirComandaTermicaAdm(pedidoId, opts) {
+  async function imprimirComandaTermicaAdm(pedidoId) {
     const p = admOrdersCache.find(x => x.id === pedidoId);
     if (!p) return;
-    const isAuto = !!(opts && opts.auto);
     const printedSet = readIdSet(PRINTED_ORDERS_KEY);
-    if (isAuto && printedSet.has(pedidoId)) return;
-
     const txt = prepararTextoTermicoEscPos(montarComandaCondicional(p));
     let disparou = false, fallbackTimer = null;
     const onBlur = () => { disparou = true; clearTimeout(fallbackTimer); window.removeEventListener("blur", onBlur); document.removeEventListener("visibilitychange", onVis); };
@@ -1158,25 +1158,22 @@
     try {
       const b64 = textoParaBase64Ascii(txt);
       printedSet.add(pedidoId); saveIdSet(PRINTED_ORDERS_KEY, printedSet);
-      toast(isAuto ? `GATILHO RAWBT: ${pedidoId}` : "ENVIANDO PARA RAWBT...");
+      toast("ENVIANDO PARA RAWBT...");
       window.location.href = "rawbt:base64," + b64;
     } catch (e) { disparou = false; }
 
-    if (!isAuto) {
-      pendingPrintPedidoId = pedidoId;
-      const isPago = String(p.status || "").toUpperCase() === "PAGO";
-      const badge = document.getElementById("print-share-badge");
-      const desc = document.getElementById("print-share-desc");
-      if (badge) { badge.className = "confirm-badge" + (isPago ? " done" : ""); badge.textContent = isPago ? "✅ PAGAMENTO CONFIRMADO" : "⏳ PIX PENDENTE"; }
-      if (desc) desc.textContent = isPago ? `Enviar comanda padrão do pedido ${p.id} para ${p.cliente} (sem aviso de pendente)?` : `Enviar comanda do pedido ${p.id} para ${p.cliente} incluindo a chave Pix (${PAGAMENTO.pixChave || "+5562982851065"})?`;
-      document.getElementById("print-share-modal")?.classList.add("open");
-    }
+    pendingPrintPedidoId = pedidoId;
+    const isPago = String(p.status || "").toUpperCase() === "PAGO";
+    const badge = document.getElementById("print-share-badge");
+    const desc = document.getElementById("print-share-desc");
+    if (badge) { badge.className = "confirm-badge" + (isPago ? " done" : ""); badge.textContent = isPago ? "✅ PAGAMENTO CONFIRMADO" : "⏳ PIX PENDENTE"; }
+    if (desc) desc.textContent = isPago ? `Enviar comanda padrão do pedido ${p.id} para ${p.cliente} (sem aviso de pendente)?` : `Enviar comanda do pedido ${p.id} para ${p.cliente} incluindo a chave Pix (${PAGAMENTO.pixChave || "+5562982851065"})?`;
+    document.getElementById("print-share-modal")?.classList.add("open");
 
     fallbackTimer = setTimeout(async () => {
       window.removeEventListener("blur", onBlur); document.removeEventListener("visibilitychange", onVis);
       if (disparou) return;
       const copiou = await copiarTextoComFallback(txt);
-      if (isAuto) { toast(`RAWBT NÃO ABRIU (${pedidoId}). COMANDA COPIADA.`, true); return; }
       if (copiou) toast("COMANDA COPIADA! COLE NO RAWBT.");
     }, 1800);
   }
@@ -1290,11 +1287,33 @@
 
   async function admSetStoreMode(modo) {
     if (isUpdatingStoreMode || !ADMIN_PIN) return;
-    const alvo = String(modo || "AUTO").toUpperCase(), prev = HORARIO.modoManual;
-    isUpdatingStoreMode = true; HORARIO.modoManual = alvo; syncAdmStoreModeUI(); updateStoreStatusUI(); toast(`STATUS: ${alvo}`);
+    const alvo = String(modo || "AUTO").toUpperCase(), prev = HORARIO.modoManual || "AUTO";
+    isUpdatingStoreMode = true;
+    HORARIO.modoManual = alvo;
+    recentCfgUntil = Date.now() + 18000;
+    syncAdmStoreModeUI();
+    updateStoreStatusUI();
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      if (raw) {
+        const cacheObj = JSON.parse(raw);
+        if (cacheObj && cacheObj.config) {
+          cacheObj.config.modoManual = alvo;
+          localStorage.setItem(CACHE_KEY, JSON.stringify(cacheObj));
+        }
+      }
+    } catch (e) {}
+    toast(`STATUS: ${alvo}`);
     try {
       const r = await admApiPost({ action: "updateConfig", key: "modoManual", value: alvo });
-      if (!r?.ok) { HORARIO.modoManual = prev; syncAdmStoreModeUI(); updateStoreStatusUI(); toast("ERRO AO ALTERAR STATUS", true); return; }
+      if (!r?.ok) {
+        HORARIO.modoManual = prev;
+        recentCfgUntil = 0;
+        syncAdmStoreModeUI();
+        updateStoreStatusUI();
+        toast("NÃO SALVOU STATUS", true);
+        return;
+      }
       LAST_SNAPSHOT = "";
       broadcastEcossistema("adm");
     } finally { isUpdatingStoreMode = false; }
@@ -1328,7 +1347,8 @@
     if (!SITE_CFG.macrodroidWebhookUrl) SITE_CFG.macrodroidWebhookUrl = DEFAULT_MACRO_URL;
     try { if (c.gardoInstitucional) empRawInstitucional = JSON.parse(c.gardoInstitucional); } catch (e) {}
     if (!Array.isArray(SITE_CFG.admExtraMsgs)) SITE_CFG.admExtraMsgs = [];
-    HORARIO = { modoManual: String(c.modoManual || "AUTO").trim().toUpperCase(), diasAbertos: String(c.diasAbertos || "0,3,4,5,6").split(",").map(s => s.trim()).filter(Boolean).map(Number), abertura: cleanHHMM(c.abertura, "18:30"), fechamento: cleanHHMM(c.fechamento, "23:00"), horariosPorDia: hPorDia, textoHorario: c.textoHorario || "QUA A DOM 18H30 ÀS 23H00" };
+    const modoManualFinal = (Date.now() < recentCfgUntil) ? HORARIO.modoManual : String(c.modoManual || "AUTO").trim().toUpperCase();
+    HORARIO = { modoManual: modoManualFinal, diasAbertos: String(c.diasAbertos || "0,3,4,5,6").split(",").map(s => s.trim()).filter(Boolean).map(Number), abertura: cleanHHMM(c.abertura, "18:30"), fechamento: cleanHHMM(c.fechamento, "23:00"), horariosPorDia: hPorDia, textoHorario: c.textoHorario || "QUA A DOM 18H30 ÀS 23H00" };
     syncAdmStoreModeUI();
     PAGAMENTO = { pixChave: String(c.pixChave ?? "+5562982851065").trim() || "+5562982851065", pixNome: "ALAN CLEI PAIVA LIZARDO", pixCidade: "GOIANIA", pagbankLink: String(c.pagbankLink || "").trim() };
     if (c.logoUrl) { const m = parseImgMeta(c.logoUrl), el = document.getElementById("brand-logo"); el.src = cdnImg(m.cleanUrl, 200); el.classList.add("show"); }
@@ -1639,10 +1659,21 @@
   }
 
   function admPopulateManualItems(force) { const sel = document.getElementById("adm-m-item"); if (!sel || (!force && document.activeElement === sel)) return; const prev = sel.value, ativos = activeMenu(), ordered = []; ORDEM_CATS.forEach(cat => ativos.filter(m => m.cat === cat).forEach(m => ordered.push(m))); ativos.forEach(m => { if (!ordered.some(x => x.id === m.id)) ordered.push(m); }); let o = ordered.length ? "" : `<option value="">Nenhum item ativo</option>`; [...new Set(ordered.map(m => m.cat))].forEach(cat => { o += `<optgroup label="${esc(String(cat || "OUTROS").toUpperCase())}">`; ordered.filter(m => m.cat === cat).forEach(m => { o += `<option value="${esc(m.id)}" data-price="${m.price}" data-cat="${esc(m.cat)}" data-name="${esc(m.name)}">${esc(m.name)} (${fmt(m.price)})</option>`; }); o += `</optgroup>`; }); if (sel.innerHTML !== o) { sel.innerHTML = o; if (prev && Array.from(sel.options).some(x => x.value === prev)) sel.value = prev; } admAtualizarTotalManual(); }
+  function admSetManualServico(tipo) {
+    const isRet = String(tipo || "").toUpperCase().includes("RETIR");
+    const hid = document.getElementById("adm-m-servico");
+    if (hid) hid.value = isRet ? "RETIRAR NA LOJA" : "ENTREGA";
+    document.getElementById("adm-m-btn-del")?.classList.toggle("active", !isRet);
+    document.getElementById("adm-m-btn-ret")?.classList.toggle("active", isRet);
+    const wrap = document.getElementById("adm-m-addr-wrap");
+    if (wrap) wrap.style.display = isRet ? "none" : "flex";
+    const freteEl = document.getElementById("adm-m-frete");
+    if (freteEl) freteEl.value = isRet ? "0,00" : "5,00";
+    admAtualizarTotalManual();
+  }
   function admToggleManualDeliveryMode() {
     const canal = String(document.getElementById("adm-m-canal")?.value || "").toUpperCase();
-    const wrap = document.getElementById("adm-m-addr-wrap");
-    if (wrap) wrap.style.display = canal.includes("BALC") ? "none" : "flex";
+    admSetManualServico(canal.includes("BALC") ? "RETIRAR NA LOJA" : "ENTREGA");
   }
   function admFindClientByPhone(rawPhone) {
     const digits = cleanWhatsDigits(rawPhone, true);
@@ -1759,13 +1790,20 @@
     const cli = document.getElementById("adm-m-cli").value.trim().toUpperCase(), itens = admGetManualItems();
     if (!cli || !itens.length) { toast("INFORME CLIENTE E PELO MENOS 1 ITEM", true); return; }
     const subtotal = itens.reduce((a, it) => a + (Number(it.price || 0) * Number(it.qty || 1)), 0), frete = parseDec(document.getElementById("adm-m-frete").value), desconto = parseDec(document.getElementById("adm-m-desc").value), totalVal = Number((Math.max(0, subtotal - desconto) + frete).toFixed(2)), pag1 = document.getElementById("adm-m-pag").value;
-    const canal = document.getElementById("adm-m-canal").value, bairro = document.getElementById("adm-m-bairro").value.trim().toUpperCase(), rua = document.getElementById("adm-m-end").value.trim().toUpperCase();
-    const cep = (document.getElementById("adm-m-cep")?.value || "").trim(), lat = (document.getElementById("adm-m-lat")?.value || "").trim(), lng = (document.getElementById("adm-m-lng")?.value || "").trim();
+    const canal = document.getElementById("adm-m-canal").value;
+    const servicoSel = String(document.getElementById("adm-m-servico")?.value || "ENTREGA").toUpperCase();
+    const isRetiradaManual = servicoSel.includes("RETIR");
+    const servicoPayload = isRetiradaManual ? "RETIRAR NA LOJA" : "ENTREGA";
+    const bairro = isRetiradaManual ? "RETIRADA NA LOJA" : (document.getElementById("adm-m-bairro").value.trim().toUpperCase() || "URIAS MAGALHÃES");
+    const rua = isRetiradaManual ? "" : document.getElementById("adm-m-end").value.trim().toUpperCase();
+    const cep = isRetiradaManual ? "" : (document.getElementById("adm-m-cep")?.value || "").trim();
+    const lat = isRetiradaManual ? "" : (document.getElementById("adm-m-lat")?.value || "").trim();
+    const lng = isRetiradaManual ? "" : (document.getElementById("adm-m-lng")?.value || "").trim();
     const stFinal = statusInicial === "PENDENTE" ? "PENDENTE" : "PAGO", btn = document.getElementById(stFinal === "PAGO" ? "adm-btn-m-pago" : "adm-btn-m-pend");
     if (btn) btn.disabled = true;
-    let r = await admApiPost({ action: "addPedidoManual", canal, cliente: cli, whatsapp: phoneFormatted, servico: (canal.includes("BALC") || bairro.includes("RETIRAD")) ? "RETIRAR NA LOJA" : "ENTREGA", bairro: bairro || "URIAS MAGALHÃES", rua, cep, lat, lng, itens, subtotal: Number(subtotal.toFixed(2)), desconto: Number(desconto.toFixed(2)), frete: Number(frete.toFixed(2)), total: totalVal, pagamento: pag1, status: stFinal });
+    let r = await admApiPost({ action: "addPedidoManual", canal, cliente: cli, whatsapp: phoneFormatted, servico: servicoPayload, bairro, rua, cep, lat, lng, itens, subtotal: Number(subtotal.toFixed(2)), desconto: Number(desconto.toFixed(2)), frete: Number(frete.toFixed(2)), total: totalVal, pagamento: pag1, status: stFinal });
     if (!r?.ok && /ação não encontrada|action/i.test(String(r?.error || ""))) {
-      r = await admApiPost({ action: "registrarPedido", pedidoId: "ADM-" + Date.now().toString().slice(-6), origem: "ADM", cliente: cli, whatsapp: phoneFormatted, servico: (canal.includes("BALC") || bairro.includes("RETIRAD")) ? "Retirar na loja" : "Entrega", itens, subtotal: Number(subtotal.toFixed(2)), desconto: Number(desconto.toFixed(2)), frete: Number(frete.toFixed(2)), total: totalVal, pagamento: pag1, bairro: bairro || "URIAS MAGALHÃES", rua, cep, lat, lng, statusInicial: stFinal });
+      r = await admApiPost({ action: "registrarPedido", pedidoId: "ADM-" + Date.now().toString().slice(-6), origem: "ADM", cliente: cli, whatsapp: phoneFormatted, servico: isRetiradaManual ? "Retirar na loja" : "Entrega", itens, subtotal: Number(subtotal.toFixed(2)), desconto: Number(desconto.toFixed(2)), frete: Number(frete.toFixed(2)), total: totalVal, pagamento: pag1, bairro, rua, cep, lat, lng, statusInicial: stFinal });
     }
     if (btn) btn.disabled = false;
     if (!r?.ok) { toast("ERRO AO REGISTRAR: " + (r?.error || "FALHA"), true); return; }
@@ -1775,6 +1813,7 @@
     document.getElementById("adm-m-crm-tag")?.classList.remove("show");
     document.getElementById("adm-m-suggest-list")?.classList.remove("show");
     document.getElementById("adm-m-tel-suggest")?.classList.remove("show");
+    admSetManualServico("ENTREGA");
     document.getElementById("adm-m-qty").value = "1"; document.getElementById("adm-m-desc").value = "0";
     toast(`PEDIDO ${stFinal} REGISTRADO!`); broadcastEcossistema("adm"); await refreshAdmLive(false, true); switchAdmTab("live");
   }
@@ -1871,7 +1910,7 @@
       box.innerHTML = errBanner + `<div class="app-card" style="text-align:center; color:var(--muted);">${isFetchingAdmLive && !admOrdersCache.length ? "⏳ Carregando pedidos..." : "Nenhum pedido encontrado."}</div>`;
       return;
     }
-    box.innerHTML = errBanner + list.map(p => { const isRet = String(p.servico || "").includes("RETIRAR"), stCls = p.status === "PAGO" ? "st-pago" : (p.status === "CANCELADO" ? "st-cancelado" : ""), etapasBtns = isRet ? `<button type="button" class="adm-act orange ${p.etapa==='NA_CHAPA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')"><span class="t-ico">🔥</span><span class="t-lbl">NA CHAPA</span></button><button type="button" class="adm-act blue ${p.etapa==='PRONTO_RETIRADA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','PRONTO_RETIRADA')"><span class="t-ico">🛍️</span><span class="t-lbl">PRONTO</span></button><button type="button" class="adm-act green ${p.etapa==='RETIRADO'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','RETIRADO')"><span class="t-ico">✅</span><span class="t-lbl">RETIRADO</span></button>` : `<button type="button" class="adm-act orange ${p.etapa==='NA_CHAPA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')"><span class="t-ico">🔥</span><span class="t-lbl">NA CHAPA</span></button><button type="button" class="adm-act blue ${p.etapa==='SAIU_ENTREGA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','SAIU_ENTREGA')"><span class="t-ico">🛵</span><span class="t-lbl">EM ROTA</span></button><button type="button" class="adm-act green ${p.etapa==='ENTREGUE'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','ENTREGUE')"><span class="t-ico">✅</span><span class="t-lbl">ENTREGUE</span></button>`; return `<div class="adm-order-card ${stCls}"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:13.5px;">${esc(p.id)} • ${esc(p.cliente)}</strong><span style="font-size:10.5px; font-weight:900; color:var(--gold); white-space:nowrap;">📅 ${fmtDataBr(p.data)} 🕒 ${esc(p.hora)}</span></div><div style="font-size:11.5px; color:var(--muted); line-height:1.38;">📱 ${esc(p.whatsapp)} • <strong>${esc(p.servico)}</strong> • ${esc(p.enderecoCompleto || p.bairro)}<br>🍔 <strong style="color:#fff;">${esc(p.resumo)}</strong><br>💳 ${esc(p.pagamento)} • Frete: <strong>${fmt(p.frete || 0)}</strong> • <strong style="color:#4ade80;">${fmt(p.total)}</strong> • <span style="color:var(--orange);">${esc(p.status)} / ${esc(p.etapa)}</span></div><div class="adm-act-grid-3">${etapasBtns}</div><div class="adm-act-grid-2">${p.status !== "PAGO" ? `<button type="button" class="adm-act green" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PAGO')"><span class="t-ico">✅</span><span class="t-lbl">MARCAR PAGO</span></button>` : `<button type="button" class="adm-act gold" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PENDENTE')"><span class="t-ico">⏳</span><span class="t-lbl">PENDENTE</span></button>`}<button type="button" class="adm-act blue" onclick="atribuirFreteEEnviarLinkAdm('${escJs(p.id)}')"><span class="t-ico">💳</span><span class="t-lbl">FRETE & LINK</span></button></div><div class="adm-act-grid-2">${!isRet ? `<button type="button" class="adm-act orange" onclick="abrirRotaEntrega('${escJs(p.id)}')"><span class="t-ico">📍</span><span class="t-lbl">UBER ENVIOS</span></button>` : `<button type="button" class="adm-act blue" onclick="enviarMsgPreDefinida('${escJs(p.id)}','PRONTO')"><span class="t-ico">🛍️</span><span class="t-lbl">MSG PRONTO</span></button>`}<button type="button" class="adm-act sec" onclick="imprimirComandaTermicaAdm('${escJs(p.id)}')"><span class="t-ico">🖨️</span><span class="t-lbl">IMPRIMIR</span></button></div><div class="adm-act-grid-3"><button type="button" class="adm-act sec" onclick="enviarMsgPreDefinida('${escJs(p.id)}','CHAPA')"><span class="t-ico">💬</span><span class="t-lbl">MSG CHAPA</span></button><button type="button" class="adm-act sec" onclick="enviarMsgPreDefinida('${escJs(p.id)}','${isRet ? "ENTREGUE" : "ROTA"}')"><span class="t-ico">${isRet ? "⭐" : "🛵"}</span><span class="t-lbl">${isRet ? "AVALIAÇÃO" : "MSG ROTA"}</span></button><button type="button" class="adm-act gold" onclick="openExtraMsgModal('${escJs(p.id)}')"><span class="t-ico">📨</span><span class="t-lbl">MSG EXTRA</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act red" onclick="cancelarPedidoAdm('${escJs(p.id)}')"><span class="t-ico">🚫</span><span class="t-lbl">CANCELAR</span></button><button type="button" class="adm-act red" onclick="excluirPedidoAdm('${escJs(p.id)}')"><span class="t-ico">🗑️</span><span class="t-lbl">EXCLUIR</span></button></div></div>`; }).join("");
+    box.innerHTML = errBanner + list.map(p => { const isRet = String(p.servico || "").includes("RETIRAR"), stCls = p.status === "PAGO" ? "st-pago" : (p.status === "CANCELADO" ? "st-cancelado" : ""), etapasBtns = isRet ? `<button type="button" class="adm-act orange ${p.etapa==='NA_CHAPA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')"><span class="t-ico">🔥</span><span class="t-lbl">NA CHAPA</span></button><button type="button" class="adm-act blue ${p.etapa==='PRONTO_RETIRADA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','PRONTO_RETIRADA')"><span class="t-ico">🛍️</span><span class="t-lbl">PRONTO</span></button><button type="button" class="adm-act green ${p.etapa==='RETIRADO'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','RETIRADO')"><span class="t-ico">✅</span><span class="t-lbl">RETIRADO</span></button>` : `<button type="button" class="adm-act orange ${p.etapa==='NA_CHAPA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','NA_CHAPA')"><span class="t-ico">🔥</span><span class="t-lbl">NA CHAPA</span></button><button type="button" class="adm-act blue ${p.etapa==='SAIU_ENTREGA'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','SAIU_ENTREGA')"><span class="t-ico">🛵</span><span class="t-lbl">EM ROTA</span></button><button type="button" class="adm-act green ${p.etapa==='ENTREGUE'?'is-cur':''}" onclick="mudarEtapaPedidoAdm('${escJs(p.id)}','ENTREGUE')"><span class="t-ico">✅</span><span class="t-lbl">ENTREGUE</span></button>`; return `<div class="adm-order-card ${stCls}"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:13.5px;">${esc(p.id)} • ${esc(p.cliente)}</strong><span style="font-size:10.5px; font-weight:900; color:var(--gold); white-space:nowrap;">📅 ${fmtDataBr(p.data)} 🕒 ${esc(p.hora)}</span></div><div style="font-size:11.5px; color:var(--muted); line-height:1.38;">📱 ${esc(p.whatsapp)} • <strong>${esc(p.servico)}</strong> • ${esc(p.enderecoCompleto || p.bairro)}<br>🍔 <strong style="color:#fff;">${esc(p.resumo)}</strong><br>💳 ${esc(p.pagamento)} • Frete: <strong>${fmt(p.frete || 0)}</strong> • <strong style="color:#4ade80;">${fmt(p.total)}</strong> • <span style="color:var(--orange);">${esc(p.status)} / ${esc(p.etapa)}</span></div><div class="adm-act-grid-3">${etapasBtns}</div><div class="adm-act-grid-2">${p.status !== "PAGO" ? `<button type="button" class="adm-act green" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PAGO')"><span class="t-ico">✅</span><span class="t-lbl">MARCAR PAGO</span></button>` : `<button type="button" class="adm-act gold" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PENDENTE')"><span class="t-ico">⏳</span><span class="t-lbl">PENDENTE</span></button>`}<button type="button" class="adm-act blue" onclick="atribuirFreteEEnviarLinkAdm('${escJs(p.id)}')"><span class="t-ico">💳</span><span class="t-lbl">FRETE & LINK</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act orange" onclick="abrirRotaEntrega('${escJs(p.id)}')"><span class="t-ico">📍</span><span class="t-lbl">UBER ENVIOS</span></button><button type="button" class="adm-act sec" onclick="imprimirComandaTermicaAdm('${escJs(p.id)}')"><span class="t-ico">🖨️</span><span class="t-lbl">IMPRIMIR</span></button></div><div class="adm-act-grid-3"><button type="button" class="adm-act sec" onclick="enviarMsgPreDefinida('${escJs(p.id)}','CHAPA')"><span class="t-ico">💬</span><span class="t-lbl">MSG CHAPA</span></button><button type="button" class="adm-act sec" onclick="enviarMsgPreDefinida('${escJs(p.id)}','${isRet ? "ENTREGUE" : "ROTA"}')"><span class="t-ico">${isRet ? "⭐" : "🛵"}</span><span class="t-lbl">${isRet ? "AVALIAÇÃO" : "MSG ROTA"}</span></button><button type="button" class="adm-act gold" onclick="openExtraMsgModal('${escJs(p.id)}')"><span class="t-ico">📨</span><span class="t-lbl">MSG EXTRA</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act red" onclick="cancelarPedidoAdm('${escJs(p.id)}')"><span class="t-ico">🚫</span><span class="t-lbl">CANCELAR</span></button><button type="button" class="adm-act red" onclick="excluirPedidoAdm('${escJs(p.id)}')"><span class="t-ico">🗑️</span><span class="t-lbl">EXCLUIR</span></button></div></div>`; }).join("");
   }
 
   function openExtraMsgModal(pedidoId) { extraMsgTargetPedidoId = pedidoId; const p = admOrdersCache.find(x => x.id === pedidoId), arr = Array.isArray(SITE_CFG.admExtraMsgs) ? SITE_CFG.admExtraMsgs : []; document.getElementById("extra-msg-target-lbl").textContent = p ? `Enviar para ${p.cliente} (${p.id}):` : "Selecione a mensagem:"; const listEl = document.getElementById("extra-msg-picker-list"); listEl.innerHTML = !arr.length ? `<div style="font-size:12px; color:var(--muted); text-align:center; padding:10px;">Nenhuma mensagem extra cadastrada.<br>Adicione na aba <strong>💬 MSGS</strong>.</div>` : arr.map((m, i) => `<button type="button" class="btn-orange" onclick="sendExtraMsgToOrder(${i})">📨 ${esc(m.titulo)}</button>`).join(""); document.getElementById("extra-msg-modal").classList.add("open"); }
@@ -1883,7 +1922,6 @@
     const prev = p ? p.etapa : null;
     if (p) { p.etapa = etapa; saveAdmOrdersCache(); renderAdmLiveOrders(); }
     toast(`ETAPA: ${etapa}`);
-    if (etapa === "NA_CHAPA") imprimirComandaTermicaAdm(pedidoId, { auto: true });
     const r = await admApiPost({ action: "updateOrderEtapa", pedidoId, etapa });
     if (r?.ok) { broadcastEcossistema("adm"); }
     else { if (p && prev !== null) { p.etapa = prev; saveAdmOrdersCache(); renderAdmLiveOrders(); } toast("ERRO AO ATUALIZAR ETAPA", true); }
@@ -1893,7 +1931,6 @@
     const prev = p ? p.status : null;
     if (p) { p.status = status; saveAdmOrdersCache(); renderAdmLiveOrders(); }
     toast(`STATUS: ${status}`);
-    if (status === "PAGO") imprimirComandaTermicaAdm(pedidoId, { auto: true });
     const r = await admApiPost({ action: "updateOrderStatus", pedidoId, status });
     if (r?.ok) { broadcastEcossistema("adm"); }
     else { if (p && prev !== null) { p.status = prev; saveAdmOrdersCache(); renderAdmLiveOrders(); } toast("ERRO AO ATUALIZAR STATUS", true); }
