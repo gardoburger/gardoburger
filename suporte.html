@@ -67,7 +67,6 @@
       outline: none !important; border-color: var(--orange) !important; box-shadow: 0 0 0 2px var(--orange-ring) !important;
     }
 
-    /* ÍCONE DO RELÓGIO & CALENDÁRIO EM LARANJA DA MARCA (#FF4F00) */
     input[type="time"]::-webkit-calendar-picker-indicator,
     input[type="date"]::-webkit-calendar-picker-indicator {
       filter: brightness(0) saturate(100%) invert(36%) sepia(93%) saturate(3862%) hue-rotate(11deg) brightness(103%) contrast(106%);
@@ -86,7 +85,6 @@
 
     #sup-shell { position: fixed; inset: 0; width: 100%; max-width: 100vw; height: 100%; display: flex; flex-direction: column; overflow: hidden; background: #000; }
 
-    /* BARRA SUPERIOR DO ECOSSISTEMA */
     .frozen-eco-top {
       flex-shrink: 0; width: 100%; background: rgba(10,10,13,0.98);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -122,7 +120,6 @@
     .sync-pill.err .sync-dot { background: var(--red); box-shadow: 0 0 6px var(--red); }
     .btn-sso-exit { background: rgba(239,68,68,0.11); color: #fca5a5; border: 1px solid rgba(239,68,68,0.32); height: 26px; min-height: 26px; padding: 0 8px; border-radius: 7px; font-size: 8.5px; text-transform: uppercase; white-space: nowrap; }
 
-    /* ABAS CONGELADAS GLASS (4 ABAS) */
     .sticky-sup-nav {
       position: sticky; top: 0; z-index: 55; background: rgba(10,10,13,0.97);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -144,7 +141,6 @@
     .s-panel.active { display: block; animation: supFadeIn 0.14s ease; }
     @keyframes supFadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* BOTÕES GLASS COMPACTOS */
     .sup-act { flex-direction: column; gap: 2px; min-height: 36px; height: 36px; padding: 2px 3px; border-radius: 8px; font-size: 8px; text-transform: uppercase; letter-spacing: 0.1px; white-space: nowrap; overflow: hidden; width: 100%; }
     .sup-act.row { flex-direction: row; gap: 5px; font-size: 10px; min-height: 36px; height: 36px; padding: 0 9px; }
     .sup-act .t-ico { font-size: 13px; line-height: 1; }
@@ -157,7 +153,6 @@
     .sup-act.red { background: rgba(239, 68, 68, 0.10); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.30); }
     .sup-act.active { box-shadow: inset 0 -2px 0 currentColor; filter: brightness(1.22); }
 
-    /* LOGIN, CARDS & FORMULÁRIOS */
     .login-box { max-width: 400px; margin: 28px auto 16px; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 14px; padding: 18px 14px; display: flex; flex-direction: column; gap: 11px; text-align: center; }
     .login-box h1 { font-family: var(--font-title); font-size: 18px; letter-spacing: 1.2px; }
     .login-box h1 span { color: var(--orange); }
@@ -184,7 +179,6 @@
     .input-compact { font-size: 11.2px !important; padding: 5px 6px !important; }
     input[type="time"], input[type="date"] { padding: 5px 8px; font-size: 13px; font-weight: 800; text-align: center; }
 
-    /* TERMINAL FINANCEIRO & ESTOQUE KPIS */
     .xp-ticker-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
     .xp-tick { background: linear-gradient(155deg, #13131a 0%, #08080b 100%); border: 1px solid #262630; border-radius: 10px; padding: 8px 7px; display: flex; flex-direction: column; gap: 2px; text-align: left; }
     .xp-tick.caixa { border-left: 3px solid var(--green); }
@@ -237,7 +231,6 @@
     .xp-kpi-sub { font-size: 9.5px; font-weight: 700; color: var(--muted); }
     .delta-up { color: #4ade80; font-weight: 900; } .delta-down { color: #f87171; font-weight: 900; }
 
-    /* INVENTÁRIO RÁPIDO */
     .inv-panel { background: linear-gradient(160deg, #0b131e 0%, #09090d 75%); border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 12px; padding: 10px; margin-bottom: 9px; display: none; flex-direction: column; gap: 8px; }
     .inv-panel.open { display: flex; }
     .inv-row { background: #07070a; border: 1px solid var(--border); border-radius: 9px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
@@ -262,7 +255,6 @@
     .xp-thermo-head { font-size: 10.5px; font-weight: 900; text-transform: uppercase; }
     .xp-thermo-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #121218; border: 1px solid #22222b; border-radius: 8px; padding: 7px 9px; font-size: 11.5px; font-weight: 800; }
 
-    /* SEMÁFORO, VOLUME, DIAS & FRETE */
     .status-tri-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; }
     .st-tri-btn { width: 100%; background: #07070a; color: var(--muted); border: 1.5px solid var(--border); border-radius: 9px; padding: 0 4px; font-size: 10.5px; font-weight: 900; text-transform: uppercase; white-space: nowrap; gap: 5px; min-height: 38px; height: 38px; }
     .st-tri-btn.active { border-color: var(--orange); color: #ffffff; background: rgba(255,79,0,0.16); box-shadow: inset 0 -2px 0 var(--orange); }
@@ -291,7 +283,6 @@
     input[type="range"].gardo-range { -webkit-appearance: none; appearance: none; width: 100%; height: 5px; background: #27272a; border-radius: 999px; padding: 0; border: none; min-height: 5px; }
     input[type="range"].gardo-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--orange); border: 2px solid #fff; cursor: pointer; }
 
-    /* LISTAS & MODAIS */
     .list-stack { display: flex; flex-direction: column; gap: 7px; width: 100%; }
     .op-card { background: #08080c; border: 1px solid var(--border); border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 6px; width: 100%; }
     .op-card.st-pago { border-left: 4px solid var(--green); }
@@ -318,20 +309,18 @@
   <div id="live-bar" class="live-bar" role="status" aria-live="polite"></div>
 
   <div id="sup-shell">
-    <!-- BARRA SUPERIOR DO ECOSSISTEMA -->
     <header class="frozen-eco-top">
       <nav class="eco-nav" aria-label="Navegação do Ecossistema GARDO">
         <a class="eco-btn back" href="./"><span class="e-ico">🍔</span><span class="e-lbl">CARDÁPIO</span></a>
         <a class="eco-btn" href="./designer.html"><span class="e-ico">🎨</span><span class="e-lbl">DESIGNER</span></a>
         <span class="eco-btn accent" aria-current="page"><span class="e-ico">🛠️</span><span class="e-lbl">SUPORTE</span></span>
         <a class="eco-btn" href="./engenharia.html"><span class="e-ico">🧪</span><span class="e-lbl">ENGENHARIA</span></a>
-          <a class="eco-btn" href="./paddock.html"><span class="e-ico">🏆</span><span class="e-lbl">PADDOCK</span></a>
+        <a class="eco-btn" href="./paddock.html"><span class="e-ico">🏆</span><span class="e-lbl">PADDOCK</span></a>
       </nav>
     </header>
 
     <main class="sup-scroll-body" id="sup-scroll-body">
       <div class="wrap">
-        <!-- TELA DE LOGIN -->
         <div id="login-screen" class="login-box">
           <h1>SUPORTE & <span>OPERAÇÃO</span></h1>
           <p>Painel operacional do <strong>Senhor Alan</strong> — Terminal Financeiro, Estoque & Inventário, Horários e Central Logística.</p>
@@ -345,7 +334,6 @@
           <button type="button" id="btn-login" class="sup-act row orange" onclick="doLogin()">🔓 ACESSAR SUPORTE</button>
         </div>
 
-        <!-- PAINEL AUTENTICADO -->
         <div id="sup-app" style="display:none;">
           <div class="sup-status-strip">
             <div class="sup-strip-title">SUPORTE <span>GARDO</span></div>
@@ -355,7 +343,6 @@
             </div>
           </div>
 
-          <!-- 4 ABAS GLASS COMPACTAS -->
           <div class="sticky-sup-nav">
             <nav class="sup-nav" aria-label="Abas do Suporte">
               <button type="button" class="s-tab active" onclick="openTab('financeiro', this)"><span class="t-ico">💹</span><span class="t-lbl">FINANCEIRO</span></button>
@@ -365,41 +352,17 @@
             </nav>
           </div>
 
-          <!-- ===============================================================
-               ABA 1 — TERMINAL FINANCEIRO COMPLETO
-               =============================================================== -->
           <section id="tab-financeiro" class="s-panel active">
             <div class="xp-ticker-bar">
-              <div class="xp-tick caixa">
-                <span class="xp-tick-l">💵 CAIXA REAL</span>
-                <span class="xp-tick-v" id="fin-caixa-real" style="color:#4ade80;">R$ 0,00</span>
-                <span class="xp-tick-s" id="fin-caixa-sub">Disponível</span>
-              </div>
-              <div class="xp-tick reserva">
-                <span class="xp-tick-l">🏦 RESERVA</span>
-                <span class="xp-tick-v" id="fin-reserva-val" style="color:#7dd3fc;">R$ 0,00</span>
-                <span class="xp-tick-s" id="fin-reserva-sub">Aplicado</span>
-              </div>
-              <div class="xp-tick trend">
-                <span class="xp-tick-l">📡 TENDÊNCIA</span>
-                <span class="xp-tick-v" id="fin-trend-val">▬ 0%</span>
-                <span class="xp-tick-s" id="fin-trend-sub">7d vs 7d ant.</span>
-              </div>
+              <div class="xp-tick caixa"><span class="xp-tick-l">💵 CAIXA REAL</span><span class="xp-tick-v" id="fin-caixa-real" style="color:#4ade80;">R$ 0,00</span><span class="xp-tick-s" id="fin-caixa-sub">Disponível</span></div>
+              <div class="xp-tick reserva"><span class="xp-tick-l">🏦 RESERVA</span><span class="xp-tick-v" id="fin-reserva-val" style="color:#7dd3fc;">R$ 0,00</span><span class="xp-tick-s" id="fin-reserva-sub">Aplicado</span></div>
+              <div class="xp-tick trend"><span class="xp-tick-l">📡 TENDÊNCIA</span><span class="xp-tick-v" id="fin-trend-val">▬ 0%</span><span class="xp-tick-s" id="fin-trend-sub">7d vs 7d ant.</span></div>
             </div>
 
             <div class="xp-meta-card">
-              <div class="card-head" style="padding-bottom:5px;">
-                <h3>🎯 METAS & CUSTO FIXO</h3>
-                <button type="button" class="sup-act row gold" style="width:auto; flex-shrink:0; height:28px; min-height:28px; padding:0 9px; font-size:9.5px;" onclick="abrirModalMetaFin()">⚙️ METAS</button>
-              </div>
-              <div class="xp-prog-wrap">
-                <div class="xp-prog-head"><span id="fin-meta-lbl" style="color:var(--gold);">META MÊS: R$ 0,00</span><span id="fin-meta-pct" style="color:#fff;">0%</span></div>
-                <div class="xp-prog-bar"><div class="xp-prog-fill meta" id="fin-meta-bar" style="width:0%;"></div></div>
-              </div>
-              <div class="xp-prog-wrap">
-                <div class="xp-prog-head"><span id="fin-be-lbl" style="color:#b8b8c6;">CUSTO FIXO: R$ 0,00</span><span id="fin-be-st" style="color:#fbbf24;">—</span></div>
-                <div class="xp-prog-bar"><div class="xp-prog-fill be" id="fin-be-bar" style="width:0%;"></div></div>
-              </div>
+              <div class="card-head" style="padding-bottom:5px;"><h3>🎯 METAS & CUSTO FIXO</h3><button type="button" class="sup-act row gold" style="width:auto; flex-shrink:0; height:28px; min-height:28px; padding:0 9px; font-size:9.5px;" onclick="abrirModalMetaFin()">⚙️ METAS</button></div>
+              <div class="xp-prog-wrap"><div class="xp-prog-head"><span id="fin-meta-lbl" style="color:var(--gold);">META MÊS: R$ 0,00</span><span id="fin-meta-pct" style="color:#fff;">0%</span></div><div class="xp-prog-bar"><div class="xp-prog-fill meta" id="fin-meta-bar" style="width:0%;"></div></div></div>
+              <div class="xp-prog-wrap"><div class="xp-prog-head"><span id="fin-be-lbl" style="color:#b8b8c6;">CUSTO FIXO: R$ 0,00</span><span id="fin-be-st" style="color:#fbbf24;">—</span></div><div class="xp-prog-bar"><div class="xp-prog-fill be" id="fin-be-bar" style="width:0%;"></div></div></div>
               <div class="xp-meta-grid">
                 <div class="xp-mini-stat"><span>META / DIA</span><strong id="fin-need-day">R$ 0,00</strong><small id="fin-need-ord">0 ped/dia</small></div>
                 <div class="xp-mini-stat"><span>PROJEÇÃO</span><strong id="fin-proj-mes">R$ 0,00</strong><small id="fin-proj-sub">ritmo atual</small></div>
@@ -508,9 +471,6 @@
             </div>
           </section>
 
-          <!-- ===============================================================
-               ABA 2 — ESTOQUE, INVENTÁRIO, LISTA DE COMPRAS & CMV
-               =============================================================== -->
           <section id="tab-estoque" class="s-panel">
             <div class="xp-kpi-grid cols-3">
               <div class="xp-kpi neu"><div class="xp-kpi-lbl">Insumos</div><div class="xp-kpi-val" id="k-est-tot">0</div></div>
@@ -525,16 +485,10 @@
             </div>
 
             <div class="inv-panel" id="inv-panel">
-              <div class="card-head" style="padding-bottom:5px;">
-                <h3 style="color:#7dd3fc;">📋 INVENTÁRIO FÍSICO (CONFERÊNCIA)</h3>
-                <span class="badge-pill" id="inv-diff-badge" style="border-color:var(--blue); color:#7dd3fc;">0 ALTERADOS</span>
-              </div>
+              <div class="card-head" style="padding-bottom:5px;"><h3 style="color:#7dd3fc;">📋 INVENTÁRIO FÍSICO (CONFERÊNCIA)</h3><span class="badge-pill" id="inv-diff-badge" style="border-color:var(--blue); color:#7dd3fc;">0 ALTERADOS</span></div>
               <p style="font-size:11px; color:var(--muted);">Digite apenas os itens que você contou na cozinha. O sistema calcula a quebra/sobra e atualiza tudo de uma vez:</p>
               <div class="list-stack" id="inv-list"></div>
-              <div class="two-col" style="margin-top:4px;">
-                <button type="button" class="sup-act row sec" onclick="toggleInventarioPanel()">FECHAR</button>
-                <button type="button" id="btn-apply-inv" class="sup-act row green" onclick="aplicarInventarioLote()">✅ SALVAR INVENTÁRIO</button>
-              </div>
+              <div class="two-col" style="margin-top:4px;"><button type="button" class="sup-act row sec" onclick="toggleInventarioPanel()">FECHAR</button><button type="button" id="btn-apply-inv" class="sup-act row green" onclick="aplicarInventarioLote()">✅ SALVAR INVENTÁRIO</button></div>
             </div>
 
             <div class="card">
@@ -565,24 +519,15 @@
               <div class="list-stack" id="insumos-list"></div>
             </div>
 
-            <div class="card">
-              <div class="card-head"><h3>📊 PRECIFICAÇÃO & CMV AUTOMÁTICO</h3></div>
-              <div class="list-stack" id="precif-list"></div>
-            </div>
+            <div class="card"><div class="card-head"><h3>📊 PRECIFICAÇÃO & CMV AUTOMÁTICO</h3></div><div class="list-stack" id="precif-list"></div></div>
 
             <div class="card" style="border-color:rgba(239,68,68,0.45); background:linear-gradient(160deg, #16090b 0%, #0a0a0e 70%); margin-bottom:0;">
               <div class="card-head"><h3>🧹 ZERAR ESTOQUE (PRÉ-INVENTÁRIO)</h3><span class="badge-pill" style="border-color:var(--red); color:#fca5a5;">CONFIRMAÇÃO DUPLA</span></div>
               <p style="font-size:11px; color:var(--muted); line-height:1.35;"><strong>Zerar Saldos</strong> mantém seus insumos cadastrados com saldo 0 para começar a contagem real. <strong>Apagar Insumos</strong> limpa toda a tabela.</p>
-              <div class="two-col">
-                <button type="button" id="btn-zero-saldos" class="sup-act row gold" onclick="zerarSaldosEstoque()">🧹 ZERAR SALDOS</button>
-                <button type="button" id="btn-clear-insumos" class="sup-act row red" onclick="apagarTodosInsumos()">🗑️ APAGAR INSUMOS</button>
-              </div>
+              <div class="two-col"><button type="button" id="btn-zero-saldos" class="sup-act row gold" onclick="zerarSaldosEstoque()">🧹 ZERAR SALDOS</button><button type="button" id="btn-clear-insumos" class="sup-act row red" onclick="apagarTodosInsumos()">🗑️ APAGAR INSUMOS</button></div>
             </div>
           </section>
 
-          <!-- ===============================================================
-               ABA 3 — HORÁRIOS, SEMÁFORO & ÁUDIO PROFISSIONAL
-               =============================================================== -->
           <section id="tab-horarios" class="s-panel">
             <div class="card">
               <div class="card-head"><h3>🚦 STATUS DA LOJA AO VIVO</h3><span class="badge-pill">INSTANTÂNEO</span></div>
@@ -601,34 +546,21 @@
                 <button type="button" class="sup-act sec" data-snd="levelup" onclick="selectOrderSound('levelup')"><span class="t-ico">🔔</span><span class="t-lbl">CAMPAINHA</span></button>
               </div>
               <div class="vol-row">
-                <div style="display:flex; flex-direction:column; gap:3px;">
-                  <div class="ctrl-head"><span>🔊 VOLUME DO ALERTA</span><span id="lbl-snd-vol">100%</span></div>
-                  <input type="range" min="20" max="150" value="100" id="snd-vol-range" class="gardo-range" oninput="onSoundVolChange(this.value)">
-                </div>
+                <div style="display:flex; flex-direction:column; gap:3px;"><div class="ctrl-head"><span>🔊 VOLUME DO ALERTA</span><span id="lbl-snd-vol">100%</span></div><input type="range" min="20" max="150" value="100" id="snd-vol-range" class="gardo-range" oninput="onSoundVolChange(this.value)"></div>
                 <button type="button" class="sup-act row green" style="width:auto; flex-shrink:0;" onclick="playOrderSound(selectedSoundMode)">🔊 TESTAR</button>
               </div>
             </div>
 
             <div class="card" style="margin-bottom:0;">
               <div class="card-head"><h3>🕒 HORÁRIOS DE FUNCIONAMENTO</h3><button type="button" class="sup-act row gold" style="width:auto; flex-shrink:0; height:28px; min-height:28px; font-size:9px;" onclick="replicarPrimeiroHorario()">⚡ REPLICAR 1º</button></div>
-              <div class="field">
-                <label for="cfg-texto-hor">TEXTO NO SELO DO SITE</label>
-                <div style="display:grid; grid-template-columns:1fr auto; gap:6px;">
-                  <input type="text" id="cfg-texto-hor" class="input upper-input">
-                  <button type="button" class="sup-act row orange" style="width:auto;" onclick="autoGerarTextoSelo()">✨ AUTO</button>
-                </div>
-              </div>
+              <div class="field"><label for="cfg-texto-hor">TEXTO NO SELO DO SITE</label><div style="display:grid; grid-template-columns:1fr auto; gap:6px;"><input type="text" id="cfg-texto-hor" class="input upper-input"><button type="button" class="sup-act row orange" style="width:auto;" onclick="autoGerarTextoSelo()">✨ AUTO</button></div></div>
               <div class="field"><label>DIAS DE OPERAÇÃO</label><div class="days-toggle-grid" id="days-grid"></div></div>
               <div class="sched-days-grid" id="sched-days-grid"></div>
               <button type="button" id="btn-save-hor" class="sup-act row green" onclick="salvarHorarios()">💾 SALVAR HORÁRIOS</button>
             </div>
           </section>
 
-          <!-- ===============================================================
-               ABA 4 — CENTRAL LOGÍSTICA (3 FAIXAS, MODO CHUVA, TEMPOS & PAGBANK)
-               =============================================================== -->
           <section id="tab-frete" class="s-panel">
-            <!-- 1. MODO CHUVA / ALTA DEMANDA (1 CLIQUE) -->
             <div class="card" style="border-color:rgba(56,189,248,0.45); background:linear-gradient(160deg, #09131c 0%, #0a0a0e 75%);">
               <div class="card-head"><h3>🌧️ MODO CHUVA / ALTA DEMANDA</h3><span class="badge-pill" id="rain-status-pill" style="border-color:var(--blue); color:#7dd3fc;">DESLIGADO</span></div>
               <div class="two-col">
@@ -638,59 +570,22 @@
               <div style="font-size:10.5px; color:var(--muted);">Soma o adicional em todas as faixas sem alterar seus preços fixos.</div>
             </div>
 
-            <!-- 2. 3 FAIXAS DE FRETE POR DISTÂNCIA -->
             <div class="card">
               <div class="card-head"><h3>🚚 3 FAIXAS DE FRETE POR DISTÂNCIA</h3><span class="badge-pill">DINÂMICO NO SITE</span></div>
-              <div class="faixa-box">
-                <div class="faixa-hdr"><span>📍 FAIXA 1 (CURTA)</span><span>ATÉ X KM</span></div>
-                <div class="three-col">
-                  <div class="field"><label for="fr-f1l">NOME</label><input type="text" id="fr-f1l" class="input input-compact upper-input" value="ATÉ 4 KM" oninput="simularFreteLive()"></div>
-                  <div class="field"><label for="fr-f1m">ATÉ (KM)</label><input type="text" inputmode="decimal" id="fr-f1m" class="input input-compact" value="4" oninput="simularFreteLive()"></div>
-                  <div class="field"><label for="fr-f1v">VALOR (R$)</label><input type="text" inputmode="decimal" id="fr-f1v" class="input input-compact" value="5,00" oninput="simularFreteLive()"></div>
-                </div>
-              </div>
-
-              <div class="faixa-box">
-                <div class="faixa-hdr"><span>📍 FAIXA 2 (MÉDIA)</span><span>ATÉ Y KM</span></div>
-                <div class="three-col">
-                  <div class="field"><label for="fr-f2l">NOME</label><input type="text" id="fr-f2l" class="input input-compact upper-input" value="4 A 8 KM" oninput="simularFreteLive()"></div>
-                  <div class="field"><label for="fr-f2m">ATÉ (KM)</label><input type="text" inputmode="decimal" id="fr-f2m" class="input input-compact" value="8" oninput="simularFreteLive()"></div>
-                  <div class="field"><label for="fr-f2v">VALOR (R$)</label><input type="text" inputmode="decimal" id="fr-f2v" class="input input-compact" value="7,00" oninput="simularFreteLive()"></div>
-                </div>
-              </div>
-
-              <div class="faixa-box f3">
-                <div class="faixa-hdr"><span>📍 FAIXA 3 (ESTENDIDA)</span><span>0 = A CONSULTAR</span></div>
-                <div class="two-col">
-                  <div class="field"><label for="fr-f3l">NOME</label><input type="text" id="fr-f3l" class="input input-compact upper-input" value="ACIMA DE 8 KM" oninput="simularFreteLive()"></div>
-                  <div class="field"><label for="fr-f3v">VALOR (R$)</label><input type="text" inputmode="decimal" id="fr-f3v" class="input input-compact" placeholder="0,00 = A consultar" oninput="simularFreteLive()"></div>
-                </div>
-              </div>
-
-              <!-- SIMULADOR AO VIVO -->
-              <div class="two-col">
-                <div class="field"><label for="sim-km">🧪 TESTAR DISTÂNCIA (KM)</label><input type="text" inputmode="decimal" id="sim-km" class="input input-compact" value="3,5" oninput="simularFreteLive()"></div>
-                <div class="field"><label for="sim-sub">VALOR DO PEDIDO (R$)</label><input type="text" inputmode="decimal" id="sim-sub" class="input input-compact" value="50,00" oninput="simularFreteLive()"></div>
-              </div>
+              <div class="faixa-box"><div class="faixa-hdr"><span>📍 FAIXA 1 (CURTA)</span><span>ATÉ X KM</span></div><div class="three-col"><div class="field"><label for="fr-f1l">NOME</label><input type="text" id="fr-f1l" class="input input-compact upper-input" value="ATÉ 4 KM" oninput="simularFreteLive()"></div><div class="field"><label for="fr-f1m">ATÉ (KM)</label><input type="text" inputmode="decimal" id="fr-f1m" class="input input-compact" value="4" oninput="simularFreteLive()"></div><div class="field"><label for="fr-f1v">VALOR (R$)</label><input type="text" inputmode="decimal" id="fr-f1v" class="input input-compact" value="5,00" oninput="simularFreteLive()"></div></div></div>
+              <div class="faixa-box"><div class="faixa-hdr"><span>📍 FAIXA 2 (MÉDIA)</span><span>ATÉ Y KM</span></div><div class="three-col"><div class="field"><label for="fr-f2l">NOME</label><input type="text" id="fr-f2l" class="input input-compact upper-input" value="4 A 8 KM" oninput="simularFreteLive()"></div><div class="field"><label for="fr-f2m">ATÉ (KM)</label><input type="text" inputmode="decimal" id="fr-f2m" class="input input-compact" value="8" oninput="simularFreteLive()"></div><div class="field"><label for="fr-f2v">VALOR (R$)</label><input type="text" inputmode="decimal" id="fr-f2v" class="input input-compact" value="7,00" oninput="simularFreteLive()"></div></div></div>
+              <div class="faixa-box f3"><div class="faixa-hdr"><span>📍 FAIXA 3 (ESTENDIDA)</span><span>0 = A CONSULTAR</span></div><div class="two-col"><div class="field"><label for="fr-f3l">NOME</label><input type="text" id="fr-f3l" class="input input-compact upper-input" value="ACIMA DE 8 KM" oninput="simularFreteLive()"></div><div class="field"><label for="fr-f3v">VALOR (R$)</label><input type="text" inputmode="decimal" id="fr-f3v" class="input input-compact" placeholder="0,00 = A consultar" oninput="simularFreteLive()"></div></div></div>
+              <div class="two-col"><div class="field"><label for="sim-km">🧪 TESTAR DISTÂNCIA (KM)</label><input type="text" inputmode="decimal" id="sim-km" class="input input-compact" value="3,5" oninput="simularFreteLive()"></div><div class="field"><label for="sim-sub">VALOR DO PEDIDO (R$)</label><input type="text" inputmode="decimal" id="sim-sub" class="input input-compact" value="50,00" oninput="simularFreteLive()"></div></div>
               <div class="sim-res-box" id="sim-res-box">📍 3,5 km → Faixa 1 • R$ 5,00</div>
             </div>
 
-            <!-- 3. TEMPO ESTIMADO, PEDIDO MÍNIMO & FRETE GRÁTIS -->
             <div class="card" style="border-color:rgba(34,197,94,0.45);">
               <div class="card-head"><h3>⏱️ TEMPOS, MÍNIMO & FRETE GRÁTIS</h3><span class="badge-pill" style="border-color:var(--green); color:#4ade80;">REGRAS</span></div>
-              <div class="three-col">
-                <div class="field"><label for="fr-t-ent">ENTREGA</label><input type="text" id="fr-t-ent" class="input input-compact" value="35-50 min"></div>
-                <div class="field"><label for="fr-t-ret">RETIRADA</label><input type="text" id="fr-t-ret" class="input input-compact" value="20-30 min"></div>
-                <div class="field"><label for="fr-min-del">MÍN. DELIVERY</label><input type="text" inputmode="decimal" id="fr-min-del" class="input input-compact" value="0,00"></div>
-              </div>
-              <div class="two-col">
-                <div class="field"><label for="fr-free-on">FRETE GRÁTIS</label><select id="fr-free-on" class="input-compact" onchange="simularFreteLive()"><option value="false">Desabilitado</option><option value="true">Habilitado no Site</option></select></div>
-                <div class="field"><label for="fr-free-min">A PARTIR DE (R$)</label><input type="text" inputmode="decimal" id="fr-free-min" class="input input-compact" value="80,00" oninput="simularFreteLive()"></div>
-              </div>
+              <div class="three-col"><div class="field"><label for="fr-t-ent">ENTREGA</label><input type="text" id="fr-t-ent" class="input input-compact" value="35-50 min"></div><div class="field"><label for="fr-t-ret">RETIRADA</label><input type="text" id="fr-t-ret" class="input input-compact" value="20-30 min"></div><div class="field"><label for="fr-min-del">MÍN. DELIVERY</label><input type="text" inputmode="decimal" id="fr-min-del" class="input input-compact" value="0,00"></div></div>
+              <div class="two-col"><div class="field"><label for="fr-free-on">FRETE GRÁTIS</label><select id="fr-free-on" class="input-compact" onchange="simularFreteLive()"><option value="false">Desabilitado</option><option value="true">Habilitado no Site</option></select></div><div class="field"><label for="fr-free-min">A PARTIR DE (R$)</label><input type="text" inputmode="decimal" id="fr-free-min" class="input input-compact" value="80,00" oninput="simularFreteLive()"></div></div>
               <div class="field"><label for="fr-free-scope">ALCANCE DO FRETE GRÁTIS</label><select id="fr-free-scope" class="input-compact" onchange="simularFreteLive()"><option value="F1">Somente 1ª Faixa</option><option value="ALL">Todas as Faixas (Exceto A Consultar)</option></select></div>
             </div>
 
-            <!-- 4. RECEBIMENTOS (PIX & PAGBANK INTELIGENTE) -->
             <div class="card" style="margin-bottom:0;">
               <div class="card-head"><h3>💳 RECEBIMENTOS (PIX & PAGBANK)</h3><span class="badge-pill" id="pb-type-badge">AUTO</span></div>
               <div class="field"><label for="cfg-pix">CHAVE PIX (AUTOMÁTICO COM VALOR EXATO)</label><input type="text" id="cfg-pix" class="input input-compact"></div>
@@ -705,104 +600,13 @@
   </div>
 
   <!-- MODAIS -->
-  <div class="modal-bg" id="meta-fin-modal" onclick="if(event.target===this) fecharModalMetaFin()">
-    <div class="modal-box">
-      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalMetaFin()">✕</button>
-      <div class="card-head"><h3>🎯 METAS, CUSTO FIXO & CAIXA</h3><span class="badge-pill">MENSAL</span></div>
-      <div class="two-col">
-        <div class="field"><label for="cfg-meta-mes">META FATURAMENTO (R$)</label><input type="text" inputmode="decimal" id="cfg-meta-mes" class="input input-compact" placeholder="15000,00"></div>
-        <div class="field"><label for="cfg-custo-fixo">CUSTO FIXO MÊS (R$)</label><input type="text" inputmode="decimal" id="cfg-custo-fixo" class="input input-compact" placeholder="2500,00"></div>
-      </div>
-      <div class="two-col">
-        <div class="field"><label for="cfg-dias-op">DIAS OPERAÇÃO / MÊS</label><input type="number" id="cfg-dias-op" class="input input-compact" min="1" max="31" value="22"></div>
-        <div class="field"><label for="cfg-caixa-ini">CAIXA INICIAL (R$)</label><input type="text" inputmode="decimal" id="cfg-caixa-ini" class="input input-compact" placeholder="0,00"></div>
-      </div>
-      <div class="two-col">
-        <button type="button" class="sup-act row sec" onclick="fecharModalMetaFin()">CANCELAR</button>
-        <button type="button" id="btn-save-meta-fin" class="sup-act row green" onclick="salvarMetaFin()">💾 SALVAR METAS</button>
-      </div>
-    </div>
-  </div>
+  <div class="modal-bg" id="meta-fin-modal" onclick="if(event.target===this) fecharModalMetaFin()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalMetaFin()">✕</button><div class="card-head"><h3>🎯 METAS, CUSTO FIXO & CAIXA</h3><span class="badge-pill">MENSAL</span></div><div class="two-col"><div class="field"><label for="cfg-meta-mes">META FATURAMENTO (R$)</label><input type="text" inputmode="decimal" id="cfg-meta-mes" class="input input-compact" placeholder="15000,00"></div><div class="field"><label for="cfg-custo-fixo">CUSTO FIXO MÊS (R$)</label><input type="text" inputmode="decimal" id="cfg-custo-fixo" class="input input-compact" placeholder="2500,00"></div></div><div class="two-col"><div class="field"><label for="cfg-dias-op">DIAS OPERAÇÃO / MÊS</label><input type="number" id="cfg-dias-op" class="input input-compact" min="1" max="31" value="22"></div><div class="field"><label for="cfg-caixa-ini">CAIXA INICIAL (R$)</label><input type="text" inputmode="decimal" id="cfg-caixa-ini" class="input input-compact" placeholder="0,00"></div></div><div class="two-col"><button type="button" class="sup-act row sec" onclick="fecharModalMetaFin()">CANCELAR</button><button type="button" id="btn-save-meta-fin" class="sup-act row green" onclick="salvarMetaFin()">💾 SALVAR METAS</button></div></div></div>
+  <div class="modal-bg" id="edit-saida-modal" onclick="if(event.target===this) fecharModalSaida()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalSaida()">✕</button><div class="card-head"><h3>✏️ EDITAR SAÍDA DE CAIXA</h3><span class="badge-pill" id="ed-sai-lbl">SAÍDA</span></div><input type="hidden" id="ed-sai-row"><input type="hidden" id="ed-sai-idx"><div class="two-col"><div class="field"><label for="ed-sai-data">DATA</label><input type="date" id="ed-sai-data" class="input input-compact"></div><div class="field"><label for="ed-sai-val">VALOR (R$) *</label><input type="text" inputmode="decimal" id="ed-sai-val" class="input input-compact"></div></div><div class="field"><label for="ed-sai-cat">CATEGORIA *</label><input type="text" id="ed-sai-cat" class="input upper-input"></div><div class="field"><label for="ed-sai-desc">DESCRIÇÃO *</label><input type="text" id="ed-sai-desc" class="input upper-input"></div><div class="two-col"><button type="button" class="sup-act row sec" onclick="fecharModalSaida()">CANCELAR</button><button type="button" id="btn-save-edit-sai" class="sup-act row green" onclick="salvarEdicaoSaida()">💾 SALVAR</button></div></div></div>
+  <div class="modal-bg" id="edit-insumo-modal" onclick="if(event.target===this) fecharModalInsumo()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalInsumo()">✕</button><div class="card-head"><h3>✏️ EDITAR INSUMO</h3><span class="badge-pill" id="ed-ins-row-lbl">LINHA</span></div><input type="hidden" id="ed-ins-row"><div class="field"><label for="ed-ins-nome">NOME *</label><input type="text" id="ed-ins-nome" class="input"></div><div class="two-col"><div class="field"><label for="ed-ins-cat">CATEGORIA</label><select id="ed-ins-cat" class="input-compact"><option>Carnes / Proteínas</option><option>Pães / Massas</option><option>Frios / Queijos</option><option>Hortifruti</option><option>Molhos / Condimentos</option><option>Embalagens</option><option>Bebidas</option><option>Secos / Temperos</option></select></div><div class="field"><label for="ed-ins-unid">UNIDADE</label><select id="ed-ins-unid" class="input-compact"><option value="g">Gramas (g)</option><option value="ml">Mililitros (ml)</option><option value="un">Unidade (un)</option><option value="kg">Quilo (kg)</option><option value="L">Litro (L)</option></select></div></div><div class="two-col"><div class="field"><label for="ed-ins-emb">EMBALAGEM *</label><input type="text" inputmode="decimal" id="ed-ins-emb" class="input input-compact"></div><div class="field"><label for="ed-ins-preco">PREÇO (R$) *</label><input type="text" inputmode="decimal" id="ed-ins-preco" class="input input-compact"></div></div><div class="two-col"><div class="field"><label for="ed-ins-atual">SALDO ATUAL</label><input type="text" inputmode="decimal" id="ed-ins-atual" class="input input-compact"></div><div class="field"><label for="ed-ins-ideal">IDEAL</label><input type="text" inputmode="decimal" id="ed-ins-ideal" class="input input-compact"></div></div><div class="two-col"><button type="button" class="sup-act row sec" onclick="fecharModalInsumo()">CANCELAR</button><button type="button" id="btn-save-edit-ins" class="sup-act row green" onclick="salvarEdicaoInsumo()">💾 SALVAR</button></div></div></div>
+  <div class="modal-bg" id="compras-modal" onclick="if(event.target===this) fecharListaCompras()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharListaCompras()">✕</button><div class="card-head"><h3>🛒 LISTA DE COMPRAS</h3><span class="badge-pill" id="comp-est-total">R$ 0,00</span></div><pre class="comanda-pre" id="comp-preview"></pre><div class="two-col"><button type="button" class="sup-act row sec" onclick="copiarListaCompras()">📋 COPIAR</button><button type="button" class="sup-act row green" onclick="enviarListaComprasWhats()">💬 WHATSAPP</button></div></div></div>
+  <div class="modal-bg" id="extrato-modal" onclick="if(event.target===this) fecharModalExtrato()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExtrato()">✕</button><div class="card-head"><h3>🧾 EXTRATO DO PERÍODO</h3><span class="badge-pill" id="ext-modal-lbl">PERÍODO</span></div><div class="list-stack" id="ext-modal-list"></div></div></div>
+  <div class="modal-bg" id="export-whats-modal" onclick="if(event.target===this) fecharModalExportWhats()"><div class="modal-box"><button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExportWhats()">✕</button><div class="card-head"><h3>💬 RELATÓRIO WHATSAPP</h3><span class="badge-pill" id="exp-wpp-lbl">PERÍODO</span></div><div class="field"><label for="exp-wpp-num">NÚMERO DESTINO (OPCIONAL)</label><input type="tel" id="exp-wpp-num" class="input input-compact" placeholder="Padrão: (62)982851065"></div><pre class="comanda-pre" id="exp-wpp-preview"></pre><div class="two-col"><button type="button" class="sup-act row sec" onclick="copiarTextoExportWhats()">📋 COPIAR</button><button type="button" class="sup-act row green" onclick="enviarExportWhats()">💬 WHATSAPP</button></div></div></div>
 
-  <div class="modal-bg" id="edit-saida-modal" onclick="if(event.target===this) fecharModalSaida()">
-    <div class="modal-box">
-      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalSaida()">✕</button>
-      <div class="card-head"><h3>✏️ EDITAR SAÍDA DE CAIXA</h3><span class="badge-pill" id="ed-sai-lbl">SAÍDA</span></div>
-      <input type="hidden" id="ed-sai-row">
-      <input type="hidden" id="ed-sai-idx">
-      <div class="two-col">
-        <div class="field"><label for="ed-sai-data">DATA</label><input type="date" id="ed-sai-data" class="input input-compact"></div>
-        <div class="field"><label for="ed-sai-val">VALOR (R$) *</label><input type="text" inputmode="decimal" id="ed-sai-val" class="input input-compact"></div>
-      </div>
-      <div class="field"><label for="ed-sai-cat">CATEGORIA *</label><input type="text" id="ed-sai-cat" class="input upper-input"></div>
-      <div class="field"><label for="ed-sai-desc">DESCRIÇÃO *</label><input type="text" id="ed-sai-desc" class="input upper-input"></div>
-      <div class="two-col">
-        <button type="button" class="sup-act row sec" onclick="fecharModalSaida()">CANCELAR</button>
-        <button type="button" id="btn-save-edit-sai" class="sup-act row green" onclick="salvarEdicaoSaida()">💾 SALVAR</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="edit-insumo-modal" onclick="if(event.target===this) fecharModalInsumo()">
-    <div class="modal-box">
-      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalInsumo()">✕</button>
-      <div class="card-head"><h3>✏️ EDITAR INSUMO</h3><span class="badge-pill" id="ed-ins-row-lbl">LINHA</span></div>
-      <input type="hidden" id="ed-ins-row">
-      <div class="field"><label for="ed-ins-nome">NOME *</label><input type="text" id="ed-ins-nome" class="input"></div>
-      <div class="two-col">
-        <div class="field"><label for="ed-ins-cat">CATEGORIA</label><select id="ed-ins-cat" class="input-compact"><option>Carnes / Proteínas</option><option>Pães / Massas</option><option>Frios / Queijos</option><option>Hortifruti</option><option>Molhos / Condimentos</option><option>Embalagens</option><option>Bebidas</option><option>Secos / Temperos</option></select></div>
-        <div class="field"><label for="ed-ins-unid">UNIDADE</label><select id="ed-ins-unid" class="input-compact"><option value="g">Gramas (g)</option><option value="ml">Mililitros (ml)</option><option value="un">Unidade (un)</option><option value="kg">Quilo (kg)</option><option value="L">Litro (L)</option></select></div>
-      </div>
-      <div class="two-col">
-        <div class="field"><label for="ed-ins-emb">EMBALAGEM *</label><input type="text" inputmode="decimal" id="ed-ins-emb" class="input input-compact"></div>
-        <div class="field"><label for="ed-ins-preco">PREÇO (R$) *</label><input type="text" inputmode="decimal" id="ed-ins-preco" class="input input-compact"></div>
-      </div>
-      <div class="two-col">
-        <div class="field"><label for="ed-ins-atual">SALDO ATUAL</label><input type="text" inputmode="decimal" id="ed-ins-atual" class="input input-compact"></div>
-        <div class="field"><label for="ed-ins-ideal">IDEAL</label><input type="text" inputmode="decimal" id="ed-ins-ideal" class="input input-compact"></div>
-      </div>
-      <div class="two-col">
-        <button type="button" class="sup-act row sec" onclick="fecharModalInsumo()">CANCELAR</button>
-        <button type="button" id="btn-save-edit-ins" class="sup-act row green" onclick="salvarEdicaoInsumo()">💾 SALVAR</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="compras-modal" onclick="if(event.target===this) fecharListaCompras()">
-    <div class="modal-box">
-      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharListaCompras()">✕</button>
-      <div class="card-head"><h3>🛒 LISTA DE COMPRAS</h3><span class="badge-pill" id="comp-est-total">R$ 0,00</span></div>
-      <pre class="comanda-pre" id="comp-preview"></pre>
-      <div class="two-col">
-        <button type="button" class="sup-act row sec" onclick="copiarListaCompras()">📋 COPIAR</button>
-        <button type="button" class="sup-act row green" onclick="enviarListaComprasWhats()">💬 WHATSAPP</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="extrato-modal" onclick="if(event.target===this) fecharModalExtrato()">
-    <div class="modal-box">
-      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExtrato()">✕</button>
-      <div class="card-head"><h3>🧾 EXTRATO DO PERÍODO</h3><span class="badge-pill" id="ext-modal-lbl">PERÍODO</span></div>
-      <div class="list-stack" id="ext-modal-list"></div>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="export-whats-modal" onclick="if(event.target===this) fecharModalExportWhats()">
-    <div class="modal-box">
-      <button type="button" class="modal-x" aria-label="Fechar" onclick="fecharModalExportWhats()">✕</button>
-      <div class="card-head"><h3>💬 RELATÓRIO WHATSAPP</h3><span class="badge-pill" id="exp-wpp-lbl">PERÍODO</span></div>
-      <div class="field"><label for="exp-wpp-num">NÚMERO DESTINO (OPCIONAL)</label><input type="tel" id="exp-wpp-num" class="input input-compact" placeholder="Padrão: (62)982851065"></div>
-      <pre class="comanda-pre" id="exp-wpp-preview"></pre>
-      <div class="two-col">
-        <button type="button" class="sup-act row sec" onclick="copiarTextoExportWhats()">📋 COPIAR</button>
-        <button type="button" class="sup-act row green" onclick="enviarExportWhats()">💬 WHATSAPP</button>
-      </div>
-    </div>
-  </div>
-<!-- =========================================================================
-     MÓDULO 02: SCRIPT OPERACIONAL (SSO 0MS, ÁUDIO, FINANCEIRO, ESTOQUE & OPS)
-     ========================================================================= -->
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
   const WHATSAPP_NUM = "5562982851065";
@@ -836,7 +640,6 @@
   let recentCfgUntil = 0;
   let LAST_SNAP_CFG = "", LAST_SNAP_ESTOQUE = "", LAST_SNAP_FIN = "";
 
-  /* HELPERS */
   const parseDec = v => { const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fmtUnit = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 4 });
@@ -871,68 +674,39 @@
     }
   });
 
-  /* MOTOR DE ÁUDIO PROFISSIONAL (MOEDA KA-CHING, CAMPAINHA REAL & SIRENE) */
   function ensureAudioCtx() { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; if (!sirenCtx) sirenCtx = new AC(); if (sirenCtx.state === "suspended") sirenCtx.resume(); return sirenCtx; }
   function onSoundVolChange(val) {
     soundVolumePct = Math.min(150, Math.max(20, Number(val || 100)));
     try { localStorage.setItem(SOUND_VOL_KEY, String(soundVolumePct)); } catch (e) {}
-    const lbl = document.getElementById("lbl-snd-vol");
-    if (lbl) lbl.textContent = soundVolumePct + "%";
+    const lbl = document.getElementById("lbl-snd-vol"); if (lbl) lbl.textContent = soundVolumePct + "%";
   }
   function playOrderSound(mode) {
-    const m = mode || selectedSoundMode || "siren";
-    const volScale = Math.max(0.2, Math.min(1.5, soundVolumePct / 100));
+    const m = mode || selectedSoundMode || "siren", volScale = Math.max(0.2, Math.min(1.5, soundVolumePct / 100));
     try {
       const ctx = ensureAudioCtx(); if (!ctx) return;
-      const now = ctx.currentTime;
-      const comp = ctx.createDynamicsCompressor();
+      const now = ctx.currentTime, comp = ctx.createDynamicsCompressor();
       comp.threshold.setValueAtTime(-12, now); comp.ratio.setValueAtTime(6, now);
-      const outGain = ctx.createGain();
-      outGain.gain.setValueAtTime(volScale, now);
+      const outGain = ctx.createGain(); outGain.gain.setValueAtTime(volScale, now);
       outGain.connect(comp); comp.connect(ctx.destination);
-
       if (m === "coin") {
-        const noiseLen = Math.floor(ctx.sampleRate * 0.08);
-        const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
-        const nd = noiseBuf.getChannelData(0);
-        for (let i = 0; i < noiseLen; i++) nd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (noiseLen * 0.28));
-        const noise = ctx.createBufferSource(); noise.buffer = noiseBuf;
-        const hp = ctx.createBiquadFilter(); hp.type = "bandpass"; hp.frequency.setValueAtTime(3400, now); hp.Q.setValueAtTime(2.0, now);
-        const ng = ctx.createGain(); ng.gain.setValueAtTime(0.55, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-        noise.connect(hp).connect(ng).connect(outGain); noise.start(now);
-
-        [{ t: 0.00, base: 1318.5, dur: 0.32, amp: 0.42 }, { t: 0.09, base: 1975.5, dur: 0.48, amp: 0.48 }, { t: 0.19, base: 2637.0, dur: 0.72, amp: 0.52 }, { t: 0.30, base: 3135.9, dur: 0.65, amp: 0.36 }].forEach(st => {
-          [1, 2.01, 2.98, 4.12].forEach((mult, idx) => {
-            const o = ctx.createOscillator(), g = ctx.createGain();
-            o.type = idx === 0 ? "triangle" : "sine"; o.frequency.setValueAtTime(st.base * mult, now + st.t);
-            const a = st.amp / (idx * 1.4 + 1);
-            g.gain.setValueAtTime(0.001, now + st.t); g.gain.linearRampToValueAtTime(a, now + st.t + 0.006); g.gain.exponentialRampToValueAtTime(0.0008, now + st.t + st.dur / (idx * 0.45 + 1));
-            o.connect(g).connect(outGain); o.start(now + st.t); o.stop(now + st.t + st.dur + 0.05);
-          });
+        [{ t: 0.00, base: 1318.5, dur: 0.32, amp: 0.42 }, { t: 0.09, base: 1975.5, dur: 0.48, amp: 0.48 }, { t: 0.19, base: 2637.0, dur: 0.72, amp: 0.52 }].forEach(st => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "triangle"; o.frequency.setValueAtTime(st.base, now + st.t);
+          g.gain.setValueAtTime(st.amp, now + st.t); g.gain.exponentialRampToValueAtTime(0.0008, now + st.t + st.dur);
+          o.connect(g).connect(outGain); o.start(now + st.t); o.stop(now + st.t + st.dur + 0.05);
         });
       } else if (m === "levelup") {
-        const hitBell = (t0, baseFreq, amp, decay) => {
-          [{ r: 1.00, a: 1.00, d: 1.00 }, { r: 2.00, a: 0.55, d: 0.78 }, { r: 2.756, a: 0.45, d: 0.62 }, { r: 4.07, a: 0.28, d: 0.44 }, { r: 5.404, a: 0.18, d: 0.30 }].forEach(p => {
-            const o = ctx.createOscillator(), g = ctx.createGain();
-            o.type = "sine"; o.frequency.setValueAtTime(baseFreq * p.r, now + t0);
-            g.gain.setValueAtTime(0.001, now + t0); g.gain.linearRampToValueAtTime(amp * p.a, now + t0 + 0.004); g.gain.exponentialRampToValueAtTime(0.0006, now + t0 + decay * p.d);
-            o.connect(g).connect(outGain); o.start(now + t0); o.stop(now + t0 + decay * p.d + 0.05);
-          });
-        };
-        hitBell(0.00, 1046.5, 0.52, 1.35); hitBell(0.32, 1318.5, 0.58, 1.65);
-      } else {
-        const dur = 2.8, filter = ctx.createBiquadFilter(), shaper = ctx.createWaveShaper(), curve = new Float32Array(256), master = ctx.createGain();
-        filter.type = "bandpass"; filter.frequency.setValueAtTime(900, now); filter.Q.setValueAtTime(1.1, now);
-        for (let i = 0; i < 256; i++) { const x = (i * 2) / 256 - 1; curve[i] = Math.tanh(x * 2.4); } shaper.curve = curve;
-        master.gain.setValueAtTime(0.001, now); master.gain.linearRampToValueAtTime(0.45, now + 0.3); master.gain.setValueAtTime(0.45, now + 2.15); master.gain.exponentialRampToValueAtTime(0.001, now + dur);
-        filter.connect(shaper); shaper.connect(master); master.connect(outGain);
-        [{ type: "sawtooth", fStart: 155, fPeak: 510, fEnd: 210, vol: 0.45 }, { type: "sawtooth", fStart: 158, fPeak: 517, fEnd: 213, vol: 0.40 }, { type: "square", fStart: 310, fPeak: 1020, fEnd: 420, vol: 0.18 }].forEach(l => {
+        [0, 0.32].forEach((t0, idx) => {
           const o = ctx.createOscillator(), g = ctx.createGain();
-          o.type = l.type; g.gain.setValueAtTime(l.vol, now);
-          o.frequency.setValueAtTime(l.fStart, now); o.frequency.exponentialRampToValueAtTime(l.fPeak, now + 1.2);
-          o.frequency.setValueAtTime(l.fPeak, now + 1.75); o.frequency.exponentialRampToValueAtTime(l.fEnd, now + dur);
-          o.connect(g); g.connect(filter); o.start(now); o.stop(now + dur + 0.05);
+          o.type = "sine"; o.frequency.setValueAtTime(idx === 0 ? 1046.5 : 1318.5, now + t0);
+          g.gain.setValueAtTime(0.45, now + t0); g.gain.exponentialRampToValueAtTime(0.0008, now + t0 + 1.2);
+          o.connect(g).connect(outGain); o.start(now + t0); o.stop(now + t0 + 1.3);
         });
+      } else {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sawtooth"; o.frequency.setValueAtTime(220, now); o.frequency.exponentialRampToValueAtTime(520, now + 0.9);
+        g.gain.setValueAtTime(0.25, now); g.gain.exponentialRampToValueAtTime(0.001, now + 1.8);
+        o.connect(g).connect(outGain); o.start(now); o.stop(now + 1.9);
       }
     } catch (e) {}
   }
@@ -943,21 +717,19 @@
       btn.className = "sup-act " + (on ? "orange active" : "sec");
     });
     const vr = document.getElementById("snd-vol-range"), vl = document.getElementById("lbl-snd-vol");
-    if (vr) vr.value = soundVolumePct;
-    if (vl) vl.textContent = soundVolumePct + "%";
+    if (vr) vr.value = soundVolumePct; if (vl) vl.textContent = soundVolumePct + "%";
   }
   async function selectOrderSound(mode) {
     selectedSoundMode = mode; try { localStorage.setItem(SOUND_KEY, mode); } catch (e) {}
     renderSoundButtons(); playOrderSound(mode);
     if (ADMIN_PIN) {
-      PUBLIC_DATA.config = PUBLIC_DATA.config || {}; PUBLIC_DATA.config.somPedido = mode; recentCfgUntil = Date.now() + 18000;
+      PUBLIC_DATA.config = PUBLIC_DATA.config || {}; PUBLIC_DATA.config.somPedido = mode; recentCfgUntil = Date.now() + 45000;
       const r = await apiPost({ action: "updateConfig", key: "somPedido", value: mode });
       if (r?.ok) { LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config); broadcastEcossistema(); toast("SOM DE ALERTA SALVO!"); }
       else toast("ERRO AO SALVAR SOM", true);
     }
   }
 
-  /* AUTENTICAÇÃO SSO INSTANTÂNEA (0MS VIA CACHE), BROADCAST & POLLING (4S) */
   function broadcastEcossistema() {
     const ts = String(Date.now());
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(PUBLIC_DATA)); } catch (e) {}
@@ -983,9 +755,7 @@
     } catch (e) {}
   }
   async function persistFinCfg() {
-    PUBLIC_DATA.config = PUBLIC_DATA.config || {};
-    PUBLIC_DATA.config.finConfig = JSON.stringify(FIN_CFG);
-    recentCfgUntil = Date.now() + 18000;
+    PUBLIC_DATA.config = PUBLIC_DATA.config || {}; PUBLIC_DATA.config.finConfig = JSON.stringify(FIN_CFG); recentCfgUntil = Date.now() + 45000;
     const r = await apiPost({ action: "updateConfig", key: "finConfig", value: PUBLIC_DATA.config.finConfig });
     if (r?.ok) { LAST_SNAP_FIN = ""; broadcastEcossistema(); renderFinanceiro(); }
     return r;
@@ -994,61 +764,36 @@
   function hydrateFromCacheInstant() {
     try {
       const pubRaw = localStorage.getItem(CACHE_KEY);
-      if (pubRaw) {
-        const p = JSON.parse(pubRaw);
-        if (p && p.ok) {
-          PUBLIC_DATA = p;
-          loadFinCfgFromConfig(PUBLIC_DATA.config);
-          if (PUBLIC_DATA.config?.somPedido) selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase();
-        }
-      }
+      if (pubRaw) { const p = JSON.parse(pubRaw); if (p && p.ok) { PUBLIC_DATA = p; loadFinCfgFromConfig(PUBLIC_DATA.config); if (PUBLIC_DATA.config?.somPedido) selectedSoundMode = String(PUBLIC_DATA.config.somPedido).trim().toLowerCase(); } }
       const teleRaw = localStorage.getItem(TELE_CACHE_KEY);
-      if (teleRaw) {
-        const t = JSON.parse(teleRaw);
-        if (t && (Array.isArray(t.pedidos) || Array.isArray(t.saidas))) {
-          TELE_DATA = t;
-          if (Array.isArray(t.pedidos)) { knownOrderIds = new Set(t.pedidos.map(p => String(p.id || "").trim()).filter(Boolean)); firstTeleLoad = false; }
-        }
-      }
+      if (teleRaw) { const t = JSON.parse(teleRaw); if (t && (Array.isArray(t.pedidos) || Array.isArray(t.saidas))) { TELE_DATA = t; if (Array.isArray(t.pedidos)) { knownOrderIds = new Set(t.pedidos.map(p => String(p.id || "").trim()).filter(Boolean)); firstTeleLoad = false; } } }
     } catch (e) {}
   }
 
   function openSupAppInstant() {
-    document.getElementById("login-screen").style.display = "none";
-    document.getElementById("sup-app").style.display = "block";
-    renderSoundButtons();
-    renderAll(true);
-    setSyncStatus("syncing", "SYNC...");
+    document.getElementById("login-screen").style.display = "none"; document.getElementById("sup-app").style.display = "block";
+    renderSoundButtons(); renderAll(true); setSyncStatus("syncing", "SYNC...");
     gardoPageView("/suporte", "GARDO BURGER — Suporte");
     if (!syncInterval) syncInterval = setInterval(() => { if (!isSyncing && !document.hidden) recarregarTudo(false); }, 4000);
   }
 
   async function doLogin() {
-    const pin = document.getElementById("pin-input").value.trim();
-    if (!pin) { toast("DIGITE A SENHA", true); return; }
-    const btn = document.getElementById("btn-login");
-    if (btn) { btn.disabled = true; btn.textContent = "⏳ VALIDANDO..."; }
-    ADMIN_PIN = pin;
-    const teleRes = await apiPost({ action: "getTelemetria" });
+    const pin = document.getElementById("pin-input").value.trim(); if (!pin) { toast("DIGITE A SENHA", true); return; }
+    const btn = document.getElementById("btn-login"); if (btn) { btn.disabled = true; btn.textContent = "⏳ VALIDANDO..."; }
+    ADMIN_PIN = pin; const teleRes = await apiPost({ action: "getTelemetria" });
     if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR SUPORTE"; }
     if (!teleRes || !teleRes.ok) { ADMIN_PIN = ""; toast(teleRes?.error || "SENHA INCORRETA", true); return; }
     try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {}
-    TELE_DATA = teleRes;
-    try { localStorage.setItem(TELE_CACHE_KEY, JSON.stringify(TELE_DATA)); } catch (e) {}
+    TELE_DATA = teleRes; try { localStorage.setItem(TELE_CACHE_KEY, JSON.stringify(TELE_DATA)); } catch (e) {}
     if (Array.isArray(teleRes.pedidos)) { knownOrderIds = new Set(teleRes.pedidos.map(p => String(p.id || "").trim()).filter(Boolean)); firstTeleLoad = false; }
-    openSupAppInstant();
-    toast("ACESSO LIBERADO!");
-    recarregarTudo(false);
+    openSupAppInstant(); toast("ACESSO LIBERADO!"); recarregarTudo(false);
   }
 
   function logoutSupSession() {
-    ADMIN_PIN = "";
-    try { localStorage.removeItem(ADM_SSO_KEY); } catch (e) {}
+    ADMIN_PIN = ""; try { localStorage.removeItem(ADM_SSO_KEY); } catch (e) {}
     if (syncInterval) { clearInterval(syncInterval); syncInterval = null; }
-    document.getElementById("sup-app").style.display = "none";
-    document.getElementById("login-screen").style.display = "flex";
-    document.getElementById("pin-input").value = "";
-    toast("SESSÃO ENCERRADA.");
+    document.getElementById("sup-app").style.display = "none"; document.getElementById("login-screen").style.display = "flex";
+    document.getElementById("pin-input").value = ""; toast("SESSÃO ENCERRADA.");
   }
 
   async function recarregarTudo(showToast) {
@@ -1060,7 +805,9 @@
       ]);
       if (teleRes && !teleRes.ok && String(teleRes.error || "").toLowerCase().includes("senha")) { logoutSupSession(); return; }
       if (pubRes?.ok) {
-        if (Date.now() < recentCfgUntil && PUBLIC_DATA.config) pubRes.config = Object.assign({}, pubRes.config, PUBLIC_DATA.config);
+        if (Date.now() < recentCfgUntil && PUBLIC_DATA.config) {
+          pubRes.config = Object.assign({}, pubRes.config, { modoManual: PUBLIC_DATA.config.modoManual, finConfig: PUBLIC_DATA.config.finConfig, somPedido: PUBLIC_DATA.config.somPedido });
+        }
         PUBLIC_DATA = pubRes;
         if (Date.now() >= recentCfgUntil) {
           loadFinCfgFromConfig(PUBLIC_DATA.config);
@@ -1069,8 +816,7 @@
         try { localStorage.setItem(CACHE_KEY, JSON.stringify(PUBLIC_DATA)); } catch (e) {}
       }
       if (teleRes?.ok) {
-        TELE_DATA = teleRes;
-        try { localStorage.setItem(TELE_CACHE_KEY, JSON.stringify(TELE_DATA)); } catch (e) {}
+        TELE_DATA = teleRes; try { localStorage.setItem(TELE_CACHE_KEY, JSON.stringify(TELE_DATA)); } catch (e) {}
         if (Array.isArray(teleRes.pedidos)) {
           const ids = teleRes.pedidos.map(p => String(p.id || "").trim()).filter(Boolean);
           if (firstTeleLoad) { knownOrderIds = new Set(ids); firstTeleLoad = false; }
@@ -1086,32 +832,21 @@
   window.addEventListener("storage", ev => { if (ADMIN_PIN && ev.key === SYNC_PULSE_KEY) recarregarTudo(false); });
 
   function openTab(id, btn) {
-    document.querySelectorAll(".s-panel").forEach(p => p.classList.remove("active"));
-    document.querySelectorAll(".s-tab").forEach(b => b.classList.remove("active"));
-    document.getElementById("tab-" + id)?.classList.add("active");
-    btn?.classList.add("active");
+    document.querySelectorAll(".s-panel").forEach(p => p.classList.remove("active")); document.querySelectorAll(".s-tab").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-" + id)?.classList.add("active"); btn?.classList.add("active");
     const sb = document.getElementById("sup-scroll-body"); if (sb) sb.scrollTop = 0;
-    if (id === "financeiro") renderFinanceiro();
-    else if (id === "frete") { simularFreteLive(); updatePagBankBadge(); }
+    if (id === "financeiro") renderFinanceiro(); else if (id === "frete") { simularFreteLive(); updatePagBankBadge(); }
   }
   function renderAll(force) {
     const snapFin = JSON.stringify({ p: TELE_DATA.pedidos, s: TELE_DATA.saidas, fc2: FIN_CFG, fp: finPeriod, fi: finCustomIni, ff: finCustomFim, fc: finCompareMode });
     if (force || snapFin !== LAST_SNAP_FIN) { LAST_SNAP_FIN = snapFin; renderFinanceiro(); }
     const snapEst = JSON.stringify({ i: TELE_DATA.insumos, p: TELE_DATA.precificacao, f: estStatusFilter });
-    if (force || snapEst !== LAST_SNAP_ESTOQUE) {
-      LAST_SNAP_ESTOQUE = snapEst;
-      if (force || !isEditingSection("inv-panel")) renderEstoquePrecif();
-    }
+    if (force || snapEst !== LAST_SNAP_ESTOQUE) { LAST_SNAP_ESTOQUE = snapEst; if (force || !isEditingSection("inv-panel")) renderEstoquePrecif(); }
     const snapCfg = JSON.stringify(PUBLIC_DATA.config || {});
-    if (force || snapCfg !== LAST_SNAP_CFG) {
-      LAST_SNAP_CFG = snapCfg;
-      if (force || (!isEditingSection("tab-horarios") && !isEditingSection("tab-frete"))) renderHorariosFrete();
-    }
+    if (force || snapCfg !== LAST_SNAP_CFG) { LAST_SNAP_CFG = snapCfg; if (force || (!isEditingSection("tab-horarios") && !isEditingSection("tab-frete"))) renderHorariosFrete(); }
   }
 
-  /* =========================================================================
-     ABA 1: TERMINAL FINANCEIRO COMPLETO
-     ========================================================================= */
+  /* FINANCEIRO */
   function isoTodaySp() { return new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); }
   function shiftIso(iso, delta) { const [y, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d + delta)).toISOString().slice(0, 10); }
   function normAnyDate(raw) { if (raw == null || raw === "") return ""; if (raw instanceof Date && !isNaN(raw)) return raw.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); const s = String(raw).trim(); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10); const br = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/); if (br) return `${br[3].length===2?"20"+br[3]:br[3]}-${br[2].padStart(2,"0")}-${br[1].padStart(2,"0")}`; const dt = new Date(s); return !isNaN(dt) ? dt.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }) : ""; }
@@ -1121,99 +856,34 @@
   function applyCustomFinPeriod() { finCustomIni = document.getElementById("fin-dt-ini")?.value || ""; finCustomFim = document.getElementById("fin-dt-fim")?.value || ""; if (!finCustomIni || !finCustomFim) { toast("SELECIONE AS DATAS", true); return; } finPeriod = "custom"; renderFinanceiro(); }
   function toggleFinCompare() { finCompareMode = !finCompareMode; document.getElementById("fin-btn-cmp")?.classList.toggle("cmp-on", finCompareMode); renderFinanceiro(); }
   function toggleOutroMotivo() { const w = document.getElementById("ret-outro-wrap"); if (w) w.style.display = document.getElementById("ret-motivo")?.value === "OUTROS" ? "flex" : "none"; }
-
-  function setMovMode(mode) {
-    movMode = mode;
-    document.getElementById("mov-btn-saida").classList.toggle("active", mode === "saida");
-    document.getElementById("mov-btn-aporte").classList.toggle("active", mode === "aporte");
-    document.getElementById("mov-btn-aplic").classList.toggle("active", mode === "aplic");
-    document.getElementById("mov-cat-wrap").style.display = mode === "saida" ? "flex" : "none";
-    document.getElementById("mov-aplic-wrap").style.display = mode === "aplic" ? "flex" : "none";
-    document.getElementById("ret-outro-wrap").style.display = (mode === "saida" && document.getElementById("ret-motivo").value === "OUTROS") ? "flex" : "none";
-    const btn = document.getElementById("btn-save-ret");
-    if (mode === "saida") { btn.className = "sup-act row orange"; btn.textContent = "💸 REGISTRAR SAÍDA NO CAIXA"; }
-    else if (mode === "aporte") { btn.className = "sup-act row green"; btn.textContent = "💰 REGISTRAR APORTE / ENTRADA"; }
-    else { btn.className = "sup-act row blue"; btn.textContent = "🏦 REGISTRAR NA RESERVA / APLICAÇÃO"; }
-  }
-
-  function abrirModalMetaFin() {
-    document.getElementById("cfg-meta-mes").value = fmtNum(FIN_CFG.metaMes || 15000);
-    document.getElementById("cfg-custo-fixo").value = fmtNum(FIN_CFG.custoFixo || 2500);
-    document.getElementById("cfg-dias-op").value = Number(FIN_CFG.diasOp || 22);
-    document.getElementById("cfg-caixa-ini").value = fmtNum(FIN_CFG.caixaInicial || 0);
-    document.getElementById("meta-fin-modal").classList.add("open");
-  }
+  function setMovMode(mode) { movMode = mode; document.getElementById("mov-btn-saida").classList.toggle("active", mode === "saida"); document.getElementById("mov-btn-aporte").classList.toggle("active", mode === "aporte"); document.getElementById("mov-btn-aplic").classList.toggle("active", mode === "aplic"); document.getElementById("mov-cat-wrap").style.display = mode === "saida" ? "flex" : "none"; document.getElementById("mov-aplic-wrap").style.display = mode === "aplic" ? "flex" : "none"; document.getElementById("ret-outro-wrap").style.display = (mode === "saida" && document.getElementById("ret-motivo").value === "OUTROS") ? "flex" : "none"; const btn = document.getElementById("btn-save-ret"); if (mode === "saida") { btn.className = "sup-act row orange"; btn.textContent = "💸 REGISTRAR SAÍDA NO CAIXA"; } else if (mode === "aporte") { btn.className = "sup-act row green"; btn.textContent = "💰 REGISTRAR APORTE / ENTRADA"; } else { btn.className = "sup-act row blue"; btn.textContent = "🏦 REGISTRAR NA RESERVA / APLICAÇÃO"; } }
+  function abrirModalMetaFin() { document.getElementById("cfg-meta-mes").value = fmtNum(FIN_CFG.metaMes || 15000); document.getElementById("cfg-custo-fixo").value = fmtNum(FIN_CFG.custoFixo || 2500); document.getElementById("cfg-dias-op").value = Number(FIN_CFG.diasOp || 22); document.getElementById("cfg-caixa-ini").value = fmtNum(FIN_CFG.caixaInicial || 0); document.getElementById("meta-fin-modal").classList.add("open"); }
   function fecharModalMetaFin() { document.getElementById("meta-fin-modal").classList.remove("open"); }
-  async function salvarMetaFin() {
-    FIN_CFG.metaMes = Math.max(0, parseDec(document.getElementById("cfg-meta-mes").value));
-    FIN_CFG.custoFixo = Math.max(0, parseDec(document.getElementById("cfg-custo-fixo").value));
-    FIN_CFG.diasOp = Math.max(1, Math.min(31, parseInt(document.getElementById("cfg-dias-op").value, 10) || 22));
-    FIN_CFG.caixaInicial = parseDec(document.getElementById("cfg-caixa-ini").value);
-    const btn = document.getElementById("btn-save-meta-fin"); if (btn) btn.disabled = true;
-    const r = await persistFinCfg();
-    if (btn) btn.disabled = false;
-    if (!r?.ok) { toast("ERRO AO SALVAR METAS", true); return; }
-    fecharModalMetaFin(); toast("METAS & CUSTO FIXO SALVOS!");
-  }
+  async function salvarMetaFin() { FIN_CFG.metaMes = Math.max(0, parseDec(document.getElementById("cfg-meta-mes").value)); FIN_CFG.custoFixo = Math.max(0, parseDec(document.getElementById("cfg-custo-fixo").value)); FIN_CFG.diasOp = Math.max(1, Math.min(31, parseInt(document.getElementById("cfg-dias-op").value, 10) || 22)); FIN_CFG.caixaInicial = parseDec(document.getElementById("cfg-caixa-ini").value); const btn = document.getElementById("btn-save-meta-fin"); if (btn) btn.disabled = true; const r = await persistFinCfg(); if (btn) btn.disabled = false; if (!r?.ok) { toast("ERRO AO SALVAR METAS", true); return; } fecharModalMetaFin(); toast("METAS & CUSTO FIXO SALVOS!"); }
 
   function buildFinancialSnapshot() {
     const range = getFinRange(), inRange = rawD => range.days === 0 || (normAnyDate(rawD) >= range.ini && normAnyDate(rawD) <= range.fim);
     const allValidPeds = (TELE_DATA.pedidos || []).filter(p => String(p.status || "").trim().toUpperCase() !== "CANCELADO");
     const allSaidas = (TELE_DATA.saidas || []).map((s, idx) => Object.assign({ _idx: idx }, s));
     const allMovs = Array.isArray(FIN_CFG.movs) ? FIN_CFG.movs : [];
-
-    const peds = allValidPeds.filter(p => inRange(p.data || p.dataHora));
-    const saidas = allSaidas.filter(s => inRange(s.data || s.dataHora));
-    const recBruta = peds.reduce((a, p) => a + parseDec(p.total || p.valor), 0);
-    const totSaidas = saidas.reduce((a, s) => a + parseDec(s.valor), 0);
-    const recLiquida = recBruta - totSaidas;
-    const margemPct = recBruta > 0 ? (recLiquida / recBruta) * 100 : 0;
-    const ticketMedio = peds.length > 0 ? recBruta / peds.length : 0;
-
+    const peds = allValidPeds.filter(p => inRange(p.data || p.dataHora)), saidas = allSaidas.filter(s => inRange(s.data || s.dataHora));
+    const recBruta = peds.reduce((a, p) => a + parseDec(p.total || p.valor), 0), totSaidas = saidas.reduce((a, s) => a + parseDec(s.valor), 0), recLiquida = recBruta - totSaidas, margemPct = recBruta > 0 ? (recLiquida / recBruta) * 100 : 0, ticketMedio = peds.length > 0 ? recBruta / peds.length : 0;
     let mixPix = 0, mixCard = 0, mixCash = 0;
-    peds.forEach(p => {
-      const pg = String(p.pagamento || "").toUpperCase(), tot = parseDec(p.total || p.valor);
-      if (pg.includes("PIX")) mixPix += tot;
-      else if (pg.includes("CART") || pg.includes("CRÉD") || pg.includes("DÉB") || pg.includes("PAGBANK")) mixCard += tot;
-      else if (pg.includes("DINH")) mixCash += tot;
-      else mixPix += tot;
-    });
-
-    const totalEntradasAll = allValidPeds.reduce((a, p) => a + parseDec(p.total || p.valor), 0);
-    const totalSaidasAll = allSaidas.reduce((a, s) => a + parseDec(s.valor), 0);
+    peds.forEach(p => { const pg = String(p.pagamento || "").toUpperCase(), tot = parseDec(p.total || p.valor); if (pg.includes("PIX")) mixPix += tot; else if (pg.includes("CART") || pg.includes("CRÉD") || pg.includes("DÉB") || pg.includes("PAGBANK")) mixCard += tot; else if (pg.includes("DINH")) mixCash += tot; else mixPix += tot; });
+    const totalEntradasAll = allValidPeds.reduce((a, p) => a + parseDec(p.total || p.valor), 0), totalSaidasAll = allSaidas.reduce((a, s) => a + parseDec(s.valor), 0);
     let totalAportes = 0, totalReserva = 0;
-    allMovs.forEach(m => {
-      const v = Number(m.valor || 0);
-      if (m.tipo === "APORTE") totalAportes += v;
-      else if (m.tipo === "APLICAR") totalReserva += v;
-      else if (m.tipo === "RESGATAR") totalReserva -= v;
-    });
+    allMovs.forEach(m => { const v = Number(m.valor || 0); if (m.tipo === "APORTE") totalAportes += v; else if (m.tipo === "APLICAR") totalReserva += v; else if (m.tipo === "RESGATAR") totalReserva -= v; });
     const caixaReal = Number(FIN_CFG.caixaInicial || 0) + totalEntradasAll + totalAportes - totalSaidasAll - totalReserva;
-
-    const hoje = isoTodaySp(), ym = hoje.slice(0, 7), diaHoje = Number(hoje.slice(8, 10));
-    const totalDiasMes = new Date(Number(hoje.slice(0, 4)), Number(hoje.slice(5, 7)), 0).getDate();
-    const pedsMes = allValidPeds.filter(p => normAnyDate(p.data || p.dataHora).startsWith(ym));
-    const saidasMes = allSaidas.filter(s => normAnyDate(s.data || s.dataHora).startsWith(ym));
-    const fatMes = pedsMes.reduce((a, p) => a + parseDec(p.total || p.valor), 0);
-    const saiMes = saidasMes.reduce((a, s) => a + parseDec(s.valor), 0);
-    const liqMes = fatMes - saiMes;
-    const diasComVendaMes = new Set(pedsMes.map(p => normAnyDate(p.data || p.dataHora))).size;
-    const avgDiaMes = diasComVendaMes > 0 ? fatMes / diasComVendaMes : 0;
-    const diasOpMes = Math.max(1, Number(FIN_CFG.diasOp || 22));
-    const propElapsed = Math.max(1, Math.round((diaHoje / totalDiasMes) * diasOpMes));
-    const diasOpRest = Math.max(1, diasOpMes - Math.min(diasOpMes - 1, Math.max(diasComVendaMes, propElapsed - 1)));
-    const metaMes = Number(FIN_CFG.metaMes || 15000);
-    const faltaMeta = Math.max(0, metaMes - fatMes);
-    const needDay = faltaMeta / diasOpRest;
-    const tkMes = pedsMes.length > 0 ? fatMes / pedsMes.length : (ticketMedio || 45);
-    const needOrdDay = tkMes > 0 ? Math.ceil(needDay / tkMes) : 0;
-    const projMes = avgDiaMes > 0 ? fatMes + (avgDiaMes * diasOpRest) : fatMes;
-
+    const hoje = isoTodaySp(), ym = hoje.slice(0, 7), diaHoje = Number(hoje.slice(8, 10)), totalDiasMes = new Date(Number(hoje.slice(0, 4)), Number(hoje.slice(5, 7)), 0).getDate();
+    const pedsMes = allValidPeds.filter(p => normAnyDate(p.data || p.dataHora).startsWith(ym)), saidasMes = allSaidas.filter(s => normAnyDate(s.data || s.dataHora).startsWith(ym));
+    const fatMes = pedsMes.reduce((a, p) => a + parseDec(p.total || p.valor), 0), saiMes = saidasMes.reduce((a, s) => a + parseDec(s.valor), 0), liqMes = fatMes - saiMes;
+    const diasComVendaMes = new Set(pedsMes.map(p => normAnyDate(p.data || p.dataHora))).size, avgDiaMes = diasComVendaMes > 0 ? fatMes / diasComVendaMes : 0;
+    const diasOpMes = Math.max(1, Number(FIN_CFG.diasOp || 22)), propElapsed = Math.max(1, Math.round((diaHoje / totalDiasMes) * diasOpMes)), diasOpRest = Math.max(1, diasOpMes - Math.min(diasOpMes - 1, Math.max(diasComVendaMes, propElapsed - 1)));
+    const metaMes = Number(FIN_CFG.metaMes || 15000), faltaMeta = Math.max(0, metaMes - fatMes), needDay = faltaMeta / diasOpRest, tkMes = pedsMes.length > 0 ? fatMes / pedsMes.length : (ticketMedio || 45), needOrdDay = tkMes > 0 ? Math.ceil(needDay / tkMes) : 0, projMes = avgDiaMes > 0 ? fatMes + (avgDiaMes * diasOpRest) : fatMes;
     const ini7 = shiftIso(hoje, -6), fimPrev7 = shiftIso(ini7, -1), iniPrev7 = shiftIso(fimPrev7, -6);
     const rev7 = allValidPeds.filter(p => { const d = normAnyDate(p.data || p.dataHora); return d >= ini7 && d <= hoje; }).reduce((a, p) => a + parseDec(p.total || p.valor), 0);
     const revPrev7 = allValidPeds.filter(p => { const d = normAnyDate(p.data || p.dataHora); return d >= iniPrev7 && d <= fimPrev7; }).reduce((a, p) => a + parseDec(p.total || p.valor), 0);
     const trendPct = revPrev7 === 0 ? (rev7 > 0 ? 100 : 0) : ((rev7 - revPrev7) / revPrev7) * 100;
-
     let cmp = null;
     if (finCompareMode && range.days > 0) { const pFim = shiftIso(range.ini, -1), pIni = shiftIso(pFim, -(range.days - 1)), inPrev = rawD => normAnyDate(rawD) >= pIni && normAnyDate(rawD) <= pFim; const prevB = allValidPeds.filter(p => inPrev(p.data || p.dataHora)).reduce((a, p) => a + parseDec(p.total || p.valor), 0), prevS = allSaidas.filter(s => inPrev(s.data || s.dataHora)).reduce((a, s) => a + parseDec(s.valor), 0), prevL = prevB - prevS, pct = (c, p) => p === 0 ? (c > 0 ? 100 : 0) : ((c - p) / Math.abs(p)) * 100; cmp = { dB: pct(recBruta, prevB), dS: pct(totSaidas, prevS), dL: pct(recLiquida, prevL) }; }
     const dayMap = {}; peds.forEach(p => { const d = normAnyDate(p.data || p.dataHora) || hoje; dayMap[d] = dayMap[d] || { in: 0, out: 0 }; dayMap[d].in += parseDec(p.total || p.valor); }); saidas.forEach(s => { const d = normAnyDate(s.data || s.dataHora) || hoje; dayMap[d] = dayMap[d] || { in: 0, out: 0 }; dayMap[d].out += parseDec(s.valor); });
@@ -1221,181 +891,66 @@
     const prodRev = {}; peds.forEach(p => extractOrderItems(p).forEach(it => { const nm = String(it.name || "").toUpperCase(); if (nm) prodRev[nm] = (prodRev[nm] || 0) + (Number(it.price || 0) * Number(it.qty || 1)); }));
     const catOut = {}; saidas.forEach(s => { const c = String(s.categoria || "OUTROS").toUpperCase(); catOut[c] = (catOut[c] || 0) + parseDec(s.valor); });
     const lancamentos = [...peds.map(p => ({ data: normAnyDate(p.data || p.dataHora), tipo: "ENTRADA", titulo: `${p.id || ""} • ${p.cliente || ""}`.trim(), categoria: `${p.canal || "SITE"} • ${p.pagamento || ""}`, valor: parseDec(p.total || p.valor) })), ...saidas.map(s => ({ data: normAnyDate(s.data || s.dataHora), tipo: "SAÍDA", titulo: s.descricao || "RETIRADA", categoria: s.categoria || "OUTROS", valor: parseDec(s.valor) }))].sort((a, b) => (b.data || "").localeCompare(a.data || ""));
-
-    return {
-      range, peds, saidas, recBruta, totSaidas, recLiquida, margemPct, ticketMedio, cmp, dailyRows,
-      mixPix, mixCard, mixCash, caixaReal, totalReserva, trendPct,
-      fatMes, liqMes, metaMes, avgDiaMes, diasOpRest, needDay, needOrdDay, projMes,
-      topUp: Object.entries(prodRev).sort((a, b) => b[1] - a[1]),
-      topDown: Object.entries(catOut).sort((a, b) => b[1] - a[1]),
-      lancamentos
-    };
+    return { range, peds, saidas, recBruta, totSaidas, recLiquida, margemPct, ticketMedio, cmp, dailyRows, mixPix, mixCard, mixCash, caixaReal, totalReserva, trendPct, fatMes, liqMes, metaMes, avgDiaMes, diasOpRest, needDay, needOrdDay, projMes, topUp: Object.entries(prodRev).sort((a, b) => b[1] - a[1]), topDown: Object.entries(catOut).sort((a, b) => b[1] - a[1]), lancamentos };
   }
 
   function renderFinanceiro() {
     const s = buildFinancialSnapshot(), dHtml = pct => pct >= 0 ? `<span class="delta-up">▲ +${pct.toFixed(1)}%</span>` : `<span class="delta-down">▼ ${pct.toFixed(1)}%</span>`;
-
-    const cxEl = document.getElementById("fin-caixa-real");
-    cxEl.textContent = fmt(s.caixaReal); cxEl.style.color = s.caixaReal >= 0 ? "#4ade80" : "#f87171";
+    const cxEl = document.getElementById("fin-caixa-real"); cxEl.textContent = fmt(s.caixaReal); cxEl.style.color = s.caixaReal >= 0 ? "#4ade80" : "#f87171";
     document.getElementById("fin-reserva-val").textContent = fmt(s.totalReserva);
     const trEl = document.getElementById("fin-trend-val");
-    if (s.trendPct > 1) { trEl.style.color = "#4ade80"; trEl.textContent = `▲ +${s.trendPct.toFixed(0)}%`; }
-    else if (s.trendPct < -1) { trEl.style.color = "#f87171"; trEl.textContent = `▼ ${s.trendPct.toFixed(0)}%`; }
-    else { trEl.style.color = "#fbbf24"; trEl.textContent = "▬ 0%"; }
-
+    if (s.trendPct > 1) { trEl.style.color = "#4ade80"; trEl.textContent = `▲ +${s.trendPct.toFixed(0)}%`; } else if (s.trendPct < -1) { trEl.style.color = "#f87171"; trEl.textContent = `▼ ${s.trendPct.toFixed(0)}%`; } else { trEl.style.color = "#fbbf24"; trEl.textContent = "▬ 0%"; }
     const metaPct = s.metaMes > 0 ? Math.min(100, (s.fatMes / s.metaMes) * 100) : 0;
-    document.getElementById("fin-meta-lbl").textContent = `META MÊS: ${fmt(s.fatMes)} / ${fmt(s.metaMes)}`;
-    document.getElementById("fin-meta-pct").textContent = `${metaPct.toFixed(1)}%`;
-    document.getElementById("fin-meta-bar").style.width = `${metaPct.toFixed(1)}%`;
-
-    const cf = Number(FIN_CFG.custoFixo || 0);
-    const bePct = cf > 0 ? Math.min(100, Math.max(0, (s.liqMes / cf) * 100)) : 100;
-    const faltaBe = Math.max(0, cf - s.liqMes);
-    document.getElementById("fin-be-lbl").textContent = `CUSTO FIXO: ${fmt(cf)}`;
-    const beSt = document.getElementById("fin-be-st");
-    if (faltaBe <= 0) { beSt.style.color = "#4ade80"; beSt.textContent = `✓ PAGO (+${fmt(s.liqMes - cf)})`; }
-    else { beSt.style.color = "#fbbf24"; beSt.textContent = `FALTAM ${fmt(faltaBe)}`; }
+    document.getElementById("fin-meta-lbl").textContent = `META MÊS: ${fmt(s.fatMes)} / ${fmt(s.metaMes)}`; document.getElementById("fin-meta-pct").textContent = `${metaPct.toFixed(1)}%`; document.getElementById("fin-meta-bar").style.width = `${metaPct.toFixed(1)}%`;
+    const cf = Number(FIN_CFG.custoFixo || 0), bePct = cf > 0 ? Math.min(100, Math.max(0, (s.liqMes / cf) * 100)) : 100, faltaBe = Math.max(0, cf - s.liqMes);
+    document.getElementById("fin-be-lbl").textContent = `CUSTO FIXO: ${fmt(cf)}`; const beSt = document.getElementById("fin-be-st");
+    if (faltaBe <= 0) { beSt.style.color = "#4ade80"; beSt.textContent = `✓ PAGO (+${fmt(s.liqMes - cf)})`; } else { beSt.style.color = "#fbbf24"; beSt.textContent = `FALTAM ${fmt(faltaBe)}`; }
     document.getElementById("fin-be-bar").style.width = `${bePct.toFixed(1)}%`;
-
-    document.getElementById("fin-need-day").textContent = fmt(s.needDay);
-    document.getElementById("fin-need-ord").textContent = `${s.needOrdDay} ped/dia`;
-    document.getElementById("fin-proj-mes").textContent = fmt(s.projMes);
-    document.getElementById("fin-proj-sub").textContent = s.projMes >= s.metaMes ? "🟢 Bate a meta" : "🟡 Acelerar";
-    document.getElementById("fin-avg-day").textContent = fmt(s.avgDiaMes);
-    document.getElementById("fin-days-rem").textContent = `${s.diasOpRest}d rest.`;
-
+    document.getElementById("fin-need-day").textContent = fmt(s.needDay); document.getElementById("fin-need-ord").textContent = `${s.needOrdDay} ped/dia`;
+    document.getElementById("fin-proj-mes").textContent = fmt(s.projMes); document.getElementById("fin-proj-sub").textContent = s.projMes >= s.metaMes ? "🟢 Bate a meta" : "🟡 Acelerar";
+    document.getElementById("fin-avg-day").textContent = fmt(s.avgDiaMes); document.getElementById("fin-days-rem").textContent = `${s.diasOpRest}d rest.`;
     document.getElementById("fin-bruta").textContent = fmt(s.recBruta); document.getElementById("fin-bruta-sub").innerHTML = `${s.peds.length} pedidos${s.cmp ? " • " + dHtml(s.cmp.dB) : ""}`;
     document.getElementById("fin-saidas").textContent = fmt(s.totSaidas); document.getElementById("fin-saidas-sub").innerHTML = `${s.saidas.length} saídas${s.cmp ? " • " + dHtml(s.cmp.dS) : ""}`;
     const liqEl = document.getElementById("fin-liquida"); liqEl.textContent = fmt(s.recLiquida); liqEl.style.color = s.recLiquida >= 0 ? "#F5A623" : "#ef4444";
     document.getElementById("fin-liquida-sub").innerHTML = `Ticket: ${fmt(s.ticketMedio)}${s.cmp ? " • " + dHtml(s.cmp.dL) : ""}`;
-    document.getElementById("fin-margem").textContent = s.margemPct.toFixed(1).replace(".", ",") + "%";
-    document.getElementById("fin-margem-sub").textContent = s.margemPct >= 25 ? "🟢 Saudável" : (s.margemPct > 0 ? "🟡 Atenção" : "🔴 Pressionado");
-
-    document.getElementById("fin-mix-pix").textContent = fmt(s.mixPix);
-    document.getElementById("fin-mix-card").textContent = fmt(s.mixCard);
-    document.getElementById("fin-mix-cash").textContent = fmt(s.mixCash);
-
+    document.getElementById("fin-margem").textContent = s.margemPct.toFixed(1).replace(".", ",") + "%"; document.getElementById("fin-margem-sub").textContent = s.margemPct >= 25 ? "🟢 Saudável" : (s.margemPct > 0 ? "🟡 Atenção" : "🔴 Pressionado");
+    document.getElementById("fin-mix-pix").textContent = fmt(s.mixPix); document.getElementById("fin-mix-card").textContent = fmt(s.mixCard); document.getElementById("fin-mix-cash").textContent = fmt(s.mixCash);
     const days = s.dailyRows.slice(-14), chartBox = document.getElementById("fin-chart-svg");
     if (!days.length) chartBox.innerHTML = `<div style="text-align:center; color:var(--muted); padding:18px; font-size:12px;">Sem movimentações neste período.</div>`;
-    else {
-      const maxVal = Math.max(...days.map(d => Math.max(d.in, d.out)), 50), colW = 48, padL = 12, svgW = Math.max(300, days.length * colW + padL * 2), svgH = 158, baseY = 128, maxH = 102;
-      let bars = "", pts = [];
-      days.forEach((d, idx) => { const x = padL + idx * colW, hIn = Math.round((d.in/maxVal)*maxH), hOut = Math.round((d.out/maxVal)*maxH), yNet = baseY - Math.round((Math.max(0,d.net)/maxVal)*maxH); pts.push(`${x+16},${yNet}`); bars += `<rect x="${x+3}" y="${baseY-hIn}" width="11" height="${hIn}" rx="3" fill="#22c55e"/><rect x="${x+17}" y="${baseY-hOut}" width="11" height="${hOut}" rx="3" fill="#ef4444"/><text x="${x+16}" y="${baseY+16}" fill="#b8b8c6" font-size="9.5" font-weight="700" text-anchor="middle">${d.data.slice(8,10)}/${d.data.slice(5,7)}</text>`; });
-      chartBox.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" style="display:block; margin:0 auto;"><line x1="6" y1="${baseY}" x2="${svgW-6}" y2="${baseY}" stroke="#26262f" stroke-width="1.5"/>${bars}${pts.length>1?`<polyline fill="none" stroke="#F5A623" stroke-width="2.2" points="${pts.join(" ")}"/>`:""}</svg>`;
-    }
+    else { const maxVal = Math.max(...days.map(d => Math.max(d.in, d.out)), 50), colW = 48, padL = 12, svgW = Math.max(300, days.length * colW + padL * 2), svgH = 158, baseY = 128, maxH = 102; let bars = "", pts = []; days.forEach((d, idx) => { const x = padL + idx * colW, hIn = Math.round((d.in/maxVal)*maxH), hOut = Math.round((d.out/maxVal)*maxH), yNet = baseY - Math.round((Math.max(0,d.net)/maxVal)*maxH); pts.push(`${x+16},${yNet}`); bars += `<rect x="${x+3}" y="${baseY-hIn}" width="11" height="${hIn}" rx="3" fill="#22c55e"/><rect x="${x+17}" y="${baseY-hOut}" width="11" height="${hOut}" rx="3" fill="#ef4444"/><text x="${x+16}" y="${baseY+16}" fill="#b8b8c6" font-size="9.5" font-weight="700" text-anchor="middle">${d.data.slice(8,10)}/${d.data.slice(5,7)}</text>`; }); chartBox.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" style="display:block; margin:0 auto;"><line x1="6" y1="${baseY}" x2="${svgW-6}" y2="${baseY}" stroke="#26262f" stroke-width="1.5"/>${bars}${pts.length>1?`<polyline fill="none" stroke="#F5A623" stroke-width="2.2" points="${pts.join(" ")}"/>`:""}</svg>`; }
     document.getElementById("fin-pull-up").innerHTML = s.topUp.length ? s.topUp.slice(0,4).map(([n,v]) => `<div class="xp-thermo-item"><span>🍔 ${esc(n)}</span><span style="color:#4ade80;">+${fmt(v)}</span></div>`).join("") : `<div style="font-size:11.5px; color:var(--muted);">Aguardando vendas.</div>`;
     document.getElementById("fin-pull-down").innerHTML = s.topDown.length ? s.topDown.slice(0,4).map(([c,v]) => `<div class="xp-thermo-item"><span>💸 ${esc(c)}</span><span style="color:#f87171;">-${fmt(v)}</span></div>`).join("") : `<div style="font-size:11.5px; color:var(--muted);">Nenhuma saída lançada.</div>`;
-
-    const movs = Array.isArray(FIN_CFG.movs) ? FIN_CFG.movs : [];
-    const movsCard = document.getElementById("fin-movs-card"), movsList = document.getElementById("fin-movs-list");
-    if (movs.length) {
-      movsCard.style.display = "flex";
-      movsList.innerHTML = movs.slice().reverse().map((m, revIdx) => {
-        const realIdx = movs.length - 1 - revIdx;
-        const isAp = m.tipo === "APORTE", isApl = m.tipo === "APLICAR";
-        const cls = isAp ? "st-pago" : (isApl ? "st-info" : "st-pendente");
-        const tagCls = isAp ? "pago" : (isApl ? "info" : "pendente");
-        return `<div class="op-card ${cls}"><div class="op-top"><span class="op-id">${esc(m.desc || m.tipo)}</span><span class="op-tag ${tagCls}">${esc(m.tipo)}</span></div><div style="font-size:11.5px; color:var(--muted); display:flex; justify-content:space-between; align-items:center;"><span>📅 ${esc((m.data||"").split("-").reverse().join("/"))}</span><strong style="color:${isAp?'#4ade80':'#7dd3fc'};">${fmt(m.valor)}</strong></div><button type="button" class="sup-act row red" onclick="excluirMovExtra(${realIdx})">🗑️ EXCLUIR LANÇAMENTO</button></div>`;
-      }).join("");
-    } else { movsCard.style.display = "none"; }
-
+    const movs = Array.isArray(FIN_CFG.movs) ? FIN_CFG.movs : [], movsCard = document.getElementById("fin-movs-card"), movsList = document.getElementById("fin-movs-list");
+    if (movs.length) { movsCard.style.display = "flex"; movsList.innerHTML = movs.slice().reverse().map((m, revIdx) => { const realIdx = movs.length - 1 - revIdx, isAp = m.tipo === "APORTE", isApl = m.tipo === "APLICAR"; return `<div class="op-card ${isAp?'st-pago':(isApl?'st-info':'st-pendente')}"><div class="op-top"><span class="op-id">${esc(m.desc||m.tipo)}</span><span class="op-tag ${isAp?'pago':(isApl?'info':'pendente')}">${esc(m.tipo)}</span></div><div style="font-size:11.5px; color:var(--muted); display:flex; justify-content:space-between; align-items:center;"><span>📅 ${esc((m.data||"").split("-").reverse().join("/"))}</span><strong style="color:${isAp?'#4ade80':'#7dd3fc'};">${fmt(m.valor)}</strong></div><button type="button" class="sup-act row red" onclick="excluirMovExtra(${realIdx})">🗑️ EXCLUIR LANÇAMENTO</button></div>`; }).join(""); } else movsCard.style.display = "none";
     const recCompras = s.saidas.slice().reverse().slice(0, 30);
-    document.getElementById("fin-compras-list").innerHTML = recCompras.length ? recCompras.map(x => `<div class="op-card st-cancelado"><div class="op-top"><span class="op-id">${esc(x.descricao || "SAÍDA")}</span><span class="op-tag cancelado">${esc(x.categoria || "OUTROS")}</span></div><div style="font-size:11.5px; color:var(--muted); display:flex; justify-content:space-between;"><span>📅 ${esc(normAnyDate(x.data || x.dataHora).split("-").reverse().join("/") || "HOJE")}</span><strong style="color:#f87171;">- ${fmt(x.valor)}</strong></div><div class="two-col"><button type="button" class="sup-act row orange" onclick="abrirModalSaida(${x._idx})">✏️ EDITAR</button><button type="button" class="sup-act row red" onclick="excluirSaida(${x._idx})">🗑️ EXCLUIR</button></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12px;">Nenhuma saída registrada neste período.</div>`;
+    document.getElementById("fin-compras-list").innerHTML = recCompras.length ? recCompras.map(x => `<div class="op-card st-cancelado"><div class="op-top"><span class="op-id">${esc(x.descricao||"SAÍDA")}</span><span class="op-tag cancelado">${esc(x.categoria||"OUTROS")}</span></div><div style="font-size:11.5px; color:var(--muted); display:flex; justify-content:space-between;"><span>📅 ${esc(normAnyDate(x.data||x.dataHora).split("-").reverse().join("/")||"HOJE")}</span><strong style="color:#f87171;">- ${fmt(x.valor)}</strong></div><div class="two-col"><button type="button" class="sup-act row orange" onclick="abrirModalSaida(${x._idx})">✏️ EDITAR</button><button type="button" class="sup-act row red" onclick="excluirSaida(${x._idx})">🗑️ EXCLUIR</button></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12px;">Nenhuma saída registrada neste período.</div>`;
   }
 
   async function registrarMovimentacaoCaixa() {
     const desc = document.getElementById("ret-desc").value.trim().toUpperCase(), valor = parseDec(document.getElementById("ret-val").value);
     if (!desc || valor <= 0) { toast("INFORME DESCRIÇÃO E VALOR", true); return; }
     const btn = document.getElementById("btn-save-ret"); if (btn) btn.disabled = true;
-
     if (movMode === "saida") {
       const motSel = document.getElementById("ret-motivo").value, outro = document.getElementById("ret-outro").value.trim().toUpperCase(), categoria = motSel === "OUTROS" ? (outro || "OUTROS") : motSel;
-      const r = await apiPost({ action: "addSaida", categoria, descricao: desc, valor });
-      if (btn) btn.disabled = false;
+      const r = await apiPost({ action: "addSaida", categoria, descricao: desc, valor }); if (btn) btn.disabled = false;
       if (!r?.ok) { toast("ERRO AO REGISTRAR SAÍDA", true); return; }
       TELE_DATA.saidas = TELE_DATA.saidas || []; TELE_DATA.saidas.push({ row: r.row || (TELE_DATA.saidas.length + 2), data: isoTodaySp(), categoria, descricao: desc, valor });
-      ["ret-desc","ret-val","ret-outro"].forEach(id => document.getElementById(id).value = ""); LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("SAÍDA REGISTRADA!");
-      return;
+      ["ret-desc","ret-val","ret-outro"].forEach(id => document.getElementById(id).value = ""); LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("SAÍDA REGISTRADA!"); return;
     }
-
     const tipo = movMode === "aporte" ? "APORTE" : (document.getElementById("aplic-tipo")?.value || "APLICAR");
-    FIN_CFG.movs = Array.isArray(FIN_CFG.movs) ? FIN_CFG.movs : [];
-    FIN_CFG.movs.push({ id: "M" + Date.now(), data: isoTodaySp(), tipo, desc, valor });
-    const r = await persistFinCfg();
-    if (btn) btn.disabled = false;
+    FIN_CFG.movs = Array.isArray(FIN_CFG.movs) ? FIN_CFG.movs : []; FIN_CFG.movs.push({ id: "M" + Date.now(), data: isoTodaySp(), tipo, desc, valor });
+    const r = await persistFinCfg(); if (btn) btn.disabled = false;
     if (!r?.ok) { FIN_CFG.movs.pop(); toast("ERRO AO SALVAR MOVIMENTAÇÃO", true); return; }
-    ["ret-desc","ret-val"].forEach(id => document.getElementById(id).value = "");
-    toast(tipo === "APORTE" ? "APORTE REGISTRADO!" : "RESERVA ATUALIZADA!");
+    ["ret-desc","ret-val"].forEach(id => document.getElementById(id).value = ""); toast(tipo === "APORTE" ? "APORTE REGISTRADO!" : "RESERVA ATUALIZADA!");
   }
-
-  async function excluirMovExtra(idx) {
-    if (!confirm("Excluir este lançamento de aporte/reserva?")) return;
-    const backup = FIN_CFG.movs.slice();
-    FIN_CFG.movs.splice(idx, 1);
-    const r = await persistFinCfg();
-    if (!r?.ok) { FIN_CFG.movs = backup; toast("ERRO AO EXCLUIR", true); return; }
-    toast("LANÇAMENTO EXCLUÍDO!");
-  }
-
-  function abrirModalSaida(idx) {
-    const s = (TELE_DATA.saidas || [])[idx]; if (!s) return;
-    document.getElementById("ed-sai-idx").value = idx;
-    document.getElementById("ed-sai-row").value = s.row || (idx + 2);
-    document.getElementById("ed-sai-lbl").textContent = "LINHA " + (s.row || (idx + 2));
-    document.getElementById("ed-sai-data").value = normAnyDate(s.data || s.dataHora) || isoTodaySp();
-    document.getElementById("ed-sai-val").value = fmtNum(s.valor || 0);
-    document.getElementById("ed-sai-cat").value = (s.categoria || "OUTROS").toUpperCase();
-    document.getElementById("ed-sai-desc").value = (s.descricao || "").toUpperCase();
-    document.getElementById("edit-saida-modal").classList.add("open");
-  }
+  async function excluirMovExtra(idx) { if (!confirm("Excluir este lançamento de aporte/reserva?")) return; const backup = FIN_CFG.movs.slice(); FIN_CFG.movs.splice(idx, 1); const r = await persistFinCfg(); if (!r?.ok) { FIN_CFG.movs = backup; toast("ERRO AO EXCLUIR", true); return; } toast("LANÇAMENTO EXCLUÍDO!"); }
+  function abrirModalSaida(idx) { const s = (TELE_DATA.saidas || [])[idx]; if (!s) return; document.getElementById("ed-sai-idx").value = idx; document.getElementById("ed-sai-row").value = s.row || (idx + 2); document.getElementById("ed-sai-lbl").textContent = "LINHA " + (s.row || (idx + 2)); document.getElementById("ed-sai-data").value = normAnyDate(s.data || s.dataHora) || isoTodaySp(); document.getElementById("ed-sai-val").value = fmtNum(s.valor || 0); document.getElementById("ed-sai-cat").value = (s.categoria || "OUTROS").toUpperCase(); document.getElementById("ed-sai-desc").value = (s.descricao || "").toUpperCase(); document.getElementById("edit-saida-modal").classList.add("open"); }
   function fecharModalSaida() { document.getElementById("edit-saida-modal").classList.remove("open"); }
-  async function salvarEdicaoSaida() {
-    const idx = Number(document.getElementById("ed-sai-idx").value), row = Number(document.getElementById("ed-sai-row").value);
-    const data = document.getElementById("ed-sai-data").value || isoTodaySp(), valor = parseDec(document.getElementById("ed-sai-val").value);
-    const categoria = document.getElementById("ed-sai-cat").value.trim().toUpperCase(), descricao = document.getElementById("ed-sai-desc").value.trim().toUpperCase();
-    if (!descricao || valor <= 0) { toast("INFORME DESCRIÇÃO E VALOR", true); return; }
-    const btn = document.getElementById("btn-save-edit-sai"); if (btn) btn.disabled = true;
-    const r = await apiPost({ action: "updateSaida", row, index: idx, data, categoria, descricao, valor });
-    if (btn) btn.disabled = false;
-    if (!r?.ok) { toast(r?.error || "ATUALIZE O APPS SCRIPT PARA EDITAR SAÍDAS", true); return; }
-    if (TELE_DATA.saidas[idx]) Object.assign(TELE_DATA.saidas[idx], { data, categoria, descricao, valor });
-    fecharModalSaida(); LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("SAÍDA ATUALIZADA!");
-  }
-  async function excluirSaida(idx) {
-    const s = (TELE_DATA.saidas || [])[idx]; if (!s) return;
-    if (!confirm(`Excluir a saída "${s.descricao}" (${fmt(s.valor)})?`)) return;
-    const row = s.row || (idx + 2);
-    const r = await apiPost({ action: "deleteSaida", row, index: idx, descricao: s.descricao, valor: s.valor, data: normAnyDate(s.data || s.dataHora) });
-    if (!r?.ok) { toast(r?.error || "ATUALIZE O APPS SCRIPT PARA EXCLUIR SAÍDAS", true); return; }
-    TELE_DATA.saidas.splice(idx, 1); LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("SAÍDA EXCLUÍDA!");
-  }
-
-  async function zerarTodasSaidas() {
-    const conf = prompt("⚠️ Isso apagará TODAS as saídas de caixa da planilha.\nDigite ZERAR para confirmar:");
-    if (String(conf || "").trim().toUpperCase() !== "ZERAR") return;
-    const btn = document.getElementById("btn-zero-saidas"); if (btn) btn.disabled = true;
-    const r = await apiPost({ action: "clearAllSaidas" });
-    if (btn) btn.disabled = false;
-    if (!r?.ok) { toast(r?.error || "ATUALIZE O APPS SCRIPT PARA ZERAR SAÍDAS", true); return; }
-    TELE_DATA.saidas = []; LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("TODAS AS SAÍDAS FORAM ZERADAS!");
-  }
-  async function zerarTodasReceitas() {
-    const conf = prompt("⚠️ Isso apagará TODOS os pedidos/receitas de teste da planilha.\nDigite ZERAR para confirmar:");
-    if (String(conf || "").trim().toUpperCase() !== "ZERAR") return;
-    const btn = document.getElementById("btn-zero-receitas"); if (btn) btn.disabled = true;
-    const r = await apiPost({ action: "clearAllPedidos" });
-    if (btn) btn.disabled = false;
-    if (!r?.ok) { toast(r?.error || "ATUALIZE O APPS SCRIPT PARA ZERAR RECEITAS", true); return; }
-    TELE_DATA.pedidos = []; LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("TODAS AS RECEITAS FORAM ZERADAS!");
-  }
-  async function zerarMovsExtras() {
-    const conf = prompt("⚠️ Zerar todos os Aportes, Reserva e Caixa Inicial?\nDigite ZERAR para confirmar:");
-    if (String(conf || "").trim().toUpperCase() !== "ZERAR") return;
-    FIN_CFG.movs = []; FIN_CFG.caixaInicial = 0;
-    const r = await persistFinCfg();
-    if (r?.ok) toast("APORTES E RESERVA ZERADOS!");
-  }
-
+  async function salvarEdicaoSaida() { const idx = Number(document.getElementById("ed-sai-idx").value), row = Number(document.getElementById("ed-sai-row").value), data = document.getElementById("ed-sai-data").value || isoTodaySp(), valor = parseDec(document.getElementById("ed-sai-val").value), categoria = document.getElementById("ed-sai-cat").value.trim().toUpperCase(), descricao = document.getElementById("ed-sai-desc").value.trim().toUpperCase(); if (!descricao || valor <= 0) { toast("INFORME DESCRIÇÃO E VALOR", true); return; } const btn = document.getElementById("btn-save-edit-sai"); if (btn) btn.disabled = true; const r = await apiPost({ action: "updateSaida", row, index: idx, data, categoria, descricao, valor }); if (btn) btn.disabled = false; if (!r?.ok) { toast(r?.error || "ATUALIZE O APPS SCRIPT", true); return; } if (TELE_DATA.saidas[idx]) Object.assign(TELE_DATA.saidas[idx], { data, categoria, descricao, valor }); fecharModalSaida(); LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("SAÍDA ATUALIZADA!"); }
+  async function excluirSaida(idx) { const s = (TELE_DATA.saidas || [])[idx]; if (!s) return; if (!confirm(`Excluir a saída "${s.descricao}" (${fmt(s.valor)})?`)) return; const r = await apiPost({ action: "deleteSaida", row: s.row || (idx + 2), index: idx, descricao: s.descricao, valor: s.valor, data: normAnyDate(s.data || s.dataHora) }); if (!r?.ok) { toast(r?.error || "ATUALIZE O APPS SCRIPT", true); return; } TELE_DATA.saidas.splice(idx, 1); LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("SAÍDA EXCLUÍDA!"); }
+  async function zerarTodasSaidas() { const conf = prompt("⚠️ Isso apagará TODAS as saídas de caixa.\nDigite ZERAR:"); if (String(conf || "").trim().toUpperCase() !== "ZERAR") return; const r = await apiPost({ action: "clearAllSaidas" }); if (!r?.ok) { toast("ERRO AO ZERAR", true); return; } TELE_DATA.saidas = []; LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("SAÍDAS ZERADAS!"); }
+  async function zerarTodasReceitas() { const conf = prompt("⚠️ Isso apagará TODOS os pedidos/receitas.\nDigite ZERAR:"); if (String(conf || "").trim().toUpperCase() !== "ZERAR") return; const r = await apiPost({ action: "clearAllPedidos" }); if (!r?.ok) { toast("ERRO AO ZERAR", true); return; } TELE_DATA.pedidos = []; LAST_SNAP_FIN = ""; renderFinanceiro(); broadcastEcossistema(); toast("RECEITAS ZERADAS!"); }
+  async function zerarMovsExtras() { const conf = prompt("⚠️ Zerar Aportes, Reserva e Caixa Inicial?\nDigite ZERAR:"); if (String(conf || "").trim().toUpperCase() !== "ZERAR") return; FIN_CFG.movs = []; FIN_CFG.caixaInicial = 0; const r = await persistFinCfg(); if (r?.ok) toast("ZERADOS!"); }
   function abrirModalExtrato() { const snap = buildFinancialSnapshot(); document.getElementById("ext-modal-lbl").textContent = snap.range.label; document.getElementById("ext-modal-list").innerHTML = snap.lancamentos.length ? snap.lancamentos.slice(0,80).map(e => `<div class="op-card ${e.tipo==='ENTRADA'?'st-pago':'st-cancelado'}"><div class="op-top"><span class="op-id">${esc(e.titulo)}</span><span class="op-tag ${e.tipo==='ENTRADA'?'pago':'cancelado'}">${e.tipo}</span></div><div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted);"><span>${esc((e.data||"").split("-").reverse().join("/")||"HOJE")} • ${esc(e.categoria)}</span><strong style="color:${e.tipo==='ENTRADA'?'#4ade80':'#f87171'};">${e.tipo==='ENTRADA'?'+':'-'} ${fmt(e.valor)}</strong></div></div>`).join("") : `<div style="text-align:center; color:var(--muted); padding:14px;">Sem lançamentos.</div>`; document.getElementById("extrato-modal").classList.add("open"); }
   function fecharModalExtrato() { document.getElementById("extrato-modal").classList.remove("open"); }
 
@@ -1413,418 +968,87 @@
   function copiarTextoExportWhats() { if (lastExportWhatsText) navigator.clipboard.writeText(lastExportWhatsText).then(() => toast("RELATÓRIO COPIADO!")); }
   function enviarExportWhats() { const d = cleanWhatsDigits(document.getElementById("exp-wpp-num")?.value || "", true) || cleanWhatsDigits(WHATSAPP_NUM, true); window.open(`https://wa.me/55${d}?text=${encodeURIComponent(lastExportWhatsText)}`, "_blank", "noopener"); }
 
-  /* =========================================================================
-     ABA 2: ESTOQUE, INVENTÁRIO FÍSICO, LISTA DE COMPRAS, BAIXA & ZERAR
-     ========================================================================= */
-  function setEstFilter(st) {
-    estStatusFilter = st;
-    document.querySelectorAll("#est-status-pills .xp-p-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-st") === st));
-    renderEstoquePrecif();
-  }
-
+  /* ESTOQUE */
+  function setEstFilter(st) { estStatusFilter = st; document.querySelectorAll("#est-status-pills .xp-p-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-st") === st)); renderEstoquePrecif(); }
   function renderEstoquePrecif() {
-    const allIns = TELE_DATA.insumos || [];
-    const critCount = allIns.filter(i => String(i.statusEstoque || "").includes("CRÍTICO")).length;
-    const totVal = allIns.reduce((a, i) => a + Number(i.valorEstoque || 0), 0);
-    const elT = document.getElementById("k-est-tot"), elC = document.getElementById("k-est-crit"), elV = document.getElementById("k-est-val");
-    if (elT) elT.textContent = allIns.length;
-    if (elC) elC.textContent = critCount;
-    if (elV) elV.textContent = fmt(totVal);
-
+    const allIns = TELE_DATA.insumos || [], critCount = allIns.filter(i => String(i.statusEstoque || "").includes("CRÍTICO")).length, totVal = allIns.reduce((a, i) => a + Number(i.valorEstoque || 0), 0);
+    document.getElementById("k-est-tot").textContent = allIns.length; document.getElementById("k-est-crit").textContent = critCount; document.getElementById("k-est-val").textContent = fmt(totVal);
     const q = (document.getElementById("filtro-insumo")?.value || "").toLowerCase().trim();
-    const ins = allIns.filter(i => {
-      const matchQ = !q || String(i.nome || "").toLowerCase().includes(q) || String(i.cat || "").toLowerCase().includes(q);
-      if (!matchQ) return false;
-      const st = String(i.statusEstoque || "").toUpperCase();
-      if (estStatusFilter === "CRITICO") return st.includes("CRÍTICO");
-      if (estStatusFilter === "ALERTA") return st.includes("ALERTA") || st.includes("ATENÇÃO");
-      if (estStatusFilter === "OK") return !st.includes("CRÍTICO") && !st.includes("ALERTA") && !st.includes("ATENÇÃO");
-      return true;
-    });
-
-    document.getElementById("insumos-list").innerHTML = ins.length ? ins.map(i => {
-      const stStr = String(i.statusEstoque || "SEM INVENTÁRIO");
-      const tagCls = stStr.includes("CRÍTICO") ? "cancelado" : (stStr.includes("ALERTA") || stStr.includes("ATENÇÃO") ? "pendente" : "pago");
-      const custoUn = Number(i.qtdEmb || 0) > 0 ? Number(i.precoPago || 0) / Number(i.qtdEmb) : 0;
-      return `<div class="op-card st-${tagCls}">
-        <div class="op-top"><span class="op-id">${esc(i.nome)}</span><span class="op-tag ${tagCls}">${esc(stStr)}</span></div>
-        <div style="font-size:11.5px; color:var(--muted); line-height:1.38;">
-          ${esc(i.cat || "—")} • Emb: <strong>${i.qtdEmb} ${esc(i.unid)}</strong> (${fmt(i.precoPago)}) • <span style="color:#7dd3fc; font-weight:800;">${fmtUnit(custoUn)}/${esc(i.unid)}</span><br>
-          Saldo: <strong style="color:#fff;">${i.estAtual} ${esc(i.unid)}</strong> • Ideal: <strong>${i.estIdeal} ${esc(i.unid)}</strong> • Estoque: <strong style="color:#4ade80;">${fmt(i.valorEstoque)}</strong>
-        </div>
-        <div class="four-col">
-          <button type="button" class="sup-act green" onclick="reporInsumoPrompt(${i.row}, '${escJs(i.nome)}', '${escJs(i.unid)}')"><span class="t-ico">➕</span><span class="t-lbl">REPOR</span></button>
-          <button type="button" class="sup-act gold" onclick="baixaRapidaInsumo(${i.row}, '${escJs(i.nome)}', '${escJs(i.unid)}')"><span class="t-ico">📉</span><span class="t-lbl">BAIXA</span></button>
-          <button type="button" class="sup-act orange" onclick="abrirModalInsumo(${i.row})"><span class="t-ico">✏️</span><span class="t-lbl">EDITAR</span></button>
-          <button type="button" class="sup-act red" onclick="excluirInsumo(${i.row}, '${escJs(i.nome)}')"><span class="t-ico">🗑️</span><span class="t-lbl">EXCLUIR</span></button>
-        </div>
-      </div>`;
-    }).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12px;">Nenhum insumo encontrado neste filtro.</div>`;
-
+    const ins = allIns.filter(i => { const matchQ = !q || String(i.nome || "").toLowerCase().includes(q) || String(i.cat || "").toLowerCase().includes(q); if (!matchQ) return false; const st = String(i.statusEstoque || "").toUpperCase(); if (estStatusFilter === "CRITICO") return st.includes("CRÍTICO"); if (estStatusFilter === "ALERTA") return st.includes("ALERTA") || st.includes("ATENÇÃO"); if (estStatusFilter === "OK") return !st.includes("CRÍTICO") && !st.includes("ALERTA") && !st.includes("ATENÇÃO"); return true; });
+    document.getElementById("insumos-list").innerHTML = ins.length ? ins.map(i => { const stStr = String(i.statusEstoque || "SEM INVENTÁRIO"), tagCls = stStr.includes("CRÍTICO") ? "cancelado" : (stStr.includes("ALERTA") || stStr.includes("ATENÇÃO") ? "pendente" : "pago"), custoUn = Number(i.qtdEmb || 0) > 0 ? Number(i.precoPago || 0) / Number(i.qtdEmb) : 0; return `<div class="op-card st-${tagCls}"><div class="op-top"><span class="op-id">${esc(i.nome)}</span><span class="op-tag ${tagCls}">${esc(stStr)}</span></div><div style="font-size:11.5px; color:var(--muted); line-height:1.38;">${esc(i.cat || "—")} • Emb: <strong>${i.qtdEmb} ${esc(i.unid)}</strong> (${fmt(i.precoPago)}) • <span style="color:#7dd3fc; font-weight:800;">${fmtUnit(custoUn)}/${esc(i.unid)}</span><br>Saldo: <strong style="color:#fff;">${i.estAtual} ${esc(i.unid)}</strong> • Ideal: <strong>${i.estIdeal} ${esc(i.unid)}</strong> • Estoque: <strong style="color:#4ade80;">${fmt(i.valorEstoque)}</strong></div><div class="four-col"><button type="button" class="sup-act green" onclick="reporInsumoPrompt(${i.row}, '${escJs(i.nome)}', '${escJs(i.unid)}')"><span class="t-ico">➕</span><span class="t-lbl">REPOR</span></button><button type="button" class="sup-act gold" onclick="baixaRapidaInsumo(${i.row}, '${escJs(i.nome)}', '${escJs(i.unid)}')"><span class="t-ico">📉</span><span class="t-lbl">BAIXA</span></button><button type="button" class="sup-act orange" onclick="abrirModalInsumo(${i.row})"><span class="t-ico">✏️</span><span class="t-lbl">EDITAR</span></button><button type="button" class="sup-act red" onclick="excluirInsumo(${i.row}, '${escJs(i.nome)}')"><span class="t-ico">🗑️</span><span class="t-lbl">EXCLUIR</span></button></div></div>`; }).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12px;">Nenhum insumo encontrado neste filtro.</div>`;
     const prec = TELE_DATA.precificacao || [];
     document.getElementById("precif-list").innerHTML = prec.length ? prec.map(p => `<div class="op-card ${p.statusCmv==='SAUDÁVEL'?'st-pago':'st-pendente'}"><div class="op-top"><span class="op-id">${esc(p.produto)}</span><span class="op-tag ${p.statusCmv==='SAUDÁVEL'?'pago':'pendente'}">CMV ${(Number(p.cmvPct||0)*100).toFixed(1)}%</span></div><div style="font-size:12px; color:var(--muted);">Preço: <strong>${fmt(p.precoGrid)}</strong> • Lucro: <strong style="color:#4ade80;">${fmt(p.lucroLiq)}</strong></div></div>`).join("") : `<div class="op-card" style="text-align:center; color:var(--muted); font-size:12px;">Sem fichas técnicas.</div>`;
   }
-
-  function toggleInventarioPanel() {
-    const p = document.getElementById("inv-panel"), btn = document.getElementById("btn-toggle-inv");
-    const open = !p.classList.contains("open");
-    p.classList.toggle("open", open);
-    if (btn) btn.classList.toggle("active", open);
-    if (open) { invDraftMap = {}; renderInventarioList(); }
-  }
-  function renderInventarioList() {
-    const allIns = TELE_DATA.insumos || [], box = document.getElementById("inv-list");
-    if (!allIns.length) { box.innerHTML = `<div style="font-size:12px; color:var(--muted); text-align:center;">Nenhum insumo cadastrado.</div>`; return; }
-    box.innerHTML = allIns.map(i => `<div class="inv-row">
-      <div class="inv-row-top"><span>${esc(i.nome)}</span><span style="font-size:10px; color:var(--muted);">${esc(i.unid)}</span></div>
-      <div class="inv-row-grid">
-        <div class="inv-sys">Sistema:<br><strong style="color:#fff;">${i.estAtual} ${esc(i.unid)}</strong></div>
-        <input type="text" inputmode="decimal" class="input input-compact" placeholder="Contado..." value="${invDraftMap[i.row] !== undefined ? invDraftMap[i.row] : ''}" oninput="onInvInput(${i.row}, this.value)">
-        <div class="inv-diff ok" id="inv-diff-${i.row}">—</div>
-      </div>
-    </div>`).join("");
-    updateInvBadge();
-  }
-  function onInvInput(row, valStr) {
-    const ins = (TELE_DATA.insumos || []).find(x => Number(x.row) === Number(row)); if (!ins) return;
-    const diffEl = document.getElementById("inv-diff-" + row);
-    if (String(valStr || "").trim() === "") {
-      delete invDraftMap[row];
-      if (diffEl) { diffEl.className = "inv-diff ok"; diffEl.textContent = "—"; }
-      updateInvBadge(); return;
-    }
-    const counted = Math.max(0, parseDec(valStr));
-    invDraftMap[row] = counted;
-    const diff = Number((counted - Number(ins.estAtual || 0)).toFixed(2));
-    const custoUn = Number(ins.qtdEmb || 0) > 0 ? Number(ins.precoPago || 0) / Number(ins.qtdEmb) : 0;
-    const diffVal = diff * custoUn;
-    if (diffEl) {
-      if (diff === 0) { diffEl.className = "inv-diff ok"; diffEl.textContent = "✓ Exato"; }
-      else if (diff < 0) { diffEl.className = "inv-diff loss"; diffEl.innerHTML = `${diff} ${esc(ins.unid)}<br>${fmt(diffVal)}`; }
-      else { diffEl.className = "inv-diff plus"; diffEl.innerHTML = `+${diff} ${esc(ins.unid)}<br>+${fmt(diffVal)}`; }
-    }
-    updateInvBadge();
-  }
-  function updateInvBadge() { const cnt = Object.keys(invDraftMap).length; const b = document.getElementById("inv-diff-badge"); if (b) b.textContent = `${cnt} ALTERADO${cnt === 1 ? '' : 'S'}`; }
-  async function aplicarInventarioLote() {
-    const entries = Object.entries(invDraftMap);
-    if (!entries.length) { toast("DIGITE A CONTAGEM DE PELO MENOS 1 INSUMO", true); return; }
-    const btn = document.getElementById("btn-apply-inv"); if (btn) { btn.disabled = true; btn.textContent = "⏳ SALVANDO..."; }
-    const items = entries.map(([row, estAtual]) => ({ row: Number(row), estAtual: Number(estAtual) }));
-    const r = await apiPost({ action: "aplicarInventario", items });
-    if (r?.ok) {
-      if (btn) { btn.disabled = false; btn.textContent = "✅ SALVAR INVENTÁRIO"; }
-      toggleInventarioPanel(); toast(`INVENTÁRIO SALVO (${items.length} ITENS)!`);
-      broadcastEcossistema(); await recarregarTudo(false); return;
-    }
-    let okCount = 0;
-    for (const it of items) {
-      const ins = (TELE_DATA.insumos || []).find(x => Number(x.row) === it.row); if (!ins) continue;
-      const res = await apiPost({ action: "updateInsumo", row: ins.row, nome: ins.nome, cat: ins.cat, unid: ins.unid, qtdEmb: ins.qtdEmb, precoPago: ins.precoPago, estAtual: it.estAtual, estIdeal: ins.estIdeal });
-      if (res?.ok) okCount++;
-    }
-    if (btn) { btn.disabled = false; btn.textContent = "✅ SALVAR INVENTÁRIO"; }
-    toggleInventarioPanel(); toast(`INVENTÁRIO SALVO (${okCount} ITENS)!`);
-    broadcastEcossistema(); await recarregarTudo(false);
-  }
-
-  function abrirListaCompras() {
-    const allIns = TELE_DATA.insumos || [];
-    const faltaList = allIns.filter(i => Number(i.estIdeal || 0) > Number(i.estAtual || 0)).map(i => {
-      const falta = Number((Number(i.estIdeal) - Number(i.estAtual)).toFixed(2));
-      const custoUn = Number(i.qtdEmb || 0) > 0 ? Number(i.precoPago || 0) / Number(i.qtdEmb) : 0;
-      return { nome: i.nome, unid: i.unid, falta, estCusto: falta * custoUn };
-    });
-    const totalEst = faltaList.reduce((a, x) => a + x.estCusto, 0);
-    document.getElementById("comp-est-total").textContent = fmt(totalEst);
-    if (!faltaList.length) {
-      lastComprasText = "GARDO BURGER — ESTOQUE 100% EM DIA! Nenhum insumo abaixo do ideal.";
-    } else {
-      const lines = ["==============================", "🛒 LISTA DE COMPRAS — GARDO BURGER", `Data: ${new Date().toLocaleDateString("pt-BR")}`, "=============================="];
-      faltaList.forEach(x => lines.push(`• ${x.nome}: +${x.falta} ${x.unid} (~${fmt(x.estCusto)})`));
-      lines.push("------------------------------", `TOTAL ESTIMADO: ${fmt(totalEst)}`);
-      lastComprasText = lines.join("\n");
-    }
-    document.getElementById("comp-preview").textContent = lastComprasText;
-    document.getElementById("compras-modal").classList.add("open");
-  }
+  function toggleInventarioPanel() { const p = document.getElementById("inv-panel"), btn = document.getElementById("btn-toggle-inv"), open = !p.classList.contains("open"); p.classList.toggle("open", open); if (btn) btn.classList.toggle("active", open); if (open) { invDraftMap = {}; renderInventarioList(); } }
+  function renderInventarioList() { const allIns = TELE_DATA.insumos || [], box = document.getElementById("inv-list"); if (!allIns.length) { box.innerHTML = `<div style="font-size:12px; color:var(--muted); text-align:center;">Nenhum insumo cadastrado.</div>`; return; } box.innerHTML = allIns.map(i => `<div class="inv-row"><div class="inv-row-top"><span>${esc(i.nome)}</span><span style="font-size:10px; color:var(--muted);">${esc(i.unid)}</span></div><div class="inv-row-grid"><div class="inv-sys">Sistema:<br><strong style="color:#fff;">${i.estAtual} ${esc(i.unid)}</strong></div><input type="text" inputmode="decimal" class="input input-compact" placeholder="Contado..." value="${invDraftMap[i.row] !== undefined ? invDraftMap[i.row] : ''}" oninput="onInvInput(${i.row}, this.value)"><div class="inv-diff ok" id="inv-diff-${i.row}">—</div></div></div>`).join(""); updateInvBadge(); }
+  function onInvInput(row, valStr) { const ins = (TELE_DATA.insumos || []).find(x => Number(x.row) === Number(row)); if (!ins) return; const diffEl = document.getElementById("inv-diff-" + row); if (String(valStr || "").trim() === "") { delete invDraftMap[row]; if (diffEl) { diffEl.className = "inv-diff ok"; diffEl.textContent = "—"; } updateInvBadge(); return; } const counted = Math.max(0, parseDec(valStr)); invDraftMap[row] = counted; const diff = Number((counted - Number(ins.estAtual || 0)).toFixed(2)), custoUn = Number(ins.qtdEmb || 0) > 0 ? Number(ins.precoPago || 0) / Number(ins.qtdEmb) : 0, diffVal = diff * custoUn; if (diffEl) { if (diff === 0) { diffEl.className = "inv-diff ok"; diffEl.textContent = "✓ Exato"; } else if (diff < 0) { diffEl.className = "inv-diff loss"; diffEl.innerHTML = `${diff} ${esc(ins.unid)}<br>${fmt(diffVal)}`; } else { diffEl.className = "inv-diff plus"; diffEl.innerHTML = `+${diff} ${esc(ins.unid)}<br>+${fmt(diffVal)}`; } } updateInvBadge(); }
+  function updateInvBadge() { const cnt = Object.keys(invDraftMap).length, b = document.getElementById("inv-diff-badge"); if (b) b.textContent = `${cnt} ALTERADO${cnt === 1 ? '' : 'S'}`; }
+  async function aplicarInventarioLote() { const entries = Object.entries(invDraftMap); if (!entries.length) { toast("DIGITE A CONTAGEM", true); return; } const items = entries.map(([row, estAtual]) => ({ row: Number(row), estAtual: Number(estAtual) })); const r = await apiPost({ action: "aplicarInventario", items }); if (r?.ok) { toggleInventarioPanel(); toast(`INVENTÁRIO SALVO (${items.length} ITENS)!`); broadcastEcossistema(); await recarregarTudo(false); } }
+  function abrirListaCompras() { const allIns = TELE_DATA.insumos || [], faltaList = allIns.filter(i => Number(i.estIdeal || 0) > Number(i.estAtual || 0)).map(i => { const falta = Number((Number(i.estIdeal) - Number(i.estAtual)).toFixed(2)), custoUn = Number(i.qtdEmb || 0) > 0 ? Number(i.precoPago || 0) / Number(i.qtdEmb) : 0; return { nome: i.nome, unid: i.unid, falta, estCusto: falta * custoUn }; }); const totalEst = faltaList.reduce((a, x) => a + x.estCusto, 0); document.getElementById("comp-est-total").textContent = fmt(totalEst); lastComprasText = faltaList.length ? ["==============================", "🛒 LISTA DE COMPRAS — GARDO BURGER", "==============================", ...faltaList.map(x => `• ${x.nome}: +${x.falta} ${x.unid} (~${fmt(x.estCusto)})`), "------------------------------", `TOTAL ESTIMADO: ${fmt(totalEst)}`].join("\n") : "GARDO BURGER — ESTOQUE 100% EM DIA!"; document.getElementById("comp-preview").textContent = lastComprasText; document.getElementById("compras-modal").classList.add("open"); }
   function fecharListaCompras() { document.getElementById("compras-modal").classList.remove("open"); }
   function copiarListaCompras() { if (lastComprasText) navigator.clipboard.writeText(lastComprasText).then(() => toast("LISTA COPIADA!")); }
   function enviarListaComprasWhats() { window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(lastComprasText)}`, "_blank", "noopener"); }
-
-  async function baixaRapidaInsumo(row, nome, unid) {
-    const ins = (TELE_DATA.insumos || []).find(i => Number(i.row) === Number(row)); if (!ins) return;
-    const qtd = parseDec(prompt(`📉 Baixa / Perda de ${nome} (${unid})\nSaldo atual: ${ins.estAtual} ${unid}\nQuanto deseja dar baixa?`, "100"));
-    if (qtd <= 0) return;
-    const novoSaldo = Math.max(0, Number((Number(ins.estAtual || 0) - qtd).toFixed(2)));
-    const r = await apiPost({ action: "updateInsumo", row: ins.row, nome: ins.nome, cat: ins.cat, unid: ins.unid, qtdEmb: ins.qtdEmb, precoPago: ins.precoPago, estAtual: novoSaldo, estIdeal: ins.estIdeal });
-    if (!r?.ok) { toast("ERRO AO DAR BAIXA", true); return; }
-    toast(`BAIXA APLICADA! NOVO SALDO: ${novoSaldo} ${unid}`);
-    broadcastEcossistema(); await recarregarTudo(false);
-  }
-
-  async function zerarSaldosEstoque() {
-    const conf = prompt("⚠️ Isso definirá o SALDO ATUAL de TODOS os insumos para 0 (mantendo os cadastros).\nDigite ZERAR para confirmar:");
-    if (String(conf || "").trim().toUpperCase() !== "ZERAR") return;
-    const btn = document.getElementById("btn-zero-saldos"); if (btn) { btn.disabled = true; btn.textContent = "⏳ ZERANDO..."; }
-    const r = await apiPost({ action: "zeroAllEstoqueSaldos" });
-    if (r?.ok) {
-      if (btn) { btn.disabled = false; btn.textContent = "🧹 ZERAR SALDOS"; }
-      toast("TODOS OS SALDOS FORAM ZERADOS!"); broadcastEcossistema(); await recarregarTudo(false); return;
-    }
-    for (const ins of (TELE_DATA.insumos || [])) {
-      await apiPost({ action: "updateInsumo", row: ins.row, nome: ins.nome, cat: ins.cat, unid: ins.unid, qtdEmb: ins.qtdEmb, precoPago: ins.precoPago, estAtual: 0, estIdeal: ins.estIdeal });
-    }
-    if (btn) { btn.disabled = false; btn.textContent = "🧹 ZERAR SALDOS"; }
-    toast("SALDOS ZERADOS!"); broadcastEcossistema(); await recarregarTudo(false);
-  }
-  async function apagarTodosInsumos() {
-    const conf = prompt("⚠️ ATENÇÃO: Isso apagará TODOS os insumos da aba BD_INSUMOS.\nDigite ZERAR para confirmar:");
-    if (String(conf || "").trim().toUpperCase() !== "ZERAR") return;
-    const btn = document.getElementById("btn-clear-insumos"); if (btn) btn.disabled = true;
-    const r = await apiPost({ action: "clearAllInsumos" });
-    if (btn) btn.disabled = false;
-    if (!r?.ok) { toast(r?.error || "ATUALIZE O APPS SCRIPT PARA APAGAR INSUMOS", true); return; }
-    TELE_DATA.insumos = []; LAST_SNAP_ESTOQUE = ""; renderEstoquePrecif(); broadcastEcossistema(); toast("TODOS OS INSUMOS FORAM APAGADOS!");
-  }
-
-  async function criarNovoInsumo() {
-    const nome = (document.getElementById("ins-nome")?.value || "").trim(), qtdEmb = parseDec(document.getElementById("ins-emb")?.value), precoPago = parseDec(document.getElementById("ins-preco")?.value);
-    if (!nome || qtdEmb <= 0) { toast("INFORME NOME E EMBALAGEM", true); return; }
-    const btn = document.getElementById("btn-add-insumo"); if (btn) btn.disabled = true;
-    const r = await apiPost({ action: "addInsumo", nome, cat: document.getElementById("ins-cat")?.value || "Secos / Temperos", unid: document.getElementById("ins-unid")?.value || "g", qtdEmb, precoPago, estAtual: parseDec(document.getElementById("ins-atual")?.value), estIdeal: parseDec(document.getElementById("ins-ideal")?.value) });
-    if (btn) btn.disabled = false;
-    if (!r?.ok) { toast("ERRO AO CADASTRAR INSUMO", true); return; }
-    ["ins-nome","ins-emb","ins-preco","ins-atual","ins-ideal"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
-    toast("INSUMO ADICIONADO!"); broadcastEcossistema(); await recarregarTudo(false);
-  }
-  function abrirModalInsumo(row) {
-    const ins = (TELE_DATA.insumos || []).find(i => Number(i.row) === Number(row)); if (!ins) return;
-    document.getElementById("ed-ins-row").value = ins.row;
-    document.getElementById("ed-ins-row-lbl").textContent = "LINHA " + ins.row;
-    document.getElementById("ed-ins-nome").value = ins.nome || "";
-    const catSel = document.getElementById("ed-ins-cat");
-    if (catSel) {
-      if (!Array.from(catSel.options).some(o => o.value === ins.cat) && ins.cat) { const opt = document.createElement("option"); opt.value = ins.cat; opt.textContent = ins.cat; catSel.appendChild(opt); }
-      catSel.value = ins.cat || "Secos / Temperos";
-    }
-    document.getElementById("ed-ins-unid").value = ins.unid || "g";
-    document.getElementById("ed-ins-emb").value = fmtNum(ins.qtdEmb || 0);
-    document.getElementById("ed-ins-preco").value = fmtNum(ins.precoPago || 0);
-    document.getElementById("ed-ins-atual").value = fmtNum(ins.estAtual || 0);
-    document.getElementById("ed-ins-ideal").value = fmtNum(ins.estIdeal || 0);
-    document.getElementById("edit-insumo-modal").classList.add("open");
-  }
+  async function baixaRapidaInsumo(row, nome, unid) { const ins = (TELE_DATA.insumos || []).find(i => Number(i.row) === Number(row)); if (!ins) return; const qtd = parseDec(prompt(`📉 Baixa de ${nome} (${unid})\nSaldo atual: ${ins.estAtual} ${unid}`, "100")); if (qtd <= 0) return; const novoSaldo = Math.max(0, Number((Number(ins.estAtual || 0) - qtd).toFixed(2))); const r = await apiPost({ action: "updateInsumo", row: ins.row, nome: ins.nome, cat: ins.cat, unid: ins.unid, qtdEmb: ins.qtdEmb, precoPago: ins.precoPago, estAtual: novoSaldo, estIdeal: ins.estIdeal }); if (!r?.ok) { toast("ERRO AO DAR BAIXA", true); return; } toast(`BAIXA APLICADA! NOVO SALDO: ${novoSaldo} ${unid}`); broadcastEcossistema(); await recarregarTudo(false); }
+  async function zerarSaldosEstoque() { const conf = prompt("⚠️ Zerar SALDO ATUAL de TODOS os insumos?\nDigite ZERAR:"); if (String(conf || "").trim().toUpperCase() !== "ZERAR") return; const r = await apiPost({ action: "zeroAllEstoqueSaldos" }); if (r?.ok) { toast("SALDOS ZERADOS!"); broadcastEcossistema(); await recarregarTudo(false); } }
+  async function apagarTodosInsumos() { const conf = prompt("⚠️ Apagar TODOS os insumos?\nDigite ZERAR:"); if (String(conf || "").trim().toUpperCase() !== "ZERAR") return; const r = await apiPost({ action: "clearAllInsumos" }); if (r?.ok) { TELE_DATA.insumos = []; LAST_SNAP_ESTOQUE = ""; renderEstoquePrecif(); broadcastEcossistema(); toast("INSUMOS APAGADOS!"); } }
+  async function criarNovoInsumo() { const nome = (document.getElementById("ins-nome")?.value || "").trim(), qtdEmb = parseDec(document.getElementById("ins-emb")?.value), precoPago = parseDec(document.getElementById("ins-preco")?.value); if (!nome || qtdEmb <= 0) { toast("INFORME NOME E EMBALAGEM", true); return; } const r = await apiPost({ action: "addInsumo", nome, cat: document.getElementById("ins-cat")?.value || "Secos / Temperos", unid: document.getElementById("ins-unid")?.value || "g", qtdEmb, precoPago, estAtual: parseDec(document.getElementById("ins-atual")?.value), estIdeal: parseDec(document.getElementById("ins-ideal")?.value) }); if (!r?.ok) { toast("ERRO AO CADASTRAR", true); return; } ["ins-nome","ins-emb","ins-preco","ins-atual","ins-ideal"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; }); toast("INSUMO ADICIONADO!"); broadcastEcossistema(); await recarregarTudo(false); }
+  function abrirModalInsumo(row) { const ins = (TELE_DATA.insumos || []).find(i => Number(i.row) === Number(row)); if (!ins) return; document.getElementById("ed-ins-row").value = ins.row; document.getElementById("ed-ins-row-lbl").textContent = "LINHA " + ins.row; document.getElementById("ed-ins-nome").value = ins.nome || ""; document.getElementById("ed-ins-cat").value = ins.cat || "Secos / Temperos"; document.getElementById("ed-ins-unid").value = ins.unid || "g"; document.getElementById("ed-ins-emb").value = fmtNum(ins.qtdEmb || 0); document.getElementById("ed-ins-preco").value = fmtNum(ins.precoPago || 0); document.getElementById("ed-ins-atual").value = fmtNum(ins.estAtual || 0); document.getElementById("ed-ins-ideal").value = fmtNum(ins.estIdeal || 0); document.getElementById("edit-insumo-modal").classList.add("open"); }
   function fecharModalInsumo() { document.getElementById("edit-insumo-modal")?.classList.remove("open"); }
-  async function salvarEdicaoInsumo() {
-    const row = Number(document.getElementById("ed-ins-row")?.value || 0), nome = (document.getElementById("ed-ins-nome")?.value || "").trim(), qtdEmb = parseDec(document.getElementById("ed-ins-emb")?.value);
-    if (!row || !nome || qtdEmb <= 0) { toast("PREENCHA NOME E EMBALAGEM", true); return; }
-    const btn = document.getElementById("btn-save-edit-ins"); if (btn) btn.disabled = true;
-    const r = await apiPost({ action: "updateInsumo", row, nome, cat: document.getElementById("ed-ins-cat")?.value, unid: document.getElementById("ed-ins-unid")?.value, qtdEmb, precoPago: parseDec(document.getElementById("ed-ins-preco")?.value), estAtual: parseDec(document.getElementById("ed-ins-atual")?.value), estIdeal: parseDec(document.getElementById("ed-ins-ideal")?.value) });
-    if (btn) btn.disabled = false;
-    if (!r?.ok) { toast("ERRO AO SALVAR INSUMO", true); return; }
-    fecharModalInsumo(); toast("INSUMO ATUALIZADO!"); broadcastEcossistema(); await recarregarTudo(false);
-  }
-  async function excluirInsumo(row, nome) {
-    if (!confirm(`Excluir permanentemente o insumo "${nome}"?`)) return;
-    const r = await apiPost({ action: "deleteInsumo", row });
-    if (!r?.ok) { toast("ERRO AO EXCLUIR", true); return; }
-    toast("INSUMO EXCLUÍDO!"); broadcastEcossistema(); await recarregarTudo(false);
-  }
-  async function reporInsumoPrompt(row, nome, unid) {
-    const qtd = parseDec(prompt(`Quantidade para ${nome} (${unid}):`, "1000")); if (qtd <= 0) return;
-    const val = parseDec(prompt("Valor total pago (R$):", "50")); if (val < 0) return;
-    const r = await apiPost({ action: "reporEstoque", row, qtdEntrada: qtd, valorPago: val, lancarSaida: true });
-    if (r?.ok) { toast("ESTOQUE REPOSTO!"); broadcastEcossistema(); await recarregarTudo(false); }
-    else toast("ERRO AO REPOR", true);
-  }
+  async function salvarEdicaoInsumo() { const row = Number(document.getElementById("ed-ins-row")?.value || 0), nome = (document.getElementById("ed-ins-nome")?.value || "").trim(), qtdEmb = parseDec(document.getElementById("ed-ins-emb")?.value); if (!row || !nome || qtdEmb <= 0) { toast("PREENCHA NOME E EMBALAGEM", true); return; } const r = await apiPost({ action: "updateInsumo", row, nome, cat: document.getElementById("ed-ins-cat")?.value, unid: document.getElementById("ed-ins-unid")?.value, qtdEmb, precoPago: parseDec(document.getElementById("ed-ins-preco")?.value), estAtual: parseDec(document.getElementById("ed-ins-atual")?.value), estIdeal: parseDec(document.getElementById("ed-ins-ideal")?.value) }); if (!r?.ok) { toast("ERRO AO SALVAR", true); return; } fecharModalInsumo(); toast("INSUMO ATUALIZADO!"); broadcastEcossistema(); await recarregarTudo(false); }
+  async function excluirInsumo(row, nome) { if (!confirm(`Excluir "${nome}"?`)) return; const r = await apiPost({ action: "deleteInsumo", row }); if (r?.ok) { toast("EXCLUÍDO!"); broadcastEcossistema(); await recarregarTudo(false); } }
+  async function reporInsumoPrompt(row, nome, unid) { const qtd = parseDec(prompt(`Quantidade para ${nome} (${unid}):`, "1000")); if (qtd <= 0) return; const val = parseDec(prompt("Valor total pago (R$):", "50")); if (val < 0) return; const r = await apiPost({ action: "reporEstoque", row, qtdEntrada: qtd, valorPago: val, lancarSaida: true }); if (r?.ok) { toast("ESTOQUE REPOSTO!"); broadcastEcossistema(); await recarregarTudo(false); } }
 
-  /* =========================================================================
-     ABA 3 & ABA 4: HORÁRIOS, MODO CHUVA, SIMULADOR & PAGBANK INTELIGENTE
-     ========================================================================= */
+  /* HORÁRIOS & STATUS ONLINE */
   function renderStatusTriButtons(modoAtual) { const modo = String(modoAtual||"AUTO").trim().toUpperCase(); document.querySelectorAll("#status-tri-grid .st-tri-btn").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-mode") === modo)); }
   async function setModoManualInstantaneo(novoModo) {
-    const prev = PUBLIC_DATA.config.modoManual || "AUTO";
-    PUBLIC_DATA.config.modoManual = novoModo; recentCfgUntil = Date.now() + 18000; renderStatusTriButtons(novoModo);
-    const r = await apiPost({ action: "updateConfig", key: "modoManual", value: novoModo });
-    if (!r?.ok) { PUBLIC_DATA.config.modoManual = prev; renderStatusTriButtons(prev); toast("NÃO SALVOU STATUS", true); return; }
-    broadcastEcossistema(); toast(`STATUS: ${novoModo}`);
-  }
-
-  function replicarPrimeiroHorario() {
-    if (!diasAbertosArr.length) { toast("SELECIONE AO MENOS 1 DIA", true); return; }
-    const primeiro = diasAbertosArr[0];
-    const ab = document.getElementById("ab-" + primeiro)?.value || "18:30";
-    const fe = document.getElementById("fe-" + primeiro)?.value || "23:00";
-    diasAbertosArr.forEach(idx => {
-      const aEl = document.getElementById("ab-" + idx), fEl = document.getElementById("fe-" + idx);
-      if (aEl) aEl.value = ab;
-      if (fEl) fEl.value = fe;
-    });
-    toast(`HORÁRIO ${ab} ÀS ${fe} REPLICADO!`);
-  }
-  function autoGerarTextoSelo() {
-    if (!diasAbertosArr.length) { toast("SELECIONE OS DIAS", true); return; }
-    const sorted = diasAbertosArr.slice().sort((a, b) => a - b), primeiro = sorted[0];
-    const ab = (document.getElementById("ab-" + primeiro)?.value || "18:30").replace(":", "H").replace("H00", "H");
-    const fe = (document.getElementById("fe-" + primeiro)?.value || "23:00").replace(":", "H").replace("H00", "H");
-    const isQuaDom = sorted.length === 5 && [0,3,4,5,6].every(d => sorted.includes(d));
-    const diasTxt = isQuaDom ? "QUA A DOM" : sorted.map(d => DIAS_CURTO[d]).join(", ");
-    document.getElementById("cfg-texto-hor").value = `${diasTxt} • ${ab} ÀS ${fe}`;
-    toast("SELO GERADO!");
-  }
-
-  function updateRainUI() {
-    const pill = document.getElementById("rain-status-pill"), btn = document.getElementById("btn-toggle-rain");
-    if (pill) {
-      pill.textContent = rainModeOn ? "ATIVO (+CHUVA)" : "DESLIGADO";
-      pill.style.borderColor = rainModeOn ? "#38bdf8" : "rgba(56,189,248,0.4)";
-      pill.style.color = rainModeOn ? "#38bdf8" : "#9ca3af";
+    const alvo = String(novoModo || "AUTO").trim().toUpperCase();
+    const prev = String((PUBLIC_DATA.config && PUBLIC_DATA.config.modoManual) || "AUTO").trim().toUpperCase();
+    PUBLIC_DATA.config = PUBLIC_DATA.config || {};
+    PUBLIC_DATA.config.modoManual = alvo;
+    recentCfgUntil = Date.now() + 45000;
+    LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config);
+    renderStatusTriButtons(alvo);
+    broadcastEcossistema();
+    toast(`STATUS: ${alvo}`);
+    const r = await apiPost({ action: "updateConfig", key: "modoManual", value: alvo });
+    if (!r || !r.ok) {
+      PUBLIC_DATA.config.modoManual = prev;
+      recentCfgUntil = 0;
+      LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config);
+      renderStatusTriButtons(prev);
+      broadcastEcossistema();
+      toast("NÃO SALVOU STATUS", true);
+      return;
     }
-    if (btn) {
-      btn.className = "sup-act row " + (rainModeOn ? "red active" : "blue");
-      btn.textContent = rainModeOn ? "☀️ DESLIGAR CHUVA" : "🌧️ ATIVAR CHUVA";
-    }
-    simularFreteLive();
-  }
-  async function toggleRainMode() {
-    rainModeOn = !rainModeOn;
-    updateRainUI();
-    await salvarOperacaoGeral(true);
-    toast(rainModeOn ? "🌧️ MODO CHUVA ATIVADO NO SITE!" : "☀️ MODO CHUVA DESLIGADO!");
+    LAST_SNAP_CFG = JSON.stringify(PUBLIC_DATA.config);
+    broadcastEcossistema();
   }
 
-  function simularFreteLive() {
-    const box = document.getElementById("sim-res-box"); if (!box) return;
-    const km = Math.max(0, parseDec(document.getElementById("sim-km")?.value || 0));
-    const sub = Math.max(0, parseDec(document.getElementById("sim-sub")?.value || 0));
-    const f1Max = Math.max(0.5, parseDec(document.getElementById("fr-f1m")?.value) || 4);
-    const f2Max = Math.max(f1Max + 0.5, parseDec(document.getElementById("fr-f2m")?.value) || 8);
-    const rainAdd = rainModeOn ? Math.max(0, parseDec(document.getElementById("fr-rain-val")?.value || 0)) : 0;
-    const v1 = Math.max(0, parseDec(document.getElementById("fr-f1v")?.value)) + rainAdd;
-    const v2 = Math.max(0, parseDec(document.getElementById("fr-f2v")?.value)) + rainAdd;
-    const rawV3 = Math.max(0, parseDec(document.getElementById("fr-f3v")?.value));
-    const v3 = rawV3 > 0 ? rawV3 + rainAdd : 0;
-    const freeOn = document.getElementById("fr-free-on")?.value === "true";
-    const freeMin = Math.max(0, parseDec(document.getElementById("fr-free-min")?.value || 80));
-    const freeScope = document.getElementById("fr-free-scope")?.value || "F1";
-
-    const kmTxt = String(km).replace(".", ",") + " km";
-    const rainTag = rainAdd > 0 ? ` (inclui +${fmt(rainAdd)} chuva)` : "";
-    if (km <= f1Max) {
-      if (freeOn && sub >= freeMin) { box.style.color = "#4ade80"; box.textContent = `🎉 ${kmTxt} → FRETE GRÁTIS (pedido ≥ ${fmt(freeMin)})`; }
-      else { box.style.color = "#7dd3fc"; box.textContent = `📍 ${kmTxt} → Faixa 1 • ${fmt(v1)}${rainTag}`; }
-    } else if (km <= f2Max) {
-      if (freeOn && freeScope === "ALL" && sub >= freeMin) { box.style.color = "#4ade80"; box.textContent = `🎉 ${kmTxt} → FRETE GRÁTIS (pedido ≥ ${fmt(freeMin)})`; }
-      else { box.style.color = "#7dd3fc"; box.textContent = `📍 ${kmTxt} → Faixa 2 • ${fmt(v2)}${rainTag}`; }
-    } else if (v3 > 0) {
-      if (freeOn && freeScope === "ALL" && sub >= freeMin) { box.style.color = "#4ade80"; box.textContent = `🎉 ${kmTxt} → FRETE GRÁTIS (pedido ≥ ${fmt(freeMin)})`; }
-      else { box.style.color = "#fbbf24"; box.textContent = `📍 ${kmTxt} → Faixa 3 • ${fmt(v3)}${rainTag}`; }
-    } else {
-      box.style.color = "#fbbf24"; box.textContent = `📍 ${kmTxt} → Acima de ${f2Max} km • FRETE A CONSULTAR`;
-    }
-  }
-
-  function updatePagBankBadge() {
-    const val = (document.getElementById("cfg-pagbank")?.value || "").trim();
-    const b = document.getElementById("pb-type-badge"), h = document.getElementById("pb-type-hint");
-    if (!b || !h) return;
-    if (!val) { b.textContent = "VAZIO"; b.style.color = "#9ca3af"; h.textContent = "ℹ️ Sem PagBank configurado — será enviado no WhatsApp."; }
-    else if (val.startsWith("000201")) { b.textContent = "QR CODE EMV"; b.style.color = "#4ade80"; h.textContent = "✓ Código PagBank detectado! Exibe QR Code + Copiar com valor exato no carrinho."; }
-    else if (/^https?:\/\//i.test(val)) { b.textContent = "LINK CARTÃO"; b.style.color = "#7dd3fc"; h.textContent = "✓ Link PagBank detectado! Exibe botão Abrir Link PagBank no carrinho."; }
-    else { b.textContent = "VERIFICAR"; b.style.color = "#fbbf24"; h.textContent = "⚠️ Cole um código 000201... ou link https:// válido."; }
-  }
-
+  function replicarPrimeiroHorario() { if (!diasAbertosArr.length) return; const p = diasAbertosArr[0], ab = document.getElementById("ab-" + p)?.value || "18:30", fe = document.getElementById("fe-" + p)?.value || "23:00"; diasAbertosArr.forEach(idx => { if (document.getElementById("ab-" + idx)) document.getElementById("ab-" + idx).value = ab; if (document.getElementById("fe-" + idx)) document.getElementById("fe-" + idx).value = fe; }); toast("HORÁRIO REPLICADO!"); }
+  function autoGerarTextoSelo() { if (!diasAbertosArr.length) return; const sorted = diasAbertosArr.slice().sort((a, b) => a - b), p = sorted[0], ab = (document.getElementById("ab-" + p)?.value || "18:30").replace(":", "H").replace("H00", "H"), fe = (document.getElementById("fe-" + p)?.value || "23:00").replace(":", "H").replace("H00", "H"), isQuaDom = sorted.length === 5 && [0,3,4,5,6].every(d => sorted.includes(d)); document.getElementById("cfg-texto-hor").value = `${isQuaDom ? "QUA A DOM" : sorted.map(d => DIAS_CURTO[d]).join(", ")} • ${ab} ÀS ${fe}`; toast("SELO GERADO!"); }
+  function updateRainUI() { const pill = document.getElementById("rain-status-pill"), btn = document.getElementById("btn-toggle-rain"); if (pill) { pill.textContent = rainModeOn ? "ATIVO (+CHUVA)" : "DESLIGADO"; pill.style.color = rainModeOn ? "#38bdf8" : "#9ca3af"; } if (btn) { btn.className = "sup-act row " + (rainModeOn ? "red active" : "blue"); btn.textContent = rainModeOn ? "☀️ DESLIGAR CHUVA" : "🌧️ ATIVAR CHUVA"; } simularFreteLive(); }
+  async function toggleRainMode() { rainModeOn = !rainModeOn; updateRainUI(); await salvarOperacaoGeral(true); toast(rainModeOn ? "🌧️ MODO CHUVA ATIVADO!" : "☀️ MODO CHUVA DESLIGADO!"); }
+  function simularFreteLive() { const box = document.getElementById("sim-res-box"); if (!box) return; const km = Math.max(0, parseDec(document.getElementById("sim-km")?.value || 0)), sub = Math.max(0, parseDec(document.getElementById("sim-sub")?.value || 0)), f1Max = Math.max(0.5, parseDec(document.getElementById("fr-f1m")?.value) || 4), f2Max = Math.max(f1Max + 0.5, parseDec(document.getElementById("fr-f2m")?.value) || 8), rainAdd = rainModeOn ? Math.max(0, parseDec(document.getElementById("fr-rain-val")?.value || 0)) : 0, v1 = Math.max(0, parseDec(document.getElementById("fr-f1v")?.value)) + rainAdd, v2 = Math.max(0, parseDec(document.getElementById("fr-f2v")?.value)) + rainAdd, rawV3 = Math.max(0, parseDec(document.getElementById("fr-f3v")?.value)), v3 = rawV3 > 0 ? rawV3 + rainAdd : 0, freeOn = document.getElementById("fr-free-on")?.value === "true", freeMin = Math.max(0, parseDec(document.getElementById("fr-free-min")?.value || 80)), freeScope = document.getElementById("fr-free-scope")?.value || "F1", kmTxt = String(km).replace(".", ",") + " km"; if (km <= f1Max) box.textContent = (freeOn && sub >= freeMin) ? `🎉 ${kmTxt} → FRETE GRÁTIS` : `📍 ${kmTxt} → Faixa 1 • ${fmt(v1)}`; else if (km <= f2Max) box.textContent = (freeOn && freeScope === "ALL" && sub >= freeMin) ? `🎉 ${kmTxt} → FRETE GRÁTIS` : `📍 ${kmTxt} → Faixa 2 • ${fmt(v2)}`; else if (v3 > 0) box.textContent = `📍 ${kmTxt} → Faixa 3 • ${fmt(v3)}`; else box.textContent = `📍 ${kmTxt} → FRETE A CONSULTAR`; }
+  function updatePagBankBadge() { const val = (document.getElementById("cfg-pagbank")?.value || "").trim(), b = document.getElementById("pb-type-badge"); if (b) b.textContent = !val ? "VAZIO" : (val.startsWith("000201") ? "QR CODE EMV" : "LINK CARTÃO"); }
   function renderHorariosFrete() {
-    const c = PUBLIC_DATA.config || {};
-    renderStatusTriButtons(c.modoManual || "AUTO");
+    const c = PUBLIC_DATA.config || {}; renderStatusTriButtons(c.modoManual || "AUTO");
     document.getElementById("cfg-texto-hor").value = c.textoHorario || "QUA A DOM 18H30 ÀS 23H00";
     diasAbertosArr = String(c.diasAbertos||"0,3,4,5,6").split(",").map(s=>s.trim()).filter(Boolean).map(Number);
     try { horariosPorDiaObj = c.horariosPorDia ? JSON.parse(c.horariosPorDia) : {}; } catch (e) { horariosPorDiaObj = {}; }
     document.getElementById("days-grid").innerHTML = DIAS_CURTO.map((lbl, idx) => `<button type="button" class="day-pill ${diasAbertosArr.includes(idx)?'active':''}" onclick="toggleDia(${idx})">${diasAbertosArr.includes(idx)?'✓ ':''}${lbl}</button>`).join("");
     document.getElementById("sched-days-grid").innerHTML = DIAS_SEMANA.map((nomeDia, idx) => { if (!diasAbertosArr.includes(idx)) return ""; const d = horariosPorDiaObj[idx] || horariosPorDiaObj[String(idx)] || {}; return `<div class="sched-day-card"><div class="sched-day-title">${nomeDia}</div><div class="sched-time-pair"><div class="field"><label>Abertura</label><input type="time" id="ab-${idx}" class="input" value="${String(d.abertura||'18:30').slice(0,5)}"></div><div class="field"><label>Fechamento</label><input type="time" id="fe-${idx}" class="input" value="${String(d.fechamento||'23:00').slice(0,5)}"></div></div></div>`; }).join("");
-
-    let fr = { modo: "FIXO", f1Label: "ATÉ 4 KM", f1Max: 4, f1Val: 5, f2Label: "4 A 8 KM", f2Max: 8, f2Val: 7, f3Label: "ACIMA DE 8 KM", f3Val: 0, freeOn: false, freeMin: 80, freeScope: "F1", rainOn: false, rainVal: 3, tempoEntrega: "35-50 min", tempoRetirada: "20-30 min", minDelivery: 0 };
+    let fr = { f1Label: "ATÉ 4 KM", f1Max: 4, f1Val: 5, f2Label: "4 A 8 KM", f2Max: 8, f2Val: 7, f3Label: "ACIMA DE 8 KM", f3Val: 0, freeOn: false, freeMin: 80, freeScope: "F1", rainOn: false, rainVal: 3, tempoEntrega: "35-50 min", tempoRetirada: "20-30 min", minDelivery: 0 };
     try { if (c.freteConfig) fr = Object.assign(fr, JSON.parse(c.freteConfig)); } catch (e) {}
     rainModeOn = !!fr.rainOn;
-    document.getElementById("fr-rain-val").value = fmtNum(fr.rainVal ?? 3);
-    document.getElementById("fr-f1l").value = fr.f1Label || "ATÉ 4 KM";
-    document.getElementById("fr-f1m").value = String(fr.f1Max ?? 4).replace(".", ",");
-    document.getElementById("fr-f1v").value = fmtNum(fr.f1Val ?? 5);
-    document.getElementById("fr-f2l").value = fr.f2Label || "4 A 8 KM";
-    document.getElementById("fr-f2m").value = String(fr.f2Max ?? 8).replace(".", ",");
-    document.getElementById("fr-f2v").value = fmtNum(fr.f2Val ?? 7);
-    document.getElementById("fr-f3l").value = fr.f3Label || "ACIMA DE 8 KM";
-    document.getElementById("fr-f3v").value = Number(fr.f3Val || 0) > 0 ? fmtNum(fr.f3Val) : "";
-    document.getElementById("fr-t-ent").value = fr.tempoEntrega || "35-50 min";
-    document.getElementById("fr-t-ret").value = fr.tempoRetirada || "20-30 min";
-    document.getElementById("fr-min-del").value = fmtNum(fr.minDelivery ?? 0);
-    document.getElementById("fr-free-on").value = fr.freeOn ? "true" : "false";
-    document.getElementById("fr-free-min").value = fmtNum(fr.freeMin ?? 80);
-    document.getElementById("fr-free-scope").value = fr.freeScope || "F1";
-    document.getElementById("cfg-pix").value = c.pixChave || "+5562982851065";
-    document.getElementById("cfg-pagbank").value = c.pagbankLink || "";
-    updateRainUI();
-    updatePagBankBadge();
+    document.getElementById("fr-rain-val").value = fmtNum(fr.rainVal ?? 3); document.getElementById("fr-f1l").value = fr.f1Label || "ATÉ 4 KM"; document.getElementById("fr-f1m").value = String(fr.f1Max ?? 4).replace(".", ","); document.getElementById("fr-f1v").value = fmtNum(fr.f1Val ?? 5); document.getElementById("fr-f2l").value = fr.f2Label || "4 A 8 KM"; document.getElementById("fr-f2m").value = String(fr.f2Max ?? 8).replace(".", ","); document.getElementById("fr-f2v").value = fmtNum(fr.f2Val ?? 7); document.getElementById("fr-f3l").value = fr.f3Label || "ACIMA DE 8 KM"; document.getElementById("fr-f3v").value = Number(fr.f3Val || 0) > 0 ? fmtNum(fr.f3Val) : ""; document.getElementById("fr-t-ent").value = fr.tempoEntrega || "35-50 min"; document.getElementById("fr-t-ret").value = fr.tempoRetirada || "20-30 min"; document.getElementById("fr-min-del").value = fmtNum(fr.minDelivery ?? 0); document.getElementById("fr-free-on").value = fr.freeOn ? "true" : "false"; document.getElementById("fr-free-min").value = fmtNum(fr.freeMin ?? 80); document.getElementById("fr-free-scope").value = fr.freeScope || "F1"; document.getElementById("cfg-pix").value = c.pixChave || "+5562982851065"; document.getElementById("cfg-pagbank").value = c.pagbankLink || "";
+    updateRainUI(); updatePagBankBadge();
   }
+  function toggleDia(idx) { diasAbertosArr = diasAbertosArr.includes(idx) ? diasAbertosArr.filter(d => d !== idx) : diasAbertosArr.concat(idx); PUBLIC_DATA.config.diasAbertos = diasAbertosArr.join(","); renderHorariosFrete(); }
+  async function salvarHorarios() { const novoMapa = {}; diasAbertosArr.forEach(idx => { novoMapa[idx] = { abertura: document.getElementById("ab-"+idx)?.value || "18:30", fechamento: document.getElementById("fe-"+idx)?.value || "23:00" }; }); const first = novoMapa[diasAbertosArr[0]] || { abertura: "18:30", fechamento: "23:00" }, textoHor = document.getElementById("cfg-texto-hor").value.trim().toUpperCase(); const r = await apiPost({ action: "updateConfigBatch", items: { textoHorario: textoHor, diasAbertos: diasAbertosArr.join(","), abertura: first.abertura, fechamento: first.fechamento, horariosPorDia: JSON.stringify(novoMapa) } }); if (!r?.ok) { toast("ERRO AO SALVAR", true); return; } Object.assign(PUBLIC_DATA.config, { textoHorario: textoHor, diasAbertos: diasAbertosArr.join(","), abertura: first.abertura, fechamento: first.fechamento, horariosPorDia: JSON.stringify(novoMapa) }); recentCfgUntil = Date.now() + 45000; broadcastEcossistema(); toast("HORÁRIOS SALVOS!"); }
+  async function salvarOperacaoGeral(silentToast) { const f1Max = Math.max(0.5, parseDec(document.getElementById("fr-f1m").value) || 4), f2Max = Math.max(f1Max + 0.5, parseDec(document.getElementById("fr-f2m").value) || 8), f3Val = Math.max(0, parseDec(document.getElementById("fr-f3v").value)); const freteObj = { modo: "FIXO", f1Label: document.getElementById("fr-f1l").value.trim().toUpperCase() || `ATÉ ${f1Max} KM`, f1Max, f1Val: Math.max(0, parseDec(document.getElementById("fr-f1v").value)), f2Label: document.getElementById("fr-f2l").value.trim().toUpperCase() || `${f1Max} A ${f2Max} KM`, f2Max, f2Val: Math.max(0, parseDec(document.getElementById("fr-f2v").value)), f3Label: document.getElementById("fr-f3l").value.trim().toUpperCase() || `ACIMA DE ${f2Max} KM`, f3Val, rainOn: rainModeOn, rainVal: Math.max(0, parseDec(document.getElementById("fr-rain-val").value || 3)), tempoEntrega: document.getElementById("fr-t-ent").value.trim() || "35-50 min", tempoRetirada: document.getElementById("fr-t-ret").value.trim() || "20-30 min", minDelivery: Math.max(0, parseDec(document.getElementById("fr-min-del").value || 0)), freeOn: document.getElementById("fr-free-on").value === "true", freeMin: Math.max(0, parseDec(document.getElementById("fr-free-min").value || 80)), freeScope: document.getElementById("fr-free-scope").value || "F1" }; const pixVal = document.getElementById("cfg-pix").value.trim(), pagVal = document.getElementById("cfg-pagbank").value.trim(); const r = await apiPost({ action: "updateConfigBatch", items: { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal } }); if (!r?.ok) { toast("ERRO AO SALVAR", true); return; } Object.assign(PUBLIC_DATA.config, { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal }); recentCfgUntil = Date.now() + 45000; broadcastEcossistema(); if (!silentToast) toast("LOGÍSTICA SALVA!"); }
 
-  function toggleDia(idx) {
-    diasAbertosArr = diasAbertosArr.includes(idx) ? diasAbertosArr.filter(d => d !== idx) : diasAbertosArr.concat(idx);
-    PUBLIC_DATA.config.diasAbertos = diasAbertosArr.join(",");
-    renderHorariosFrete();
-  }
-  async function salvarHorarios() {
-    const novoMapa = {};
-    diasAbertosArr.forEach(idx => { novoMapa[idx] = { abertura: document.getElementById("ab-"+idx)?.value || "18:30", fechamento: document.getElementById("fe-"+idx)?.value || "23:00" }; });
-    const first = novoMapa[diasAbertosArr[0]] || { abertura: "18:30", fechamento: "23:00" }, textoHor = document.getElementById("cfg-texto-hor").value.trim().toUpperCase();
-    const btn = document.getElementById("btn-save-hor"); if (btn) btn.disabled = true;
-    const r = await apiPost({ action: "updateConfigBatch", items: { textoHorario: textoHor, diasAbertos: diasAbertosArr.join(","), abertura: first.abertura, fechamento: first.fechamento, horariosPorDia: JSON.stringify(novoMapa) } });
-    if (btn) btn.disabled = false;
-    if (!r?.ok) { toast("ERRO AO SALVAR HORÁRIOS", true); return; }
-    Object.assign(PUBLIC_DATA.config, { textoHorario: textoHor, diasAbertos: diasAbertosArr.join(","), abertura: first.abertura, fechamento: first.fechamento, horariosPorDia: JSON.stringify(novoMapa) });
-    recentCfgUntil = Date.now() + 18000; broadcastEcossistema(); toast("HORÁRIOS SALVOS!");
-  }
-
-  async function salvarOperacaoGeral(silentToast) {
-    const f1Max = Math.max(0.5, parseDec(document.getElementById("fr-f1m").value) || 4);
-    const f2Max = Math.max(f1Max + 0.5, parseDec(document.getElementById("fr-f2m").value) || 8);
-    const f3Val = Math.max(0, parseDec(document.getElementById("fr-f3v").value));
-    const freteObj = {
-      modo: "FIXO",
-      f1Label: document.getElementById("fr-f1l").value.trim().toUpperCase() || `ATÉ ${f1Max} KM`,
-      f1Max,
-      f1Val: Math.max(0, parseDec(document.getElementById("fr-f1v").value)),
-      f2Label: document.getElementById("fr-f2l").value.trim().toUpperCase() || `${f1Max} A ${f2Max} KM`,
-      f2Max,
-      f2Val: Math.max(0, parseDec(document.getElementById("fr-f2v").value)),
-      f3Label: document.getElementById("fr-f3l").value.trim().toUpperCase() || `ACIMA DE ${f2Max} KM`,
-      f3Val,
-      rainOn: rainModeOn,
-      rainVal: Math.max(0, parseDec(document.getElementById("fr-rain-val").value || 3)),
-      tempoEntrega: document.getElementById("fr-t-ent").value.trim() || "35-50 min",
-      tempoRetirada: document.getElementById("fr-t-ret").value.trim() || "20-30 min",
-      minDelivery: Math.max(0, parseDec(document.getElementById("fr-min-del").value || 0)),
-      freeOn: document.getElementById("fr-free-on").value === "true",
-      freeMin: Math.max(0, parseDec(document.getElementById("fr-free-min").value || 80)),
-      freeScope: document.getElementById("fr-free-scope").value || "F1"
-    };
-    const pixVal = document.getElementById("cfg-pix").value.trim(), pagVal = document.getElementById("cfg-pagbank").value.trim();
-    const btn = document.getElementById("btn-save-ops"); if (btn) btn.disabled = true;
-    const r = await apiPost({ action: "updateConfigBatch", items: { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal } });
-    if (btn) btn.disabled = false;
-    if (!r?.ok) { toast("ERRO AO SALVAR LOGÍSTICA", true); return; }
-    Object.assign(PUBLIC_DATA.config, { freteConfig: JSON.stringify(freteObj), pixChave: pixVal, pagbankLink: pagVal });
-    recentCfgUntil = Date.now() + 18000; broadcastEcossistema();
-    if (!silentToast) toast("LOGÍSTICA & RECEBIMENTOS SALVOS!");
-  }
-
-  /* BOOTSTRAP INSTANTÂNEO (0MS VIA CACHE + SYNC EM SEGUNDO PLANO) */
   renderSoundButtons();
-  if (ADMIN_PIN) {
-    hydrateFromCacheInstant();
-    openSupAppInstant();
-    recarregarTudo(false);
-  }
+  if (ADMIN_PIN) { hydrateFromCacheInstant(); openSupAppInstant(); recarregarTudo(false); }
 </script>
 </body>
 </html>
