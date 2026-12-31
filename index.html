@@ -66,7 +66,6 @@
     .bnav-btn span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bnav-btn .bnav-ico { font-size: 16px; line-height: 1; }
     .bnav-btn.active { color: var(--orange); background: rgba(255,79,0,0.12); }
-    .bnav-btn.locked-closed { opacity: 0.42; }
     .bnav-badge { position: absolute; top: 2px; right: 10%; background: var(--orange); color: #fff; font-size: 8.5px; font-weight: 900; min-width: 15px; height: 15px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 3px; border: 1.5px solid #000; }
     .bnav-badge.show { display: inline-flex; }
 
@@ -121,12 +120,6 @@
     .adm-tab-btn.active { background: rgba(255, 79, 0, 0.16); color: #ffffff; border-color: rgba(255, 79, 0, 0.48); box-shadow: inset 0 -2px 0 var(--orange); }
     .adm-tab-btn.active .t-lbl { color: #ff8547; }
     .adm-subpanel { display: none; } .adm-subpanel.active { display: block; }
-
-    .adm-status-bar { max-width: 1180px; margin: 5px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; align-items: center; }
-    .adm-status-btn { min-height: 30px; height: 30px; padding: 0 6px; border-radius: 8px; font-size: 9px; text-transform: uppercase; letter-spacing: 0.3px; gap: 4px; background: rgba(255, 255, 255, 0.04); color: #b8b8c6; border: 1px solid rgba(255, 255, 255, 0.14); }
-    .adm-status-btn.open.is-cur { background: rgba(34, 197, 94, 0.18); color: #4ade80; border-color: var(--green); box-shadow: inset 0 -2px 0 var(--green); }
-    .adm-status-btn.auto.is-cur { background: rgba(245, 166, 35, 0.18); color: #fbbf24; border-color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); }
-    .adm-status-btn.closed.is-cur { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: var(--red); box-shadow: inset 0 -2px 0 var(--red); }
 
     .adm-order-card { background: #09090d; border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
     .adm-order-card.st-pago { border-left-color: var(--green); }
@@ -812,11 +805,6 @@
             <button type="button" class="adm-tab-btn" id="adm-tab-msgs" onclick="switchAdmTab('msgs')"><span class="t-ico">💬</span><span class="t-lbl">MSGS</span></button>
             <button type="button" class="adm-tab-btn" id="adm-tab-modulos" onclick="switchAdmTab('modulos')"><span class="t-ico">🛠️</span><span class="t-lbl">PAINÉIS</span></button>
           </nav>
-          <div class="adm-status-bar" role="group" aria-label="Status da loja">
-            <button type="button" class="adm-status-btn open" id="adm-st-ABERTO" onclick="admSetStoreMode('ABERTO')">🟢 ABERTO</button>
-            <button type="button" class="adm-status-btn auto" id="adm-st-AUTO" onclick="admSetStoreMode('AUTO')">⏱️ AUTO</button>
-            <button type="button" class="adm-status-btn closed" id="adm-st-FECHADO" onclick="admSetStoreMode('FECHADO')">🔴 FECHADO</button>
-          </div>
         </div>
 
         <div id="adm-panel-live" class="adm-subpanel active">
@@ -911,7 +899,7 @@
         </div>
 
         <div id="adm-panel-msgs" class="adm-subpanel">
-          <div class="app-card" style="border-color:var(--blue);"><h3 style="font-size:13px; text-transform:uppercase; color:#7dd3fc;">📡 MACRODROID (ALERTA SERVIDOR)</h3><div class="field"><label for="adm-macro-url">URL WEBHOOK MACRODROID</label><input type="url" id="adm-macro-url" class="input input-compact" placeholder="https://trigger.macrodroid.com/f339ea72-432d-4996-9087-98249e13cd43/gardo-novo-pedido"></div><button type="button" id="adm-macro-test-btn" class="adm-act row blue" onclick="testarWebhookMacrodroidAdm()">🔔 TESTAR MACRODROID AGORA</button><span style="font-size:10.5px; color:var(--muted);">O alerta automático de novos pedidos dispara direto do servidor (funciona com celular bloqueado e sem duplicar fala).</span></div>
+          <div class="app-card" style="border-color:var(--blue);"><h3 style="font-size:13px; text-transform:uppercase; color:#7dd3fc;">📡 MACRODROID (ALERTA SERVIDOR)</h3><div class="field"><label for="adm-macro-url">URL WEBHOOK MACRODROID</label><input type="url" id="adm-macro-url" class="input input-compact" placeholder="https://trigger.macrodroid.com/f339ea72-432d-4996-9087-98249e13cd43/gardo-novo-pedido"></div><button type="button" id="adm-macro-test-btn" class="adm-act row blue" onclick="testarWebhookMacrodroidAdm()">🔔 TESTAR MACRODROID AGORA</button><span style="font-size:10.5px; color:var(--muted);">O alerta automático de novos pedidos agora dispara direto do servidor (funciona com celular bloqueado e sem duplicar fala).</span></div>
           <div class="app-card" style="border-color:var(--green);"><h3 style="font-size:13px; text-transform:uppercase; color:#4ade80;">🛡️ TRAVA DE DESCONTO</h3><label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-cap-on" style="width:18px; height:18px; accent-color:var(--green);"> Ativar trava máxima</label><div class="field"><label for="adm-cap-pct">LIMITE (%)</label><input type="number" id="adm-cap-pct" min="1" max="100" value="12"></div></div>
           <div class="app-card" style="border-color:var(--orange);"><h3 style="font-size:13px; text-transform:uppercase; color:var(--gold);">🏆 POP-UP INICIAL</h3><label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:900; cursor:pointer;"><input type="checkbox" id="adm-wp-on" style="width:18px; height:18px; accent-color:var(--orange);"> Ativar pop-up</label><div class="two-col"><div class="field"><label for="adm-wp-sec">SEG.</label><input type="number" id="adm-wp-sec" min="3" max="30" value="10"></div><button type="button" class="adm-act row sec" onclick="testarWelcomePopupAdm()">👁️ TESTAR</button></div><div class="field"><label for="adm-wp-title">TÍTULO</label><input type="text" id="adm-wp-title" class="input upper-input"></div><div class="field"><label for="adm-wp-body">TEXTO</label><textarea id="adm-wp-body" class="input"></textarea></div></div>
           <div class="app-card"><h3 style="font-size:13px; text-transform:uppercase; color:var(--gold);">✏️ MENSAGENS PADRÃO</h3><div class="field"><label for="msg-tpl-chapa">NA CHAPA</label><textarea id="msg-tpl-chapa" class="input"></textarea></div><div class="field"><label for="msg-tpl-pix">PIX PENDENTE</label><textarea id="msg-tpl-pix" class="input"></textarea></div><div class="field"><label for="msg-tpl-rota">ROTA ENTREGA</label><textarea id="msg-tpl-rota" class="input"></textarea></div><div class="field"><label for="msg-tpl-pronto">PRONTO RETIRADA</label><textarea id="msg-tpl-pronto" class="input"></textarea></div><div class="field"><label for="msg-tpl-entregue">ENTREGUE</label><textarea id="msg-tpl-entregue" class="input"></textarea></div></div>
@@ -931,7 +919,7 @@
   const LOJA_GEO = { lat: -16.6432, lng: -49.2869, nome: "GARDO BURGER", end: "Rua Tupi, Qd 27 Lt 23, Setor Urias Magalhaes, Goiania - GO" };
   const ORDEM_CATS = ["Ofertas", "Os Lendários", "Pole Position", "Pit Stop", "Fritas & Adicionais", "Bebidas"];
   const CAT_ICONS = { "Ofertas": "🔥", "Os Lendários": "👑", "Pole Position": "🏁", "Pit Stop": "⏱️", "Fritas & Adicionais": "🍟", "Bebidas": "🥤" };
-  const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", STORE_STATUS_KEY = "gardo_store_status_v1", MY_ORDERS_KEY = "gardo_my_orders_v1", MY_ORDERS_CACHE_KEY = "gardo_my_orders_cache_v1", ADM_ORDERS_CACHE_KEY = "gardo_adm_orders_cache_v1", PRINTED_ORDERS_KEY = "gardo_printed_orders_v1", PADDOCK_CLI_KEY = "gardo_paddock_auth_v2", ADM_SSO_KEY = "gardo_admin_pin_v1", WP_SEEN_KEY = "gardo_wp_seen_day";
+  const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", MY_ORDERS_KEY = "gardo_my_orders_v1", MY_ORDERS_CACHE_KEY = "gardo_my_orders_cache_v1", ADM_ORDERS_CACHE_KEY = "gardo_adm_orders_cache_v1", PRINTED_ORDERS_KEY = "gardo_printed_orders_v1", PADDOCK_CLI_KEY = "gardo_paddock_auth_v2", ADM_SSO_KEY = "gardo_admin_pin_v1", WP_SEEN_KEY = "gardo_wp_seen_day";
   const ADM_POLL_MS = 4500;
   const DIAS_EXTENSO = ["DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"];
 
@@ -960,7 +948,6 @@
   };
 
   let syncChannel = null; try { syncChannel = new BroadcastChannel("gardo_sync"); } catch (e) {}
-  let statusChannel = null; try { statusChannel = new BroadcastChannel("gardo_store_status"); } catch (e) {}
   if ("serviceWorker" in navigator) window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
 
   const DEFAULT_SITE_CFG = {
@@ -1019,7 +1006,7 @@
   window.PADDOCK_REGRAS_SITE = { ativo: true, resgateAtivo: true, ocultarSaldoSite: false, ptsPor10Delivery: 10 };
 
   let ADMIN_PIN = (function(){ try { return localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) { return ""; } })();
-  let CUPONS = {}, MENU = [], DESTAQUES = [], toastTimer = null, LAST_SNAPSHOT = "", isSyncingSheet = false, lastStoreOpenState = null, recentCfgUntil = 0;
+  let CUPONS = {}, MENU = [], DESTAQUES = [], toastTimer = null, LAST_SNAPSHOT = "", isSyncingSheet = false, lastStoreOpenState = null;
   let cart = {}, currentCat = "todos", activeBottomTab = "inicio", orderMode = "delivery", activeCoupon = null, lojaAberta = true;
   let currentPixCode = "", lastOrderWaUrl = "", isSubmittingOrder = false, activeCliente = null, lastCrmLookupPhone = "";
   let myOrdersTab = "agora", myOrdersCache = [], addrSearchTimer = null, addrSuggestionsMap = { cart: [], paddock: [], edit: [] };
@@ -1029,26 +1016,6 @@
   let extraMsgTargetPedidoId = "", pendingPrintPedidoId = "", lastCalcDistKm = null, isFreightTier3 = false, empRawInstitucional = null;
   let admManualCart = [], admClientesMap = new Map(), admManualSuggests = [], admManualAddrSuggests = [];
   let isFetchingAdmLive = false, isFetchingMyOrders = false, admFetchCtrl = null, admLastErrorMsg = "", admLastSyncStr = "";
-  let isUpdatingStoreMode = false;
-
-  /* ENGENHARIA INDEPENDENTE DE ESPELHO DE STATUS */
-  function readMirrorStoreMode() {
-    try {
-      const raw = localStorage.getItem(STORE_STATUS_KEY);
-      if (raw) {
-        const obj = JSON.parse(raw);
-        if (obj && obj.mode && (Date.now() - Number(obj.updatedAt || 0)) < 120000) {
-          return String(obj.mode).toUpperCase();
-        }
-      }
-    } catch (e) {}
-    return "";
-  }
-  function writeMirrorStoreMode(mode, source) {
-    const payload = { mode: String(mode || "AUTO").toUpperCase(), updatedAt: Date.now(), source: source || "index" };
-    try { localStorage.setItem(STORE_STATUS_KEY, JSON.stringify(payload)); } catch (e) {}
-    try { if (statusChannel) statusChannel.postMessage(payload); } catch (e) {}
-  }
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1129,21 +1096,6 @@
   async function admApiPost(payload, extCtrl) {
     try { return await fetchJsonFast(API_URL + "?t=" + Date.now(), Object.assign({ pin: ADMIN_PIN }, payload), 20000, extCtrl); }
     catch (e) { return { ok: false, aborted: e && e.name === "AbortError", error: "Conexão lenta ou indisponível." }; }
-  }
-
-  async function admApiPostClean(payload) {
-    try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        redirect: "follow",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(Object.assign({ pin: ADMIN_PIN }, payload))
-      });
-      const txt = await res.text();
-      try { return JSON.parse(txt); } catch (e) { return { ok: false, error: "Resposta inválida." }; }
-    } catch (e) {
-      return { ok: false, error: "Falha de conexão." };
-    }
   }
 
   function readIdSet(key) { try { const arr = JSON.parse(localStorage.getItem(key) || "[]"); return new Set(Array.isArray(arr) ? arr : []); } catch (e) { return new Set(); } }
@@ -1308,10 +1260,6 @@
   function renderFlag(code) { if (!code) return ""; if (code === "crown") return `<span>👑</span>`; if (code === "check") return `<span>🏁</span>`; return `<img class="flag-img" src="https://flagcdn.com/40x30/${code}.png" alt="${code.toUpperCase()}">`; }
 
   function openBottomTab(tab) {
-    if (tab === "sacola" && !checkStoreOpen()) {
-      toast(getNextOpenMessage(), true);
-      tab = "inicio";
-    }
     activeBottomTab = tab;
     ["grid-view", "cupons-view", "checkout-view", "paddock-view", "pedidos-view"].forEach(id => {
       const el = document.getElementById(id); if (!el) return;
@@ -1328,54 +1276,20 @@
     else if (tab === "pedidos") { hydrateMyOrdersCache(); renderMyOrders(); carregarMeusPedidos(); }
   }
 
-  function syncAdmStoreModeUI() {
-    const cur = String(HORARIO.modoManual || "AUTO").trim().toUpperCase();
-    ["ABERTO", "AUTO", "FECHADO"].forEach(m => { const btn = document.getElementById("adm-st-" + m); if (btn) btn.classList.toggle("is-cur", cur === m); });
-  }
-
-  async function admSetStoreMode(modo) {
-    if (isUpdatingStoreMode || !ADMIN_PIN) return;
-    const alvo = String(modo || "AUTO").trim().toUpperCase(), prev = String(HORARIO.modoManual || "AUTO").trim().toUpperCase();
-    isUpdatingStoreMode = true;
-    HORARIO.modoManual = alvo;
-    recentCfgUntil = Date.now() + 60000;
-    writeMirrorStoreMode(alvo, "adm");
-    syncAdmStoreModeUI();
-    updateStoreStatusUI();
-    LAST_SNAPSHOT = "";
-    broadcastEcossistema("adm");
-    toast(`STATUS: ${alvo}`);
-    try {
-      const r = await admApiPostClean({ action: "updateConfig", key: "modoManual", value: alvo });
-      if (!r || !r.ok) {
-        HORARIO.modoManual = prev;
-        recentCfgUntil = 0;
-        writeMirrorStoreMode(prev, "adm-revert");
-        syncAdmStoreModeUI();
-        updateStoreStatusUI();
-        toast("NÃO SALVOU STATUS", true);
-        return;
-      }
-      writeMirrorStoreMode(alvo, "adm-ok");
-      broadcastEcossistema("adm");
-    } finally { isUpdatingStoreMode = false; }
-  }
-
   function openAppView(view) {
     const v = String(view || "cardapio").toLowerCase(), elCard = document.getElementById("app-cardapio"), elEmp = document.getElementById("app-empresa"), elPriv = document.getElementById("app-privacy"), elAdm = document.getElementById("app-adm"), fabW = document.getElementById("fab-whats-mobile");
     [elEmp, elPriv, elAdm].forEach(el => el?.classList.remove("active-view"));
     if (v === "cardapio") { elCard.style.display = "block"; fabW?.classList.add("show"); stopAdmLive(); syncSheetRealtime(true); }
     else if (v === "empresa") { elCard.style.display = "none"; elEmp.classList.add("active-view"); fabW?.classList.remove("show"); stopAdmLive(); renderEmpresaPage(); }
     else if (v === "privacy") { elCard.style.display = "none"; elPriv.classList.add("active-view"); fabW?.classList.remove("show"); stopAdmLive(); }
-    else if (v === "adm") { if (!ADMIN_PIN) { openAdmAuth(); return; } elCard.style.display = "none"; elAdm.classList.add("active-view"); fabW?.classList.remove("show"); loadAdmMsgInputs(); syncAdmStoreModeUI(); admToggleManualDeliveryMode(); admPopulateManualItems(true); admRenderCupons(); hydrateAdmOrdersCache(); renderAdmLiveOrders(); startAdmLive(); }
+    else if (v === "adm") { if (!ADMIN_PIN) { openAdmAuth(); return; } elCard.style.display = "none"; elAdm.classList.add("active-view"); fabW?.classList.remove("show"); loadAdmMsgInputs(); admToggleManualDeliveryMode(); admPopulateManualItems(true); admRenderCupons(); hydrateAdmOrdersCache(); renderAdmLiveOrders(); startAdmLive(); }
   }
 
   function isCouponValidNow(c) { if (!c || !c.ativo) return false; const exp = c.expiraExpediente ? String(c.expiraExpediente).slice(0, 10) : ""; return !(exp && exp < getExpedienteBaseIsoSite()); }
   function isCouponEligible(code) { if (!code) return false; const c = CUPONS[code]; return !!(isCouponValidNow(c) && getSubtotal() >= Number(c.minimo || 0)); }
   function getDaySchedule(diaIdx) { const d = (HORARIO.horariosPorDia || {})[diaIdx] || (HORARIO.horariosPorDia || {})[String(diaIdx)] || {}; return { abertura: cleanHHMM(d.abertura, HORARIO.abertura), fechamento: cleanHHMM(d.fechamento, HORARIO.fechamento) }; }
   function checkStoreOpen() {
-    const mirror = readMirrorStoreMode();
-    const modo = (Date.now() < recentCfgUntil && mirror) ? mirror : String(HORARIO.modoManual || "AUTO").toUpperCase();
+    const modo = String(HORARIO.modoManual || "AUTO").toUpperCase();
     if (modo === "ABERTO") return true;
     if (modo === "FECHADO") return false;
     const n = new Date(), dia = n.getDay(), m = n.getHours() * 60 + n.getMinutes();
@@ -1391,19 +1305,14 @@
     if (!isFirstLoad && snap === LAST_SNAPSHOT) { updateStoreStatusUI(); return; }
     LAST_SNAPSHOT = snap;
     const c = Object.assign({}, data.config || {});
-    const mirror = readMirrorStoreMode();
-    const rawModo = String(c.modoManual || "AUTO").trim().toUpperCase();
-    const modoManualFinal = (Date.now() < recentCfgUntil && mirror) ? mirror : rawModo;
-    c.modoManual = modoManualFinal;
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify(Object.assign({}, data, { config: c }))); } catch (e) {}
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
     let hPorDia = {}; try { if (c.horariosPorDia) hPorDia = JSON.parse(c.horariosPorDia); } catch (e) {}
     try { if (c.freteConfig) FRETE_CFG = Object.assign(FRETE_CFG, JSON.parse(c.freteConfig)); } catch (e) {}
     try { if (c.siteCustomConfig) { const sc = typeof c.siteCustomConfig === "string" ? JSON.parse(c.siteCustomConfig) : c.siteCustomConfig; if (sc && typeof sc === "object") { SITE_CFG = Object.assign({}, DEFAULT_SITE_CFG, sc); SITE_CFG.paddockUi = Object.assign({}, DEFAULT_SITE_CFG.paddockUi, (sc.paddockUi && typeof sc.paddockUi === "object") ? sc.paddockUi : {}); } } } catch (e) {}
     if (!SITE_CFG.macrodroidWebhookUrl) SITE_CFG.macrodroidWebhookUrl = DEFAULT_MACRO_URL;
     try { if (c.gardoInstitucional) empRawInstitucional = JSON.parse(c.gardoInstitucional); } catch (e) {}
     if (!Array.isArray(SITE_CFG.admExtraMsgs)) SITE_CFG.admExtraMsgs = [];
-    HORARIO = { modoManual: modoManualFinal, diasAbertos: String(c.diasAbertos || "0,3,4,5,6").split(",").map(s => s.trim()).filter(Boolean).map(Number), abertura: cleanHHMM(c.abertura, "18:30"), fechamento: cleanHHMM(c.fechamento, "23:00"), horariosPorDia: hPorDia, textoHorario: c.textoHorario || "QUA A DOM 18H30 ÀS 23H00" };
-    syncAdmStoreModeUI();
+    HORARIO = { modoManual: String(c.modoManual || "AUTO").trim().toUpperCase(), diasAbertos: String(c.diasAbertos || "0,3,4,5,6").split(",").map(s => s.trim()).filter(Boolean).map(Number), abertura: cleanHHMM(c.abertura, "18:30"), fechamento: cleanHHMM(c.fechamento, "23:00"), horariosPorDia: hPorDia, textoHorario: c.textoHorario || "QUA A DOM 18H30 ÀS 23H00" };
     PAGAMENTO = { pixChave: String(c.pixChave ?? "+5562982851065").trim() || "+5562982851065", pixNome: "ALAN CLEI PAIVA LIZARDO", pixCidade: "GOIANIA", pagbankLink: String(c.pagbankLink || "").trim() };
     if (c.logoUrl) { const m = parseImgMeta(c.logoUrl), el = document.getElementById("brand-logo"); if (el) { el.src = cdnImg(m.cleanUrl, 200); el.classList.add("show"); } }
     CUPONS = data.cupons || {}; MENU = (data.menu || []).slice().sort((a, b) => Number(a.ordem ?? 9999) - Number(b.ordem ?? 9999)); DESTAQUES = data.destaques || [];
@@ -1429,12 +1338,6 @@
         b.innerHTML = `<span class="status-lines"><span class="status-main">${esc(SITE_CFG.badgeClosed || "FECHADO")}</span><span class="status-sub">${esc(getNextOpenMessage())}</span></span>`;
       }
     }
-    const btnSac = document.getElementById("bnav-sacola");
-    if (btnSac) btnSac.classList.toggle("locked-closed", !lojaAberta);
-    if (!lojaAberta && activeBottomTab === "sacola") {
-      toast("LOJA FECHADA • " + getNextOpenMessage(), true);
-      openBottomTab("inicio");
-    }
     if (lastStoreOpenState !== null && lastStoreOpenState !== lojaAberta && activeBottomTab === "inicio") renderMenu();
     lastStoreOpenState = lojaAberta;
   }
@@ -1444,9 +1347,9 @@
   function renderFreteUI() { const f = FRETE_CFG, pEl = document.getElementById("freight-pills"), rainAdd = f.rainOn ? Math.max(0, Number(f.rainVal || 0)) : 0, v1 = Number(f.f1Val || 0) + rainAdd, v2 = Number(f.f2Val || 0) + rainAdd; if (pEl) { pEl.innerHTML = `<span class="info-pill">${esc(f.f1Label)}: ${v1 === 0 ? "Grátis" : fmt(v1)}</span><span class="info-pill">${esc(f.f2Label)}: ${v2 === 0 ? "Grátis" : fmt(v2)}</span>`; if (f.rainOn && rainAdd > 0) pEl.innerHTML += `<span class="info-pill" style="grid-column:1/-1; border-color:var(--blue); color:#7dd3fc;">🌧️ TAXA CHUVA ATIVA (+${fmt(rainAdd)}) • ⏱️ ${esc(f.tempoEntrega || "35-50 min")}</span>`; if (f.freeOn && Number(f.freeMin || 0) > 0) pEl.innerHTML += `<span class="info-pill" style="grid-column:1/-1; border-color:var(--green); color:#4ade80;">🚚 FRETE GRÁTIS ACIMA DE ${fmt(f.freeMin)}${f.freeScope === "F1" ? " (" + esc(f.f1Label) + ")" : ""}</span>`; } const lat = document.getElementById("cust-lat")?.value, lng = document.getElementById("cust-lng")?.value; if (lat && lng) atualizarFreteAutomaticoPorCoords(lat, lng); else updateFreightAutoCardUI(); }
   function checkFreeFreight(sub, selValue) { if (!FRETE_CFG.freeOn || orderMode !== "delivery" || !selValue) return { active: false, eligible: false, missing: 0, min: 0 }; const min = Number(FRETE_CFG.freeMin || 0); if (min <= 0) return { active: false, eligible: false, missing: 0, min: 0 }; const [rawVal, rawLbl] = String(selValue || "").split("|"); if (rawVal === "consultar") return { active: true, eligible: false, missing: 0, min, blockedScope: true }; const isF1 = String(rawLbl || "").toLowerCase().includes(String(FRETE_CFG.f1Label || "4 km").toLowerCase()); if (FRETE_CFG.freeScope === "F1" && !isF1) return { active: true, eligible: false, missing: 0, min, blockedScope: true }; return { active: true, eligible: sub >= min, missing: Math.max(0, min - sub), min, blockedScope: false }; }
   function calcItemPoints(price) { const pd = window.PADDOCK_REGRAS_SITE || {}; if (!pd.ativo || pd.ocultarSaldoSite || !pd.resgateAtivo) return 0; return Math.floor(Number(price || 0) / 10) * Number(pd.ptsPor10Delivery || 10); }
-  function renderTabs() { const ativos = activeMenu(), cats = ORDEM_CATS.filter(c => ativos.some(i => i.cat === c)); ativos.forEach(i => { if (i.cat && !cats.includes(i.cat)) cats.push(i.cat); }); let html = `<button type="button" class="tab-btn ${currentCat === 'todos' ? 'active' : ''}" onclick="filterCat('todos')">📋 TODOS</button>`; cats.forEach(c => { html += `<button type="button" class="tab-btn ${currentCat === c ? 'active' : ''}" onclick="filterCat('${escJs(c)}')">${CAT_ICONS[c] || '🍔'} ${esc(c)}</button>`; }); const el = document.getElementById("tabs"); if (el) el.innerHTML = html; }
+  function renderTabs() { const ativos = activeMenu(), cats = ORDEM_CATS.filter(c => ativos.some(i => i.cat === c)); ativos.forEach(i => { if (i.cat && !cats.includes(i.cat)) cats.push(i.cat); }); let html = `<button type="button" class="tab-btn ${currentCat === 'todos' ? 'active' : ''}" onclick="filterCat('todos')">📋 TODOS</button>`; cats.forEach(c => { html += `<button type="button" class="tab-btn ${currentCat === c ? 'active' : ''}" onclick="filterCat('${escJs(c)}')">${CAT_ICONS[c] || '🍔'} ${esc(c)}</button>`; }); document.getElementById("tabs").innerHTML = html; }
   function renderDestaquesHtml() { if (currentCat !== "todos") return ""; const ativos = (DESTAQUES || []).filter(d => d && d.ativo).slice(0, 2); if (!ativos.length) return ""; let html = `${SITE_CFG.secDestTitle ? `<div class="section-title">${esc(SITE_CFG.secDestTitle)}</div>` : ""}<div class="destaques-grid ${ativos.length === 1 ? 'single' : ''}">`; ativos.forEach(d => { const tipo = String(d.tipoAcao || "anuncio").toLowerCase(), linkedItem = (tipo === "item" && d.valorAcao) ? MENU.find(x => x.id === d.valorAcao) : null, finalImg = d.img || (linkedItem ? linkedItem.img : ""), imgHtml = finalImg ? `<div class="dest-img-wrap">${renderSmartImg(finalImg, d.titulo, 640)}</div>` : ""; let ctaHtml = ""; if (tipo === "cupom") { const cupCode = String(d.valorAcao || d.titulo || "GARDO10").trim().toUpperCase(); ctaHtml = `<button type="button" class="dest-btn" onclick="aplicarCupomVitrine('${escJs(cupCode)}')">${esc(d.btnTexto || 'USAR CUPOM')} • ${esc(cupCode)}</button>`; } else if (tipo === "item" && linkedItem) ctaHtml = !lojaAberta ? `<button type="button" class="btn-paused" style="width:100%; max-width:none;" onclick="toast('${escJs(getNextOpenMessage())}', true)">LOJA FECHADA</button>` : `<button type="button" class="dest-btn" onclick="addItem('${escJs(linkedItem.id)}'); toast('ADICIONADO À SACOLA!')">${esc(d.btnTexto || '+ ADICIONAR')} • ${fmt(linkedItem.price)}</button>`; else if (d.valorAcao) ctaHtml = `<button type="button" class="dest-btn" onclick="window.open('${escJs(d.valorAcao)}','_blank','noopener')">${esc(d.btnTexto || 'ACESSAR AGORA')}</button>`; html += `<div class="dest-card">${imgHtml}<div class="dest-body">${d.tag ? `<span class="dest-tag">${esc(d.tag)}</span>` : ""}<div class="dest-title">${esc(d.titulo || "DESTAQUE")}</div>${d.desc ? `<div class="dest-desc">${esc(d.desc)}</div>` : ""}${ctaHtml}</div></div>`; }); return html + `</div>`; }
-  function renderMenu() { updateStoreStatusUI(); renderTabs(); const container = document.getElementById("menu-container"); if (!container) return; const ativos = activeMenu(), ordered = ORDEM_CATS.filter(c => ativos.some(i => i.cat === c)); ativos.forEach(i => { if (i.cat && !ordered.includes(i.cat)) ordered.push(i.cat); }); const cats = currentCat === "todos" ? ordered : [currentCat]; let html = renderDestaquesHtml(); cats.forEach(cat => { const items = ativos.filter(i => i.cat === cat); if (!items.length) return; html += `<div class="section-title"><span>${esc(cat)}</span></div><div class="grid">`; items.forEach(item => { const qty = cart[item.id] || 0, isPaused = !!item.pausado, pts = calcItemPoints(item.price), imgHtml = item.img ? `<div class="card-img-wrap">${renderSmartImg(item.img, item.name, 320)}${item.tag ? `<span class="tag pos-tl ${item.featured ? 'gold' : ''}">${esc(item.tag)}</span>` : ""}${SITE_CFG.sealMob !== false ? `<span class="gardo-selo-ilustrativa pos-bc">${esc(SITE_CFG.sealText || "IMAGEM ILUSTRATIVA")}</span>` : ""}</div>` : "", priceHtml = `<div class="price-wrap">${item.precoAntigo ? `<span class="old-price">${fmt(item.precoAntigo)}</span>` : ""}<span class="price">${fmt(item.price)}</span>${pts > 0 ? `<span class="pts-chip">🏆 +${pts} pts</span>` : ""}</div>`, ctrlHtml = !lojaAberta ? `<button type="button" class="btn-paused" onclick="event.stopPropagation(); toast('${escJs(getNextOpenMessage())}', true)">FECHADO</button>` : (isPaused ? `<button type="button" class="btn-paused" disabled>ESGOTADO</button>` : (qty === 0 ? `<button type="button" class="btn-add" onclick="event.stopPropagation(); addItem('${escJs(item.id)}')">+ ADICIONAR</button>` : `<div class="qty-ctrl" onclick="event.stopPropagation()"><button type="button" class="qty-btn" onclick="remItem('${escJs(item.id)}')">−</button><span class="qty-val">${qty}</span><button type="button" class="qty-btn" onclick="addItem('${escJs(item.id)}')">+</button></div>`)); html += `<div class="card ${item.img ? '' : 'no-img'} ${item.featured && !isPaused ? 'featured' : ''} ${isPaused ? 'paused' : ''}" onclick="openItemModal('${escJs(item.id)}')">${imgHtml}<div class="card-body"><div class="card-title">${renderFlag(item.flag)}<span>${esc(item.name)}</span></div><div class="card-desc">${esc(item.desc)}</div><div class="card-footer">${priceHtml}${ctrlHtml}</div></div></div>`; }); html += `</div>`; }); container.innerHTML = html; updateCartBadge(); }
+  function renderMenu() { updateStoreStatusUI(); renderTabs(); const container = document.getElementById("menu-container"), ativos = activeMenu(), ordered = ORDEM_CATS.filter(c => ativos.some(i => i.cat === c)); ativos.forEach(i => { if (i.cat && !ordered.includes(i.cat)) ordered.push(i.cat); }); const cats = currentCat === "todos" ? ordered : [currentCat]; let html = renderDestaquesHtml(); cats.forEach(cat => { const items = ativos.filter(i => i.cat === cat); if (!items.length) return; html += `<div class="section-title"><span>${esc(cat)}</span></div><div class="grid">`; items.forEach(item => { const qty = cart[item.id] || 0, isPaused = !!item.pausado, pts = calcItemPoints(item.price), imgHtml = item.img ? `<div class="card-img-wrap">${renderSmartImg(item.img, item.name, 320)}${item.tag ? `<span class="tag pos-tl ${item.featured ? 'gold' : ''}">${esc(item.tag)}</span>` : ""}${SITE_CFG.sealMob !== false ? `<span class="gardo-selo-ilustrativa pos-bc">${esc(SITE_CFG.sealText || "IMAGEM ILUSTRATIVA")}</span>` : ""}</div>` : "", priceHtml = `<div class="price-wrap">${item.precoAntigo ? `<span class="old-price">${fmt(item.precoAntigo)}</span>` : ""}<span class="price">${fmt(item.price)}</span>${pts > 0 ? `<span class="pts-chip">🏆 +${pts} pts</span>` : ""}</div>`, ctrlHtml = !lojaAberta ? `<button type="button" class="btn-paused" onclick="event.stopPropagation(); toast('${escJs(getNextOpenMessage())}', true)">FECHADO</button>` : (isPaused ? `<button type="button" class="btn-paused" disabled>ESGOTADO</button>` : (qty === 0 ? `<button type="button" class="btn-add" onclick="event.stopPropagation(); addItem('${escJs(item.id)}')">+ ADICIONAR</button>` : `<div class="qty-ctrl" onclick="event.stopPropagation()"><button type="button" class="qty-btn" onclick="remItem('${escJs(item.id)}')">−</button><span class="qty-val">${qty}</span><button type="button" class="qty-btn" onclick="addItem('${escJs(item.id)}')">+</button></div>`)); html += `<div class="card ${item.img ? '' : 'no-img'} ${item.featured && !isPaused ? 'featured' : ''} ${isPaused ? 'paused' : ''}" onclick="openItemModal('${escJs(item.id)}')">${imgHtml}<div class="card-body"><div class="card-title">${renderFlag(item.flag)}<span>${esc(item.name)}</span></div><div class="card-desc">${esc(item.desc)}</div><div class="card-footer">${priceHtml}${ctrlHtml}</div></div></div>`; }); html += `</div>`; }); container.innerHTML = html; updateCartBadge(); }
   function filterCat(cat) { currentCat = cat; renderMenu(); }
   function addItem(id) { const it = MENU.find(i => i.id === id); if (!lojaAberta) { toast(getNextOpenMessage(), true); return; } if (!it || it.pausado) return; cart[id] = (cart[id] || 0) + 1; saveState(); renderMenu(); if (activeBottomTab === "sacola") renderCart(); }
   function remItem(id) { if (!cart[id]) return; cart[id]--; if (cart[id] <= 0) delete cart[id]; if (activeCoupon && !isCouponEligible(activeCoupon)) { activeCoupon = null; syncCouponInputUI(); } saveState(); renderMenu(); if (activeBottomTab === "sacola") renderCart(); }
@@ -1962,25 +1865,14 @@
   async function initFromSheet() {
     const abriuRota = checkInitialRoute();
     renderEmpresaPage(); hydrateMyOrdersCache(); hydrateAdmOrdersCache(); updateCartBadge();
-    const mirrorInit = readMirrorStoreMode();
-    if (mirrorInit) { HORARIO.modoManual = mirrorInit; syncAdmStoreModeUI(); updateStoreStatusUI(); }
     let hasCache = false;
     try { const raw = localStorage.getItem(CACHE_KEY); if (raw) { const d = JSON.parse(raw); if (d?.ok) { applySheetPayload(d, true); hasCache = true; } } } catch (e) {}
     try { const d = await fetchJsonFast(API_URL + "?nocache=1&t=" + Date.now(), null, 15000); if (d?.ok) applySheetPayload(d, !hasCache); } catch (e) {}
     if (!abriuRota) setTimeout(() => openWelcomePaddockPopup(false), 1200);
     setInterval(() => { if (!document.hidden) updateStoreStatusUI(); }, 3000);
     setInterval(() => { if (!document.hidden && !document.getElementById("app-adm")?.classList.contains("active-view")) { syncSheetRealtime(false); if (activeBottomTab === "pedidos") carregarMeusPedidos(); } }, 3500);
-    if (statusChannel) {
-      statusChannel.onmessage = ev => {
-        if (!ev.data || !ev.data.mode) return;
-        const m = String(ev.data.mode).toUpperCase();
-        HORARIO.modoManual = m; recentCfgUntil = Date.now() + 60000;
-        syncAdmStoreModeUI(); updateStoreStatusUI();
-      };
-    }
     if (syncChannel) syncChannel.onmessage = ev => { if (!ev.data || ev.data.source !== "cardapio") { LAST_SNAPSHOT = ""; syncSheetRealtime(true); if (activeBottomTab === "pedidos") carregarMeusPedidos(); if (document.getElementById("app-adm")?.classList.contains("active-view")) refreshAdmLive(false, true); } };
     window.addEventListener("storage", ev => {
-      if (ev.key === STORE_STATUS_KEY) { const m = readMirrorStoreMode(); if (m) { HORARIO.modoManual = m; recentCfgUntil = Date.now() + 60000; syncAdmStoreModeUI(); updateStoreStatusUI(); } }
       if (ev.key === SYNC_PULSE_KEY) { LAST_SNAPSHOT = ""; syncSheetRealtime(true); if (activeBottomTab === "pedidos") carregarMeusPedidos(); if (document.getElementById("app-adm")?.classList.contains("active-view")) refreshAdmLive(false, true); }
     });
   }
