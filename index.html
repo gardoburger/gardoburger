@@ -257,8 +257,12 @@
     .pd-kpi-card { background: rgba(7,7,10,0.88); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; text-align: left; }
     .pd-kpi-lbl { font-family: var(--font-accent); font-size: 9px; font-weight: 900; color: #fff; text-transform: uppercase; }
     .pd-kpi-val { font-family: var(--font-accent); font-size: 20px; font-weight: 900; color: #fff; }
-    .pd-ref-code-box { background: #060609; border: 1px dashed var(--orange); border-radius: 10px; padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .pd-ref-code { font-family: var(--font-accent); font-size: 15px; font-weight: 900; color: #fff; }
+    .pd-tl-nodes-6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .pd-ref-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 7px; border-bottom: 1px solid #1e1e26; }
+    .pd-i-btn { width: 24px; min-width: 24px; height: 24px; min-height: 24px; padding: 0; border-radius: 50%; background: rgba(255, 79, 0, 0.14); border: 1px solid rgba(255, 79, 0, 0.65); color: #ff8c52; font-family: var(--font-accent); font-size: 12px; font-weight: 900; line-height: 1; }
+    .pd-ref-code-box { background: #060609; border: 1px dashed var(--orange); border-radius: 11px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pd-ref-code { font-family: var(--font-accent); font-size: 14.5px; font-weight: 900; color: #fff; letter-spacing: 0.6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pd-ref-copy { width: auto; min-width: 92px; height: 34px; min-height: 34px; padding: 0 12px; border-radius: 9px; flex-shrink: 0; }
 
     .track-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 4px 0; }
     .track-step { background: #070709; border: 1px solid var(--border); border-radius: 9px; padding: 7px 3px; text-align: center; font-size: 9.5px; font-weight: 900; color: #71717a; display: flex; flex-direction: column; align-items: center; gap: 3px; }
@@ -866,17 +870,25 @@
     { nome: "RUBI", ico: "💰", minPts: 350, pct: 12 }
   ];
   const REWARD_TIMELINE = [
-    { pts: 50, label: "Molho Extra", recompensa: "Molho Supremo Extra", shortPts: "50 pts" },
-    { pts: 65, label: "Bacon Duplo", recompensa: "Dobro de Bacon", shortPts: "65 pts" },
-    { pts: 100, label: "5% OFF", recompensa: "Cupom 5% OFF", shortPts: "100 pts" },
-    { pts: 150, label: "8% OFF", recompensa: "Cupom 8% OFF", shortPts: "150 pts" },
-    { pts: 200, label: "12% OFF", recompensa: "Cupom 12% OFF", shortPts: "200+ pts" }
+    { pts: 50,  label: "Molho Extra", recompensa: "Molho Supremo Extra", shortPts: "50 pts" },
+    { pts: 75,  label: "Bacon Extra", recompensa: "Dobro de Bacon", shortPts: "75 pts" },
+    { pts: 100, label: "5% OFF",      recompensa: "Cupom 5% OFF", shortPts: "100 pts" },
+    { pts: 125, label: "Combo VIP",   recompensa: "Vantagem Pit Stop", shortPts: "125 pts" },
+    { pts: 150, label: "8% OFF",      recompensa: "Cupom 8% OFF", shortPts: "150 pts" },
+    { pts: 250, label: "12% OFF",     recompensa: "Cupom 12% OFF", shortPts: "250 pts" }
   ];
   const DEFAULT_CAMPANHAS_PD = [
     { id: "camp-base", titulo: "PONTOS POR PEDIDO", ativo: true, regra: "10 pts a cada R$ 10 pagos", badge: "ATIVO" },
     { id: "camp-retirada", titulo: "BÔNUS RETIRADA", ativo: true, regra: "+2 pts extras ao retirar na loja", badge: "PIT STOP" },
     { id: "camp-indicacao", titulo: "INDIQUE & GANHE", ativo: true, regra: "Pontos após 1º pedido pago do amigo", badge: "INDICAÇÃO" }
   ];
+
+  const PADDOCK_CLIENT_HELP = {
+    indicacao: {
+      t: "🏁 COMO FUNCIONA A INDICAÇÃO",
+      b: "1. Copie ou envie seu código no WhatsApp.<br>2. Seu amigo informa o código no <strong>1º pedido</strong>.<br>3. Seus pontos entram após o <strong>pagamento confirmado</strong>."
+    }
+  };
 
   let syncChannel = null; try { syncChannel = new BroadcastChannel("gardo_sync"); } catch (e) {}
   if ("serviceWorker" in navigator) window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
@@ -1019,7 +1031,7 @@
 
   async function admApiPost(payload, extCtrl) { try { return await fetchJsonFast(API_URL + "?t=" + Date.now(), Object.assign({ pin: ADMIN_PIN }, payload), 20000, extCtrl); } catch (e) { return { ok: false, aborted: e && e.name === "AbortError", error: "Conexão lenta ou indisponível." }; } }
 
-  /* BUSCA DINÂMICA DE ENDEREÇO (3 CAMADAS: BRASILAPI -> VIACEP -> FALLBACK GOIÂNIA + NOMINATIM) */
+  /* BUSCA DINÂMICA DE ENDEREÇO (3 CAMADAS) */
   function getAddrIds(ctx) {
     if (ctx === "paddock") return { s: "pd-addr-search", l: "pd-addr-suggest-list", m: "pd-cep-msg", cep: "pd-cli-cep", rua: "pd-cli-rua", bai: "pd-cli-bairro" };
     if (ctx === "edit") return { s: "ed-addr-search", l: "ed-addr-suggest-list", m: "ed-cep-msg", cep: "ed-cli-cep", rua: "ed-cli-rua", bai: "ed-cli-bairro" };
@@ -1037,77 +1049,43 @@
       saveState();
       if (digits === "74565650" && (!latVal || !lngVal)) { latVal = LOJA_GEO.lat; lngVal = LOJA_GEO.lng; }
       if (latVal && lngVal && !isNaN(parseFloat(latVal)) && !isNaN(parseFloat(lngVal))) {
-        document.getElementById("cust-lat").value = latVal;
-        document.getElementById("cust-lng").value = lngVal;
+        document.getElementById("cust-lat").value = latVal; document.getElementById("cust-lng").value = lngVal;
         atualizarFreteAutomaticoPorCoords(latVal, lngVal);
       }
     }
   }
   function buscarEnderecoDinamico(ctx) {
-    const ids = getAddrIds(ctx);
-    const inp = document.getElementById(ids.s), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m);
+    const ids = getAddrIds(ctx), inp = document.getElementById(ids.s), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m);
     if (!inp || !listEl || !msg) return;
     const q = inp.value.trim();
     clearTimeout(addrSearchTimer);
-    if (q.length < 3) {
-      listEl.classList.remove("show"); msg.textContent = "";
-      if (ctx === "cart" && !q) { document.getElementById("cust-lat").value = ""; document.getElementById("cust-lng").value = ""; atualizarFreteAutomaticoPorCoords("", ""); }
-      return;
-    }
+    if (q.length < 3) { listEl.classList.remove("show"); msg.textContent = ""; return; }
     const digits = q.replace(/\D/g, "");
     if (digits.length === 8 && /^\d+$/.test(q.replace(/[-\s]/g, ""))) {
       msg.style.color = "var(--muted)"; msg.textContent = "🔎 Buscando CEP...";
       const fb = CEP_FALLBACK_GOIANIA[digits];
       fetch(`https://brasilapi.com.br/api/cep/v2/${digits}`)
         .then(r => r.ok ? r.json() : Promise.reject())
-        .then(d => {
-          const coords = d.location?.coordinates || {};
-          applyCepDataToCtx(ctx, digits, d.cep || fb?.cep, d.street || fb?.rua, d.neighborhood || fb?.bairro, coords.latitude || fb?.lat, coords.longitude || fb?.lng);
-        })
+        .then(d => { const coords = d.location?.coordinates || {}; applyCepDataToCtx(ctx, digits, d.cep || fb?.cep, d.street || fb?.rua, d.neighborhood || fb?.bairro, coords.latitude || fb?.lat, coords.longitude || fb?.lng); })
         .catch(() => {
-          fetch(`https://viacep.com.br/ws/${digits}/json/`)
-            .then(r => r.json())
-            .then(d => {
-              if (d && !d.erro) { applyCepDataToCtx(ctx, digits, d.cep || fb?.cep, d.logradouro || fb?.rua, d.bairro || fb?.bairro, fb?.lat, fb?.lng); return; }
-              if (fb) { applyCepDataToCtx(ctx, digits, fb.cep, fb.rua, fb.bairro, fb.lat, fb.lng); return; }
-              msg.style.color = "#f87171"; msg.textContent = "CEP não encontrado. Preencha abaixo.";
-            })
-            .catch(() => {
-              if (fb) { applyCepDataToCtx(ctx, digits, fb.cep, fb.rua, fb.bairro, fb.lat, fb.lng); return; }
-              msg.style.color = "#f87171"; msg.textContent = "Sem retorno do CEP. Preencha abaixo.";
-            });
+          fetch(`https://viacep.com.br/ws/${digits}/json/`).then(r => r.json()).then(d => {
+            if (d && !d.erro) { applyCepDataToCtx(ctx, digits, d.cep || fb?.cep, d.logradouro || fb?.rua, d.bairro || fb?.bairro, fb?.lat, fb?.lng); return; }
+            if (fb) { applyCepDataToCtx(ctx, digits, fb.cep, fb.rua, fb.bairro, fb.lat, fb.lng); return; }
+            msg.style.color = "#f87171"; msg.textContent = "CEP não encontrado. Preencha abaixo.";
+          }).catch(() => { if (fb) applyCepDataToCtx(ctx, digits, fb.cep, fb.rua, fb.bairro, fb.lat, fb.lng); });
         });
       return;
     }
     msg.style.color = "var(--muted)"; msg.textContent = "🔎 Procurando em Goiânia...";
     addrSearchTimer = setTimeout(() => {
       fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=br&q=${encodeURIComponent(q + ", Goiania, GO")}`)
-        .then(r => r.json())
-        .then(arr => {
+        .then(r => r.json()).then(arr => {
           addrSuggestionsMap[ctx] = Array.isArray(arr) ? arr : [];
-          if (!addrSuggestionsMap[ctx].length) {
-            const localMatch = EMP_SETORES.filter(s => normStr(s).includes(normStr(q)));
-            if (localMatch.length) {
-              listEl.innerHTML = localMatch.slice(0, 5).map(s => `<button type="button" class="addr-suggest-item" onclick="aplicarSetorLocal('${ctx}','${escJs(s.toUpperCase())}')">📍 <span style="color:var(--gold);">${esc(s.toUpperCase())}</span> — GOIÂNIA</button>`).join("");
-              listEl.classList.add("show"); msg.textContent = "Selecione o setor:";
-              return;
-            }
-            listEl.classList.remove("show"); msg.textContent = "Digite a rua e o bairro abaixo."; return;
-          }
+          if (!addrSuggestionsMap[ctx].length) { listEl.classList.remove("show"); msg.textContent = "Digite a rua e o bairro abaixo."; return; }
           listEl.innerHTML = addrSuggestionsMap[ctx].map((a, i) => `<button type="button" class="addr-suggest-item" onclick="selecionarEnderecoSugestao('${ctx}', ${i})">📍 ${esc((a.address?.road || a.display_name.split(",")[0]).toUpperCase())} — <span style="color:var(--gold);">${esc((a.address?.suburb || a.address?.neighbourhood || "GOIÂNIA").toUpperCase())}</span></button>`).join("");
           listEl.classList.add("show"); msg.textContent = "Toque no seu endereço:";
-        })
-        .catch(() => { msg.textContent = "Preencha rua e bairro abaixo."; });
+        }).catch(() => { msg.textContent = ""; });
     }, 320);
-  }
-  function aplicarSetorLocal(ctx, setorUpper) {
-    const ids = getAddrIds(ctx);
-    const baiEl = document.getElementById(ids.bai), sEl = document.getElementById(ids.s), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m);
-    if (baiEl) baiEl.value = setorUpper;
-    if (sEl) sEl.value = setorUpper;
-    if (listEl) listEl.classList.remove("show");
-    if (msg) { msg.style.color = "#4ade80"; msg.textContent = "✓ Setor selecionado!"; }
-    if (ctx === "cart") saveState();
   }
   function selecionarEnderecoSugestao(ctx, idx) {
     const ids = getAddrIds(ctx), a = (addrSuggestionsMap[ctx] || [])[idx]; if (!a) return;
@@ -1121,6 +1099,83 @@
     if (ctx === "cart") { document.getElementById("cust-lat").value = a.lat || ""; document.getElementById("cust-lng").value = a.lon || ""; atualizarFreteAutomaticoPorCoords(a.lat, a.lon); }
   }
 
+  /* PADDOCK: AUTH, CADASTRO, RECUPERAÇÃO & PERFIL 6 ESTÁGIOS + BOTÃO i */
+  function openPaddockHelp(key) {
+    const h = PADDOCK_CLIENT_HELP[key] || PADDOCK_CLIENT_HELP.indicacao;
+    const t = document.getElementById("pd-help-title"), b = document.getElementById("pd-help-body");
+    if (t) t.textContent = h.t; if (b) b.innerHTML = h.b;
+    document.getElementById("paddock-help-modal")?.classList.add("open");
+  }
+  function closePaddockHelp() { document.getElementById("paddock-help-modal")?.classList.remove("open"); }
+  function getClientRefCode(nome) { return "GARDO-" + (String(nome || "VIP").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 7) || "VIP"); }
+  function copiarCodigoIndicacaoCliente(code) { navigator.clipboard?.writeText(code).then(() => toast(`CÓDIGO ${code} COPIADO!`)); }
+  function compartilharIndicacaoWhats(code) { window.open(`https://wa.me/?text=${encodeURIComponent(`Peça na GARDO BURGER com meu código *${code}* no 1º pedido: https://gardoburger.com.br/?ref=${encodeURIComponent(code)}`)}`, "_blank", "noopener"); }
+  function openResetPassModal() { const curCpf = document.getElementById("pd-login-cpf")?.value || ""; if (curCpf && document.getElementById("rs-cpf")) { document.getElementById("rs-cpf").value = curCpf; maskCpf(document.getElementById("rs-cpf")); } document.getElementById("reset-pass-modal")?.classList.add("open"); }
+  function closeResetPassModal() { document.getElementById("reset-pass-modal")?.classList.remove("open"); }
+  async function executarResetSenha() {
+    const cpf = cleanCpf(document.getElementById("rs-cpf")?.value), whats = formatWhatsInputEl(document.getElementById("rs-whats"), true), novaSenha = (document.getElementById("rs-nova")?.value || "").trim();
+    if (!isValidCpf(cpf)) { toast("CPF INVÁLIDO", true); return; }
+    if (!isValidWhatsBR(whats)) { toast("WHATSAPP INVÁLIDO", true); return; }
+    if (novaSenha.length < 4) { toast("NOVA SENHA DEVE TER 4+ DÍGITOS", true); return; }
+    const r = await fetchJsonFast(API_URL, { action: "paddockResetSenha", cpf, whatsapp: whats, novaSenha }, 15000).catch(() => null);
+    if (!r?.ok) { toast(r?.error || "ERRO AO REDEFINIR SENHA", true); return; }
+    closeResetPassModal();
+    if (document.getElementById("pd-login-cpf")) { document.getElementById("pd-login-cpf").value = document.getElementById("rs-cpf").value; maskCpf(document.getElementById("pd-login-cpf")); }
+    if (document.getElementById("pd-login-pass")) document.getElementById("pd-login-pass").value = novaSenha;
+    toast("SENHA REDEFINIDA! ENTRANDO..."); loginCpfPaddock();
+  }
+  function loadPaddockClienteAuto() { const saved = getSavedClientAuth(); if (saved) autenticarESincronizarPaddock(saved.cpf, saved.senha, false); }
+  async function loginCpfPaddock() {
+    const cpf = cleanCpf(document.getElementById("pd-login-cpf")?.value), senha = (document.getElementById("pd-login-pass")?.value || "").trim();
+    if (!isValidCpf(cpf)) { toast("INFORME UM CPF VÁLIDO", true); return; }
+    if (!senha) { toast("INFORME SUA SENHA", true); return; return; }
+    const btn = document.getElementById("btn-pd-login"); if (btn) { btn.disabled = true; btn.textContent = "⏳ ENTRANDO..."; }
+    await autenticarESincronizarPaddock(cpf, senha, true);
+    if (btn) { btn.disabled = false; btn.textContent = "🔓 ENTRAR"; }
+  }
+  async function cadastrarPaddockCliente() {
+    const cpf = cleanCpf(document.getElementById("pd-cli-cpf")?.value), senha = (document.getElementById("pd-cli-pass")?.value || "").trim(), nome = (document.getElementById("pd-cli-name")?.value || "").trim().toUpperCase(), whatsapp = formatWhatsInputEl(document.getElementById("pd-cli-phone"), true);
+    if (!isValidCpf(cpf)) { toast("CPF INVÁLIDO!", true); return; }
+    if (senha.length < 4) { toast("SENHA COM 4+ DÍGITOS", true); return; }
+    if (!nome) { toast("INFORME SEU NOME", true); return; }
+    if (!isValidWhatsBR(whatsapp)) { toast("WHATSAPP INVÁLIDO", true); return; }
+    const btn = document.getElementById("btn-pd-cad"); if (btn) { btn.disabled = true; btn.textContent = "⏳ CADASTRANDO..."; }
+    const r = await fetchJsonFast(API_URL, { action: "paddockCadastrarCliente", cpf, senha, nome, whatsapp, cep: document.getElementById("pd-cli-cep")?.value || "", rua: document.getElementById("pd-cli-rua")?.value || "", bairro: document.getElementById("pd-cli-bairro")?.value || "", numero: document.getElementById("pd-cli-num")?.value || "", complemento: document.getElementById("pd-cli-comp")?.value || "" }, 15000).catch(() => null);
+    if (btn) { btn.disabled = false; btn.textContent = "🏁 CADASTRAR & ENTRAR"; }
+    if (!r?.ok) { toast(r?.error || "ERRO AO CADASTRAR", true); return; }
+    try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf, senha, whatsapp: r.cliente?.whatsapp || whatsapp })); } catch (e) {}
+    toast("CADASTRO REALIZADO!"); renderPaddockProfile(r.cliente, r.extrato || [], false);
+  }
+  async function autenticarESincronizarPaddock(cpf, senha, showToast) {
+    const box = document.getElementById("paddock-profile-box"); if (!box) return;
+    box.style.display = "block"; box.innerHTML = `<div class="app-card" style="text-align:center;">⏳ Sincronizando Paddock...</div>`;
+    try {
+      const r = await fetchJsonFast(API_URL, { action: "paddockLoginCliente", cpf: cleanCpf(cpf), senha }, 15000);
+      if (!r?.ok) { box.style.display = "none"; toast(r?.error || "CPF OU SENHA INVÁLIDOS", true); if (!showToast) sairPaddockCliente(); return; }
+      try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf: cleanCpf(cpf), senha, whatsapp: r.cliente?.whatsapp || "" })); } catch (e) {}
+      renderPaddockProfile(r.cliente, r.extrato || [], !!r.bloqueado);
+      if (showToast) toast("BEM-VINDO AO PADDOCK!");
+    } catch (e) { box.innerHTML = `<div class="app-card" style="text-align:center;">Erro de conexão ao consultar o Paddock.</div>`; }
+  }
+  function renderPaddockProfile(cli, extrato, bloqueado) {
+    loggedClientData = cli || null; activeCliente = cli || null; if (cli) syncClienteToCheckout(cli, true);
+    document.getElementById("paddock-auth-wrap").style.display = "none"; document.getElementById("paddock-edit-card").style.display = "none";
+    const box = document.getElementById("paddock-profile-box"); box.style.display = "block";
+    if (bloqueado) { box.innerHTML = `<div class="app-card" style="text-align:center;"><h3>🔒 Paddock Pausado</h3><button type="button" class="btn-sec" onclick="sairPaddockCliente()">SAIR</button></div>`; return; }
+    const pui = sanitizePaddockConfig(SITE_CFG.paddockUi), pts = Number(cli?.pontos || 0), ptsMes = Number(cli?.pontosMes ?? 0), cashback = Number(cli?.cashback ?? cli?.saldoCashback ?? 0), cl = getClusterByMonthPts(ptsMes), nextCl = pui.clusters.find(c => Number(c.minPts || 0) > ptsMes) || null, goalPts = pui.progressMode === "custom" ? Math.max(10, Number(pui.progressGoal || 350)) : (nextCl ? Number(nextCl.minPts || 1) : Math.max(ptsMes, 1)), progPct = Math.min(100, Math.round((ptsMes / Math.max(1, goalPts)) * 100)), refCode = getClientRefCode(cli?.nome);
+    const steps = (Array.isArray(pui.timeline) && pui.timeline.length) ? pui.timeline : REWARD_TIMELINE;
+    const camps = (Array.isArray(pui.campanhas) ? pui.campanhas : []).filter(cp => cp && cp.ativo !== false);
+    const timelineHtml = pui.rewardTimeline !== false ? `<div class="app-card"><div class="cart-block-head"><span class="cart-block-title">🎁 LINHA DE PROGRESSÃO</span><span class="adm-cup-badge on">${steps.length} ESTÁGIOS</span></div><div class="pd-tl-nodes-6">${steps.map(st => { const unl = pts >= Number(st.pts || 0); return `<div style="background:#09090d; border:1px solid ${unl?'var(--green)':'#262630'}; border-radius:9px; padding:7px 4px; text-align:center; font-size:9.5px;"><strong>${Number(st.pts || 0)} pts</strong><br>${unl?'🔓':'🔒'}<br><span style="color:#fff; font-weight:800;">${esc(st.label || st.recompensa || '')}</span></div>`; }).join("")}</div></div>` : "";
+    const campHtml = (pui.campaignsCard !== false && camps.length) ? `<div class="app-card"><div class="cart-block-head"><span class="cart-block-title">⚡ CAMPANHAS ATIVAS</span><span class="adm-cup-badge on">${camps.length} ATIVAS</span></div>${camps.map(cp => `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:11.5px; background:#09090d; border:1px solid rgba(245,166,35,0.4); border-radius:9px; padding:8px 10px;"><div><strong>${esc(cp.titulo || 'CAMPANHA')}</strong><div style="color:var(--muted); font-size:10.5px;">${esc(cp.regra || '')}</div></div><span class="adm-cup-badge on">${esc(cp.badge || 'ATIVO')}</span></div>`).join("")}</div>` : "";
+    const refHtml = pui.referralCard !== false ? `<div class="app-card" style="border-color:var(--orange); background:linear-gradient(145deg,#160d07 0%,#0e0e12 75%);"><div class="pd-ref-head"><span class="cart-block-title" style="color:var(--gold);">🏁 COMPARTILHAR CÓDIGO</span><button type="button" class="pd-i-btn" aria-label="Como funciona a indicação" onclick="openPaddockHelp('indicacao')">i</button></div><div class="pd-ref-code-box"><span class="pd-ref-code">${esc(refCode)}</span><button type="button" class="btn-sec pd-ref-copy" onclick="copiarCodigoIndicacaoCliente('${escJs(refCode)}')">📋 COPIAR</button></div><button type="button" class="btn-green" onclick="compartilharIndicacaoWhats('${escJs(refCode)}')">💬 COMPARTILHAR NO WHATSAPP</button></div>` : "";
+    const extHtml = (pui.extractCard !== false && Array.isArray(extrato) && extrato.length) ? `<div class="app-card"><div class="cart-block-head"><span class="cart-block-title">🧾 EXTRATO</span></div>${extrato.slice(0, 8).map(e => `<div style="display:flex; justify-content:space-between; font-size:11.5px; padding:5px 0; border-bottom:1px solid #1e1e26;"><span>${esc(e.obs || e.origem || "MOVIMENTAÇÃO")}</span><strong style="color:#4ade80;">${Number(e.pontos || 0) >= 0 ? "+" : ""}${Number(e.pontos || 0)} pts</strong></div>`).join("")}</div>` : "";
+    box.innerHTML = `<div class="pd-hero-card"><div style="display:flex; justify-content:space-between; align-items:center;"><strong>${esc(cli?.nome || "PILOTO VIP")} • ${cl.ico || '🏁'} ${esc(cl.nome)} (${cl.pct}% OFF)</strong><button type="button" class="pd-exit-btn" onclick="sairPaddockCliente()">SAIR</button></div><div class="pd-kpi-grid"><div class="pd-kpi-card"><span class="pd-kpi-lbl">🏆 PONTOS</span><div class="pd-kpi-val">${pts} pts</div><span style="font-size:10px; color:var(--muted);">No mês: ${ptsMes} pts</span></div><div class="pd-kpi-card"><span class="pd-kpi-lbl">💵 CASHBACK</span><div class="pd-kpi-val" style="color:#4ade80;">${fmt(cashback)}</div></div></div><div style="background:#07070a; border-radius:9px; padding:8px;"><div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:4px;"><span>${nextCl ? `Próximo: ${nextCl.nome} (${nextCl.pct}% OFF)` : `Meta: ${ptsMes}/${goalPts} pts`}</span><span style="color:var(--gold);">${progPct}%</span></div><div style="height:7px; background:#1e1e26; border-radius:999px; overflow:hidden;"><div style="height:100%; width:${progPct}%; background:linear-gradient(90deg,var(--orange),var(--gold));"></div></div></div><button type="button" class="btn-orange" onclick="abrirEdicaoPerfilCliente()">✏️ ATUALIZAR DADOS & SENHA</button></div>${timelineHtml}${campHtml}${refHtml}${extHtml}`;
+  }
+  function abrirEdicaoPerfilCliente() { if (!loggedClientData) return; document.getElementById("ed-cli-name").value = (loggedClientData.nome || "").toUpperCase(); document.getElementById("ed-cli-phone").value = formatWhatsGardo(loggedClientData.whatsapp || "", true); document.getElementById("ed-cli-cep").value = loggedClientData.cep || ""; document.getElementById("ed-cli-rua").value = (loggedClientData.rua || "").toUpperCase(); document.getElementById("ed-cli-bairro").value = (loggedClientData.bairro || "").toUpperCase(); document.getElementById("ed-cli-num").value = (loggedClientData.numero || "").toUpperCase(); document.getElementById("ed-cli-comp").value = (loggedClientData.complemento || "").toUpperCase(); document.getElementById("ed-cli-newpass").value = ""; document.getElementById("paddock-edit-card").style.display = "flex"; }
+  function fecharEdicaoPerfilCliente() { document.getElementById("paddock-edit-card").style.display = "none"; }
+  async function salvarEdicaoPerfilCliente() { const auth = getSavedClientAuth(); if (!auth) return; const nome = (document.getElementById("ed-cli-name")?.value || "").trim().toUpperCase(), whatsapp = formatWhatsInputEl(document.getElementById("ed-cli-phone"), true), novaSenha = (document.getElementById("ed-cli-newpass")?.value || "").trim(); if (!nome || !isValidWhatsBR(whatsapp)) { toast("VERIFIQUE NOME E WHATSAPP", true); return; } const r = await fetchJsonFast(API_URL, { action: "paddockAtualizarPerfil", cpf: auth.cpf, senhaAtual: auth.senha, nome, whatsapp, cep: document.getElementById("ed-cli-cep")?.value || "", rua: document.getElementById("ed-cli-rua")?.value || "", bairro: document.getElementById("ed-cli-bairro")?.value || "", numero: document.getElementById("ed-cli-num")?.value || "", complemento: document.getElementById("ed-cli-comp")?.value || "", novaSenha }, 15000).catch(() => null); if (!r?.ok) { toast(r?.error || "ERRO AO SALVAR", true); return; } const nextPass = novaSenha || auth.senha; try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf: auth.cpf, senha: nextPass, whatsapp: r.cliente?.whatsapp || whatsapp })); } catch (e) {} fecharEdicaoPerfilCliente(); toast("DADOS ATUALIZADOS!"); autenticarESincronizarPaddock(auth.cpf, nextPass, false); }
+  function sairPaddockCliente() { loggedClientData = null; activeCliente = null; try { localStorage.removeItem(PADDOCK_CLI_KEY); } catch (e) {} document.getElementById("paddock-profile-box").style.display = "none"; document.getElementById("paddock-edit-card").style.display = "none"; document.getElementById("paddock-auth-wrap").style.display = "block"; }
+
   function readIdSet(key) { try { const arr = JSON.parse(localStorage.getItem(key) || "[]"); return new Set(Array.isArray(arr) ? arr : []); } catch (e) { return new Set(); } }
   function saveIdSet(key, setObj) { try { localStorage.setItem(key, JSON.stringify(Array.from(setObj).slice(-300))); } catch (e) {} }
   function prepararTextoTermicoEscPos(str) { return String(str || "").replace(/—|–/g, "-").replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/º/g, "o").replace(/ª/g, "a").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x09\x0A\x0D\x20-\x7E]/g, " ").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ""); }
@@ -1128,7 +1183,6 @@
   async function copiarTextoComFallback(txt) { const payload = String(txt || ""); try { if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") { await navigator.clipboard.writeText(payload); return true; } } catch (e) {} try { const ta = document.createElement("textarea"); ta.value = payload; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); document.body.removeChild(ta); return !!ok; } catch (e) { return false; } }
   function dispararWebhookMacrodroid(urlBase, meta) { const cleanUrl = String(urlBase || "").trim(); if (!cleanUrl) return; const sep = cleanUrl.includes("?") ? "&" : "?", q = meta && meta.pedidoId ? `${sep}pedido=${encodeURIComponent(meta.pedidoId)}&cliente=${encodeURIComponent(meta.cliente || "")}&total=${encodeURIComponent(Number(meta.total || 0).toFixed(2))}&t=${Date.now()}` : `${sep}teste=1&t=${Date.now()}`; try { fetch(cleanUrl + q, { method: "GET", mode: "no-cors" }).catch(() => {}); } catch (e) {} }
   function testarWebhookMacrodroidAdm() { const inp = document.getElementById("adm-macro-url"), url = (inp && inp.value.trim()) || SITE_CFG.macrodroidWebhookUrl || DEFAULT_MACRO_URL; SITE_CFG.macrodroidWebhookUrl = url; dispararWebhookMacrodroid(url, { pedidoId: "TESTE-ADM", cliente: "GARDO BURGER", total: 0 }); toast("SINAL ENVIADO AO MACRODROID!"); }
-
   function montarComandaCondicional(p) { const isPago = String(p.status || "").toUpperCase() === "PAGO", isRet = String(p.servico || "").toUpperCase().includes("RETIRAR"), prodBlock = Array.isArray(p.itens) && p.itens.length ? p.itens.map(it => `${it.qty}x ${it.name} - R$ ${fmtNum(Number(it.price || 0) * Number(it.qty || 1))}`).join("\n") + "\n" : String(p.resumo || "").replace(/\s*\|\s*/g, "\n") + "\n", endBlock = isRet ? "" : `Região: ${p.bairro}\n${p.cep ? "CEP: " + p.cep + "\n" : ""}Endereço: ${p.enderecoCompleto || p.bairro}\n`, statusBlock = isPago ? "" : `\nStatus: PAGAMENTO PENDENTE - Pix: ${PAGAMENTO.pixChave || "+5562982851065"}\n`; return `==============================\nGARDO BURGER\nPOTENCIA NO SABOR\nVELOCIDADE NO DELIVERY\n(62) 98285-1065\n==============================\nPEDIDO ${p.id}\n==============================\n${fmtDataBr(p.data)} • ${p.hora}\n\nTipo de servico: ${p.servico}\n\nNome: ${p.cliente}\nTelefone: ${p.whatsapp}\n${endBlock}Pagamento: ${p.pagamento}${statusBlock}\nProdutos\n${prodBlock}\nSubtotal: R$ ${fmtNum(p.subtotal || p.total)}${Number(p.desconto || 0) > 0 ? "\nDesconto: -R$ " + fmtNum(p.desconto) : ""}\nDelivery: R$ ${fmtNum(p.frete || 0)}\nTotal: R$ ${fmtNum(p.total || 0)}\n==============================\nOBRIGADO PELA PREFERENCIA!\n==============================`; }
   function closePrintShareModal() { pendingPrintPedidoId = ""; document.getElementById("print-share-modal")?.classList.remove("open"); }
   function confirmSendComandaCliente() { const p = admOrdersCache.find(x => x.id === pendingPrintPedidoId); closePrintShareModal(); if (!p) return; const tel = cleanWhatsDigits(p.whatsapp, true); if (tel.length < 10) { toast("TELEFONE DO CLIENTE INVÁLIDO", true); return; } window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(montarComandaCondicional(p))}`, "_blank", "noopener"); }
@@ -1252,16 +1306,9 @@
       const finalImg = d.img || (linkedItem ? linkedItem.img : "");
       const imgHtml = finalImg ? `<div class="dest-img-wrap">${renderSmartImg(finalImg, d.titulo, 640)}</div>` : "";
       let ctaHtml = "";
-      if (tipo === "cupom") {
-        const cupCode = String(d.valorAcao || d.titulo || "GARDO10").trim().toUpperCase();
-        ctaHtml = `<button type="button" class="dest-btn" onclick="aplicarCupomVitrine('${escJs(cupCode)}')">${esc(d.btnTexto || 'USAR CUPOM')} • ${esc(cupCode)}</button>`;
-      } else if (tipo === "item" && linkedItem) {
-        ctaHtml = !lojaAberta
-          ? `<button type="button" class="btn-paused" style="width:100%; max-width:none;" onclick="toast('${escJs(getNextOpenMessage())}', true)">LOJA FECHADA</button>`
-          : `<button type="button" class="dest-btn" onclick="addItem('${escJs(linkedItem.id)}'); toast('ADICIONADO À SACOLA!')">${esc(d.btnTexto || '+ ADICIONAR')} • ${fmt(linkedItem.price)}</button>`;
-      } else if (d.valorAcao) {
-        ctaHtml = `<button type="button" class="dest-btn" onclick="window.open('${escJs(d.valorAcao)}','_blank','noopener')">${esc(d.btnTexto || 'QUERO PARTICIPAR')}</button>`;
-      }
+      if (tipo === "cupom") { const cupCode = String(d.valorAcao || d.titulo || "GARDO10").trim().toUpperCase(); ctaHtml = `<button type="button" class="dest-btn" onclick="aplicarCupomVitrine('${escJs(cupCode)}')">${esc(d.btnTexto || 'USAR CUPOM')} • ${esc(cupCode)}</button>`; }
+      else if (tipo === "item" && linkedItem) { ctaHtml = !lojaAberta ? `<button type="button" class="btn-paused" style="width:100%; max-width:none;" onclick="toast('${escJs(getNextOpenMessage())}', true)">LOJA FECHADA</button>` : `<button type="button" class="dest-btn" onclick="addItem('${escJs(linkedItem.id)}'); toast('ADICIONADO À SACOLA!')">${esc(d.btnTexto || '+ ADICIONAR')} • ${fmt(linkedItem.price)}</button>`; }
+      else if (d.valorAcao) { ctaHtml = `<button type="button" class="dest-btn" onclick="window.open('${escJs(d.valorAcao)}','_blank','noopener')">${esc(d.btnTexto || 'QUERO PARTICIPAR')}</button>`; }
       html += `<div class="dest-card">${imgHtml}<div class="dest-body">${d.tag ? `<span class="dest-tag">${esc(d.tag)}</span>` : ""}<div class="dest-title">${esc(d.titulo || "DESTAQUE")}</div>${d.desc ? `<div class="dest-desc">${esc(d.desc)}</div>` : ""}${ctaHtml}</div></div>`;
     });
     return html + `</div>`;
@@ -1298,192 +1345,6 @@
   function closeOrderDonePopup() { document.getElementById("order-done-popup-bg").classList.remove("open"); }
   function irParaConhecerGardo() { closeOrderDonePopup(); openAppView("empresa"); }
   function irParaCadastroPosPedido() { closeOrderDonePopup(); openBottomTab("paddock"); }
-  function openPaddockHelp() {}
-  function closePaddockHelp() { document.getElementById("paddock-help-modal").classList.remove("open"); }
-
-  function getClientRefCode(nome) { return "GARDO-" + (String(nome || "VIP").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 7) || "VIP"); }
-  function copiarCodigoIndicacaoCliente(code) { navigator.clipboard?.writeText(code).then(() => toast(`CÓDIGO ${code} COPIADO!`)); }
-  function compartilharIndicacaoWhats(code) { window.open(`https://wa.me/?text=${encodeURIComponent(`Peça na GARDO BURGER com meu código *${code}* no 1º pedido: https://gardoburger.com.br/?ref=${encodeURIComponent(code)}`)}`, "_blank", "noopener"); }
-  function openResetPassModal() { const curCpf = document.getElementById("pd-login-cpf")?.value || ""; if (curCpf && document.getElementById("rs-cpf")) { document.getElementById("rs-cpf").value = curCpf; maskCpf(document.getElementById("rs-cpf")); } document.getElementById("reset-pass-modal")?.classList.add("open"); }
-  function closeResetPassModal() { document.getElementById("reset-pass-modal")?.classList.remove("open"); }
-  async function executarResetSenha() {
-    const cpf = cleanCpf(document.getElementById("rs-cpf")?.value), whats = formatWhatsInputEl(document.getElementById("rs-whats"), true), novaSenha = (document.getElementById("rs-nova")?.value || "").trim();
-    if (!isValidCpf(cpf)) { toast("CPF INVÁLIDO", true); return; }
-    if (!isValidWhatsBR(whats)) { toast("WHATSAPP INVÁLIDO", true); return; }
-    if (novaSenha.length < 4) { toast("NOVA SENHA DEVE TER 4+ DÍGITOS", true); return; }
-    const r = await fetchJsonFast(API_URL, { action: "paddockResetSenha", cpf, whatsapp: whats, novaSenha }, 15000).catch(() => null);
-    if (!r?.ok) { toast(r?.error || "ERRO AO REDEFINIR SENHA", true); return; }
-    closeResetPassModal();
-    if (document.getElementById("pd-login-cpf")) { document.getElementById("pd-login-cpf").value = document.getElementById("rs-cpf").value; maskCpf(document.getElementById("pd-login-cpf")); }
-    if (document.getElementById("pd-login-pass")) document.getElementById("pd-login-pass").value = novaSenha;
-    toast("SENHA REDEFINIDA! ENTRANDO..."); loginCpfPaddock();
-  }
-  function loadPaddockClienteAuto() { const saved = getSavedClientAuth(); if (saved) autenticarESincronizarPaddock(saved.cpf, saved.senha, false); }
-  async function loginCpfPaddock() {
-    const cpf = cleanCpf(document.getElementById("pd-login-cpf")?.value), senha = (document.getElementById("pd-login-pass")?.value || "").trim();
-    if (!isValidCpf(cpf)) { toast("INFORME UM CPF VÁLIDO", true); return; }
-    if (!senha) { toast("INFORME SUA SENHA", true); return; }
-    const btn = document.getElementById("btn-pd-login"); if (btn) { btn.disabled = true; btn.textContent = "⏳ ENTRANDO..."; }
-    await autenticarESincronizarPaddock(cpf, senha, true);
-    if (btn) { btn.disabled = false; btn.textContent = "🔓 ENTRAR"; }
-  }
-  async function cadastrarPaddockCliente() {
-    const cpf = cleanCpf(document.getElementById("pd-cli-cpf")?.value), senha = (document.getElementById("pd-cli-pass")?.value || "").trim(), nome = (document.getElementById("pd-cli-name")?.value || "").trim().toUpperCase(), whatsapp = formatWhatsInputEl(document.getElementById("pd-cli-phone"), true);
-    if (!isValidCpf(cpf)) { toast("CPF INVÁLIDO!", true); return; }
-    if (senha.length < 4) { toast("SENHA COM 4+ DÍGITOS", true); return; }
-    if (!nome) { toast("INFORME SEU NOME", true); return; }
-    if (!isValidWhatsBR(whatsapp)) { toast("WHATSAPP INVÁLIDO", true); return; }
-    const btn = document.getElementById("btn-pd-cad"); if (btn) { btn.disabled = true; btn.textContent = "⏳ CADASTRANDO..."; }
-    const r = await fetchJsonFast(API_URL, { action: "paddockCadastrarCliente", cpf, senha, nome, whatsapp, cep: document.getElementById("pd-cli-cep")?.value || "", rua: document.getElementById("pd-cli-rua")?.value || "", bairro: document.getElementById("pd-cli-bairro")?.value || "", numero: document.getElementById("pd-cli-num")?.value || "", complemento: document.getElementById("pd-cli-comp")?.value || "" }, 15000).catch(() => null);
-    if (btn) { btn.disabled = false; btn.textContent = "🏁 CADASTRAR & ENTRAR"; }
-    if (!r?.ok) { toast(r?.error || "ERRO AO CADASTRAR", true); return; }
-    try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf, senha, whatsapp: r.cliente?.whatsapp || whatsapp })); } catch (e) {}
-    toast("CADASTRO REALIZADO!"); renderPaddockProfile(r.cliente, r.extrato || [], false);
-  }
-  async function autenticarESincronizarPaddock(cpf, senha, showToast) {
-    const box = document.getElementById("paddock-profile-box"); if (!box) return;
-    box.style.display = "block"; box.innerHTML = `<div class="app-card" style="text-align:center;">⏳ Sincronizando Paddock...</div>`;
-    try {
-      const r = await fetchJsonFast(API_URL, { action: "paddockLoginCliente", cpf: cleanCpf(cpf), senha }, 15000);
-      if (!r?.ok) { box.style.display = "none"; toast(r?.error || "CPF OU SENHA INVÁLIDOS", true); if (!showToast) sairPaddockCliente(); return; }
-      try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf: cleanCpf(cpf), senha, whatsapp: r.cliente?.whatsapp || "" })); } catch (e) {}
-      renderPaddockProfile(r.cliente, r.extrato || [], !!r.bloqueado);
-      if (showToast) toast("BEM-VINDO AO PADDOCK!");
-    } catch (e) { box.innerHTML = `<div class="app-card" style="text-align:center;">Erro de conexão ao consultar o Paddock.</div>`; }
-  }
-  function renderPaddockProfile(cli, extrato, bloqueado) {
-    loggedClientData = cli || null; activeCliente = cli || null; if (cli) syncClienteToCheckout(cli, true);
-    document.getElementById("paddock-auth-wrap").style.display = "none"; document.getElementById("paddock-edit-card").style.display = "none";
-    const box = document.getElementById("paddock-profile-box"); box.style.display = "block";
-    if (bloqueado) { box.innerHTML = `<div class="app-card" style="text-align:center;"><h3>🔒 Paddock Pausado</h3><button type="button" class="btn-sec" onclick="sairPaddockCliente()">SAIR</button></div>`; return; }
-    const pui = sanitizePaddockConfig(SITE_CFG.paddockUi), pts = Number(cli?.pontos || 0), ptsMes = Number(cli?.pontosMes ?? 0), cashback = Number(cli?.cashback ?? cli?.saldoCashback ?? 0), cl = getClusterByMonthPts(ptsMes), nextCl = pui.clusters.find(c => Number(c.minPts || 0) > ptsMes) || null, goalPts = pui.progressMode === "custom" ? Math.max(10, Number(pui.progressGoal || 350)) : (nextCl ? Number(nextCl.minPts || 1) : Math.max(ptsMes, 1)), progPct = Math.min(100, Math.round((ptsMes / Math.max(1, goalPts)) * 100)), refCode = getClientRefCode(cli?.nome);
-    const timelineHtml = pui.rewardTimeline !== false ? `<div class="app-card"><div class="cart-block-head"><span class="cart-block-title">🎁 LINHA DE PROGRESSÃO</span><span class="adm-cup-badge on">${pui.timeline.length} ESTÁGIOS</span></div><div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(64px,1fr)); gap:5px;">${pui.timeline.map(st => { const unl = pts >= Number(st.pts || 0); return `<div style="background:#09090d; border:1px solid ${unl?'var(--green)':'#262630'}; border-radius:9px; padding:6px 3px; text-align:center; font-size:9px;"><strong>${st.pts} pts</strong><br>${unl?'🔓':'🔒'}<br>${esc(st.label || st.recompensa)}</div>`; }).join("")}</div></div>` : "";
-    const campHtml = (pui.campaignsCard !== false && pui.campanhas.length) ? `<div class="app-card"><div class="cart-block-head"><span class="cart-block-title">⚡ CAMPANHAS ATIVAS</span></div>${pui.campanhas.filter(cp => cp.ativo).map(cp => `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11.5px; background:#09090d; border:1px solid rgba(245,166,35,0.4); border-radius:9px; padding:7px 9px;"><div><strong>${esc(cp.titulo)}</strong><div style="color:var(--muted); font-size:10.5px;">${esc(cp.regra)}</div></div><span class="adm-cup-badge on">${esc(cp.badge)}</span></div>`).join("")}</div>` : "";
-    const extHtml = (pui.extractCard !== false && Array.isArray(extrato) && extrato.length) ? `<div class="app-card"><div class="cart-block-head"><span class="cart-block-title">🧾 EXTRATO</span></div>${extrato.slice(0, 8).map(e => `<div style="display:flex; justify-content:space-between; font-size:11.5px; padding:4px 0; border-bottom:1px solid #1e1e26;"><span>${esc(e.obs || e.origem || "MOVIMENTAÇÃO")}</span><strong style="color:#4ade80;">${Number(e.pontos || 0) >= 0 ? "+" : ""}${Number(e.pontos || 0)} pts</strong></div>`).join("")}</div>` : "";
-    box.innerHTML = `<div class="pd-hero-card"><div style="display:flex; justify-content:space-between; align-items:center;"><strong>${esc(cli?.nome || "PILOTO VIP")} • ${cl.ico || '🏁'} ${esc(cl.nome)} (${cl.pct}% OFF)</strong><button type="button" class="pd-exit-btn" onclick="sairPaddockCliente()">SAIR</button></div><div class="pd-kpi-grid"><div class="pd-kpi-card"><span class="pd-kpi-lbl">🏆 PONTOS</span><div class="pd-kpi-val">${pts} pts</div><span style="font-size:10px; color:var(--muted);">No mês: ${ptsMes} pts</span></div><div class="pd-kpi-card"><span class="pd-kpi-lbl">💵 CASHBACK</span><div class="pd-kpi-val" style="color:#4ade80;">${fmt(cashback)}</div></div></div><div style="background:#07070a; border-radius:9px; padding:8px;"><div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:4px;"><span>${nextCl ? `Próximo: ${nextCl.nome} (${nextCl.pct}% OFF)` : `Meta: ${ptsMes}/${goalPts} pts`}</span><span style="color:var(--gold);">${progPct}%</span></div><div style="height:7px; background:#1e1e26; border-radius:999px; overflow:hidden;"><div style="height:100%; width:${progPct}%; background:linear-gradient(90deg,var(--orange),var(--gold));"></div></div></div><button type="button" class="btn-orange" onclick="abrirEdicaoPerfilCliente()">✏️ ATUALIZAR DADOS & SENHA</button></div>${timelineHtml}${campHtml}<div class="app-card"><div class="pd-ref-code-box"><span class="pd-ref-code">${esc(refCode)}</span><button type="button" class="btn-sec" style="width:auto;" onclick="copiarCodigoIndicacaoCliente('${escJs(refCode)}')">📋 COPIAR</button></div><button type="button" class="btn-green" onclick="compartilharIndicacaoWhats('${escJs(refCode)}')">💬 COMPARTILHAR NO WHATSAPP</button></div>${extHtml}`;
-  }
-  function abrirEdicaoPerfilCliente() { if (!loggedClientData) return; document.getElementById("ed-cli-name").value = (loggedClientData.nome || "").toUpperCase(); document.getElementById("ed-cli-phone").value = formatWhatsGardo(loggedClientData.whatsapp || "", true); document.getElementById("ed-cli-cep").value = loggedClientData.cep || ""; document.getElementById("ed-cli-rua").value = (loggedClientData.rua || "").toUpperCase(); document.getElementById("ed-cli-bairro").value = (loggedClientData.bairro || "").toUpperCase(); document.getElementById("ed-cli-num").value = (loggedClientData.numero || "").toUpperCase(); document.getElementById("ed-cli-comp").value = (loggedClientData.complemento || "").toUpperCase(); document.getElementById("ed-cli-newpass").value = ""; document.getElementById("paddock-edit-card").style.display = "flex"; }
-  function fecharEdicaoPerfilCliente() { document.getElementById("paddock-edit-card").style.display = "none"; }
-  async function salvarEdicaoPerfilCliente() { const auth = getSavedClientAuth(); if (!auth) return; const nome = (document.getElementById("ed-cli-name")?.value || "").trim().toUpperCase(), whatsapp = formatWhatsInputEl(document.getElementById("ed-cli-phone"), true), novaSenha = (document.getElementById("ed-cli-newpass")?.value || "").trim(); if (!nome || !isValidWhatsBR(whatsapp)) { toast("VERIFIQUE NOME E WHATSAPP", true); return; } const r = await fetchJsonFast(API_URL, { action: "paddockAtualizarPerfil", cpf: auth.cpf, senhaAtual: auth.senha, nome, whatsapp, cep: document.getElementById("ed-cli-cep")?.value || "", rua: document.getElementById("ed-cli-rua")?.value || "", bairro: document.getElementById("ed-cli-bairro")?.value || "", numero: document.getElementById("ed-cli-num")?.value || "", complemento: document.getElementById("ed-cli-comp")?.value || "", novaSenha }, 15000).catch(() => null); if (!r?.ok) { toast(r?.error || "ERRO AO SALVAR", true); return; } const nextPass = novaSenha || auth.senha; try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf: auth.cpf, senha: nextPass, whatsapp: r.cliente?.whatsapp || whatsapp })); } catch (e) {} fecharEdicaoPerfilCliente(); toast("DADOS ATUALIZADOS!"); autenticarESincronizarPaddock(auth.cpf, nextPass, false); }
-  function sairPaddockCliente() { loggedClientData = null; activeCliente = null; try { localStorage.removeItem(PADDOCK_CLI_KEY); } catch (e) {} document.getElementById("paddock-profile-box").style.display = "none"; document.getElementById("paddock-edit-card").style.display = "none"; document.getElementById("paddock-auth-wrap").style.display = "block"; }
-
-  function hydrateMyOrdersCache() { if (myOrdersCache.length) return; try { const raw = JSON.parse(localStorage.getItem(MY_ORDERS_CACHE_KEY) || "null"); if (Array.isArray(raw)) myOrdersCache = raw; } catch (e) {} }
-  function saveMyOrdersCache() { try { localStorage.setItem(MY_ORDERS_CACHE_KEY, JSON.stringify(myOrdersCache.slice(0, 30))); } catch (e) {} }
-  function switchMyOrdersTab(t) { myOrdersTab = t; document.getElementById("ped-sub-agora")?.classList.toggle("active", t === "agora"); document.getElementById("ped-sub-hist")?.classList.toggle("active", t === "hist"); renderMyOrders(); }
-  async function atualizarPedidosOnline() { await carregarMeusPedidos(); toast("STATUS ATUALIZADO!"); }
-  async function carregarMeusPedidos() { if (isFetchingMyOrders) return; const auth = getSavedClientAuth(), logged = !!auth; let ids = []; try { ids = JSON.parse(localStorage.getItem(MY_ORDERS_KEY) || "[]"); } catch (e) {} const zap = logged ? cleanWhatsDigits(auth.whatsapp || "", true) : ""; if (!ids.length && !zap) { myOrdersCache = []; renderMyOrders(); return; } isFetchingMyOrders = true; try { const r = await fetchJsonFast(API_URL + "?t=" + Date.now(), { action: "buscarMeusPedidos", pedidoIds: ids.slice(0, 20), whatsapp: zap }, 15000); if (r?.ok) { myOrdersCache = r.pedidos || []; saveMyOrdersCache(); renderMyOrders(); } } catch (e) {} finally { isFetchingMyOrders = false; } }
-  async function alterarServicoClientePedido(id, servico) { const p = myOrdersCache.find(x => x.id === id); if (p) p.servico = servico; renderMyOrders(); await admApiPost({ action: "updateOrderServico", pedidoId: id, servico }); broadcastEcossistema("cardapio"); }
-  function renderMyOrders() { const box = document.getElementById("my-orders-list"); if (box) box.innerHTML = myOrdersCache.length ? myOrdersCache.map(p => `<div class="app-card"><strong>${esc(p.id)} • ${esc(p.servico)}</strong></div>`).join("") : `<div class="app-card" style="text-align:center; color:var(--muted);">Nenhum pedido.</div>`; }
-
-  function hydrateAdmOrdersCache() { if (admOrdersCache.length) return; try { const raw = JSON.parse(localStorage.getItem(ADM_ORDERS_CACHE_KEY) || "null"); if (Array.isArray(raw)) admOrdersCache = raw; } catch (e) {} }
-  function saveAdmOrdersCache() { try { localStorage.setItem(ADM_ORDERS_CACHE_KEY, JSON.stringify(admOrdersCache.slice(-160))); } catch (e) {} }
-  function openAdmAuth() { if (ADMIN_PIN) { openAppView("adm"); return; } document.getElementById("adm-login-bg").classList.add("open"); }
-  function closeAdmAuth() { document.getElementById("adm-login-bg").classList.remove("open"); }
-  async function unlockAdmCentral() { const pin = (document.getElementById("adm-pin-input")?.value || "").trim(); const r = await fetchJsonFast(API_URL, { action: "login", pin }, 12000).catch(() => null); if (!r?.ok) { toast("SENHA INCORRETA", true); return; } ADMIN_PIN = pin; try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {} closeAdmAuth(); openAppView("adm"); }
-  function logoutAdmSession() { ADMIN_PIN = ""; try { localStorage.removeItem(ADM_SSO_KEY); } catch (e) {} openAppView("cardapio"); }
-  function switchAdmTab(t) { document.querySelectorAll(".adm-tab-btn").forEach(b => b.classList.remove("active")); document.querySelectorAll(".adm-subpanel").forEach(p => p.classList.remove("active")); document.getElementById("adm-tab-" + t)?.classList.add("active"); document.getElementById("adm-panel-" + t)?.classList.add("active"); if (t === "msgs") loadAdmMsgInputs(); else if (t === "manual") { admToggleManualDeliveryMode(); admPopulateManualItems(true); } else if (t === "cupons") admRenderCupons(); }
-  function startAdmLive() { stopAdmLive(); refreshAdmLive(false, true); admLiveTimer = setInterval(() => { if (!document.hidden) refreshAdmLive(false, false); }, ADM_POLL_MS); }
-  function stopAdmLive() { if (admLiveTimer) { clearInterval(admLiveTimer); admLiveTimer = null; } if (admFetchCtrl) { try { admFetchCtrl.abort(); } catch (e) {} admFetchCtrl = null; } }
-  async function atualizarTudoAdmOnline() { await refreshAdmLive(true, true); }
-  function admIndexClientesCRM(lista) { if (Array.isArray(lista)) lista.forEach(c => { const k = cleanWhatsDigits(c.whatsapp || "", true); if (k.length >= 10) admClientesMap.set(k, c); }); }
-  function onAdmDateFilterChange() { renderAdmLiveOrders(); refreshAdmLive(false, true); }
-  function onAdmMonthFilterChange() { renderAdmLiveOrders(); refreshAdmLive(false, true); }
-
-  function admPopulateManualItems() { const sel = document.getElementById("adm-m-item"); if (!sel) return; const ativos = activeMenu(); sel.innerHTML = ativos.map(m => `<option value="${esc(m.id)}" data-price="${m.price}" data-name="${esc(m.name)}">${esc(m.name)} (${fmt(m.price)})</option>`).join(""); admAtualizarTotalManual(); }
-  function admStepManualQty(d) { const el = document.getElementById("adm-m-qty"); if (el) { el.value = String(Math.max(1, (parseInt(el.value, 10) || 1) + d)); admAtualizarTotalManual(); } }
-  function admSetManualServico(t) { const isRet = String(t).toUpperCase().includes("RETIR"); document.getElementById("adm-m-servico").value = isRet ? "RETIRAR NA LOJA" : "ENTREGA"; document.getElementById("adm-m-btn-del")?.classList.toggle("active", !isRet); document.getElementById("adm-m-btn-ret")?.classList.toggle("active", isRet); document.getElementById("adm-m-addr-wrap").style.display = isRet ? "none" : "flex"; document.getElementById("adm-m-frete").value = isRet ? "0,00" : "5,00"; admAtualizarTotalManual(); }
-  function admToggleManualDeliveryMode() { admSetManualServico(String(document.getElementById("adm-m-canal")?.value || "").includes("BALC") ? "RETIRAR NA LOJA" : "ENTREGA"); }
-  function admHandleManualPhone(f) { formatWhatsInputEl(document.getElementById("adm-m-tel"), f); }
-  function admHandleManualNameSearch() {}
-  async function admSalvarClienteCRM() { toast("SALVO NO CRM!"); }
-  function admRenderManualCart() { const box = document.getElementById("adm-m-cart-box"); if (!box) return; box.style.display = admManualCart.length ? "flex" : "none"; box.innerHTML = admManualCart.map((it, i) => `<div class="adm-m-cart-row"><span>${it.qty}x ${esc(it.name)}</span><button type="button" class="adm-m-cart-del" onclick="admRemoverManualItem(${i})">✕</button></div>`).join(""); admAtualizarTotalManual(); }
-  function admAddManualItem() { const sel = document.getElementById("adm-m-item"), opt = sel?.options?.[sel.selectedIndex]; if (!opt?.value) return; const qty = Math.max(1, parseInt(document.getElementById("adm-m-qty").value, 10) || 1); admManualCart.push({ id: opt.value, name: opt.dataset.name || opt.textContent, price: parseDec(opt.dataset.price), qty }); admRenderManualCart(); }
-  function admRemoverManualItem(i) { admManualCart.splice(i, 1); admRenderManualCart(); }
-  function admGetManualItems() { if (admManualCart.length) return admManualCart.slice(); const sel = document.getElementById("adm-m-item"), opt = sel?.options?.[sel.selectedIndex]; return opt?.value ? [{ id: opt.value, name: opt.dataset.name || opt.textContent, price: parseDec(opt.dataset.price), qty: Math.max(1, parseInt(document.getElementById("adm-m-qty").value, 10) || 1) }] : []; }
-  function admAtualizarTotalManual() { const el = document.getElementById("adm-m-total-prev"); if (!el) return; const sub = admGetManualItems().reduce((a, i) => a + i.price * i.qty, 0); el.textContent = fmt(Math.max(0, sub - parseDec(document.getElementById("adm-m-desc")?.value)) + parseDec(document.getElementById("adm-m-frete")?.value)); }
-  async function admLancarPedidoManual(st) { const cli = document.getElementById("adm-m-cli").value.trim().toUpperCase(), itens = admGetManualItems(); if (!cli || !itens.length) return; const isRet = String(document.getElementById("adm-m-servico").value || "").includes("RETIR"), sub = itens.reduce((a, i) => a + i.price * i.qty, 0), frete = parseDec(document.getElementById("adm-m-frete").value), desc = parseDec(document.getElementById("adm-m-desc").value); const r = await admApiPost({ action: "addPedidoManual", cliente: cli, whatsapp: document.getElementById("adm-m-tel").value, servico: isRet ? "RETIRAR NA LOJA" : "ENTREGA", bairro: isRet ? "RETIRADA NA LOJA" : document.getElementById("adm-m-bairro").value, rua: isRet ? "" : document.getElementById("adm-m-end").value, itens, subtotal: sub, desconto: desc, frete, total: Number((Math.max(0, sub - desc) + frete).toFixed(2)), pagamento: document.getElementById("adm-m-pag").value, status: st }); if (r?.ok) { admManualCart = []; admRenderManualCart(); toast("PEDIDO LANÇADO!"); refreshAdmLive(false, true); switchAdmTab("live"); } }
-
-  function admCupomExpiraIso(c) { if (!c) return ""; if (c.expiraExpediente) return String(c.expiraExpediente).slice(0, 10); return shiftIsoDate(normAnyDate(c.criadoEm) || getExpedienteBaseIsoSite(), Math.min(5, Math.max(1, parseInt(c.validadeDias, 10) || 1)) - 1); }
-  function admRenderCupons() {
-    const box = document.getElementById("adm-cupons-list"); if (!box) return;
-    const expBase = getExpedienteBaseIsoSite(), entries = Object.entries(CUPONS || {});
-    box.innerHTML = entries.length ? entries.map(([code, c]) => {
-      const expIso = admCupomExpiraIso(c), vencido = !!(expIso && expIso < expBase), ativoEf = !!c.ativo && !vencido;
-      return `<div class="adm-order-card ${ativoEf ? 'st-pago' : 'st-cancelado'}" style="opacity:1;"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:13px;">🎟️ ${esc(code)} • ${esc(c.desc)}</strong><span class="adm-cup-badge ${ativoEf ? 'on' : 'off'}">${vencido ? 'EXPIRADO' : (c.ativo ? 'ATIVO' : 'INATIVO')}</span></div><div class="adm-act-grid-3"><button type="button" class="adm-act ${c.ativo ? 'gold' : 'green'}" onclick="admToggleCupom('${escJs(code)}', ${!c.ativo})"><span class="t-lbl">${c.ativo ? 'DESATIVAR' : 'ATIVAR'}</span></button><button type="button" class="adm-act orange" onclick="admAbrirModalCupom('${escJs(code)}')"><span class="t-lbl">EDITAR</span></button><button type="button" class="adm-act red" onclick="admExcluirCupom('${escJs(code)}')"><span class="t-lbl">EXCLUIR</span></button></div></div>`;
-    }).join("") : `<div class="app-card" style="text-align:center; color:var(--muted);">Nenhum cupom.</div>`;
-  }
-  async function admCriarCupom() { const code = document.getElementById("adm-c-code").value.trim().toUpperCase(), tipo = document.getElementById("adm-c-tipo").value, valor = parseDec(document.getElementById("adm-c-val").value), minimo = parseDec(document.getElementById("adm-c-min").value); if (!code || valor <= 0) return; const r = await admApiPost({ action: "addCoupon", code, tipo, valor, minimo, desc: tipo === "porcentagem" ? `${valor}% OFF` : `${fmt(valor)} OFF` }); if (r?.ok) { toast("CUPOM CRIADO!"); refreshAdmLive(false, true); } }
-  function admAbrirModalCupom(code) { const c = (CUPONS || {})[code]; if (!c) return; document.getElementById("adm-ed-cup-old").value = code; document.getElementById("adm-ed-cup-code").value = code; document.getElementById("adm-ed-cup-lbl").textContent = code; document.getElementById("adm-ed-cup-tipo").value = c.tipo || "fixo"; document.getElementById("adm-ed-cup-val").value = fmtNum(c.valor || 0); document.getElementById("adm-ed-cup-min").value = fmtNum(c.minimo || 0); document.getElementById("adm-ed-cup-dias").value = String(Math.min(5, Math.max(1, parseInt(c.validadeDias, 10) || 1))); document.getElementById("adm-ed-cup-unico").value = c.usoUnico ? "true" : "false"; document.getElementById("adm-edit-cupom-modal")?.classList.add("open"); }
-  function admFecharModalCupom() { document.getElementById("adm-edit-cupom-modal")?.classList.remove("open"); }
-  async function admSalvarEdicaoCupom() {
-    const oldCode = document.getElementById("adm-ed-cup-old").value.trim().toUpperCase(), newCode = document.getElementById("adm-ed-cup-code").value.trim().toUpperCase(), tipo = document.getElementById("adm-ed-cup-tipo").value, valor = parseDec(document.getElementById("adm-ed-cup-val").value), minimo = parseDec(document.getElementById("adm-ed-cup-min").value), validadeDias = Math.min(5, Math.max(1, parseInt(document.getElementById("adm-ed-cup-dias").value, 10) || 1)), usoUnico = document.getElementById("adm-ed-cup-unico").value === "true";
-    if (!newCode || valor <= 0) { toast("INFORME CÓDIGO E VALOR", true); return; }
-    const prevObj = Object.assign({}, (CUPONS || {})[oldCode] || {}), expiraExpediente = shiftIsoDate(normAnyDate(prevObj.criadoEm) || getExpedienteBaseIsoSite(), validadeDias - 1), desc = tipo === "porcentagem" ? `${valor}% OFF` : `${fmt(valor)} OFF`;
-    const r = await admApiPost({ action: "updateCoupon", oldCode, code: newCode, tipo, valor, minimo, validadeDias, expiraExpediente, usoUnico, desc });
-    if (!r?.ok) { toast("ERRO AO EDITAR CUPOM", true); return; }
-    if (oldCode !== newCode) delete CUPONS[oldCode];
-    CUPONS[newCode] = Object.assign({}, prevObj, { ativo: prevObj.ativo !== false, tipo, valor, minimo, validadeDias, expiraExpediente, usoUnico, desc });
-    admFecharModalCupom(); admRenderCupons(); broadcastEcossistema("adm"); toast("CUPOM ATUALIZADO!");
-  }
-  async function admToggleCupom(code, ativo) { await admApiPost({ action: "updateCoupon", code, ativo }); if (CUPONS[code]) CUPONS[code].ativo = ativo; admRenderCupons(); }
-  async function admExcluirCupom(code) { await admApiPost({ action: "deleteCoupon", code }); delete CUPONS[code]; admRenderCupons(); }
-
-  function syncPaginaCamposAdm() {
-    const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ""; };
-    setV("adm-pg-marca", SITE_CFG.brandName || "GARDO BURGER");
-    setV("adm-pg-slogan", SITE_CFG.slogan || "");
-    setV("adm-pg-subdesc", SITE_CFG.subDesc || "");
-    setV("adm-pg-selo", SITE_CFG.sealText || "IMAGEM ILUSTRATIVA");
-    setV("adm-pg-rodape", SITE_CFG.footer || "");
-  }
-  function aplicarEdicaoPaginaAdm() {
-    const marca = (document.getElementById("adm-pg-marca")?.value || "").trim().toUpperCase(), slogan = (document.getElementById("adm-pg-slogan")?.value || "").trim().toUpperCase(), subDesc = (document.getElementById("adm-pg-subdesc")?.value || "").trim(), selo = (document.getElementById("adm-pg-selo")?.value || "").trim().toUpperCase(), rodape = (document.getElementById("adm-pg-rodape")?.value || "").trim();
-    if (marca) SITE_CFG.brandName = marca; if (slogan) SITE_CFG.slogan = slogan; if (subDesc) SITE_CFG.subDesc = subDesc; if (selo) SITE_CFG.sealText = selo; if (rodape) SITE_CFG.footer = rodape;
-    applyBrandConfigToDOM(); renderMenu(); toast("PÁGINA ATUALIZADA!");
-  }
-  async function salvarEdicaoPaginaOnline() { aplicarEdicaoPaginaAdm(); const r = await admApiPost({ action: "updateConfig", key: "siteCustomConfig", value: JSON.stringify(SITE_CFG) }); if (r?.ok) { broadcastEcossistema("adm"); toast("ALTERAÇÕES SALVAS ONLINE!"); } else toast("ERRO AO SALVAR ONLINE", true); }
-
-  function renderExtraMsgsAdm() { const box = document.getElementById("adm-extra-msgs-list"), arr = Array.isArray(SITE_CFG.admExtraMsgs) ? SITE_CFG.admExtraMsgs : []; if (!box) return; box.innerHTML = arr.map((m, idx) => `<div class="extra-msg-row"><strong>${esc(m.titulo)}</strong><button type="button" class="adm-m-cart-del" onclick="removeExtraMsgAdm(${idx})">✕</button></div>`).join(""); }
-  function addExtraMsgAdm() { const t = document.getElementById("new-extra-title").value.trim().toUpperCase(), tx = document.getElementById("new-extra-text").value.trim(); if (!t || !tx) return; SITE_CFG.admExtraMsgs.push({ titulo: t, texto: tx }); renderExtraMsgsAdm(); }
-  function removeExtraMsgAdm(idx) { SITE_CFG.admExtraMsgs.splice(idx, 1); renderExtraMsgsAdm(); }
-  function loadAdmMsgInputs() { syncPaginaCamposAdm(); const m = Object.assign({}, DEFAULT_SITE_CFG.admMsgs, SITE_CFG.admMsgs || {}); document.getElementById("adm-macro-url").value = SITE_CFG.macrodroidWebhookUrl || DEFAULT_MACRO_URL; document.getElementById("msg-tpl-chapa").value = m.CHAPA; document.getElementById("msg-tpl-pix").value = m.PIX; document.getElementById("msg-tpl-rota").value = m.ROTA; document.getElementById("msg-tpl-pronto").value = m.PRONTO; document.getElementById("msg-tpl-entregue").value = m.ENTREGUE; renderExtraMsgsAdm(); }
-  async function salvarMensagensAdm() { SITE_CFG.macrodroidWebhookUrl = (document.getElementById("adm-macro-url")?.value || "").trim() || DEFAULT_MACRO_URL; const r = await admApiPost({ action: "updateConfig", key: "siteCustomConfig", value: JSON.stringify(SITE_CFG) }); if (r?.ok) toast("SALVO!"); }
-  function handleAdmSearchInput(el) { if (!el) return; const raw = el.value.trim(); if (/^\+?55[\s\d()-]{8,}$/.test(raw)) el.value = formatWhatsGardo(raw, true); renderAdmLiveOrders(); }
-
-  async function refreshAdmLive(showToast, forceNow) {
-    if (!ADMIN_PIN) return; if (isFetchingAdmLive && !forceNow) return; isFetchingAdmLive = true;
-    const myCtrl = (typeof AbortController !== "undefined") ? new AbortController() : null; admFetchCtrl = myCtrl;
-    try {
-      const r = await admApiPost({ action: "getTelemetria", nocache: 1 }, myCtrl); if (r?.aborted) return;
-      if (!r?.ok) { admLastErrorMsg = r?.error || "Falha ao conectar."; renderAdmLiveOrders(); return; }
-      admLastErrorMsg = ""; admLastSyncStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      admOrdersCache = (Array.isArray(r.pedidos) ? r.pedidos : []).filter(p => p && p.id && !deletedAdmIds.has(p.id));
-      saveAdmOrdersCache(); if (r.clientes) admIndexClientesCRM(r.clientes); if (r.leads) admIndexClientesCRM(r.leads);
-      renderAdmLiveOrders(); if (showToast) toast("FILA ATUALIZADA!");
-    } catch (e) { admLastErrorMsg = "Erro ao carregar pedidos."; renderAdmLiveOrders(); }
-    finally { if (admFetchCtrl === myCtrl) { isFetchingAdmLive = false; admFetchCtrl = null; renderAdmLiveOrders(); } }
-  }
-
-  async function atribuirFreteEEnviarLinkAdm(pedidoId) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const freteStr = prompt(`Frete (R$) para ${p.id}:`, fmtNum(p.frete || 0)); if (freteStr === null) return; const novoFrete = Math.max(0, parseDec(freteStr)), novoTotal = Number((Number(p.total || 0) - Number(p.frete || 0) + novoFrete).toFixed(2)); await admApiPost({ action: "updateOrderFrete", pedidoId: p.id, frete: novoFrete, total: novoTotal }); p.frete = novoFrete; p.total = novoTotal; saveAdmOrdersCache(); renderAdmLiveOrders(); }
-  async function mudarServicoPedidoAdm(pedidoId, novoServico) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; const isEntrega = String(novoServico).toUpperCase().includes("ENTR"); p.servico = isEntrega ? "Entrega" : "Retirar na loja"; p.bairro = isEntrega ? "URIAS MAGALHÃES" : "RETIRADA NA LOJA"; saveAdmOrdersCache(); renderAdmLiveOrders(); await admApiPost({ action: "updateOrderServico", pedidoId, servico: p.servico, bairro: p.bairro, enderecoCompleto: p.bairro }); broadcastEcossistema("adm"); }
-
-  function renderAdmLiveOrders() {
-    const f = document.getElementById("adm-live-filter")?.value || "MES", hoje = isoToday(), qRaw = (document.getElementById("adm-search-q")?.value || "").trim(), qNorm = normStr(qRaw), qDigits = cleanWhatsDigits(qRaw, true), fDate = document.getElementById("adm-filter-date")?.value || "", fMonth = document.getElementById("adm-filter-month")?.value || "";
-    const sorted = admOrdersCache.slice().sort((a, b) => ((normAnyDate(b.data) || "") + " " + (b.hora || "")).localeCompare((normAnyDate(a.data) || "") + " " + (a.hora || "")));
-    const list = sorted.filter(p => { if (!p || deletedAdmIds.has(p.id)) return false; const pIso = normAnyDate(p.data) || String(p.data || "").slice(0, 10); if (fDate && pIso !== fDate) return false; if (fMonth && !pIso.startsWith(fMonth)) return false; if (qRaw) { const mN = normStr(p.cliente).includes(qNorm) || normStr(p.id).includes(qNorm), mZ = qDigits.length >= 4 && cleanWhatsDigits(p.whatsapp, true).includes(qDigits); if (!mN && !mZ) return false; } else if (!fDate && !fMonth) { if (f === "MES") return pIso.startsWith(hoje.slice(0, 7)); if (f === "PENDENTE") return p.status === "PENDENTE"; if (f === "ATIVOS") return pIso === hoje && p.status !== "CANCELADO" && !["ENTREGUE", "RETIRADO"].includes(p.etapa); } return true; }).slice(0, 60);
-    const metaEl = document.getElementById("adm-sync-meta"); if (metaEl) metaEl.textContent = `${list.length} pedido(s) exibido(s)${admLastSyncStr ? " • " + admLastSyncStr : ""}`;
-    const box = document.getElementById("adm-live-list"); if (!list.length) { box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted);">Nenhum pedido encontrado.</div>`; return; }
-    box.innerHTML = list.map(p => { const isRet = String(p.servico || "").toUpperCase().includes("RETIR"), stCls = p.status === "PAGO" ? "st-pago" : (p.status === "CANCELADO" ? "st-cancelado" : ""); return `<div class="adm-order-card ${stCls}"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:13.5px;">${esc(p.id)} • ${esc(p.cliente)}</strong><span style="font-size:10.5px; font-weight:900; color:var(--gold);">📅 ${fmtDataBr(p.data)} 🕒 ${esc(p.hora)}</span></div><div style="font-size:11.5px; color:var(--muted); line-height:1.38;">📱 ${esc(p.whatsapp)} • <strong>${esc(p.servico)}</strong> • ${esc(p.enderecoCompleto || p.bairro)}<br>🍔 <strong style="color:#fff;">${esc(p.resumo)}</strong><br>💳 ${esc(p.pagamento)} • Frete: <strong>${fmt(p.frete || 0)}</strong> • <strong style="color:#4ade80;">${fmt(p.total)}</strong> • <span style="color:var(--orange);">${esc(p.status)} / ${esc(p.etapa)}</span></div><div class="adm-act-grid-2">${p.status !== "PAGO" ? `<button type="button" class="adm-act green" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PAGO')"><span class="t-lbl">MARCAR PAGO</span></button>` : `<button type="button" class="adm-act gold" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PENDENTE')"><span class="t-lbl">PENDENTE</span></button>`}<button type="button" class="adm-act blue" onclick="atribuirFreteEEnviarLinkAdm('${escJs(p.id)}')"><span class="t-lbl">FRETE & LINK</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act orange" onclick="abrirRotaEntrega('${escJs(p.id)}')"><span class="t-lbl">📍 UBER ENVIOS</span></button><button type="button" class="adm-act sec" onclick="imprimirComandaTermicaAdm('${escJs(p.id)}')"><span class="t-lbl">🖨️ IMPRIMIR</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act blue" onclick="mudarServicoPedidoAdm('${escJs(p.id)}','${isRet ? "ENTREGA" : "RETIRAR NA LOJA"}')"><span class="t-lbl">${isRet ? "🚚 P/ ENTREGA" : "🏪 P/ RETIRADA"}</span></button><button type="button" class="adm-act red" onclick="excluirPedidoAdm('${escJs(p.id)}')"><span class="t-lbl">🗑️ EXCLUIR</span></button></div></div>`; }).join("");
-  }
-
-  function openExtraMsgModal(pedidoId) { extraMsgTargetPedidoId = pedidoId; document.getElementById("extra-msg-modal").classList.add("open"); }
-  function closeExtraMsgModal() { document.getElementById("extra-msg-modal").classList.remove("open"); }
-  async function mudarEtapaPedidoAdm(pedidoId, etapa) { await admApiPost({ action: "updateOrderEtapa", pedidoId, etapa }); refreshAdmLive(false, true); }
-  async function mudarStatusPedidoAdm(pedidoId, status) { await admApiPost({ action: "updateOrderStatus", pedidoId, status }); refreshAdmLive(false, true); }
-  async function cancelarPedidoAdm(pedidoId) { await admApiPost({ action: "updateOrderStatus", pedidoId, status: "CANCELADO" }); refreshAdmLive(false, true); }
-  async function excluirPedidoAdm(pedidoId) { if (!confirm(`Excluir ${pedidoId}?`)) return; deletedAdmIds.add(pedidoId); admOrdersCache = admOrdersCache.filter(x => x.id !== pedidoId); saveAdmOrdersCache(); renderAdmLiveOrders(); await admApiPost({ action: "deleteOrder", pedidoId }); }
-  function abrirRotaEntrega(pedidoId) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; window.open(`https://m.uber.com/ul/?action=setPickup&pickup[latitude]=${LOJA_GEO.lat}&pickup[longitude]=${LOJA_GEO.lng}&dropoff[nickname]=${encodeURIComponent(p.cliente || "Cliente")}`, "_blank", "noopener"); }
-  function enviarMsgPreDefinida(pedidoId, tipo) { const p = admOrdersCache.find(x => x.id === pedidoId); if (!p) return; window.open(`https://wa.me/55${cleanWhatsDigits(p.whatsapp, true)}?text=${encodeURIComponent(tipo)}`, "_blank", "noopener"); }
 
   function crc16(str) { let c = 0xFFFF; for (let i = 0; i < str.length; i++) { c ^= str.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) : (c << 1); } return (c & 0xFFFF).toString(16).toUpperCase().padStart(4, "0"); }
   function emvField(id, v) { const s = String(v ?? ""); return id + String(s.length).padStart(2, "0") + s; }
@@ -1494,15 +1355,15 @@
 
   async function syncSheetRealtime(noCache) { if (isSyncingSheet) return; isSyncingSheet = true; try { const d = await fetchJsonFast(API_URL + (noCache ? "?nocache=1&t=" : "?t=") + Date.now(), null, 15000); if (d?.ok) applySheetPayload(d, false); } catch (e) {} finally { isSyncingSheet = false; } }
   async function initFromSheet() {
-    renderEmpresaPage(); hydrateMyOrdersCache(); hydrateAdmOrdersCache(); updateCartBadge();
+    renderEmpresaPage(); updateCartBadge();
     let hasCache = false;
     try { const raw = localStorage.getItem(CACHE_KEY); if (raw) { const d = JSON.parse(raw); if (d?.ok) { applySheetPayload(d, true); hasCache = true; } } } catch (e) {}
     try { const d = await fetchJsonFast(API_URL + "?nocache=1&t=" + Date.now(), null, 15000); if (d?.ok) applySheetPayload(d, !hasCache); } catch (e) {}
     setTimeout(() => openWelcomePaddockPopup(false), 1200);
     setInterval(() => { if (!document.hidden) updateStoreStatusUI(); }, 3000);
-    setInterval(() => { if (!document.hidden && !document.getElementById("app-adm")?.classList.contains("active-view")) { syncSheetRealtime(false); if (activeBottomTab === "pedidos") carregarMeusPedidos(); } }, 3500);
-    if (syncChannel) syncChannel.onmessage = ev => { if (!ev.data || ev.data.source !== "cardapio") { LAST_SNAPSHOT = ""; syncSheetRealtime(true); if (activeBottomTab === "pedidos") carregarMeusPedidos(); if (document.getElementById("app-adm")?.classList.contains("active-view")) refreshAdmLive(false, true); } };
-    window.addEventListener("storage", ev => { if (ev.key === SYNC_PULSE_KEY) { LAST_SNAPSHOT = ""; syncSheetRealtime(true); if (activeBottomTab === "pedidos") carregarMeusPedidos(); if (document.getElementById("app-adm")?.classList.contains("active-view")) refreshAdmLive(false, true); } });
+    setInterval(() => { if (!document.hidden && !document.getElementById("app-adm")?.classList.contains("active-view")) syncSheetRealtime(false); }, 3500);
+    if (syncChannel) syncChannel.onmessage = ev => { if (!ev.data || ev.data.source !== "cardapio") { LAST_SNAPSHOT = ""; syncSheetRealtime(true); } };
+    window.addEventListener("storage", ev => { if (ev.key === SYNC_PULSE_KEY) { LAST_SNAPSHOT = ""; syncSheetRealtime(true); } });
   }
   initFromSheet();
 </script>
