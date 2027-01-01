@@ -85,7 +85,7 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       background: rgba(255,255,255,0.03); color: #9ca3af; border: 1px solid rgba(255,255,255,0.09);
       gap: 2px; min-height: 40px; height: 40px; padding: 3px 2px;
-      font-size: 7.4px; font-weight: 900; text-transform: uppercase; border-radius: 9px;
+      font-size: 7px; font-weight: 900; text-transform: uppercase; border-radius: 9px;
       white-space: nowrap; overflow: hidden; width: 100%;
     }
     .eco-btn .e-ico { font-size: 14px; line-height: 1; }
@@ -136,7 +136,7 @@
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; width: 100%; overflow: hidden; }
     .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid #1e1e28; }
     .card-head h3 { font-size: 11.5px; text-transform: uppercase; color: #fff; font-weight: 900; line-height: 1.25; }
-    .badge-pill { font-size: 9px; font-weight: 900; background: #060609; border: 1px solid var(--orange); color: var(--orange); padding: 2px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
+    .badge-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 22px; height: 22px; font-size: 9px; font-weight: 900; background: #060609; border: 1px solid var(--orange); color: var(--orange); padding: 0 9px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; line-height: 1; }
     .badge-pill.gold { border-color: var(--gold); color: var(--gold); }
     .badge-pill.ok { border-color: var(--green); color: #4ade80; }
     .badge-pill.bad { border-color: var(--red); color: #f87171; }
@@ -157,9 +157,13 @@
     .input, textarea, select { width: 100%; background: #060609; border: 1px solid var(--border); color: #fff; padding: 6px 8px; border-radius: 8px; font-family: var(--font-body); font-size: 12.5px; font-weight: 600; min-height: 36px; height: 36px; }
     .upper-input { text-transform: uppercase; }
 
-    .builder-row { background: #060609; border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
+    .builder-row { background: #060609; border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 10px; padding: 8px 9px; display: flex; flex-direction: column; gap: 6px; }
     .builder-row.off { opacity: 0.56; border-left-color: #52525b; }
+    .builder-row .grid-4 { grid-template-columns: 74px minmax(0, 1fr) minmax(0, 1.15fr) 126px; gap: 6px; }
+    @media (max-width: 720px) { .builder-row .grid-4 { grid-template-columns: 82px minmax(0, 1fr); } }
+    .builder-row select.input, .builder-row select { font-size: 11px; padding: 4px 6px; text-overflow: ellipsis; }
     .builder-actions-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    .builder-actions-4 .g-btn { height: 30px; min-height: 30px; font-size: 8.5px; padding: 0 4px; }
     @media (max-width: 520px) { .builder-actions-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .lock-banner { background: #08080c; border: 1px solid rgba(245,166,35,0.35); border-radius: 10px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
@@ -182,7 +186,7 @@
     .cat-chip.active { background: rgba(245,166,35,0.18); border-color: var(--gold); color: #fff; }
 
     .cli-card { background: #060609; border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 11px; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
-    .cli-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .cli-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .cli-name { font-size: 13px; font-weight: 900; color: #fff; text-transform: uppercase; }
     .cli-sub { font-size: 10.5px; color: var(--muted); font-weight: 600; margin-top: 1px; }
     .cli-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; background: #0c0c12; border-radius: 8px; padding: 6px; text-align: center; }
@@ -265,7 +269,6 @@
             </div>
           </div>
 
-          <!-- ABA 1 — PAINÉIS IA -->
           <section id="tab-paineis" class="p-panel active">
             <div class="kpi-grid" id="ia-kpis"></div>
             <div class="card" style="border-top:3px solid var(--green);"><div class="card-head"><h3 class="help-title" onclick="showHelp('positivar')">🟢 POSITIVAR CLIENTE (VIP & 5★ GOOGLE) <i class="help-dot">i</i></h3><span class="badge-pill ok" id="lbl-ia-pos">0 ALVOS</span></div><div id="ia-list-pos" style="display:flex; flex-direction:column; gap:6px;"></div></div>
@@ -273,7 +276,6 @@
             <div class="card" style="border-top:3px solid var(--red);"><div class="card-head"><h3 class="help-title" onclick="showHelp('chamar')">🔴 CHAMAR CLIENTE (RESGATE DE RECORRÊNCIA) <i class="help-dot">i</i></h3><span class="badge-pill bad" id="lbl-ia-chm">0 ALVOS</span></div><div id="ia-list-chm" style="display:flex; flex-direction:column; gap:6px;"></div></div>
           </section>
 
-          <!-- ABA 2 — ESCUDO -->
           <section id="tab-visao" class="p-panel">
             <div class="kpi-grid" id="pad-kpis"></div>
             <div class="card" style="border-color:rgba(255,79,0,0.5);">
@@ -309,7 +311,6 @@
             </div>
           </section>
 
-          <!-- ABA 3 — CLIENTES -->
           <section id="tab-clientes" class="p-panel">
             <div class="card">
               <div class="card-head"><h3 class="help-title" onclick="showHelp('clientes')">👥 BASE DE CLIENTES CADASTRADOS <i class="help-dot">i</i></h3><span class="badge-pill gold" id="lbl-cli-count">0 CLIENTES</span></div>
@@ -319,7 +320,6 @@
             </div>
           </section>
 
-          <!-- ABA 4 — PONTOS & 6 ESTÁGIOS -->
           <section id="tab-pontos" class="p-panel">
             <div class="card">
               <div class="card-head"><h3 class="help-title" onclick="showHelp('pontos')">⭐ MECÂNICA DE PONTOS & VALIDADE FIFO <i class="help-dot">i</i></h3><span class="badge-pill">RECORRÊNCIA</span></div>
@@ -359,7 +359,6 @@
             </div>
           </section>
 
-          <!-- ABA 5 — CASHBACK -->
           <section id="tab-cashback" class="p-panel">
             <div class="card" style="border-color:rgba(245,166,35,0.45);">
               <div class="card-head"><h3 class="help-title" onclick="showHelp('cashback')">💸 MOTOR DE CASHBACK PRO <i class="help-dot">i</i></h3><span class="badge-pill gold">ALTA RETENÇÃO</span></div>
@@ -377,7 +376,6 @@
             </div>
           </section>
 
-          <!-- ABA 6 — MISSÕES (LIBERAÇÃO GERAL, INDIVIDUAL, TRAVAS & CAMPANHAS) -->
           <section id="tab-missoes" class="p-panel">
             <div class="card" style="border-color:rgba(255,79,0,0.48);">
               <div class="card-head">
@@ -483,7 +481,7 @@
     massa: { t: "⚡ AÇÕES EM MASSA", b: "Bonifica ou zera saldos de um cluster inteiro." },
     clientes: { t: "👥 CRM DE CLIENTES", b: "Edição manual de pontos, cashback e cluster." },
     pontos: { t: "⭐ PONTOS & FIFO", b: "Taxa por real, validade FIFO e multiplicadores." },
-    timeline: { t: "🎁 6 ESTÁGIOS", b: "Ordem, duplicação, remoção e tipo (Chapa/Desconto) para saída fiel na comanda." },
+    timeline: { t: "🎁 6 ESTÁGIOS", b: "Ordem, duplicação, remoção e destino (Chapa / % OFF) para saída fiel na comanda." },
     clusters: { t: "🏆 4 CLUSTERS", b: "Régua de evolução F1." },
     cashback: { t: "💸 CASHBACK PRO", b: "Retorno, validade e teto por pedido." },
     missoes: { t: "🏁 MISSÕES", b: "Liberação geral ou individual, validade em dias, limite por cliente e trava anti-cupom." },
@@ -521,7 +519,12 @@
   function broadcastEcossistema() { const ts = String(Date.now()); try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {} try { if (syncChannel) syncChannel.postMessage({ ts, source: "paddock" }); } catch (e) {} }
   document.addEventListener("input", ev => { const t = ev.target; if (t && t.classList && t.classList.contains("upper-input")) { const s = t.selectionStart, e = t.selectionEnd, up = t.value.toUpperCase(); if (t.value !== up) { t.value = up; try { t.setSelectionRange(s, e); } catch (err) {} } } });
 
-  async function apiPost(payload) { try { const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ pin: ADMIN_PIN }, payload)) }); return JSON.parse(await res.text()); } catch (e) { return { ok: false, error: "Falha de conexão." }; } }
+  async function apiPost(payload) {
+    try {
+      const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ pin: ADMIN_PIN }, payload)) });
+      return JSON.parse(await res.text());
+    } catch (e) { return { ok: false, error: "Falha de conexão." }; }
+  }
   function showPaddockShell() { document.getElementById("login-screen").style.display = "none"; document.getElementById("sticky-pad-nav").style.display = "block"; document.getElementById("pad-app").style.display = "block"; document.getElementById("floating-action-bar").style.display = "block"; }
   function inferCluster(pts) { const p = Number(pts || 0), lenda = Number(PAD_CFG.clLendaPts || 800), pole = Number(PAD_CFG.clPolePts || 400), pit = Number(PAD_CFG.clPitPts || 150); if (p >= lenda) return "LENDA"; if (p >= pole) return "POLE"; if (p >= pit) return "PIT"; return "GRID"; }
   function parseOrderDate(raw) { if (!raw) return 0; const d = new Date(raw); if (!isNaN(d.getTime())) return d.getTime(); const m = String(raw).match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? new Date(`${m[3]}-${m[2]}-${m[1]}T18:00:00`).getTime() : 0; }
@@ -541,7 +544,7 @@
     const pui = SITE_CFG?.paddockUi || {};
     const rawTl = Array.isArray(pui.timeline) && pui.timeline.length ? pui.timeline : (Array.isArray(PAD_CFG.timeline) ? PAD_CFG.timeline : DEFAULT_TIMELINE_6);
     const cleanTl = rawTl.filter(st => !isBirthdayText(st.label) && !isBirthdayText(st.recompensa));
-    TIMELINE_EDIT = cleanTl.length ? cleanTl.map(st => ({ pts: Number(st.pts || 0), label: String(st.label || ""), recompensa: String(st.recompensa || st.label || ""), tipo: st.tipo || "CHAPA" })) : DEFAULT_TIMELINE_6.slice();
+    TIMELINE_EDIT = cleanTl.length ? cleanTl.map(st => ({ pts: Number(st.pts || 0), label: String(st.label || ""), recompensa: String(st.recompensa || st.label || ""), tipo: st.tipo || (/off|%/i.test(String(st.label || "") + String(st.recompensa || "")) ? "DESC" : "CHAPA") })) : DEFAULT_TIMELINE_6.slice();
 
     if (Array.isArray(PAD_CFG.missoes) && PAD_CFG.missoes.length) {
       MISSIONS_EDIT = PAD_CFG.missoes.map((m, i) => ({ id: m.id || ("m-" + i), titulo: String(m.titulo || ""), recompensa: String(m.recompensa || ""), tipo: m.tipo || "PONTOS", valor: Number(m.valor || 0), ativo: m.ativo !== false, expiraDias: Number(m.expiraDias ?? 30), maxPorCliente: Number(m.maxPorCliente ?? 1), minPedido: Number(m.minPedido ?? 0), comandaTag: String(m.comandaTag || ("MISSAO-" + (i + 1))) }));
@@ -584,21 +587,25 @@
 
   function renderTimelineEditor() {
     const box = document.getElementById("pd-timeline-editor"); if (!box) return;
-    box.innerHTML = TIMELINE_EDIT.map((st, i) => `
-      <div class="builder-row">
-        <div class="grid-4">
-          <div class="field"><label>Pontos</label><input type="number" class="input" value="${Number(st.pts||0)}" onchange="TIMELINE_EDIT[${i}].pts=Math.max(0,Number(this.value||0))"></div>
-          <div class="field"><label>Rótulo Curto</label><input type="text" class="input" value="${esc(st.label)}" onchange="TIMELINE_EDIT[${i}].label=this.value"></div>
-          <div class="field"><label>Recompensa (Comanda)</label><input type="text" class="input" value="${esc(st.recompensa)}" onchange="TIMELINE_EDIT[${i}].recompensa=this.value"></div>
-          <div class="field"><label>Tipo p/ Cozinha</label><select onchange="TIMELINE_EDIT[${i}].tipo=this.value"><option value="CHAPA" ${st.tipo!=='DESC'?'selected':''}>🍳 Brinde Chapa</option><option value="DESC" ${st.tipo==='DESC'?'selected':''}>🏷️ Desconto %</option></select></div>
-        </div>
-        <div class="builder-actions-4">
-          <button type="button" class="g-btn sec" onclick="moveTimelineStage(${i},-1)" ${i===0?'disabled':''}>↑ SUBIR</button>
-          <button type="button" class="g-btn sec" onclick="moveTimelineStage(${i},1)" ${i===TIMELINE_EDIT.length-1?'disabled':''}>↓ DESCER</button>
-          <button type="button" class="g-btn gold" onclick="dupTimelineStage(${i})">⧉ DUPLICAR</button>
-          <button type="button" class="g-btn red" onclick="removeTimelineStage(${i})">✕ REMOVER</button>
-        </div>
-      </div>`).join("");
+    box.innerHTML = TIMELINE_EDIT.map((st, i) => {
+      const isOff = /off|%/i.test(String(st.label || "") + String(st.recompensa || ""));
+      const tipoAtual = st.tipo || (isOff ? "DESC" : "CHAPA");
+      return `
+        <div class="builder-row">
+          <div class="grid-4">
+            <div class="field"><label>Pts</label><input type="number" class="input" value="${Number(st.pts||0)}" onchange="TIMELINE_EDIT[${i}].pts=Math.max(0,Number(this.value||0))"></div>
+            <div class="field"><label>Rótulo</label><input type="text" class="input" value="${esc(st.label)}" onchange="TIMELINE_EDIT[${i}].label=this.value"></div>
+            <div class="field"><label>Comanda / Cozinha</label><input type="text" class="input" value="${esc(st.recompensa)}" onchange="TIMELINE_EDIT[${i}].recompensa=this.value"></div>
+            <div class="field"><label>Destino</label><select class="input" onchange="TIMELINE_EDIT[${i}].tipo=this.value"><option value="CHAPA" ${tipoAtual!=='DESC'?'selected':''}>🍳 Chapa</option><option value="DESC" ${tipoAtual==='DESC'?'selected':''}>🏷️ % OFF</option></select></div>
+          </div>
+          <div class="builder-actions-4">
+            <button type="button" class="g-btn sec" onclick="moveTimelineStage(${i},-1)" ${i===0?'disabled':''}>↑ Subir</button>
+            <button type="button" class="g-btn sec" onclick="moveTimelineStage(${i},1)" ${i===TIMELINE_EDIT.length-1?'disabled':''}>↓ Descer</button>
+            <button type="button" class="g-btn gold" onclick="dupTimelineStage(${i})">⧉ Duplicar</button>
+            <button type="button" class="g-btn red" onclick="removeTimelineStage(${i})">✕ Remover</button>
+          </div>
+        </div>`;
+    }).join("");
   }
   function addTimelineStage() { const last = TIMELINE_EDIT[TIMELINE_EDIT.length - 1]; TIMELINE_EDIT.push({ pts: (Number(last?.pts||250)+50), label: "Novo Estágio", recompensa: "Benefício Paddock", tipo: "CHAPA" }); renderTimelineEditor(); }
   function dupTimelineStage(i) { const s = TIMELINE_EDIT[i]; if (!s) return; TIMELINE_EDIT.splice(i+1, 0, Object.assign({}, s)); renderTimelineEditor(); }
@@ -618,15 +625,15 @@
           <div class="field"><label>Tag Comanda</label><input type="text" class="input upper-input" value="${esc(m.comandaTag)}" onchange="MISSIONS_EDIT[${i}].comandaTag=this.value.toUpperCase()"></div>
         </div>
         <div class="grid-4">
-          <div class="field"><label>Tipo</label><select onchange="MISSIONS_EDIT[${i}].tipo=this.value"><option value="PONTOS" ${m.tipo==='PONTOS'?'selected':''}>Pontos</option><option value="CASHBACK" ${m.tipo==='CASHBACK'?'selected':''}>Cashback</option><option value="BRINDE" ${m.tipo==='BRINDE'?'selected':''}>Brinde Chapa</option></select></div>
+          <div class="field"><label>Tipo</label><select class="input" onchange="MISSIONS_EDIT[${i}].tipo=this.value"><option value="PONTOS" ${m.tipo==='PONTOS'?'selected':''}>Pontos</option><option value="CASHBACK" ${m.tipo==='CASHBACK'?'selected':''}>Cashback</option><option value="BRINDE" ${m.tipo==='BRINDE'?'selected':''}>Brinde Chapa</option></select></div>
           <div class="field"><label>Validade (Dias)</label><input type="number" class="input" min="0" value="${Number(m.expiraDias??30)}" onchange="MISSIONS_EDIT[${i}].expiraDias=Math.max(0,Number(this.value||0))"></div>
           <div class="field"><label>Limite / Cliente</label><input type="number" class="input" min="1" value="${Number(m.maxPorCliente??1)}" onchange="MISSIONS_EDIT[${i}].maxPorCliente=Math.max(1,Number(this.value||1))"></div>
           <div class="field"><label>Pedido Mín. (R$)</label><input type="number" class="input" min="0" value="${Number(m.minPedido??0)}" onchange="MISSIONS_EDIT[${i}].minPedido=Math.max(0,Number(this.value||0))"></div>
         </div>
         <div class="row-3">
           <button type="button" class="g-btn ${m.ativo!==false?'green':'sec'}" onclick="toggleMissionRow(${i})">${m.ativo!==false?'🔓 LIBERADA':'🔒 TRAVADA'}</button>
-          <button type="button" class="g-btn gold" onclick="dupMissionRow(${i})">⧉ DUPLICAR</button>
-          <button type="button" class="g-btn red" onclick="removeMissionRow(${i})">✕ EXCLUIR</button>
+          <button type="button" class="g-btn gold" onclick="dupMissionRow(${i})">⧉ Duplicar</button>
+          <button type="button" class="g-btn red" onclick="removeMissionRow(${i})">✕ Excluir</button>
         </div>
       </div>`).join("");
   }
@@ -638,7 +645,7 @@
 
   function renderCampaignsEditor() {
     const box = document.getElementById("pd-campaigns-editor"); if (!box) return;
-    box.innerHTML = CAMPAIGNS_EDIT.map((cp, i) => `<div class="builder-row ${cp.ativo===false?'off':''}"><div class="grid-3"><div class="field"><label>Título</label><input type="text" class="input upper-input" value="${esc(cp.titulo)}" onchange="CAMPAIGNS_EDIT[${i}].titulo=this.value.toUpperCase()"></div><div class="field"><label>Regra</label><input type="text" class="input" value="${esc(cp.regra)}" onchange="CAMPAIGNS_EDIT[${i}].regra=this.value"></div><div class="field"><label>Badge</label><input type="text" class="input upper-input" value="${esc(cp.badge)}" onchange="CAMPAIGNS_EDIT[${i}].badge=this.value.toUpperCase()"></div></div><div class="row-2"><button type="button" class="g-btn ${cp.ativo!==false?'green':'sec'}" onclick="toggleCampaignRow(${i})">${cp.ativo!==false?'🟢 ATIVA':'⏸️ PAUSADA'}</button><button type="button" class="g-btn red" onclick="removeCampaignRow(${i})">🗑️ EXCLUIR</button></div></div>`).join("");
+    box.innerHTML = CAMPAIGNS_EDIT.map((cp, i) => `<div class="builder-row ${cp.ativo===false?'off':''}"><div class="grid-3"><div class="field"><label>Título</label><input type="text" class="input upper-input" value="${esc(cp.titulo)}" onchange="CAMPAIGNS_EDIT[${i}].titulo=this.value.toUpperCase()"></div><div class="field"><label>Regra</label><input type="text" class="input" value="${esc(cp.regra)}" onchange="CAMPAIGNS_EDIT[${i}].regra=this.value"></div><div class="field"><label>Badge</label><input type="text" class="input upper-input" value="${esc(cp.badge)}" onchange="CAMPAIGNS_EDIT[${i}].badge=this.value.toUpperCase()"></div></div><div class="row-2"><button type="button" class="g-btn ${cp.ativo!==false?'green':'sec'}" onclick="toggleCampaignRow(${i})">${cp.ativo!==false?'🟢 ATIVA':'⏸️ PAUSADA'}</button><button type="button" class="g-btn red" onclick="removeCampaignRow(${i})">🗑️ Excluir</button></div></div>`).join("");
   }
   function addCampaignRow() { CAMPAIGNS_EDIT.push({ id: "camp-"+Date.now(), titulo: "NOVA CAMPANHA", regra: "Defina a regra", badge: "ATIVO", ativo: true }); renderCampaignsEditor(); }
   function toggleCampaignRow(i) { if (!CAMPAIGNS_EDIT[i]) return; CAMPAIGNS_EDIT[i].ativo = CAMPAIGNS_EDIT[i].ativo === false; renderCampaignsEditor(); }
@@ -664,7 +671,7 @@
     CLIENTS.forEach(c => { const days = c.lastOrderTs>0?Math.floor((now-c.lastOrderTs)/dayMs):0, prox = c.pts<pitPts?pitPts:(c.pts<polePts?polePts:(c.pts<lendaPts?lendaPts:0)), falta = prox>0?(prox-c.pts):0; if (days>=14||(c.pedidos>0&&c.lastOrderTs===0)) chamar.push({c,motivo:days>=14?`Sumido há ${days} dias`:"Reativar",ticket:c.totalGasto>0?(c.totalGasto/Math.max(1,c.pedidos)):40}); else if ((falta>0&&falta<=45)||c.cashback>=2) reter.push({c,motivo:c.cashback>=2?`Cashback ${fmt(c.cashback)}`:`Faltam ${falta} pts`}); if (c.cluster==="POLE"||c.cluster==="LENDA"||c.totalGasto>=80||(days>0&&days<=3)) positivar.push({c,motivo:"VIP / 5★ Google"}); });
     document.getElementById("ia-kpis").innerHTML = `<div class="kpi-box green"><div class="kpi-k">Positivar</div><div class="kpi-v">${positivar.length}</div><div class="kpi-s">5★ Google</div></div><div class="kpi-box gold"><div class="kpi-k">Reter</div><div class="kpi-v">${reter.length}</div><div class="kpi-s">Saldo/Nível</div></div><div class="kpi-box red"><div class="kpi-k">Chamar</div><div class="kpi-v">${chamar.length}</div><div class="kpi-s">+14d</div></div><div class="kpi-box blue"><div class="kpi-k">Caixa Resgatável</div><div class="kpi-v">${fmt(chamar.reduce((a,x)=>a+x.ticket,0))}</div><div class="kpi-s">Estimativa</div></div>`;
     document.getElementById("lbl-ia-pos").textContent = `${positivar.length} ALVOS`; document.getElementById("lbl-ia-ret").textContent = `${reter.length} ALVOS`; document.getElementById("lbl-ia-chm").textContent = `${chamar.length} ALVOS`;
-    const draw = (id, arr, cls, empty, msg, lbl, bcls) => { const el = document.getElementById(id); if (!el) return; el.innerHTML = arr.length ? arr.slice(0,6).map(x => `<div class="radar-item ${cls}"><div style="display:flex;justify-content:space-between;gap:6px;"><div><strong style="font-size:12px;">${esc(x.c.nome)}</strong><div style="font-size:10.5px;color:var(--muted);">${esc(x.motivo)}</div></div><span class="badge-pill gold">${x.c.pts} pts</span></div><div class="row-2"><a class="g-btn ${bcls}" href="https://wa.me/55${esc(x.c.fone)}?text=${encodeURIComponent(msg(x))}" target="_blank" rel="noopener">${lbl}</a><button type="button" class="g-btn sec" onclick="abrirModalCliente('${escJs(x.c.fone)}')">✏️ GERENCIAR</button></div></div>`).join("") : `<div style="font-size:11.5px;color:var(--muted);">${empty}</div>`; };
+    const draw = (id, arr, cls, empty, msg, lbl, bcls) => { const el = document.getElementById(id); if (!el) return; el.innerHTML = arr.length ? arr.slice(0,6).map(x => `<div class="radar-item ${cls}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div><strong style="font-size:12px;">${esc(x.c.nome)}</strong><div style="font-size:10.5px;color:var(--muted);">${esc(x.motivo)}</div></div><span class="badge-pill gold">${x.c.pts} pts</span></div><div class="row-2"><a class="g-btn ${bcls}" href="https://wa.me/55${esc(x.c.fone)}?text=${encodeURIComponent(msg(x))}" target="_blank" rel="noopener">${lbl}</a><button type="button" class="g-btn sec" onclick="abrirModalCliente('${escJs(x.c.fone)}')">✏️ GERENCIAR</button></div></div>`).join("") : `<div style="font-size:11.5px;color:var(--muted);">${empty}</div>`; };
     draw("ia-list-pos", positivar, "pos", "Sem alvos.", x => `Fala ${x.c.nome}! Avaliação 5★ no Google: ${GOOGLE_REVIEWS_URL}`, "⭐ PEDIR 5★", "green");
     draw("ia-list-ret", reter, "ret", "Sem alvos.", x => `Fala ${x.c.nome}! Você tem ${x.c.pts} pts no Paddock: https://gardoburger.com.br/`, "🎯 ATIVAR", "gold");
     draw("ia-list-chm", chamar, "chm", "Sem alvos.", x => `Fala ${x.c.nome}! Seus ${x.c.pts} pts te esperam: https://gardoburger.com.br/`, "🚀 CHAMAR", "orange");
