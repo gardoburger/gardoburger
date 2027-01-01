@@ -78,7 +78,6 @@
       display: flex; flex-direction: column; overflow: hidden; background: #000;
     }
 
-    /* TOPO GLASS DO ECOSSISTEMA */
     .frozen-eco-top {
       flex-shrink: 0; width: 100%; background: rgba(10,10,13,0.98);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -96,7 +95,6 @@
     .eco-btn .e-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .eco-btn.accent { background: rgba(255,79,0,0.16); color: #ff8547; border-color: rgba(255,79,0,0.5); box-shadow: inset 0 -2px 0 var(--orange); }
 
-    /* BARRA DE 6 ABAS FIXA 100% ALINHADA */
     .sticky-pad-nav {
       flex-shrink: 0; width: 100%; background: rgba(8,8,11,0.98);
       border-bottom: 1.5px solid var(--border); padding: 5px 6px; z-index: 55;
@@ -142,7 +140,6 @@
     }
     .floating-action-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.6fr; gap: 7px; }
 
-    /* BOTÕES GLASS */
     .g-btn { padding: 0 8px; height: 36px; min-height: 36px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.2px; border-radius: 8px; gap: 4px; white-space: nowrap; width: 100%; }
     .g-btn.orange { background: rgba(255,79,0,0.14); color: #ff8c52; border: 1px solid rgba(255,79,0,0.42); }
     .g-btn.green { background: rgba(34,197,94,0.14); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
@@ -162,7 +159,6 @@
     .badge-pill.bad { border-color: var(--red); color: #f87171; }
     .badge-pill.blue { border-color: var(--blue); color: #7dd3fc; }
 
-    /* GATILHO DE AJUDA ⓘ */
     .help-title { cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: color 0.15s ease; }
     .help-title:hover { color: var(--gold) !important; }
     .help-dot {
@@ -187,7 +183,13 @@
     }
     .upper-input { text-transform: uppercase; }
 
-    /* KPIS & RADAR IA */
+    .builder-row {
+      background: #060609; border: 1px solid var(--border); border-left: 3px solid var(--gold);
+      border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .builder-row.off { opacity: 0.58; border-left-color: #52525b; }
+    .builder-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
     @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .kpi-box { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--orange); border-radius: 10px; padding: 9px 7px; text-align: center; }
@@ -403,7 +405,7 @@
             </div>
           </section>
 
-          <!-- ABA 4 — PROGRAMA DE PONTOS & CLUSTERS F1 -->
+          <!-- ABA 4 — PROGRAMA DE PONTOS, 6 ESTÁGIOS & CLUSTERS F1 -->
           <section id="tab-pontos" class="p-panel">
             <div class="card">
               <div class="card-head">
@@ -422,6 +424,17 @@
                 <div class="field"><label>Faixa 2 (Pts / %)</label><div class="row-2"><input type="number" id="t2-pts" class="input" value="100"><input type="number" id="t2-pct" class="input" value="8"></div></div>
                 <div class="field"><label>Faixa 3 (Pts / %)</label><div class="row-2"><input type="number" id="t3-pts" class="input" value="200"><input type="number" id="t3-pct" class="input" value="12"></div></div>
               </div>
+            </div>
+
+            <div class="card" style="border-color:rgba(245,166,35,0.45);">
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('timeline')">🎁 LINHA DE PROGRESSÃO (6 ESTÁGIOS LIVRES) <i class="help-dot">i</i></h3>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  <button type="button" class="g-btn sec" style="width:auto; height:28px; min-height:28px; font-size:8.5px;" onclick="restaurarTimeline6()">↺ 50/75/100/125/150/250</button>
+                  <button type="button" class="g-btn orange" style="width:auto; height:28px; min-height:28px; font-size:8.5px;" onclick="addTimelineStage()">+ ESTÁGIO</button>
+                </div>
+              </div>
+              <div id="pd-timeline-editor" style="display:flex; flex-direction:column; gap:6px;"></div>
             </div>
 
             <div class="card">
@@ -456,7 +469,7 @@
             </div>
           </section>
 
-          <!-- ABA 6 — MISSÕES & GATILHOS GAMIFICADOS -->
+          <!-- ABA 6 — MISSÕES, CAMPANHAS LIVRES & INDICAÇÃO -->
           <section id="tab-missoes" class="p-panel">
             <div class="card">
               <div class="card-head">
@@ -466,7 +479,7 @@
               <div class="grid-2">
                 <div class="field"><label for="m1-on">🔥 Missão 3 Pedidos no Mês</label><select id="m1-on"><option value="true">Ativa (+50 pts)</option><option value="false">Inativa</option></select></div>
                 <div class="field"><label for="m2-on">🤝 Indique um Piloto</label><select id="m2-on" onchange="renderRefSim()"><option value="true">Ativa (1º Pedido Pago)</option><option value="false">Inativa</option></select></div>
-                <div class="field"><label for="m3-on">🎂 Aniversariante do Mês</label><select id="m3-on"><option value="true">Ativa (+80 pts Bônus)</option><option value="false">Inativa</option></select></div>
+                <div class="field"><label for="m3-on">⚡ Desafio Pit Stop</label><select id="m3-on"><option value="true">Ativa (+80 pts Bônus)</option><option value="false">Inativa</option></select></div>
                 <div class="field"><label for="m4-on">⭐ Avaliação 5★ no Google</label><select id="m4-on"><option value="true">Ativa (+40 pts)</option><option value="false">Inativa</option></select></div>
               </div>
 
@@ -480,30 +493,23 @@
                       <option value="CASHBACK">Cashback (R$)</option>
                     </select>
                   </div>
-                  <div class="field">
-                    <label for="m2-pts">Pontos Indicação</label>
-                    <input type="number" id="m2-pts" class="input" value="25" min="1" max="500" oninput="renderRefSim()">
-                  </div>
-                  <div class="field">
-                    <label for="m2-pts-min">Faixa Mín (pts)</label>
-                    <input type="number" id="m2-pts-min" class="input" value="15" min="0" max="500" oninput="renderRefSim()">
-                  </div>
-                  <div class="field">
-                    <label for="m2-pts-max">Faixa Máx (pts)</label>
-                    <input type="number" id="m2-pts-max" class="input" value="50" min="1" max="500" oninput="renderRefSim()">
-                  </div>
+                  <div class="field"><label for="m2-pts">Pontos Indicação</label><input type="number" id="m2-pts" class="input" value="25" min="1" max="500" oninput="renderRefSim()"></div>
+                  <div class="field"><label for="m2-pts-min">Faixa Mín (pts)</label><input type="number" id="m2-pts-min" class="input" value="15" min="0" max="500" oninput="renderRefSim()"></div>
+                  <div class="field"><label for="m2-pts-max">Faixa Máx (pts)</label><input type="number" id="m2-pts-max" class="input" value="50" min="1" max="500" oninput="renderRefSim()"></div>
                 </div>
                 <div class="grid-2">
-                  <div class="field">
-                    <label for="m2-cb">Valor Cashback (R$)</label>
-                    <input type="text" inputmode="decimal" id="m2-cb" class="input" value="5,00" oninput="renderRefSim()">
-                  </div>
-                  <div class="field">
-                    <label>Resumo da Regra</label>
-                    <div id="m2-sim-verdict" class="verdict-box ok" style="padding:7px 9px; font-size:11px;"></div>
-                  </div>
+                  <div class="field"><label for="m2-cb">Valor Cashback (R$)</label><input type="text" inputmode="decimal" id="m2-cb" class="input" value="5,00" oninput="renderRefSim()"></div>
+                  <div class="field"><label>Resumo da Regra</label><div id="m2-sim-verdict" class="verdict-box ok" style="padding:7px 9px; font-size:11px;"></div></div>
                 </div>
               </div>
+            </div>
+
+            <div class="card" style="border-color:rgba(245,166,35,0.45);">
+              <div class="card-head">
+                <h3 class="help-title" onclick="showHelp('campanhas')">⚡ CAMPANHAS ATIVAS (MANIPULAÇÃO TOTAL) <i class="help-dot">i</i></h3>
+                <button type="button" class="g-btn orange" style="width:auto; height:28px; min-height:28px; font-size:8.5px;" onclick="addCampaignRow()">+ CAMPANHA</button>
+              </div>
+              <div id="pd-campaigns-editor" style="display:flex; flex-direction:column; gap:6px;"></div>
             </div>
           </section>
         </div>
@@ -518,7 +524,7 @@
     </div>
   </div>
 
-  <!-- MODAL CRM: EDITAR CLIENTE, PONTOS, CASHBACK & CLUSTER -->
+  <!-- MODAL CRM -->
   <div class="modal-bg" id="cli-modal-bg" onclick="if(event.target===this) fecharModalCliente()">
     <div class="modal-box">
       <button type="button" class="modal-x" onclick="fecharModalCliente()">✕</button>
@@ -560,26 +566,38 @@
   const SYNC_PULSE_KEY = "gardo_sync_ts";
   const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews";
 
+  const DEFAULT_TIMELINE_6 = [
+    { pts: 50,  label: "Molho Extra", recompensa: "Molho Supremo Extra" },
+    { pts: 75,  label: "Bacon Extra", recompensa: "Dobro de Bacon" },
+    { pts: 100, label: "5% OFF",      recompensa: "Cupom 5% OFF" },
+    { pts: 125, label: "Combo VIP",   recompensa: "Vantagem Pit Stop" },
+    { pts: 150, label: "8% OFF",      recompensa: "Cupom 8% OFF" },
+    { pts: 250, label: "12% OFF",     recompensa: "Cupom 12% OFF" }
+  ];
+
+  const DEFAULT_CAMPAIGNS = [
+    { id: "camp-base",      titulo: "PONTOS POR PEDIDO", regra: "10 pts a cada R$ 10 pagos",        badge: "ATIVO",     ativo: true },
+    { id: "camp-retirada",  titulo: "BÔNUS RETIRADA",    regra: "+2 pts extras ao retirar na loja",  badge: "PIT STOP",  ativo: true },
+    { id: "camp-indicacao", titulo: "INDIQUE & GANHE",   regra: "Pontos após 1º pedido pago do amigo", badge: "INDICAÇÃO", ativo: true }
+  ];
+
   const HELP_DOCS = {
-    positivar: { t: "🟢 POSITIVAR O CLIENTE", b: "Identifica automaticamente seus clientes VIPs e compradores recentes para enviar agradecimento personalizado e convite para avaliação 5★ no Google." },
-    reter: { t: "🟡 RETER O CLIENTE", b: "Encontra clientes que estão a poucos pontos de subir de nível ou com saldo de cashback parado." },
-    chamar: { t: "🔴 CHAMAR O CLIENTE (RESGATE)", b: "Detecta clientes cadastrados que compraram antes mas estão inativos há mais de 14 dias." },
-    visibilidade: { t: "🎛️ CONTROLE GERAL & VISIBILIDADE", b: "Liga ou desliga o Paddock inteiro e controla se ele aparece para o cliente no cardápio." },
-    escudo: { t: "🛡️ ESCUDO DE MARGEM", b: "Blindagem financeira do clube: define o teto máximo de desconto combinado por pedido, pedido mínimo para resgate e bloqueio de acúmulo com cupom." },
-    massa: { t: "⚡ AÇÕES EM MASSA & TEMPORADA", b: "Bonifica pontos/cashback para um cluster inteiro ou zera saldos em lote (ex: virada de Temporada F1)." },
-    clientes: { t: "👥 BASE DE CLIENTES (CRM)", b: "Lista completa de clientes cadastrados e extraídos dos pedidos com edição, zerar em 1 clique e movimentação de cluster." },
-    pontos: { t: "⭐ MECÂNICA DE PONTOS & FIFO", b: "Configura quantos pontos o cliente ganha por R$ 1,00 gasto, bônus de 1º cadastro, validade FIFO e multiplicador da Quarta Audaciosa." },
+    positivar: { t: "🟢 POSITIVAR O CLIENTE", b: "Identifica clientes VIPs e compradores recentes para enviar agradecimento e convite 5★ no Google." },
+    reter: { t: "🟡 RETER O CLIENTE", b: "Encontra clientes próximos de subir de nível ou com saldo de cashback parado." },
+    chamar: { t: "🔴 CHAMAR O CLIENTE (RESGATE)", b: "Detecta clientes inativos há mais de 14 dias para reativação via WhatsApp." },
+    visibilidade: { t: "🎛️ CONTROLE GERAL & VISIBILIDADE", b: "Liga ou desliga o Paddock e define o que aparece para o cliente no cardápio." },
+    escudo: { t: "🛡️ ESCUDO DE MARGEM", b: "Define o teto máximo de desconto por pedido, pedido mínimo e bloqueio de acúmulo com cupom." },
+    massa: { t: "⚡ AÇÕES EM MASSA & TEMPORADA", b: "Bonifica pontos/cashback em lote ou zera saldos na virada de temporada." },
+    clientes: { t: "👥 BASE DE CLIENTES (CRM)", b: "Gerencia clientes cadastrados e extraídos dos pedidos com edição e zeragem rápida." },
+    pontos: { t: "⭐ MECÂNICA DE PONTOS & FIFO", b: "Configura pontos por real, bônus de 1º cadastro, validade FIFO e multiplicador da Quarta." },
+    timeline: { t: "🎁 LINHA DE PROGRESSÃO (6 ESTÁGIOS)", b: "Manipule livremente os 6 estágios (50, 75, 100, 125, 150 e 250 pts ou personalizados), subindo/descendo ordem, adicionando ou removendo." },
     clusters: { t: "🏆 4 CLUSTERS DO PADDOCK", b: "Régua de evolução inspirada na F1 (Grid → Pit Lane → Pole → Lenda)." },
-    cashback: { t: "💸 MOTOR DE CASHBACK PRO", b: "Devolve uma porcentagem segura com expiração rápida, pedido mínimo e limite de uso por compra." },
-    missoes: { t: "🏁 MISSÕES DO PADDOCK", b: "Desafios gamificados. Em Indique um Piloto, você pode escolher entre Pontos (faixa de 15 a 50 pts) ou Cashback (R$) para o 1º pedido pago do indicado." }
+    cashback: { t: "💸 MOTOR DE CASHBACK PRO", b: "Controla percentual de retorno, expiração rápida, pedido mínimo e teto por pedido." },
+    missoes: { t: "🏁 MISSÕES DO PADDOCK", b: "Ativa/desativa desafios e define a recompensa por indicação (pontos ou cashback)." },
+    campanhas: { t: "⚡ CAMPANHAS ATIVAS", b: "Crie, edite, pause ou remova campanhas exibidas no Paddock do cliente sem restrições fixas." }
   };
 
-  function showHelp(key) {
-    const h = HELP_DOCS[key]; if (!h) return;
-    document.getElementById("help-modal-title").textContent = h.t;
-    document.getElementById("help-modal-body").textContent = h.b;
-    document.getElementById("help-modal-bg").classList.add("open");
-  }
+  function showHelp(key) { const h = HELP_DOCS[key]; if (!h) return; document.getElementById("help-modal-title").textContent = h.t; document.getElementById("help-modal-body").textContent = h.b; document.getElementById("help-modal-bg").classList.add("open"); }
   function closeHelp() { document.getElementById("help-modal-bg").classList.remove("open"); }
 
   const CLUSTERS = [
@@ -590,12 +608,12 @@
     { id: "LENDA", lbl: "👑 Lenda", ico: "👑", name: "Lenda do Paddock" }
   ];
 
-  let syncChannel = null;
-  try { syncChannel = new BroadcastChannel("gardo_sync"); } catch (e) {}
+  let syncChannel = null; try { syncChannel = new BroadcastChannel("gardo_sync"); } catch (e) {}
   if ("serviceWorker" in navigator) window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
 
   let ADMIN_PIN = (function(){ try { return localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) { return ""; } })();
   let toastTimer = null, PAD_CFG = {}, SITE_CFG = {}, CLIENTS = [], PEDIDOS = [], activeClusterFilter = "TODOS";
+  let TIMELINE_EDIT = DEFAULT_TIMELINE_6.slice(), CAMPAIGNS_EDIT = DEFAULT_CAMPAIGNS.slice();
 
   const parseDec = v => { if (typeof v === "number") return isNaN(v) ? 0 : v; const s = String(v ?? "").replace(/R\$\s?/gi, "").trim(); if (!s) return 0; const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return isNaN(n) ? 0 : n; };
   const fmt = v => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -604,6 +622,7 @@
   const escJs = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;").replace(/\r?\n/g, " ");
   const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   const cleanFone = f => String(f || "").replace(/\D/g, "");
+  const isBirthdayText = s => /anivers/i.test(String(s || ""));
 
   function togglePassEye(id, btn) { const inp = document.getElementById(id); if (!inp) return; const p = inp.type === "password"; inp.type = p ? "text" : "password"; if (btn) btn.textContent = p ? "🙈" : "👁️"; }
   function toast(msg, isErr) { const b = document.getElementById("live-bar"); if (!b) return; b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3400 : 2200); }
@@ -613,18 +632,11 @@
     if (!pill || !lbl) return;
     pill.className = "sync-pill" + (mode === "syncing" ? " syncing" : (mode === "err" ? " err" : ""));
     if (label) { lbl.textContent = label; return; }
-    if (mode === "ok") {
-      try { lbl.textContent = new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", second: "2-digit" }); }
-      catch (e) { const n = new Date(); lbl.textContent = `${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`; }
-    } else lbl.textContent = mode === "syncing" ? "SYNC..." : "ERRO";
+    if (mode === "ok") { try { lbl.textContent = new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", second: "2-digit" }); } catch (e) { lbl.textContent = "OK"; } }
+    else lbl.textContent = mode === "syncing" ? "SYNC..." : "ERRO";
   }
 
-  function broadcastEcossistema() {
-    const ts = String(Date.now());
-    try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {}
-    try { if (syncChannel) syncChannel.postMessage({ ts, source: "paddock" }); } catch (e) {}
-  }
-
+  function broadcastEcossistema() { const ts = String(Date.now()); try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {} try { if (syncChannel) syncChannel.postMessage({ ts, source: "paddock" }); } catch (e) {} }
   document.addEventListener("input", ev => { const t = ev.target; if (t && t.classList && t.classList.contains("upper-input")) { const s = t.selectionStart, e = t.selectionEnd, up = t.value.toUpperCase(); if (t.value !== up) { t.value = up; try { t.setSelectionRange(s, e); } catch (err) {} } } });
 
   async function apiPost(payload) {
@@ -642,46 +654,23 @@
   }
 
   function inferCluster(pts) {
-    const p = Number(pts || 0);
-    const lenda = Number(PAD_CFG.clLendaPts || 800), pole = Number(PAD_CFG.clPolePts || 400), pit = Number(PAD_CFG.clPitPts || 150);
-    if (p >= lenda) return "LENDA";
-    if (p >= pole) return "POLE";
-    if (p >= pit) return "PIT";
-    return "GRID";
+    const p = Number(pts || 0), lenda = Number(PAD_CFG.clLendaPts || 800), pole = Number(PAD_CFG.clPolePts || 400), pit = Number(PAD_CFG.clPitPts || 150);
+    if (p >= lenda) return "LENDA"; if (p >= pole) return "POLE"; if (p >= pit) return "PIT"; return "GRID";
   }
-
-  function parseOrderDate(raw) {
-    if (!raw) return 0;
-    const d = new Date(raw);
-    if (!isNaN(d.getTime())) return d.getTime();
-    const m = String(raw).match(/(\d{2})\/(\d{2})\/(\d{4})/);
-    if (m) return new Date(`${m[3]}-${m[2]}-${m[1]}T18:00:00`).getTime();
-    return 0;
-  }
+  function parseOrderDate(raw) { if (!raw) return 0; const d = new Date(raw); if (!isNaN(d.getTime())) return d.getTime(); const m = String(raw).match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? new Date(`${m[3]}-${m[2]}-${m[1]}T18:00:00`).getTime() : 0; }
 
   function mergeClientsFromData(savedList, pedidos) {
     const map = {};
     (Array.isArray(savedList) ? savedList : []).forEach(c => {
       const f = cleanFone(c.fone); if (!f) return;
-      map[f] = {
-        fone: f, nome: String(c.nome || "CLIENTE").toUpperCase(),
-        pts: Math.max(0, Number(c.pts || 0)), cashback: Math.max(0, Number(c.cashback || 0)),
-        cluster: c.cluster || inferCluster(c.pts), pedidos: Number(c.pedidos || 0),
-        totalGasto: Number(c.totalGasto || 0), lastOrderTs: Number(c.lastOrderTs || 0), manualCluster: !!c.manualCluster
-      };
+      map[f] = { fone: f, nome: String(c.nome || "CLIENTE").toUpperCase(), pts: Math.max(0, Number(c.pts || 0)), cashback: Math.max(0, Number(c.cashback || 0)), cluster: c.cluster || inferCluster(c.pts), pedidos: Number(c.pedidos || 0), totalGasto: Number(c.totalGasto || 0), lastOrderTs: Number(c.lastOrderTs || 0), manualCluster: !!c.manualCluster };
     });
     (Array.isArray(pedidos) ? pedidos : []).forEach(p => {
       if (String(p.status || "").toUpperCase() === "CANCELADO") return;
       const f = cleanFone(p.telefone || p.whatsapp || p.fone); if (!f) return;
       const val = parseDec(p.total || p.valor || 0), ts = parseOrderDate(p.data || p.createdAt || p.timestamp);
-      if (!map[f]) {
-        const estPts = Math.floor(val * Number(PAD_CFG.ptsPorReal || 1));
-        map[f] = { fone: f, nome: String(p.cliente || "CLIENTE").toUpperCase(), pts: estPts, cashback: 0, cluster: inferCluster(estPts), pedidos: 1, totalGasto: val, lastOrderTs: ts, manualCluster: false };
-      } else {
-        if (!map[f].pedidos) map[f].pedidos = 1;
-        if (!map[f].totalGasto) map[f].totalGasto = val;
-        if (ts > (map[f].lastOrderTs || 0)) map[f].lastOrderTs = ts;
-      }
+      if (!map[f]) { const estPts = Math.floor(val * Number(PAD_CFG.ptsPorReal || 1)); map[f] = { fone: f, nome: String(p.cliente || "CLIENTE").toUpperCase(), pts: estPts, cashback: 0, cluster: inferCluster(estPts), pedidos: 1, totalGasto: val, lastOrderTs: ts, manualCluster: false }; }
+      else { if (!map[f].pedidos) map[f].pedidos = 1; if (!map[f].totalGasto) map[f].totalGasto = val; if (ts > (map[f].lastOrderTs || 0)) map[f].lastOrderTs = ts; }
     });
     return Object.values(map).sort((a, b) => (b.pts + b.cashback * 10) - (a.pts + a.cashback * 10));
   }
@@ -691,6 +680,16 @@
     try { PAD_CFG = typeof pubData?.config?.paddockConfig === "string" ? JSON.parse(pubData.config.paddockConfig) : (pubData?.config?.paddockConfig || {}); } catch (e) { PAD_CFG = {}; }
     let savedClients = [];
     try { savedClients = typeof pubData?.config?.paddockClients === "string" ? JSON.parse(pubData.config.paddockClients) : (pubData?.config?.paddockClients || []); } catch (e) { savedClients = []; }
+
+    const pui = SITE_CFG?.paddockUi || {};
+    const rawTl = Array.isArray(pui.timeline) && pui.timeline.length ? pui.timeline : (Array.isArray(PAD_CFG.timeline) ? PAD_CFG.timeline : DEFAULT_TIMELINE_6);
+    const cleanTl = rawTl.filter(st => !isBirthdayText(st.label) && !isBirthdayText(st.recompensa));
+    TIMELINE_EDIT = cleanTl.length ? cleanTl.map(st => ({ pts: Number(st.pts || 0), label: String(st.label || ""), recompensa: String(st.recompensa || st.label || "") })) : DEFAULT_TIMELINE_6.slice();
+
+    const rawCamp = Array.isArray(pui.campanhas) && pui.campanhas.length ? pui.campanhas : (Array.isArray(PAD_CFG.campanhas) ? PAD_CFG.campanhas : DEFAULT_CAMPAIGNS);
+    const cleanCamp = rawCamp.filter(cp => !isBirthdayText(cp.titulo) && !isBirthdayText(cp.regra));
+    CAMPAIGNS_EDIT = cleanCamp.length ? cleanCamp.map((cp, i) => ({ id: cp.id || ("camp-" + i), titulo: String(cp.titulo || ""), regra: String(cp.regra || ""), badge: String(cp.badge || "ATIVO"), ativo: cp.ativo !== false })) : DEFAULT_CAMPAIGNS.slice();
+
     PEDIDOS = teleRes?.pedidos || [];
     CLIENTS = mergeClientsFromData(savedClients, PEDIDOS);
     renderPaddockAll();
@@ -709,11 +708,7 @@
       setSyncStatus("ok");
       if (showToast) toast("PADDOCK SINCRONIZADO!");
       return teleRes;
-    } catch (e) {
-      setSyncStatus("err");
-      if (showToast) toast("ERRO DE CONEXÃO", true);
-      return null;
-    }
+    } catch (e) { setSyncStatus("err"); if (showToast) toast("ERRO DE CONEXÃO", true); return null; }
   }
 
   async function doLogin(silent) {
@@ -727,11 +722,7 @@
     }
     const btn = document.getElementById("btn-login"); if (btn) { btn.disabled = true; btn.textContent = "⏳ ENTRANDO..."; }
     const res = await carregarDadosPaddock(false);
-    if (!res?.ok) {
-      ADMIN_PIN = ""; try { localStorage.removeItem(ADM_SSO_KEY); } catch (e) {}
-      if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR PADDOCK"; }
-      toast(res?.error || "SENHA INCORRETA", true); return;
-    }
+    if (!res?.ok) { ADMIN_PIN = ""; try { localStorage.removeItem(ADM_SSO_KEY); } catch (e) {} if (btn) { btn.disabled = false; btn.textContent = "🔓 ACESSAR PADDOCK"; } toast(res?.error || "SENHA INCORRETA", true); return; }
     try { localStorage.setItem(ADM_SSO_KEY, pin); } catch (e) {}
     showPaddockShell(); toast("PADDOCK PRO LIBERADO!");
   }
@@ -745,305 +736,200 @@
   }
 
   function updateClubeStatusBadge() {
-    const ativo = document.getElementById("cfg-clube-ativo")?.value === "true";
-    const vis = document.getElementById("cfg-clube-visivel")?.value === "true";
-    const b = document.getElementById("lbl-clube-status"); if (!b) return;
+    const ativo = document.getElementById("cfg-clube-ativo")?.value === "true", vis = document.getElementById("cfg-clube-visivel")?.value === "true", b = document.getElementById("lbl-clube-status");
+    if (!b) return;
     if (!ativo) { b.textContent = "DESATIVADO"; b.className = "badge-pill bad"; }
     else if (!vis) { b.textContent = "BASTIDORES (OCULTO)"; b.className = "badge-pill gold"; }
     else { b.textContent = "ATIVO & VISÍVEL"; b.className = "badge-pill ok"; }
   }
 
   function toggleRefFields() {
-    const tipo = document.getElementById("m2-tipo")?.value || "PONTOS";
-    const isPts = tipo === "PONTOS";
+    const tipo = document.getElementById("m2-tipo")?.value || "PONTOS", isPts = tipo === "PONTOS";
     ["m2-pts", "m2-pts-min", "m2-pts-max"].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = !isPts; });
     const cbEl = document.getElementById("m2-cb"); if (cbEl) cbEl.disabled = isPts;
   }
 
   function renderRefSim() {
-    const on = document.getElementById("m2-on")?.value === "true";
-    const tipo = document.getElementById("m2-tipo")?.value || "PONTOS";
-    const pts = Math.max(0, Number(document.getElementById("m2-pts")?.value || 25));
-    const minP = Math.max(0, Number(document.getElementById("m2-pts-min")?.value || 15));
-    const maxP = Math.max(minP, Number(document.getElementById("m2-pts-max")?.value || 50));
-    const cb = Math.max(0, parseDec(document.getElementById("m2-cb")?.value || 5));
-    const box = document.getElementById("m2-sim-verdict"); if (!box) return;
+    const on = document.getElementById("m2-on")?.value === "true", tipo = document.getElementById("m2-tipo")?.value || "PONTOS";
+    const pts = Math.max(0, Number(document.getElementById("m2-pts")?.value || 25)), minP = Math.max(0, Number(document.getElementById("m2-pts-min")?.value || 15)), maxP = Math.max(minP, Number(document.getElementById("m2-pts-max")?.value || 50));
+    const cb = Math.max(0, parseDec(document.getElementById("m2-cb")?.value || 5)), box = document.getElementById("m2-sim-verdict"); if (!box) return;
     if (!on) { box.className = "verdict-box warn"; box.textContent = "⏸️ Indicação pausada no 1º pedido."; return; }
     if (tipo === "PONTOS") {
       const fora = pts < minP || pts > maxP;
       box.className = fora ? "verdict-box warn" : "verdict-box ok";
-      box.textContent = fora
-        ? `⚠️ ${pts} pts fora da faixa configurada (${minP} a ${maxP} pts).`
-        : `🏁 +${pts} pts automáticos ao indicador (faixa ${minP}–${maxP} pts).`;
-    } else {
-      box.className = "verdict-box ok";
-      box.textContent = `💵 +${fmt(cb)} de cashback ao indicador no 1º pedido pago.`;
-    }
+      box.textContent = fora ? `⚠️ ${pts} pts fora da faixa (${minP}–${maxP} pts).` : `🏁 +${pts} pts automáticos ao indicador (faixa ${minP}–${maxP} pts).`;
+    } else { box.className = "verdict-box ok"; box.textContent = `💵 +${fmt(cb)} de cashback ao indicador no 1º pedido pago.`; }
   }
+
+  /* EDITOR 6 ESTÁGIOS */
+  function renderTimelineEditor() {
+    const box = document.getElementById("pd-timeline-editor"); if (!box) return;
+    box.innerHTML = TIMELINE_EDIT.map((st, i) => `
+      <div class="builder-row">
+        <div class="grid-3">
+          <div class="field"><label>Pontos</label><input type="number" class="input" value="${Number(st.pts || 0)}" onchange="TIMELINE_EDIT[${i}].pts=Math.max(0,Number(this.value||0))"></div>
+          <div class="field"><label>Rótulo Curto</label><input type="text" class="input" value="${esc(st.label)}" onchange="TIMELINE_EDIT[${i}].label=this.value"></div>
+          <div class="field"><label>Recompensa</label><input type="text" class="input" value="${esc(st.recompensa)}" onchange="TIMELINE_EDIT[${i}].recompensa=this.value"></div>
+        </div>
+        <div class="builder-actions">
+          <button type="button" class="g-btn sec" onclick="moveTimelineStage(${i},-1)" ${i===0?'disabled':''}>↑ SUBIR</button>
+          <button type="button" class="g-btn sec" onclick="moveTimelineStage(${i},1)" ${i===TIMELINE_EDIT.length-1?'disabled':''}>↓ DESCER</button>
+          <button type="button" class="g-btn gold" onclick="dupTimelineStage(${i})">⧉ DUPLICAR</button>
+          <button type="button" class="g-btn red" onclick="removeTimelineStage(${i})">🗑️ REMOVER</button>
+        </div>
+      </div>`).join("");
+  }
+  function addTimelineStage() { const last = TIMELINE_EDIT[TIMELINE_EDIT.length - 1]; TIMELINE_EDIT.push({ pts: (Number(last?.pts || 250) + 50), label: "Novo Estágio", recompensa: "Benefício Paddock" }); renderTimelineEditor(); }
+  function dupTimelineStage(i) { const src = TIMELINE_EDIT[i]; if (!src) return; TIMELINE_EDIT.splice(i + 1, 0, Object.assign({}, src)); renderTimelineEditor(); }
+  function moveTimelineStage(i, d) { const j = i + d; if (j < 0 || j >= TIMELINE_EDIT.length) return; const tmp = TIMELINE_EDIT[i]; TIMELINE_EDIT[i] = TIMELINE_EDIT[j]; TIMELINE_EDIT[j] = tmp; renderTimelineEditor(); }
+  function removeTimelineStage(i) { TIMELINE_EDIT.splice(i, 1); renderTimelineEditor(); }
+  function restaurarTimeline6() { TIMELINE_EDIT = DEFAULT_TIMELINE_6.slice(); renderTimelineEditor(); toast("6 ESTÁGIOS PADRÃO RESTAURADOS!"); }
+
+  /* EDITOR CAMPANHAS */
+  function renderCampaignsEditor() {
+    const box = document.getElementById("pd-campaigns-editor"); if (!box) return;
+    box.innerHTML = CAMPAIGNS_EDIT.map((cp, i) => `
+      <div class="builder-row ${cp.ativo === false ? 'off' : ''}">
+        <div class="grid-3">
+          <div class="field"><label>Título</label><input type="text" class="input upper-input" value="${esc(cp.titulo)}" onchange="CAMPAIGNS_EDIT[${i}].titulo=this.value.toUpperCase()"></div>
+          <div class="field"><label>Regra / Descrição</label><input type="text" class="input" value="${esc(cp.regra)}" onchange="CAMPAIGNS_EDIT[${i}].regra=this.value"></div>
+          <div class="field"><label>Badge</label><input type="text" class="input upper-input" value="${esc(cp.badge)}" onchange="CAMPAIGNS_EDIT[${i}].badge=this.value.toUpperCase()"></div>
+        </div>
+        <div class="row-2">
+          <button type="button" class="g-btn ${cp.ativo!==false?'green':'sec'}" onclick="toggleCampaignRow(${i})">${cp.ativo!==false?'🟢 ATIVA':'⏸️ PAUSADA'}</button>
+          <button type="button" class="g-btn red" onclick="removeCampaignRow(${i})">🗑️ EXCLUIR CAMPANHA</button>
+        </div>
+      </div>`).join("");
+  }
+  function addCampaignRow() { CAMPAIGNS_EDIT.push({ id: "camp-" + Date.now(), titulo: "NOVA CAMPANHA", regra: "Defina a regra aqui", badge: "ATIVO", ativo: true }); renderCampaignsEditor(); }
+  function toggleCampaignRow(i) { if (!CAMPAIGNS_EDIT[i]) return; CAMPAIGNS_EDIT[i].ativo = CAMPAIGNS_EDIT[i].ativo === false; renderCampaignsEditor(); }
+  function removeCampaignRow(i) { CAMPAIGNS_EDIT.splice(i, 1); renderCampaignsEditor(); }
 
   function renderPaddockAll() {
     const c = PAD_CFG || {}, sv = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; }, sb = (id, v, d) => { const el = document.getElementById(id); if (el) el.value = (v === undefined ? d : !!v) ? "true" : "false"; };
-    sb("cfg-clube-ativo", c.clubeAtivo, true);
-    sb("cfg-clube-visivel", c.clubeVisivel, true);
-    sb("cfg-cb-visivel", c.cbVisivel, true);
-    sb("cfg-mis-visivel", c.misVisivel, true);
-
-    sv("cfg-cap-total", c.capTotalPct ?? SITE_CFG.maxDiscountCapPct ?? 12);
-    sv("cfg-ped-min", c.pedMinResgate ?? 35);
-    sb("cfg-acum-cupom", c.acumularCupom, false);
-
-    sb("pts-ativo", c.ptsAtivo, true); sv("pts-por-real", c.ptsPorReal ?? 1);
-    sv("pts-validade", c.ptsValidadeDias ?? 60); sv("pts-bonus-cad", c.ptsBonusCad ?? 20);
-    sv("pts-bonus-quarta", c.ptsBonusQuarta ?? 2);
-    sv("t1-pts", c.t1Pts ?? 50); sv("t1-pct", c.t1Pct ?? 5);
-    sv("t2-pts", c.t2Pts ?? 100); sv("t2-pct", c.t2Pct ?? 8);
-    sv("t3-pts", c.t3Pts ?? 200); sv("t3-pct", c.t3Pct ?? 12);
-    sv("cl-grid-ben", c.clGridBen || "Acúmulo 1x");
-    sv("cl-pit-pts", c.clPitPts ?? 150); sv("cl-pit-ben", c.clPitBen || "Molho Extra 1x/mês");
-    sv("cl-pole-pts", c.clPolePts ?? 400); sv("cl-pole-ben", c.clPoleBen || "Cashback +1% Extra");
-    sv("cl-lenda-pts", c.clLendaPts ?? 800); sv("cl-lenda-ben", c.clLendaBen || "VIP + Prioridade Chapa");
-    sb("cb-ativo", c.cbAtivo, true); sv("cb-pct", c.cbPct ?? 5); sv("cb-expira", c.cbExpiraDias ?? 20);
-    sv("cb-min-ped", c.cbMinPed ?? 35); sv("cb-max-uso", c.cbMaxUsoPct ?? 20); sv("cb-teto-rs", c.cbTetoRs ?? 15);
+    sb("cfg-clube-ativo", c.clubeAtivo, true); sb("cfg-clube-visivel", c.clubeVisivel, true); sb("cfg-cb-visivel", c.cbVisivel, true); sb("cfg-mis-visivel", c.misVisivel, true);
+    sv("cfg-cap-total", c.capTotalPct ?? SITE_CFG.maxDiscountCapPct ?? 12); sv("cfg-ped-min", c.pedMinResgate ?? 35); sb("cfg-acum-cupom", c.acumularCupom, false);
+    sb("pts-ativo", c.ptsAtivo, true); sv("pts-por-real", c.ptsPorReal ?? 1); sv("pts-validade", c.ptsValidadeDias ?? 60); sv("pts-bonus-cad", c.ptsBonusCad ?? 20);
+    sv("pts-bonus-quarta", c.ptsBonusQuarta ?? 2); sv("t1-pts", c.t1Pts ?? 50); sv("t1-pct", c.t1Pct ?? 5); sv("t2-pts", c.t2Pts ?? 100); sv("t2-pct", c.t2Pct ?? 8); sv("t3-pts", c.t3Pts ?? 200); sv("t3-pct", c.t3Pct ?? 12);
+    sv("cl-grid-ben", c.clGridBen || "Acúmulo 1x"); sv("cl-pit-pts", c.clPitPts ?? 150); sv("cl-pit-ben", c.clPitBen || "Molho Extra 1x/mês"); sv("cl-pole-pts", c.clPolePts ?? 400); sv("cl-pole-ben", c.clPoleBen || "Cashback +1% Extra"); sv("cl-lenda-pts", c.clLendaPts ?? 800); sv("cl-lenda-ben", c.clLendaBen || "VIP + Prioridade Chapa");
+    sb("cb-ativo", c.cbAtivo, true); sv("cb-pct", c.cbPct ?? 5); sv("cb-expira", c.cbExpiraDias ?? 20); sv("cb-min-ped", c.cbMinPed ?? 35); sv("cb-max-uso", c.cbMaxUsoPct ?? 20); sv("cb-teto-rs", c.cbTetoRs ?? 15);
     sb("m1-on", c.m1On, true); sb("m2-on", c.m2On, true); sb("m3-on", c.m3On, true); sb("m4-on", c.m4On, true);
-    sv("m2-tipo", c.m2Tipo || "PONTOS");
-    sv("m2-pts", c.m2Pts ?? 25);
-    sv("m2-pts-min", c.m2PtsMin ?? 15);
-    sv("m2-pts-max", c.m2PtsMax ?? 50);
-    sv("m2-cb", fmtNum(c.m2Cashback ?? 5));
+    sv("m2-tipo", c.m2Tipo || "PONTOS"); sv("m2-pts", c.m2Pts ?? 25); sv("m2-pts-min", c.m2PtsMin ?? 15); sv("m2-pts-max", c.m2PtsMax ?? 50); sv("m2-cb", fmtNum(c.m2Cashback ?? 5));
 
-    updateClubeStatusBadge();
-    toggleRefFields();
-    renderRefSim();
-    renderPaineisIA();
-    renderKpis();
-    renderEscudoDiagnostico();
-    renderClusterChips();
-    renderClientesList();
-    renderCashbackSim();
+    updateClubeStatusBadge(); toggleRefFields(); renderRefSim();
+    renderTimelineEditor(); renderCampaignsEditor();
+    renderPaineisIA(); renderKpis(); renderEscudoDiagnostico(); renderClusterChips(); renderClientesList(); renderCashbackSim();
   }
 
   function renderPaineisIA() {
-    const now = Date.now(), dayMs = 86400000;
-    const pitPts = Number(PAD_CFG.clPitPts || 150), polePts = Number(PAD_CFG.clPolePts || 400), lendaPts = Number(PAD_CFG.clLendaPts || 800);
+    const now = Date.now(), dayMs = 86400000, pitPts = Number(PAD_CFG.clPitPts || 150), polePts = Number(PAD_CFG.clPolePts || 400), lendaPts = Number(PAD_CFG.clLendaPts || 800);
     const positivar = [], reter = [], chamar = [];
-
     CLIENTS.forEach(c => {
       const daysSince = c.lastOrderTs > 0 ? Math.floor((now - c.lastOrderTs) / dayMs) : 0;
       const proxMeta = c.pts < pitPts ? pitPts : (c.pts < polePts ? polePts : (c.pts < lendaPts ? lendaPts : 0));
       const falta = proxMeta > 0 ? (proxMeta - c.pts) : 0;
-
-      if (daysSince >= 14 || (c.pedidos > 0 && c.lastOrderTs === 0)) {
-        chamar.push({ c, motivo: daysSince >= 14 ? `Sumido há ${daysSince} dias` : "Cliente antigo p/ reativar", ticket: c.totalGasto > 0 ? (c.totalGasto / Math.max(1, c.pedidos)) : 40 });
-      } else if ((falta > 0 && falta <= 45) || c.cashback >= 2) {
-        reter.push({ c, motivo: c.cashback >= 2 ? `Tem ${fmt(c.cashback)} de Cashback parado` : `Faltam só ${falta} pts p/ subir de nível` });
-      }
-      if (c.cluster === "POLE" || c.cluster === "LENDA" || c.totalGasto >= 80 || (daysSince > 0 && daysSince <= 3)) {
-        positivar.push({ c, motivo: daysSince <= 3 && c.lastOrderTs > 0 ? "Comprou recentemente — pedir 5★ Google" : `Cliente VIP (${fmt(c.totalGasto)} acumulados)` });
-      }
+      if (daysSince >= 14 || (c.pedidos > 0 && c.lastOrderTs === 0)) chamar.push({ c, motivo: daysSince >= 14 ? `Sumido há ${daysSince} dias` : "Cliente antigo p/ reativar", ticket: c.totalGasto > 0 ? (c.totalGasto / Math.max(1, c.pedidos)) : 40 });
+      else if ((falta > 0 && falta <= 45) || c.cashback >= 2) reter.push({ c, motivo: c.cashback >= 2 ? `Tem ${fmt(c.cashback)} de Cashback parado` : `Faltam só ${falta} pts p/ subir de nível` });
+      if (c.cluster === "POLE" || c.cluster === "LENDA" || c.totalGasto >= 80 || (daysSince > 0 && daysSince <= 3)) positivar.push({ c, motivo: daysSince <= 3 && c.lastOrderTs > 0 ? "Comprou recentemente — pedir 5★ Google" : `Cliente VIP (${fmt(c.totalGasto)} acumulados)` });
     });
-
     const caixaResgatavel = chamar.reduce((a, x) => a + x.ticket, 0);
     const kpiBox = document.getElementById("ia-kpis");
-    if (kpiBox) {
-      kpiBox.innerHTML = `
-        <div class="kpi-box green"><div class="kpi-k">Positivar (VIP)</div><div class="kpi-v">${positivar.length}</div><div class="kpi-s">Avaliação 5★</div></div>
-        <div class="kpi-box gold"><div class="kpi-k">Reter Agora</div><div class="kpi-v">${reter.length}</div><div class="kpi-s">Saldo / Nível</div></div>
-        <div class="kpi-box red"><div class="kpi-k">Chamar (Sumidos)</div><div class="kpi-v">${chamar.length}</div><div class="kpi-s">+14 dias sem pedir</div></div>
-        <div class="kpi-box blue"><div class="kpi-k">Caixa Resgatável</div><div class="kpi-v">${fmt(caixaResgatavel)}</div><div class="kpi-s">Estimativa 1 ped.</div></div>`;
-    }
-
-    document.getElementById("lbl-ia-pos").textContent = `${positivar.length} ALVOS`;
-    document.getElementById("lbl-ia-ret").textContent = `${reter.length} ALVOS`;
-    document.getElementById("lbl-ia-chm").textContent = `${chamar.length} ALVOS`;
-
+    if (kpiBox) kpiBox.innerHTML = `<div class="kpi-box green"><div class="kpi-k">Positivar (VIP)</div><div class="kpi-v">${positivar.length}</div><div class="kpi-s">Avaliação 5★</div></div><div class="kpi-box gold"><div class="kpi-k">Reter Agora</div><div class="kpi-v">${reter.length}</div><div class="kpi-s">Saldo / Nível</div></div><div class="kpi-box red"><div class="kpi-k">Chamar (Sumidos)</div><div class="kpi-v">${chamar.length}</div><div class="kpi-s">+14 dias sem pedir</div></div><div class="kpi-box blue"><div class="kpi-k">Caixa Resgatável</div><div class="kpi-v">${fmt(caixaResgatavel)}</div><div class="kpi-s">Estimativa 1 ped.</div></div>`;
+    document.getElementById("lbl-ia-pos").textContent = `${positivar.length} ALVOS`; document.getElementById("lbl-ia-ret").textContent = `${reter.length} ALVOS`; document.getElementById("lbl-ia-chm").textContent = `${chamar.length} ALVOS`;
     const drawRadar = (elId, arr, cls, emptyTxt, msgBuilder, btnLbl, btnCls) => {
       const el = document.getElementById(elId); if (!el) return;
-      el.innerHTML = arr.length ? arr.slice(0, 6).map(x => {
-        const msg = encodeURIComponent(msgBuilder(x));
-        return `<div class="radar-item ${cls}">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <div><strong style="font-size:12px;">${esc(x.c.nome)}</strong><div style="font-size:10.5px; color:var(--muted);">${esc(x.motivo)}</div></div>
-            <span class="badge-pill gold">${x.c.pts} pts</span>
-          </div>
-          <div class="row-2">
-            <a class="g-btn ${btnCls}" href="https://wa.me/55${esc(x.c.fone)}?text=${msg}" target="_blank" rel="noopener">${btnLbl}</a>
-            <button type="button" class="g-btn sec" onclick="abrirModalCliente('${escJs(x.c.fone)}')">✏️ GERENCIAR</button>
-          </div>
-        </div>`;
-      }).join("") : `<div style="font-size:11.5px; color:var(--muted);">${emptyTxt}</div>`;
+      el.innerHTML = arr.length ? arr.slice(0, 6).map(x => `<div class="radar-item ${cls}"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><div><strong style="font-size:12px;">${esc(x.c.nome)}</strong><div style="font-size:10.5px; color:var(--muted);">${esc(x.motivo)}</div></div><span class="badge-pill gold">${x.c.pts} pts</span></div><div class="row-2"><a class="g-btn ${btnCls}" href="https://wa.me/55${esc(x.c.fone)}?text=${encodeURIComponent(msgBuilder(x))}" target="_blank" rel="noopener">${btnLbl}</a><button type="button" class="g-btn sec" onclick="abrirModalCliente('${escJs(x.c.fone)}')">✏️ GERENCIAR</button></div></div>`).join("") : `<div style="font-size:11.5px; color:var(--muted);">${emptyTxt}</div>`;
     };
-
-    drawRadar("ia-list-pos", positivar, "pos", "Nenhum cliente VIP ou recente para positivar agora.",
-      x => `Fala ${x.c.nome}! Tudo bem? Aqui é o Alan da GARDO BURGER 🍔🔥 Obrigado por estar sempre no nosso Paddock! Se curtiu seu último burger, deixa uma avaliação 5★ pra gente no Google? Leva 15 segundinhos e ainda rende +40 pts no clube: ${GOOGLE_REVIEWS_URL}`,
-      "⭐ PEDIR 5★ ZAP", "green");
-
-    drawRadar("ia-list-ret", reter, "ret", "Nenhum cliente próximo de subir de nível ou com cashback parado.",
-      x => `Fala ${x.c.nome}! Aqui é da GARDO BURGER 🍔🔥 Passando pra avisar que você já tem ${x.c.pts} pontos${x.c.cashback > 0 ? ` e ${fmt(x.c.cashback)} de cashback` : ""} ativos no Paddock! Garante seu burger artesanal hoje em https://gardoburger.com.br/`,
-      "🎯 ATIVAR NO ZAP", "gold");
-
-    drawRadar("ia-list-chm", chamar, "chm", "Excelente! Nenhum cliente inativo há mais de 14 dias.",
-      x => `Fala ${x.c.nome}! Bateu saudade do seu burger artesanal na chapa da GARDO BURGER 🍔🔥 Hoje estamos com o grid aberto até 23h e seus ${x.c.pts} pontos continuam te esperando! Pede aqui rapidinho: https://gardoburger.com.br/`,
-      "🚀 CHAMAR NO ZAP", "orange");
+    drawRadar("ia-list-pos", positivar, "pos", "Nenhum cliente VIP ou recente para positivar agora.", x => `Fala ${x.c.nome}! Tudo bem? Aqui é o Alan da GARDO BURGER 🍔🔥 Obrigado por estar sempre no nosso Paddock! Se curtiu seu último burger, deixa uma avaliação 5★ pra gente no Google? ${GOOGLE_REVIEWS_URL}`, "⭐ PEDIR 5★ ZAP", "green");
+    drawRadar("ia-list-ret", reter, "ret", "Nenhum cliente próximo de subir de nível ou com cashback parado.", x => `Fala ${x.c.nome}! Aqui é da GARDO BURGER 🍔🔥 Você já tem ${x.c.pts} pontos${x.c.cashback > 0 ? ` e ${fmt(x.c.cashback)} de cashback` : ""} ativos no Paddock! https://gardoburger.com.br/`, "🎯 ATIVAR NO ZAP", "gold");
+    drawRadar("ia-list-chm", chamar, "chm", "Excelente! Nenhum cliente inativo há mais de 14 dias.", x => `Fala ${x.c.nome}! Bateu saudade do seu burger artesanal na chapa da GARDO BURGER 🍔🔥 Seus ${x.c.pts} pontos continuam te esperando: https://gardoburger.com.br/`, "🚀 CHAMAR NO ZAP", "orange");
   }
 
   function renderKpis() {
     const totalCli = CLIENTS.length, totalPts = CLIENTS.reduce((a, x) => a + Number(x.pts || 0), 0), totalCb = CLIENTS.reduce((a, x) => a + Number(x.cashback || 0), 0), vips = CLIENTS.filter(x => x.cluster === "POLE" || x.cluster === "LENDA").length;
-    const el = document.getElementById("pad-kpis"); if (!el) return;
-    el.innerHTML = `
-      <div class="kpi-box"><div class="kpi-k">Clientes Clube</div><div class="kpi-v">${totalCli}</div><div class="kpi-s">${vips} VIPs (Pole/Lenda)</div></div>
-      <div class="kpi-box gold"><div class="kpi-k">Pontos Ativos</div><div class="kpi-v">${totalPts.toLocaleString("pt-BR")}</div><div class="kpi-s">FIFO ${document.getElementById("pts-validade")?.value || 60}d</div></div>
-      <div class="kpi-box green"><div class="kpi-k">Cashback Ativo</div><div class="kpi-v">${fmt(totalCb)}</div><div class="kpi-s">Passivo circulante</div></div>
-      <div class="kpi-box blue"><div class="kpi-k">Trava Escudo</div><div class="kpi-v">${document.getElementById("cfg-cap-total")?.value || 12}%</div><div class="kpi-s">Máx. desconto/ped.</div></div>`;
+    const el = document.getElementById("pad-kpis"); if (el) el.innerHTML = `<div class="kpi-box"><div class="kpi-k">Clientes Clube</div><div class="kpi-v">${totalCli}</div><div class="kpi-s">${vips} VIPs (Pole/Lenda)</div></div><div class="kpi-box gold"><div class="kpi-k">Pontos Ativos</div><div class="kpi-v">${totalPts.toLocaleString("pt-BR")}</div><div class="kpi-s">FIFO ${document.getElementById("pts-validade")?.value || 60}d</div></div><div class="kpi-box green"><div class="kpi-k">Cashback Ativo</div><div class="kpi-v">${fmt(totalCb)}</div><div class="kpi-s">Passivo circulante</div></div><div class="kpi-box blue"><div class="kpi-k">Trava Escudo</div><div class="kpi-v">${document.getElementById("cfg-cap-total")?.value || 12}%</div><div class="kpi-s">Máx. desconto/ped.</div></div>`;
   }
 
   function renderEscudoDiagnostico() {
-    const cap = Number(document.getElementById("cfg-cap-total")?.value || 12), minPed = Number(document.getElementById("cfg-ped-min")?.value || 35), acum = document.getElementById("cfg-acum-cupom")?.value === "true";
-    const box = document.getElementById("escudo-verdict"); if (!box) return;
-    if (cap <= 15 && !acum) { box.className = "verdict-box ok"; box.textContent = `🛡️ CAIXA BLINDADO: Com trava de ${cap}%, pedido mínimo de ${fmt(minPed)} e sem acumular cupom, sua margem líquida permanece protegida mesmo com 100% de resgates.`; }
-    else { box.className = "verdict-box warn"; box.textContent = `⚠️ ATENÇÃO À MARGEM: Trava em ${cap}%${acum ? " + acúmulo de cupom liberado" : ""}. Recomendado manter trava ≤ 12% e sem acúmulo para proteger o lucro líquido.`; }
+    const cap = Number(document.getElementById("cfg-cap-total")?.value || 12), minPed = Number(document.getElementById("cfg-ped-min")?.value || 35), acum = document.getElementById("cfg-acum-cupom")?.value === "true", box = document.getElementById("escudo-verdict"); if (!box) return;
+    if (cap <= 15 && !acum) { box.className = "verdict-box ok"; box.textContent = `🛡️ CAIXA BLINDADO: Trava de ${cap}%, pedido mínimo de ${fmt(minPed)} e sem acumular cupom.`; }
+    else { box.className = "verdict-box warn"; box.textContent = `⚠️ ATENÇÃO À MARGEM: Trava em ${cap}%${acum ? " + acúmulo de cupom liberado" : ""}.`; }
   }
 
   function renderCashbackSim() {
-    const ativo = document.getElementById("cb-ativo")?.value === "true", pct = parseDec(document.getElementById("cb-pct")?.value || 5), exp = Number(document.getElementById("cb-expira")?.value || 20), minP = Number(document.getElementById("cb-min-ped")?.value || 35), maxUso = Number(document.getElementById("cb-max-uso")?.value || 20), teto = Number(document.getElementById("cb-teto-rs")?.value || 15);
-    const box = document.getElementById("cb-sim-verdict"); if (!box) return;
+    const ativo = document.getElementById("cb-ativo")?.value === "true", pct = parseDec(document.getElementById("cb-pct")?.value || 5), exp = Number(document.getElementById("cb-expira")?.value || 20), minP = Number(document.getElementById("cb-min-ped")?.value || 35), maxUso = Number(document.getElementById("cb-max-uso")?.value || 20), teto = Number(document.getElementById("cb-teto-rs")?.value || 15), box = document.getElementById("cb-sim-verdict"); if (!box) return;
     if (!ativo) { box.className = "verdict-box warn"; box.textContent = "⏸️ Cashback pausado no momento."; return; }
-    box.className = "verdict-box ok";
-    box.textContent = `💸 SIMULAÇÃO REAL: Em um pedido de R$ 45,00, o cliente ganha ${fmt(45 * (pct / 100))} de volta para usar em até ${exp} dias (pedido mín. ${fmt(minP)}, limite de ${maxUso}% ou teto de ${fmt(teto)}).`;
+    box.className = "verdict-box ok"; box.textContent = `💸 SIMULAÇÃO REAL: Em um pedido de R$ 45,00, retorno de ${fmt(45 * (pct / 100))} em até ${exp} dias (mín. ${fmt(minP)}, limite ${maxUso}% ou teto ${fmt(teto)}).`;
   }
 
-  function renderClusterChips() { const el = document.getElementById("cli-cluster-chips"); if (!el) return; el.innerHTML = CLUSTERS.map(c => `<button type="button" class="cat-chip ${activeClusterFilter === c.id ? 'active' : ''}" onclick="setClusterFilter('${c.id}')">${c.lbl}</button>`).join(""); }
+  function renderClusterChips() { const el = document.getElementById("cli-cluster-chips"); if (el) el.innerHTML = CLUSTERS.map(c => `<button type="button" class="cat-chip ${activeClusterFilter === c.id ? 'active' : ''}" onclick="setClusterFilter('${c.id}')">${c.lbl}</button>`).join(""); }
   function setClusterFilter(id) { activeClusterFilter = id; renderClusterChips(); renderClientesList(); }
 
   function renderClientesList() {
-    const q = norm(document.getElementById("cli-search")?.value || "");
-    const filtered = CLIENTS.filter(c => (activeClusterFilter === "TODOS" || c.cluster === activeClusterFilter) && (!q || norm(c.nome).includes(q) || c.fone.includes(q)));
+    const q = norm(document.getElementById("cli-search")?.value || ""), filtered = CLIENTS.filter(c => (activeClusterFilter === "TODOS" || c.cluster === activeClusterFilter) && (!q || norm(c.nome).includes(q) || c.fone.includes(q)));
     const cnt = document.getElementById("lbl-cli-count"); if (cnt) cnt.textContent = `${filtered.length} CLIENTES`;
     const box = document.getElementById("cli-list-wrap"); if (!box) return;
     if (!filtered.length) { box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:16px; font-size:12px;">Nenhum cliente encontrado.</div>`; return; }
-
-    box.innerHTML = filtered.map(c => {
-      const clObj = CLUSTERS.find(x => x.id === c.cluster) || CLUSTERS[1];
-      const msgZap = encodeURIComponent(`Olá ${c.nome}! Aqui é da GARDO BURGER 🍔🔥 Você tem ${c.pts} pontos${c.cashback > 0 ? ` e ${fmt(c.cashback)} de cashback` : ""} no Paddock Gardo esperando por você hoje em https://gardoburger.com.br/`);
-      return `<div class="cli-card">
-        <div class="cli-top"><div><div class="cli-name">${esc(c.nome)}</div><div class="cli-sub">📱 ${esc(c.fone)} • ${c.pedidos || 0} ped. (${fmt(c.totalGasto || 0)})</div></div><span class="badge-pill gold">${clObj.ico} ${clObj.id}</span></div>
-        <div class="cli-stats">
-          <div><div class="cli-stat-k">Pontos</div><div class="cli-stat-v" style="color:var(--gold);">${c.pts}</div></div>
-          <div><div class="cli-stat-k">Cashback</div><div class="cli-stat-v" style="color:#4ade80;">${fmt(c.cashback)}</div></div>
-          <div><div class="cli-stat-k">Cluster</div><div class="cli-stat-v" style="font-size:11px;">${clObj.id}</div></div>
-        </div>
-        <div class="row-3">
-          <button type="button" class="g-btn orange" onclick="abrirModalCliente('${escJs(c.fone)}')">✏️ EDITAR</button>
-          <button type="button" class="g-btn red" onclick="zerarClienteRapido('${escJs(c.fone)}')">🧹 ZERAR</button>
-          <a class="g-btn green" href="https://wa.me/55${esc(c.fone)}?text=${msgZap}" target="_blank" rel="noopener">💬 ZAP</a>
-        </div>
-      </div>`;
-    }).join("");
+    box.innerHTML = filtered.map(c => { const clObj = CLUSTERS.find(x => x.id === c.cluster) || CLUSTERS[1]; return `<div class="cli-card"><div class="cli-top"><div><div class="cli-name">${esc(c.nome)}</div><div class="cli-sub">📱 ${esc(c.fone)} • ${c.pedidos || 0} ped. (${fmt(c.totalGasto || 0)})</div></div><span class="badge-pill gold">${clObj.ico} ${clObj.id}</span></div><div class="cli-stats"><div><div class="cli-stat-k">Pontos</div><div class="cli-stat-v" style="color:var(--gold);">${c.pts}</div></div><div><div class="cli-stat-k">Cashback</div><div class="cli-stat-v" style="color:#4ade80;">${fmt(c.cashback)}</div></div><div><div class="cli-stat-k">Cluster</div><div class="cli-stat-v" style="font-size:11px;">${clObj.id}</div></div></div><div class="row-3"><button type="button" class="g-btn orange" onclick="abrirModalCliente('${escJs(c.fone)}')">✏️ EDITAR</button><button type="button" class="g-btn red" onclick="zerarClienteRapido('${escJs(c.fone)}')">🧹 ZERAR</button><a class="g-btn green" href="https://wa.me/55${esc(c.fone)}" target="_blank" rel="noopener">💬 ZAP</a></div></div>`; }).join("");
   }
 
-  async function zerarClienteRapido(fone) {
-    const c = CLIENTS.find(x => x.fone === fone); if (!c) return;
-    if (!confirm(`Zerar 100% dos pontos (${c.pts} pts) e cashback (${fmt(c.cashback)}) de ${c.nome}?`)) return;
-    c.pts = 0; c.cashback = 0; if (!c.manualCluster) c.cluster = "GRID";
-    renderPaineisIA(); renderKpis(); renderClientesList();
-    await salvarConfigPaddock(true);
-    toast(`SALDO DE ${c.nome} ZERADO!`);
-  }
-
-  function abrirModalCliente(fone) {
-    const c = CLIENTS.find(x => x.fone === fone);
-    document.getElementById("mc-key").value = c ? c.fone : ""; document.getElementById("mc-id-lbl").textContent = c ? "EDITAR" : "NOVO";
-    document.getElementById("mc-nome").value = c ? c.nome : ""; document.getElementById("mc-fone").value = c ? c.fone : "";
-    document.getElementById("mc-cluster").value = c ? c.cluster : "GRID"; document.getElementById("mc-pts").value = c ? c.pts : 0;
-    document.getElementById("mc-cb").value = c ? fmtNum(c.cashback) : "0,00";
-    document.getElementById("cli-modal-bg").classList.add("open");
-  }
+  async function zerarClienteRapido(fone) { const c = CLIENTS.find(x => x.fone === fone); if (!c || !confirm(`Zerar saldo de ${c.nome}?`)) return; c.pts = 0; c.cashback = 0; if (!c.manualCluster) c.cluster = "GRID"; renderPaineisIA(); renderKpis(); renderClientesList(); await salvarConfigPaddock(true); toast(`SALDO DE ${c.nome} ZERADO!`); }
+  function abrirModalCliente(fone) { const c = CLIENTS.find(x => x.fone === fone); document.getElementById("mc-key").value = c ? c.fone : ""; document.getElementById("mc-id-lbl").textContent = c ? "EDITAR" : "NOVO"; document.getElementById("mc-nome").value = c ? c.nome : ""; document.getElementById("mc-fone").value = c ? c.fone : ""; document.getElementById("mc-cluster").value = c ? c.cluster : "GRID"; document.getElementById("mc-pts").value = c ? c.pts : 0; document.getElementById("mc-cb").value = c ? fmtNum(c.cashback) : "0,00"; document.getElementById("cli-modal-bg").classList.add("open"); }
   function fecharModalCliente() { document.getElementById("cli-modal-bg").classList.remove("open"); }
   function ajustarSaldoModal(dPts, dCb) { const pEl = document.getElementById("mc-pts"), cEl = document.getElementById("mc-cb"); pEl.value = Math.max(0, Number(pEl.value || 0) + dPts); cEl.value = fmtNum(Math.max(0, parseDec(cEl.value) + dCb)); }
-  function zerarSaldoModal() { document.getElementById("mc-pts").value = 0; document.getElementById("mc-cb").value = "0,00"; toast("CAMPOS ZERADOS — CLIQUE EM SALVAR!"); }
-
-  async function salvarClienteModal() {
-    const oldKey = document.getElementById("mc-key").value.trim(), nome = document.getElementById("mc-nome").value.trim().toUpperCase(), fone = cleanFone(document.getElementById("mc-fone").value);
-    if (!nome || fone.length < 10) { toast("INFORME NOME E WHATSAPP VÁLIDO", true); return; }
-    const pts = Math.max(0, Number(document.getElementById("mc-pts").value || 0)), cashback = Math.max(0, parseDec(document.getElementById("mc-cb").value)), cluster = document.getElementById("mc-cluster").value || "GRID";
-    const idx = CLIENTS.findIndex(x => x.fone === (oldKey || fone));
-    const obj = { fone, nome, pts, cashback, cluster, manualCluster: true, pedidos: idx !== -1 ? CLIENTS[idx].pedidos : 0, totalGasto: idx !== -1 ? CLIENTS[idx].totalGasto : 0, lastOrderTs: idx !== -1 ? CLIENTS[idx].lastOrderTs : Date.now() };
-    if (idx !== -1) CLIENTS[idx] = obj; else CLIENTS.unshift(obj);
-    fecharModalCliente(); renderPaineisIA(); renderKpis(); renderClientesList();
-    await salvarConfigPaddock(true); toast(`CLIENTE "${nome}" SALVO!`);
-  }
-
-  async function excluirClienteModal() {
-    const key = document.getElementById("mc-key").value.trim();
-    if (!key || !confirm("Excluir este cliente do Clube Paddock?")) return;
-    CLIENTS = CLIENTS.filter(x => x.fone !== key);
-    fecharModalCliente(); renderPaineisIA(); renderKpis(); renderClientesList();
-    await salvarConfigPaddock(true); toast("CLIENTE REMOVIDO!");
-  }
-
-  async function aplicarBonusEmMassa() {
-    const cl = document.getElementById("mass-cluster").value, addPts = Math.max(0, Number(document.getElementById("mass-pts").value || 0)), addCb = Math.max(0, parseDec(document.getElementById("mass-cb").value));
-    if (addPts === 0 && addCb === 0) { toast("INFORME PONTOS OU CASHBACK", true); return; }
-    const alvos = CLIENTS.filter(c => cl === "TODOS" || c.cluster === cl);
-    if (!alvos.length) { toast("NENHUM CLIENTE NESTE GRUPO", true); return; }
-    if (!confirm(`Bonificar ${alvos.length} clientes com +${addPts} pts e +${fmt(addCb)} de cashback?`)) return;
-    alvos.forEach(c => { c.pts = Number(c.pts || 0) + addPts; c.cashback = Number(c.cashback || 0) + addCb; if (!c.manualCluster) c.cluster = inferCluster(c.pts); });
-    renderPaineisIA(); renderKpis(); renderClientesList();
-    await salvarConfigPaddock(true); toast(`BÔNUS APLICADO EM ${alvos.length} CLIENTES!`);
-  }
-
-  async function zerarEmMassa(modo) {
-    const cl = document.getElementById("mass-cluster").value;
-    const alvos = CLIENTS.filter(c => cl === "TODOS" || c.cluster === cl);
-    if (!alvos.length) { toast("NENHUM CLIENTE NESTE GRUPO", true); return; }
-    const desc = modo === "pts" ? "PONTOS" : (modo === "cb" ? "CASHBACK" : "PONTOS + CASHBACK (NOVA TEMPORADA)");
-    if (!confirm(`⚠️ ATENÇÃO: Zerar ${desc} de ${alvos.length} cliente(s) (${cl}) agora?`)) return;
-    alvos.forEach(c => {
-      if (modo === "pts" || modo === "all") { c.pts = 0; if (!c.manualCluster) c.cluster = "GRID"; }
-      if (modo === "cb" || modo === "all") { c.cashback = 0; }
-    });
-    renderPaineisIA(); renderKpis(); renderClientesList();
-    await salvarConfigPaddock(true);
-    toast(`${desc} ZERADO EM ${alvos.length} CLIENTE(S)!`);
-  }
+  function zerarSaldoModal() { document.getElementById("mc-pts").value = 0; document.getElementById("mc-cb").value = "0,00"; }
+  async function salvarClienteModal() { const oldKey = document.getElementById("mc-key").value.trim(), nome = document.getElementById("mc-nome").value.trim().toUpperCase(), fone = cleanFone(document.getElementById("mc-fone").value); if (!nome || fone.length < 10) { toast("INFORME NOME E WHATSAPP", true); return; } const pts = Math.max(0, Number(document.getElementById("mc-pts").value || 0)), cashback = Math.max(0, parseDec(document.getElementById("mc-cb").value)), cluster = document.getElementById("mc-cluster").value || "GRID", idx = CLIENTS.findIndex(x => x.fone === (oldKey || fone)), obj = { fone, nome, pts, cashback, cluster, manualCluster: true, pedidos: idx !== -1 ? CLIENTS[idx].pedidos : 0, totalGasto: idx !== -1 ? CLIENTS[idx].totalGasto : 0, lastOrderTs: idx !== -1 ? CLIENTS[idx].lastOrderTs : Date.now() }; if (idx !== -1) CLIENTS[idx] = obj; else CLIENTS.unshift(obj); fecharModalCliente(); renderPaineisIA(); renderKpis(); renderClientesList(); await salvarConfigPaddock(true); toast(`CLIENTE "${nome}" SALVO!`); }
+  async function excluirClienteModal() { const key = document.getElementById("mc-key").value.trim(); if (!key || !confirm("Excluir este cliente?")) return; CLIENTS = CLIENTS.filter(x => x.fone !== key); fecharModalCliente(); renderPaineisIA(); renderKpis(); renderClientesList(); await salvarConfigPaddock(true); }
+  async function aplicarBonusEmMassa() { const cl = document.getElementById("mass-cluster").value, addPts = Math.max(0, Number(document.getElementById("mass-pts").value || 0)), addCb = Math.max(0, parseDec(document.getElementById("mass-cb").value)), alvos = CLIENTS.filter(c => cl === "TODOS" || c.cluster === cl); if (!alvos.length || !confirm(`Bonificar ${alvos.length} clientes?`)) return; alvos.forEach(c => { c.pts += addPts; c.cashback += addCb; if (!c.manualCluster) c.cluster = inferCluster(c.pts); }); renderPaineisIA(); renderKpis(); renderClientesList(); await salvarConfigPaddock(true); }
+  async function zerarEmMassa(modo) { const cl = document.getElementById("mass-cluster").value, alvos = CLIENTS.filter(c => cl === "TODOS" || c.cluster === cl); if (!alvos.length || !confirm(`Zerar ${modo.toUpperCase()} de ${alvos.length} cliente(s)?`)) return; alvos.forEach(c => { if (modo === "pts" || modo === "all") { c.pts = 0; if (!c.manualCluster) c.cluster = "GRID"; } if (modo === "cb" || modo === "all") c.cashback = 0; }); renderPaineisIA(); renderKpis(); renderClientesList(); await salvarConfigPaddock(true); }
 
   async function salvarConfigPaddock(silent) {
     const gv = id => (document.getElementById(id)?.value ?? "").trim(), gb = id => (document.getElementById(id)?.value ?? "true") === "true";
-    const m2Min = Math.max(0, Number(gv("m2-pts-min") || 15));
-    const m2Max = Math.max(m2Min, Number(gv("m2-pts-max") || 50));
+    const m2Min = Math.max(0, Number(gv("m2-pts-min") || 15)), m2Max = Math.max(m2Min, Number(gv("m2-pts-max") || 50));
+    const cleanTl = TIMELINE_EDIT.filter(st => !isBirthdayText(st.label) && !isBirthdayText(st.recompensa)).map(st => ({ pts: Math.max(0, Number(st.pts || 0)), label: String(st.label || "").trim(), recompensa: String(st.recompensa || st.label || "").trim() }));
+    const cleanCamp = CAMPAIGNS_EDIT.filter(cp => !isBirthdayText(cp.titulo) && !isBirthdayText(cp.regra)).map((cp, i) => ({ id: cp.id || ("camp-" + i), titulo: String(cp.titulo || "").trim().toUpperCase(), regra: String(cp.regra || "").trim(), badge: String(cp.badge || "ATIVO").trim().toUpperCase(), ativo: cp.ativo !== false }));
+    const clustersSynced = [
+      { nome: "COBRE", ico: "🔶", minPts: 0, pct: 0 },
+      { nome: "BRONZE", ico: "🥉", minPts: Number(gv("t1-pts") || 50), pct: Number(gv("t1-pct") || 3) },
+      { nome: "PRATA", ico: "🥈", minPts: Number(gv("t2-pts") || 100), pct: Number(gv("t2-pct") || 5) },
+      { nome: "OURO", ico: "🥇", minPts: Number(gv("t3-pts") || 200), pct: Number(gv("t3-pct") || 8) },
+      { nome: "RUBI", ico: "💰", minPts: Number(gv("cl-lenda-pts") || 350), pct: Number(gv("cfg-cap-total") || 12) }
+    ];
+
     PAD_CFG = {
-      clubeAtivo: gb("cfg-clube-ativo"), clubeVisivel: gb("cfg-clube-visivel"),
-      cbVisivel: gb("cfg-cb-visivel"), misVisivel: gb("cfg-mis-visivel"),
+      clubeAtivo: gb("cfg-clube-ativo"), clubeVisivel: gb("cfg-clube-visivel"), cbVisivel: gb("cfg-cb-visivel"), misVisivel: gb("cfg-mis-visivel"),
       capTotalPct: Number(gv("cfg-cap-total") || 12), pedMinResgate: Number(gv("cfg-ped-min") || 35), acumularCupom: gb("cfg-acum-cupom"),
-      ptsAtivo: gb("pts-ativo"), ptsPorReal: Number(gv("pts-por-real") || 1), ptsValidadeDias: Number(gv("pts-validade") || 60),
-      ptsBonusCad: Number(gv("pts-bonus-cad") || 20), ptsBonusQuarta: Number(gv("pts-bonus-quarta") || 2),
-      t1Pts: Number(gv("t1-pts") || 50), t1Pct: Number(gv("t1-pct") || 5),
-      t2Pts: Number(gv("t2-pts") || 100), t2Pct: Number(gv("t2-pct") || 8),
-      t3Pts: Number(gv("t3-pts") || 200), t3Pct: Number(gv("t3-pct") || 12),
-      clGridBen: gv("cl-grid-ben"), clPitPts: Number(gv("cl-pit-pts") || 150), clPitBen: gv("cl-pit-ben"),
-      clPolePts: Number(gv("cl-pole-pts") || 400), clPoleBen: gv("cl-pole-ben"),
-      clLendaPts: Number(gv("cl-lenda-pts") || 800), clLendaBen: gv("cl-lenda-ben"),
-      cbAtivo: gb("cb-ativo"), cbPct: parseDec(gv("cb-pct") || 5), cbExpiraDias: Number(gv("cb-expira") || 20),
-      cbMinPed: Number(gv("cb-min-ped") || 35), cbMaxUsoPct: Number(gv("cb-max-uso") || 20), cbTetoRs: Number(gv("cb-teto-rs") || 15),
-      m1On: gb("m1-on"), m2On: gb("m2-on"), m3On: gb("m3-on"), m4On: gb("m4-on"),
-      m2Tipo: gv("m2-tipo") || "PONTOS",
-      m2Pts: Math.max(0, Number(gv("m2-pts") || 25)),
-      m2PtsMin: m2Min,
-      m2PtsMax: m2Max,
-      m2Cashback: Math.max(0, parseDec(gv("m2-cb") || 5)),
-      updatedAt: Date.now()
+      ptsAtivo: gb("pts-ativo"), ptsPorReal: Number(gv("pts-por-real") || 1), ptsValidadeDias: Number(gv("pts-validade") || 60), ptsBonusCad: Number(gv("pts-bonus-cad") || 20), ptsBonusQuarta: Number(gv("pts-bonus-quarta") || 2),
+      t1Pts: Number(gv("t1-pts") || 50), t1Pct: Number(gv("t1-pct") || 5), t2Pts: Number(gv("t2-pts") || 100), t2Pct: Number(gv("t2-pct") || 8), t3Pts: Number(gv("t3-pts") || 200), t3Pct: Number(gv("t3-pct") || 12),
+      clGridBen: gv("cl-grid-ben"), clPitPts: Number(gv("cl-pit-pts") || 150), clPitBen: gv("cl-pit-ben"), clPolePts: Number(gv("cl-pole-pts") || 400), clPoleBen: gv("cl-pole-ben"), clLendaPts: Number(gv("cl-lenda-pts") || 800), clLendaBen: gv("cl-lenda-ben"),
+      cbAtivo: gb("cb-ativo"), cbPct: parseDec(gv("cb-pct") || 5), cbExpiraDias: Number(gv("cb-expira") || 20), cbMinPed: Number(gv("cb-min-ped") || 35), cbMaxUsoPct: Number(gv("cb-max-uso") || 20), cbTetoRs: Number(gv("cb-teto-rs") || 15),
+      m1On: gb("m1-on"), m2On: gb("m2-on"), m3On: gb("m3-on"), m4On: gb("m4-on"), m2Tipo: gv("m2-tipo") || "PONTOS", m2Pts: Math.max(0, Number(gv("m2-pts") || 25)), m2PtsMin: m2Min, m2PtsMax: m2Max, m2Cashback: Math.max(0, parseDec(gv("m2-cb") || 5)),
+      timeline: cleanTl, campanhas: cleanCamp, updatedAt: Date.now()
+    };
+
+    const nextSiteCfg = Object.assign({}, SITE_CFG || {});
+    nextSiteCfg.paddockUi = Object.assign({}, nextSiteCfg.paddockUi || {}, {
+      rewardTimeline: cleanTl.length > 0, campaignsCard: cleanCamp.length > 0, clustersGrid: true,
+      timeline: cleanTl, campanhas: cleanCamp, clusters: clustersSynced
+    });
+    const nextRegras = {
+      ativo: gb("cfg-clube-ativo") && gb("pts-ativo"),
+      resgateAtivo: gb("cfg-clube-ativo") && gb("cfg-clube-visivel"),
+      ocultarSaldoSite: !gb("cfg-clube-visivel"),
+      ptsPor10Delivery: Math.max(10, Number(gv("pts-por-real") || 1) * 10)
     };
 
     const btn = document.getElementById("btn-save-paddock");
     if (btn && !silent) { btn.disabled = true; btn.textContent = "⏳ SALVANDO..."; }
     setSyncStatus("syncing");
-    const r = await apiPost({ action: "updateConfigBatch", items: { paddockConfig: JSON.stringify(PAD_CFG), paddockClients: JSON.stringify(CLIENTS) } });
+    const r = await apiPost({ action: "updateConfigBatch", items: { paddockConfig: JSON.stringify(PAD_CFG), paddockClients: JSON.stringify(CLIENTS), paddockRegras: JSON.stringify(nextRegras), siteCustomConfig: JSON.stringify(nextSiteCfg) } });
     if (btn && !silent) { btn.disabled = false; btn.textContent = "💾 SALVAR & PUBLICAR"; }
     if (!r?.ok) { setSyncStatus("err"); toast("ERRO AO SALVAR PADDOCK", true); return; }
+    SITE_CFG = nextSiteCfg;
     broadcastEcossistema(); setSyncStatus("ok");
     if (!silent) toast("PADDOCK PUBLICADO COM SUCESSO!");
   }
 
-  /* AUTO-BOOT 0MS (SSO + CACHE) */
   if (ADMIN_PIN) doLogin(true);
   else document.getElementById("login-screen").style.display = "flex";
   if (syncChannel) syncChannel.onmessage = ev => { if (ADMIN_PIN && (!ev.data || ev.data.source !== "paddock")) carregarDadosPaddock(false); };
