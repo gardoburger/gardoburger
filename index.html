@@ -86,6 +86,15 @@
     .emp-cmd-tag { font-size: 9px; color: var(--orange); letter-spacing: 0.8px; text-transform: uppercase; font-weight: 900; white-space: nowrap; }
     .emp-cmd-title { font-size: 12px; color: #fff; text-transform: uppercase; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .emp-cmd-btn, .btn-back-priv { background: var(--orange); color: #fff; border: 1.5px solid #ff8c52; padding: 0 11px; border-radius: 9px; font-size: 11px; text-transform: uppercase; gap: 5px; flex-shrink: 0; min-height: 34px; height: 34px; white-space: nowrap; }
+
+    /* Menu superior Glass Pro e respiro inferior em #app-empresa */
+    #app-empresa .frozen-header { background: rgba(10, 10, 14, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 79, 0, 0.42); padding: 7px 10px; }
+    #app-empresa .frozen-inner { gap: 10px; }
+    #app-empresa .emp-cmd-tag { font-size: 8.5px; letter-spacing: 1px; color: var(--gold); }
+    #app-empresa .emp-cmd-title { font-size: 11.5px; letter-spacing: 0.3px; color: #fff; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.15; }
+    #app-empresa .emp-cmd-btn { background: linear-gradient(135deg, #ff5d14, #e04300); border: 1px solid rgba(255, 160, 110, 0.55); box-shadow: 0 4px 14px rgba(255, 79, 0, 0.28); border-radius: 10px; height: 36px; min-height: 36px; padding: 0 12px; font-size: 10.5px; }
+    #app-empresa .scroll-body { padding: 0 10px calc(74px + env(safe-area-inset-bottom, 0px)); }
+
     .scroll-body { flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 10px calc(16px + env(safe-area-inset-bottom, 0px)); background: #000; }
     .scroll-inner { max-width: 1180px; margin: 0 auto; width: 100%; }
 
@@ -124,6 +133,7 @@
     .adm-crm-tag.show { display: inline; }
     .adm-m-cart { background: #07070a; border: 1px dashed rgba(255,79,0,0.45); border-radius: 9px; padding: 7px 8px; display: none; flex-direction: column; gap: 5px; }
     .adm-m-cart-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; color: #f4f4f5; padding-bottom: 4px; border-bottom: 1px solid #1e1e26; }
+    .adm-m-cart-row:last-child { border-bottom: none; padding-bottom: 0; }
     .adm-m-cart-del { background: rgba(239,68,68,0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); min-height: 24px; height: 24px; padding: 0 7px; font-size: 10px; border-radius: 6px; flex-shrink: 0; }
     .adm-m-total { background: #07070a; border: 1px solid var(--border); border-left: 3px solid var(--green); border-radius: 9px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 900; }
     .adm-cup-badge { font-size: 9.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
@@ -657,8 +667,40 @@
   </div>
 
   <div id="app-empresa">
-    <div class="frozen-header"><div class="frozen-inner"><div class="emp-cmd-left"><span class="emp-cmd-tag">🏁 PIT STOP GARDO</span><span class="emp-cmd-title">QUERO MONTAR MEU GRID</span></div><button type="button" class="emp-cmd-btn" onclick="openAppView('cardapio')">🍔 FAZER PEDIDO →</button></div></div>
-    <div class="scroll-body" id="empresa-scroll"><div class="scroll-inner emp-wrap"><header class="emp-top-hero" id="emp-topo"><span class="emp-status-pill"><span class="emp-dot"></span> COZINHA CRONOMETRADA • SETOR URIAS MAGALHÃES, GOIÂNIA</span><h1 class="emp-hero-title">GARDO <span>BURGER</span></h1><p class="emp-slogan" id="v-slogan">Potência no Sabor • Velocidade no Delivery.</p></header><section id="social-top-slot"></section><h2 class="emp-sec-outer">PROVA SOCIAL • AVALIAÇÕES NO GOOGLE</h2><div class="emp-g-bar"><div class="emp-g-left"><div class="emp-score-badge"><div class="emp-score" id="v-g-nota">5.0</div></div><div><div class="emp-stars">★★★★★</div><div class="emp-g-meta" id="v-g-meta">Nota máxima no Google • Clientes reais em Goiânia</div></div></div><a class="emp-g-cta" id="v-g-url" href="https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews" target="_blank" rel="noopener">⭐ VER AVALIAÇÕES NO GOOGLE</a></div><div class="emp-rev-track" id="v-reviews-grid"></div><h2 class="emp-sec-outer" id="radar-entrega">RADAR DE ENTREGA & GEOLOCALIZAÇÃO</h2><div class="emp-geo-grid"><div class="emp-map-wrap"><div class="emp-map-stage"><iframe title="Mapa Base Operacional GARDO BURGER" loading="lazy" src="https://www.google.com/maps?q=Rua+Tupi,+Setor+Urias+Magalhaes,+Goiania,+GO&output=embed"></iframe><div class="emp-radar-hud"><div class="emp-radar-ring"></div><div class="emp-radar-pin"></div></div></div><div class="emp-map-foot"><span>📡 RADAR F1 • RAIO EXPRESSO 7 KM</span><span>BASE: SETOR URIAS MAGALHÃES</span></div></div><div class="emp-radar-panel"><div><h3>🔍 VERIFIQUE SEU SETOR</h3><p style="font-size:11.5px; color:var(--muted); margin-top:2px;">Digite o nome do seu bairro em Goiânia:</p></div><input type="text" id="radar-input" list="setores-gardo" class="input upper-input" placeholder="EX: GOIÂNIA 2..." oninput="checkSetorRadar()"><datalist id="setores-gardo"></datalist><div class="emp-radar-res" id="radar-res"><span>📍 Base Operacional: <strong>Rua Tupi, Setor Urias Magalhães</strong></span></div><div class="emp-radar-actions"><button type="button" class="btn-orange" onclick="openAppView('cardapio')">⭐ FAZER PEDIDO</button><a class="btn-sec" href="https://www.google.com/maps/search/?api=1&query=Rua+Tupi,+Qd+27+-+Lt+23,+Setor+Urias+Magalhaes,+Goiania+-+GO" target="_blank" rel="noopener">📍 TRAÇAR ROTA</a></div></div></div><h2 class="emp-sec-outer">ENGENHARIA GARDO BURGER</h2><div class="emp-grid-3" id="v-eng-grid"></div><h2 class="emp-sec-outer">O CHEF & A CURADORIA</h2><div class="emp-chef-card"><div class="emp-chef-info"><h3 id="v-chef-title">ALAN LIZARDO</h3><p id="v-chef-p1"></p><p id="v-chef-p2" style="display:none;"></p></div><div><div class="emp-chef-photo" id="v-chef-photo-box"><img id="v-chef-img" src="" alt="Chef GARDO BURGER"></div><div class="emp-chef-kpis"><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">100%</div><div class="emp-chef-kpi-lbl">Blend Artesanal</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">0%</div><div class="emp-chef-kpi-lbl">Conservantes</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">7 KM</div><div class="emp-chef-kpi-lbl">Entrega Expressa</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">18H30</div><div class="emp-chef-kpi-lbl">Qua a Domingo</div></div></div></div></div><button type="button" class="emp-priv-card" onclick="openAppView('privacy')"><div class="emp-priv-left"><div class="emp-priv-ico">🔒</div><div><div class="emp-priv-t">SEGURANÇA & POLÍTICA DE PRIVACIDADE (LGPD)</div><div class="emp-priv-s">Transparência total sobre seus dados.</div></div></div><span class="emp-priv-btn">🔒 LER POLÍTICA →</span></button><footer class="emp-footer-bar">GARDO BURGER • Setor Urias Magalhães, Goiânia - GO</footer></div></div>
+    <div class="frozen-header">
+      <div class="frozen-inner">
+        <div class="emp-cmd-left">
+          <span class="emp-cmd-tag">🏁 PIT STOP GARDO</span>
+          <span class="emp-cmd-title">QUERO MONTAR MEU GRID</span>
+        </div>
+        <button type="button" class="emp-cmd-btn" onclick="openAppView('cardapio')">🍔 FAZER PEDIDO →</button>
+      </div>
+    </div>
+    <div class="scroll-body" id="empresa-scroll">
+      <div class="scroll-inner emp-wrap">
+        <header class="emp-top-hero" id="emp-topo"><span class="emp-status-pill"><span class="emp-dot"></span> COZINHA CRONOMETRADA • SETOR URIAS MAGALHÃES, GOIÂNIA</span><h1 class="emp-hero-title">GARDO <span>BURGER</span></h1><p class="emp-slogan" id="v-slogan">Potência no Sabor • Velocidade no Delivery.</p></header>
+        <section id="social-top-slot"></section>
+        <h2 class="emp-sec-outer">PROVA SOCIAL • AVALIAÇÕES NO GOOGLE</h2>
+        <div class="emp-g-bar"><div class="emp-g-left"><div class="emp-score-badge"><div class="emp-score" id="v-g-nota">5.0</div></div><div><div class="emp-stars">★★★★★</div><div class="emp-g-meta" id="v-g-meta">Nota máxima no Google • Clientes reais em Goiânia</div></div></div><a class="emp-g-cta" id="v-g-url" href="https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews" target="_blank" rel="noopener">⭐ VER AVALIAÇÕES NO GOOGLE</a></div>
+        <div class="emp-rev-track" id="v-reviews-grid"></div>
+        <h2 class="emp-sec-outer" id="radar-entrega">RADAR DE ENTREGA & GEOLOCALIZAÇÃO</h2>
+        <div class="emp-geo-grid"><div class="emp-map-wrap"><div class="emp-map-stage"><iframe title="Mapa Base Operacional GARDO BURGER" loading="lazy" src="https://www.google.com/maps?q=Rua+Tupi,+Setor+Urias+Magalhaes,+Goiania,+GO&output=embed"></iframe><div class="emp-radar-hud"><div class="emp-radar-ring"></div><div class="emp-radar-pin"></div></div></div><div class="emp-map-foot"><span>📡 RADAR F1 • RAIO EXPRESSO 7 KM</span><span>BASE: SETOR URIAS MAGALHÃES</span></div></div><div class="emp-radar-panel"><div><h3>🔍 VERIFIQUE SEU SETOR</h3><p style="font-size:11.5px; color:var(--muted); margin-top:2px;">Digite o nome do seu bairro em Goiânia:</p></div><input type="text" id="radar-input" list="setores-gardo" class="input upper-input" placeholder="EX: GOIÂNIA 2..." oninput="checkSetorRadar()"><datalist id="setores-gardo"></datalist><div class="emp-radar-res" id="radar-res"><span>📍 Base Operacional: <strong>Rua Tupi, Setor Urias Magalhães</strong></span></div><div class="emp-radar-actions"><button type="button" class="btn-orange" onclick="openAppView('cardapio')">⭐ FAZER PEDIDO</button><a class="btn-sec" href="https://www.google.com/maps/search/?api=1&query=Rua+Tupi,+Qd+27+-+Lt+23,+Setor+Urias+Magalhaes,+Goiania+-+GO" target="_blank" rel="noopener">📍 TRAÇAR ROTA</a></div></div></div>
+        <h2 class="emp-sec-outer">ENGENHARIA GARDO BURGER</h2>
+        <div class="emp-grid-3" id="v-eng-grid"></div>
+        <h2 class="emp-sec-outer">O CHEF & A CURADORIA</h2>
+        <div class="emp-chef-card"><div class="emp-chef-info"><h3 id="v-chef-title">ALAN LIZARDO</h3><p id="v-chef-p1"></p><p id="v-chef-p2" style="display:none;"></p></div><div><div class="emp-chef-photo" id="v-chef-photo-box"><img id="v-chef-img" src="" alt="Chef GARDO BURGER"></div><div class="emp-chef-kpis"><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">100%</div><div class="emp-chef-kpi-lbl">Blend Artesanal</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">0%</div><div class="emp-chef-kpi-lbl">Conservantes</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">7 KM</div><div class="emp-chef-kpi-lbl">Entrega Expressa</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">18H30</div><div class="emp-chef-kpi-lbl">Qua a Domingo</div></div></div></div></div>
+        <button type="button" class="emp-priv-card" onclick="openAppView('privacy')"><div class="emp-priv-left"><div class="emp-priv-ico">🔒</div><div><div class="emp-priv-t">SEGURANÇA & POLÍTICA DE PRIVACIDADE (LGPD)</div><div class="emp-priv-s">Transparência total sobre seus dados.</div></div></div><span class="emp-priv-btn">🔒 LER POLÍTICA →</span></button>
+        <footer class="emp-footer-bar">GARDO BURGER • Setor Urias Magalhães, Goiânia - GO</footer>
+      </div>
+    </div>
+    <nav class="app-bottom-nav" id="emp-bottom-nav" aria-label="Menu do App GARDO">
+      <button type="button" class="bnav-btn" onclick="openAppView('cardapio'); openBottomTab('inicio')"><span class="bnav-ico">🍔</span><span>Início</span></button>
+      <button type="button" class="bnav-btn" onclick="openAppView('cardapio'); openBottomTab('cupons')"><span class="bnav-ico">🎟️</span><span>Cupons</span></button>
+      <button type="button" class="bnav-btn" onclick="openAppView('cardapio'); openBottomTab('sacola')"><span class="bnav-ico">🛒</span><span>Sacola</span><span class="bnav-badge" id="emp-cart-badge">0</span></button>
+      <button type="button" class="bnav-btn" onclick="openAppView('cardapio'); openBottomTab('paddock')"><span class="bnav-ico">🏆</span><span>Paddock</span></button>
+      <button type="button" class="bnav-btn" onclick="openAppView('cardapio'); openBottomTab('pedidos')"><span class="bnav-ico">🧾</span><span>Pedidos</span></button>
+      <button type="button" class="bnav-btn active" aria-current="page"><span class="bnav-ico">👤</span><span>Perfil</span></button>
+    </nav>
   </div>
 
   <div id="app-privacy">
@@ -959,139 +1001,36 @@
 
   /* ENGENHARIA PADDOCK: TRAVAS, VALIDADE & RASTREABILIDADE NA COMANDA */
   function getConsumedPaddockMap() { try { return JSON.parse(localStorage.getItem(PADDOCK_CONSUMED_KEY) || "{}"); } catch (e) { return {}; } }
-  function markPaddockCardConsumed(cardKey, pedidoId) {
-    if (!cardKey) return;
-    const m = getConsumedPaddockMap();
-    m[cardKey] = { pedidoId: pedidoId || "PEDIDO", ts: Date.now() };
-    try { localStorage.setItem(PADDOCK_CONSUMED_KEY, JSON.stringify(m)); } catch (e) {}
-  }
-  function isPaddockCardConsumed(cardKey) {
-    const m = getConsumedPaddockMap(), entry = m[cardKey];
-    if (!entry) return false;
-    const days = Number(PAD_ADMIN_CFG?.ptsValidadeDias || 60);
-    return (Date.now() - Number(entry.ts || 0)) < days * 86400000;
-  }
-  function parseDiscountPctFromLabel(txt) {
-    const m = String(txt || "").match(/(\d{1,2})\s*%/);
-    return m ? Math.min(Number(PAD_ADMIN_CFG?.capTotalPct || SITE_CFG.maxDiscountCapPct || 12), Number(m[1])) : 0;
-  }
+  function markPaddockCardConsumed(cardKey, pedidoId) { if (!cardKey) return; const m = getConsumedPaddockMap(); m[cardKey] = { pedidoId: pedidoId || "PEDIDO", ts: Date.now() }; try { localStorage.setItem(PADDOCK_CONSUMED_KEY, JSON.stringify(m)); } catch (e) {} }
+  function isPaddockCardConsumed(cardKey) { const m = getConsumedPaddockMap(), entry = m[cardKey]; if (!entry) return false; const days = Number(PAD_ADMIN_CFG?.ptsValidadeDias || 60); return (Date.now() - Number(entry.ts || 0)) < days * 86400000; }
+  function parseDiscountPctFromLabel(txt) { const m = String(txt || "").match(/(\d{1,2})\s*%/); return m ? Math.min(Number(PAD_ADMIN_CFG?.capTotalPct || SITE_CFG.maxDiscountCapPct || 12), Number(m[1])) : 0; }
   function aplicarCardPaddockNoCheckout(stageIdx) {
     if (!loggedClientData) { toast("ENTRE NO PADDOCK PARA RESGATAR", true); return; }
-    const steps = sanitizePaddockConfig(SITE_CFG.paddockUi).timeline;
-    const st = steps[stageIdx]; if (!st) return;
-    const pts = Number(loggedClientData.pontos || 0);
-    if (pts < Number(st.pts || 0)) { toast("PONTOS INSUFICIENTES PARA ESTE CARD", true); return; }
+    const steps = sanitizePaddockConfig(SITE_CFG.paddockUi).timeline, st = steps[stageIdx]; if (!st) return;
+    if (Number(loggedClientData.pontos || 0) < Number(st.pts || 0)) { toast("PONTOS INSUFICIENTES PARA ESTE CARD", true); return; }
     const minPed = Number(PAD_ADMIN_CFG?.pedMinResgate ?? 35);
     if (getSubtotal() < minPed) { toast(`PEDIDO MÍNIMO ${fmt(minPed)} PARA RESGATE`, true); return; }
     if ((PAD_ADMIN_CFG?.misLockCupom !== false) && activeCoupon) { toast("TRAVA: NÃO ACUMULA COM CUPOM", true); return; }
     const cardKey = `${cleanCpf(loggedClientData.cpf || "")}:${st.pts}:${st.label}`;
     if (isPaddockCardConsumed(cardKey)) { toast("CARD JÁ UTILIZADO — TRAVA ANTI-DUPLICIDADE", true); return; }
     if (activePaddockCard && activePaddockCard.key === cardKey) { toast("CARD JÁ APLICADO NA SACOLA", true); return; }
-
     const isDesc = st.tipo === "DESC" || /off|%/i.test(String(st.label || "") + String(st.recompensa || ""));
     const pct = isDesc ? parseDiscountPctFromLabel(st.label + " " + st.recompensa) : 0;
-    activePaddockCard = {
-      key: cardKey,
-      ptsCusto: Number(st.pts || 0),
-      label: String(st.label || st.recompensa || "BENEFICIO"),
-      recompensa: String(st.recompensa || st.label || "BENEFICIO"),
-      destino: isDesc ? "DESCONTO" : "CHAPA",
-      pct: pct,
-      tag: `PD-${st.pts}`
-    };
-    saveState();
-    toast(`CARD ${activePaddockCard.label} APLICADO!`);
-    openBottomTab("sacola");
+    activePaddockCard = { key: cardKey, ptsCusto: Number(st.pts || 0), label: String(st.label || st.recompensa || "BENEFICIO"), recompensa: String(st.recompensa || st.label || "BENEFICIO"), destino: isDesc ? "DESCONTO" : "CHAPA", pct, tag: `PD-${st.pts}` };
+    saveState(); toast(`CARD ${activePaddockCard.label} APLICADO!`); openBottomTab("sacola");
   }
   function removerCardPaddockCheckout() { activePaddockCard = null; saveState(); renderCart(); toast("CARD PADDOCK REMOVIDO"); }
-  function getPaddockDiscount(sub) {
-    if (!activePaddockCard || activePaddockCard.destino !== "DESCONTO") return 0;
-    const capPct = Number(PAD_ADMIN_CFG?.capTotalPct || SITE_CFG.maxDiscountCapPct || 12);
-    const pct = Math.min(capPct, Number(activePaddockCard.pct || 0));
-    return Number(((sub * pct) / 100).toFixed(2));
-  }
-  function buildPaddockComandaLines() {
-    if (!activePaddockCard) return [];
-    const tipoTxt = activePaddockCard.destino === "CHAPA" ? "BRINDE FISICO (COZINHA/CHAPA)" : `DESCONTO (${activePaddockCard.pct}% OFF)`;
-    return [
-      "--- PADDOCK RASTREIO ---",
-      `BENEFICIO: ${activePaddockCard.recompensa} [${activePaddockCard.tag}]`,
-      `TIPO: ${tipoTxt}`,
-      `CUSTO: ${activePaddockCard.ptsCusto} PTS | STATUS: VALIDADO`
-    ];
-  }
-  function renderPaddockCheckoutSlot() {
-    const slot = document.getElementById("paddock-checkout-slot"); if (!slot) return;
-    if (!activePaddockCard) { slot.style.display = "none"; slot.innerHTML = ""; return; }
-    slot.style.display = "block";
-    const destinoLbl = activePaddockCard.destino === "CHAPA" ? "🍳 CHAPA / BRINDE" : `🏷️ ${activePaddockCard.pct}% OFF`;
-    slot.innerHTML = `<div class="pd-redeem-pill"><div><strong style="color:var(--gold);">🏆 PADDOCK: ${esc(activePaddockCard.recompensa)}</strong><div style="font-size:10.5px; color:#4ade80;">${destinoLbl} • Registrado na comanda</div></div><button type="button" class="btn-del-fast pd-redeem-btn" onclick="removerCardPaddockCheckout()">✕</button></div>`;
-  }
+  function getPaddockDiscount(sub) { if (!activePaddockCard || activePaddockCard.destino !== "DESCONTO") return 0; const capPct = Number(PAD_ADMIN_CFG?.capTotalPct || SITE_CFG.maxDiscountCapPct || 12); return Number(((sub * Math.min(capPct, Number(activePaddockCard.pct || 0))) / 100).toFixed(2)); }
+  function buildPaddockComandaLines() { if (!activePaddockCard) return []; const tipoTxt = activePaddockCard.destino === "CHAPA" ? "BRINDE FISICO (COZINHA/CHAPA)" : `DESCONTO (${activePaddockCard.pct}% OFF)`; return ["--- PADDOCK RASTREIO ---", `BENEFICIO: ${activePaddockCard.recompensa} [${activePaddockCard.tag}]`, `TIPO: ${tipoTxt}`, `CUSTO: ${activePaddockCard.ptsCusto} PTS | STATUS: VALIDADO`]; }
+  function renderPaddockCheckoutSlot() { const slot = document.getElementById("paddock-checkout-slot"); if (!slot) return; if (!activePaddockCard) { slot.style.display = "none"; slot.innerHTML = ""; return; } slot.style.display = "block"; const destinoLbl = activePaddockCard.destino === "CHAPA" ? "🍳 CHAPA / BRINDE" : `🏷️ ${activePaddockCard.pct}% OFF`; slot.innerHTML = `<div class="pd-redeem-pill"><div><strong style="color:var(--gold);">🏆 PADDOCK: ${esc(activePaddockCard.recompensa)}</strong><div style="font-size:10.5px; color:#4ade80;">${destinoLbl} • Registrado na comanda</div></div><button type="button" class="btn-del-fast pd-redeem-btn" onclick="removerCardPaddockCheckout()">✕</button></div>`; }
 
   /* BUSCA DINÂMICA DE ENDEREÇO (3 CAMADAS) */
-  function getAddrIds(ctx) {
-    if (ctx === "paddock") return { s:"pd-addr-search", l:"pd-addr-suggest-list", m:"pd-cep-msg", cep:"pd-cli-cep", rua:"pd-cli-rua", bai:"pd-cli-bairro" };
-    if (ctx === "edit") return { s:"ed-addr-search", l:"ed-addr-suggest-list", m:"ed-cep-msg", cep:"ed-cli-cep", rua:"ed-cli-rua", bai:"ed-cli-bairro" };
-    return { s:"addr-search", l:"addr-suggest-list", m:"cep-msg", cep:"cust-cep", rua:"cust-rua", bai:"cust-bairro" };
-  }
-  function applyCepDataToCtx(ctx, digits, cepStr, ruaStr, bairroStr, latVal, lngVal) {
-    const ids = getAddrIds(ctx), cepEl = document.getElementById(ids.cep), ruaEl = document.getElementById(ids.rua), baiEl = document.getElementById(ids.bai), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m);
-    if (cepEl) cepEl.value = cepStr || (digits.length === 8 ? `${digits.slice(0,5)}-${digits.slice(5)}` : digits);
-    if (ruaEl && ruaStr) ruaEl.value = String(ruaStr).toUpperCase();
-    if (baiEl && bairroStr) baiEl.value = String(bairroStr).toUpperCase();
-    if (listEl) listEl.classList.remove("show");
-    if (msg) { msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço encontrado!"; }
-    if (ctx === "cart") {
-      saveState();
-      if (digits === "74565650" && (!latVal || !lngVal)) { latVal = LOJA_GEO.lat; lngVal = LOJA_GEO.lng; }
-      if (latVal && lngVal && !isNaN(parseFloat(latVal)) && !isNaN(parseFloat(lngVal))) {
-        document.getElementById("cust-lat").value = latVal; document.getElementById("cust-lng").value = lngVal;
-        atualizarFreteAutomaticoPorCoords(latVal, lngVal);
-      }
-    }
-  }
-  function buscarEnderecoDinamico(ctx) {
-    const ids = getAddrIds(ctx), inp = document.getElementById(ids.s), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m);
-    if (!inp || !listEl || !msg) return;
-    const q = inp.value.trim(); clearTimeout(addrSearchTimer);
-    if (q.length < 3) { listEl.classList.remove("show"); msg.textContent = ""; return; }
-    const digits = q.replace(/\D/g,"");
-    if (digits.length === 8 && /^\d+$/.test(q.replace(/[-\s]/g,""))) {
-      msg.style.color = "var(--muted)"; msg.textContent = "🔎 Buscando CEP...";
-      const fb = CEP_FALLBACK_GOIANIA[digits];
-      fetch(`https://brasilapi.com.br/api/cep/v2/${digits}`).then(r => r.ok ? r.json() : Promise.reject())
-        .then(d => { const coords = d.location?.coordinates || {}; applyCepDataToCtx(ctx, digits, d.cep || fb?.cep, d.street || fb?.rua, d.neighborhood || fb?.bairro, coords.latitude || fb?.lat, coords.longitude || fb?.lng); })
-        .catch(() => {
-          fetch(`https://viacep.com.br/ws/${digits}/json/`).then(r => r.json()).then(d => {
-            if (d && !d.erro) { applyCepDataToCtx(ctx, digits, d.cep || fb?.cep, d.logradouro || fb?.rua, d.bairro || fb?.bairro, fb?.lat, fb?.lng); return; }
-            if (fb) applyCepDataToCtx(ctx, digits, fb.cep, fb.rua, fb.bairro, fb.lat, fb.lng);
-          }).catch(() => { if (fb) applyCepDataToCtx(ctx, digits, fb.cep, fb.rua, fb.bairro, fb.lat, fb.lng); });
-        });
-      return;
-    }
-    msg.style.color = "var(--muted)"; msg.textContent = "🔎 Procurando em Goiânia...";
-    addrSearchTimer = setTimeout(() => {
-      fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=br&q=${encodeURIComponent(q + ", Goiania, GO")}`)
-        .then(r => r.json()).then(arr => {
-          addrSuggestionsMap[ctx] = Array.isArray(arr) ? arr : [];
-          if (!addrSuggestionsMap[ctx].length) { listEl.classList.remove("show"); msg.textContent = "Digite a rua e o bairro abaixo."; return; }
-          listEl.innerHTML = addrSuggestionsMap[ctx].map((a, i) => `<button type="button" class="addr-suggest-item" onclick="selecionarEnderecoSugestao('${ctx}', ${i})">📍 ${esc((a.address?.road || a.display_name.split(",")[0]).toUpperCase())} — <span style="color:var(--gold);">${esc((a.address?.suburb || a.address?.neighbourhood || "GOIÂNIA").toUpperCase())}</span></button>`).join("");
-          listEl.classList.add("show"); msg.textContent = "Toque no seu endereço:";
-        }).catch(() => { msg.textContent = ""; });
-    }, 320);
-  }
-  function selecionarEnderecoSugestao(ctx, idx) {
-    const ids = getAddrIds(ctx), a = (addrSuggestionsMap[ctx] || [])[idx]; if (!a) return;
-    const road = (a.address?.road || a.display_name.split(",")[0]).toUpperCase(), sub = (a.address?.suburb || a.address?.neighbourhood || "").toUpperCase();
-    if (document.getElementById(ids.rua)) document.getElementById(ids.rua).value = road;
-    if (sub && document.getElementById(ids.bai)) document.getElementById(ids.bai).value = sub;
-    if (a.address?.postcode && document.getElementById(ids.cep)) document.getElementById(ids.cep).value = a.address.postcode;
-    if (document.getElementById(ids.s)) document.getElementById(ids.s).value = `${road}${sub ? " - " + sub : ""}`;
-    document.getElementById(ids.l)?.classList.remove("show");
-    if (ctx === "cart") { document.getElementById("cust-lat").value = a.lat || ""; document.getElementById("cust-lng").value = a.lon || ""; atualizarFreteAutomaticoPorCoords(a.lat, a.lon); }
-  }
+  function getAddrIds(ctx) { if (ctx === "paddock") return { s:"pd-addr-search", l:"pd-addr-suggest-list", m:"pd-cep-msg", cep:"pd-cli-cep", rua:"pd-cli-rua", bai:"pd-cli-bairro" }; if (ctx === "edit") return { s:"ed-addr-search", l:"ed-addr-suggest-list", m:"ed-cep-msg", cep:"ed-cli-cep", rua:"ed-cli-rua", bai:"ed-cli-bairro" }; return { s:"addr-search", l:"addr-suggest-list", m:"cep-msg", cep:"cust-cep", rua:"cust-rua", bai:"cust-bairro" }; }
+  function applyCepDataToCtx(ctx, digits, cepStr, ruaStr, bairroStr, latVal, lngVal) { const ids = getAddrIds(ctx), cepEl = document.getElementById(ids.cep), ruaEl = document.getElementById(ids.rua), baiEl = document.getElementById(ids.bai), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m); if (cepEl) cepEl.value = cepStr || (digits.length === 8 ? `${digits.slice(0,5)}-${digits.slice(5)}` : digits); if (ruaEl && ruaStr) ruaEl.value = String(ruaStr).toUpperCase(); if (baiEl && bairroStr) baiEl.value = String(bairroStr).toUpperCase(); if (listEl) listEl.classList.remove("show"); if (msg) { msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço encontrado!"; } if (ctx === "cart") { saveState(); if (digits === "74565650" && (!latVal || !lngVal)) { latVal = LOJA_GEO.lat; lngVal = LOJA_GEO.lng; } if (latVal && lngVal && !isNaN(parseFloat(latVal)) && !isNaN(parseFloat(lngVal))) { document.getElementById("cust-lat").value = latVal; document.getElementById("cust-lng").value = lngVal; atualizarFreteAutomaticoPorCoords(latVal, lngVal); } } }
+  function buscarEnderecoDinamico(ctx) { const ids = getAddrIds(ctx), inp = document.getElementById(ids.s), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m); if (!inp || !listEl || !msg) return; const q = inp.value.trim(); clearTimeout(addrSearchTimer); if (q.length < 3) { listEl.classList.remove("show"); msg.textContent = ""; return; } const digits = q.replace(/\D/g,""); if (digits.length === 8 && /^\d+$/.test(q.replace(/[-\s]/g,""))) { msg.style.color = "var(--muted)"; msg.textContent = "🔎 Buscando CEP..."; const fb = CEP_FALLBACK_GOIANIA[digits]; fetch(`https://brasilapi.com.br/api/cep/v2/${digits}`).then(r => r.ok ? r.json() : Promise.reject()).then(d => { const coords = d.location?.coordinates || {}; applyCepDataToCtx(ctx, digits, d.cep || fb?.cep, d.street || fb?.rua, d.neighborhood || fb?.bairro, coords.latitude || fb?.lat, coords.longitude || fb?.lng); }).catch(() => { fetch(`https://viacep.com.br/ws/${digits}/json/`).then(r => r.json()).then(d => { if (d && !d.erro) { applyCepDataToCtx(ctx, digits, d.cep || fb?.cep, d.logradouro || fb?.rua, d.bairro || fb?.bairro, fb?.lat, fb?.lng); return; } if (fb) applyCepDataToCtx(ctx, digits, fb.cep, fb.rua, fb.bairro, fb.lat, fb.lng); }).catch(() => { if (fb) applyCepDataToCtx(ctx, digits, fb.cep, fb.rua, fb.bairro, fb.lat, fb.lng); }); }); return; } msg.style.color = "var(--muted)"; msg.textContent = "🔎 Procurando em Goiânia..."; addrSearchTimer = setTimeout(() => { fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=br&q=${encodeURIComponent(q + ", Goiania, GO")}`).then(r => r.json()).then(arr => { addrSuggestionsMap[ctx] = Array.isArray(arr) ? arr : []; if (!addrSuggestionsMap[ctx].length) { listEl.classList.remove("show"); msg.textContent = "Digite a rua e o bairro abaixo."; return; } listEl.innerHTML = addrSuggestionsMap[ctx].map((a, i) => `<button type="button" class="addr-suggest-item" onclick="selecionarEnderecoSugestao('${ctx}', ${i})">📍 ${esc((a.address?.road || a.display_name.split(",")[0]).toUpperCase())} — <span style="color:var(--gold);">${esc((a.address?.suburb || a.address?.neighbourhood || "GOIÂNIA").toUpperCase())}</span></button>`).join(""); listEl.classList.add("show"); msg.textContent = "Toque no seu endereço:"; }).catch(() => { msg.textContent = ""; }); }, 320); }
+  function selecionarEnderecoSugestao(ctx, idx) { const ids = getAddrIds(ctx), a = (addrSuggestionsMap[ctx] || [])[idx]; if (!a) return; const road = (a.address?.road || a.display_name.split(",")[0]).toUpperCase(), sub = (a.address?.suburb || a.address?.neighbourhood || "").toUpperCase(); if (document.getElementById(ids.rua)) document.getElementById(ids.rua).value = road; if (sub && document.getElementById(ids.bai)) document.getElementById(ids.bai).value = sub; if (a.address?.postcode && document.getElementById(ids.cep)) document.getElementById(ids.cep).value = a.address.postcode; if (document.getElementById(ids.s)) document.getElementById(ids.s).value = `${road}${sub ? " - " + sub : ""}`; document.getElementById(ids.l)?.classList.remove("show"); if (ctx === "cart") { document.getElementById("cust-lat").value = a.lat || ""; document.getElementById("cust-lng").value = a.lon || ""; atualizarFreteAutomaticoPorCoords(a.lat, a.lon); } }
 
-  /* PADDOCK 6 ESTÁGIOS + RESGATE COM RASTREIO */
+  /* PADDOCK AUTH & PERFIL */
   function openPaddockHelp(key) { const h = PADDOCK_CLIENT_HELP[key] || PADDOCK_CLIENT_HELP.indicacao; document.getElementById("pd-help-title").textContent = h.t; document.getElementById("pd-help-body").innerHTML = h.b; document.getElementById("paddock-help-modal")?.classList.add("open"); }
   function closePaddockHelp() { document.getElementById("paddock-help-modal")?.classList.remove("open"); }
   function getClientRefCode(nome) { return "GARDO-" + (String(nome || "VIP").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,7) || "VIP"); }
@@ -1112,7 +1051,7 @@
     const pui = sanitizePaddockConfig(SITE_CFG.paddockUi), pts = Number(cli?.pontos || 0), ptsMes = Number(cli?.pontosMes ?? 0), cashback = Number(cli?.cashback ?? cli?.saldoCashback ?? 0), cl = getClusterByMonthPts(ptsMes), nextCl = pui.clusters.find(c => Number(c.minPts || 0) > ptsMes) || null, goalPts = pui.progressMode === "custom" ? Math.max(10, Number(pui.progressGoal || 350)) : (nextCl ? Number(nextCl.minPts || 1) : Math.max(ptsMes, 1)), progPct = Math.min(100, Math.round((ptsMes / Math.max(1, goalPts)) * 100)), refCode = getClientRefCode(cli?.nome);
     const steps = (Array.isArray(pui.timeline) && pui.timeline.length) ? pui.timeline : REWARD_TIMELINE;
     const camps = (Array.isArray(pui.campanhas) ? pui.campanhas : []).filter(cp => cp && cp.ativo !== false);
-    const timelineHtml = pui.rewardTimeline !== false ? `<div class="app-card"><div class="cart-block-head"><span class="cart-block-title">🎁 LINHA DE PROGRESSÃO</span><span class="adm-cup-badge on">${steps.length} ESTÁGIOS</span></div><div class="pd-tl-nodes-6">${steps.map((st, idx) => { const unl = pts >= Number(st.pts || 0); const cardKey = `${cleanCpf(cli?.cpf || "")}:${st.pts}:${st.label}`; const used = isPaddockCardConsumed(cardKey); const applied = activePaddockCard && activePaddockCard.key === cardKey; return `<div style="background:#09090d; border:1px solid ${applied?'var(--gold)':(unl?'var(--green)':'#262630')}; border-radius:9px; padding:7px 4px; text-align:center; font-size:9.5px; display:flex; flex-direction:column; gap:4px;"><strong>${Number(st.pts || 0)} pts</strong><span>${unl?(used?'✅':'🔓'):'🔒'}</span><span style="color:#fff; font-weight:800;">${esc(st.label || st.recompensa || '')}</span>${unl && !used ? `<button type="button" class="btn-orange" style="min-height:24px;height:24px;font-size:8.5px;padding:0 4px;" onclick="aplicarCardPaddockNoCheckout(${idx})">${applied?'APLICADO':'RESGATAR'}</button>` : (used ? `<span style="color:var(--muted);font-size:8px;">USADO</span>` : '')}</div>`; }).join("")}</div></div>` : "";
+    const timelineHtml = pui.rewardTimeline !== false ? `<div class="app-card"><div class="cart-block-head"><span class="cart-block-title">🎁 LINHA DE PROGRESSÃO</span><span class="adm-cup-badge on">${steps.length} ESTÁGIOS</span></div><div class="pd-tl-nodes-6">${steps.map((st, idx) => { const unl = pts >= Number(st.pts || 0), cardKey = `${cleanCpf(cli?.cpf || "")}:${st.pts}:${st.label}`, used = isPaddockCardConsumed(cardKey), applied = activePaddockCard && activePaddockCard.key === cardKey; return `<div style="background:#09090d; border:1px solid ${applied?'var(--gold)':(unl?'var(--green)':'#262630')}; border-radius:9px; padding:7px 4px; text-align:center; font-size:9.5px; display:flex; flex-direction:column; gap:4px;"><strong>${Number(st.pts || 0)} pts</strong><span>${unl?(used?'✅':'🔓'):'🔒'}</span><span style="color:#fff; font-weight:800;">${esc(st.label || st.recompensa || '')}</span>${unl && !used ? `<button type="button" class="btn-orange" style="min-height:24px;height:24px;font-size:8.5px;padding:0 4px;" onclick="aplicarCardPaddockNoCheckout(${idx})">${applied?'APLICADO':'RESGATAR'}</button>` : (used ? `<span style="color:var(--muted);font-size:8px;">USADO</span>` : '')}</div>`; }).join("")}</div></div>` : "";
     const campHtml = (pui.campaignsCard !== false && camps.length) ? `<div class="app-card"><div class="cart-block-head"><span class="cart-block-title">⚡ CAMPANHAS ATIVAS</span><span class="adm-cup-badge on">${camps.length} ATIVAS</span></div>${camps.map(cp => `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:11.5px; background:#09090d; border:1px solid rgba(245,166,35,0.4); border-radius:9px; padding:8px 10px;"><div><strong>${esc(cp.titulo || 'CAMPANHA')}</strong><div style="color:var(--muted); font-size:10.5px;">${esc(cp.regra || '')}</div></div><span class="adm-cup-badge on">${esc(cp.badge || 'ATIVO')}</span></div>`).join("")}</div>` : "";
     const refHtml = pui.referralCard !== false ? `<div class="app-card" style="border-color:var(--orange); background:linear-gradient(145deg,#160d07 0%,#0e0e12 75%);"><div class="pd-ref-head"><span class="cart-block-title" style="color:var(--gold);">🏁 COMPARTILHAR CÓDIGO</span><button type="button" class="pd-i-btn" aria-label="Como funciona a indicação" onclick="openPaddockHelp('indicacao')">i</button></div><div class="pd-ref-code-box"><span class="pd-ref-code">${esc(refCode)}</span><button type="button" class="btn-sec pd-ref-copy" onclick="copiarCodigoIndicacaoCliente('${escJs(refCode)}')">📋 COPIAR</button></div><button type="button" class="btn-green" onclick="compartilharIndicacaoWhats('${escJs(refCode)}')">💬 COMPARTILHAR NO WHATSAPP</button></div>` : "";
     const extHtml = (pui.extractCard !== false && Array.isArray(extrato) && extrato.length) ? `<div class="app-card"><div class="cart-block-head"><span class="cart-block-title">🧾 EXTRATO</span></div>${extrato.slice(0,8).map(e => `<div style="display:flex; justify-content:space-between; font-size:11.5px; padding:5px 0; border-bottom:1px solid #1e1e26;"><span>${esc(e.obs || e.origem || "MOVIMENTAÇÃO")}</span><strong style="color:#4ade80;">${Number(e.pontos || 0) >= 0 ? "+" : ""}${Number(e.pontos || 0)} pts</strong></div>`).join("")}</div>` : "";
@@ -1161,6 +1100,13 @@
   function renderSmartImg(rawUrl, alt, w) { const m = parseImgMeta(rawUrl); return m.cleanUrl ? `<img src="${cdnImg(m.cleanUrl,w||480)}" alt="${escAttr(alt)}" loading="lazy">` : ""; }
   function renderFlag(code) { return (!code || code === "crown" || code === "check") ? "" : `<img class="flag-img" src="https://flagcdn.com/40x30/${code}.png" alt="">`; }
 
+  function syncEmpCartBadge(totalItens) {
+    const empBadge = document.getElementById("emp-cart-badge");
+    if (!empBadge) return;
+    empBadge.textContent = String(totalItens);
+    empBadge.classList.toggle("show", totalItens > 0);
+  }
+
   function openBottomTab(tab) {
     if (tab === "sacola" && !checkStoreOpen()) { toast("LOJA FECHADA • " + getNextOpenMessage(), true); tab = "inicio"; }
     activeBottomTab = tab;
@@ -1175,7 +1121,7 @@
     const v = String(view || "cardapio").toLowerCase(), elCard = document.getElementById("app-cardapio"), elEmp = document.getElementById("app-empresa"), elPriv = document.getElementById("app-privacy"), elAdm = document.getElementById("app-adm");
     [elEmp, elPriv, elAdm].forEach(el => el?.classList.remove("active-view"));
     if (v === "cardapio") { elCard.style.display = "block"; stopAdmLive(); syncSheetRealtime(true); }
-    else if (v === "empresa") { elCard.style.display = "none"; elEmp.classList.add("active-view"); stopAdmLive(); renderEmpresaPage(); }
+    else if (v === "empresa") { elCard.style.display = "none"; elEmp.classList.add("active-view"); stopAdmLive(); renderEmpresaPage(); syncEmpCartBadge(Object.values(cart || {}).reduce((a,b)=>a+Number(b||0),0)); }
     else if (v === "privacy") { elCard.style.display = "none"; elPriv.classList.add("active-view"); stopAdmLive(); }
     else if (v === "adm") { if (!ADMIN_PIN) { openAdmAuth(); return; } elCard.style.display = "none"; elAdm.classList.add("active-view"); loadAdmMsgInputs(); admPopulateManualItems(); admRenderCupons(); renderAdmLiveOrders(); startAdmLive(); }
   }
@@ -1235,7 +1181,7 @@
   function filterCat(cat) { currentCat = cat; renderMenu(); }
   function addItem(id) { if (!lojaAberta) { toast(getNextOpenMessage(),true); return; } cart[id] = (cart[id]||0) + 1; saveState(); renderMenu(); if (activeBottomTab==="sacola") renderCart(); }
   function remItem(id) { if (!cart[id]) return; cart[id]--; if (cart[id]<=0) delete cart[id]; saveState(); renderMenu(); if (activeBottomTab==="sacola") renderCart(); }
-  function updateCartBadge() { const c = Object.values(cart).reduce((a,b)=>a+b,0), el = document.getElementById("bnav-cart-badge"), btn = document.getElementById("bnav-sacola"); if (el) { el.textContent = c; el.classList.toggle("show", c>0); } if (btn) btn.classList.toggle("has-items", c>0 && activeBottomTab!=="sacola"); }
+  function updateCartBadge() { const c = Object.values(cart).reduce((a,b)=>a+Number(b||0),0), el = document.getElementById("bnav-cart-badge"), btn = document.getElementById("bnav-sacola"); if (el) { el.textContent = c; el.classList.toggle("show", c>0); } if (btn) btn.classList.toggle("has-items", c>0 && activeBottomTab!=="sacola"); syncEmpCartBadge(c); }
   function getSubtotal() { return Object.entries(cart).reduce((a,[id,q]) => { const it = MENU.find(x=>x.id===id); return a + (it ? it.price*q : 0); }, 0); }
   function getRawCouponDiscount(sub) { const c = CUPONS[activeCoupon]; if (!isCouponValidNow(c) || sub < Number(c.minimo||0)) return 0; return c.tipo==="porcentagem" ? (sub*c.valor)/100 : Math.min(c.valor,sub); }
   function getClusterDiscount(sub) { const cl = getClusterByMonthPts(activeCliente?.pontosMes ?? activeCliente?.pontos ?? 0); return cl.pct>0 ? Number(((sub*cl.pct)/100).toFixed(2)) : 0; }
@@ -1258,7 +1204,7 @@
   function closePaymentPopup() { document.getElementById("payment-popup-bg").classList.remove("open"); }
   async function finalizeAndDispatchOrder() {
     const orderId = "G-" + String(Date.now()).slice(-6);
-    if (activePaddockCard) { markPaddockCardConsumed(activePaddockCard.key, orderId); }
+    if (activePaddockCard) markPaddockCardConsumed(activePaddockCard.key, orderId);
     const cliNome = (document.getElementById("cust-name")?.value || "CLIENTE").trim().toUpperCase();
     const cliFone = (document.getElementById("cust-phone")?.value || "").trim();
     const pdLines = buildPaddockComandaLines();
