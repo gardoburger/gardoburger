@@ -82,28 +82,24 @@
 
     .frozen-header { flex-shrink: 0; width: 100%; background: #08080a; border-bottom: 1.5px solid var(--orange); padding: 6px 10px; z-index: 50; }
     .frozen-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .emp-cmd-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; text-align: left; }
-    .emp-cmd-tag { font-size: 9px; color: var(--orange); letter-spacing: 0.8px; text-transform: uppercase; font-weight: 900; white-space: nowrap; }
-    .emp-cmd-title { font-size: 12px; color: #fff; text-transform: uppercase; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .emp-cmd-btn, .btn-back-priv { background: var(--orange); color: #fff; border: 1.5px solid #ff8c52; padding: 0 11px; border-radius: 9px; font-size: 11px; text-transform: uppercase; gap: 5px; flex-shrink: 0; min-height: 34px; height: 34px; white-space: nowrap; }
 
     /* Menu superior Glass Pro refinado para #app-empresa */
     #app-empresa .frozen-header { background: rgba(10, 10, 14, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 79, 0, 0.42); padding: 7px 10px; }
-    #app-empresa .frozen-inner { gap: 8px; }
-    #app-empresa .emp-cmd-tag { font-size: 8.5px; letter-spacing: 1px; color: var(--gold); }
-    #app-empresa .emp-cmd-title { font-size: 11.5px; letter-spacing: 0.3px; color: #fff; }
+    #app-empresa .frozen-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     #app-empresa .scroll-body { padding: 0 10px calc(74px + env(safe-area-inset-bottom, 0px)); }
 
-    .emp-back-btn { width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); color: #fff; font-size: 16px; flex-shrink: 0; }
-    .emp-back-btn:hover { border-color: var(--orange); color: var(--orange); }
-    .emp-ig-hdr-btn { height: 36px; min-height: 36px; padding: 0 12px; border-radius: 10px; background: linear-gradient(135deg, rgba(255, 79, 0, 0.22), rgba(245, 166, 35, 0.14)); border: 1px solid rgba(255, 79, 0, 0.65); color: #fff; font-size: 10.5px; letter-spacing: 0.4px; gap: 6px; flex-shrink: 0; white-space: nowrap; box-shadow: 0 4px 14px rgba(255, 79, 0, 0.18); }
+    .emp-back-btn { width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 10px; background: rgba(255, 79, 0, 0.14); border: 1.5px solid #FF4F00; color: #FF4F00; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 14px rgba(255, 79, 0, 0.22); }
+    .emp-back-btn svg { width: 18px; height: 18px; display: block; }
+    .emp-ig-hdr-btn { height: 36px; min-height: 36px; padding: 0 13px; border-radius: 10px; background: linear-gradient(135deg, rgba(255, 79, 0, 0.24), rgba(245, 166, 35, 0.14)); border: 1.5px solid #FF4F00; color: #fff; font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px; gap: 6px; flex-shrink: 0; white-space: nowrap; box-shadow: 0 4px 16px rgba(255, 79, 0, 0.24); }
     .emp-ig-hdr-btn svg { width: 15px; height: 15px; display: block; flex-shrink: 0; }
 
-    /* Animações mestras & radar da página Gardo */
+    /* Animações mestras, estrelas e radar da página Gardo */
     @keyframes gardoDotPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 79, 0, 0.75); } 50% { transform: scale(1.25); box-shadow: 0 0 0 7px rgba(255, 79, 0, 0); } }
     @keyframes gardoRadarPing { 0% { transform: scale(0.55); opacity: 0.95; } 100% { transform: scale(2.15); opacity: 0; } }
     @keyframes gardoRadarSweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes gardoCardLift { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes gardoStarWave { 0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 2px rgba(245, 166, 35, 0.25)); } 50% { transform: translateY(-2px) scale(1.16); filter: drop-shadow(0 0 8px rgba(245, 166, 35, 0.78)); } }
 
     #app-empresa .emp-dot { animation: gardoDotPulse 1.8s ease-in-out infinite; }
     #app-empresa .emp-rev-card, #app-empresa .emp-eng-card { animation: gardoCardLift 0.35s ease both; }
@@ -113,7 +109,13 @@
     #app-empresa .emp-radar-hud::before { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: conic-gradient(from 0deg, rgba(255, 79, 0, 0.36) 0deg, rgba(255, 79, 0, 0.04) 95deg, transparent 150deg); animation: gardoRadarSweep 4.8s linear infinite; }
     #app-empresa .emp-radar-ring { width: 96px; height: 96px; border: 2px solid var(--orange); box-shadow: 0 0 18px rgba(255, 79, 0, 0.45); animation: gardoRadarPing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
     #app-empresa .emp-radar-pin { box-shadow: 0 0 0 6px rgba(255, 79, 0, 0.28), 0 0 16px var(--orange); }
-    #app-empresa .emp-stars, #app-empresa .emp-rev-stars { color: var(--gold); text-shadow: 0 0 10px rgba(245, 166, 35, 0.32); }
+    #app-empresa .emp-stars { display: inline-flex; align-items: center; gap: 3px; font-size: 16px; color: var(--gold); text-shadow: 0 0 10px rgba(245, 166, 35, 0.32); }
+    #app-empresa .emp-stars span { display: inline-block; animation: gardoStarWave 1.9s ease-in-out infinite; }
+    #app-empresa .emp-stars span:nth-child(2) { animation-delay: 0.14s; }
+    #app-empresa .emp-stars span:nth-child(3) { animation-delay: 0.28s; }
+    #app-empresa .emp-stars span:nth-child(4) { animation-delay: 0.42s; }
+    #app-empresa .emp-stars span:nth-child(5) { animation-delay: 0.56s; }
+    #app-empresa .emp-rev-stars { color: var(--gold); text-shadow: 0 0 10px rgba(245, 166, 35, 0.32); }
     @media (prefers-reduced-motion: reduce) { #app-empresa *, #app-empresa *::before, #app-empresa *::after { animation: none !important; transition: none !important; } }
 
     .scroll-body { flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 10px calc(16px + env(safe-area-inset-bottom, 0px)); background: #000; }
@@ -356,13 +358,12 @@
     .emp-status-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid rgba(255,79,0,0.65); color: #f4f4f5; padding: 4px 11px; border-radius: 999px; font-size: 9.5px; letter-spacing: 0.7px; text-transform: uppercase; font-weight: 900; }
     .emp-dot { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: var(--orange); }
     .emp-slogan { font-size: 12.5px; color: var(--muted); font-weight: 500; max-width: 620px; line-height: 1.38; }
-    .emp-g-bar { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 9px; }
-    .emp-g-left { display: flex; align-items: center; gap: 10px; }
+    .emp-g-bar { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; margin-bottom: 9px; }
+    .emp-g-left { display: flex; align-items: center; justify-content: center; text-align: left; gap: 10px; }
     .emp-score-badge { background: #08080a; border: 1.5px solid var(--orange); border-radius: 9px; padding: 5px 10px; text-align: center; flex-shrink: 0; }
     .emp-score { font-family: var(--font-f1); font-size: 24px; color: #ffffff; line-height: 1; }
-    .emp-stars { color: var(--gold); font-size: 15px; letter-spacing: 1.5px; display: inline-flex; gap: 1px; }
     .emp-g-meta { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; line-height: 1.25; }
-    .emp-g-cta { background: var(--orange); color: #ffffff; border: none; padding: 0 12px; height: 34px; min-height: 34px; border-radius: 8px; font-size: 10.5px; text-transform: uppercase; white-space: nowrap; }
+    .emp-g-cta { background: var(--orange); color: #ffffff; border: none; padding: 0 12px; height: 36px; min-height: 36px; border-radius: 8px; font-size: 10.5px; text-transform: uppercase; white-space: nowrap; width: 100%; max-width: 340px; justify-content: center; margin: 0 auto; }
     .emp-rev-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
     @media (max-width: 720px) { .emp-rev-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 9px; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; } .emp-rev-track::-webkit-scrollbar { display: none; } .emp-rev-track .emp-rev-card { flex: 0 0 84%; scroll-snap-align: start; } }
     .emp-rev-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; text-align: left; }
@@ -679,18 +680,19 @@
   <div id="app-empresa">
     <div class="frozen-header">
       <div class="frozen-inner">
-        <button type="button" class="emp-back-btn" aria-label="Voltar ao cardápio" onclick="openAppView('cardapio')">←</button>
-        <div class="emp-cmd-left">
-          <span class="emp-cmd-tag">🏁 PIT STOP GARDO</span>
-          <span class="emp-cmd-title">CONHEÇA A GARDO</span>
-        </div>
+        <button type="button" class="emp-back-btn" aria-label="Voltar ao cardápio" onclick="openAppView('cardapio')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"/>
+            <path d="M11 18l-6-6 6-6"/>
+          </svg>
+        </button>
         <a class="emp-ig-hdr-btn" id="emp-hdr-ig" href="https://www.instagram.com/gardoburger/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="#ff9d6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="5"/>
             <circle cx="12" cy="12" r="4"/>
             <circle cx="17.5" cy="6.5" r="1" fill="#ff9d6e" stroke="none"/>
           </svg>
-          <span>@GARDOBURGER</span>
+          <span>SIGA @GARDOBURGER</span>
         </a>
       </div>
     </div>
@@ -698,7 +700,18 @@
       <div class="scroll-inner emp-wrap">
         <header class="emp-top-hero" id="emp-topo"><span class="emp-status-pill"><span class="emp-dot"></span> COZINHA CRONOMETRADA • SETOR URIAS MAGALHÃES, GOIÂNIA</span><h1 class="emp-hero-title">GARDO <span>BURGER</span></h1><p class="emp-slogan" id="v-slogan">Potência no Sabor • Velocidade no Delivery.</p></header>
         <h2 class="emp-sec-outer">PROVA SOCIAL • AVALIAÇÕES NO GOOGLE</h2>
-        <div class="emp-g-bar"><div class="emp-g-left"><div class="emp-score-badge"><div class="emp-score" id="v-g-nota">5.0</div></div><div><div class="emp-stars">★★★★★</div><div class="emp-g-meta" id="v-g-meta">Nota máxima no Google • Clientes reais em Goiânia</div></div></div><a class="emp-g-cta" id="v-g-url" href="https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews" target="_blank" rel="noopener">⭐ VER AVALIAÇÕES NO GOOGLE</a></div>
+        <div class="emp-g-bar">
+          <div class="emp-g-left">
+            <div class="emp-score-badge"><div class="emp-score" id="v-g-nota">5.0</div></div>
+            <div>
+              <div class="emp-stars" aria-label="5 de 5 estrelas">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <div class="emp-g-meta" id="v-g-meta">Nota máxima no Google • Clientes reais em Goiânia</div>
+            </div>
+          </div>
+          <a class="emp-g-cta" id="v-g-url" href="https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews" target="_blank" rel="noopener">⭐ VER AVALIAÇÕES NO GOOGLE</a>
+        </div>
         <div class="emp-rev-track" id="v-reviews-grid"></div>
         <h2 class="emp-sec-outer" id="radar-entrega">RADAR DE ENTREGA & GEOLOCALIZAÇÃO</h2>
         <div class="emp-geo-grid"><div class="emp-map-wrap"><div class="emp-map-stage"><iframe title="Mapa Base Operacional GARDO BURGER" loading="lazy" src="https://www.google.com/maps?q=Rua+Tupi,+Setor+Urias+Magalhaes,+Goiania,+GO&output=embed"></iframe><div class="emp-radar-hud"><div class="emp-radar-ring"></div><div class="emp-radar-pin"></div></div></div><div class="emp-map-foot"><span>📡 RADAR F1 • RAIO EXPRESSO 7 KM</span><span>BASE: SETOR URIAS MAGALHÃES</span></div></div><div class="emp-radar-panel"><div><h3>🔍 VERIFIQUE SEU SETOR</h3><p style="font-size:11.5px; color:var(--muted); margin-top:2px;">Digite o nome do seu bairro em Goiânia:</p></div><input type="text" id="radar-input" list="setores-gardo" class="input upper-input" placeholder="EX: GOIÂNIA 2..." oninput="checkSetorRadar()"><datalist id="setores-gardo"></datalist><div class="emp-radar-res" id="radar-res"><span>📍 Base Operacional: <strong>Rua Tupi, Setor Urias Magalhães</strong></span></div><div class="emp-radar-actions"><button type="button" class="btn-orange" onclick="openAppView('cardapio')">⭐ FAZER PEDIDO</button><a class="btn-sec" href="https://www.google.com/maps/search/?api=1&query=Rua+Tupi,+Qd+27+-+Lt+23,+Setor+Urias+Magalhaes,+Goiania+-+GO" target="_blank" rel="noopener">📍 TRAÇAR ROTA</a></div></div></div>
@@ -1010,7 +1023,7 @@
   function setFieldErr(inputId, errId, msg) { const inp = document.getElementById(inputId), sp = document.getElementById(errId); if (inp) inp.classList.add("err-border"); if (sp) { sp.textContent = msg; sp.classList.add("show"); } }
   function clearFieldErr(inputId, errId) { const inp = document.getElementById(inputId), sp = document.getElementById(errId); if (inp) inp.classList.remove("err-border"); if (sp) { sp.textContent = ""; sp.classList.remove("show"); } }
   function togglePassEye(id, btn) { const inp = document.getElementById(id); if (!inp) return; const p = inp.type === "password"; inp.type = p ? "text" : "password"; if (btn) btn.textContent = p ? "🙈" : "👁️"; }
-  function toast(msg, isErr) { const b = document.getElementById("live-bar"); if (!b) return; b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3600 : 2200); }
+  function toast(msg, isErr) { const b = document.getElementById("live-bar"); if (!b) return; b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3400 : 2200); }
   function broadcastEcossistema(src) { const ts = String(Date.now()); try { localStorage.setItem(SYNC_PULSE_KEY, ts); } catch (e) {} try { if (syncChannel) syncChannel.postMessage({ ts, source: src || "cardapio" }); } catch (e) {} }
   function getSavedClientAuth() { try { const s = JSON.parse(localStorage.getItem(PADDOCK_CLI_KEY) || "null"); return (s && s.cpf && s.senha) ? s : null; } catch (e) { return null; } }
   function isClientLoggedIn() { return !!getSavedClientAuth(); }
