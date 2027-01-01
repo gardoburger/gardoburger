@@ -95,6 +95,26 @@
     #app-empresa .emp-cmd-btn { background: linear-gradient(135deg, #ff5d14, #e04300); border: 1px solid rgba(255, 160, 110, 0.55); box-shadow: 0 4px 14px rgba(255, 79, 0, 0.28); border-radius: 10px; height: 36px; min-height: 36px; padding: 0 12px; font-size: 10.5px; }
     #app-empresa .scroll-body { padding: 0 10px calc(74px + env(safe-area-inset-bottom, 0px)); }
 
+    /* Animações mestras & radar da página Gardo */
+    @keyframes gardoDotPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 79, 0, 0.75); } 50% { transform: scale(1.25); box-shadow: 0 0 0 7px rgba(255, 79, 0, 0); } }
+    @keyframes gardoRadarPing { 0% { transform: scale(0.55); opacity: 0.95; } 100% { transform: scale(2.15); opacity: 0; } }
+    @keyframes gardoRadarSweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes gardoInstaSweep { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes gardoCardLift { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    #app-empresa .emp-dot { animation: gardoDotPulse 1.8s ease-in-out infinite; }
+    #app-empresa .emp-insta-wrap { background: linear-gradient(120deg, var(--orange), var(--gold), #ff8c52, var(--orange)); background-size: 260% 260%; animation: gardoInstaSweep 4.2s ease infinite; border: none; box-shadow: 0 8px 24px rgba(255, 79, 0, 0.22); }
+    #app-empresa .emp-soc-btn, #app-empresa .emp-rev-card, #app-empresa .emp-eng-card { animation: gardoCardLift 0.35s ease both; }
+    #app-empresa .emp-soc-btn:hover, #app-empresa .emp-rev-card:hover, #app-empresa .emp-eng-card:hover { border-color: rgba(255, 79, 0, 0.72); transform: translateY(-2px); }
+    #app-empresa .emp-map-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at center, rgba(255, 79, 0, 0.12) 0%, rgba(0, 0, 0, 0.28) 58%, rgba(0, 0, 0, 0.72) 100%); z-index: 1; }
+    #app-empresa .emp-radar-hud { z-index: 2; }
+    #app-empresa .emp-radar-hud::before { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: conic-gradient(from 0deg, rgba(255, 79, 0, 0.36) 0deg, rgba(255, 79, 0, 0.04) 95deg, transparent 150deg); animation: gardoRadarSweep 4.8s linear infinite; }
+    #app-empresa .emp-radar-ring { width: 96px; height: 96px; border: 2px solid var(--orange); box-shadow: 0 0 18px rgba(255, 79, 0, 0.45); animation: gardoRadarPing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    #app-empresa .emp-radar-pin { box-shadow: 0 0 0 6px rgba(255, 79, 0, 0.28), 0 0 16px var(--orange); }
+    #app-empresa .emp-soc-ico svg { width: 18px; height: 18px; display: block; }
+    #app-empresa .emp-stars, #app-empresa .emp-rev-stars { color: var(--gold); text-shadow: 0 0 10px rgba(245, 166, 35, 0.32); }
+    @media (prefers-reduced-motion: reduce) { #app-empresa *, #app-empresa *::before, #app-empresa *::after { animation: none !important; transition: none !important; } }
+
     .scroll-body { flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 10px calc(16px + env(safe-area-inset-bottom, 0px)); background: #000; }
     .scroll-inner { max-width: 1180px; margin: 0 auto; width: 100%; }
 
@@ -123,6 +143,8 @@
     .adm-act-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
     .adm-act { flex-direction: column; gap: 2px; min-height: 36px; height: 36px; padding: 2px 3px; border-radius: 8px; font-size: 8px; text-transform: uppercase; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; width: 100%; }
     .adm-act.row { flex-direction: row; gap: 5px; font-size: 10px; min-height: 36px; height: 36px; padding: 0 8px; }
+    .adm-act .t-ico { font-size: 13.5px; line-height: 1; }
+    .adm-act .t-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .adm-act.orange { background: rgba(255, 79, 0, 0.12); color: #ff8c52; border: 1px solid rgba(255, 79, 0, 0.34); }
     .adm-act.blue { background: rgba(56, 189, 248, 0.11); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.32); }
     .adm-act.green { background: rgba(34, 197, 94, 0.11); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.32); }
@@ -1082,7 +1104,17 @@
   function focusRadar() { document.getElementById("radar-entrega")?.scrollIntoView({ behavior:"smooth", block:"start" }); }
   function selectEmpCard(card, selector) { document.querySelectorAll("#app-empresa " + selector).forEach(c => { if (c !== card) c.classList.remove("selected"); }); card.classList.toggle("selected"); }
   function checkSetorRadar() { const q = normStr(document.getElementById("radar-input")?.value), box = document.getElementById("radar-res"); if (!box) return; if (q.length < 2) { box.className = "emp-radar-res"; box.innerHTML = `<span>📍 Base Operacional: <strong>Rua Tupi, Setor Urias Magalhães</strong></span>`; return; } const match = EMP_SETORES.find(s => normStr(s).includes(q)); box.className = match ? "emp-radar-res ok" : "emp-radar-res warn"; box.innerHTML = match ? `<span>🟢 <strong>PISTA LIBERADA — ${match.toUpperCase()}</strong></span>` : `<span>🟡 <strong>FORA DO RAIO PADRÃO (7 KM)</strong></span>`; }
-  function renderEmpresaPage() { const dl = document.getElementById("setores-gardo"); if (dl && !dl.children.length) dl.innerHTML = EMP_SETORES.map(s => `<option value="${s}">`).join(""); const d = mergeEmpData(empRawInstitucional); if (document.getElementById("v-slogan")) document.getElementById("v-slogan").textContent = d.slogan; if (document.getElementById("social-top-slot")) document.getElementById("social-top-slot").innerHTML = `<div class="emp-soc-grid"><a class="emp-insta-wrap" href="${escAttr(d.insta)}" target="_blank" rel="noopener"><div class="emp-insta-inner"><div class="emp-soc-ico">📸</div><div class="emp-soc-txt"><div class="emp-soc-t">SIGA @GARDOBURGER</div><div class="emp-soc-s">Bastidores da chapa</div></div><span class="emp-soc-arr">⚡</span></div></a><button type="button" class="emp-soc-btn" onclick="openAppView('cardapio')"><div class="emp-soc-ico">⭐</div><div class="emp-soc-txt"><div class="emp-soc-t">ABRIR CARDÁPIO</div><div class="emp-soc-s">Peça direto no GRID</div></div><span class="emp-soc-arr">→</span></button></div>`; if (document.getElementById("v-reviews-grid")) document.getElementById("v-reviews-grid").innerHTML = d.reviews.map((r,i) => `<div class="emp-rev-card ${i===0?'selected':''}" onclick="selectEmpCard(this,'.emp-rev-card')"><div class="emp-rev-head"><span class="emp-rev-name">${esc(r.nome)}</span><span class="emp-rev-stars">★★★★★</span></div><p class="emp-rev-txt">"${esc(r.texto)}"</p></div>`).join(""); if (document.getElementById("v-eng-grid")) document.getElementById("v-eng-grid").innerHTML = d.pillars.map((p,i) => `<div class="emp-eng-card ${i===0?'selected':''}" onclick="selectEmpCard(this,'.emp-eng-card')"><div class="emp-eng-body"><span class="emp-eng-num">${esc(p.num)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.desc)}</p><div class="emp-eng-extra">${esc(p.extra)}</div></div></div>`).join(""); }
+  function renderEmpresaPage() {
+    const dl = document.getElementById("setores-gardo"); if (dl && !dl.children.length) dl.innerHTML = EMP_SETORES.map(s => `<option value="${s}">`).join("");
+    const d = mergeEmpData(empRawInstitucional);
+    if (document.getElementById("v-slogan")) document.getElementById("v-slogan").textContent = d.slogan;
+    const svgInsta = `<svg viewBox="0 0 24 24" fill="none" stroke="#ff8547" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ff8547" stroke="none"/></svg>`;
+    const svgGrid  = `<svg viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`;
+    const svgBolt  = `<svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>`;
+    if (document.getElementById("social-top-slot")) document.getElementById("social-top-slot").innerHTML = `<div class="emp-soc-grid"><a class="emp-insta-wrap" href="${escAttr(d.insta)}" target="_blank" rel="noopener"><div class="emp-insta-inner"><div class="emp-soc-ico">${svgInsta}</div><div class="emp-soc-txt"><div class="emp-soc-t">SIGA @GARDOBURGER</div><div class="emp-soc-s">Bastidores da chapa</div></div><span class="emp-soc-arr">${svgBolt}</span></div></a><button type="button" class="emp-soc-btn" onclick="openAppView('cardapio')"><div class="emp-soc-ico">${svgGrid}</div><div class="emp-soc-txt"><div class="emp-soc-t">ABRIR CARDÁPIO</div><div class="emp-soc-s">Peça direto no GRID</div></div><span class="emp-soc-arr">→</span></button></div>`;
+    if (document.getElementById("v-reviews-grid")) document.getElementById("v-reviews-grid").innerHTML = d.reviews.map((r,i) => `<div class="emp-rev-card ${i===0?'selected':''}" onclick="selectEmpCard(this,'.emp-rev-card')"><div class="emp-rev-head"><span class="emp-rev-name">${esc(r.nome)}</span><span class="emp-rev-stars">★★★★★</span></div><p class="emp-rev-txt">"${esc(r.texto)}"</p></div>`).join("");
+    if (document.getElementById("v-eng-grid")) document.getElementById("v-eng-grid").innerHTML = d.pillars.map((p,i) => `<div class="emp-eng-card ${i===0?'selected':''}" onclick="selectEmpCard(this,'.emp-eng-card')"><div class="emp-eng-body"><span class="emp-eng-num">${esc(p.num)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.desc)}</p><div class="emp-eng-extra">${esc(p.extra)}</div></div></div>`).join("");
+  }
 
   function haversineRoadKm(lat1, lng1, lat2, lng2) { const R = 6371, rad = x => x * Math.PI / 180, dLat = rad(lat2-lat1), dLng = rad(lng2-lng1), a = Math.sin(dLat/2)**2 + Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLng/2)**2; return Number((R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)) * 1.25).toFixed(1)); }
   function onManualAddrEdit() { saveState(); }
@@ -1100,12 +1132,7 @@
   function renderSmartImg(rawUrl, alt, w) { const m = parseImgMeta(rawUrl); return m.cleanUrl ? `<img src="${cdnImg(m.cleanUrl,w||480)}" alt="${escAttr(alt)}" loading="lazy">` : ""; }
   function renderFlag(code) { return (!code || code === "crown" || code === "check") ? "" : `<img class="flag-img" src="https://flagcdn.com/40x30/${code}.png" alt="">`; }
 
-  function syncEmpCartBadge(totalItens) {
-    const empBadge = document.getElementById("emp-cart-badge");
-    if (!empBadge) return;
-    empBadge.textContent = String(totalItens);
-    empBadge.classList.toggle("show", totalItens > 0);
-  }
+  function syncEmpCartBadge(totalItens) { const empBadge = document.getElementById("emp-cart-badge"); if (!empBadge) return; empBadge.textContent = String(totalItens); empBadge.classList.toggle("show", totalItens > 0); }
 
   function openBottomTab(tab) {
     if (tab === "sacola" && !checkStoreOpen()) { toast("LOJA FECHADA • " + getNextOpenMessage(), true); tab = "inicio"; }
