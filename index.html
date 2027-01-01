@@ -87,31 +87,32 @@
     .emp-cmd-title { font-size: 12px; color: #fff; text-transform: uppercase; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .emp-cmd-btn, .btn-back-priv { background: var(--orange); color: #fff; border: 1.5px solid #ff8c52; padding: 0 11px; border-radius: 9px; font-size: 11px; text-transform: uppercase; gap: 5px; flex-shrink: 0; min-height: 34px; height: 34px; white-space: nowrap; }
 
-    /* Menu superior Glass Pro e respiro inferior em #app-empresa */
-    #app-empresa .frozen-header { background: rgba(10, 10, 14, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 79, 0, 0.42); padding: 7px 10px; }
-    #app-empresa .frozen-inner { gap: 10px; }
+    /* Menu superior Glass Pro refinado para #app-empresa */
+    #app-empresa .frozen-header { background: rgba(10, 10, 14, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 79, 0, 0.42); padding: 7px 10px; }
+    #app-empresa .frozen-inner { gap: 8px; }
     #app-empresa .emp-cmd-tag { font-size: 8.5px; letter-spacing: 1px; color: var(--gold); }
-    #app-empresa .emp-cmd-title { font-size: 11.5px; letter-spacing: 0.3px; color: #fff; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.15; }
-    #app-empresa .emp-cmd-btn { background: linear-gradient(135deg, #ff5d14, #e04300); border: 1px solid rgba(255, 160, 110, 0.55); box-shadow: 0 4px 14px rgba(255, 79, 0, 0.28); border-radius: 10px; height: 36px; min-height: 36px; padding: 0 12px; font-size: 10.5px; }
+    #app-empresa .emp-cmd-title { font-size: 11.5px; letter-spacing: 0.3px; color: #fff; }
     #app-empresa .scroll-body { padding: 0 10px calc(74px + env(safe-area-inset-bottom, 0px)); }
+
+    .emp-back-btn { width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); color: #fff; font-size: 16px; flex-shrink: 0; }
+    .emp-back-btn:hover { border-color: var(--orange); color: var(--orange); }
+    .emp-ig-hdr-btn { height: 36px; min-height: 36px; padding: 0 12px; border-radius: 10px; background: linear-gradient(135deg, rgba(255, 79, 0, 0.22), rgba(245, 166, 35, 0.14)); border: 1px solid rgba(255, 79, 0, 0.65); color: #fff; font-size: 10.5px; letter-spacing: 0.4px; gap: 6px; flex-shrink: 0; white-space: nowrap; box-shadow: 0 4px 14px rgba(255, 79, 0, 0.18); }
+    .emp-ig-hdr-btn svg { width: 15px; height: 15px; display: block; flex-shrink: 0; }
 
     /* Animações mestras & radar da página Gardo */
     @keyframes gardoDotPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 79, 0, 0.75); } 50% { transform: scale(1.25); box-shadow: 0 0 0 7px rgba(255, 79, 0, 0); } }
     @keyframes gardoRadarPing { 0% { transform: scale(0.55); opacity: 0.95; } 100% { transform: scale(2.15); opacity: 0; } }
     @keyframes gardoRadarSweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes gardoInstaSweep { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
     @keyframes gardoCardLift { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     #app-empresa .emp-dot { animation: gardoDotPulse 1.8s ease-in-out infinite; }
-    #app-empresa .emp-insta-wrap { background: linear-gradient(120deg, var(--orange), var(--gold), #ff8c52, var(--orange)); background-size: 260% 260%; animation: gardoInstaSweep 4.2s ease infinite; border: none; box-shadow: 0 8px 24px rgba(255, 79, 0, 0.22); }
-    #app-empresa .emp-soc-btn, #app-empresa .emp-rev-card, #app-empresa .emp-eng-card { animation: gardoCardLift 0.35s ease both; }
-    #app-empresa .emp-soc-btn:hover, #app-empresa .emp-rev-card:hover, #app-empresa .emp-eng-card:hover { border-color: rgba(255, 79, 0, 0.72); transform: translateY(-2px); }
+    #app-empresa .emp-rev-card, #app-empresa .emp-eng-card { animation: gardoCardLift 0.35s ease both; }
+    #app-empresa .emp-rev-card:hover, #app-empresa .emp-eng-card:hover { border-color: rgba(255, 79, 0, 0.72); transform: translateY(-2px); }
     #app-empresa .emp-map-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at center, rgba(255, 79, 0, 0.12) 0%, rgba(0, 0, 0, 0.28) 58%, rgba(0, 0, 0, 0.72) 100%); z-index: 1; }
     #app-empresa .emp-radar-hud { z-index: 2; }
     #app-empresa .emp-radar-hud::before { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: conic-gradient(from 0deg, rgba(255, 79, 0, 0.36) 0deg, rgba(255, 79, 0, 0.04) 95deg, transparent 150deg); animation: gardoRadarSweep 4.8s linear infinite; }
     #app-empresa .emp-radar-ring { width: 96px; height: 96px; border: 2px solid var(--orange); box-shadow: 0 0 18px rgba(255, 79, 0, 0.45); animation: gardoRadarPing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
     #app-empresa .emp-radar-pin { box-shadow: 0 0 0 6px rgba(255, 79, 0, 0.28), 0 0 16px var(--orange); }
-    #app-empresa .emp-soc-ico svg { width: 18px; height: 18px; display: block; }
     #app-empresa .emp-stars, #app-empresa .emp-rev-stars { color: var(--gold); text-shadow: 0 0 10px rgba(245, 166, 35, 0.32); }
     @media (prefers-reduced-motion: reduce) { #app-empresa *, #app-empresa *::before, #app-empresa *::after { animation: none !important; transition: none !important; } }
 
@@ -143,8 +144,6 @@
     .adm-act-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
     .adm-act { flex-direction: column; gap: 2px; min-height: 36px; height: 36px; padding: 2px 3px; border-radius: 8px; font-size: 8px; text-transform: uppercase; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; width: 100%; }
     .adm-act.row { flex-direction: row; gap: 5px; font-size: 10px; min-height: 36px; height: 36px; padding: 0 8px; }
-    .adm-act .t-ico { font-size: 13.5px; line-height: 1; }
-    .adm-act .t-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .adm-act.orange { background: rgba(255, 79, 0, 0.12); color: #ff8c52; border: 1px solid rgba(255, 79, 0, 0.34); }
     .adm-act.blue { background: rgba(56, 189, 248, 0.11); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.32); }
     .adm-act.green { background: rgba(34, 197, 94, 0.11); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.32); }
@@ -357,17 +356,6 @@
     .emp-status-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid rgba(255,79,0,0.65); color: #f4f4f5; padding: 4px 11px; border-radius: 999px; font-size: 9.5px; letter-spacing: 0.7px; text-transform: uppercase; font-weight: 900; }
     .emp-dot { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: var(--orange); }
     .emp-slogan { font-size: 12.5px; color: var(--muted); font-weight: 500; max-width: 620px; line-height: 1.38; }
-    .emp-soc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-    @media (max-width: 640px) { .emp-soc-grid { grid-template-columns: 1fr; gap: 7px; } }
-    .emp-insta-wrap { position: relative; border-radius: 13px; padding: 2px; overflow: hidden; display: block; width: 100%; border: 1px solid var(--orange); }
-    .emp-insta-inner { position: relative; z-index: 1; background: var(--surface); border-radius: 11px; padding: 9px 11px; display: flex; align-items: center; gap: 10px; color: #ffffff; height: 100%; width: 100%; text-align: left; }
-    .emp-soc-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; display: flex; align-items: center; justify-content: flex-start; gap: 10px; color: #ffffff; position: relative; width: 100%; text-align: left; min-height: 52px; }
-    .emp-soc-btn.hi { border-color: rgba(255,79,0,0.72); background: #140d0a; }
-    .emp-soc-ico { width: 34px; height: 34px; min-width: 34px; border-radius: 9px; background: #08080a; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .emp-soc-txt { min-width: 0; flex: 1; }
-    .emp-soc-t { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.3px; color: #fff; font-weight: 900; line-height: 1.15; }
-    .emp-soc-s { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; line-height: 1.25; }
-    .emp-soc-arr { margin-left: auto; font-size: 15px; color: var(--orange); flex-shrink: 0; }
     .emp-g-bar { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 9px; }
     .emp-g-left { display: flex; align-items: center; gap: 10px; }
     .emp-score-badge { background: #08080a; border: 1.5px solid var(--orange); border-radius: 9px; padding: 5px 10px; text-align: center; flex-shrink: 0; }
@@ -691,17 +679,24 @@
   <div id="app-empresa">
     <div class="frozen-header">
       <div class="frozen-inner">
+        <button type="button" class="emp-back-btn" aria-label="Voltar ao cardápio" onclick="openAppView('cardapio')">←</button>
         <div class="emp-cmd-left">
           <span class="emp-cmd-tag">🏁 PIT STOP GARDO</span>
-          <span class="emp-cmd-title">QUERO MONTAR MEU GRID</span>
+          <span class="emp-cmd-title">CONHEÇA A GARDO</span>
         </div>
-        <button type="button" class="emp-cmd-btn" onclick="openAppView('cardapio')">🍔 FAZER PEDIDO →</button>
+        <a class="emp-ig-hdr-btn" id="emp-hdr-ig" href="https://www.instagram.com/gardoburger/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff9d6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="#ff9d6e" stroke="none"/>
+          </svg>
+          <span>@GARDOBURGER</span>
+        </a>
       </div>
     </div>
     <div class="scroll-body" id="empresa-scroll">
       <div class="scroll-inner emp-wrap">
         <header class="emp-top-hero" id="emp-topo"><span class="emp-status-pill"><span class="emp-dot"></span> COZINHA CRONOMETRADA • SETOR URIAS MAGALHÃES, GOIÂNIA</span><h1 class="emp-hero-title">GARDO <span>BURGER</span></h1><p class="emp-slogan" id="v-slogan">Potência no Sabor • Velocidade no Delivery.</p></header>
-        <section id="social-top-slot"></section>
         <h2 class="emp-sec-outer">PROVA SOCIAL • AVALIAÇÕES NO GOOGLE</h2>
         <div class="emp-g-bar"><div class="emp-g-left"><div class="emp-score-badge"><div class="emp-score" id="v-g-nota">5.0</div></div><div><div class="emp-stars">★★★★★</div><div class="emp-g-meta" id="v-g-meta">Nota máxima no Google • Clientes reais em Goiânia</div></div></div><a class="emp-g-cta" id="v-g-url" href="https://www.google.com/search?q=GARDO+BURGER+Setor+Urias+Magalhaes+Goiania#ebo=0&mpd=~9430313982971896333/customers/reviews" target="_blank" rel="noopener">⭐ VER AVALIAÇÕES NO GOOGLE</a></div>
         <div class="emp-rev-track" id="v-reviews-grid"></div>
@@ -1108,10 +1103,7 @@
     const dl = document.getElementById("setores-gardo"); if (dl && !dl.children.length) dl.innerHTML = EMP_SETORES.map(s => `<option value="${s}">`).join("");
     const d = mergeEmpData(empRawInstitucional);
     if (document.getElementById("v-slogan")) document.getElementById("v-slogan").textContent = d.slogan;
-    const svgInsta = `<svg viewBox="0 0 24 24" fill="none" stroke="#ff8547" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ff8547" stroke="none"/></svg>`;
-    const svgGrid  = `<svg viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`;
-    const svgBolt  = `<svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>`;
-    if (document.getElementById("social-top-slot")) document.getElementById("social-top-slot").innerHTML = `<div class="emp-soc-grid"><a class="emp-insta-wrap" href="${escAttr(d.insta)}" target="_blank" rel="noopener"><div class="emp-insta-inner"><div class="emp-soc-ico">${svgInsta}</div><div class="emp-soc-txt"><div class="emp-soc-t">SIGA @GARDOBURGER</div><div class="emp-soc-s">Bastidores da chapa</div></div><span class="emp-soc-arr">${svgBolt}</span></div></a><button type="button" class="emp-soc-btn" onclick="openAppView('cardapio')"><div class="emp-soc-ico">${svgGrid}</div><div class="emp-soc-txt"><div class="emp-soc-t">ABRIR CARDÁPIO</div><div class="emp-soc-s">Peça direto no GRID</div></div><span class="emp-soc-arr">→</span></button></div>`;
+    const igHdr = document.getElementById("emp-hdr-ig"); if (igHdr && d.insta) igHdr.href = d.insta;
     if (document.getElementById("v-reviews-grid")) document.getElementById("v-reviews-grid").innerHTML = d.reviews.map((r,i) => `<div class="emp-rev-card ${i===0?'selected':''}" onclick="selectEmpCard(this,'.emp-rev-card')"><div class="emp-rev-head"><span class="emp-rev-name">${esc(r.nome)}</span><span class="emp-rev-stars">★★★★★</span></div><p class="emp-rev-txt">"${esc(r.texto)}"</p></div>`).join("");
     if (document.getElementById("v-eng-grid")) document.getElementById("v-eng-grid").innerHTML = d.pillars.map((p,i) => `<div class="emp-eng-card ${i===0?'selected':''}" onclick="selectEmpCard(this,'.emp-eng-card')"><div class="emp-eng-body"><span class="emp-eng-num">${esc(p.num)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.desc)}</p><div class="emp-eng-extra">${esc(p.extra)}</div></div></div>`).join("");
   }
@@ -1231,12 +1223,15 @@
   function closePaymentPopup() { document.getElementById("payment-popup-bg").classList.remove("open"); }
   async function finalizeAndDispatchOrder() {
     const orderId = "G-" + String(Date.now()).slice(-6);
-    if (activePaddockCard) markPaddockCardConsumed(activePaddockCard.key, orderId);
     const cliNome = (document.getElementById("cust-name")?.value || "CLIENTE").trim().toUpperCase();
     const cliFone = (document.getElementById("cust-phone")?.value || "").trim();
     const pdLines = buildPaddockComandaLines();
     const resumoItens = Object.entries(cart).map(([id,q]) => { const it = MENU.find(x=>x.id===id); return it ? `${q}x ${it.name}` : ""; }).filter(Boolean).join(", ");
     const fin = calcCartFinancials();
+    if (activePaddockCard) {
+      markPaddockCardConsumed(activePaddockCard.key, orderId);
+      fetchJsonFast(API_URL, { action:"paddockConsumirCard", cpf:cleanCpf(loggedClientData?.cpf||""), cardKey:activePaddockCard.key, pedidoId:orderId, ptsCusto:activePaddockCard.ptsCusto, paddockResumo:pdLines.join(" | "), temCupom:!!activeCoupon, subtotal:fin.sub }, 10000).catch(() => null);
+    }
     lastOrderWaUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(montarComandaCondicional({ id:orderId, cliente:cliNome, whatsapp:cliFone, resumo:resumoItens, total:fin.finalVal, paddockResumo:pdLines.join("\n") }))}`;
     closePaymentPopup(); cart = {}; activePaddockCard = null; saveState(); renderMenu(); openBottomTab("pedidos"); toast(`PEDIDO ${orderId} ENVIADO!`);
   }
