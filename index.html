@@ -619,7 +619,7 @@
 
       <div class="cart-block" id="delivery-fields">
         <div class="cart-block-head"><span class="cart-block-title">📍 Entregar no endereço</span></div>
-        <div class="field"><label for="addr-search">BUSCAR ENDEREÇO</label><input type="text" id="addr-search" class="upper-input" placeholder="CEP OU NOME DA RUA / SETOR..." oninput="buscarEnderecoDinamico('cart')"><div id="addr-suggest-list" class="addr-suggest-list"></div><div id="cep-msg" style="font-size:11.5px; font-weight:700; color:var(--muted);"></div></div>
+        <div class="field"><label for="addr-search">BUSCAR ENDEREÇO</label><input type="text" id="addr-search" class="upper-input" placeholder="CEP OU NOME DA RUA / SETOR..." oninput="buscarEnderecoDinamico('cart')" onblur="buscarEnderecoDinamico('cart')" onpaste="setTimeout(()=>buscarEnderecoDinamico('cart'),50)"><div id="addr-suggest-list" class="addr-suggest-list"></div><div id="cep-msg" style="font-size:11.5px; font-weight:700; color:var(--muted);"></div></div>
         <input type="hidden" id="cust-lat"><input type="hidden" id="cust-lng"><input type="hidden" id="freight-select" value="">
         <div class="freight-auto-card info" id="freight-auto-card"><div class="freight-auto-top"><span class="freight-auto-title" id="freight-auto-title">🔎 CALCULE SEU FRETE</span><span class="freight-auto-val hide" id="freight-auto-val"></span></div><span class="freight-auto-sub" id="freight-auto-sub">Digite seu CEP ou endereço acima para calcular a taxa de entrega pela distância.</span></div>
         <div class="field"><label for="cust-cep">CEP</label><input type="tel" id="cust-cep" maxlength="9" placeholder="00000-000" oninput="onManualAddrEdit()"></div>
@@ -680,10 +680,10 @@
       <div class="section-title">🏆 PADDOCK & MINHA CONTA</div>
       <div id="paddock-auth-wrap">
         <div class="app-card login-top" id="paddock-login-card"><h3 style="font-family:var(--font-title); font-size:13px; text-align:center;">🔑 JÁ SOU CADASTRADO</h3><div class="field"><label for="pd-login-cpf">CPF *</label><input type="tel" id="pd-login-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div><div class="field"><label for="pd-login-pass">SENHA *</label><div class="pass-wrap"><input type="password" id="pd-login-pass" class="input" placeholder="Sua senha" onkeydown="if(event.key==='Enter') loginCpfPaddock()"><button type="button" class="pass-eye" onclick="togglePassEye('pd-login-pass', this)">👁️</button></div></div><button type="button" id="btn-pd-login" class="btn-green" onclick="loginCpfPaddock()">🔓 ENTRAR</button><button type="button" class="btn-link-subtle" onclick="openResetPassModal()">Esqueci minha senha</button></div>
-        <div class="app-card gold" id="paddock-cad-card"><h3 style="font-family:var(--font-title); font-size:13px; text-align:center;">🆕 CRIAR CONTA</h3><div class="two-col"><div class="field"><label for="pd-cli-cpf">CPF *</label><input type="tel" id="pd-cli-cpf" class="input-compact" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div><div class="field"><label for="pd-cli-pass">SENHA *</label><div class="pass-wrap"><input type="password" id="pd-cli-pass" class="input input-compact" placeholder="4+ dígitos"><button type="button" class="pass-eye" onclick="togglePassEye('pd-cli-pass', this)">👁️</button></div></div></div><div class="field"><label for="pd-cli-name">NOME COMPLETO *</label><input type="text" id="pd-cli-name" class="upper-input" placeholder="SEU NOME"></div><div class="field"><label for="pd-cli-phone">WHATSAPP *</label><input type="tel" id="pd-cli-phone" maxlength="22" placeholder="(62)993080815" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div><div class="field"><label for="pd-addr-search">BUSCAR ENDEREÇO</label><input type="text" id="pd-addr-search" class="upper-input" placeholder="CEP OU RUA / SETOR..." oninput="buscarEnderecoDinamico('paddock')"><div id="pd-addr-suggest-list" class="addr-suggest-list"></div><div id="pd-cep-msg" style="font-size:11px; font-weight:700; color:var(--muted);"></div></div><div class="two-col"><div class="field"><label for="pd-cli-cep">CEP</label><input type="tel" id="pd-cli-cep" maxlength="9" placeholder="00000-000"></div><div class="field"><label for="pd-cli-num">NÚMERO</label><input type="text" id="pd-cli-num" class="upper-input" placeholder="OPCIONAL"></div></div><div class="field"><label for="pd-cli-rua">RUA / AVENIDA</label><input type="text" id="pd-cli-rua" class="upper-input" placeholder="NOME DA RUA"></div><div class="two-col"><div class="field"><label for="pd-cli-bairro">BAIRRO / SETOR</label><input type="text" id="pd-cli-bairro" class="upper-input" placeholder="BAIRRO"></div><div class="field"><label for="pd-cli-comp">COMPLEMENTO</label><input type="text" id="pd-cli-comp" class="upper-input" placeholder="QD, LT, APTO"></div></div><button type="button" id="btn-pd-cad" class="btn-orange" onclick="cadastrarPaddockCliente()">🏁 CADASTRAR & ENTRAR</button></div>
+        <div class="app-card gold" id="paddock-cad-card"><h3 style="font-family:var(--font-title); font-size:13px; text-align:center;">🆕 CRIAR CONTA</h3><div class="two-col"><div class="field"><label for="pd-cli-cpf">CPF *</label><input type="tel" id="pd-cli-cpf" class="input-compact" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div><div class="field"><label for="pd-cli-pass">SENHA *</label><div class="pass-wrap"><input type="password" id="pd-cli-pass" class="input input-compact" placeholder="4+ dígitos"><button type="button" class="pass-eye" onclick="togglePassEye('pd-cli-pass', this)">👁️</button></div></div></div><div class="field"><label for="pd-cli-name">NOME COMPLETO *</label><input type="text" id="pd-cli-name" class="upper-input" placeholder="SEU NOME"></div><div class="field"><label for="pd-cli-phone">WHATSAPP *</label><input type="tel" id="pd-cli-phone" maxlength="22" placeholder="(62)993080815" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div><div class="field"><label for="pd-addr-search">BUSCAR ENDEREÇO</label><input type="text" id="pd-addr-search" class="upper-input" placeholder="CEP OU RUA / SETOR..." oninput="buscarEnderecoDinamico('paddock')" onblur="buscarEnderecoDinamico('paddock')" onpaste="setTimeout(()=>buscarEnderecoDinamico('paddock'),50)"><div id="pd-addr-suggest-list" class="addr-suggest-list"></div><div id="pd-cep-msg" style="font-size:11px; font-weight:700; color:var(--muted);"></div></div><div class="two-col"><div class="field"><label for="pd-cli-cep">CEP</label><input type="tel" id="pd-cli-cep" maxlength="9" placeholder="00000-000"></div><div class="field"><label for="pd-cli-num">NÚMERO</label><input type="text" id="pd-cli-num" class="upper-input" placeholder="OPCIONAL"></div></div><div class="field"><label for="pd-cli-rua">RUA / AVENIDA</label><input type="text" id="pd-cli-rua" class="upper-input" placeholder="NOME DA RUA"></div><div class="two-col"><div class="field"><label for="pd-cli-bairro">BAIRRO / SETOR</label><input type="text" id="pd-cli-bairro" class="upper-input" placeholder="BAIRRO"></div><div class="field"><label for="pd-cli-comp">COMPLEMENTO</label><input type="text" id="pd-cli-comp" class="upper-input" placeholder="QD, LT, APTO"></div></div><button type="button" id="btn-pd-cad" class="btn-orange" onclick="cadastrarPaddockCliente()">🏁 CADASTRAR & ENTRAR</button></div>
       </div>
       <div id="paddock-profile-box" style="display:none;"></div>
-      <div id="paddock-edit-card" class="app-card" style="display:none; border-color:var(--orange);"><h3 style="font-size:13px; text-transform:uppercase; color:var(--gold);">✏️ ATUALIZAR DADOS / SENHA</h3><div class="field"><label for="ed-cli-name">NOME *</label><input type="text" id="ed-cli-name" class="upper-input"></div><div class="field"><label for="ed-cli-phone">WHATSAPP *</label><input type="tel" id="ed-cli-phone" maxlength="22" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div><div class="field"><label for="ed-addr-search">BUSCAR ENDEREÇO</label><input type="text" id="ed-addr-search" class="upper-input" placeholder="CEP OU RUA..." oninput="buscarEnderecoDinamico('edit')"><div id="ed-addr-suggest-list" class="addr-suggest-list"></div><div id="ed-cep-msg" style="font-size:11px; font-weight:700; color:var(--muted);"></div></div><div class="two-col"><div class="field"><label for="ed-cli-cep">CEP</label><input type="tel" id="ed-cli-cep" maxlength="9"></div><div class="field"><label for="ed-cli-num">NÚMERO</label><input type="text" id="ed-cli-num" class="upper-input"></div></div><div class="field"><label for="ed-cli-rua">RUA / AVENIDA</label><input type="text" id="ed-cli-rua" class="upper-input"></div><div class="two-col"><div class="field"><label for="ed-cli-bairro">BAIRRO / SETOR</label><input type="text" id="ed-cli-bairro" class="upper-input"></div><div class="field"><label for="ed-cli-comp">COMPLEMENTO</label><input type="text" id="ed-cli-comp" class="upper-input"></div></div><div class="field"><label for="ed-cli-newpass">NOVA SENHA</label><div class="pass-wrap"><input type="password" id="ed-cli-newpass" class="input" placeholder="Deixe vazio para manter"><button type="button" class="pass-eye" onclick="togglePassEye('ed-cli-newpass', this)">👁️</button></div></div><div class="two-col"><button type="button" class="btn-green" onclick="salvarEdicaoPerfilCliente()">💾 SALVAR</button><button type="button" class="btn-sec" onclick="fecharEdicaoPerfilCliente()">CANCELAR</button></div></div>
+      <div id="paddock-edit-card" class="app-card" style="display:none; border-color:var(--orange);"><h3 style="font-size:13px; text-transform:uppercase; color:var(--gold);">✏️ ATUALIZAR DADOS / SENHA</h3><div class="field"><label for="ed-cli-name">NOME *</label><input type="text" id="ed-cli-name" class="upper-input"></div><div class="field"><label for="ed-cli-phone">WHATSAPP *</label><input type="tel" id="ed-cli-phone" maxlength="22" oninput="formatWhatsInputEl(this,false)" onblur="formatWhatsInputEl(this,true)"></div><div class="field"><label for="ed-addr-search">BUSCAR ENDEREÇO</label><input type="text" id="ed-addr-search" class="upper-input" placeholder="CEP OU RUA..." oninput="buscarEnderecoDinamico('edit')" onblur="buscarEnderecoDinamico('edit')" onpaste="setTimeout(()=>buscarEnderecoDinamico('edit'),50)"><div id="ed-addr-suggest-list" class="addr-suggest-list"></div><div id="ed-cep-msg" style="font-size:11px; font-weight:700; color:var(--muted);"></div></div><div class="two-col"><div class="field"><label for="ed-cli-cep">CEP</label><input type="tel" id="ed-cli-cep" maxlength="9"></div><div class="field"><label for="ed-cli-num">NÚMERO</label><input type="text" id="ed-cli-num" class="upper-input"></div></div><div class="field"><label for="ed-cli-rua">RUA / AVENIDA</label><input type="text" id="ed-cli-rua" class="upper-input"></div><div class="two-col"><div class="field"><label for="ed-cli-bairro">BAIRRO / SETOR</label><input type="text" id="ed-cli-bairro" class="upper-input"></div><div class="field"><label for="ed-cli-comp">COMPLEMENTO</label><input type="text" id="ed-cli-comp" class="upper-input"></div></div><div class="field"><label for="ed-cli-newpass">NOVA SENHA</label><div class="pass-wrap"><input type="password" id="ed-cli-newpass" class="input" placeholder="Deixe vazio para manter"><button type="button" class="pass-eye" onclick="togglePassEye('ed-cli-newpass', this)">👁️</button></div></div><div class="two-col"><button type="button" class="btn-green" onclick="salvarEdicaoPerfilCliente()">💾 SALVAR</button><button type="button" class="btn-sec" onclick="fecharEdicaoPerfilCliente()">CANCELAR</button></div></div>
     </div>
 
     <div class="app-tab-view" id="pedidos-view">
@@ -854,6 +854,10 @@
   const ADM_POLL_MS = 4500;
   const DIAS_EXTENSO = ["DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"];
 
+  const CEP_FALLBACK_GOIANIA = {
+    "74565650": { cep: "74565-650", rua: "RUA TUPI", bairro: "SETOR URIAS MAGALHÃES", lat: -16.6432, lng: -49.2869 }
+  };
+
   const CLUSTERS_5 = [
     { nome: "COBRE", ico: "🔶", minPts: 0, pct: 0 },
     { nome: "BRONZE", ico: "🥉", minPts: 50, pct: 3 },
@@ -1015,6 +1019,108 @@
 
   async function admApiPost(payload, extCtrl) { try { return await fetchJsonFast(API_URL + "?t=" + Date.now(), Object.assign({ pin: ADMIN_PIN }, payload), 20000, extCtrl); } catch (e) { return { ok: false, aborted: e && e.name === "AbortError", error: "Conexão lenta ou indisponível." }; } }
 
+  /* BUSCA DINÂMICA DE ENDEREÇO (3 CAMADAS: BRASILAPI -> VIACEP -> FALLBACK GOIÂNIA + NOMINATIM) */
+  function getAddrIds(ctx) {
+    if (ctx === "paddock") return { s: "pd-addr-search", l: "pd-addr-suggest-list", m: "pd-cep-msg", cep: "pd-cli-cep", rua: "pd-cli-rua", bai: "pd-cli-bairro" };
+    if (ctx === "edit") return { s: "ed-addr-search", l: "ed-addr-suggest-list", m: "ed-cep-msg", cep: "ed-cli-cep", rua: "ed-cli-rua", bai: "ed-cli-bairro" };
+    return { s: "addr-search", l: "addr-suggest-list", m: "cep-msg", cep: "cust-cep", rua: "cust-rua", bai: "cust-bairro" };
+  }
+  function applyCepDataToCtx(ctx, digits, cepStr, ruaStr, bairroStr, latVal, lngVal) {
+    const ids = getAddrIds(ctx);
+    const cepEl = document.getElementById(ids.cep), ruaEl = document.getElementById(ids.rua), baiEl = document.getElementById(ids.bai), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m);
+    if (cepEl) cepEl.value = cepStr || (digits.length === 8 ? `${digits.slice(0,5)}-${digits.slice(5)}` : digits);
+    if (ruaEl && ruaStr) ruaEl.value = String(ruaStr).toUpperCase();
+    if (baiEl && bairroStr) baiEl.value = String(bairroStr).toUpperCase();
+    if (listEl) listEl.classList.remove("show");
+    if (msg) { msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço encontrado!"; }
+    if (ctx === "cart") {
+      saveState();
+      if (digits === "74565650" && (!latVal || !lngVal)) { latVal = LOJA_GEO.lat; lngVal = LOJA_GEO.lng; }
+      if (latVal && lngVal && !isNaN(parseFloat(latVal)) && !isNaN(parseFloat(lngVal))) {
+        document.getElementById("cust-lat").value = latVal;
+        document.getElementById("cust-lng").value = lngVal;
+        atualizarFreteAutomaticoPorCoords(latVal, lngVal);
+      }
+    }
+  }
+  function buscarEnderecoDinamico(ctx) {
+    const ids = getAddrIds(ctx);
+    const inp = document.getElementById(ids.s), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m);
+    if (!inp || !listEl || !msg) return;
+    const q = inp.value.trim();
+    clearTimeout(addrSearchTimer);
+    if (q.length < 3) {
+      listEl.classList.remove("show"); msg.textContent = "";
+      if (ctx === "cart" && !q) { document.getElementById("cust-lat").value = ""; document.getElementById("cust-lng").value = ""; atualizarFreteAutomaticoPorCoords("", ""); }
+      return;
+    }
+    const digits = q.replace(/\D/g, "");
+    if (digits.length === 8 && /^\d+$/.test(q.replace(/[-\s]/g, ""))) {
+      msg.style.color = "var(--muted)"; msg.textContent = "🔎 Buscando CEP...";
+      const fb = CEP_FALLBACK_GOIANIA[digits];
+      fetch(`https://brasilapi.com.br/api/cep/v2/${digits}`)
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(d => {
+          const coords = d.location?.coordinates || {};
+          applyCepDataToCtx(ctx, digits, d.cep || fb?.cep, d.street || fb?.rua, d.neighborhood || fb?.bairro, coords.latitude || fb?.lat, coords.longitude || fb?.lng);
+        })
+        .catch(() => {
+          fetch(`https://viacep.com.br/ws/${digits}/json/`)
+            .then(r => r.json())
+            .then(d => {
+              if (d && !d.erro) { applyCepDataToCtx(ctx, digits, d.cep || fb?.cep, d.logradouro || fb?.rua, d.bairro || fb?.bairro, fb?.lat, fb?.lng); return; }
+              if (fb) { applyCepDataToCtx(ctx, digits, fb.cep, fb.rua, fb.bairro, fb.lat, fb.lng); return; }
+              msg.style.color = "#f87171"; msg.textContent = "CEP não encontrado. Preencha abaixo.";
+            })
+            .catch(() => {
+              if (fb) { applyCepDataToCtx(ctx, digits, fb.cep, fb.rua, fb.bairro, fb.lat, fb.lng); return; }
+              msg.style.color = "#f87171"; msg.textContent = "Sem retorno do CEP. Preencha abaixo.";
+            });
+        });
+      return;
+    }
+    msg.style.color = "var(--muted)"; msg.textContent = "🔎 Procurando em Goiânia...";
+    addrSearchTimer = setTimeout(() => {
+      fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=br&q=${encodeURIComponent(q + ", Goiania, GO")}`)
+        .then(r => r.json())
+        .then(arr => {
+          addrSuggestionsMap[ctx] = Array.isArray(arr) ? arr : [];
+          if (!addrSuggestionsMap[ctx].length) {
+            const localMatch = EMP_SETORES.filter(s => normStr(s).includes(normStr(q)));
+            if (localMatch.length) {
+              listEl.innerHTML = localMatch.slice(0, 5).map(s => `<button type="button" class="addr-suggest-item" onclick="aplicarSetorLocal('${ctx}','${escJs(s.toUpperCase())}')">📍 <span style="color:var(--gold);">${esc(s.toUpperCase())}</span> — GOIÂNIA</button>`).join("");
+              listEl.classList.add("show"); msg.textContent = "Selecione o setor:";
+              return;
+            }
+            listEl.classList.remove("show"); msg.textContent = "Digite a rua e o bairro abaixo."; return;
+          }
+          listEl.innerHTML = addrSuggestionsMap[ctx].map((a, i) => `<button type="button" class="addr-suggest-item" onclick="selecionarEnderecoSugestao('${ctx}', ${i})">📍 ${esc((a.address?.road || a.display_name.split(",")[0]).toUpperCase())} — <span style="color:var(--gold);">${esc((a.address?.suburb || a.address?.neighbourhood || "GOIÂNIA").toUpperCase())}</span></button>`).join("");
+          listEl.classList.add("show"); msg.textContent = "Toque no seu endereço:";
+        })
+        .catch(() => { msg.textContent = "Preencha rua e bairro abaixo."; });
+    }, 320);
+  }
+  function aplicarSetorLocal(ctx, setorUpper) {
+    const ids = getAddrIds(ctx);
+    const baiEl = document.getElementById(ids.bai), sEl = document.getElementById(ids.s), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m);
+    if (baiEl) baiEl.value = setorUpper;
+    if (sEl) sEl.value = setorUpper;
+    if (listEl) listEl.classList.remove("show");
+    if (msg) { msg.style.color = "#4ade80"; msg.textContent = "✓ Setor selecionado!"; }
+    if (ctx === "cart") saveState();
+  }
+  function selecionarEnderecoSugestao(ctx, idx) {
+    const ids = getAddrIds(ctx), a = (addrSuggestionsMap[ctx] || [])[idx]; if (!a) return;
+    const road = (a.address?.road || a.display_name.split(",")[0]).toUpperCase(), sub = (a.address?.suburb || a.address?.neighbourhood || "").toUpperCase();
+    if (document.getElementById(ids.rua)) document.getElementById(ids.rua).value = road;
+    if (sub && document.getElementById(ids.bai)) document.getElementById(ids.bai).value = sub;
+    if (a.address?.postcode && document.getElementById(ids.cep)) document.getElementById(ids.cep).value = a.address.postcode;
+    if (document.getElementById(ids.s)) document.getElementById(ids.s).value = `${road}${sub ? " - " + sub : ""}`;
+    document.getElementById(ids.l)?.classList.remove("show");
+    const msg = document.getElementById(ids.m); if (msg) { msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço e localização capturados!"; }
+    if (ctx === "cart") { document.getElementById("cust-lat").value = a.lat || ""; document.getElementById("cust-lng").value = a.lon || ""; atualizarFreteAutomaticoPorCoords(a.lat, a.lon); }
+  }
+
   function readIdSet(key) { try { const arr = JSON.parse(localStorage.getItem(key) || "[]"); return new Set(Array.isArray(arr) ? arr : []); } catch (e) { return new Set(); } }
   function saveIdSet(key, setObj) { try { localStorage.setItem(key, JSON.stringify(Array.from(setObj).slice(-300))); } catch (e) {} }
   function prepararTextoTermicoEscPos(str) { return String(str || "").replace(/—|–/g, "-").replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/º/g, "o").replace(/ª/g, "a").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x09\x0A\x0D\x20-\x7E]/g, " ").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ""); }
@@ -1174,7 +1280,6 @@
   function renderCuponsVitrine() { const box = document.getElementById("cupons-vitrine-list"), keys = Object.keys(CUPONS).filter(k => isCouponValidNow(CUPONS[k])); box.innerHTML = keys.length ? keys.map(k => `<div class="coupon-ticket"><span class="coupon-code-pill">🎟️ ${esc(k)}</span><strong>${esc(CUPONS[k].desc)}</strong><button type="button" class="btn-orange" onclick="aplicarCupomVitrine('${escJs(k)}')">✅ USAR CUPOM</button></div>`).join("") : `<div style="text-align:center; color:var(--muted); padding:18px;">Nenhum cupom ativo.</div>`; }
   function aplicarCupomVitrine(code) { activeCoupon = code; syncCouponInputUI(); saveState(); openBottomTab("sacola"); }
 
-  function buscarEnderecoDinamico() {}
   function limparCarrinho() { cart = {}; activeCoupon = null; saveState(); renderMenu(); renderCart(); openBottomTab("inicio"); }
   function excluirPedidoRascunho() { limparCarrinho(); }
   function setMode(mode, skipSave) { orderMode = mode; document.getElementById("btn-delivery").classList.toggle("active", mode === "delivery"); document.getElementById("btn-retirada").classList.toggle("active", mode === "retirada"); document.getElementById("delivery-fields").style.display = mode === "delivery" ? "flex" : "none"; document.getElementById("pickup-fields").style.display = mode === "retirada" ? "flex" : "none"; renderPayOptions(); if (!skipSave) { saveState(); renderCart(); } }
@@ -1196,7 +1301,6 @@
   function openPaddockHelp() {}
   function closePaddockHelp() { document.getElementById("paddock-help-modal").classList.remove("open"); }
 
-  /* PADDOCK: AUTH, CADASTRO, RECUPERAÇÃO DE SENHA & PERFIL DINÂMICO */
   function getClientRefCode(nome) { return "GARDO-" + (String(nome || "VIP").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 7) || "VIP"); }
   function copiarCodigoIndicacaoCliente(code) { navigator.clipboard?.writeText(code).then(() => toast(`CÓDIGO ${code} COPIADO!`)); }
   function compartilharIndicacaoWhats(code) { window.open(`https://wa.me/?text=${encodeURIComponent(`Peça na GARDO BURGER com meu código *${code}* no 1º pedido: https://gardoburger.com.br/?ref=${encodeURIComponent(code)}`)}`, "_blank", "noopener"); }
