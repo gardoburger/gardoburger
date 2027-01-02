@@ -508,6 +508,7 @@
         <h3 class="done-hero-id" id="done-pop-id">PEDIDO #G-000000</h3>
         <div class="done-summary-box" id="done-pop-summary"></div>
         <a id="done-pop-pagbank-btn" class="btn-pagbank done-btn-nowrap" style="display:none; min-height:44px;" href="#" target="_blank" rel="noopener">💳 PAGAR AGORA NO PAGBANK</a>
+        <div id="done-pop-pagbank-note" style="display:none; font-size:11.5px; color:var(--gold); background:#140e07; border:1px solid rgba(245,166,35,0.45); border-radius:10px; padding:8px 10px;"></div>
         <button type="button" id="done-pop-track-btn" class="btn-orange done-btn-nowrap" style="min-height:42px;" onclick="closeOrderDonePopup(); openBottomTab('pedidos');">🧾 ACOMPANHAR MEU PEDIDO AO VIVO</button>
         <button type="button" class="btn-whatsapp done-btn-nowrap" style="min-height:42px;" onclick="openWhatsAppFromDonePopup()">💬 ENVIAR COMANDA NO WHATSAPP</button>
         <div id="done-guest-upsell" class="done-upsell-card" style="display:none;">
@@ -1017,17 +1018,51 @@
 
   function isCardPayment(method) { return /cart/i.test(String(method || "")); }
   function isPixPayment(method) { return /pix/i.test(String(method || "")); }
+
+  function normalizeExternalHttpsUrl(raw) {
+    const s = String(raw || "").trim();
+    if (!s || /^javascript:/i.test(s) || /^data:/i.test(s) || s.startsWith("./") || s.startsWith("../") || (s.startsWith("/") && !s.startsWith("//"))) return "";
+    const withProto = /^https?:\/\//i.test(s) ? s : ("https://" + s.replace(/^\/+/, ""));
+    try {
+      const u = new URL(withProto);
+      if (u.protocol !== "https:") return "";
+      const host = u.hostname.toLowerCase();
+      if (host === "gardoburger.com.br" || host === "www.gardoburger.com.br" || host.endsWith(".github.io")) return "";
+      return u.toString();
+    } catch (e) {
+      return "";
+    }
+  }
+
   function getPagBankCheckoutUrl(orderObj) {
-    const base = String(PAGAMENTO?.pagbankLink || SITE_CFG?.pagbankLink || "").trim();
-    if (base) {
-      const sep = base.includes("?") ? "&" : "?";
-      return `${base}${sep}ref=${encodeURIComponent(orderObj?.id || "")}&valor=${encodeURIComponent(Number(orderObj?.total || 0).toFixed(2))}`;
+    const base = normalizeExternalHttpsUrl(PAGAMENTO?.pagbankLink || SITE_CFG?.pagbankLink || "");
+    if (!base) return "";
+    try {
+      const u = new URL(base);
+      if (orderObj?.id) u.searchParams.set("ref", String(orderObj.id));
+      if (orderObj?.total !== undefined && orderObj?.total !== null) u.searchParams.set("valor", Number(orderObj.total || 0).toFixed(2));
+      return u.toString();
+    } catch (e) {
+      return base;
     }
-    const token = String(PAGAMENTO?.pagbankToken || SITE_CFG?.pagbankToken || "").trim();
-    if (token) {
-      return `https://pagseguro.uol.com.br/checkout/nc/nl/pagamento.jhtml?token=${encodeURIComponent(token)}&ref=${encodeURIComponent(orderObj?.id || "")}`;
+  }
+
+  async function requestPagBankCheckoutLink(orderObj) {
+    const directUrl = getPagBankCheckoutUrl(orderObj);
+    if (directUrl) return { ok: true, payUrl: directUrl };
+    try {
+      const r = await fetchJsonFast(API_URL + "?t=" + Date.now(), {
+        action: "criarCheckoutPagBank",
+        ref: orderObj?.id || ("GARDO-" + Date.now()),
+        valor: Number(orderObj?.total || 0),
+        descricao: "Pedido GARDO BURGER " + (orderObj?.id || "")
+      }, 12000);
+      const safeUrl = normalizeExternalHttpsUrl(r?.payUrl || "");
+      if (r && r.ok && safeUrl) return { ok: true, payUrl: safeUrl };
+      return { ok: false, error: (r && r.error) || "Link do PagBank não configurado no painel." };
+    } catch (e) {
+      return { ok: false, error: "Não foi possível gerar o link do PagBank agora." };
     }
-    return "";
   }
 
   function scrollToTopAllViews() {
@@ -1347,7 +1382,7 @@
     try { if (c.siteCustomConfig) { const sc = typeof c.siteCustomConfig === "string" ? JSON.parse(c.siteCustomConfig) : c.siteCustomConfig; if (sc && typeof sc === "object") { SITE_CFG = Object.assign({}, DEFAULT_SITE_CFG, SITE_CFG, sc); SITE_CFG.paddockUi = sanitizePaddockConfig(sc.paddockUi || SITE_CFG.paddockUi); SITE_CFG.admMsgs = Object.assign({}, DEFAULT_SITE_CFG.admMsgs, sc.admMsgs || SITE_CFG.admMsgs || {}); if (Array.isArray(sc.admExtraMsgs) && sc.admExtraMsgs.length) SITE_CFG.admExtraMsgs = sc.admExtraMsgs; saveSiteCfgCache(); } } } catch (e) {}
     try { if (c.gardoInstitucional) empRawInstitucional = JSON.parse(c.gardoInstitucional); } catch (e) {}
     HORARIO = { modoManual:String(c.modoManual||"AUTO").trim().toUpperCase(), diasAbertos:String(c.diasAbertos||"0,3,4,5,6").split(",").map(s=>s.trim()).filter(Boolean).map(Number), abertura:cleanHHMM(c.abertura,"18:30"), fechamento:cleanHHMM(c.fechamento,"23:00"), horariosPorDia:{}, textoHorario:c.textoHorario||"QUA A DOM 18H30 ÀS 23H00" };
-    const pbLink = String(c.pagbankLink || SITE_CFG.pagbankLink || "").trim();
+    const pbLink = normalizeExternalHttpsUrl(c.pagbankLink || SITE_CFG.pagbankLink || "");
     const pbToken = String(c.pagbankToken || SITE_CFG.pagbankToken || "").trim();
     PAGAMENTO = { pixChave:String(c.pixChave||"+5562982851065").trim(), pixNome:"ALAN CLEI PAIVA LIZARDO", pixCidade:"GOIANIA", pagbankLink:pbLink, pagbankToken:pbToken };
     CUPONS = data.cupons || {}; MENU = (data.menu || []).slice().sort((a,b) => Number(a.ordem??9999) - Number(b.ordem??9999)); DESTAQUES = data.destaques || [];
@@ -1443,7 +1478,7 @@
   }
 
   function openOrderDonePopup(orderId, payMethod, orderObj) {
-    const idEl = document.getElementById("done-pop-id"), topIdEl = document.getElementById("done-top-order-id"), badgeEl = document.getElementById("done-pop-badge"), upsellEl = document.getElementById("done-guest-upsell"), sumEl = document.getElementById("done-pop-summary"), pbBtn = document.getElementById("done-pop-pagbank-btn");
+    const idEl = document.getElementById("done-pop-id"), topIdEl = document.getElementById("done-top-order-id"), badgeEl = document.getElementById("done-pop-badge"), upsellEl = document.getElementById("done-guest-upsell"), sumEl = document.getElementById("done-pop-summary"), pbBtn = document.getElementById("done-pop-pagbank-btn"), pbNote = document.getElementById("done-pop-pagbank-note");
     const txtId = "PEDIDO #" + String(orderId || "G-000000");
     if (idEl) idEl.textContent = txtId;
     if (topIdEl) topIdEl.textContent = txtId;
@@ -1453,10 +1488,19 @@
       else if (isPix) badgeEl.textContent = "⏳ PEDIDO RECEBIDO • AGUARDANDO PIX";
       else badgeEl.textContent = "⏳ AGUARDANDO • DINHEIRO";
     }
-    const pbUrl = isCard ? (orderObj?.pagbankUrl || getPagBankCheckoutUrl(orderObj)) : "";
+    const pbUrl = isCard ? normalizeExternalHttpsUrl(orderObj?.pagbankUrl || getPagBankCheckoutUrl(orderObj)) : "";
     if (pbBtn) {
       if (isCard && pbUrl) { pbBtn.href = pbUrl; pbBtn.style.display = "flex"; }
-      else { pbBtn.href = "#"; pbBtn.style.display = "none"; }
+      else { pbBtn.removeAttribute("href"); pbBtn.style.display = "none"; }
+    }
+    if (pbNote) {
+      if (isCard && !pbUrl) {
+        pbNote.textContent = "⚠️ Link PagBank indisponível no momento. Use o botão WhatsApp abaixo para receber o link de pagamento.";
+        pbNote.style.display = "block";
+      } else {
+        pbNote.textContent = "";
+        pbNote.style.display = "none";
+      }
     }
     if (sumEl && orderObj) sumEl.innerHTML = `<div><strong style="color:#fff;">${esc(orderObj.servico || "Entrega")}</strong> • ${esc(orderObj.pagamento || "Pix")}</div><div>🍔 ${esc(orderObj.resumo || "")}</div><div style="color:#4ade80;font-weight:900;">Total: ${fmt(orderObj.total || 0)}</div>`;
     if (upsellEl) upsellEl.style.display = isClientLoggedIn() ? "none" : "flex";
@@ -1479,7 +1523,11 @@
     const rawItems = Object.entries(cart).map(([id,q]) => { const it = MENU.find(x=>x.id===id); return it ? { id:it.id, name:it.name, price:it.price, qty:q } : null; }).filter(Boolean);
     const resumoItens = rawItems.map(i => `${i.qty}x ${i.name}`).join(" | ");
     const fin = calcCartFinancials();
-    const pagbankUrl = isCardPayment(payMethod) ? getPagBankCheckoutUrl({ id:orderId, total:fin.finalVal }) : "";
+    let pagbankUrl = "";
+    if (isCardPayment(payMethod)) {
+      const pbRes = await requestPagBankCheckoutLink({ id:orderId, total:fin.finalVal });
+      pagbankUrl = pbRes.ok ? pbRes.payUrl : "";
+    }
     const newOrder = { id:orderId, cliente:cliNome, whatsapp:cliFone, cep, bairro, regiao:(document.getElementById("freight-select")?.value || "").split("|")[1] || (orderMode === "retirada" ? "Retirada" : "Entrega"), enderecoCompleto:rua ? `${rua} - ${bairro}` : bairro, servico, pagamento:payMethod, pagbankUrl, itens:rawItems, resumo:resumoItens, paddockResumo:pdLines.join(" | "), subtotal:fin.sub, desconto:fin.disc, frete:fin.freightVal, total:fin.finalVal, status:"PENDENTE", etapa:"PENDENTE", data:isoToday(), hora:new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), ts:Date.now() };
     const ids = readMyOrderIds(); ids.unshift(orderId); saveMyOrderIds(ids);
     writeMyOrdersCache([newOrder].concat(readMyOrdersCache().filter(x => x && x.id !== orderId)));
@@ -1550,7 +1598,7 @@
       const idx = typeof orderPreviewStageMap[p.id] === "number" ? orderPreviewStageMap[p.id] : baseIdx;
       const pct = isDone ? 100 : Math.round((idx / (STAGE_ORDER.length - 1)) * 100);
       const waMsg = encodeURIComponent(`Olá GARDO BURGER! Gostaria de atualizar sobre meu pedido *${p.id}*.`);
-      const pbUrl = (!isDone && normSt === "PENDENTE" && isCardPayment(p.pagamento)) ? (p.pagbankUrl || getPagBankCheckoutUrl(p)) : "";
+      const pbUrl = (!isDone && normSt === "PENDENTE" && isCardPayment(p.pagamento)) ? normalizeExternalHttpsUrl(p.pagbankUrl || getPagBankCheckoutUrl(p)) : "";
       return `<div class="trk-stage-card ${isDone ? "is-done" : ""}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><strong style="font-size:13.5px; color:#fff;">#${esc(p.id)} • ${esc(p.servico || "Entrega")}</strong><span class="adm-cup-badge ${normSt === "CANCELADO" ? "off" : "on"}">${esc(p.status || "PENDENTE")}</span></div>${renderStageStepperHtml(p.status, p)}<div class="trk-meta">${p.resumo ? `<div>🍔 ${esc(p.resumo)}</div>` : ""}${p.paddockResumo ? `<div style="color:var(--gold);">🏆 ${esc(p.paddockResumo)}</div>` : ""}<div class="trk-meta-row"><span>📅 ${fmtDataBr(p.data)} ${esc(p.hora || "")}</span><span class="trk-meta-price">${fmt(p.total || 0)}</span></div></div><div class="trk-progress-wrap" role="button" tabindex="0" onclick="cycleOrderProgressPreview('${escJs(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cycleOrderProgressPreview('${escJs(p.id)}');}"><div class="trk-progress-head"><span>${isDone ? "✓ Pedido entregue" : `Progresso: ${getStageLabelForOrder(STAGE_ORDER[idx], p)}`}</span><span style="color:${isDone ? "#4ade80" : "var(--gold)"};">${pct}%</span></div><div class="trk-progress-track"><div class="trk-progress-fill" style="width:${pct}%;"></div></div></div>${pbUrl ? `<a class="btn-pagbank" href="${escAttr(pbUrl)}" target="_blank" rel="noopener">💳 PAGAR AGORA NO PAGBANK</a>` : ""}<a class="btn-sec" href="https://wa.me/${WHATSAPP_NUM}?text=${waMsg}" target="_blank" rel="noopener">💬 FALAR SOBRE ESTE PEDIDO</a></div>`;
     }).join("");
   }
