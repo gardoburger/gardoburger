@@ -247,7 +247,9 @@
     .trk-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--orange), var(--gold)); transition: width 0.35s ease; }
     .trk-stage-card.is-done .trk-progress-fill { background: linear-gradient(90deg, #16a34a, #4ade80); }
 
-    /* 1. Alinhamento exato das extremidades nos itens da sacola */
+    .sub-pill-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .btn-pagbank { width: 100%; background: linear-gradient(135deg, #22c55e, #15803d); color: #052e16; border: 1.5px solid #86efac; padding: 11px 12px; border-radius: 11px; font-size: 12.5px; text-transform: uppercase; }
+
     .cart-item { display: flex; flex-direction: column; align-items: stretch; gap: 7px; padding: 10px 11px; margin-bottom: 8px; background: linear-gradient(160deg, #14141a 0%, #0b0b0f 100%); border: 1px solid rgba(255,79,0,0.3); border-radius: 12px; font-weight: 900; width: 100%; }
     .cart-item:last-child { margin-bottom: 0; }
     .cart-item-name { width: 100%; font-size: 13px; color: #fff; text-transform: uppercase; line-height: 1.25; text-align: left; }
@@ -258,7 +260,6 @@
     .cart-item-ctrl { display: inline-flex; align-items: center; gap: 6px; background: #07070a; border: 1px solid var(--orange); border-radius: 8px; padding: 2px 6px; }
     .cart-item-rm { background: rgba(239,68,68,0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); border-radius: 8px; min-height: 30px; height: 30px; padding: 0 11px; font-size: 11px; }
 
-    /* Demais estilos preservados */
     .pos-tl { top: 4px; left: 4px; } .pos-bc { bottom: 4px; left: 50%; transform: translateX(-50%); }
     .gardo-selo-ilustrativa { position: absolute; background: rgba(10,10,12,0.9); color: #fff; border: 1px solid rgba(255,79,0,0.72); font-size: 6.5px; font-weight: 900; text-transform: uppercase; padding: 2px 4px; border-radius: 4px; z-index: 6; pointer-events: none; line-height: 1; white-space: nowrap; }
     .hero { background: #000; border-bottom: 1px solid var(--border); padding: 6px 12px 9px; text-align: center; display: flex; flex-direction: column; align-items: center; }
@@ -506,6 +507,7 @@
         <span class="confirm-badge" id="done-pop-badge">⏳ PEDIDO RECEBIDO • AGUARDANDO PAGAMENTO</span>
         <h3 class="done-hero-id" id="done-pop-id">PEDIDO #G-000000</h3>
         <div class="done-summary-box" id="done-pop-summary"></div>
+        <a id="done-pop-pagbank-btn" class="btn-pagbank done-btn-nowrap" style="display:none; min-height:44px;" href="#" target="_blank" rel="noopener">💳 PAGAR AGORA NO PAGBANK</a>
         <button type="button" id="done-pop-track-btn" class="btn-orange done-btn-nowrap" style="min-height:42px;" onclick="closeOrderDonePopup(); openBottomTab('pedidos');">🧾 ACOMPANHAR MEU PEDIDO AO VIVO</button>
         <button type="button" class="btn-whatsapp done-btn-nowrap" style="min-height:42px;" onclick="openWhatsAppFromDonePopup()">💬 ENVIAR COMANDA NO WHATSAPP</button>
         <div id="done-guest-upsell" class="done-upsell-card" style="display:none;">
@@ -926,6 +928,7 @@
     crossSellItem1: "", crossSellItem2: "", up2Key: "BACON", up3Key: "MOLHO", sealMob: true, sealText: "IMAGEM ILUSTRATIVA",
     loyaltyOn: true, maxDiscountCapOn: true, maxDiscountCapPct: 12,
     macrodroidWebhookUrl: DEFAULT_MACRO_URL,
+    pagbankLink: "", pagbankToken: "",
     welcomeOn: true, welcomeSec: 10,
     welcomeTitle: "GANHE ATÉ 12% OFF FIXO!",
     welcomeBody: "Faça seu cadastro rápido (leva 20 segundos) para acumular pontos, liberar ofertas exclusivas do Paddock Gardo e repetir pedidos em 1 clique.",
@@ -977,7 +980,7 @@
   let SITE_CFG = Object.assign({}, DEFAULT_SITE_CFG, { paddockUi: sanitizePaddockConfig(DEFAULT_SITE_CFG.paddockUi) });
   let PAD_ADMIN_CFG = {};
   let HORARIO = { modoManual:"AUTO", diasAbertos:[0,3,4,5,6], abertura:"18:30", fechamento:"23:00", horariosPorDia:{}, textoHorario:"QUA A DOM 18H30 ÀS 23H00" };
-  let PAGAMENTO = { pixChave:"+5562982851065", pixNome:"ALAN CLEI PAIVA LIZARDO", pixCidade:"GOIANIA", pagbankLink:"" };
+  let PAGAMENTO = { pixChave:"+5562982851065", pixNome:"ALAN CLEI PAIVA LIZARDO", pixCidade:"GOIANIA", pagbankLink:"", pagbankToken:"" };
   let FRETE_CFG = { modo:"FIXO", f1Label:"Até 4 km", f1Val:5, f1Max:4, f2Label:"4 a 8 km", f2Val:8, f2Max:8, f3Label:"Acima de 8 km", f3Val:0, freeOn:false, freeMin:80, freeScope:"F1", rainOn:false, rainVal:3, tempoEntrega:"35-50 min", tempoRetirada:"20-30 min", minDelivery:0 };
   window.PADDOCK_REGRAS_SITE = { ativo:true, resgateAtivo:true, ocultarSaldoSite:false, ptsPor10Delivery:10 };
 
@@ -985,7 +988,7 @@
   let CUPONS = {}, MENU = [], DESTAQUES = [], toastTimer = null, LAST_SNAPSHOT = "", isSyncingSheet = false, lastStoreOpenState = null;
   let cart = {}, currentCat = "todos", activeBottomTab = "inicio", orderMode = "delivery", activeCoupon = null, lojaAberta = true;
   let activePaddockCard = null;
-  let currentPixCode = "", lastOrderWaUrl = "", lastOrderMeta = null, activeCliente = null, myOrdersCache = [], addrSearchTimer = null, addrSuggestionsMap = { cart:[], paddock:[], edit:[] };
+  let currentPixCode = "", lastOrderWaUrl = "", lastOrderMeta = null, lastOrderPagBankUrl = "", activeCliente = null, myOrdersCache = [], addrSearchTimer = null, addrSuggestionsMap = { cart:[], paddock:[], edit:[] };
   let wpTimer = null, wpRemainingMs = 10000, wpPaused = false;
   let csTimer = null, csRemainingMs = 10000, csPaused = false, csShownForOrder = false;
   let admLiveTimer = null, admOrdersCache = [], deletedAdmIds = new Set(), loggedClientData = null;
@@ -1011,6 +1014,21 @@
   const shiftIsoDate = (iso, d) => { const [y,m,day] = iso.split("-").map(Number); return new Date(Date.UTC(y,m-1,day+d)).toISOString().slice(0,10); };
   const getExpedienteBaseIsoSite = () => { const n = new Date(new Date().toLocaleString("en-US",{ timeZone:"America/Sao_Paulo" })); const h = isoToday(); return n.getHours() < 6 ? shiftIsoDate(h,-1) : h; };
   function normAnyDate(raw) { if (!raw) return ""; if (raw instanceof Date && !isNaN(raw)) return raw.toLocaleDateString("sv-SE",{ timeZone:"America/Sao_Paulo" }); const s = String(raw).trim(); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10); const br = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/); if (br) return `${br[3].length===2?"20"+br[3]:br[3]}-${br[2].padStart(2,"0")}-${br[1].padStart(2,"0")}`; return ""; }
+
+  function isCardPayment(method) { return /cart/i.test(String(method || "")); }
+  function isPixPayment(method) { return /pix/i.test(String(method || "")); }
+  function getPagBankCheckoutUrl(orderObj) {
+    const base = String(PAGAMENTO?.pagbankLink || SITE_CFG?.pagbankLink || "").trim();
+    if (base) {
+      const sep = base.includes("?") ? "&" : "?";
+      return `${base}${sep}ref=${encodeURIComponent(orderObj?.id || "")}&valor=${encodeURIComponent(Number(orderObj?.total || 0).toFixed(2))}`;
+    }
+    const token = String(PAGAMENTO?.pagbankToken || SITE_CFG?.pagbankToken || "").trim();
+    if (token) {
+      return `https://pagseguro.uol.com.br/checkout/nc/nl/pagamento.jhtml?token=${encodeURIComponent(token)}&ref=${encodeURIComponent(orderObj?.id || "")}`;
+    }
+    return "";
+  }
 
   function scrollToTopAllViews() {
     requestAnimationFrame(() => {
@@ -1201,7 +1219,6 @@
     if (document.getElementById("v-eng-grid")) document.getElementById("v-eng-grid").innerHTML = d.pillars.map((p,i) => { const imgHtml = p.img ? `<img class="emp-eng-img" src="${cdnImg(p.img, 480)}" alt="${escAttr(p.titulo)}" loading="lazy">` : ""; return `<div class="emp-eng-card ${i===0?'selected':''}" onclick="selectEmpCard(this,'.emp-eng-card')">${imgHtml}<div class="emp-eng-body"><span class="emp-eng-num">${esc(p.num)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.desc)}</p><div class="emp-eng-extra">${esc(p.extra)}</div></div></div>`; }).join("");
   }
 
-  /* 2. Precisão no cálculo de distância e sincronismo com faixas ADM */
   function haversineRoadKm(lat1, lng1, lat2, lng2) { const R = 6371, rad = x => x * Math.PI / 180, dLat = rad(lat2-lat1), dLng = rad(lng2-lng1), a = Math.sin(dLat/2)**2 + Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLng/2)**2; return Number((R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)) * 1.18).toFixed(1)); }
   function aplicarFretePorKm(km) {
     const f = FRETE_CFG || {}, hid = document.getElementById("freight-select"), subEl = document.getElementById("freight-auto-sub");
@@ -1330,7 +1347,9 @@
     try { if (c.siteCustomConfig) { const sc = typeof c.siteCustomConfig === "string" ? JSON.parse(c.siteCustomConfig) : c.siteCustomConfig; if (sc && typeof sc === "object") { SITE_CFG = Object.assign({}, DEFAULT_SITE_CFG, SITE_CFG, sc); SITE_CFG.paddockUi = sanitizePaddockConfig(sc.paddockUi || SITE_CFG.paddockUi); SITE_CFG.admMsgs = Object.assign({}, DEFAULT_SITE_CFG.admMsgs, sc.admMsgs || SITE_CFG.admMsgs || {}); if (Array.isArray(sc.admExtraMsgs) && sc.admExtraMsgs.length) SITE_CFG.admExtraMsgs = sc.admExtraMsgs; saveSiteCfgCache(); } } } catch (e) {}
     try { if (c.gardoInstitucional) empRawInstitucional = JSON.parse(c.gardoInstitucional); } catch (e) {}
     HORARIO = { modoManual:String(c.modoManual||"AUTO").trim().toUpperCase(), diasAbertos:String(c.diasAbertos||"0,3,4,5,6").split(",").map(s=>s.trim()).filter(Boolean).map(Number), abertura:cleanHHMM(c.abertura,"18:30"), fechamento:cleanHHMM(c.fechamento,"23:00"), horariosPorDia:{}, textoHorario:c.textoHorario||"QUA A DOM 18H30 ÀS 23H00" };
-    PAGAMENTO = { pixChave:String(c.pixChave||"+5562982851065").trim(), pixNome:"ALAN CLEI PAIVA LIZARDO", pixCidade:"GOIANIA", pagbankLink:String(c.pagbankLink||"").trim() };
+    const pbLink = String(c.pagbankLink || SITE_CFG.pagbankLink || "").trim();
+    const pbToken = String(c.pagbankToken || SITE_CFG.pagbankToken || "").trim();
+    PAGAMENTO = { pixChave:String(c.pixChave||"+5562982851065").trim(), pixNome:"ALAN CLEI PAIVA LIZARDO", pixCidade:"GOIANIA", pagbankLink:pbLink, pagbankToken:pbToken };
     CUPONS = data.cupons || {}; MENU = (data.menu || []).slice().sort((a,b) => Number(a.ordem??9999) - Number(b.ordem??9999)); DESTAQUES = data.destaques || [];
     window.PADDOCK_REGRAS_SITE = data.paddockRegras || window.PADDOCK_REGRAS_SITE;
     if (isFirstLoad) loadState();
@@ -1394,7 +1413,22 @@
     if (SITE_CFG.crossSellOn !== false && !csShownForOrder && getCrossSellItems().length) { csShownForOrder = true; openCrossSellPopup(); return; }
     openPaymentPopup();
   }
-  function openPaymentPopup() { const fin = calcCartFinancials(); currentPixCode = generatePixPayload(PAGAMENTO.pixChave, PAGAMENTO.pixNome, PAGAMENTO.pixCidade, fin.finalVal); document.getElementById("pay-pop-totals").innerHTML = buildTotalsHtml(fin); const pdNote = activePaddockCard ? `<div style="font-size:11px;color:#fbbf24;text-align:left;background:#140e07;border:1px solid var(--orange);border-radius:8px;padding:7px 9px;">🏆 <strong>${esc(activePaddockCard.recompensa)}</strong> (${activePaddockCard.destino === "CHAPA" ? "BRINDE COZINHA/CHAPA" : `${activePaddockCard.pct}% OFF`}) será impresso na comanda.</div>` : ""; document.getElementById("pay-pop-slot").innerHTML = `${pdNote}<div class="pay-box"><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR PIX</button></div>`; document.getElementById("payment-popup-bg").classList.add("open"); }
+  function openPaymentPopup() {
+    const fin = calcCartFinancials();
+    const payMethod = document.getElementById("pay-method")?.value || "Pix";
+    currentPixCode = generatePixPayload(PAGAMENTO.pixChave, PAGAMENTO.pixNome, PAGAMENTO.pixCidade, fin.finalVal);
+    document.getElementById("pay-pop-totals").innerHTML = buildTotalsHtml(fin);
+    const pdNote = activePaddockCard ? `<div style="font-size:11px;color:#fbbf24;text-align:left;background:#140e07;border:1px solid var(--orange);border-radius:8px;padding:7px 9px;">🏆 <strong>${esc(activePaddockCard.recompensa)}</strong> (${activePaddockCard.destino === "CHAPA" ? "BRINDE COZINHA/CHAPA" : `${activePaddockCard.pct}% OFF`}) será impresso na comanda.</div>` : "";
+    if (isCardPayment(payMethod)) {
+      const pbUrl = getPagBankCheckoutUrl({ id:"PREVIEW", total:fin.finalVal });
+      document.getElementById("pay-pop-slot").innerHTML = `${pdNote}<div class="pay-box" style="border-color:var(--orange);"><strong style="font-size:12.5px;color:#fff;">💳 ${esc(payMethod)}</strong><span style="font-size:11.5px;color:var(--muted);">Ao finalizar, geraremos o link PagBank para pagamento online.</span>${pbUrl ? `<a class="btn-pagbank" href="${escAttr(pbUrl)}" target="_blank" rel="noopener">💳 PAGAR AGORA NO PAGBANK</a>` : ""}</div>`;
+    } else if (isPixPayment(payMethod)) {
+      document.getElementById("pay-pop-slot").innerHTML = `${pdNote}<div class="pay-box"><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR PIX</button></div>`;
+    } else {
+      document.getElementById("pay-pop-slot").innerHTML = `${pdNote}<div class="pay-box" style="border-color:var(--gold);"><strong style="font-size:12.5px;color:#fbbf24;">💵 PAGAMENTO EM DINHEIRO</strong><span style="font-size:11.5px;color:var(--muted);">Pagamento realizado diretamente na retirada.</span></div>`;
+    }
+    document.getElementById("payment-popup-bg").classList.add("open");
+  }
   function closePaymentPopup() { document.getElementById("payment-popup-bg").classList.remove("open"); }
 
   function readMyOrderIds() { try { const arr = JSON.parse(localStorage.getItem(MY_ORDERS_KEY)||"[]"); return Array.isArray(arr)?arr.filter(Boolean):[]; } catch (e) { return []; } }
@@ -1409,11 +1443,21 @@
   }
 
   function openOrderDonePopup(orderId, payMethod, orderObj) {
-    const idEl = document.getElementById("done-pop-id"), topIdEl = document.getElementById("done-top-order-id"), badgeEl = document.getElementById("done-pop-badge"), upsellEl = document.getElementById("done-guest-upsell"), sumEl = document.getElementById("done-pop-summary");
+    const idEl = document.getElementById("done-pop-id"), topIdEl = document.getElementById("done-top-order-id"), badgeEl = document.getElementById("done-pop-badge"), upsellEl = document.getElementById("done-guest-upsell"), sumEl = document.getElementById("done-pop-summary"), pbBtn = document.getElementById("done-pop-pagbank-btn");
     const txtId = "PEDIDO #" + String(orderId || "G-000000");
     if (idEl) idEl.textContent = txtId;
     if (topIdEl) topIdEl.textContent = txtId;
-    if (badgeEl) badgeEl.textContent = String(payMethod || "").toLowerCase().includes("pix") ? "⏳ PEDIDO RECEBIDO • AGUARDANDO PIX" : "✅ PEDIDO RECEBIDO • EM ANÁLISE";
+    const isCard = isCardPayment(payMethod), isPix = isPixPayment(payMethod);
+    if (badgeEl) {
+      if (isCard) badgeEl.textContent = "⏳ AGUARDANDO • CARTÃO";
+      else if (isPix) badgeEl.textContent = "⏳ PEDIDO RECEBIDO • AGUARDANDO PIX";
+      else badgeEl.textContent = "⏳ AGUARDANDO • DINHEIRO";
+    }
+    const pbUrl = isCard ? (orderObj?.pagbankUrl || getPagBankCheckoutUrl(orderObj)) : "";
+    if (pbBtn) {
+      if (isCard && pbUrl) { pbBtn.href = pbUrl; pbBtn.style.display = "flex"; }
+      else { pbBtn.href = "#"; pbBtn.style.display = "none"; }
+    }
     if (sumEl && orderObj) sumEl.innerHTML = `<div><strong style="color:#fff;">${esc(orderObj.servico || "Entrega")}</strong> • ${esc(orderObj.pagamento || "Pix")}</div><div>🍔 ${esc(orderObj.resumo || "")}</div><div style="color:#4ade80;font-weight:900;">Total: ${fmt(orderObj.total || 0)}</div>`;
     if (upsellEl) upsellEl.style.display = isClientLoggedIn() ? "none" : "flex";
     const pop = document.getElementById("order-done-popup-bg");
@@ -1422,7 +1466,6 @@
   function openWhatsAppFromDonePopup() { if (lastOrderWaUrl) window.open(lastOrderWaUrl,"_blank","noopener"); closeOrderDonePopup(); }
   function closeOrderDonePopup() { document.getElementById("order-done-popup-bg")?.classList.remove("open"); }
 
-  /* 3. Limpeza obrigatória da sacola ao finalizar pedido */
   async function finalizeAndDispatchOrder() {
     const orderId = "G-" + String(Date.now()).slice(-6);
     const cliNome = (document.getElementById("cust-name")?.value || "CLIENTE").trim().toUpperCase();
@@ -1436,7 +1479,8 @@
     const rawItems = Object.entries(cart).map(([id,q]) => { const it = MENU.find(x=>x.id===id); return it ? { id:it.id, name:it.name, price:it.price, qty:q } : null; }).filter(Boolean);
     const resumoItens = rawItems.map(i => `${i.qty}x ${i.name}`).join(" | ");
     const fin = calcCartFinancials();
-    const newOrder = { id:orderId, cliente:cliNome, whatsapp:cliFone, cep, bairro, regiao:(document.getElementById("freight-select")?.value || "").split("|")[1] || (orderMode === "retirada" ? "Retirada" : "Entrega"), enderecoCompleto:rua ? `${rua} - ${bairro}` : bairro, servico, pagamento:payMethod, itens:rawItems, resumo:resumoItens, paddockResumo:pdLines.join(" | "), subtotal:fin.sub, desconto:fin.disc, frete:fin.freightVal, total:fin.finalVal, status:"PENDENTE", etapa:"PENDENTE", data:isoToday(), hora:new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), ts:Date.now() };
+    const pagbankUrl = isCardPayment(payMethod) ? getPagBankCheckoutUrl({ id:orderId, total:fin.finalVal }) : "";
+    const newOrder = { id:orderId, cliente:cliNome, whatsapp:cliFone, cep, bairro, regiao:(document.getElementById("freight-select")?.value || "").split("|")[1] || (orderMode === "retirada" ? "Retirada" : "Entrega"), enderecoCompleto:rua ? `${rua} - ${bairro}` : bairro, servico, pagamento:payMethod, pagbankUrl, itens:rawItems, resumo:resumoItens, paddockResumo:pdLines.join(" | "), subtotal:fin.sub, desconto:fin.disc, frete:fin.freightVal, total:fin.finalVal, status:"PENDENTE", etapa:"PENDENTE", data:isoToday(), hora:new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), ts:Date.now() };
     const ids = readMyOrderIds(); ids.unshift(orderId); saveMyOrderIds(ids);
     writeMyOrdersCache([newOrder].concat(readMyOrdersCache().filter(x => x && x.id !== orderId)));
     admOrdersCache = sortOrdersNewestFirst([newOrder].concat(admOrdersCache.filter(x => x && x.id !== orderId)));
@@ -1444,6 +1488,7 @@
     if (document.getElementById("app-adm")?.classList.contains("active-view")) renderAdmLiveOrders();
     persistOrderToAdmBackend(newOrder, rawItems).then(r => { if (r && r.ok) { broadcastEcossistema("cardapio"); refreshAdmLive(false, true); } });
     if (activePaddockCard) { markPaddockCardConsumed(activePaddockCard.key, orderId); fetchJsonFast(API_URL, { action:"paddockConsumirCard", cpf:cleanCpf(loggedClientData?.cpf||""), cardKey:activePaddockCard.key, pedidoId:orderId, ptsCusto:activePaddockCard.ptsCusto, paddockResumo:pdLines.join(" | "), temCupom:!!activeCoupon, subtotal:fin.sub }, 10000).catch(() => null); }
+    lastOrderPagBankUrl = pagbankUrl;
     lastOrderWaUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(montarComandaCondicional(newOrder))}`;
     lastOrderMeta = newOrder;
     closePaymentPopup();
@@ -1453,7 +1498,6 @@
     openOrderDonePopup(orderId, payMethod, newOrder);
   }
 
-  /* 3. Meus Pedidos: status dinâmico por pagamento, linha data/valor alinhada à direita da barra */
   function normalizeOrderStatus(st, etapa) {
     const e = String(etapa || "").toUpperCase();
     if (e.includes("CANCEL")) return "CANCELADO";
@@ -1506,7 +1550,8 @@
       const idx = typeof orderPreviewStageMap[p.id] === "number" ? orderPreviewStageMap[p.id] : baseIdx;
       const pct = isDone ? 100 : Math.round((idx / (STAGE_ORDER.length - 1)) * 100);
       const waMsg = encodeURIComponent(`Olá GARDO BURGER! Gostaria de atualizar sobre meu pedido *${p.id}*.`);
-      return `<div class="trk-stage-card ${isDone ? "is-done" : ""}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><strong style="font-size:13.5px; color:#fff;">#${esc(p.id)} • ${esc(p.servico || "Entrega")}</strong><span class="adm-cup-badge ${normSt === "CANCELADO" ? "off" : "on"}">${esc(p.status || "PENDENTE")}</span></div>${renderStageStepperHtml(p.status, p)}<div class="trk-meta">${p.resumo ? `<div>🍔 ${esc(p.resumo)}</div>` : ""}${p.paddockResumo ? `<div style="color:var(--gold);">🏆 ${esc(p.paddockResumo)}</div>` : ""}<div class="trk-meta-row"><span>📅 ${fmtDataBr(p.data)} ${esc(p.hora || "")}</span><span class="trk-meta-price">${fmt(p.total || 0)}</span></div></div><div class="trk-progress-wrap" role="button" tabindex="0" onclick="cycleOrderProgressPreview('${escJs(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cycleOrderProgressPreview('${escJs(p.id)}');}"><div class="trk-progress-head"><span>${isDone ? "✓ Pedido entregue" : `Progresso: ${getStageLabelForOrder(STAGE_ORDER[idx], p)}`}</span><span style="color:${isDone ? "#4ade80" : "var(--gold)"};">${pct}%</span></div><div class="trk-progress-track"><div class="trk-progress-fill" style="width:${pct}%;"></div></div></div><a class="btn-sec" href="https://wa.me/${WHATSAPP_NUM}?text=${waMsg}" target="_blank" rel="noopener">💬 FALAR SOBRE ESTE PEDIDO</a></div>`;
+      const pbUrl = (!isDone && normSt === "PENDENTE" && isCardPayment(p.pagamento)) ? (p.pagbankUrl || getPagBankCheckoutUrl(p)) : "";
+      return `<div class="trk-stage-card ${isDone ? "is-done" : ""}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><strong style="font-size:13.5px; color:#fff;">#${esc(p.id)} • ${esc(p.servico || "Entrega")}</strong><span class="adm-cup-badge ${normSt === "CANCELADO" ? "off" : "on"}">${esc(p.status || "PENDENTE")}</span></div>${renderStageStepperHtml(p.status, p)}<div class="trk-meta">${p.resumo ? `<div>🍔 ${esc(p.resumo)}</div>` : ""}${p.paddockResumo ? `<div style="color:var(--gold);">🏆 ${esc(p.paddockResumo)}</div>` : ""}<div class="trk-meta-row"><span>📅 ${fmtDataBr(p.data)} ${esc(p.hora || "")}</span><span class="trk-meta-price">${fmt(p.total || 0)}</span></div></div><div class="trk-progress-wrap" role="button" tabindex="0" onclick="cycleOrderProgressPreview('${escJs(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cycleOrderProgressPreview('${escJs(p.id)}');}"><div class="trk-progress-head"><span>${isDone ? "✓ Pedido entregue" : `Progresso: ${getStageLabelForOrder(STAGE_ORDER[idx], p)}`}</span><span style="color:${isDone ? "#4ade80" : "var(--gold)"};">${pct}%</span></div><div class="trk-progress-track"><div class="trk-progress-fill" style="width:${pct}%;"></div></div></div>${pbUrl ? `<a class="btn-pagbank" href="${escAttr(pbUrl)}" target="_blank" rel="noopener">💳 PAGAR AGORA NO PAGBANK</a>` : ""}<a class="btn-sec" href="https://wa.me/${WHATSAPP_NUM}?text=${waMsg}" target="_blank" rel="noopener">💬 FALAR SOBRE ESTE PEDIDO</a></div>`;
     }).join("");
   }
   async function atualizarPedidosOnline() {
