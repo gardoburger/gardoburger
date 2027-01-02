@@ -236,6 +236,7 @@
     .trk-stage-card.is-done .trk-step { border-color: rgba(34, 197, 94, 0.65); color: #4ade80; background: rgba(34, 197, 94, 0.12); animation: none; }
     .trk-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
     .trk-step { background: #08080c; border: 1px solid #24242e; border-radius: 9px; padding: 8px 6px; font-size: 9.5px; font-weight: 900; text-transform: uppercase; color: var(--muted); text-align: center; }
+    .trk-steps .trk-step:last-child { grid-column: 1 / -1; width: 100%; }
     .trk-step.done { border-color: rgba(34, 197, 94, 0.55); color: #4ade80; background: rgba(34, 197, 94, 0.08); }
     .trk-step.active { border-color: var(--orange); color: #fff; background: rgba(255, 79, 0, 0.16); animation: trkPulse 1.8s ease-in-out infinite; }
     .trk-meta { display: flex; flex-direction: column; align-items: stretch; gap: 5px; font-size: 11.5px; color: var(--muted); line-height: 1.38; width: 100%; }
@@ -673,10 +674,10 @@
 
       <div class="cart-block">
         <div class="cart-block-head"><span class="cart-block-title">🎟️ Cupom & Indicação</span><button type="button" class="cart-block-action" onclick="openBottomTab('cupons')">Ver cupons ›</button></div>
-        <div class="field"><label for="coupon-input"><span>CUPOM DESCONTO</span><button type="button" class="field-info-btn" aria-label="Como funciona a indicação" onclick="openReferralHelpModal()">ⓘ</button></label><input type="text" id="coupon-input" class="input upper-input" placeholder="DIGITE O CUPOM DESCONTO"></div>
+        <div class="field"><label for="coupon-input">CUPOM DESCONTO</label><input type="text" id="coupon-input" class="input upper-input" placeholder="DIGITE O CUPOM DESCONTO"></div>
         <div class="two-col"><button type="button" class="btn-del-fast" style="height:38px;" onclick="limparCupom()">🗑️ LIMPAR</button><button type="button" class="btn-orange" style="height:38px;" onclick="applyCoupon()">✅ APLICAR</button></div>
         <div id="coupon-msg" style="font-size:11.5px; font-weight:800; text-align:center;"></div>
-        <div class="field" style="border-top:1px solid #1e1e26; padding-top:9px; margin-top:2px;"><label for="referral-input">CÓDIGO DE INDICAÇÃO</label><input type="text" id="referral-input" class="input upper-input" placeholder="EX: GARDO-VIP"></div>
+        <div class="field" style="border-top:1px solid #1e1e26; padding-top:9px; margin-top:2px;"><label for="referral-input"><span>CÓDIGO DE INDICAÇÃO</span><button type="button" class="field-info-btn" aria-label="Como funciona a indicação" onclick="openReferralHelpModal()">ⓘ</button></label><input type="text" id="referral-input" class="input upper-input" placeholder="EX: GARDO-VIP"></div>
         <div class="two-col"><button type="button" class="btn-del-fast" style="height:38px;" onclick="clearReferralCode()">🗑️ LIMPAR</button><button type="button" class="btn-orange" style="height:38px;" onclick="applyReferralCode()">🤝 APLICAR</button></div>
         <div id="referral-msg" style="font-size:11.5px; font-weight:800; text-align:center;"></div>
       </div>
