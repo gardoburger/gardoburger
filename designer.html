@@ -1140,6 +1140,9 @@
     PUBLIC_DATA.menu = (data.menu || []).slice().sort((a, b) => Number(a.ordem ?? 9999) - Number(b.ordem ?? 9999));
     try { SITE_CFG = typeof data.config?.siteCustomConfig === "string" ? JSON.parse(data.config.siteCustomConfig) : (data.config?.siteCustomConfig || {}); } catch (e) { SITE_CFG = {}; }
     try { INST_DATA = typeof data.config?.gardoInstitucional === "string" ? JSON.parse(data.config.gardoInstitucional) : (data.config?.gardoInstitucional || {}); } catch (e) { INST_DATA = {}; }
+    if (Array.isArray(SITE_CFG.destaques) && SITE_CFG.destaques.length) {
+      PUBLIC_DATA.destaques = SITE_CFG.destaques.slice();
+    }
     if (Array.isArray(SITE_CFG.recentColors) && SITE_CFG.recentColors.length === 4) recentColors = SITE_CFG.recentColors.slice();
     itemStylesMap = (SITE_CFG.itemStyles && typeof SITE_CFG.itemStyles === "object") ? Object.assign({}, SITE_CFG.itemStyles) : {};
     customBlocksArr = Array.isArray(SITE_CFG.customBlocks) ? SITE_CFG.customBlocks.slice() : [];
@@ -1376,16 +1379,48 @@
       return `<div class="card"><div class="card-head"><h3>⭐ DESTAQUE ${idx+1}</h3><span class="badge-pill">${d.ativo?'ATIVO':'OCULTO'}</span></div><div class="row-3"><div class="field"><label>Status</label><select id="d-ativo-${idx}"><option value="true" ${d.ativo?'selected':''}>Ativo</option><option value="false" ${!d.ativo?'selected':''}>Oculto</option></select></div><div class="field"><label>Formato</label><select id="d-tipo-${idx}"><option value="anuncio" ${d.tipoAcao==='anuncio'||d.tipoAcao==='link'?'selected':''}>Anúncio</option><option value="item" ${d.tipoAcao==='item'?'selected':''}>Combo/Item</option><option value="cupom" ${d.tipoAcao==='cupom'?'selected':''}>Cupom</option></select></div><div class="field"><label>Tag</label><input type="text" id="d-tag-${idx}" class="input upper-input" value="${esc(d.tag)}"></div></div><div class="grid-2"><div class="field"><label>Título</label><input type="text" id="d-tit-${idx}" class="input upper-input" value="${esc(d.titulo)}"></div><div class="field"><label>Botão</label><input type="text" id="d-btn-${idx}" class="input upper-input" value="${esc(d.btnTexto||'ACESSAR')}"></div></div><div class="field"><label>Descrição</label><input type="text" id="d-desc-${idx}" class="input upper-input" value="${esc(d.desc)}"></div><div class="grid-2"><div class="field"><label>Link / ID / Cupom</label><input type="text" id="d-val-${idx}" class="input" value="${esc(d.valorAcao)}"></div><div class="field"><label>Imagem ImgBB</label><input type="text" id="raw-${slot}" class="input" value="${esc(m.cleanUrl)}" oninput="handleImgBBInput('${slot}')"><input type="hidden" id="url-${slot}" value="${esc(d.img||'')}"></div></div><div class="row-2"><button type="button" class="g-btn orange" onclick="salvarDestaque('${escJs(d.id)}', ${idx})">💾 SALVAR</button><button type="button" class="g-btn red" onclick="excluirDestaque('${escJs(d.id)}', ${idx})">🗑️ OCULTAR</button></div></div>`;
     }).join("");
   }
-  async function salvarDestaque(id, idx) {
+  async function persistirDestaquesNoBackend_(destId, idx, itemData, msgSucesso) {
     if (!Array.isArray(PUBLIC_DATA.destaques)) PUBLIC_DATA.destaques = [];
+    const current = [0, 1].map(i => Object.assign({ id: "destaque-" + (i + 1), ativo: false, tipoAcao: "anuncio", tag: "", titulo: "", desc: "", btnTexto: "ACESSAR", valorAcao: "", img: "", seloIlustrativa: false }, PUBLIC_DATA.destaques[i] || {}));
+    current[idx] = Object.assign({}, current[idx], itemData, { id: destId });
+    PUBLIC_DATA.destaques = current;
+
+    SITE_CFG = buildSiteCfgFromDom();
+    INST_DATA = buildInstFromDom();
+    SITE_CFG.destaques = current.slice();
+
+    setSyncStatus("syncing");
+    const r = await apiPost({
+      action: "updateConfigBatch",
+      items: {
+        siteCustomConfig: JSON.stringify(SITE_CFG),
+        gardoInstitucional: JSON.stringify(INST_DATA)
+      }
+    });
+    if (!r?.ok) {
+      const motivo = r?.error || r?.message || (r?.status ? `HTTP ${r.status}` : "Falha no servidor");
+      console.error("persistirDestaquesNoBackend_ falhou:", destId, r);
+      setSyncStatus("err");
+      toast(`ERRO AO SALVAR: ${motivo}`, true);
+      return false;
+    }
+    PUBLIC_DATA.config = PUBLIC_DATA.config || {};
+    PUBLIC_DATA.config.siteCustomConfig = JSON.stringify(SITE_CFG);
+    PUBLIC_DATA.config.gardoInstitucional = JSON.stringify(INST_DATA);
+    renderDestaques();
+    broadcastEcossistema();
+    setSyncStatus("ok");
+    toast(msgSucesso);
+    return true;
+  }
+  async function salvarDestaque(id, idx) {
     const slot = "dest-" + idx;
     const st = IMG_SLOTS_STATE[slot];
     const rawImg = document.getElementById("raw-" + slot)?.value || "";
     const hidImg = document.getElementById("url-" + slot)?.value || "";
     const finalImg = st && st.cleanUrl ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : (extractImgBB(rawImg) || hidImg.trim());
-    const destId = String(id || PUBLIC_DATA.destaques[idx]?.id || ("destaque-" + (idx + 1))).trim();
-    const payload = {
-      action: "updateDestaque",
+    const destId = String(id || PUBLIC_DATA.destaques?.[idx]?.id || ("destaque-" + (idx + 1))).trim();
+    const itemData = {
       id: destId,
       ativo: document.getElementById("d-ativo-" + idx).value === "true",
       tag: document.getElementById("d-tag-" + idx).value.trim().toUpperCase(),
@@ -1397,36 +1432,13 @@
       img: finalImg,
       seloIlustrativa: false
     };
-    const r = await apiPost(payload);
-    if (!r?.ok) {
-      const motivo = r?.error || r?.message || (r?.status ? `HTTP ${r.status}` : "Falha no servidor");
-      console.error("salvarDestaque falhou:", destId, payload, r);
-      toast(`ERRO AO SALVAR: ${motivo}`, true);
-      return;
-    }
-    PUBLIC_DATA.destaques[idx] = Object.assign({}, PUBLIC_DATA.destaques[idx] || {}, payload, { id: destId });
-    renderDestaques();
-    broadcastEcossistema();
-    setSyncStatus("ok");
-    toast("DESTAQUE SALVO!");
+    await persistirDestaquesNoBackend_(destId, idx, itemData, "DESTAQUE SALVO!");
   }
   async function excluirDestaque(id, idx) {
     if (!confirm("Ocultar destaque?")) return;
-    if (!Array.isArray(PUBLIC_DATA.destaques)) PUBLIC_DATA.destaques = [];
-    const destId = String(id || PUBLIC_DATA.destaques[idx]?.id || ("destaque-" + (idx + 1))).trim();
-    const p = { action: "updateDestaque", id: destId, ativo: false, titulo: "", desc: "", tag: "", btnTexto: "", valorAcao: "", img: "" };
-    const r = await apiPost(p);
-    if (!r?.ok) {
-      const motivo = r?.error || r?.message || (r?.status ? `HTTP ${r.status}` : "Falha no servidor");
-      console.error("excluirDestaque falhou:", destId, r);
-      toast(`ERRO AO SALVAR: ${motivo}`, true);
-      return;
-    }
-    PUBLIC_DATA.destaques[idx] = Object.assign({}, PUBLIC_DATA.destaques[idx] || { id: destId }, p);
-    renderDestaques();
-    broadcastEcossistema();
-    setSyncStatus("ok");
-    toast("DESTAQUE OCULTO!");
+    const destId = String(id || PUBLIC_DATA.destaques?.[idx]?.id || ("destaque-" + (idx + 1))).trim();
+    const itemData = { id: destId, ativo: false, titulo: "", desc: "", tag: "", btnTexto: "", valorAcao: "", img: "" };
+    await persistirDestaquesNoBackend_(destId, idx, itemData, "DESTAQUE OCULTO!");
   }
 
   function limparFormBlock() { ["cb-id","cb-badge","cb-title","cb-body","cb-btn-txt","cb-btn-val","cb-img"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; }); setColorProValue("cbBorder", "#FF4F00", false); }
