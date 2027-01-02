@@ -83,7 +83,7 @@
     .frozen-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .emp-cmd-btn, .btn-back-priv { background: var(--orange); color: #fff; border: 1.5px solid #ff8c52; padding: 0 11px; border-radius: 9px; font-size: 11px; text-transform: uppercase; gap: 5px; flex-shrink: 0; min-height: 34px; height: 34px; white-space: nowrap; }
 
-    /* 1. Página Gardo / Perfil (#app-empresa) — Restauração fiel ao vídeo */
+    /* Página Gardo (#app-empresa) */
     #app-empresa .frozen-header { background: rgba(10, 10, 14, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 79, 0, 0.42); padding: 7px 10px; }
     #app-empresa .frozen-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     #app-empresa .scroll-body { padding: 0 10px calc(74px + env(safe-area-inset-bottom, 0px)); }
@@ -140,7 +140,7 @@
     .emp-chef-card { background: linear-gradient(165deg, #15151b 0%, #0d0d11 100%); border: 1px solid rgba(255,79,0,0.36); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 13px; align-items: start; text-align: left; box-shadow: 0 10px 28px rgba(0,0,0,0.55); }
     @media (max-width: 740px) { .emp-chef-card { grid-template-columns: 1fr; } }
     .emp-chef-info { display: flex; flex-direction: column; gap: 8px; }
-    .emp-chef-info h3 { font-size: 13.5px; text-transform: uppercase; color: var(--gold); letter-spacing: 0.4px; line-height: 1.3; }
+    .emp-chef-info h3 { font-size: 13.5px; text-transform: uppercase; color: var(--orange); letter-spacing: 0.4px; line-height: 1.3; }
     .emp-chef-info p { font-size: 12.5px; color: #d4d4de; font-weight: 400; line-height: 1.56; }
     .emp-chef-photo { width: 100%; height: 180px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #08080a; display: none; margin-bottom: 8px; }
     .emp-chef-photo.show { display: block; }
@@ -149,12 +149,12 @@
     .emp-chef-kpi { background: #08080a; border: 1px solid var(--border); border-radius: 9px; padding: 9px 6px; text-align: center; }
     .emp-chef-kpi-val { font-family: var(--font-f1); font-size: 15.5px; color: var(--orange); }
     .emp-chef-kpi-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; margin-top: 2px; font-weight: 800; }
-    .emp-priv-card { width: 100%; text-align: left; margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 12px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; color: #ffffff; }
-    .emp-priv-left { display: flex; align-items: center; gap: 10px; flex: 1 1 220px; }
+    .emp-priv-card { width: 100%; text-align: center; margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; color: #ffffff; }
+    .emp-priv-left { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; width: 100%; }
     .emp-priv-ico { width: 34px; height: 34px; min-width: 34px; border-radius: 9px; background: #08080a; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .emp-priv-t { font-size: 12px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
     .emp-priv-s { font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 2px; line-height: 1.3; }
-    .emp-priv-btn { background: var(--surface-2); color: #ffffff; border: 1px solid var(--orange); padding: 0 12px; height: 32px; min-height: 32px; border-radius: 8px; font-size: 10px; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
+    .emp-priv-btn { background: var(--orange); color: #ffffff; border: 1px solid #ff8c52; padding: 0 18px; height: 36px; min-height: 36px; border-radius: 9px; font-size: 11px; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; margin: 0 auto; }
     .emp-footer-bar { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); text-align: center; font-size: 10.5px; color: var(--muted); }
 
     @keyframes gardoDotPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 79, 0, 0.75); } 50% { transform: scale(1.25); box-shadow: 0 0 0 7px rgba(255, 79, 0, 0); } }
@@ -372,16 +372,16 @@
     .addr-suggest-list.show { display: flex; }
     .addr-suggest-item { background: transparent; border: none; border-bottom: 1px solid #22222a; color: #f4f4f5; padding: 9px 11px; text-align: left; justify-content: flex-start; font-size: 12.5px; font-weight: 700; min-height: 38px; border-radius: 0; }
 
-    /* 2. Itens da sacola: valor total abaixo do preço unitário, alinhado e em #FF4F00 */
-    .cart-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meta ctrl" "rm rm"; align-items: center; gap: 8px 10px; padding: 8px 0; border-bottom: 1px solid #1e1e26; font-weight: 900; }
-    .cart-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .cart-item-meta { grid-area: meta; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
-    .cart-item-name { font-size: 13px; color: #fff; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .cart-item-subprices { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
-    .cart-item-unit { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .cart-item-price { font-size: 13.5px; color: var(--orange); font-weight: 900; white-space: nowrap; }
-    .cart-item-ctrl { grid-area: ctrl; display: inline-flex; align-items: center; gap: 6px; background: #07070a; border: 1px solid var(--orange); border-radius: 8px; padding: 2px 6px; width: fit-content; }
-    .cart-item-rm { grid-area: rm; justify-self: end; background: rgba(239,68,68,0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); border-radius: 8px; min-height: 30px; height: 30px; padding: 0 9px; font-size: 11px; }
+    /* 2. Itens da sacola: Marcação Verde (100% largura) + Rosa (unitário e total alinhados em #FF4F00) */
+    .cart-item { display: flex; flex-direction: column; gap: 7px; padding: 10px 11px; margin-bottom: 8px; background: linear-gradient(160deg, #14141a 0%, #0b0b0f 100%); border: 1px solid rgba(255,79,0,0.3); border-radius: 12px; font-weight: 900; }
+    .cart-item:last-child { margin-bottom: 0; }
+    .cart-item-name { width: 100%; font-size: 13px; color: #fff; text-transform: uppercase; line-height: 1.25; text-align: left; }
+    .cart-item-subprices { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cart-item-unit { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .cart-item-price { font-size: 14px; color: var(--orange); font-weight: 900; white-space: nowrap; }
+    .cart-item-foot { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cart-item-ctrl { display: inline-flex; align-items: center; gap: 6px; background: #07070a; border: 1px solid var(--orange); border-radius: 8px; padding: 2px 6px; }
+    .cart-item-rm { background: rgba(239,68,68,0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); border-radius: 8px; min-height: 30px; height: 30px; padding: 0 11px; font-size: 11px; }
 
     .field { display: flex; flex-direction: column; gap: 3px; width: 100%; min-width: 0; position: relative; }
     .field label { font-size: 10px; color: #d4d4de; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; display: flex; justify-content: space-between; align-items: center; gap: 4px; }
@@ -404,16 +404,17 @@
     .totals { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; width: 100%; }
     .totals-row.grand { border-top: 1px solid var(--border); padding-top: 6px; margin-top: 1px; font-size: 16px; color: #fff; font-weight: 900; display: flex; justify-content: space-between; }
 
-    /* 3. Cabeçalho fixo superior em linha única e proteção contra corte do número do pedido */
+    /* 3. Cabeçalho fixo superior em 2 linhas organizadas, sem reticências */
     .item-modal-bg, .adm-login-bg, .dyn-popup-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.94); z-index: 9990; display: none; pointer-events: none; align-items: center; justify-content: center; padding: 10px 12px; }
     .item-modal-bg.open, .adm-login-bg.open, .dyn-popup-bg.open { display: flex; pointer-events: auto; }
     .item-modal-card, .adm-login-box, .dyn-popup-card { position: relative; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; max-width: 450px; width: 100%; max-height: 92dvh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
     .dyn-popup-card.popup-refined { max-width: 430px; max-height: min(93dvh, 780px); border-radius: 18px; background: linear-gradient(175deg, #16161c 0%, #0b0b0f 100%); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.94); }
-    .dyn-modal-topbar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 8px; padding: 10px 12px; background: #0d0d12; border-bottom: 1px solid var(--border); z-index: 25; }
-    .dyn-modal-title { font-family: var(--font-title); font-size: 11.5px; color: var(--gold); text-transform: uppercase; flex: 1; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .popup-refined .dyn-modal-topbar { padding: 10px 14px; background: rgba(12, 12, 16, 0.98); border-bottom: 1px solid rgba(255, 79, 0, 0.28); }
-    .dyn-modal-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 9px; text-align: left; scroll-padding-top: 16px; }
-    .popup-refined .dyn-modal-scroll { padding: 14px 13px 13px; gap: 9px; }
+    .dyn-modal-topbar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 13px; background: #0d0d12; border-bottom: 1.5px solid rgba(255, 79, 0, 0.45); z-index: 30; }
+    .dyn-modal-title-stack { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; text-align: left; }
+    .dyn-modal-title { font-family: var(--font-title); font-size: 11.5px; color: var(--gold); text-transform: uppercase; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
+    .dyn-modal-subtitle { font-size: 10.5px; font-weight: 800; color: #fff; letter-spacing: 0.4px; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
+    .popup-refined .dyn-modal-topbar { padding: 10px 14px; background: rgba(12, 12, 16, 0.98); }
+    .dyn-modal-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 9px; text-align: left; scroll-padding-top: 20px; }
     .dyn-popup-card.pay-dyn { overflow: hidden; }
     .pay-dyn-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 13px 10px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
     .pay-dyn-footer { flex-shrink: 0; padding: 9px 13px 11px; border-top: 1px solid var(--border); background: #0d0d11; display: flex; flex-direction: column; gap: 6px; }
@@ -425,7 +426,7 @@
     .cs-item-name { font-size: 12.5px; font-weight: 900; color: #fff; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .cs-item-price { font-size: 13px; font-weight: 900; color: var(--gold); white-space: nowrap; }
     .cs-add-btn { flex: 0 0 auto; min-width: 106px; height: 36px; min-height: 36px; padding: 0 12px; border-radius: 9px; font-size: 11px; white-space: nowrap; }
-    .done-hero-id { font-family: var(--font-title); font-size: clamp(15px, 4.4vw, 20px); color: #fff; letter-spacing: 0.6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; scroll-margin-top: 16px; }
+    .done-hero-id { font-family: var(--font-title); font-size: clamp(16px, 4.6vw, 21px); color: #fff; letter-spacing: 0.8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; scroll-margin-top: 22px; }
     .done-summary-box { background: #09090d; border: 1px solid rgba(255,255,255,0.1); border-left: 3.5px solid var(--green); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; text-align: left; font-size: 12px; color: var(--muted); }
     .done-upsell-card { display: flex; flex-direction: column; gap: 8px; background: linear-gradient(155deg, rgba(255,79,0,0.12) 0%, #09090d 75%); border: 1px solid rgba(255,79,0,0.45); border-radius: 13px; padding: 10px 12px; text-align: center; }
     .done-btn-nowrap { white-space: nowrap; font-size: 12px; padding: 0 12px; }
@@ -462,7 +463,7 @@
     <div class="dyn-popup-card popup-refined" style="border-color:var(--orange);" onpointerdown="pauseCrossSellTimer()">
       <div class="cs-timer-bar"><div class="cs-timer-fill" id="cs-timer-fill"></div></div>
       <div class="dyn-modal-topbar">
-        <span class="dyn-modal-title">🔥 TURBINE • <span id="cs-sec-lbl">10s</span></span>
+        <div class="dyn-modal-title-stack"><span class="dyn-modal-title">🔥 TURBINE</span><span class="dyn-modal-subtitle">Tempo restante: <span id="cs-sec-lbl">10s</span></span></div>
         <button type="button" class="item-modal-x" aria-label="Fechar" onclick="proceedAfterCrossSell()">✕</button>
       </div>
       <div class="dyn-modal-scroll" style="text-align:center;">
@@ -476,7 +477,7 @@
 
   <div class="dyn-popup-bg" id="print-share-modal" onclick="if(event.target===this) closePrintShareModal()">
     <div class="dyn-popup-card" style="border-color:var(--orange);">
-      <div class="dyn-modal-topbar"><span class="dyn-modal-title">🖨️ COMANDA GERADA</span><button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePrintShareModal()">✕</button></div>
+      <div class="dyn-modal-topbar"><div class="dyn-modal-title-stack"><span class="dyn-modal-title">🖨️ COMANDA GERADA</span><span class="dyn-modal-subtitle">Compartilhamento WhatsApp</span></div><button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePrintShareModal()">✕</button></div>
       <div class="dyn-modal-scroll" style="text-align:center;">
         <span class="confirm-badge" id="print-share-badge">🖨️ COMANDA GERADA</span>
         <h3 style="font-family:var(--font-title); font-size:14px; color:#fff;">ENVIAR COMANDA AO CLIENTE?</h3>
@@ -492,7 +493,7 @@
     <div class="dyn-popup-card popup-refined" style="border-color:var(--orange);" onpointerdown="pauseWelcomeTimer()">
       <div class="cs-timer-bar"><div class="cs-timer-fill" id="wp-timer-fill"></div></div>
       <div class="dyn-modal-topbar">
-        <span class="dyn-modal-title">🏆 PADDOCK • <span id="wp-sec-lbl">10s</span></span>
+        <div class="dyn-modal-title-stack"><span class="dyn-modal-title">🏆 PADDOCK</span><span class="dyn-modal-subtitle">Fecha em <span id="wp-sec-lbl">10s</span></span></div>
         <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeWelcomePaddockPopup()">✕</button>
       </div>
       <div class="dyn-modal-scroll" style="text-align:center; gap:10px;">
@@ -508,7 +509,7 @@
 
   <div class="dyn-popup-bg" id="payment-popup-bg" onclick="if(event.target===this) closePaymentPopup()">
     <div class="dyn-popup-card pay-dyn" style="border-color:var(--green);">
-      <div class="dyn-modal-topbar"><span class="dyn-modal-title" style="color:#4ade80;">💳 PAGAMENTO DO PEDIDO</span><button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePaymentPopup()">✕</button></div>
+      <div class="dyn-modal-topbar"><div class="dyn-modal-title-stack"><span class="dyn-modal-title" style="color:#4ade80;">💳 PAGAMENTO DO PEDIDO</span><span class="dyn-modal-subtitle">Confirmação Pix / Cartão</span></div><button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePaymentPopup()">✕</button></div>
       <div class="pay-dyn-scroll">
         <div class="totals" id="pay-pop-totals" style="background:#07070a; border:1px solid var(--border); border-radius:10px; padding:8px 10px;"></div>
         <div id="pay-pop-slot" style="width:100%;"></div>
@@ -524,7 +525,7 @@
   <div class="dyn-popup-bg" id="order-done-popup-bg" onclick="if(event.target===this) closeOrderDonePopup()">
     <div class="dyn-popup-card popup-refined" style="border-color:var(--orange);">
       <div class="dyn-modal-topbar">
-        <span class="dyn-modal-title">✅ PEDIDO CONFIRMADO</span>
+        <div class="dyn-modal-title-stack"><span class="dyn-modal-title">✅ PEDIDO CONFIRMADO</span><span class="dyn-modal-subtitle" id="done-top-order-id">PEDIDO #G-000000</span></div>
         <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeOrderDonePopup()">✕</button>
       </div>
       <div class="dyn-modal-scroll" style="text-align:center; gap:9px;">
@@ -545,11 +546,11 @@
     </div>
   </div>
 
-  <!-- Pop-up de mensagens com X fixo no topo + Editar/Excluir/Criar Extras -->
+  <!-- Pop-up de mensagens com cabeçalho em 2 linhas + CRUD completo -->
   <div class="dyn-popup-bg" id="extra-msg-modal" onclick="if(event.target===this) closeExtraMsgModal()">
     <div class="dyn-popup-card" style="border-color:var(--orange); max-width:460px;">
       <div class="dyn-modal-topbar">
-        <span class="dyn-modal-title">📨 MENSAGENS • <span id="extra-msg-target-lbl">PEDIDO</span></span>
+        <div class="dyn-modal-title-stack"><span class="dyn-modal-title">📨 MENSAGENS</span><span class="dyn-modal-subtitle">PEDIDO • <span id="extra-msg-target-lbl">PEDIDO</span></span></div>
         <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeExtraMsgModal()">✕</button>
       </div>
       <div class="dyn-modal-scroll" id="extra-msg-modal-scroll">
@@ -559,6 +560,7 @@
             <button type="button" id="extra-msg-cancel-edit" class="btn-link-subtle" style="display:none;" onclick="cancelEditExtraMsgModal()">Cancelar edição</button>
           </div>
           <input type="hidden" id="extra-msg-edit-idx" value="">
+          <input type="hidden" id="extra-msg-std-key" value="">
           <div class="field"><label for="modal-extra-title">TÍTULO *</label><input type="text" id="modal-extra-title" class="input input-compact upper-input" placeholder="EX: AVISO DE ATRASO / BRINDE"></div>
           <div class="field"><label for="modal-extra-text">TEXTO *</label><textarea id="modal-extra-text" class="input" placeholder="Use {NOME} e {PEDIDO}..."></textarea></div>
           <div class="two-col">
@@ -574,7 +576,7 @@
 
   <div class="dyn-popup-bg" id="adm-edit-cupom-modal" onclick="if(event.target===this) admFecharModalCupom()">
     <div class="dyn-popup-card" style="border-color:var(--orange);">
-      <div class="dyn-modal-topbar"><span class="dyn-modal-title">✏️ EDITAR CUPOM • <span id="adm-ed-cup-lbl"></span></span><button type="button" class="item-modal-x" aria-label="Fechar" onclick="admFecharModalCupom()">✕</button></div>
+      <div class="dyn-modal-topbar"><div class="dyn-modal-title-stack"><span class="dyn-modal-title">✏️ EDITAR CUPOM</span><span class="dyn-modal-subtitle" id="adm-ed-cup-lbl"></span></div><button type="button" class="item-modal-x" aria-label="Fechar" onclick="admFecharModalCupom()">✕</button></div>
       <div class="dyn-modal-scroll">
         <input type="hidden" id="adm-ed-cup-old">
         <div class="two-col">
@@ -599,7 +601,7 @@
 
   <div class="dyn-popup-bg" id="reset-pass-modal" onclick="if(event.target===this) closeResetPassModal()">
     <div class="dyn-popup-card" style="border-color:var(--orange);">
-      <div class="dyn-modal-topbar"><span class="dyn-modal-title">🔑 REDEFINIR SENHA</span><button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeResetPassModal()">✕</button></div>
+      <div class="dyn-modal-topbar"><div class="dyn-modal-title-stack"><span class="dyn-modal-title">🔑 REDEFINIR SENHA</span><span class="dyn-modal-subtitle">Clube Paddock Gardo</span></div><button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeResetPassModal()">✕</button></div>
       <div class="dyn-modal-scroll">
         <p style="font-size:12px; color:var(--muted); text-align:center;">Informe seu CPF e o WhatsApp cadastrado para criar uma nova senha:</p>
         <div class="field"><label for="rs-cpf">CPF *</label><input type="tel" id="rs-cpf" maxlength="14" placeholder="000.000.000-00" oninput="maskCpf(this)"></div>
@@ -612,7 +614,7 @@
 
   <div class="dyn-popup-bg" id="paddock-help-modal" onclick="if(event.target===this) closePaddockHelp()">
     <div class="dyn-popup-card" style="border-color:var(--orange); max-width:380px;">
-      <div class="dyn-modal-topbar"><span class="dyn-modal-title">ⓘ CLUBE PADDOCK</span><button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePaddockHelp()">✕</button></div>
+      <div class="dyn-modal-topbar"><div class="dyn-modal-title-stack"><span class="dyn-modal-title">ⓘ CLUBE PADDOCK</span><span class="dyn-modal-subtitle">Regras de Indicação</span></div><button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePaddockHelp()">✕</button></div>
       <div class="dyn-modal-scroll">
         <h3 id="pd-help-title" style="font-family:var(--font-accent); font-size:15px; color:#fff; font-weight:900;">TÍTULO</h3>
         <div id="pd-help-body" style="font-size:13px; color:#d4d4de; line-height:1.5;"></div>
@@ -765,7 +767,7 @@
         <h2 class="emp-sec-outer">ENGENHARIA GARDO BURGER</h2>
         <div class="emp-grid-3" id="v-eng-grid"></div>
         <h2 class="emp-sec-outer">O CHEF & A CURADORIA</h2>
-        <div class="emp-chef-card"><div class="emp-chef-info"><h3 id="v-chef-title">ALAN LIZARDO</h3><p id="v-chef-p1"></p></div><div><div class="emp-chef-photo" id="v-chef-photo-box"><img id="v-chef-img" src="" alt="Chef GARDO BURGER"></div><div class="emp-chef-kpis"><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">100%</div><div class="emp-chef-kpi-lbl">Blend Artesanal</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">0%</div><div class="emp-chef-kpi-lbl">Conservantes</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">7 KM</div><div class="emp-chef-kpi-lbl">Entrega Expressa</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">18H30</div><div class="emp-chef-kpi-lbl">Qua a Domingo</div></div></div></div></div>
+        <div class="emp-chef-card"><div class="emp-chef-info"><h3 id="v-chef-title" style="color:var(--orange);">ALAN LIZARDO</h3><p id="v-chef-p1"></p></div><div><div class="emp-chef-photo" id="v-chef-photo-box"><img id="v-chef-img" src="" alt="Chef GARDO BURGER"></div><div class="emp-chef-kpis"><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">100%</div><div class="emp-chef-kpi-lbl">Blend Artesanal</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">0%</div><div class="emp-chef-kpi-lbl">Conservantes</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">7 KM</div><div class="emp-chef-kpi-lbl">Entrega Expressa</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">18H30</div><div class="emp-chef-kpi-lbl">Qua a Domingo</div></div></div></div></div>
         <button type="button" class="emp-priv-card" onclick="openAppView('privacy')"><div class="emp-priv-left"><div class="emp-priv-ico">🔒</div><div><div class="emp-priv-t">SEGURANÇA & POLÍTICA DE PRIVACIDADE (LGPD)</div><div class="emp-priv-s">Transparência total sobre seus dados.</div></div></div><span class="emp-priv-btn">🔒 LER POLÍTICA →</span></button>
         <footer class="emp-footer-bar">GARDO BURGER • Setor Urias Magalhães, Goiânia - GO</footer>
       </div>
@@ -892,7 +894,7 @@
     </div>
   </div>
 
-  <div class="adm-login-bg" id="adm-login-bg" onclick="if(event.target===this) closeAdmAuth()"><div class="adm-login-box"><div class="dyn-modal-topbar"><span class="dyn-modal-title">🔐 ACESSO ADM</span><button type="button" class="item-modal-x" onclick="closeAdmAuth()">✕</button></div><div class="dyn-modal-scroll"><div class="field"><label for="adm-pin-input">SENHA</label><div class="pass-wrap"><input type="password" id="adm-pin-input" class="input" onkeydown="if(event.key==='Enter') unlockAdmCentral()"><button type="button" class="pass-eye" onclick="togglePassEye('adm-pin-input', this)">👁️</button></div></div><button type="button" class="btn-orange" onclick="unlockAdmCentral()">🔓 ENTRAR</button></div></div></div>
+  <div class="adm-login-bg" id="adm-login-bg" onclick="if(event.target===this) closeAdmAuth()"><div class="adm-login-box"><div class="dyn-modal-topbar"><div class="dyn-modal-title-stack"><span class="dyn-modal-title">🔐 ACESSO ADM</span><span class="dyn-modal-subtitle">Painel Operacional</span></div><button type="button" class="item-modal-x" onclick="closeAdmAuth()">✕</button></div><div class="dyn-modal-scroll"><div class="field"><label for="adm-pin-input">SENHA</label><div class="pass-wrap"><input type="password" id="adm-pin-input" class="input" onkeydown="if(event.key==='Enter') unlockAdmCentral()"><button type="button" class="pass-eye" onclick="togglePassEye('adm-pin-input', this)">👁️</button></div></div><button type="button" class="btn-orange" onclick="unlockAdmCentral()">🔓 ENTRAR</button></div></div></div>
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwZnQmtLhPGf4YXtMZhIgCYESxwVCVW07YGwhfREEWLRH5vA1v3XqGZcot8FkHekwxr/exec";
@@ -901,7 +903,7 @@
   const LOJA_GEO = { lat: -16.6432, lng: -49.2869, nome: "GARDO BURGER", end: "Rua Tupi, Qd 27 Lt 23, Setor Urias Magalhaes, Goiania - GO" };
   const ORDEM_CATS = ["Ofertas", "Os Lendários", "Pole Position", "Pit Stop", "Fritas & Adicionais", "Bebidas"];
   const CAT_ICONS = { "Ofertas": "🔥", "Os Lendários": "👑", "Pole Position": "🏁", "Pit Stop": "⏱️", "Fritas & Adicionais": "🍟", "Bebidas": "🥤" };
-  const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", MY_ORDERS_KEY = "gardo_my_orders_v1", MY_ORDERS_CACHE_KEY = "gardo_my_orders_cache_v1", ADM_ORDERS_CACHE_KEY = "gardo_adm_orders_cache_v1", ADM_DELETED_KEY = "gardo_adm_deleted_ids_v1", SITE_CFG_CACHE_KEY = "gardo_site_cfg_cache_v1", PRINTED_ORDERS_KEY = "gardo_printed_orders_v1", PADDOCK_CLI_KEY = "gardo_paddock_auth_v2", ADM_SSO_KEY = "gardo_admin_pin_v1", WP_SEEN_KEY = "gardo_wp_seen_day", WP_SHOWN_ONCE_KEY = "gardo_wp_shown_once_v1", PADDOCK_CONSUMED_KEY = "gardo_paddock_consumed_v1", TRACK_TAB_KEY = "gardo_my_orders_subtab_v1";
+  const STORAGE_KEY = "gardo_burger_state_v3", CACHE_KEY = "gardo_sheet_cache_v1", SYNC_PULSE_KEY = "gardo_sync_ts", MY_ORDERS_KEY = "gardo_my_orders_v1", MY_ORDERS_CACHE_KEY = "gardo_my_orders_cache_v1", ADM_ORDERS_CACHE_KEY = "gardo_adm_orders_cache_v1", ADM_DELETED_KEY = "gardo_adm_deleted_ids_v1", SITE_CFG_CACHE_KEY = "gardo_site_cfg_cache_v1", PRINTED_ORDERS_KEY = "gardo_printed_orders_v1", PADDOCK_CLI_KEY = "gardo_paddock_auth_v2", ADM_SSO_KEY = "gardo_admin_pin_v1", WP_SEEN_KEY = "gardo_wp_seen_day", PADDOCK_CONSUMED_KEY = "gardo_paddock_consumed_v1", TRACK_TAB_KEY = "gardo_my_orders_subtab_v1";
   const ADM_POLL_MS = 4500;
 
   const CEP_FALLBACK_GOIANIA = {
@@ -1125,7 +1127,7 @@
   async function executarResetSenha() { const cpf = cleanCpf(document.getElementById("rs-cpf")?.value), whats = formatWhatsInputEl(document.getElementById("rs-whats"), true), novaSenha = (document.getElementById("rs-nova")?.value || "").trim(); if (!isValidCpf(cpf) || !isValidWhatsBR(whats) || novaSenha.length < 4) { toast("VERIFIQUE OS DADOS", true); return; } const r = await fetchJsonFast(API_URL, { action:"paddockResetSenha", cpf, whatsapp:whats, novaSenha }, 15000).catch(() => null); if (!r?.ok) { toast(r?.error || "ERRO AO REDEFINIR", true); return; } closeResetPassModal(); autenticarESincronizarPaddock(cpf, novaSenha, true); }
   function loadPaddockClienteAuto() { const saved = getSavedClientAuth(); if (saved) autenticarESincronizarPaddock(saved.cpf, saved.senha, false); }
   async function loginCpfPaddock() { const cpf = cleanCpf(document.getElementById("pd-login-cpf")?.value), senha = (document.getElementById("pd-login-pass")?.value || "").trim(); if (!isValidCpf(cpf) || !senha) { toast("CPF OU SENHA INVÁLIDOS", true); return; } await autenticarESincronizarPaddock(cpf, senha, true); }
-  async function cadastrarPaddockCliente() { const cpf = cleanCpf(document.getElementById("pd-cli-cpf")?.value), senha = (document.getElementById("pd-cli-pass")?.value || "").trim(), nome = (document.getElementById("pd-cli-name")?.value || "").trim().toUpperCase(), whatsapp = formatWhatsInputEl(document.getElementById("pd-cli-phone"), true); if (!isValidCpf(cpf) || senha.length < 4 || !nome || !isValidWhatsBR(whatsapp)) { toast("PREENCHA OS CAMPOS OBRIGATÓRIOS", true); return; } const r = await fetchJsonFast(API_URL, { action:"paddockCadastrarCliente", cpf, senha, nome, whatsapp }, 15000).catch(() => null); if (!r?.ok) { toast(r?.error || "ERRO AO CADASTRAR", true); return; } try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf, senha, whatsapp:r.cliente?.whatsapp || whatsapp })); localStorage.removeItem(WP_SHOWN_ONCE_KEY); } catch (e) {} renderPaddockProfile(r.cliente, r.extrato || [], false); }
+  async function cadastrarPaddockCliente() { const cpf = cleanCpf(document.getElementById("pd-cli-cpf")?.value), senha = (document.getElementById("pd-cli-pass")?.value || "").trim(), nome = (document.getElementById("pd-cli-name")?.value || "").trim().toUpperCase(), whatsapp = formatWhatsInputEl(document.getElementById("pd-cli-phone"), true); if (!isValidCpf(cpf) || senha.length < 4 || !nome || !isValidWhatsBR(whatsapp)) { toast("PREENCHA OS CAMPOS OBRIGATÓRIOS", true); return; } const r = await fetchJsonFast(API_URL, { action:"paddockCadastrarCliente", cpf, senha, nome, whatsapp }, 15000).catch(() => null); if (!r?.ok) { toast(r?.error || "ERRO AO CADASTRAR", true); return; } try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf, senha, whatsapp:r.cliente?.whatsapp || whatsapp })); } catch (e) {} renderPaddockProfile(r.cliente, r.extrato || [], false); }
   async function autenticarESincronizarPaddock(cpf, senha, showToast) { const box = document.getElementById("paddock-profile-box"); if (!box) return; box.style.display = "block"; box.innerHTML = `<div class="app-card" style="text-align:center;">⏳ Sincronizando Paddock...</div>`; const r = await fetchJsonFast(API_URL, { action:"paddockLoginCliente", cpf:cleanCpf(cpf), senha }, 15000).catch(() => null); if (!r?.ok) { box.style.display = "none"; toast(r?.error || "CPF OU SENHA INVÁLIDOS", true); if (!showToast) sairPaddockCliente(); return; } try { localStorage.setItem(PADDOCK_CLI_KEY, JSON.stringify({ cpf:cleanCpf(cpf), senha, whatsapp:r.cliente?.whatsapp || "" })); } catch (e) {} renderPaddockProfile(r.cliente, r.extrato || [], !!r.bloqueado); if (showToast) toast("BEM-VINDO AO PADDOCK!"); }
   function renderPaddockProfile(cli, extrato, bloqueado) {
     loggedClientData = cli || null; activeCliente = cli || null; if (cli) syncClienteToCheckout(cli, true);
@@ -1138,7 +1140,7 @@
   function abrirEdicaoPerfilCliente() { if (!loggedClientData) return; document.getElementById("ed-cli-name").value = (loggedClientData.nome || "").toUpperCase(); document.getElementById("ed-cli-phone").value = formatWhatsGardo(loggedClientData.whatsapp || "", true); document.getElementById("ed-cli-newpass").value = ""; document.getElementById("paddock-edit-card").style.display = "flex"; }
   function fecharEdicaoPerfilCliente() { document.getElementById("paddock-edit-card").style.display = "none"; }
   async function salvarEdicaoPerfilCliente() { const auth = getSavedClientAuth(); if (!auth) return; const nome = (document.getElementById("ed-cli-name")?.value || "").trim().toUpperCase(), whatsapp = formatWhatsInputEl(document.getElementById("ed-cli-phone"), true), novaSenha = (document.getElementById("ed-cli-newpass")?.value || "").trim(); if (!nome || !isValidWhatsBR(whatsapp)) { toast("VERIFIQUE NOME E WHATSAPP", true); return; } const r = await fetchJsonFast(API_URL, { action:"paddockAtualizarPerfil", cpf:auth.cpf, senhaAtual:auth.senha, nome, whatsapp, novaSenha }, 15000).catch(() => null); if (!r?.ok) { toast(r?.error || "ERRO AO SALVAR", true); return; } fecharEdicaoPerfilCliente(); autenticarESincronizarPaddock(auth.cpf, novaSenha || auth.senha, false); }
-  function sairPaddockCliente() { loggedClientData = null; activeCliente = null; activePaddockCard = null; try { localStorage.removeItem(PADDOCK_CLI_KEY); localStorage.removeItem(WP_SHOWN_ONCE_KEY); } catch (e) {} document.getElementById("paddock-profile-box").style.display = "none"; document.getElementById("paddock-edit-card").style.display = "none"; document.getElementById("paddock-auth-wrap").style.display = "block"; }
+  function sairPaddockCliente() { loggedClientData = null; activeCliente = null; activePaddockCard = null; try { localStorage.removeItem(PADDOCK_CLI_KEY); } catch (e) {} document.getElementById("paddock-profile-box").style.display = "none"; document.getElementById("paddock-edit-card").style.display = "none"; document.getElementById("paddock-auth-wrap").style.display = "block"; }
 
   function readIdSet(key) { try { const arr = JSON.parse(localStorage.getItem(key) || "[]"); return new Set(Array.isArray(arr) ? arr : []); } catch (e) { return new Set(); } }
   function saveIdSet(key, setObj) { try { localStorage.setItem(key, JSON.stringify(Array.from(setObj).slice(-300))); } catch (e) {} }
@@ -1174,7 +1176,9 @@
     const src = raw && typeof raw === "object" ? raw : {};
     const pillarsSrc = Array.isArray(src.pillars) && src.pillars.length ? src.pillars : EMP_DEFAULT.pillars;
     const pillars = EMP_DEFAULT.pillars.map((def, i) => Object.assign({}, def, pillarsSrc[i] || {}));
-    const reviewsSrc = Array.isArray(src.reviews) && src.reviews.length ? src.reviews : EMP_DEFAULT.reviews;
+    const reviewsSrc = (Array.isArray(src.reviews) && src.reviews.length)
+      ? src.reviews.map((r, i) => Object.assign({}, EMP_DEFAULT.reviews[i] || EMP_DEFAULT.reviews[0], r || {}, { nome: pickTxt(r && r.nome, EMP_DEFAULT.reviews[i]?.nome || "Cliente Google"), texto: pickTxt(r && r.texto, EMP_DEFAULT.reviews[i]?.texto || "") }))
+      : EMP_DEFAULT.reviews;
     return { slogan:pickTxt(src.slogan,EMP_DEFAULT.slogan), insta:pickTxt(src.insta,EMP_DEFAULT.insta), whats:pickTxt(src.whats,EMP_DEFAULT.whats), gUrl:pickTxt(src.gUrl,EMP_DEFAULT.gUrl), gNota:pickTxt(src.gNota,EMP_DEFAULT.gNota), gMeta:pickTxt(src.gMeta,EMP_DEFAULT.gMeta), chefTitle:pickTxt(src.chefTitle,EMP_DEFAULT.chefTitle), chefImg:pickTxt(src.chefImg,EMP_DEFAULT.chefImg), chefP1:pickTxt(src.chefP1,EMP_DEFAULT.chefP1), reviews:reviewsSrc, pillars };
   }
   function selectEmpCard(card, selector) { document.querySelectorAll("#app-empresa " + selector).forEach(c => { if (c !== card) c.classList.remove("selected"); }); card.classList.toggle("selected"); }
@@ -1187,7 +1191,7 @@
     if (document.getElementById("v-g-nota")) document.getElementById("v-g-nota").textContent = d.gNota;
     if (document.getElementById("v-g-meta")) document.getElementById("v-g-meta").textContent = d.gMeta;
     if (document.getElementById("v-g-url") && d.gUrl) document.getElementById("v-g-url").href = d.gUrl;
-    if (document.getElementById("v-chef-title")) document.getElementById("v-chef-title").textContent = d.chefTitle;
+    if (document.getElementById("v-chef-title")) { document.getElementById("v-chef-title").textContent = d.chefTitle; document.getElementById("v-chef-title").style.color = "var(--orange)"; }
     if (document.getElementById("v-chef-p1")) document.getElementById("v-chef-p1").textContent = d.chefP1;
     const chefBox = document.getElementById("v-chef-photo-box"), chefImgEl = document.getElementById("v-chef-img");
     if (chefBox && chefImgEl) { if (d.chefImg) { chefImgEl.src = cdnImg(d.chefImg, 640); chefBox.classList.add("show"); } else { chefImgEl.removeAttribute("src"); chefBox.classList.remove("show"); } }
@@ -1214,22 +1218,15 @@
   function updateFreightAutoCardUI() { const fin = calcCartFinancials(), valEl = document.getElementById("freight-auto-val"), tit = document.getElementById("freight-auto-title"); if (!valEl || !tit) return; if (fin.isUnset) { valEl.classList.add("hide"); tit.textContent = "🔎 CALCULE SEU FRETE"; return; } valEl.classList.remove("hide"); valEl.textContent = fin.freightText; tit.textContent = "📍 TAXA CALCULADA"; }
   function renderPayOptions() { const p1 = document.getElementById("pay-method"); if (!p1) return; const opts = [["Pix","Pix"],["Cartão de Crédito","Cartão de Crédito"],["Cartão de Débito","Cartão de Débito"]]; if (orderMode === "retirada") opts.push(["Dinheiro","Dinheiro"]); p1.innerHTML = opts.map(([v,l]) => `<option value="${v}">${l}</option>`).join(""); }
 
-  /* 4. Pop-up de abertura: exibida 1 vez persistida em localStorage até limpar cache/storage ou novo cadastro/login limpo */
   function openWelcomePaddockPopup(forceTest) {
     if (!forceTest && SITE_CFG.welcomeOn === false) return;
-    try {
-      if (!forceTest && localStorage.getItem(WP_SHOWN_ONCE_KEY) === "1") return;
-      localStorage.setItem(WP_SHOWN_ONCE_KEY, "1");
-      localStorage.setItem(WP_SEEN_KEY, isoToday());
-    } catch (e) {}
-    wpPaused = false;
-    wpRemainingMs = 10000;
+    wpPaused = false; wpRemainingMs = Math.max(4, Number(SITE_CFG.welcomeSec || 10)) * 1000;
     document.getElementById("paddock-welcome-popup-bg")?.classList.add("open");
     clearInterval(wpTimer);
     wpTimer = setInterval(() => {
-      if (wpPaused) return;
-      wpRemainingMs -= 100;
-      document.getElementById("wp-timer-fill").style.width = Math.max(0,(wpRemainingMs/10000)*100) + "%";
+      if (wpPaused) return; wpRemainingMs -= 100;
+      const total = Math.max(4000, Number(SITE_CFG.welcomeSec || 10) * 1000);
+      document.getElementById("wp-timer-fill").style.width = Math.max(0,(wpRemainingMs/total)*100) + "%";
       document.getElementById("wp-sec-lbl").textContent = Math.ceil(wpRemainingMs/1000) + "s";
       if (wpRemainingMs <= 0) closeWelcomePaddockPopup();
     }, 100);
@@ -1260,8 +1257,7 @@
     document.getElementById("crosssell-popup-bg")?.classList.add("open");
     clearInterval(csTimer);
     csTimer = setInterval(() => {
-      if (csPaused) return;
-      csRemainingMs -= 100;
+      if (csPaused) return; csRemainingMs -= 100;
       document.getElementById("cs-timer-fill").style.width = Math.max(0, (csRemainingMs / (totalSec * 1000)) * 100) + "%";
       document.getElementById("cs-sec-lbl").textContent = Math.ceil(csRemainingMs / 1000) + "s";
       if (csRemainingMs <= 0) proceedAfterCrossSell();
@@ -1357,7 +1353,7 @@
   function getSubtotal() { return Object.entries(cart).reduce((a,[id,q]) => { const it = MENU.find(x=>x.id===id); return a + (it ? it.price*q : 0); }, 0); }
   function getRawCouponDiscount(sub) { const c = CUPONS[activeCoupon]; if (!isCouponValidNow(c) || sub < Number(c.minimo||0)) return 0; return c.tipo==="porcentagem" ? (sub*c.valor)/100 : Math.min(c.valor,sub); }
   function getClusterDiscount(sub) { const cl = getClusterByMonthPts(activeCliente?.pontosMes ?? activeCliente?.pontos ?? 0); return cl.pct>0 ? Number(((sub*cl.pct)/100).toFixed(2)) : 0; }
-  function openItemModal(id) { const it = MENU.find(i=>i.id===id); if (!it) return; document.getElementById("item-modal-card").innerHTML = `<div class="dyn-modal-topbar"><span class="dyn-modal-title">${esc(it.name)}</span><button type="button" class="item-modal-x" onclick="closeItemModal()">✕</button></div><div class="dyn-modal-scroll">${it.img?`<div style="height:165px;display:flex;align-items:center;justify-content:center;">${renderSmartImg(it.img,it.name,520)}</div>`:""}<div style="font-size:13px;color:var(--muted);">${esc(it.desc||"")}</div><strong style="font-size:20px;color:var(--orange);">${fmt(it.price)}</strong><button type="button" class="btn-orange" onclick="addItem('${escJs(it.id)}'); closeItemModal();">+ ADICIONAR</button></div>`; document.getElementById("item-modal-bg").classList.add("open"); }
+  function openItemModal(id) { const it = MENU.find(i=>i.id===id); if (!it) return; document.getElementById("item-modal-card").innerHTML = `<div class="dyn-modal-topbar"><div class="dyn-modal-title-stack"><span class="dyn-modal-title">${esc(it.name)}</span><span class="dyn-modal-subtitle">${fmt(it.price)}</span></div><button type="button" class="item-modal-x" onclick="closeItemModal()">✕</button></div><div class="dyn-modal-scroll">${it.img?`<div style="height:165px;display:flex;align-items:center;justify-content:center;">${renderSmartImg(it.img,it.name,520)}</div>`:""}<div style="font-size:13px;color:var(--muted);">${esc(it.desc||"")}</div><strong style="font-size:20px;color:var(--orange);">${fmt(it.price)}</strong><button type="button" class="btn-orange" onclick="addItem('${escJs(it.id)}'); closeItemModal();">+ ADICIONAR</button></div>`; document.getElementById("item-modal-bg").classList.add("open"); }
   function closeItemModal() { document.getElementById("item-modal-bg").classList.remove("open"); }
   function renderCuponsVitrine() { const keys = Object.keys(CUPONS).filter(k => isCouponValidNow(CUPONS[k])); document.getElementById("cupons-vitrine-list").innerHTML = keys.length ? keys.map(k => `<div class="coupon-ticket"><span class="coupon-code-pill">🎟️ ${esc(k)}</span><strong>${esc(CUPONS[k].desc)}</strong><button type="button" class="btn-orange" onclick="aplicarCupomVitrine('${escJs(k)}')">✅ USAR CUPOM</button></div>`).join("") : `<div style="text-align:center; color:var(--muted); padding:18px;">Nenhum cupom ativo.</div>`; }
   function aplicarCupomVitrine(code) { if (activePaddockCard && (PAD_ADMIN_CFG?.misLockCupom !== false)) { toast("TRAVA: CUPOM BLOQUEADO COM CARD PADDOCK", true); return; } activeCoupon = code; syncCouponInputUI(); saveState(); openBottomTab("sacola"); }
@@ -1374,9 +1370,8 @@
   function renderCart() {
     const entries = Object.entries(cart);
     document.getElementById("cart-items-list").innerHTML = entries.length ? entries.map(([id,q]) => {
-      const it = MENU.find(x=>x.id===id); if (!it) return "";
-      const qty = Number(q || 0);
-      return `<div class="cart-item"><div class="cart-item-meta"><span class="cart-item-name">${esc(it.name)}</span><div class="cart-item-subprices"><span class="cart-item-unit">${fmt(it.price)} cada</span><span class="cart-item-price">${fmt(it.price*qty)}</span></div></div><div class="cart-item-ctrl"><button type="button" class="qty-btn" onclick="remItem('${escJs(it.id)}')">−</button><span class="qty-val">${qty}</span><button type="button" class="qty-btn" onclick="addItem('${escJs(it.id)}')">+</button></div><button type="button" class="cart-item-rm" onclick="removeCartItem('${escJs(it.id)}')">🗑️ Remover</button></div>`;
+      const it = MENU.find(x=>x.id===id); if (!it) return ""; const qty = Number(q || 0);
+      return `<div class="cart-item"><div class="cart-item-name">${esc(it.name)}</div><div class="cart-item-subprices"><span class="cart-item-unit">${fmt(it.price)} cada</span><span class="cart-item-price">${fmt(it.price*qty)}</span></div><div class="cart-item-foot"><div class="cart-item-ctrl"><button type="button" class="qty-btn" onclick="remItem('${escJs(it.id)}')">−</button><span class="qty-val">${qty}</span><button type="button" class="qty-btn" onclick="addItem('${escJs(it.id)}')">+</button></div><button type="button" class="cart-item-rm" onclick="removeCartItem('${escJs(it.id)}')">🗑️ Remover</button></div></div>`;
     }).join("") : `<div style="text-align:center; padding:18px; color:var(--muted);">🛒 Sacola vazia.</div>`;
     renderPaddockCheckoutSlot();
     document.getElementById("totals-box").innerHTML = buildTotalsHtml(calcCartFinancials());
@@ -1403,17 +1398,15 @@
   }
 
   function openOrderDonePopup(orderId, payMethod, orderObj) {
-    const idEl = document.getElementById("done-pop-id"), badgeEl = document.getElementById("done-pop-badge"), upsellEl = document.getElementById("done-guest-upsell"), sumEl = document.getElementById("done-pop-summary");
-    if (idEl) idEl.textContent = "PEDIDO #" + String(orderId || "G-000000");
+    const idEl = document.getElementById("done-pop-id"), topIdEl = document.getElementById("done-top-order-id"), badgeEl = document.getElementById("done-pop-badge"), upsellEl = document.getElementById("done-guest-upsell"), sumEl = document.getElementById("done-pop-summary");
+    const txtId = "PEDIDO #" + String(orderId || "G-000000");
+    if (idEl) idEl.textContent = txtId;
+    if (topIdEl) topIdEl.textContent = txtId;
     if (badgeEl) badgeEl.textContent = String(payMethod || "").toLowerCase().includes("pix") ? "⏳ PEDIDO RECEBIDO • AGUARDANDO PIX" : "✅ PEDIDO RECEBIDO • EM ANÁLISE";
     if (sumEl && orderObj) sumEl.innerHTML = `<div><strong style="color:#fff;">${esc(orderObj.servico || "Entrega")}</strong> • ${esc(orderObj.pagamento || "Pix")}</div><div>🍔 ${esc(orderObj.resumo || "")}</div><div style="color:#4ade80;font-weight:900;">Total: ${fmt(orderObj.total || 0)}</div>`;
     if (upsellEl) upsellEl.style.display = isClientLoggedIn() ? "none" : "flex";
     const pop = document.getElementById("order-done-popup-bg");
-    if (pop) {
-      pop.classList.add("open");
-      const sc = pop.querySelector(".dyn-modal-scroll");
-      if (sc) sc.scrollTop = 0;
-    }
+    if (pop) { pop.classList.add("open"); const sc = pop.querySelector(".dyn-modal-scroll"); if (sc) sc.scrollTop = 0; }
   }
   function openWhatsAppFromDonePopup() { if (lastOrderWaUrl) window.open(lastOrderWaUrl,"_blank","noopener"); closeOrderDonePopup(); }
   function closeOrderDonePopup() { document.getElementById("order-done-popup-bg")?.classList.remove("open"); }
@@ -1514,8 +1507,8 @@
   function renderExtraMsgsAdm() { const box = document.getElementById("adm-extra-msgs-list"), arr = Array.isArray(SITE_CFG.admExtraMsgs)?SITE_CFG.admExtraMsgs:[]; if (box) box.innerHTML = arr.map((m,i)=>`<div class="extra-msg-row" style="flex-direction:row;align-items:center;"><strong>${esc(m.titulo)}</strong><div style="display:inline-flex;gap:4px;"><button type="button" class="adm-m-cart-del" style="background:rgba(245,166,35,0.16);color:#fbbf24;border-color:rgba(245,166,35,0.4);" onclick="switchAdmTab('msgs');startEditExtraMsgModal(${i})">✏️ EDITAR</button><button type="button" class="adm-m-cart-del" onclick="removeExtraMsgAdm(${i})">🗑️ EXCLUIR</button></div></div>`).join(""); }
   function addExtraMsgAdm() { const t = document.getElementById("new-extra-title").value.trim().toUpperCase(), tx = document.getElementById("new-extra-text").value.trim(); if (!t||!tx) return; SITE_CFG.admExtraMsgs = Array.isArray(SITE_CFG.admExtraMsgs)?SITE_CFG.admExtraMsgs:[]; SITE_CFG.admExtraMsgs.push({titulo:t,texto:tx}); saveSiteCfgCache(); renderExtraMsgsAdm(); }
   function removeExtraMsgAdm(i) { if (!Array.isArray(SITE_CFG.admExtraMsgs)) return; SITE_CFG.admExtraMsgs.splice(i,1); saveSiteCfgCache(); renderExtraMsgsAdm(); syncExtraMsgsOnline(); }
-  function loadAdmMsgInputs() { syncPaginaCamposAdm(); const m = Object.assign({},DEFAULT_SITE_CFG.admMsgs,SITE_CFG.admMsgs||{}); document.getElementById("adm-macro-url").value = SITE_CFG.macrodroidWebhookUrl || DEFAULT_MACRO_URL; document.getElementById("msg-tpl-chapa").value = m.CHAPA; document.getElementById("msg-tpl-pix").value = m.PIX; document.getElementById("msg-tpl-rota").value = m.ROTA; document.getElementById("msg-tpl-pronto").value = m.PRONTO; document.getElementById("msg-tpl-entregue").value = m.ENTREGUE; renderExtraMsgsAdm(); }
-  async function salvarMensagensAdm() { SITE_CFG.macrodroidWebhookUrl = (document.getElementById("adm-macro-url")?.value||"").trim() || DEFAULT_MACRO_URL; SITE_CFG.admMsgs = { CHAPA: document.getElementById("msg-tpl-chapa").value, PIX: document.getElementById("msg-tpl-pix").value, ROTA: document.getElementById("msg-tpl-rota").value, PRONTO: document.getElementById("msg-tpl-pronto").value, ENTREGUE: document.getElementById("msg-tpl-entregue").value }; saveSiteCfgCache(); const r = await admApiPost({ action:"updateConfig", key:"siteCustomConfig", value:JSON.stringify(SITE_CFG) }); if (r?.ok) toast("SALVO!"); }
+  function loadAdmMsgInputs() { syncPaginaCamposAdm(); const m = Object.assign({},DEFAULT_SITE_CFG.admMsgs,SITE_CFG.admMsgs||{}); document.getElementById("adm-macro-url").value = SITE_CFG.macrodroidWebhookUrl || DEFAULT_MACRO_URL; document.getElementById("msg-tpl-chapa").value = m.CHAPA || ""; document.getElementById("msg-tpl-pix").value = m.PIX || ""; document.getElementById("msg-tpl-rota").value = m.ROTA || ""; document.getElementById("msg-tpl-pronto").value = m.PRONTO || ""; document.getElementById("msg-tpl-entregue").value = m.ENTREGUE || ""; renderExtraMsgsAdm(); }
+  async function salvarMensagensAdm() { SITE_CFG.macrodroidWebhookUrl = (document.getElementById("adm-macro-url")?.value||"").trim() || DEFAULT_MACRO_URL; SITE_CFG.admMsgs = Object.assign({}, DEFAULT_SITE_CFG.admMsgs, SITE_CFG.admMsgs || {}, { CHAPA: document.getElementById("msg-tpl-chapa").value, PIX: document.getElementById("msg-tpl-pix").value, ROTA: document.getElementById("msg-tpl-rota").value, PRONTO: document.getElementById("msg-tpl-pronto").value, ENTREGUE: document.getElementById("msg-tpl-entregue").value }); saveSiteCfgCache(); const r = await admApiPost({ action:"updateConfig", key:"siteCustomConfig", value:JSON.stringify(SITE_CFG) }); if (r?.ok) toast("SALVO!"); }
   function handleAdmSearchInput(el) { if (!el) return; const raw = el.value.trim(); if (/^\+?55[\s\d()-]{8,}$/.test(raw)) el.value = formatWhatsGardo(raw,true); renderAdmLiveOrders(); }
 
   async function refreshAdmLive(showToast, forceNow) {
@@ -1555,12 +1548,28 @@
   async function mudarServicoPedidoAdm(pedidoId, novoServico) { const p = admOrdersCache.find(x=>x.id===pedidoId); if (!p) return; const isEnt = String(novoServico).toUpperCase().includes("ENTR"); p.servico = isEnt?"Entrega":"Retirar na loja"; saveAdmOrdersCache(); renderAdmLiveOrders(); await admApiPost({ action:"updateOrderServico", pedidoId, servico:p.servico }); }
   async function mudarEstagioPedidoAdm(pedidoId, novoEstagio) { const p = admOrdersCache.find(x=>x.id===pedidoId); if (!p || !novoEstagio) return; p.status = novoEstagio; saveAdmOrdersCache(); renderAdmLiveOrders(); await admApiPost({ action:"updateOrderStatus", pedidoId, status:novoEstagio }); writeMyOrdersCache(readMyOrdersCache().map(x => x.id === pedidoId ? Object.assign({}, x, { status:novoEstagio }) : x)); broadcastEcossistema("adm"); toast(`ESTÁGIO: ${novoEstagio}`); }
 
-  function buildRenderedTemplate(tplKey, p) { const tpls = Object.assign({}, DEFAULT_SITE_CFG.admMsgs, SITE_CFG.admMsgs || {}); return String(tpls[tplKey] || DEFAULT_SITE_CFG.admMsgs[tplKey] || "").replace(/\{NOME\}/gi, p?.cliente || "CLIENTE").replace(/\{PEDIDO\}/gi, p?.id || "").replace(/\{TOTAL\}/gi, fmt(p?.total || 0)).replace(/\{PIX\}/gi, PAGAMENTO?.pixChave || ""); }
-  function cancelEditExtraMsgModal() { document.getElementById("extra-msg-edit-idx").value = ""; document.getElementById("modal-extra-title").value = ""; document.getElementById("modal-extra-text").value = ""; document.getElementById("extra-msg-form-lbl").textContent = "➕ NOVA MENSAGEM EXTRA"; document.getElementById("extra-msg-cancel-edit").style.display = "none"; }
-  function startEditExtraMsgModal(idx) { const arr = Array.isArray(SITE_CFG.admExtraMsgs) ? SITE_CFG.admExtraMsgs : []; const m = arr[idx]; if (!m) return; document.getElementById("extra-msg-edit-idx").value = String(idx); document.getElementById("modal-extra-title").value = m.titulo || ""; document.getElementById("modal-extra-text").value = m.texto || ""; document.getElementById("extra-msg-form-lbl").textContent = "✏️ EDITANDO MENSAGEM EXTRA"; document.getElementById("extra-msg-cancel-edit").style.display = "inline-flex"; const sc = document.getElementById("extra-msg-modal-scroll"); if (sc) sc.scrollTop = 0; }
-  function saveExtraMsgFromModal() { const titulo = (document.getElementById("modal-extra-title")?.value || "").trim().toUpperCase(), texto = (document.getElementById("modal-extra-text")?.value || "").trim(); if (!titulo || !texto) { toast("PREENCHA TÍTULO E TEXTO", true); return; } SITE_CFG.admExtraMsgs = Array.isArray(SITE_CFG.admExtraMsgs) ? SITE_CFG.admExtraMsgs : []; const idxRaw = document.getElementById("extra-msg-edit-idx")?.value; if (idxRaw !== "" && idxRaw !== undefined) { const idx = parseInt(idxRaw, 10); if (!isNaN(idx) && SITE_CFG.admExtraMsgs[idx]) SITE_CFG.admExtraMsgs[idx] = { titulo, texto }; } else SITE_CFG.admExtraMsgs.push({ titulo, texto }); saveSiteCfgCache(); cancelEditExtraMsgModal(); renderExtraMsgsAdm(); openExtraMsgModal(activeMsgPedidoId); syncExtraMsgsOnline(); toast("EXTRA SALVO!"); }
-  function deleteExtraMsgFromModal(idx) { if (!Array.isArray(SITE_CFG.admExtraMsgs)) return; SITE_CFG.admExtraMsgs.splice(idx, 1); saveSiteCfgCache(); cancelEditExtraMsgModal(); renderExtraMsgsAdm(); openExtraMsgModal(activeMsgPedidoId); syncExtraMsgsOnline(); toast("EXTRA EXCLUÍDO!"); }
-  async function syncExtraMsgsOnline() { saveSiteCfgCache(); const r = await admApiPost({ action:"updateConfig", key:"siteCustomConfig", value:JSON.stringify(SITE_CFG) }); if (r?.ok) { broadcastEcossistema("adm"); toast("MENSAGENS EXTRAS SALVAS ONLINE!"); } else toast(r?.error || "ERRO AO SALVAR ONLINE", true); }
+  function buildRenderedTemplate(tplKey, p) { const tpls = Object.assign({}, DEFAULT_SITE_CFG.admMsgs, SITE_CFG.admMsgs || {}); return String(tpls[tplKey] || "").replace(/\{NOME\}/gi, p?.cliente || "CLIENTE").replace(/\{PEDIDO\}/gi, p?.id || "").replace(/\{TOTAL\}/gi, fmt(p?.total || 0)).replace(/\{PIX\}/gi, PAGAMENTO?.pixChave || ""); }
+  function cancelEditExtraMsgModal() { document.getElementById("extra-msg-edit-idx").value = ""; document.getElementById("extra-msg-std-key").value = ""; document.getElementById("modal-extra-title").value = ""; document.getElementById("modal-extra-text").value = ""; document.getElementById("extra-msg-form-lbl").textContent = "➕ NOVA MENSAGEM EXTRA"; document.getElementById("extra-msg-cancel-edit").style.display = "none"; }
+  function startEditExtraMsgModal(idx) { const arr = Array.isArray(SITE_CFG.admExtraMsgs) ? SITE_CFG.admExtraMsgs : []; const m = arr[idx]; if (!m) return; document.getElementById("extra-msg-std-key").value = ""; document.getElementById("extra-msg-edit-idx").value = String(idx); document.getElementById("modal-extra-title").value = m.titulo || ""; document.getElementById("modal-extra-text").value = m.texto || ""; document.getElementById("extra-msg-form-lbl").textContent = "✏️ EDITANDO MENSAGEM EXTRA"; document.getElementById("extra-msg-cancel-edit").style.display = "inline-flex"; const sc = document.getElementById("extra-msg-modal-scroll"); if (sc) sc.scrollTop = 0; }
+  function startEditStdMsgModal(key, lbl) { const tpls = Object.assign({}, DEFAULT_SITE_CFG.admMsgs, SITE_CFG.admMsgs || {}); document.getElementById("extra-msg-edit-idx").value = ""; document.getElementById("extra-msg-std-key").value = key; document.getElementById("modal-extra-title").value = String(lbl || key).toUpperCase(); document.getElementById("modal-extra-text").value = String(tpls[key] || ""); document.getElementById("extra-msg-form-lbl").textContent = `✏️ EDITANDO • ${lbl}`; document.getElementById("extra-msg-cancel-edit").style.display = "inline-flex"; const sc = document.getElementById("extra-msg-modal-scroll"); if (sc) sc.scrollTop = 0; }
+  function deleteStdMsgModal(key, lbl) { if (!confirm(`Excluir mensagem padrão "${lbl}"?`)) return; SITE_CFG.admMsgs = Object.assign({}, DEFAULT_SITE_CFG.admMsgs, SITE_CFG.admMsgs || {}); SITE_CFG.admMsgs[key] = ""; saveSiteCfgCache(); if (document.getElementById("extra-msg-std-key")?.value === key) cancelEditExtraMsgModal(); openExtraMsgModal(activeMsgPedidoId); syncExtraMsgsOnline(); toast("MENSAGEM EXCLUÍDA!"); }
+  function saveExtraMsgFromModal() {
+    const stdKey = (document.getElementById("extra-msg-std-key")?.value || "").trim();
+    const titulo = (document.getElementById("modal-extra-title")?.value || "").trim().toUpperCase();
+    const texto = (document.getElementById("modal-extra-text")?.value || "").trim();
+    if (!texto || (!stdKey && !titulo)) { toast("PREENCHA TÍTULO E TEXTO", true); return; }
+    if (stdKey) {
+      SITE_CFG.admMsgs = Object.assign({}, DEFAULT_SITE_CFG.admMsgs, SITE_CFG.admMsgs || {});
+      SITE_CFG.admMsgs[stdKey] = texto;
+      saveSiteCfgCache(); cancelEditExtraMsgModal(); openExtraMsgModal(activeMsgPedidoId); syncExtraMsgsOnline(); toast("MENSAGEM ATUALIZADA!"); return;
+    }
+    SITE_CFG.admExtraMsgs = Array.isArray(SITE_CFG.admExtraMsgs) ? SITE_CFG.admExtraMsgs : [];
+    const idxRaw = document.getElementById("extra-msg-edit-idx")?.value;
+    if (idxRaw !== "" && idxRaw !== undefined) { const idx = parseInt(idxRaw, 10); if (!isNaN(idx) && SITE_CFG.admExtraMsgs[idx]) SITE_CFG.admExtraMsgs[idx] = { titulo, texto }; } else SITE_CFG.admExtraMsgs.push({ titulo, texto });
+    saveSiteCfgCache(); cancelEditExtraMsgModal(); renderExtraMsgsAdm(); openExtraMsgModal(activeMsgPedidoId); syncExtraMsgsOnline(); toast("EXTRA SALVO!");
+  }
+  function deleteExtraMsgFromModal(idx) { if (!confirm("Excluir esta mensagem extra?")) return; if (!Array.isArray(SITE_CFG.admExtraMsgs)) return; SITE_CFG.admExtraMsgs.splice(idx, 1); saveSiteCfgCache(); cancelEditExtraMsgModal(); renderExtraMsgsAdm(); openExtraMsgModal(activeMsgPedidoId); syncExtraMsgsOnline(); toast("EXTRA EXCLUÍDO!"); }
+  async function syncExtraMsgsOnline() { saveSiteCfgCache(); const r = await admApiPost({ action:"updateConfig", key:"siteCustomConfig", value:JSON.stringify(SITE_CFG) }); if (r?.ok) { broadcastEcossistema("adm"); toast("MENSAGENS SALVAS ONLINE!"); } else toast(r?.error || "ERRO AO SALVAR ONLINE", true); }
 
   function openExtraMsgModal(pedidoId) {
     activeMsgPedidoId = pedidoId || "";
@@ -1570,7 +1579,11 @@
     const stdKeys = [["CHAPA","🔥 Na Chapa"],["PIX","💳 Pix Pendente"],["ROTA","🛵 Rota de Entrega"],["PRONTO","🛍️ Pronto Retirada"],["ENTREGUE","⭐ Entregue"]];
     const extras = Array.isArray(SITE_CFG.admExtraMsgs) ? SITE_CFG.admExtraMsgs : [];
     const fone = cleanWhatsDigits(p.whatsapp || "", true);
-    const stdHtml = stdKeys.map(([k, lbl]) => { const txt = buildRenderedTemplate(k, p); return `<div class="extra-msg-row" style="flex-direction:column; align-items:stretch; gap:6px;"><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="font-size:12px; color:var(--gold);">${lbl}</strong><span class="adm-cup-badge on">${esc(p.id)}</span></div><div style="font-size:11.5px; color:var(--muted);">${esc(txt)}</div><div class="two-col"><button type="button" class="btn-sec" onclick="copiarTextoComFallback('${escJs(txt)}').then(()=>toast('MSG COPIADA!'))">📋 COPIAR</button><a class="btn-green" href="https://wa.me/55${esc(fone)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">💬 ENVIAR</a></div></div>`; }).join("");
+    const stdHtml = stdKeys.map(([k, lbl]) => {
+      const txt = buildRenderedTemplate(k, p);
+      if (!txt) return "";
+      return `<div class="extra-msg-row" style="flex-direction:column; align-items:stretch; gap:6px;"><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="font-size:12px; color:var(--gold);">${lbl}</strong><span class="adm-cup-badge on">${esc(p.id)}</span></div><div style="font-size:11.5px; color:var(--muted);">${esc(txt)}</div><div class="two-col"><button type="button" class="btn-sec" onclick="copiarTextoComFallback('${escJs(txt)}').then(()=>toast('MSG COPIADA!'))">📋 COPIAR</button><a class="btn-green" href="https://wa.me/55${esc(fone)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">💬 ENVIAR</a></div><div class="two-col"><button type="button" class="adm-m-cart-del" style="background:rgba(245,166,35,0.16); color:#fbbf24; border-color:rgba(245,166,35,0.4); height:30px; min-height:30px;" onclick="startEditStdMsgModal('${escJs(k)}','${escJs(lbl)}')">✏️ EDITAR</button><button type="button" class="adm-m-cart-del" style="height:30px; min-height:30px;" onclick="deleteStdMsgModal('${escJs(k)}','${escJs(lbl)}')">🗑️ EXCLUIR</button></div></div>`;
+    }).filter(Boolean).join("");
     const extHtml = extras.map((m, idx) => { const txt = String(m.texto || "").replace(/\{NOME\}/gi, p.cliente || "CLIENTE").replace(/\{PEDIDO\}/gi, p.id || ""); return `<div class="extra-msg-row" style="flex-direction:column; align-items:stretch; gap:6px; border-color:rgba(245,166,35,0.45);"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:12px; color:#ff9d6e;">✨ ${esc(m.titulo)}</strong><div style="display:inline-flex; gap:4px;"><button type="button" class="adm-m-cart-del" style="background:rgba(245,166,35,0.16); color:#fbbf24; border-color:rgba(245,166,35,0.4);" onclick="startEditExtraMsgModal(${idx})">✏️ EDITAR</button><button type="button" class="adm-m-cart-del" onclick="deleteExtraMsgFromModal(${idx})">🗑️ EXCLUIR</button></div></div><div style="font-size:11.5px; color:var(--muted);">${esc(txt)}</div><a class="btn-orange" href="https://wa.me/55${esc(fone)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">💬 ENVIAR EXTRA</a></div>`; }).join("");
     listEl.innerHTML = stdHtml + extHtml;
     const modal = document.getElementById("extra-msg-modal");
