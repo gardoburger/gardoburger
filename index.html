@@ -150,13 +150,13 @@
     .emp-chef-kpi-val { font-family: var(--font-f1); font-size: 15.5px; color: var(--orange); }
     .emp-chef-kpi-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; margin-top: 2px; font-weight: 800; }
 
-    /* 1. Card LGPD espelhando Prova Social / Google */
+    /* Card LGPD espelhando Prova Social / Google */
     .emp-priv-card { width: 100%; text-align: left; margin-top: 14px; background: linear-gradient(160deg, #16161c 0%, #0d0d11 100%); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 13px; padding: 13px; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 12px; color: #ffffff; box-shadow: 0 10px 26px rgba(0,0,0,0.55); }
     .emp-priv-left { display: flex; flex-direction: row; align-items: center; gap: 10px; text-align: left; width: 100%; }
     .emp-priv-ico { width: 42px; height: 42px; min-width: 42px; border-radius: 10px; background: #08080a; border: 1.5px solid var(--orange); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
     .emp-priv-t { font-size: 12px; text-transform: uppercase; color: #ffffff; font-weight: 900; line-height: 1.25; }
     .emp-priv-s { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; line-height: 1.25; }
-    .emp-priv-btn { background: linear-gradient(135deg, #ff5d14, #e04300); color: #ffffff; border: 1px solid rgba(255,160,110,0.45); padding: 0 14px; height: 38px; min-height: 38px; border-radius: 10px; font-size: 10.5px; text-transform: uppercase; white-space: nowrap; width: 100%; justify-content: center; box-shadow: 0 6px 18px rgba(255,79,0,0.28); }
+    .emp-priv-btn { display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #ff5d14, #e04300); color: #ffffff; border: 1px solid rgba(255,160,110,0.45); padding: 0 14px; height: 38px; min-height: 38px; border-radius: 10px; font-size: 10.5px; font-weight: 900; line-height: 1.2; text-transform: uppercase; white-space: nowrap; width: 100%; margin: 0 auto; box-shadow: 0 6px 18px rgba(255,79,0,0.28); }
     .emp-footer-bar { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); text-align: center; font-size: 10.5px; color: var(--muted); }
 
     @keyframes gardoDotPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 79, 0, 0.75); } 50% { transform: scale(1.25); box-shadow: 0 0 0 7px rgba(255, 79, 0, 0); } }
@@ -231,7 +231,7 @@
     .adm-cup-badge.off { background: rgba(239,68,68,0.12); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
     .adm-sync-meta { font-size: 10.5px; color: var(--muted); text-align: center; font-weight: 700; padding: 2px 0; }
 
-    /* 3. Meus Pedidos: pulsação sutil, ENTREGUE verde e barra interativa */
+    /* Meus Pedidos: pulsação sutil, ENTREGUE verde e barra interativa */
     @keyframes trkPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 79, 0, 0.45); transform: scale(1); } 50% { box-shadow: 0 0 0 6px rgba(255, 79, 0, 0); transform: scale(1.015); } }
     .trk-stage-card { background: linear-gradient(160deg, #14141a 0%, #0c0c10 100%); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 13px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
     .trk-stage-card.is-done { border-left-color: var(--green); }
@@ -1119,25 +1119,18 @@
   function removerCardPaddockCheckout() { activePaddockCard = null; saveState(); renderCart(); toast("CARD PADDOCK REMOVIDO"); }
   function getPaddockDiscount(sub) { if (!activePaddockCard || activePaddockCard.destino !== "DESCONTO") return 0; const capPct = Number(PAD_ADMIN_CFG?.capTotalPct || SITE_CFG.maxDiscountCapPct || 12); return Number(((sub * Math.min(capPct, Number(activePaddockCard.pct || 0))) / 100).toFixed(2)); }
   function buildPaddockComandaLines() { if (!activePaddockCard) return []; const tipoTxt = activePaddockCard.destino === "CHAPA" ? "BRINDE FISICO (COZINHA/CHAPA)" : `DESCONTO (${activePaddockCard.pct}% OFF)`; return ["--- PADDOCK RASTREIO ---", `BENEFICIO: ${activePaddockCard.recompensa} [${activePaddockCard.tag}]`, `TIPO: ${tipoTxt}`, `CUSTO: ${activePaddockCard.ptsCusto} PTS | STATUS: VALIDADO`]; }
-  function calcOrderPaddockPoints(p) {
-    const pd = window.PADDOCK_REGRAS_SITE || {};
-    if (pd.ativo === false) return 0;
-    const base = Math.floor(Number(p?.subtotal || p?.total || 0) / 10) * Number(pd.ptsPor10Delivery || 10);
-    const bonusRet = String(p?.servico || "").toUpperCase().includes("RETIR") ? 2 : 0;
-    return base + bonusRet;
-  }
+
+  /* Regra condicional do Clube Paddock na comanda: alerta apenas quando houve resgate de pontos */
   function buildPaddockFidelidadeBlock(p) {
-    const ptsGanho = calcOrderPaddockPoints(p);
-    const lines = ["--- CLUBE PADDOCK ---"];
-    if (ptsGanho > 0) lines.push(`Pontos previstos neste pedido: +${ptsGanho} pts (após confirmação)`);
+    const lines = [];
     if (activePaddockCard) {
+      lines.push("--- CLUBE PADDOCK (RESGATE) ---");
       lines.push(...buildPaddockComandaLines());
-    } else if (p?.paddockResumo) {
+    } else if (p && p.paddockResumo && /RESGATE|BRINDE|DESCONTO|PD-/i.test(String(p.paddockResumo))) {
+      lines.push("--- CLUBE PADDOCK (RESGATE) ---");
       lines.push(String(p.paddockResumo));
-    } else {
-      lines.push("Status: Fidelidade ativa no Paddock Gardo");
     }
-    return "\n" + lines.join("\n") + "\n";
+    return lines.length ? ("\n" + lines.join("\n") + "\n") : "";
   }
   function renderPaddockCheckoutSlot() { const slot = document.getElementById("paddock-checkout-slot"); if (!slot) return; if (!activePaddockCard) { slot.style.display = "none"; slot.innerHTML = ""; return; } slot.style.display = "block"; const destinoLbl = activePaddockCard.destino === "CHAPA" ? "🍳 CHAPA / BRINDE" : `🏷️ ${activePaddockCard.pct}% OFF`; slot.innerHTML = `<div class="pd-redeem-pill"><div><strong style="color:var(--gold);">🏆 PADDOCK: ${esc(activePaddockCard.recompensa)}</strong><div style="font-size:10.5px; color:#4ade80;">${destinoLbl} • Registrado na comanda</div></div><button type="button" class="btn-del-fast pd-redeem-btn" onclick="removerCardPaddockCheckout()">✕</button></div>`; }
 
@@ -1178,12 +1171,12 @@
   function textoParaBase64Ascii(str) { const bytes = new TextEncoder().encode(prepararTextoTermicoEscPos(str)); let bin = ""; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); return btoa(bin); }
   async function copiarTextoComFallback(txt) { try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(String(txt || "")); return true; } } catch (e) {} return false; }
 
-  /* 2. Comanda WhatsApp com GRID GARDO e bloco exclusivo Paddock */
+  /* Comanda WhatsApp / Térmica com destaque em GRID GARDO e bloco Paddock condicional */
   function montarComandaCondicional(p) {
     const isPago = String(p.status || "").toUpperCase() === "PAGO";
     const isRet = String(p.servico || "").toUpperCase().includes("RETIRAR");
     const itensArr = Array.isArray(p.itens) ? p.itens : [];
-    const prodBlock = itensArr.length ? itensArr.map(it => `${it.qty}x ${it.name} - R$ ${fmtNum(Number(it.price || 0) * Number(it.qty || 1))}`).join("\n") : String(p.resumo || "").split(/\s*\|\s*|\s*,\s*/).filter(Boolean).join("\n");
+    const prodBlock = itensArr.length ? itensArr.map(it => `*${it.qty}x ${it.name}* - R$ ${fmtNum(Number(it.price || 0) * Number(it.qty || 1))}`).join("\n") : String(p.resumo || "").split(/\s*\|\s*|\s*,\s*/).filter(Boolean).map(x => `*${x}*`).join("\n");
     const regiao = p.regiao || p.bairro || "ATÉ 4 KM";
     const cep = p.cep || "";
     const endereco = p.enderecoCompleto || p.rua || p.bairro || "";
@@ -1192,7 +1185,7 @@
     const statusBlock = isPago ? "" : `\nStatus: PAGAMENTO PENDENTE — Aguardando confirmação para entrar em produção\n`;
     const pdBlock = buildPaddockFidelidadeBlock(p);
     const subVal = Number(p.subtotal || p.total || 0), freteVal = Number(p.frete || 0), descVal = Number(p.desconto || 0);
-    return ["==============================","GARDO BURGER","POTENCIA NO SABOR","VELOCIDADE NO DELIVERY","(62) 98285-1065","==============================",`PEDIDO ${p.id}`,"==============================",`📅 ${fmtDataBr(p.data)} 🕒 ${p.hora || ""}`,"",`Tipo de serviço: ${p.servico || "Entrega"}`,"",`Nome: ${p.cliente || "CLIENTE"}`,`Telefone: ${p.whatsapp || ""}`,`${endBlock}Pagamento: ${p.pagamento || "Pix"}${statusBlock}`,"📝 GRID GARDO",prodBlock,"",`Subtotal: R$ ${fmtNum(subVal)}`,...(descVal > 0 ? [`Desconto: -R$ ${fmtNum(descVal)}`] : []),`Delivery: R$ ${fmtNum(freteVal)}`,`Total: R$ ${fmtNum(p.total || 0)}`,pdBlock,"==============================","OBRIGADO PELA PREFERENCIA!","=============================="].join("\n");
+    return ["==============================","GARDO BURGER","POTENCIA NO SABOR","VELOCIDADE NO DELIVERY","(62) 98285-1065","==============================",`PEDIDO ${p.id}`,"==============================",`📅 ${fmtDataBr(p.data)} 🕒 ${p.hora || ""}`,"",`Tipo de serviço: ${p.servico || "Entrega"}`,"",`Nome: ${p.cliente || "CLIENTE"}`,`Telefone: ${p.whatsapp || ""}`,`${endBlock}Pagamento: ${p.pagamento || "Pix"}${statusBlock}`,"===============================","📝 *GRID GARDO*",prodBlock,"===============================",`Subtotal: R$ ${fmtNum(subVal)}`,...(descVal > 0 ? [`Desconto: -R$ ${fmtNum(descVal)}`] : []),`Delivery: R$ ${fmtNum(freteVal)}`,`Total: R$ ${fmtNum(p.total || 0)}`,pdBlock,"==============================","OBRIGADO PELA PREFERENCIA!","=============================="].join("\n");
   }
 
   function closePrintShareModal() { pendingPrintPedidoId = ""; document.getElementById("print-share-modal")?.classList.remove("open"); }
@@ -1453,7 +1446,7 @@
     const rawItems = Object.entries(cart).map(([id,q]) => { const it = MENU.find(x=>x.id===id); return it ? { id:it.id, name:it.name, price:it.price, qty:q } : null; }).filter(Boolean);
     const resumoItens = rawItems.map(i => `${i.qty}x ${i.name}`).join(" | ");
     const fin = calcCartFinancials();
-    const newOrder = { id:orderId, cliente:cliNome, whatsapp:cliFone, cep, bairro, regiao:(document.getElementById("freight-select")?.value || "").split("|")[1] || (orderMode === "retirada" ? "Retirada" : "Entrega"), enderecoCompleto:rua ? `${rua} - ${bairro}` : bairro, servico, pagamento:payMethod, itens:rawItems, resumo:resumoItens, paddockResumo:pdLines.join(" | "), subtotal:fin.sub, desconto:fin.disc, frete:fin.freightVal, total:fin.finalVal, status:"PENDENTE", data:isoToday(), hora:new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), ts:Date.now() };
+    const newOrder = { id:orderId, cliente:cliNome, whatsapp:cliFone, cep, bairro, regiao:(document.getElementById("freight-select")?.value || "").split("|")[1] || (orderMode === "retirada" ? "Retirada" : "Entrega"), enderecoCompleto:rua ? `${rua} - ${bairro}` : bairro, servico, pagamento:payMethod, itens:rawItems, resumo:resumoItens, paddockResumo:pdLines.join(" | "), subtotal:fin.sub, desconto:fin.disc, frete:fin.freightVal, total:fin.finalVal, status:"PENDENTE", etapa:"PENDENTE", data:isoToday(), hora:new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), ts:Date.now() };
     const ids = readMyOrderIds(); ids.unshift(orderId); saveMyOrderIds(ids);
     writeMyOrdersCache([newOrder].concat(readMyOrdersCache().filter(x => x && x.id !== orderId)));
     admOrdersCache = sortOrdersNewestFirst([newOrder].concat(admOrdersCache.filter(x => x && x.id !== orderId)));
@@ -1469,9 +1462,21 @@
     openOrderDonePopup(orderId, payMethod, newOrder);
   }
 
-  /* 3. Meus Pedidos: estágio dinâmico, pulso, ENTREGUE verde, barra interativa e alinhamento do valor */
-  function normalizeOrderStatus(st) { const s = String(st || "PENDENTE").toUpperCase(); if (s.includes("CANCEL")) return "CANCELADO"; if (s.includes("ENTREG") || s.includes("CONCLU")) return "ENTREGUE"; if (s.includes("ROTA") || s.includes("PRONTO") || s.includes("SAIU")) return "ROTA"; if (s.includes("CHAPA") || s.includes("PREPAR") || s === "PAGO") return "CHAPA"; return "PENDENTE"; }
-  function isOrderActiveNow(p) { const st = normalizeOrderStatus(p?.status); return st !== "ENTREGUE" && st !== "CANCELADO"; }
+  /* Meus Pedidos: estágio dinâmico, pulso, ENTREGUE verde, barra interativa e alinhamento do valor */
+  function normalizeOrderStatus(st, etapa) {
+    const e = String(etapa || "").toUpperCase();
+    if (e.includes("CANCEL")) return "CANCELADO";
+    if (e.includes("ENTREG") || e.includes("CONCLU")) return "ENTREGUE";
+    if (e.includes("ROTA") || e.includes("PRONTO") || e.includes("SAIU")) return "ROTA";
+    if (e.includes("CHAPA") || e.includes("PREPAR")) return "CHAPA";
+    const s = String(st || "PENDENTE").toUpperCase();
+    if (s.includes("CANCEL")) return "CANCELADO";
+    if (s.includes("ENTREG") || s.includes("CONCLU")) return "ENTREGUE";
+    if (s.includes("ROTA") || s.includes("PRONTO") || s.includes("SAIU")) return "ROTA";
+    if (s.includes("CHAPA") || s.includes("PREPAR") || s === "PAGO") return "CHAPA";
+    return "PENDENTE";
+  }
+  function isOrderActiveNow(p) { const st = normalizeOrderStatus(p?.status, p?.etapa); return st !== "ENTREGUE" && st !== "CANCELADO"; }
   function switchMyOrdersTab(tab) { myOrdersSubTab = tab === "hist" ? "hist" : "agora"; try { localStorage.setItem(TRACK_TAB_KEY, myOrdersSubTab); } catch (e) {} renderMyOrders(); scrollToTopAllViews(); }
   function getStageLabelForOrder(key, p) {
     if (key === "ROTA") return String(p?.servico || "").toUpperCase().includes("RETIR") ? "PEDIDO PRONTO PARA RETIRAR" : "PEDIDO EM ROTA DE ENTREGA";
@@ -1483,7 +1488,7 @@
     renderMyOrders();
   }
   function renderStageStepperHtml(statusRaw, p) {
-    const normSt = normalizeOrderStatus(statusRaw), isDone = normSt === "ENTREGUE", curIdx = normSt === "CANCELADO" ? -1 : STAGE_ORDER.indexOf(normSt);
+    const normSt = normalizeOrderStatus(statusRaw, p?.etapa), isDone = normSt === "ENTREGUE", curIdx = normSt === "CANCELADO" ? -1 : STAGE_ORDER.indexOf(normSt);
     return `<div class="trk-steps">` + STAGE_ORDER.map((key, idx) => {
       const isDeliveredBtn = key === "ENTREGUE" && isDone;
       const cls = isDeliveredBtn ? "done" : (curIdx === -1 ? "" : (idx < curIdx ? "done" : (idx === curIdx ? "active" : "")));
@@ -1498,7 +1503,7 @@
     document.getElementById("ped-sub-hist")?.classList.toggle("active", myOrdersSubTab === "hist");
     if (!list.length) { box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted);">${myOrdersSubTab === "agora" ? "Nenhum pedido em andamento no momento." : "Nenhum pedido no histórico."}</div>`; return; }
     box.innerHTML = list.map(p => {
-      const normSt = normalizeOrderStatus(p.status), isDone = normSt === "ENTREGUE";
+      const normSt = normalizeOrderStatus(p.status, p.etapa), isDone = normSt === "ENTREGUE";
       const baseIdx = normSt === "CANCELADO" ? 0 : Math.max(0, STAGE_ORDER.indexOf(normSt));
       const idx = typeof orderPreviewStageMap[p.id] === "number" ? orderPreviewStageMap[p.id] : baseIdx;
       const pct = isDone ? 100 : Math.round((idx / (STAGE_ORDER.length - 1)) * 100);
@@ -1588,7 +1593,7 @@
       if (myOrdersCache.length) {
         const srvMap = new Map(serverList.map(p => [p.id, p]));
         let changed = false;
-        myOrdersCache = myOrdersCache.map(m => { const s = srvMap.get(m.id); if (s && (s.status !== m.status || Number(s.total) !== Number(m.total))) { changed = true; return Object.assign({}, m, s); } return m; });
+        myOrdersCache = myOrdersCache.map(m => { const s = srvMap.get(m.id); if (s && (s.status !== m.status || s.etapa !== m.etapa || Number(s.total) !== Number(m.total))) { changed = true; return Object.assign({}, m, s); } return m; });
         if (changed) { writeMyOrdersCache(myOrdersCache); if (activeBottomTab === "pedidos") renderMyOrders(); }
       }
       renderAdmLiveOrders();
@@ -1599,7 +1604,39 @@
 
   async function atribuirFreteEEnviarLinkAdm(pedidoId) { const p = admOrdersCache.find(x=>x.id===pedidoId); if (!p) return; const s = prompt(`Frete (R$) para ${p.id}:`,fmtNum(p.frete||0)); if (s===null) return; const v = Math.max(0,parseDec(s)); p.total = Number((Number(p.total||0)-Number(p.frete||0)+v).toFixed(2)); p.frete = v; saveAdmOrdersCache(); renderAdmLiveOrders(); await admApiPost({ action:"updateOrderFrete", pedidoId:p.id, frete:v, total:p.total }); }
   async function mudarServicoPedidoAdm(pedidoId, novoServico) { const p = admOrdersCache.find(x=>x.id===pedidoId); if (!p) return; const isEnt = String(novoServico).toUpperCase().includes("ENTR"); p.servico = isEnt?"Entrega":"Retirar na loja"; saveAdmOrdersCache(); renderAdmLiveOrders(); await admApiPost({ action:"updateOrderServico", pedidoId, servico:p.servico }); }
-  async function mudarEstagioPedidoAdm(pedidoId, novoEstagio) { const p = admOrdersCache.find(x=>x.id===pedidoId); if (!p || !novoEstagio) return; p.status = novoEstagio; saveAdmOrdersCache(); renderAdmLiveOrders(); await admApiPost({ action:"updateOrderStatus", pedidoId, status:novoEstagio }); writeMyOrdersCache(readMyOrdersCache().map(x => x.id === pedidoId ? Object.assign({}, x, { status:novoEstagio }) : x)); broadcastEcossistema("adm"); toast(`ESTÁGIO: ${novoEstagio}`); }
+
+  async function marcarPedidoPagoAdm(pedidoId) {
+    const p = admOrdersCache.find(x => x.id === pedidoId);
+    if (!p) return;
+    delete orderPreviewStageMap[pedidoId];
+    p.status = "PAGO";
+    p.etapa = "CHAPA";
+    saveAdmOrdersCache();
+    writeMyOrdersCache(readMyOrdersCache().map(x => x.id === pedidoId ? Object.assign({}, x, { status:"PAGO", etapa:"CHAPA" }) : x));
+    renderAdmLiveOrders();
+    if (activeBottomTab === "pedidos") renderMyOrders();
+    broadcastEcossistema("adm");
+    toast(`PEDIDO ${pedidoId} PAGO • NA CHAPA!`);
+    await admApiPost({ action:"updateOrderStatus", pedidoId, status:"PAGO", etapa:"CHAPA" });
+  }
+
+  async function mudarEstagioPedidoAdm(pedidoId, novoEstagio) {
+    const p = admOrdersCache.find(x=>x.id===pedidoId);
+    if (!p || !novoEstagio) return;
+    const est = String(novoEstagio).toUpperCase();
+    delete orderPreviewStageMap[pedidoId];
+    p.etapa = est;
+    if (est === "ENTREGUE") p.status = "ENTREGUE";
+    else if (est === "CHAPA" && p.status === "PENDENTE") p.status = "PAGO";
+    else if (!p.status) p.status = est;
+    saveAdmOrdersCache();
+    writeMyOrdersCache(readMyOrdersCache().map(x => x.id === pedidoId ? Object.assign({}, x, { status:p.status, etapa:p.etapa }) : x));
+    renderAdmLiveOrders();
+    if (activeBottomTab === "pedidos") renderMyOrders();
+    broadcastEcossistema("adm");
+    toast(`ESTÁGIO: ${est}`);
+    await admApiPost({ action:"updateOrderStatus", pedidoId, status:p.status, etapa:p.etapa });
+  }
 
   function buildRenderedTemplate(tplKey, p) { const tpls = Object.assign({}, DEFAULT_SITE_CFG.admMsgs, SITE_CFG.admMsgs || {}); return String(tpls[tplKey] || "").replace(/\{NOME\}/gi, p?.cliente || "CLIENTE").replace(/\{PEDIDO\}/gi, p?.id || "").replace(/\{TOTAL\}/gi, fmt(p?.total || 0)).replace(/\{PIX\}/gi, PAGAMENTO?.pixChave || ""); }
   function cancelEditExtraMsgModal() { document.getElementById("extra-msg-edit-idx").value = ""; document.getElementById("extra-msg-std-key").value = ""; document.getElementById("modal-extra-title").value = ""; document.getElementById("modal-extra-text").value = ""; document.getElementById("extra-msg-form-lbl").textContent = "➕ NOVA MENSAGEM EXTRA"; document.getElementById("extra-msg-cancel-edit").style.display = "none"; }
@@ -1661,9 +1698,16 @@
       return true;
     });
     const metaEl = document.getElementById("adm-sync-meta"); if (metaEl) metaEl.textContent = `${ordered.length} pedido(s) exibido(s)${admLastSyncStr ? " • " + admLastSyncStr : ""}`;
-    box.innerHTML = ordered.length ? ordered.slice(0,60).map(p=>`<div class="adm-order-card ${p.status==='PAGO'?'st-pago':(p.status==='CANCELADO'?'st-cancelado':'')}"><div style="display:flex; justify-content:space-between;"><strong>${esc(p.id)} • ${esc(p.cliente)}</strong><span>${fmtDataBr(p.data)} ${esc(p.hora)}</span></div><div style="font-size:11.5px; color:var(--muted);">📱 ${esc(p.whatsapp)} • <strong>${esc(p.servico)}</strong> • <strong style="color:#4ade80;">${fmt(p.total)}</strong></div><div class="adm-act-grid-2"><select class="adm-stage-select" aria-label="Estágio ${esc(p.id)}" onchange="mudarEstagioPedidoAdm('${escJs(p.id)}', this.value)"><option value="PENDENTE" ${p.status==='PENDENTE'?'selected':''}>⏳ Pendente</option><option value="CHAPA" ${p.status==='CHAPA'?'selected':''}>🔥 Na Chapa</option><option value="ROTA" ${p.status==='ROTA'?'selected':''}>🛵 Em Rota</option><option value="PRONTO" ${p.status==='PRONTO'?'selected':''}>🛍️ Pronto</option><option value="ENTREGUE" ${p.status==='ENTREGUE'?'selected':''}>⭐ Entregue</option></select><button type="button" class="adm-act gold" onclick="openExtraMsgModal('${escJs(p.id)}')"><span class="t-lbl">💬 MENSAGENS</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act green" onclick="mudarStatusPedidoAdm('${escJs(p.id)}','PAGO')"><span class="t-lbl">MARCAR PAGO</span></button><button type="button" class="adm-act blue" onclick="atribuirFreteEEnviarLinkAdm('${escJs(p.id)}')"><span class="t-lbl">FRETE & LINK</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act orange" onclick="abrirRotaEntrega('${escJs(p.id)}')"><span class="t-lbl">📍 UBER ENVIOS</span></button><button type="button" class="adm-act sec" onclick="imprimirComandaTermicaAdm('${escJs(p.id)}')"><span class="t-lbl">🖨️ IMPRIMIR</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act blue" onclick="mudarServicoPedidoAdm('${escJs(p.id)}','ENTREGA')"><span class="t-lbl">🚚 SERVIÇO</span></button><button type="button" class="adm-act red" onclick="excluirPedidoAdm('${escJs(p.id)}')"><span class="t-lbl">🗑️ EXCLUIR</span></button></div></div>`).join("") : `<div class="app-card" style="text-align:center; color:var(--muted);">${admLastErrorMsg ? esc(admLastErrorMsg) : "Nenhum pedido encontrado."}</div>`;
+    box.innerHTML = ordered.length ? ordered.slice(0,60).map(p=>{
+      const curStage = normalizeOrderStatus(p.status, p.etapa);
+      return `<div class="adm-order-card ${p.status==='PAGO'?'st-pago':(p.status==='CANCELADO'?'st-cancelado':'')}"><div style="display:flex; justify-content:space-between;"><strong>${esc(p.id)} • ${esc(p.cliente)}</strong><span>${fmtDataBr(p.data)} ${esc(p.hora)}</span></div><div style="font-size:11.5px; color:var(--muted);">📱 ${esc(p.whatsapp)} • <strong>${esc(p.servico)}</strong> • <strong style="color:#4ade80;">${fmt(p.total)}</strong></div><div class="adm-act-grid-2"><select class="adm-stage-select" aria-label="Estágio ${esc(p.id)}" onchange="mudarEstagioPedidoAdm('${escJs(p.id)}', this.value)"><option value="PENDENTE" ${curStage==='PENDENTE'?'selected':''}>⏳ Pendente</option><option value="CHAPA" ${curStage==='CHAPA'?'selected':''}>🔥 Na Chapa</option><option value="ROTA" ${curStage==='ROTA'?'selected':''}>🛵 Em Rota</option><option value="PRONTO" ${curStage==='PRONTO'?'selected':''}>🛍️ Pronto</option><option value="ENTREGUE" ${curStage==='ENTREGUE'?'selected':''}>⭐ Entregue</option></select><button type="button" class="adm-act gold" onclick="openExtraMsgModal('${escJs(p.id)}')"><span class="t-lbl">💬 MENSAGENS</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act green" onclick="marcarPedidoPagoAdm('${escJs(p.id)}')"><span class="t-lbl">${p.status==='PAGO'?'✓ PAGO':'MARCAR PAGO'}</span></button><button type="button" class="adm-act blue" onclick="atribuirFreteEEnviarLinkAdm('${escJs(p.id)}')"><span class="t-lbl">FRETE & LINK</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act orange" onclick="abrirRotaEntrega('${escJs(p.id)}')"><span class="t-lbl">📍 UBER ENVIOS</span></button><button type="button" class="adm-act sec" onclick="imprimirComandaTermicaAdm('${escJs(p.id)}')"><span class="t-lbl">🖨️ IMPRIMIR</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act blue" onclick="mudarServicoPedidoAdm('${escJs(p.id)}','ENTREGA')"><span class="t-lbl">🚚 SERVIÇO</span></button><button type="button" class="adm-act red" onclick="excluirPedidoAdm('${escJs(p.id)}')"><span class="t-lbl">🗑️ EXCLUIR</span></button></div></div>`;
+    }).join("") : `<div class="app-card" style="text-align:center; color:var(--muted);">${admLastErrorMsg ? esc(admLastErrorMsg) : "Nenhum pedido encontrado."}</div>`;
   }
-  async function mudarStatusPedidoAdm(pedidoId, status) { await admApiPost({ action:"updateOrderStatus", pedidoId, status }); refreshAdmLive(false,true); }
+  async function mudarStatusPedidoAdm(pedidoId, status) {
+    if (String(status).toUpperCase() === "PAGO") { await marcarPedidoPagoAdm(pedidoId); return; }
+    await admApiPost({ action:"updateOrderStatus", pedidoId, status });
+    refreshAdmLive(false,true);
+  }
   async function excluirPedidoAdm(pedidoId) { if (!confirm(`Excluir ${pedidoId}?`)) return; deletedAdmIds.add(pedidoId); saveDeletedIds(); admOrdersCache = admOrdersCache.filter(x=>x.id!==pedidoId); saveAdmOrdersCache(); renderAdmLiveOrders(); await admApiPost({ action:"deleteOrder", pedidoId }); }
   function abrirRotaEntrega(pedidoId) { const p = admOrdersCache.find(x=>x.id===pedidoId); if (!p) return; window.open(`https://m.uber.com/ul/?action=setPickup&pickup[latitude]=${LOJA_GEO.lat}&pickup[longitude]=${LOJA_GEO.lng}&dropoff[nickname]=${encodeURIComponent(p.cliente||"Cliente")}`,"_blank","noopener"); }
 
@@ -1689,7 +1733,7 @@
         if (savedIds.length && admOrdersCache.length) {
           const map = new Map(readMyOrdersCache().map(x => [x.id, x]));
           let changed = false;
-          admOrdersCache.forEach(p => { if (p && savedIds.includes(p.id)) { const prev = map.get(p.id); if (!prev || prev.status !== p.status || Number(prev.total) !== Number(p.total)) { map.set(p.id, Object.assign({}, prev || {}, p)); changed = true; } } });
+          admOrdersCache.forEach(p => { if (p && savedIds.includes(p.id)) { const prev = map.get(p.id); if (!prev || prev.status !== p.status || prev.etapa !== p.etapa || Number(prev.total) !== Number(p.total)) { map.set(p.id, Object.assign({}, prev || {}, p)); changed = true; } } });
           if (changed) { writeMyOrdersCache(Array.from(map.values())); renderMyOrders(); }
         }
       }
