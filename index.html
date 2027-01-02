@@ -248,6 +248,9 @@
     .trk-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--orange), var(--gold)); transition: width 0.35s ease; }
     .trk-stage-card.is-done .trk-progress-fill { background: linear-gradient(90deg, #16a34a, #4ade80); }
 
+    .my-orders-top-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+    .my-orders-top-bar.single-col { grid-template-columns: minmax(0, 1fr); }
+
     .sub-pill-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
     .btn-pagbank { width: 100%; background: linear-gradient(135deg, #22c55e, #15803d); color: #052e16; border: 1.5px solid #86efac; padding: 11px 12px; border-radius: 11px; font-size: 12.5px; text-transform: uppercase; }
 
@@ -703,7 +706,10 @@
 
     <div class="app-tab-view" id="pedidos-view">
       <div class="section-title">🧾 MEUS PEDIDOS</div>
-      <div style="margin-bottom:8px;"><button type="button" class="btn-sec" onclick="atualizarPedidosOnline()">🔄 ATUALIZAR STATUS</button></div>
+      <div class="my-orders-top-bar single-col" id="my-orders-top-bar">
+        <button type="button" class="btn-sec" onclick="atualizarPedidosOnline()">🔄 ATUALIZAR STATUS</button>
+        <button type="button" class="btn-orange" id="btn-my-orders-pay" style="display:none;" onclick="pagarPedidoAtualMeusPedidos()">💳 PAGAR</button>
+      </div>
       <div class="sub-pill-tabs" id="my-orders-tabs"><button type="button" class="toggle-btn active" id="ped-sub-agora" onclick="switchMyOrdersTab('agora')">⚡ PEDIDO ATUAL</button><button type="button" class="toggle-btn" id="ped-sub-hist" onclick="switchMyOrdersTab('hist')">📜 HISTÓRICO</button></div>
       <div id="my-orders-list" style="display:flex; flex-direction:column; gap:9px;"></div>
     </div>
@@ -1028,6 +1034,7 @@
   function normalizeExternalHttpsUrl(raw) {
     const s = String(raw || "").trim();
     if (!s || /^javascript:/i.test(s) || /^data:/i.test(s) || s.startsWith("./") || s.startsWith("../") || (s.startsWith("/") && !s.startsWith("//"))) return "";
+    if (/^000201/i.test(s) || /br\.gov\.bcb\.pix/i.test(s)) return "";
     const withProto = /^https?:\/\//i.test(s) ? s : ("https://" + s.replace(/^\/+/, ""));
     try {
       const u = new URL(withProto);
@@ -1621,9 +1628,63 @@
       return `<div class="trk-step ${cls}">${showCheck ? "✓ " : ""}${getStageLabelForOrder(key, p)}</div>`;
     }).join("") + `</div>`;
   }
+  function getCurrentActiveOrderForPay() {
+    if (!myOrdersCache.length) myOrdersCache = readMyOrdersCache();
+    const activeList = sortOrdersNewestFirst(myOrdersCache).filter(isOrderActiveNow);
+    return activeList[0] || null;
+  }
+  function syncMyOrdersPayButton() {
+    const topBar = document.getElementById("my-orders-top-bar");
+    const payBtn = document.getElementById("btn-my-orders-pay");
+    if (!topBar || !payBtn) return;
+    const p = getCurrentActiveOrderForPay();
+    const statusUpper = String(p?.status || "PENDENTE").toUpperCase();
+    const isPending = !!p && statusUpper !== "PAGO" && statusUpper !== "CANCELADO" && statusUpper !== "ENTREGUE";
+    const payMethod = String(p?.pagamento || "");
+    const canPay = isPending && (isPixPayment(payMethod) || isCardPayment(payMethod));
+    payBtn.style.display = canPay ? "inline-flex" : "none";
+    payBtn.disabled = !canPay;
+    topBar.classList.toggle("single-col", !canPay);
+  }
+  async function pagarPedidoAtualMeusPedidos() {
+    const p = getCurrentActiveOrderForPay();
+    if (!p) { toast("NENHUM PEDIDO PENDENTE PARA PAGAR", true); return; }
+    const statusUpper = String(p.status || "PENDENTE").toUpperCase();
+    if (statusUpper === "PAGO" || statusUpper === "ENTREGUE" || statusUpper === "CANCELADO") {
+      toast("PEDIDO SEM PAGAMENTO PENDENTE", true);
+      syncMyOrdersPayButton();
+      return;
+    }
+    if (isPixPayment(p.pagamento)) {
+      currentPixCode = generatePixPayload(PAGAMENTO.pixChave, PAGAMENTO.pixNome, PAGAMENTO.pixCidade, Number(p.total || 0));
+      const pop = document.getElementById("payment-popup-bg");
+      if (pop) {
+        document.getElementById("pay-pop-totals").innerHTML = `<div class="totals-row grand"><span>Total</span><span>${fmt(p.total || 0)}</span></div>`;
+        document.getElementById("pay-pop-slot").innerHTML = `<div class="pay-box"><img class="pix-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentPixCode)}" alt="QR Pix"><button type="button" class="btn-green" onclick="copyPix()">📋 COPIAR PIX</button></div>`;
+        const btnConfirm = document.getElementById("btn-confirm-final-order");
+        if (btnConfirm) btnConfirm.style.display = "none";
+        pop.classList.add("open");
+      }
+      return;
+    }
+    if (isCardPayment(p.pagamento)) {
+      const pbRes = await requestPagBankCheckoutLink(p);
+      const safeUrl = pbRes.ok ? normalizeExternalHttpsUrl(pbRes.payUrl) : normalizeExternalHttpsUrl(p.pagbankUrl || getPagBankCheckoutUrl(p));
+      if (safeUrl) {
+        p.pagbankUrl = safeUrl;
+        writeMyOrdersCache(readMyOrdersCache().map(x => x.id === p.id ? Object.assign({}, x, { pagbankUrl: safeUrl }) : x));
+        window.open(safeUrl, "_blank", "noopener");
+      } else {
+        openOrderDonePopup(p.id, p.pagamento, p);
+      }
+      return;
+    }
+    toast("PAGAMENTO NA ENTREGA / RETIRADA", true);
+  }
   function renderMyOrders() {
     const box = document.getElementById("my-orders-list"); if (!box) return;
     if (!myOrdersCache.length) myOrdersCache = readMyOrdersCache();
+    syncMyOrdersPayButton();
     const list = sortOrdersNewestFirst(myOrdersCache).filter(p => myOrdersSubTab === "hist" ? !isOrderActiveNow(p) : isOrderActiveNow(p));
     document.getElementById("ped-sub-agora")?.classList.toggle("active", myOrdersSubTab === "agora");
     document.getElementById("ped-sub-hist")?.classList.toggle("active", myOrdersSubTab === "hist");
