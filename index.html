@@ -250,6 +250,8 @@
     .sub-pill-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
     .btn-pagbank { width: 100%; background: linear-gradient(135deg, #22c55e, #15803d); color: #052e16; border: 1.5px solid #86efac; padding: 11px 12px; border-radius: 11px; font-size: 12.5px; text-transform: uppercase; }
 
+    .field-info-btn { background: transparent; border: 1px solid rgba(255,79,0,0.45); color: var(--gold); min-width: 22px; width: 22px; min-height: 22px; height: 22px; padding: 0; border-radius: 999px; font-size: 11px; line-height: 1; flex-shrink: 0; }
+
     .cart-item { display: flex; flex-direction: column; align-items: stretch; gap: 7px; padding: 10px 11px; margin-bottom: 8px; background: linear-gradient(160deg, #14141a 0%, #0b0b0f 100%); border: 1px solid rgba(255,79,0,0.3); border-radius: 12px; font-weight: 900; width: 100%; }
     .cart-item:last-child { margin-bottom: 0; }
     .cart-item-name { width: 100%; font-size: 13px; color: #fff; text-transform: uppercase; line-height: 1.25; text-align: left; }
@@ -591,7 +593,7 @@
 
   <div class="dyn-popup-bg" id="paddock-help-modal" onclick="if(event.target===this) closePaddockHelp()">
     <div class="dyn-popup-card" style="border-color:var(--orange); max-width:380px;">
-      <div class="dyn-modal-topbar"><div class="dyn-modal-title-stack"><span class="dyn-modal-title">ⓘ CLUBE PADDOCK</span><span class="dyn-modal-subtitle">Regras de Indicação</span></div><button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePaddockHelp()">✕</button></div>
+      <div class="dyn-modal-topbar"><div class="dyn-modal-title-stack"><span class="dyn-modal-title" id="pd-help-top-title">ⓘ CLUBE PADDOCK</span><span class="dyn-modal-subtitle" id="pd-help-top-sub">Regras de Indicação</span></div><button type="button" class="item-modal-x" aria-label="Fechar" onclick="closePaddockHelp()">✕</button></div>
       <div class="dyn-modal-scroll">
         <h3 id="pd-help-title" style="font-family:var(--font-accent); font-size:15px; color:#fff; font-weight:900;">TÍTULO</h3>
         <div id="pd-help-body" style="font-size:13px; color:#d4d4de; line-height:1.5;"></div>
@@ -671,7 +673,7 @@
 
       <div class="cart-block">
         <div class="cart-block-head"><span class="cart-block-title">🎟️ Cupom & Indicação</span><button type="button" class="cart-block-action" onclick="openBottomTab('cupons')">Ver cupons ›</button></div>
-        <div class="field"><label for="coupon-input">CUPOM DESCONTO</label><input type="text" id="coupon-input" class="input upper-input" placeholder="DIGITE O CUPOM DESCONTO"></div>
+        <div class="field"><label for="coupon-input"><span>CUPOM DESCONTO</span><button type="button" class="field-info-btn" aria-label="Como funciona a indicação" onclick="openReferralHelpModal()">ⓘ</button></label><input type="text" id="coupon-input" class="input upper-input" placeholder="DIGITE O CUPOM DESCONTO"></div>
         <div class="two-col"><button type="button" class="btn-del-fast" style="height:38px;" onclick="limparCupom()">🗑️ LIMPAR</button><button type="button" class="btn-orange" style="height:38px;" onclick="applyCoupon()">✅ APLICAR</button></div>
         <div id="coupon-msg" style="font-size:11.5px; font-weight:800; text-align:center;"></div>
         <div class="field" style="border-top:1px solid #1e1e26; padding-top:9px; margin-top:2px;"><label for="referral-input">CÓDIGO DE INDICAÇÃO</label><input type="text" id="referral-input" class="input upper-input" placeholder="EX: GARDO-VIP"></div>
@@ -1176,7 +1178,14 @@
   function buscarEnderecoDinamico(ctx) { const ids = getAddrIds(ctx), inp = document.getElementById(ids.s), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m); if (!inp || !listEl || !msg) return; const q = inp.value.trim(); clearTimeout(addrSearchTimer); if (q.length < 3) { listEl.classList.remove("show"); msg.textContent = ""; return; } const digits = q.replace(/\D/g,""); if (digits.length === 8 && /^\d+$/.test(q.replace(/[-\s]/g,""))) { msg.style.color = "var(--muted)"; msg.textContent = "🔎 Buscando CEP..."; const fb = CEP_FALLBACK_GOIANIA[digits]; if (fb) { applyCepDataToCtx(ctx, digits, fb.cep, fb.rua, fb.bairro, fb.lat, fb.lng); return; } fetch(`https://brasilapi.com.br/api/cep/v2/${digits}`).then(r => r.ok ? r.json() : Promise.reject()).then(d => { const coords = d.location?.coordinates || {}; applyCepDataToCtx(ctx, digits, d.cep, d.street, d.neighborhood, coords.latitude, coords.longitude); }).catch(() => { fetch(`https://viacep.com.br/ws/${digits}/json/`).then(r => r.json()).then(d => { if (d && !d.erro) applyCepDataToCtx(ctx, digits, d.cep, d.logradouro, d.bairro, "", ""); }); }); return; } msg.style.color = "var(--muted)"; msg.textContent = "🔎 Procurando em Goiânia..."; addrSearchTimer = setTimeout(() => { fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=br&q=${encodeURIComponent(q + ", Goiania, GO")}`).then(r => r.json()).then(arr => { addrSuggestionsMap[ctx] = Array.isArray(arr) ? arr : []; if (!addrSuggestionsMap[ctx].length) { listEl.classList.remove("show"); msg.textContent = "Digite a rua e o bairro abaixo."; return; } listEl.innerHTML = addrSuggestionsMap[ctx].map((a, i) => `<button type="button" class="addr-suggest-item" onclick="selecionarEnderecoSugestao('${ctx}', ${i})">📍 ${esc((a.address?.road || a.display_name.split(",")[0]).toUpperCase())} — <span style="color:var(--gold);">${esc((a.address?.suburb || a.address?.neighbourhood || "GOIÂNIA").toUpperCase())}</span></button>`).join(""); listEl.classList.add("show"); msg.textContent = "Toque no seu endereço:"; }).catch(() => { msg.textContent = ""; }); }, 320); }
   function selecionarEnderecoSugestao(ctx, idx) { const ids = getAddrIds(ctx), a = (addrSuggestionsMap[ctx] || [])[idx]; if (!a) return; const road = (a.address?.road || a.display_name.split(",")[0]).toUpperCase(), sub = (a.address?.suburb || a.address?.neighbourhood || "").toUpperCase(); if (document.getElementById(ids.rua)) document.getElementById(ids.rua).value = road; if (sub && document.getElementById(ids.bai)) document.getElementById(ids.bai).value = sub; if (a.address?.postcode && document.getElementById(ids.cep)) document.getElementById(ids.cep).value = a.address.postcode; if (document.getElementById(ids.s)) document.getElementById(ids.s).value = `${road}${sub ? " - " + sub : ""}`; document.getElementById(ids.l)?.classList.remove("show"); if (ctx === "cart") { document.getElementById("cust-lat").value = a.lat || ""; document.getElementById("cust-lng").value = a.lon || ""; atualizarFreteAutomaticoPorCoords(a.lat, a.lon); } }
 
-  function openPaddockHelp(key) { const h = PADDOCK_CLIENT_HELP[key] || PADDOCK_CLIENT_HELP.indicacao; document.getElementById("pd-help-title").textContent = h.t; document.getElementById("pd-help-body").innerHTML = h.b; document.getElementById("paddock-help-modal")?.classList.add("open"); }
+  function openPaddockHelp(key) { const h = PADDOCK_CLIENT_HELP[key] || PADDOCK_CLIENT_HELP.indicacao; if (document.getElementById("pd-help-top-title")) document.getElementById("pd-help-top-title").textContent = "ⓘ CLUBE PADDOCK"; if (document.getElementById("pd-help-top-sub")) document.getElementById("pd-help-top-sub").textContent = "Regras de Indicação"; document.getElementById("pd-help-title").textContent = h.t; document.getElementById("pd-help-body").innerHTML = h.b; document.getElementById("paddock-help-modal")?.classList.add("open"); }
+  function openReferralHelpModal() {
+    if (document.getElementById("pd-help-top-title")) document.getElementById("pd-help-top-title").textContent = "ⓘ INDICAÇÃO";
+    if (document.getElementById("pd-help-top-sub")) document.getElementById("pd-help-top-sub").textContent = "Como funciona na Sacola";
+    document.getElementById("pd-help-title").textContent = "🤝 MECÂNICA DE INDICAÇÃO GARDO";
+    document.getElementById("pd-help-body").innerHTML = "<strong>1. Ganhe no 1º pedido:</strong> informe o código de indicação de um amigo/piloto no campo abaixo e toque em <strong>APLICAR</strong> para vincular o benefício à sua compra.<br><br><strong>2. Compartilhe o seu:</strong> cadastre-se no <strong>Paddock</strong> para gerar seu próprio código e acumular pontos ou descontos após o pagamento confirmado do indicado.";
+    document.getElementById("paddock-help-modal")?.classList.add("open");
+  }
   function closePaddockHelp() { document.getElementById("paddock-help-modal")?.classList.remove("open"); }
   function getClientRefCode(nome) { return "GARDO-" + (String(nome || "VIP").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,7) || "VIP"); }
   function copiarCodigoIndicacaoCliente(code) { navigator.clipboard?.writeText(code).then(() => toast(`CÓDIGO ${code} COPIADO!`)); }
@@ -1578,7 +1587,9 @@
   function switchMyOrdersTab(tab) { myOrdersSubTab = tab === "hist" ? "hist" : "agora"; try { localStorage.setItem(TRACK_TAB_KEY, myOrdersSubTab); } catch (e) {} renderMyOrders(); scrollToTopAllViews(); }
   function getStageLabelForOrder(key, p) {
     const isRet = String(p?.servico || "").toUpperCase().includes("RETIR");
+    const isPago = String(p?.status || "").toUpperCase() === "PAGO";
     if (key === "PENDENTE") {
+      if (isPago) return "GRID LIBERADO";
       const pay = String(p?.pagamento || "").toUpperCase();
       if (pay.includes("PIX")) return "AGUARDANDO / PIX";
       if (pay.includes("CART")) return "AGUARDANDO • CARTÃO";
@@ -1603,8 +1614,10 @@
     return `<div class="trk-steps">` + STAGE_ORDER.map((key, idx) => {
       const isDeliveredBtn = key === "ENTREGUE" && isDone;
       const isPaidStep = key === "AGUARDANDO" && isPago && curIdx > 1;
-      const cls = (isDeliveredBtn || isPaidStep) ? "done" : (curIdx === -1 ? "" : (idx < curIdx ? "done" : (idx === curIdx ? "active" : "")));
-      return `<div class="trk-step ${cls}">${(idx < curIdx || isDeliveredBtn || isPaidStep) ? "✓ " : ""}${getStageLabelForOrder(key, p)}</div>`;
+      const isGridReleased = key === "PENDENTE" && isPago;
+      const cls = (isDeliveredBtn || isPaidStep || isGridReleased) ? "done" : (curIdx === -1 ? "" : (idx < curIdx ? "done" : (idx === curIdx ? "active" : "")));
+      const showCheck = (idx < curIdx || isDeliveredBtn || isPaidStep || isGridReleased);
+      return `<div class="trk-step ${cls}">${showCheck ? "✓ " : ""}${getStageLabelForOrder(key, p)}</div>`;
     }).join("") + `</div>`;
   }
   function renderMyOrders() {
@@ -1625,7 +1638,7 @@
       const waMsg = encodeURIComponent(`Olá GARDO BURGER! Gostaria de atualizar sobre meu pedido *${p.id}*.`);
       const pbUrl = (!isDone && !isPago && isCardPayment(p.pagamento)) ? normalizeExternalHttpsUrl(p.pagbankUrl || getPagBankCheckoutUrl(p)) : "";
       const badgeTxt = isPago && normSt === "ENTREGUE" ? "ENTREGUE" : (isPago ? "PAGO" : (p.status || "PENDENTE"));
-      return `<div class="trk-stage-card ${isDone ? "is-done" : ""}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><strong style="font-size:13.5px; color:#fff;">#${esc(p.id)} • ${esc(p.servico || "Entrega")}</strong><span class="adm-cup-badge ${normSt === "CANCELADO" ? "off" : "on"}">${esc(badgeTxt)}</span></div>${renderStageStepperHtml(p.status, p)}<div class="trk-meta">${p.resumo ? `<div>🍔 ${esc(p.resumo)}</div>` : ""}${p.paddockResumo ? `<div style="color:var(--gold);">🏆 ${esc(p.paddockResumo)}</div>` : ""}<div class="trk-meta-row"><span>📅 ${fmtDataBr(p.data)} ${esc(p.hora || "")}</span><span class="trk-meta-price">${fmt(p.total || 0)}</span></div></div><div class="trk-progress-wrap" role="button" tabindex="0" onclick="cycleOrderProgressPreview('${escJs(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cycleOrderProgressPreview('${escJs(p.id)}');}"><div class="trk-progress-head"><span>${isDone ? "✓ Pedido entregue" : `Progresso: ${getStageLabelForOrder(STAGE_ORDER[idx], p)}${isPago ? " • PAGO" : ""}`}</span><span style="color:${isDone ? "#4ade80" : "var(--gold)"};">${pct}%</span></div><div class="trk-progress-track"><div class="trk-progress-fill" style="width:${pct}%;"></div></div></div>${pbUrl ? `<a class="btn-pagbank" href="${escAttr(pbUrl)}" target="_blank" rel="noopener">💳 PAGAR AGORA NO PAGBANK</a>` : ""}<a class="btn-sec" href="https://wa.me/${WHATSAPP_NUM}?text=${waMsg}" target="_blank" rel="noopener">💬 FALAR SOBRE ESTE PEDIDO</a></div>`;
+      return `<div class="trk-stage-card ${isDone ? "is-done" : ""}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><strong style="font-size:13.5px; color:#fff;">#${esc(p.id)} • ${esc(p.servico || "Entrega")}</strong><span class="adm-cup-badge ${normSt === "CANCELADO" ? "off" : "on"}">${esc(badgeTxt)}</span></div>${renderStageStepperHtml(p.status, p)}<div class="trk-meta">${p.resumo ? `<div>🍔 ${esc(p.resumo)}</div>` : ""}${p.paddockResumo ? `<div style="color:var(--gold);">🏆 ${esc(p.paddockResumo)}</div>` : ""}<div class="trk-meta-row"><span>📅 ${fmtDataBr(p.data)} ${esc(p.hora || "")}</span><span class="trk-meta-price">${fmt(p.total || 0)}</span></div></div><div class="trk-progress-wrap" role="button" tabindex="0" onclick="cycleOrderProgressPreview('${escJs(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cycleOrderProgressPreview('${escJs(p.id)}');}"><div class="trk-progress-head"><span>${isDone ? "✓ Pedido entregue" : `Progresso: ${getStageLabelForOrder(STAGE_ORDER[idx], p)}`}</span><span style="color:${isDone ? "#4ade80" : "var(--gold)"};">${pct}%</span></div><div class="trk-progress-track"><div class="trk-progress-fill" style="width:${pct}%;"></div></div></div>${pbUrl ? `<a class="btn-pagbank" href="${escAttr(pbUrl)}" target="_blank" rel="noopener">💳 PAGAR AGORA NO PAGBANK</a>` : ""}<a class="btn-sec" href="https://wa.me/${WHATSAPP_NUM}?text=${waMsg}" target="_blank" rel="noopener">💬 FALAR SOBRE ESTE PEDIDO</a></div>`;
     }).join("");
   }
   async function atualizarPedidosOnline() {
