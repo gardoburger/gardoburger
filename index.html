@@ -442,7 +442,7 @@
         <button type="button" class="item-modal-x" aria-label="Fechar" onclick="proceedAfterCrossSell()">✕</button>
       </div>
       <div class="dyn-modal-scroll" style="text-align:center;">
-        <h3 style="font-family:var(--font-title); font-size:15px; color:#fff; letter-spacing:0.6px;">TURBINE SEU GARDO!</h3>
+        <h3 style="font-family:var(--font-title); font-size:15px; color:#fff; letter-spacing:0.6px;">TURBINE SEU GRID GARDO!</h3>
         <div id="cs-items-box" style="display:flex; flex-direction:column; gap:8px; width:100%;"></div>
         <button type="button" class="btn-green done-btn-nowrap" style="min-height:42px;" onclick="proceedAfterCrossSell()">IR PARA PAGAMENTO →</button>
         <button type="button" class="btn-sec done-btn-nowrap" style="min-height:38px;" onclick="proceedAfterCrossSell()">NÃO, OBRIGADO — SEGUIR</button>
@@ -674,6 +674,9 @@
         <div class="field"><label for="coupon-input">CUPOM DESCONTO</label><input type="text" id="coupon-input" class="input upper-input" placeholder="DIGITE O CUPOM DESCONTO"></div>
         <div class="two-col"><button type="button" class="btn-del-fast" style="height:38px;" onclick="limparCupom()">🗑️ LIMPAR</button><button type="button" class="btn-orange" style="height:38px;" onclick="applyCoupon()">✅ APLICAR</button></div>
         <div id="coupon-msg" style="font-size:11.5px; font-weight:800; text-align:center;"></div>
+        <div class="field" style="border-top:1px solid #1e1e26; padding-top:9px; margin-top:2px;"><label for="referral-input">CÓDIGO DE INDICAÇÃO</label><input type="text" id="referral-input" class="input upper-input" placeholder="EX: GARDO-VIP"></div>
+        <div class="two-col"><button type="button" class="btn-del-fast" style="height:38px;" onclick="clearReferralCode()">🗑️ LIMPAR</button><button type="button" class="btn-orange" style="height:38px;" onclick="applyReferralCode()">🤝 APLICAR</button></div>
+        <div id="referral-msg" style="font-size:11.5px; font-weight:800; text-align:center;"></div>
       </div>
 
       <div class="cart-block">
@@ -913,8 +916,8 @@
       b: "1. Copie ou envie seu código no WhatsApp.<br>2. Seu amigo informa o código no <strong>1º pedido</strong>.<br>3. Seus pontos entram após o <strong>pagamento confirmado</strong>."
     }
   };
-  const STAGE_ORDER = ["PENDENTE", "CHAPA", "ROTA", "ENTREGUE"];
-  const STAGE_LABELS = { PENDENTE: "AGUARDANDO / PIX", CHAPA: "NA CHAPA", ROTA: "EM ROTA / PRONTO", ENTREGUE: "ENTREGUE" };
+  const STAGE_ORDER = ["PENDENTE", "AGUARDANDO", "CHAPA", "ROTA", "ENTREGUE"];
+  const STAGE_LABELS = { PENDENTE: "AGUARDANDO / PIX", AGUARDANDO: "AGUARDANDO", CHAPA: "NA CHAPA", ROTA: "EM ROTA / PRONTO", ENTREGUE: "ENTREGUE" };
 
   let syncChannel = null; try { syncChannel = new BroadcastChannel("gardo_sync"); } catch (e) {}
   if ("serviceWorker" in navigator) window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
@@ -987,10 +990,10 @@
 
   let ADMIN_PIN = (function(){ try { return localStorage.getItem(ADM_SSO_KEY) || ""; } catch (e) { return ""; } })();
   let CUPONS = {}, MENU = [], DESTAQUES = [], toastTimer = null, LAST_SNAPSHOT = "", isSyncingSheet = false, lastStoreOpenState = null;
-  let cart = {}, currentCat = "todos", activeBottomTab = "inicio", orderMode = "delivery", activeCoupon = null, lojaAberta = true;
+  let cart = {}, currentCat = "todos", activeBottomTab = "inicio", orderMode = "delivery", activeCoupon = null, activeReferral = "", lojaAberta = true;
   let activePaddockCard = null;
   let currentPixCode = "", lastOrderWaUrl = "", lastOrderMeta = null, lastOrderPagBankUrl = "", activeCliente = null, myOrdersCache = [], addrSearchTimer = null, addrSuggestionsMap = { cart:[], paddock:[], edit:[] };
-  let wpTimer = null, wpRemainingMs = 10000, wpPaused = false;
+  let wpTimer = null, wpRemainingMs = 10000, wpPaused = false, wpShownThisSession = false;
   let csTimer = null, csRemainingMs = 10000, csPaused = false, csShownForOrder = false;
   let admLiveTimer = null, admOrdersCache = [], deletedAdmIds = new Set(), loggedClientData = null;
   let pendingPrintPedidoId = "", activeMsgPedidoId = "", lastCalcDistKm = null, isFreightTier3 = false, empRawInstitucional = null;
@@ -1217,8 +1220,9 @@
     const endBlock = isRet ? "" : `Região: ${regiao}\n${cep ? `CEP: ${cep}\n` : ""}Endereço: ${endereco}\n${bairro ? `Bairro: ${bairro}\n` : ""}`;
     const statusBlock = isPago ? "" : `\nStatus: PAGAMENTO PENDENTE — Aguardando confirmação para entrar em produção\n`;
     const pdBlock = buildPaddockFidelidadeBlock(p);
+    const refBlock = p.indicacao ? `\nIndicação: ${p.indicacao}\n` : "";
     const subVal = Number(p.subtotal || p.total || 0), freteVal = Number(p.frete || 0), descVal = Number(p.desconto || 0);
-    return ["==============================","GARDO BURGER","POTENCIA NO SABOR","VELOCIDADE NO DELIVERY","(62) 98285-1065","==============================",`PEDIDO ${p.id}`,"==============================",`📅 ${fmtDataBr(p.data)} 🕒 ${p.hora || ""}`,"",`Tipo de serviço: ${p.servico || "Entrega"}`,"",`Nome: ${p.cliente || "CLIENTE"}`,`Telefone: ${p.whatsapp || ""}`,`${endBlock}Pagamento: ${p.pagamento || "Pix"}${statusBlock}`,"===============================","📝 *GRID GARDO*",prodBlock,"===============================",`Subtotal: R$ ${fmtNum(subVal)}`,...(descVal > 0 ? [`Desconto: -R$ ${fmtNum(descVal)}`] : []),`Delivery: R$ ${fmtNum(freteVal)}`,`Total: R$ ${fmtNum(p.total || 0)}`,pdBlock,"==============================","OBRIGADO PELA PREFERENCIA!","=============================="].join("\n");
+    return ["==============================","GARDO BURGER","POTENCIA NO SABOR","VELOCIDADE NO DELIVERY","(62) 98285-1065","==============================",`PEDIDO ${p.id}`,"==============================",`📅 ${fmtDataBr(p.data)} 🕒 ${p.hora || ""}`,"",`Tipo de serviço: ${p.servico || "Entrega"}`,"",`Nome: ${p.cliente || "CLIENTE"}`,`Telefone: ${p.whatsapp || ""}`,`${endBlock}Pagamento: ${p.pagamento || "Pix"}${statusBlock}${refBlock}`,"===============================","📝 *GRID GARDO*",prodBlock,"===============================",`Subtotal: R$ ${fmtNum(subVal)}`,...(descVal > 0 ? [`Desconto: -R$ ${fmtNum(descVal)}`] : []),`Delivery: R$ ${fmtNum(freteVal)}`,`Total: R$ ${fmtNum(p.total || 0)}`,pdBlock,"==============================","OBRIGADO PELA PREFERENCIA!","=============================="].join("\n");
   }
 
   function closePrintShareModal() { pendingPrintPedidoId = ""; document.getElementById("print-share-modal")?.classList.remove("open"); }
@@ -1281,8 +1285,15 @@
   function updateFreightAutoCardUI() { const fin = calcCartFinancials(), valEl = document.getElementById("freight-auto-val"), tit = document.getElementById("freight-auto-title"); if (!valEl || !tit) return; if (fin.isUnset) { valEl.classList.add("hide"); tit.textContent = "🔎 CALCULE SEU FRETE"; return; } valEl.classList.remove("hide"); valEl.textContent = fin.freightText; tit.textContent = "📍 TAXA CALCULADA"; }
   function renderPayOptions() { const p1 = document.getElementById("pay-method"); if (!p1) return; const opts = [["Pix","Pix"],["Cartão de Crédito","Cartão de Crédito"],["Cartão de Débito","Cartão de Débito"]]; if (orderMode === "retirada") opts.push(["Dinheiro","Dinheiro"]); p1.innerHTML = opts.map(([v,l]) => `<option value="${v}">${l}</option>`).join(""); }
 
+  function getWelcomeSeenDay() { try { return localStorage.getItem(WP_SEEN_KEY) || ""; } catch (e) { return ""; } }
+  function markWelcomeSeenToday() { try { localStorage.setItem(WP_SEEN_KEY, isoToday()); } catch (e) {} }
   function openWelcomePaddockPopup(forceTest) {
-    if (!forceTest && SITE_CFG.welcomeOn === false) return;
+    if (!forceTest) {
+      if (SITE_CFG.welcomeOn === false) return;
+      if (wpShownThisSession || getWelcomeSeenDay() === isoToday()) return;
+    }
+    wpShownThisSession = true;
+    markWelcomeSeenToday();
     wpPaused = false; wpRemainingMs = Math.max(4, Number(SITE_CFG.welcomeSec || 10)) * 1000;
     document.getElementById("paddock-welcome-popup-bg")?.classList.add("open");
     clearInterval(wpTimer);
@@ -1295,7 +1306,7 @@
     }, 100);
   }
   function pauseWelcomeTimer() { wpPaused = true; }
-  function closeWelcomePaddockPopup() { clearInterval(wpTimer); document.getElementById("paddock-welcome-popup-bg")?.classList.remove("open"); }
+  function closeWelcomePaddockPopup() { clearInterval(wpTimer); markWelcomeSeenToday(); document.getElementById("paddock-welcome-popup-bg")?.classList.remove("open"); }
   function goWelcomeToPaddock() { closeWelcomePaddockPopup(); openAppView("cardapio"); openBottomTab("paddock"); }
 
   function getCrossSellItems() {
@@ -1342,7 +1353,7 @@
     document.getElementById("hero-header").style.display = tab === "inicio" ? "block" : "none";
     document.querySelectorAll(".bnav-btn").forEach(b => b.classList.remove("active")); document.getElementById("bnav-" + tab)?.classList.add("active");
     updateCartBadge();
-    if (tab === "cupons") renderCuponsVitrine(); else if (tab === "sacola") { renderPayOptions(); syncCouponInputUI(); renderCart(); } else if (tab === "paddock") loadPaddockClienteAuto(); else if (tab === "pedidos") renderMyOrders();
+    if (tab === "cupons") renderCuponsVitrine(); else if (tab === "sacola") { renderPayOptions(); syncCouponInputUI(); syncReferralInputUI(); renderCart(); } else if (tab === "paddock") loadPaddockClienteAuto(); else if (tab === "pedidos") renderMyOrders();
     scrollToTopAllViews();
   }
 
@@ -1388,7 +1399,7 @@
     CUPONS = data.cupons || {}; MENU = (data.menu || []).slice().sort((a,b) => Number(a.ordem??9999) - Number(b.ordem??9999)); DESTAQUES = data.destaques || [];
     window.PADDOCK_REGRAS_SITE = data.paddockRegras || window.PADDOCK_REGRAS_SITE;
     if (isFirstLoad) loadState();
-    applyBrandConfigToDOM(); renderPayOptions(); syncCouponInputUI(); renderFreteUI(); renderMenu(); renderEmpresaPage();
+    applyBrandConfigToDOM(); renderPayOptions(); syncCouponInputUI(); syncReferralInputUI(); renderFreteUI(); renderMenu(); renderEmpresaPage();
     admPopulateManualItems(); admRenderCupons();
     if (activeBottomTab === "paddock" && loggedClientData) renderPaddockProfile(loggedClientData, [], false);
   }
@@ -1405,6 +1416,9 @@
 
   function syncCouponInputUI() { const inp = document.getElementById("coupon-input"), msg = document.getElementById("coupon-msg"); if (!inp) return; if (activeCoupon && isCouponEligible(activeCoupon)) { inp.value = activeCoupon; if (msg) { msg.style.color = "#4ade80"; msg.textContent = `✓ Cupom ${activeCoupon} aplicado!`; } } else { activeCoupon = null; inp.value = ""; if (msg) msg.textContent = ""; } }
   function limparCupom() { activeCoupon = null; syncCouponInputUI(); saveState(); renderCart(); }
+  function syncReferralInputUI() { const inp = document.getElementById("referral-input"), msg = document.getElementById("referral-msg"); if (!inp) return; if (activeReferral) { inp.value = activeReferral; if (msg) { msg.style.color = "#4ade80"; msg.textContent = `✓ Indicação ${activeReferral} vinculada ao 1º pedido!`; } } else { inp.value = ""; if (msg) msg.textContent = ""; } }
+  function clearReferralCode() { activeReferral = ""; syncReferralInputUI(); saveState(); renderCart(); }
+  function applyReferralCode() { const raw = (document.getElementById("referral-input")?.value || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, ""); if (!raw || raw.length < 4) { toast("INFORME UM CÓDIGO DE INDICAÇÃO VÁLIDO", true); return; } activeReferral = raw; syncReferralInputUI(); saveState(); renderCart(); toast(`INDICAÇÃO ${raw} APLICADA!`); }
   function renderFreteUI() { const f = FRETE_CFG, pEl = document.getElementById("freight-pills"); if (pEl) pEl.innerHTML = `<span class="info-pill">${esc(f.f1Label)}: ${fmt(f.f1Val)}</span><span class="info-pill">${esc(f.f2Label)}: ${fmt(f.f2Val)}</span>`; updateFreightAutoCardUI(); }
   function calcItemPoints(price) { const pd = window.PADDOCK_REGRAS_SITE || {}; if (!pd.ativo || pd.ocultarSaldoSite) return 0; return Math.floor(Number(price||0)/10) * Number(pd.ptsPor10Delivery||10); }
   function renderTabs() { const ativos = activeMenu(), cats = ORDEM_CATS.filter(c => ativos.some(i => i.cat === c)); ativos.forEach(i => { if (i.cat && !cats.includes(i.cat)) cats.push(i.cat); }); document.getElementById("tabs").innerHTML = `<button type="button" class="tab-btn ${currentCat==='todos'?'active':''}" onclick="filterCat('todos')">📋 TODOS</button>` + cats.map(c => `<button type="button" class="tab-btn ${currentCat===c?'active':''}" onclick="filterCat('${escJs(c)}')">${CAT_ICONS[c]||'🍔'} ${esc(c)}</button>`).join(""); }
@@ -1423,7 +1437,7 @@
   function renderCuponsVitrine() { const keys = Object.keys(CUPONS).filter(k => isCouponValidNow(CUPONS[k])); document.getElementById("cupons-vitrine-list").innerHTML = keys.length ? keys.map(k => `<div class="coupon-ticket"><span class="coupon-code-pill">🎟️ ${esc(k)}</span><strong>${esc(CUPONS[k].desc)}</strong><button type="button" class="btn-orange" onclick="aplicarCupomVitrine('${escJs(k)}')">✅ USAR CUPOM</button></div>`).join("") : `<div style="text-align:center; color:var(--muted); padding:18px;">Nenhum cupom ativo.</div>`; }
   function aplicarCupomVitrine(code) { if (activePaddockCard && (PAD_ADMIN_CFG?.misLockCupom !== false)) { toast("TRAVA: CUPOM BLOQUEADO COM CARD PADDOCK", true); return; } activeCoupon = code; syncCouponInputUI(); saveState(); openBottomTab("sacola"); }
 
-  function limparCarrinho() { cart = {}; activeCoupon = null; activePaddockCard = null; csShownForOrder = false; saveState(); updateCartBadge(); renderMenu(); renderCart(); openBottomTab("inicio"); }
+  function limparCarrinho() { cart = {}; activeCoupon = null; activeReferral = ""; activePaddockCard = null; csShownForOrder = false; syncReferralInputUI(); saveState(); updateCartBadge(); renderMenu(); renderCart(); openBottomTab("inicio"); }
   function excluirPedidoRascunho() { limparCarrinho(); }
   function setMode(mode, skipSave) { orderMode = mode; document.getElementById("btn-delivery").classList.toggle("active", mode==="delivery"); document.getElementById("btn-retirada").classList.toggle("active", mode==="retirada"); document.getElementById("delivery-fields").style.display = mode==="delivery"?"flex":"none"; document.getElementById("pickup-fields").style.display = mode==="retirada"?"flex":"none"; renderPayOptions(); if (!skipSave) { saveState(); renderCart(); } }
   function applyCoupon() { if (activePaddockCard && (PAD_ADMIN_CFG?.misLockCupom !== false)) { toast("TRAVA: CUPOM BLOQUEADO COM CARD PADDOCK", true); return; } const code = (document.getElementById("coupon-input")?.value || "").trim().toUpperCase(); if (code && CUPONS[code] && isCouponValidNow(CUPONS[code])) { activeCoupon = code; syncCouponInputUI(); saveState(); renderCart(); } }
@@ -1502,7 +1516,7 @@
         pbNote.style.display = "none";
       }
     }
-    if (sumEl && orderObj) sumEl.innerHTML = `<div><strong style="color:#fff;">${esc(orderObj.servico || "Entrega")}</strong> • ${esc(orderObj.pagamento || "Pix")}</div><div>🍔 ${esc(orderObj.resumo || "")}</div><div style="color:#4ade80;font-weight:900;">Total: ${fmt(orderObj.total || 0)}</div>`;
+    if (sumEl && orderObj) sumEl.innerHTML = `<div><strong style="color:#fff;">${esc(orderObj.servico || "Entrega")}</strong> • ${esc(orderObj.pagamento || "Pix")}</div><div>🍔 ${esc(orderObj.resumo || "")}</div>${orderObj.indicacao ? `<div style="color:var(--gold);">🤝 Indicação: ${esc(orderObj.indicacao)}</div>` : ""}<div style="color:#4ade80;font-weight:900;">Total: ${fmt(orderObj.total || 0)}</div>`;
     if (upsellEl) upsellEl.style.display = isClientLoggedIn() ? "none" : "flex";
     const pop = document.getElementById("order-done-popup-bg");
     if (pop) { pop.classList.add("open"); const sc = pop.querySelector(".dyn-modal-scroll"); if (sc) sc.scrollTop = 0; }
@@ -1519,6 +1533,7 @@
     const bairro = (document.getElementById("cust-bairro")?.value || "URIAS MAGALHÃES").trim();
     const servico = orderMode === "retirada" ? "Retirar na loja" : "Entrega";
     const payMethod = document.getElementById("pay-method")?.value || "Pix";
+    const refCode = activeReferral || (document.getElementById("referral-input")?.value || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
     const pdLines = buildPaddockComandaLines();
     const rawItems = Object.entries(cart).map(([id,q]) => { const it = MENU.find(x=>x.id===id); return it ? { id:it.id, name:it.name, price:it.price, qty:q } : null; }).filter(Boolean);
     const resumoItens = rawItems.map(i => `${i.qty}x ${i.name}`).join(" | ");
@@ -1528,7 +1543,7 @@
       const pbRes = await requestPagBankCheckoutLink({ id:orderId, total:fin.finalVal });
       pagbankUrl = pbRes.ok ? pbRes.payUrl : "";
     }
-    const newOrder = { id:orderId, cliente:cliNome, whatsapp:cliFone, cep, bairro, regiao:(document.getElementById("freight-select")?.value || "").split("|")[1] || (orderMode === "retirada" ? "Retirada" : "Entrega"), enderecoCompleto:rua ? `${rua} - ${bairro}` : bairro, servico, pagamento:payMethod, pagbankUrl, itens:rawItems, resumo:resumoItens, paddockResumo:pdLines.join(" | "), subtotal:fin.sub, desconto:fin.disc, frete:fin.freightVal, total:fin.finalVal, status:"PENDENTE", etapa:"PENDENTE", data:isoToday(), hora:new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), ts:Date.now() };
+    const newOrder = { id:orderId, cliente:cliNome, whatsapp:cliFone, cep, bairro, regiao:(document.getElementById("freight-select")?.value || "").split("|")[1] || (orderMode === "retirada" ? "Retirada" : "Entrega"), enderecoCompleto:rua ? `${rua} - ${bairro}` : bairro, servico, pagamento:payMethod, pagbankUrl, indicacao:refCode, itens:rawItems, resumo:resumoItens + (refCode ? ` [REF:${refCode}]` : ""), paddockResumo:pdLines.join(" | "), subtotal:fin.sub, desconto:fin.disc, frete:fin.freightVal, total:fin.finalVal, status:"PENDENTE", etapa:"PENDENTE", data:isoToday(), hora:new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), ts:Date.now() };
     const ids = readMyOrderIds(); ids.unshift(orderId); saveMyOrderIds(ids);
     writeMyOrdersCache([newOrder].concat(readMyOrdersCache().filter(x => x && x.id !== orderId)));
     admOrdersCache = sortOrdersNewestFirst([newOrder].concat(admOrdersCache.filter(x => x && x.id !== orderId)));
@@ -1540,8 +1555,8 @@
     lastOrderWaUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(montarComandaCondicional(newOrder))}`;
     lastOrderMeta = newOrder;
     closePaymentPopup();
-    cart = {}; activeCoupon = null; activePaddockCard = null; csShownForOrder = false;
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart:{}, orderMode, activeCoupon:null, activePaddockCard:null })); } catch (e) {}
+    cart = {}; activeCoupon = null; activeReferral = ""; activePaddockCard = null; csShownForOrder = false; syncReferralInputUI();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart:{}, orderMode, activeCoupon:null, activeReferral:"", activePaddockCard:null })); } catch (e) {}
     saveState(); updateCartBadge(); renderMenu(); renderCart(); myOrdersSubTab = "agora"; renderMyOrders();
     openOrderDonePopup(orderId, payMethod, newOrder);
   }
@@ -1550,26 +1565,29 @@
     const e = String(etapa || "").toUpperCase();
     if (e.includes("CANCEL")) return "CANCELADO";
     if (e.includes("ENTREG") || e.includes("CONCLU")) return "ENTREGUE";
-    if (e.includes("ROTA") || e.includes("PRONTO") || e.includes("SAIU")) return "ROTA";
+    if (e.includes("ROTA") || e.includes("PRONTO") || e.includes("SAIU") || e.includes("MOTOBOY") || e.includes("RETIRADA")) return "ROTA";
     if (e.includes("CHAPA") || e.includes("PREPAR")) return "CHAPA";
+    if (e.includes("AGUARD")) return "AGUARDANDO";
     const s = String(st || "PENDENTE").toUpperCase();
     if (s.includes("CANCEL")) return "CANCELADO";
     if (s.includes("ENTREG") || s.includes("CONCLU")) return "ENTREGUE";
-    if (s.includes("ROTA") || s.includes("PRONTO") || s.includes("SAIU")) return "ROTA";
-    if (s.includes("CHAPA") || s.includes("PREPAR") || s === "PAGO") return "CHAPA";
+    if (s === "PAGO") return "AGUARDANDO";
     return "PENDENTE";
   }
   function isOrderActiveNow(p) { const st = normalizeOrderStatus(p?.status, p?.etapa); return st !== "ENTREGUE" && st !== "CANCELADO"; }
   function switchMyOrdersTab(tab) { myOrdersSubTab = tab === "hist" ? "hist" : "agora"; try { localStorage.setItem(TRACK_TAB_KEY, myOrdersSubTab); } catch (e) {} renderMyOrders(); scrollToTopAllViews(); }
   function getStageLabelForOrder(key, p) {
+    const isRet = String(p?.servico || "").toUpperCase().includes("RETIR");
     if (key === "PENDENTE") {
       const pay = String(p?.pagamento || "").toUpperCase();
       if (pay.includes("PIX")) return "AGUARDANDO / PIX";
       if (pay.includes("CART")) return "AGUARDANDO • CARTÃO";
       if (pay.includes("DINH")) return "AGUARDANDO • DINHEIRO";
-      return "AGUARDANDO CONFIRMAÇÃO";
+      return "PENDENTE";
     }
-    if (key === "ROTA") return String(p?.servico || "").toUpperCase().includes("RETIR") ? "PEDIDO PRONTO PARA RETIRAR" : "PEDIDO EM ROTA DE ENTREGA";
+    if (key === "AGUARDANDO") return "AGUARDANDO";
+    if (key === "CHAPA") return "NA CHAPA";
+    if (key === "ROTA") return isRet ? "AGUARDANDO RETIRADA" : "AGUARDANDO MOTOBOY";
     return STAGE_LABELS[key] || key;
   }
   function cycleOrderProgressPreview(orderId) {
@@ -1578,11 +1596,15 @@
     renderMyOrders();
   }
   function renderStageStepperHtml(statusRaw, p) {
-    const normSt = normalizeOrderStatus(statusRaw, p?.etapa), isDone = normSt === "ENTREGUE", curIdx = normSt === "CANCELADO" ? -1 : STAGE_ORDER.indexOf(normSt);
+    const isPago = String(p?.status || "").toUpperCase() === "PAGO";
+    let normSt = normalizeOrderStatus(statusRaw, p?.etapa);
+    if (isPago && normSt === "PENDENTE") normSt = "AGUARDANDO";
+    const isDone = normSt === "ENTREGUE", curIdx = normSt === "CANCELADO" ? -1 : STAGE_ORDER.indexOf(normSt);
     return `<div class="trk-steps">` + STAGE_ORDER.map((key, idx) => {
       const isDeliveredBtn = key === "ENTREGUE" && isDone;
-      const cls = isDeliveredBtn ? "done" : (curIdx === -1 ? "" : (idx < curIdx ? "done" : (idx === curIdx ? "active" : "")));
-      return `<div class="trk-step ${cls}">${(idx < curIdx || isDeliveredBtn) ? "✓ " : ""}${getStageLabelForOrder(key, p)}</div>`;
+      const isPaidStep = key === "AGUARDANDO" && isPago && curIdx > 1;
+      const cls = (isDeliveredBtn || isPaidStep) ? "done" : (curIdx === -1 ? "" : (idx < curIdx ? "done" : (idx === curIdx ? "active" : "")));
+      return `<div class="trk-step ${cls}">${(idx < curIdx || isDeliveredBtn || isPaidStep) ? "✓ " : ""}${getStageLabelForOrder(key, p)}</div>`;
     }).join("") + `</div>`;
   }
   function renderMyOrders() {
@@ -1593,13 +1615,17 @@
     document.getElementById("ped-sub-hist")?.classList.toggle("active", myOrdersSubTab === "hist");
     if (!list.length) { box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted);">${myOrdersSubTab === "agora" ? "Nenhum pedido em andamento no momento." : "Nenhum pedido no histórico."}</div>`; return; }
     box.innerHTML = list.map(p => {
-      const normSt = normalizeOrderStatus(p.status, p.etapa), isDone = normSt === "ENTREGUE";
+      const isPago = String(p.status || "").toUpperCase() === "PAGO";
+      let normSt = normalizeOrderStatus(p.status, p.etapa);
+      if (isPago && normSt === "PENDENTE") normSt = "AGUARDANDO";
+      const isDone = normSt === "ENTREGUE";
       const baseIdx = normSt === "CANCELADO" ? 0 : Math.max(0, STAGE_ORDER.indexOf(normSt));
       const idx = typeof orderPreviewStageMap[p.id] === "number" ? orderPreviewStageMap[p.id] : baseIdx;
       const pct = isDone ? 100 : Math.round((idx / (STAGE_ORDER.length - 1)) * 100);
       const waMsg = encodeURIComponent(`Olá GARDO BURGER! Gostaria de atualizar sobre meu pedido *${p.id}*.`);
-      const pbUrl = (!isDone && normSt === "PENDENTE" && isCardPayment(p.pagamento)) ? normalizeExternalHttpsUrl(p.pagbankUrl || getPagBankCheckoutUrl(p)) : "";
-      return `<div class="trk-stage-card ${isDone ? "is-done" : ""}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><strong style="font-size:13.5px; color:#fff;">#${esc(p.id)} • ${esc(p.servico || "Entrega")}</strong><span class="adm-cup-badge ${normSt === "CANCELADO" ? "off" : "on"}">${esc(p.status || "PENDENTE")}</span></div>${renderStageStepperHtml(p.status, p)}<div class="trk-meta">${p.resumo ? `<div>🍔 ${esc(p.resumo)}</div>` : ""}${p.paddockResumo ? `<div style="color:var(--gold);">🏆 ${esc(p.paddockResumo)}</div>` : ""}<div class="trk-meta-row"><span>📅 ${fmtDataBr(p.data)} ${esc(p.hora || "")}</span><span class="trk-meta-price">${fmt(p.total || 0)}</span></div></div><div class="trk-progress-wrap" role="button" tabindex="0" onclick="cycleOrderProgressPreview('${escJs(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cycleOrderProgressPreview('${escJs(p.id)}');}"><div class="trk-progress-head"><span>${isDone ? "✓ Pedido entregue" : `Progresso: ${getStageLabelForOrder(STAGE_ORDER[idx], p)}`}</span><span style="color:${isDone ? "#4ade80" : "var(--gold)"};">${pct}%</span></div><div class="trk-progress-track"><div class="trk-progress-fill" style="width:${pct}%;"></div></div></div>${pbUrl ? `<a class="btn-pagbank" href="${escAttr(pbUrl)}" target="_blank" rel="noopener">💳 PAGAR AGORA NO PAGBANK</a>` : ""}<a class="btn-sec" href="https://wa.me/${WHATSAPP_NUM}?text=${waMsg}" target="_blank" rel="noopener">💬 FALAR SOBRE ESTE PEDIDO</a></div>`;
+      const pbUrl = (!isDone && !isPago && isCardPayment(p.pagamento)) ? normalizeExternalHttpsUrl(p.pagbankUrl || getPagBankCheckoutUrl(p)) : "";
+      const badgeTxt = isPago && normSt === "ENTREGUE" ? "ENTREGUE" : (isPago ? "PAGO" : (p.status || "PENDENTE"));
+      return `<div class="trk-stage-card ${isDone ? "is-done" : ""}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><strong style="font-size:13.5px; color:#fff;">#${esc(p.id)} • ${esc(p.servico || "Entrega")}</strong><span class="adm-cup-badge ${normSt === "CANCELADO" ? "off" : "on"}">${esc(badgeTxt)}</span></div>${renderStageStepperHtml(p.status, p)}<div class="trk-meta">${p.resumo ? `<div>🍔 ${esc(p.resumo)}</div>` : ""}${p.paddockResumo ? `<div style="color:var(--gold);">🏆 ${esc(p.paddockResumo)}</div>` : ""}<div class="trk-meta-row"><span>📅 ${fmtDataBr(p.data)} ${esc(p.hora || "")}</span><span class="trk-meta-price">${fmt(p.total || 0)}</span></div></div><div class="trk-progress-wrap" role="button" tabindex="0" onclick="cycleOrderProgressPreview('${escJs(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cycleOrderProgressPreview('${escJs(p.id)}');}"><div class="trk-progress-head"><span>${isDone ? "✓ Pedido entregue" : `Progresso: ${getStageLabelForOrder(STAGE_ORDER[idx], p)}${isPago ? " • PAGO" : ""}`}</span><span style="color:${isDone ? "#4ade80" : "var(--gold)"};">${pct}%</span></div><div class="trk-progress-track"><div class="trk-progress-fill" style="width:${pct}%;"></div></div></div>${pbUrl ? `<a class="btn-pagbank" href="${escAttr(pbUrl)}" target="_blank" rel="noopener">💳 PAGAR AGORA NO PAGBANK</a>` : ""}<a class="btn-sec" href="https://wa.me/${WHATSAPP_NUM}?text=${waMsg}" target="_blank" rel="noopener">💬 FALAR SOBRE ESTE PEDIDO</a></div>`;
     }).join("");
   }
   async function atualizarPedidosOnline() {
@@ -1699,16 +1725,18 @@
   async function marcarPedidoPagoAdm(pedidoId) {
     const p = admOrdersCache.find(x => x.id === pedidoId);
     if (!p) return;
-    delete orderPreviewStageMap[pedidoId];
-    p.status = "PAGO";
-    p.etapa = "CHAPA";
+    const isPagoAtual = String(p.status || "").toUpperCase() === "PAGO";
+    const nextStatus = isPagoAtual ? "PENDENTE" : "PAGO";
+    const nextEtapa = (nextStatus === "PAGO" && (!p.etapa || String(p.etapa).toUpperCase() === "PENDENTE")) ? "AGUARDANDO" : (p.etapa || "PENDENTE");
+    p.status = nextStatus;
+    p.etapa = nextEtapa;
     saveAdmOrdersCache();
-    writeMyOrdersCache(readMyOrdersCache().map(x => x.id === pedidoId ? Object.assign({}, x, { status:"PAGO", etapa:"CHAPA" }) : x));
+    writeMyOrdersCache(readMyOrdersCache().map(x => x.id === pedidoId ? Object.assign({}, x, { status:nextStatus, etapa:nextEtapa }) : x));
     renderAdmLiveOrders();
     if (activeBottomTab === "pedidos") renderMyOrders();
     broadcastEcossistema("adm");
-    toast(`PEDIDO ${pedidoId} PAGO • NA CHAPA!`);
-    await admApiPost({ action:"updateOrderStatus", pedidoId, status:"PAGO", etapa:"CHAPA" });
+    toast(nextStatus === "PAGO" ? `PEDIDO ${pedidoId} MARCADO COMO PAGO!` : `PAGAMENTO DE ${pedidoId} REVERTIDO PARA PENDENTE.`);
+    await admApiPost({ action:"updateOrderStatus", pedidoId, status:nextStatus, etapa:nextEtapa });
   }
 
   async function mudarEstagioPedidoAdm(pedidoId, novoEstagio) {
@@ -1718,8 +1746,7 @@
     delete orderPreviewStageMap[pedidoId];
     p.etapa = est;
     if (est === "ENTREGUE") p.status = "ENTREGUE";
-    else if (est === "CHAPA" && p.status === "PENDENTE") p.status = "PAGO";
-    else if (!p.status) p.status = est;
+    else if (!p.status) p.status = "PENDENTE";
     saveAdmOrdersCache();
     writeMyOrdersCache(readMyOrdersCache().map(x => x.id === pedidoId ? Object.assign({}, x, { status:p.status, etapa:p.etapa }) : x));
     renderAdmLiveOrders();
@@ -1790,8 +1817,12 @@
     });
     const metaEl = document.getElementById("adm-sync-meta"); if (metaEl) metaEl.textContent = `${ordered.length} pedido(s) exibido(s)${admLastSyncStr ? " • " + admLastSyncStr : ""}`;
     box.innerHTML = ordered.length ? ordered.slice(0,60).map(p=>{
-      const curStage = normalizeOrderStatus(p.status, p.etapa);
-      return `<div class="adm-order-card ${p.status==='PAGO'?'st-pago':(p.status==='CANCELADO'?'st-cancelado':'')}"><div style="display:flex; justify-content:space-between;"><strong>${esc(p.id)} • ${esc(p.cliente)}</strong><span>${fmtDataBr(p.data)} ${esc(p.hora)}</span></div><div style="font-size:11.5px; color:var(--muted);">📱 ${esc(p.whatsapp)} • <strong>${esc(p.servico)}</strong> • <strong style="color:#4ade80;">${fmt(p.total)}</strong></div><div class="adm-act-grid-2"><select class="adm-stage-select" aria-label="Estágio ${esc(p.id)}" onchange="mudarEstagioPedidoAdm('${escJs(p.id)}', this.value)"><option value="PENDENTE" ${curStage==='PENDENTE'?'selected':''}>⏳ Pendente</option><option value="CHAPA" ${curStage==='CHAPA'?'selected':''}>🔥 Na Chapa</option><option value="ROTA" ${curStage==='ROTA'?'selected':''}>🛵 Em Rota</option><option value="PRONTO" ${curStage==='PRONTO'?'selected':''}>🛍️ Pronto</option><option value="ENTREGUE" ${curStage==='ENTREGUE'?'selected':''}>⭐ Entregue</option></select><button type="button" class="adm-act gold" onclick="openExtraMsgModal('${escJs(p.id)}')"><span class="t-lbl">💬 MENSAGENS</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act green" onclick="marcarPedidoPagoAdm('${escJs(p.id)}')"><span class="t-lbl">${p.status==='PAGO'?'✓ PAGO':'MARCAR PAGO'}</span></button><button type="button" class="adm-act blue" onclick="atribuirFreteEEnviarLinkAdm('${escJs(p.id)}')"><span class="t-lbl">FRETE & LINK</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act orange" onclick="abrirRotaEntrega('${escJs(p.id)}')"><span class="t-lbl">📍 UBER ENVIOS</span></button><button type="button" class="adm-act sec" onclick="imprimirComandaTermicaAdm('${escJs(p.id)}')"><span class="t-lbl">🖨️ IMPRIMIR</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act blue" onclick="mudarServicoPedidoAdm('${escJs(p.id)}','ENTREGA')"><span class="t-lbl">🚚 SERVIÇO</span></button><button type="button" class="adm-act red" onclick="excluirPedidoAdm('${escJs(p.id)}')"><span class="t-lbl">🗑️ EXCLUIR</span></button></div></div>`;
+      const isPago = String(p.status || "").toUpperCase() === "PAGO";
+      const isRet = String(p.servico || "").toUpperCase().includes("RETIR");
+      let curStage = normalizeOrderStatus(p.status, p.etapa);
+      if (isPago && curStage === "PENDENTE") curStage = "AGUARDANDO";
+      const rotaLbl = isRet ? "🛍️ Aguardando Retirada" : "🛵 Aguardando Motoboy";
+      return `<div class="adm-order-card ${isPago||curStage==='ENTREGUE'?'st-pago':(p.status==='CANCELADO'?'st-cancelado':'')}"><div style="display:flex; justify-content:space-between;"><strong>${esc(p.id)} • ${esc(p.cliente)}</strong><span>${fmtDataBr(p.data)} ${esc(p.hora)}</span></div><div style="font-size:11.5px; color:var(--muted);">📱 ${esc(p.whatsapp)} • <strong>${esc(p.servico)}</strong> • <strong style="color:#4ade80;">${fmt(p.total)}</strong></div><div class="adm-act-grid-2"><select class="adm-stage-select" aria-label="Estágio ${esc(p.id)}" onchange="mudarEstagioPedidoAdm('${escJs(p.id)}', this.value)"><option value="PENDENTE" ${curStage==='PENDENTE'?'selected':''}>⏳ Pendente</option><option value="AGUARDANDO" ${curStage==='AGUARDANDO'?'selected':''}>🕒 Aguardando</option><option value="CHAPA" ${curStage==='CHAPA'?'selected':''}>🔥 Na Chapa</option><option value="ROTA" ${curStage==='ROTA'?'selected':''}>${rotaLbl}</option><option value="ENTREGUE" ${curStage==='ENTREGUE'?'selected':''}>⭐ Entregue</option></select><button type="button" class="adm-act gold" onclick="openExtraMsgModal('${escJs(p.id)}')"><span class="t-lbl">💬 MENSAGENS</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act green" onclick="marcarPedidoPagoAdm('${escJs(p.id)}')"><span class="t-lbl">${isPago?'✓ PAGO':'MARCAR PAGO'}</span></button><button type="button" class="adm-act blue" onclick="atribuirFreteEEnviarLinkAdm('${escJs(p.id)}')"><span class="t-lbl">FRETE & LINK</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act orange" onclick="abrirRotaEntrega('${escJs(p.id)}')"><span class="t-lbl">📍 UBER ENVIOS</span></button><button type="button" class="adm-act sec" onclick="imprimirComandaTermicaAdm('${escJs(p.id)}')"><span class="t-lbl">🖨️ IMPRIMIR</span></button></div><div class="adm-act-grid-2"><button type="button" class="adm-act blue" onclick="mudarServicoPedidoAdm('${escJs(p.id)}','ENTREGA')"><span class="t-lbl">🚚 SERVIÇO</span></button><button type="button" class="adm-act red" onclick="excluirPedidoAdm('${escJs(p.id)}')"><span class="t-lbl">🗑️ EXCLUIR</span></button></div></div>`;
     }).join("") : `<div class="app-card" style="text-align:center; color:var(--muted);">${admLastErrorMsg ? esc(admLastErrorMsg) : "Nenhum pedido encontrado."}</div>`;
   }
   async function mudarStatusPedidoAdm(pedidoId, status) {
@@ -1806,8 +1837,8 @@
   function emvField(id,v) { const s = String(v??""); return id + String(s.length).padStart(2,"0") + s; }
   function generatePixPayload(chave,nome,cidade,valor) { const mai = emvField("26",emvField("00","br.gov.bcb.pix")+emvField("01",String(chave||"").trim())); let p = "000201"+mai+"520400005303986"; if (Number(valor||0)>0) p += emvField("54",Number(valor).toFixed(2)); p += "5802BR"+emvField("59",String(nome||"GARDO BURGER").slice(0,25))+emvField("60",String(cidade||"GOIANIA").slice(0,15))+emvField("62",emvField("05","***"))+"6304"; return p + crc16(p); }
   function copyPix() { if (currentPixCode) copiarTextoComFallback(currentPixCode).then(() => toast("CÓDIGO PIX COPIADO!")); }
-  function saveState() { try { localStorage.setItem(STORAGE_KEY,JSON.stringify({cart,orderMode,activeCoupon,activePaddockCard})); } catch (e) {} }
-  function loadState() { try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY)||"null"); if (!d) return; cart = d.cart||{}; orderMode = d.orderMode||"delivery"; activeCoupon = (d.activeCoupon&&isCouponEligible(d.activeCoupon))?d.activeCoupon:null; activePaddockCard = d.activePaddockCard||null; syncCouponInputUI(); setMode(orderMode,true); } catch (e) {} }
+  function saveState() { try { localStorage.setItem(STORAGE_KEY,JSON.stringify({cart,orderMode,activeCoupon,activeReferral,activePaddockCard})); } catch (e) {} }
+  function loadState() { try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY)||"null"); if (!d) return; cart = d.cart||{}; orderMode = d.orderMode||"delivery"; activeCoupon = (d.activeCoupon&&isCouponEligible(d.activeCoupon))?d.activeCoupon:null; activeReferral = String(d.activeReferral||"").trim().toUpperCase(); activePaddockCard = d.activePaddockCard||null; syncCouponInputUI(); syncReferralInputUI(); setMode(orderMode,true); } catch (e) {} }
 
   async function syncSheetRealtime(noCache) { if (isSyncingSheet) return; isSyncingSheet = true; try { const d = await fetchJsonFast(API_URL+(noCache?"?nocache=1&t=":"?t=")+Date.now(),null,15000); if (d?.ok) applySheetPayload(d,false); } catch (e) {} finally { isSyncingSheet = false; } }
   async function initFromSheet() {
