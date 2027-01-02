@@ -83,7 +83,8 @@
     .frozen-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .emp-cmd-btn, .btn-back-priv { background: var(--orange); color: #fff; border: 1.5px solid #ff8c52; padding: 0 11px; border-radius: 9px; font-size: 11px; text-transform: uppercase; gap: 5px; flex-shrink: 0; min-height: 34px; height: 34px; white-space: nowrap; }
 
-    #app-empresa .frozen-header { background: rgba(10, 10, 14, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 79, 0, 0.42); padding: 7px 10px; }
+    /* Página Gardo (#app-empresa) — Layout & Radar fiéis ao vídeo */
+    #app-empresa .frozen-header { background: rgba(10, 10, 14, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 79, 0, 0.42); padding: 7px 10px; }
     #app-empresa .frozen-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     #app-empresa .scroll-body { padding: 0 10px calc(74px + env(safe-area-inset-bottom, 0px)); }
     .emp-back-btn { width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 10px; background: rgba(255, 79, 0, 0.14); border: 1.5px solid #FF4F00; color: #FF4F00; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 14px rgba(255, 79, 0, 0.22); }
@@ -305,7 +306,6 @@
     .addr-suggest-list.show { display: flex; }
     .addr-suggest-item { background: transparent; border: none; border-bottom: 1px solid #22222a; color: #f4f4f5; padding: 9px 11px; text-align: left; justify-content: flex-start; font-size: 12.5px; font-weight: 700; min-height: 38px; border-radius: 0; }
 
-    /* Ponto 5: Visual refinado dos itens da sacola */
     .cart-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meta price" "ctrl remove"; align-items: center; gap: 7px 10px; padding: 8px 0; border-bottom: 1px solid #1e1e26; font-weight: 900; }
     .cart-item:last-child { border-bottom: none; padding-bottom: 0; }
     .cart-item-meta { grid-area: meta; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
@@ -371,6 +371,83 @@
     .cmd-grid-3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 720px) { .cmd-grid-3 { grid-template-columns: 1fr; } }
     .cmd-module-btn { background: #0c0c10; border: 1px solid var(--border); border-left: 3px solid var(--orange); border-radius: 12px; padding: 12px 13px; text-align: left; color: #fff; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; }
+
+    .emp-wrap { max-width: 1040px; margin: 0 auto; padding: 10px 4px 6px; }
+    .emp-hero-title { font-family: var(--font-title); font-size: clamp(22px, 5vw, 36px); letter-spacing: 2px; text-transform: uppercase; line-height: 1.08; text-align: center; color: #fff; }
+    .emp-hero-title span { color: var(--orange); }
+    .emp-sec-outer { font-family: var(--font-title); font-size: clamp(12.5px, 2.5vw, 16px); letter-spacing: 1px; text-transform: uppercase; color: #ffffff; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 22px auto 12px; text-align: center; max-width: 320px; line-height: 1.25; }
+    .emp-sec-outer::before, .emp-sec-outer::after { content: ""; flex: 0 0 22px; height: 2px; background: var(--orange); border-radius: 2px; }
+    .emp-top-hero { padding: 6px 0 4px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .emp-status-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid rgba(255,79,0,0.65); color: #f4f4f5; padding: 4px 11px; border-radius: 999px; font-size: 9.5px; letter-spacing: 0.7px; text-transform: uppercase; font-weight: 900; }
+    .emp-dot { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: var(--orange); }
+    .emp-slogan { font-size: 12.5px; color: var(--muted); font-weight: 500; max-width: 620px; line-height: 1.38; }
+    .emp-g-bar { background: linear-gradient(160deg, #16161c 0%, #0d0d11 100%); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 13px; padding: 13px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; margin-bottom: 10px; box-shadow: 0 10px 26px rgba(0,0,0,0.55); }
+    .emp-g-left { display: flex; align-items: center; justify-content: center; text-align: left; gap: 10px; }
+    .emp-score-badge { background: #08080a; border: 1.5px solid var(--orange); border-radius: 10px; padding: 6px 11px; text-align: center; flex-shrink: 0; }
+    .emp-score { font-family: var(--font-f1); font-size: 24px; color: #ffffff; line-height: 1; }
+    .emp-g-meta { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; line-height: 1.25; }
+    .emp-g-cta { background: linear-gradient(135deg, #ff5d14, #e04300); color: #ffffff; border: 1px solid rgba(255,160,110,0.45); padding: 0 14px; height: 38px; min-height: 38px; border-radius: 10px; font-size: 10.5px; text-transform: uppercase; white-space: nowrap; width: 100%; max-width: 340px; justify-content: center; margin: 0 auto; box-shadow: 0 6px 18px rgba(255,79,0,0.28); }
+    .emp-rev-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 720px) { .emp-rev-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 9px; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; } .emp-rev-track::-webkit-scrollbar { display: none; } .emp-rev-track .emp-rev-card { flex: 0 0 84%; scroll-snap-align: start; } }
+    .emp-rev-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; text-align: left; }
+    .emp-rev-card.selected { border-color: var(--orange); box-shadow: 0 0 0 1.5px var(--orange-ring); }
+    .emp-rev-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .emp-rev-name { font-size: 12px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
+    .emp-rev-stars { color: var(--gold); font-size: 11.5px; }
+    .emp-rev-txt { font-size: 12px; color: var(--muted); font-weight: 400; font-style: italic; line-height: 1.4; }
+    .emp-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 720px) { .emp-grid-3 { grid-template-columns: 1fr; } }
+    .emp-geo-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 10px; }
+    @media (max-width: 740px) { .emp-geo-grid { grid-template-columns: 1fr; } }
+    .emp-map-wrap { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; }
+    .emp-map-stage { position: relative; flex: 1; min-height: 215px; }
+    .emp-map-stage iframe { width: 100%; height: 100%; min-height: 215px; border: 0; display: block; filter: invert(92%) hue-rotate(180deg) contrast(95%); }
+    .emp-radar-hud { position: absolute; inset: 0; pointer-events: none; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .emp-radar-ring { position: absolute; width: 110px; height: 110px; border-radius: 50%; border: 2px solid rgba(255, 79, 0, 0.72); }
+    .emp-radar-pin { width: 13px; height: 13px; border-radius: 50%; background: var(--orange); border: 2.5px solid #ffffff; z-index: 2; }
+    .emp-map-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 7px 10px; background: #09090c; border-top: 1px solid var(--border); font-size: 9px; font-weight: 900; color: var(--orange); text-transform: uppercase; }
+    .emp-radar-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 12px; display: flex; flex-direction: column; gap: 8px; justify-content: space-between; text-align: left; }
+    .emp-radar-res { background: #08080a; border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px; font-size: 11.5px; color: var(--muted); min-height: 50px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+    .emp-radar-res.ok { border-color: var(--green); color: #4ade80; background: #081c10; }
+    .emp-radar-res.warn { border-color: var(--gold); color: #fbbf24; background: #1f1707; }
+    .emp-radar-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; align-items: stretch; }
+    .emp-eng-img { width: 100%; height: 128px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); background: #08080a; }
+    .emp-eng-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; text-align: left; }
+    .emp-eng-card.selected { border-color: var(--orange); box-shadow: 0 0 0 1.5px var(--orange-ring); }
+    .emp-eng-body { padding: 11px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .emp-eng-num { font-family: var(--font-f1); font-size: 10px; color: var(--orange); letter-spacing: 0.9px; }
+    .emp-eng-body h3 { font-size: 13px; text-transform: uppercase; color: #ffffff; }
+    .emp-eng-body p { font-size: 12px; color: var(--muted); font-weight: 400; line-height: 1.38; }
+    .emp-eng-extra { display: none; padding-top: 7px; margin-top: 2px; border-top: 1px solid var(--border); font-size: 11.5px; color: #f4f4f5; font-weight: 500; line-height: 1.4; }
+    .emp-eng-card.selected .emp-eng-extra { display: block; }
+    .emp-chef-card { background: linear-gradient(165deg, #15151b 0%, #0d0d11 100%); border: 1px solid rgba(255,79,0,0.36); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 13px; align-items: start; text-align: left; box-shadow: 0 10px 28px rgba(0,0,0,0.55); }
+    @media (max-width: 740px) { .emp-chef-card { grid-template-columns: 1fr; } }
+    .emp-chef-info { display: flex; flex-direction: column; gap: 8px; }
+    .emp-chef-info h3 { font-size: 13.5px; text-transform: uppercase; color: var(--gold); letter-spacing: 0.4px; line-height: 1.3; }
+    .emp-chef-info p { font-size: 12.5px; color: #d4d4de; font-weight: 400; line-height: 1.56; }
+    .emp-chef-photo { width: 100%; height: 180px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #08080a; display: none; margin-bottom: 8px; }
+    .emp-chef-photo.show { display: block; }
+    .emp-chef-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .emp-chef-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .emp-chef-kpi { background: #08080a; border: 1px solid var(--border); border-radius: 9px; padding: 9px 6px; text-align: center; }
+    .emp-chef-kpi-val { font-family: var(--font-f1); font-size: 15.5px; color: var(--orange); }
+    .emp-chef-kpi-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; margin-top: 2px; font-weight: 800; }
+    .emp-priv-card { width: 100%; text-align: left; margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 12px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; color: #ffffff; }
+    .emp-priv-left { display: flex; align-items: center; gap: 10px; flex: 1 1 240px; }
+    .emp-priv-ico { width: 34px; height: 34px; min-width: 34px; border-radius: 9px; background: #08080a; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .emp-priv-t { font-size: 12px; text-transform: uppercase; color: #ffffff; font-weight: 900; }
+    .emp-priv-s { font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 2px; line-height: 1.3; }
+    .emp-priv-btn { background: var(--surface-2); color: #ffffff; border: 1px solid var(--orange); padding: 0 12px; height: 32px; min-height: 32px; border-radius: 8px; font-size: 10px; text-transform: uppercase; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
+    .emp-footer-bar { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); text-align: center; font-size: 10.5px; color: var(--muted); }
+    .priv-hero-doc { text-align: center; margin: 10px 0 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .priv-hero-doc h1 { font-family: var(--font-title); font-size: clamp(19px, 4.5vw, 30px); letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.15; }
+    .priv-hero-doc h1 span { color: var(--orange); }
+    .priv-list { display: flex; flex-direction: column; gap: 10px; max-width: 860px; margin: 0 auto; }
+    .priv-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 13px; padding: 14px 15px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+    .priv-card h2 { font-size: 14.5px; text-transform: uppercase; color: #ffffff; }
+    .priv-card p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .priv-bottom-cta { max-width: 860px; margin: 14px auto 0; background: var(--surface); border: 1.5px solid var(--border); border-top: 3px solid var(--orange); border-radius: 13px; padding: 14px; text-align: center; }
+    .priv-bottom-btn { max-width: 340px; height: 38px; min-height: 38px; padding: 0 12px; font-size: 10.5px; white-space: nowrap; }
   </style>
 </head>
 
@@ -385,7 +462,6 @@
 
   <div class="item-modal-bg" id="item-modal-bg" onclick="if(event.target===this) closeItemModal()"><div class="item-modal-card" id="item-modal-card"></div></div>
 
-  <!-- Ponto 3: Pop-up Cross-Sell -->
   <div class="dyn-popup-bg" id="crosssell-popup-bg" onclick="if(event.target===this) proceedAfterCrossSell()">
     <div class="dyn-popup-card" style="border-color:var(--orange);" onpointerdown="pauseCrossSellTimer()">
       <div class="cs-timer-bar"><div class="cs-timer-fill" id="cs-timer-fill"></div></div>
@@ -440,7 +516,6 @@
     </div>
   </div>
 
-  <!-- Ponto 4: Layout Pós-Pedido com hierarquia clara -->
   <div class="dyn-popup-bg" id="order-done-popup-bg" onclick="if(event.target===this) closeOrderDonePopup()">
     <div class="dyn-popup-card" style="border-color:var(--orange);">
       <div class="dyn-modal-topbar"><span class="dyn-modal-title">✅ PEDIDO CONFIRMADO</span><button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeOrderDonePopup()">✕</button></div>
@@ -462,7 +537,7 @@
     </div>
   </div>
 
-  <!-- Ponto 2: Pop-up de mensagens com CRUD completo de extras -->
+  <!-- Pop-up de mensagens com X fixo no topo + Editar/Excluir/Criar Extras -->
   <div class="dyn-popup-bg" id="extra-msg-modal" onclick="if(event.target===this) closeExtraMsgModal()">
     <div class="dyn-popup-card" style="border-color:var(--orange); max-width:460px;">
       <div class="dyn-modal-topbar">
@@ -657,6 +732,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
         </button>
         <a class="emp-ig-hdr-btn" id="emp-hdr-ig" href="https://www.instagram.com/gardoburger/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ff9d6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ff9d6e" stroke="none"/></svg>
           <span>SIGA @GARDOBURGER</span>
         </a>
       </div>
@@ -681,7 +757,7 @@
         <h2 class="emp-sec-outer">ENGENHARIA GARDO BURGER</h2>
         <div class="emp-grid-3" id="v-eng-grid"></div>
         <h2 class="emp-sec-outer">O CHEF & A CURADORIA</h2>
-        <div class="emp-chef-card"><div class="emp-chef-info"><h3 id="v-chef-title">ALAN LIZARDO</h3><p id="v-chef-p1"></p></div><div><div class="emp-chef-kpis"><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">100%</div><div class="emp-chef-kpi-lbl">Blend Artesanal</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">0%</div><div class="emp-chef-kpi-lbl">Conservantes</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">7 KM</div><div class="emp-chef-kpi-lbl">Entrega Expressa</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">18H30</div><div class="emp-chef-kpi-lbl">Qua a Domingo</div></div></div></div></div>
+        <div class="emp-chef-card"><div class="emp-chef-info"><h3 id="v-chef-title">ALAN LIZARDO</h3><p id="v-chef-p1"></p></div><div><div class="emp-chef-photo" id="v-chef-photo-box"><img id="v-chef-img" src="" alt="Chef GARDO BURGER"></div><div class="emp-chef-kpis"><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">100%</div><div class="emp-chef-kpi-lbl">Blend Artesanal</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">0%</div><div class="emp-chef-kpi-lbl">Conservantes</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">7 KM</div><div class="emp-chef-kpi-lbl">Entrega Expressa</div></div><div class="emp-chef-kpi"><div class="emp-chef-kpi-val">18H30</div><div class="emp-chef-kpi-lbl">Qua a Domingo</div></div></div></div></div>
         <button type="button" class="emp-priv-card" onclick="openAppView('privacy')"><div class="emp-priv-left"><div class="emp-priv-ico">🔒</div><div><div class="emp-priv-t">SEGURANÇA & POLÍTICA DE PRIVACIDADE (LGPD)</div><div class="emp-priv-s">Transparência total sobre seus dados.</div></div></div><span class="emp-priv-btn">🔒 LER POLÍTICA →</span></button>
         <footer class="emp-footer-bar">GARDO BURGER • Setor Urias Magalhães, Goiânia - GO</footer>
       </div>
@@ -1019,7 +1095,6 @@
   function isClientLoggedIn() { return !!getSavedClientAuth(); }
   async function admApiPost(payload, extCtrl) { try { return await fetchJsonFast(API_URL + "?t=" + Date.now(), Object.assign({ pin: ADMIN_PIN }, payload), 20000, extCtrl); } catch (e) { return { ok:false, error:"Conexão lenta ou indisponível." }; } }
 
-  /* PADDOCK */
   function getConsumedPaddockMap() { try { return JSON.parse(localStorage.getItem(PADDOCK_CONSUMED_KEY) || "{}"); } catch (e) { return {}; } }
   function markPaddockCardConsumed(cardKey, pedidoId) { if (!cardKey) return; const m = getConsumedPaddockMap(); m[cardKey] = { pedidoId: pedidoId || "PEDIDO", ts: Date.now() }; try { localStorage.setItem(PADDOCK_CONSUMED_KEY, JSON.stringify(m)); } catch (e) {} }
   function isPaddockCardConsumed(cardKey) { const m = getConsumedPaddockMap(), entry = m[cardKey]; if (!entry) return false; const days = Number(PAD_ADMIN_CFG?.ptsValidadeDias || 60); return (Date.now() - Number(entry.ts || 0)) < days * 86400000; }
@@ -1044,13 +1119,11 @@
   function buildPaddockComandaLines() { if (!activePaddockCard) return []; const tipoTxt = activePaddockCard.destino === "CHAPA" ? "BRINDE FISICO (COZINHA/CHAPA)" : `DESCONTO (${activePaddockCard.pct}% OFF)`; return ["--- PADDOCK RASTREIO ---", `BENEFICIO: ${activePaddockCard.recompensa} [${activePaddockCard.tag}]`, `TIPO: ${tipoTxt}`, `CUSTO: ${activePaddockCard.ptsCusto} PTS | STATUS: VALIDADO`]; }
   function renderPaddockCheckoutSlot() { const slot = document.getElementById("paddock-checkout-slot"); if (!slot) return; if (!activePaddockCard) { slot.style.display = "none"; slot.innerHTML = ""; return; } slot.style.display = "block"; const destinoLbl = activePaddockCard.destino === "CHAPA" ? "🍳 CHAPA / BRINDE" : `🏷️ ${activePaddockCard.pct}% OFF`; slot.innerHTML = `<div class="pd-redeem-pill"><div><strong style="color:var(--gold);">🏆 PADDOCK: ${esc(activePaddockCard.recompensa)}</strong><div style="font-size:10.5px; color:#4ade80;">${destinoLbl} • Registrado na comanda</div></div><button type="button" class="btn-del-fast pd-redeem-btn" onclick="removerCardPaddockCheckout()">✕</button></div>`; }
 
-  /* BUSCA DINÂMICA DE ENDEREÇO */
   function getAddrIds(ctx) { if (ctx === "paddock") return { s:"pd-addr-search", l:"pd-addr-suggest-list", m:"pd-cep-msg", cep:"pd-cli-cep", rua:"pd-cli-rua", bai:"pd-cli-bairro" }; if (ctx === "edit") return { s:"ed-addr-search", l:"ed-addr-suggest-list", m:"ed-cep-msg", cep:"ed-cli-cep", rua:"ed-cli-rua", bai:"ed-cli-bairro" }; return { s:"addr-search", l:"addr-suggest-list", m:"cep-msg", cep:"cust-cep", rua:"cust-rua", bai:"cust-bairro" }; }
   function applyCepDataToCtx(ctx, digits, cepStr, ruaStr, bairroStr, latVal, lngVal) { const ids = getAddrIds(ctx), cepEl = document.getElementById(ids.cep), ruaEl = document.getElementById(ids.rua), baiEl = document.getElementById(ids.bai), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m); if (cepEl) cepEl.value = cepStr || (digits.length === 8 ? `${digits.slice(0,5)}-${digits.slice(5)}` : digits); if (ruaEl && ruaStr) ruaEl.value = String(ruaStr).toUpperCase(); if (baiEl && bairroStr) baiEl.value = String(bairroStr).toUpperCase(); if (listEl) listEl.classList.remove("show"); if (msg) { msg.style.color = "#4ade80"; msg.textContent = "✓ Endereço encontrado!"; } if (ctx === "cart") { saveState(); if (digits === "74565650" && (!latVal || !lngVal)) { latVal = LOJA_GEO.lat; lngVal = LOJA_GEO.lng; } if (latVal && lngVal && !isNaN(parseFloat(latVal)) && !isNaN(parseFloat(lngVal))) { document.getElementById("cust-lat").value = latVal; document.getElementById("cust-lng").value = lngVal; atualizarFreteAutomaticoPorCoords(latVal, lngVal); } } }
   function buscarEnderecoDinamico(ctx) { const ids = getAddrIds(ctx), inp = document.getElementById(ids.s), listEl = document.getElementById(ids.l), msg = document.getElementById(ids.m); if (!inp || !listEl || !msg) return; const q = inp.value.trim(); clearTimeout(addrSearchTimer); if (q.length < 3) { listEl.classList.remove("show"); msg.textContent = ""; return; } const digits = q.replace(/\D/g,""); if (digits.length === 8 && /^\d+$/.test(q.replace(/[-\s]/g,""))) { msg.style.color = "var(--muted)"; msg.textContent = "🔎 Buscando CEP..."; const fb = CEP_FALLBACK_GOIANIA[digits]; fetch(`https://brasilapi.com.br/api/cep/v2/${digits}`).then(r => r.ok ? r.json() : Promise.reject()).then(d => { const coords = d.location?.coordinates || {}; applyCepDataToCtx(ctx, digits, d.cep || fb?.cep, d.street || fb?.rua, d.neighborhood || fb?.bairro, coords.latitude || fb?.lat, coords.longitude || fb?.lng); }).catch(() => { fetch(`https://viacep.com.br/ws/${digits}/json/`).then(r => r.json()).then(d => { if (d && !d.erro) { applyCepDataToCtx(ctx, digits, d.cep || fb?.cep, d.logradouro || fb?.rua, d.bairro || fb?.bairro, fb?.lat, fb?.lng); return; } if (fb) applyCepDataToCtx(ctx, digits, fb.cep, fb.rua, fb.bairro, fb.lat, fb.lng); }).catch(() => { if (fb) applyCepDataToCtx(ctx, digits, fb.cep, fb.rua, fb.bairro, fb.lat, fb.lng); }); }); return; } msg.style.color = "var(--muted)"; msg.textContent = "🔎 Procurando em Goiânia..."; addrSearchTimer = setTimeout(() => { fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=br&q=${encodeURIComponent(q + ", Goiania, GO")}`).then(r => r.json()).then(arr => { addrSuggestionsMap[ctx] = Array.isArray(arr) ? arr : []; if (!addrSuggestionsMap[ctx].length) { listEl.classList.remove("show"); msg.textContent = "Digite a rua e o bairro abaixo."; return; } listEl.innerHTML = addrSuggestionsMap[ctx].map((a, i) => `<button type="button" class="addr-suggest-item" onclick="selecionarEnderecoSugestao('${ctx}', ${i})">📍 ${esc((a.address?.road || a.display_name.split(",")[0]).toUpperCase())} — <span style="color:var(--gold);">${esc((a.address?.suburb || a.address?.neighbourhood || "GOIÂNIA").toUpperCase())}</span></button>`).join(""); listEl.classList.add("show"); msg.textContent = "Toque no seu endereço:"; }).catch(() => { msg.textContent = ""; }); }, 320); }
   function selecionarEnderecoSugestao(ctx, idx) { const ids = getAddrIds(ctx), a = (addrSuggestionsMap[ctx] || [])[idx]; if (!a) return; const road = (a.address?.road || a.display_name.split(",")[0]).toUpperCase(), sub = (a.address?.suburb || a.address?.neighbourhood || "").toUpperCase(); if (document.getElementById(ids.rua)) document.getElementById(ids.rua).value = road; if (sub && document.getElementById(ids.bai)) document.getElementById(ids.bai).value = sub; if (a.address?.postcode && document.getElementById(ids.cep)) document.getElementById(ids.cep).value = a.address.postcode; if (document.getElementById(ids.s)) document.getElementById(ids.s).value = `${road}${sub ? " - " + sub : ""}`; document.getElementById(ids.l)?.classList.remove("show"); if (ctx === "cart") { document.getElementById("cust-lat").value = a.lat || ""; document.getElementById("cust-lng").value = a.lon || ""; atualizarFreteAutomaticoPorCoords(a.lat, a.lon); } }
 
-  /* PADDOCK AUTH */
   function openPaddockHelp(key) { const h = PADDOCK_CLIENT_HELP[key] || PADDOCK_CLIENT_HELP.indicacao; document.getElementById("pd-help-title").textContent = h.t; document.getElementById("pd-help-body").innerHTML = h.b; document.getElementById("paddock-help-modal")?.classList.add("open"); }
   function closePaddockHelp() { document.getElementById("paddock-help-modal")?.classList.remove("open"); }
   function getClientRefCode(nome) { return "GARDO-" + (String(nome || "VIP").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,7) || "VIP"); }
@@ -1076,7 +1149,6 @@
   async function salvarEdicaoPerfilCliente() { const auth = getSavedClientAuth(); if (!auth) return; const nome = (document.getElementById("ed-cli-name")?.value || "").trim().toUpperCase(), whatsapp = formatWhatsInputEl(document.getElementById("ed-cli-phone"), true), novaSenha = (document.getElementById("ed-cli-newpass")?.value || "").trim(); if (!nome || !isValidWhatsBR(whatsapp)) { toast("VERIFIQUE NOME E WHATSAPP", true); return; } const r = await fetchJsonFast(API_URL, { action:"paddockAtualizarPerfil", cpf:auth.cpf, senhaAtual:auth.senha, nome, whatsapp, novaSenha }, 15000).catch(() => null); if (!r?.ok) { toast(r?.error || "ERRO AO SALVAR", true); return; } fecharEdicaoPerfilCliente(); autenticarESincronizarPaddock(auth.cpf, novaSenha || auth.senha, false); }
   function sairPaddockCliente() { loggedClientData = null; activeCliente = null; activePaddockCard = null; try { localStorage.removeItem(PADDOCK_CLI_KEY); } catch (e) {} document.getElementById("paddock-profile-box").style.display = "none"; document.getElementById("paddock-edit-card").style.display = "none"; document.getElementById("paddock-auth-wrap").style.display = "block"; }
 
-  /* COMANDA & IMPRESSÃO */
   function readIdSet(key) { try { const arr = JSON.parse(localStorage.getItem(key) || "[]"); return new Set(Array.isArray(arr) ? arr : []); } catch (e) { return new Set(); } }
   function saveIdSet(key, setObj) { try { localStorage.setItem(key, JSON.stringify(Array.from(setObj).slice(-300))); } catch (e) {} }
   function wrapThermal(text, cols) { const maxCols = cols || 32; return String(text || "").split("\n").map(line => { if (line.length <= maxCols) return line; const words = line.split(" "), out = []; let cur = ""; words.forEach(w => { const next = cur ? cur + " " + w : w; if (next.length > maxCols) { if (cur) out.push(cur); cur = w; } else cur = next; }); if (cur) out.push(cur); return out.join("\n"); }).join("\n"); }
@@ -1107,8 +1179,26 @@
   function dispararWebhookMacrodroid(urlBase, meta) { const cleanUrl = String(urlBase || "").trim(); if (!cleanUrl) return; try { fetch(`${cleanUrl}${cleanUrl.includes("?")?"&":"?"}pedido=${encodeURIComponent(meta?.pedidoId||"TESTE")}`, { method:"GET", mode:"no-cors" }).catch(() => {}); } catch (e) {} }
   function testarWebhookMacrodroidAdm() { dispararWebhookMacrodroid(document.getElementById("adm-macro-url")?.value || DEFAULT_MACRO_URL, { pedidoId:"TESTE-ADM" }); toast("SINAL ENVIADO AO MACRODROID!"); }
 
-  /* EMPRESA & RADAR */
-  function mergeEmpData(raw) { const src = raw && typeof raw === "object" ? raw : {}; return { slogan:pickTxt(src.slogan,EMP_DEFAULT.slogan), insta:pickTxt(src.insta,EMP_DEFAULT.insta), whats:pickTxt(src.whats,EMP_DEFAULT.whats), gUrl:pickTxt(src.gUrl,EMP_DEFAULT.gUrl), gNota:pickTxt(src.gNota,EMP_DEFAULT.gNota), gMeta:pickTxt(src.gMeta,EMP_DEFAULT.gMeta), chefTitle:pickTxt(src.chefTitle,EMP_DEFAULT.chefTitle), chefP1:pickTxt(src.chefP1,EMP_DEFAULT.chefP1), reviews:EMP_DEFAULT.reviews, pillars:EMP_DEFAULT.pillars }; }
+  /* EMPRESA & RADAR (COM IMAGENS E FALLBACK DO CHEF) */
+  function mergeEmpData(raw) {
+    const src = raw && typeof raw === "object" ? raw : {};
+    const pillarsSrc = Array.isArray(src.pillars) && src.pillars.length ? src.pillars : EMP_DEFAULT.pillars;
+    const pillars = EMP_DEFAULT.pillars.map((def, i) => Object.assign({}, def, pillarsSrc[i] || {}));
+    const reviewsSrc = Array.isArray(src.reviews) && src.reviews.length ? src.reviews : EMP_DEFAULT.reviews;
+    return {
+      slogan: pickTxt(src.slogan, EMP_DEFAULT.slogan),
+      insta: pickTxt(src.insta, EMP_DEFAULT.insta),
+      whats: pickTxt(src.whats, EMP_DEFAULT.whats),
+      gUrl: pickTxt(src.gUrl, EMP_DEFAULT.gUrl),
+      gNota: pickTxt(src.gNota, EMP_DEFAULT.gNota),
+      gMeta: pickTxt(src.gMeta, EMP_DEFAULT.gMeta),
+      chefTitle: pickTxt(src.chefTitle, EMP_DEFAULT.chefTitle),
+      chefImg: pickTxt(src.chefImg, EMP_DEFAULT.chefImg),
+      chefP1: pickTxt(src.chefP1, EMP_DEFAULT.chefP1),
+      reviews: reviewsSrc,
+      pillars
+    };
+  }
   function selectEmpCard(card, selector) { document.querySelectorAll("#app-empresa " + selector).forEach(c => { if (c !== card) c.classList.remove("selected"); }); card.classList.toggle("selected"); }
   function checkSetorRadar() { const q = normStr(document.getElementById("radar-input")?.value), box = document.getElementById("radar-res"); if (!box) return; if (q.length < 2) { box.className = "emp-radar-res"; box.innerHTML = `<span>📍 Base Operacional: <strong>Rua Tupi, Setor Urias Magalhães</strong></span>`; return; } const match = EMP_SETORES.find(s => normStr(s).includes(q)); box.className = match ? "emp-radar-res ok" : "emp-radar-res warn"; box.innerHTML = match ? `<span>🟢 <strong>PISTA LIBERADA — ${match.toUpperCase()}</strong></span>` : `<span>🟡 <strong>FORA DO RAIO PADRÃO (7 KM)</strong></span>`; }
   function renderEmpresaPage() {
@@ -1116,10 +1206,21 @@
     const d = mergeEmpData(empRawInstitucional);
     if (document.getElementById("v-slogan")) document.getElementById("v-slogan").textContent = d.slogan;
     const igHdr = document.getElementById("emp-hdr-ig"); if (igHdr && d.insta) igHdr.href = d.insta;
+    if (document.getElementById("v-g-nota")) document.getElementById("v-g-nota").textContent = d.gNota;
+    if (document.getElementById("v-g-meta")) document.getElementById("v-g-meta").textContent = d.gMeta;
+    if (document.getElementById("v-g-url") && d.gUrl) document.getElementById("v-g-url").href = d.gUrl;
     if (document.getElementById("v-chef-title")) document.getElementById("v-chef-title").textContent = d.chefTitle;
     if (document.getElementById("v-chef-p1")) document.getElementById("v-chef-p1").textContent = d.chefP1;
+    const chefBox = document.getElementById("v-chef-photo-box"), chefImgEl = document.getElementById("v-chef-img");
+    if (chefBox && chefImgEl) {
+      if (d.chefImg) { chefImgEl.src = cdnImg(d.chefImg, 640); chefBox.classList.add("show"); }
+      else { chefImgEl.removeAttribute("src"); chefBox.classList.remove("show"); }
+    }
     if (document.getElementById("v-reviews-grid")) document.getElementById("v-reviews-grid").innerHTML = d.reviews.map((r,i) => `<div class="emp-rev-card ${i===0?'selected':''}" onclick="selectEmpCard(this,'.emp-rev-card')"><div class="emp-rev-head"><span class="emp-rev-name">${esc(r.nome)}</span><span class="emp-rev-stars">★★★★★</span></div><p class="emp-rev-txt">"${esc(r.texto)}"</p></div>`).join("");
-    if (document.getElementById("v-eng-grid")) document.getElementById("v-eng-grid").innerHTML = d.pillars.map((p,i) => `<div class="emp-eng-card ${i===0?'selected':''}" onclick="selectEmpCard(this,'.emp-eng-card')"><div class="emp-eng-body"><span class="emp-eng-num">${esc(p.num)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.desc)}</p><div class="emp-eng-extra">${esc(p.extra)}</div></div></div>`).join("");
+    if (document.getElementById("v-eng-grid")) document.getElementById("v-eng-grid").innerHTML = d.pillars.map((p,i) => {
+      const imgHtml = p.img ? `<img class="emp-eng-img" src="${cdnImg(p.img, 480)}" alt="${escAttr(p.titulo)}" loading="lazy">` : "";
+      return `<div class="emp-eng-card ${i===0?'selected':''}" onclick="selectEmpCard(this,'.emp-eng-card')">${imgHtml}<div class="emp-eng-body"><span class="emp-eng-num">${esc(p.num)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.desc)}</p><div class="emp-eng-extra">${esc(p.extra)}</div></div></div>`;
+    }).join("");
   }
 
   function haversineRoadKm(lat1, lng1, lat2, lng2) { const R = 6371, rad = x => x * Math.PI / 180, dLat = rad(lat2-lat1), dLng = rad(lng2-lng1), a = Math.sin(dLat/2)**2 + Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLng/2)**2; return Number((R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)) * 1.25).toFixed(1)); }
@@ -1146,7 +1247,6 @@
   function closeWelcomePaddockPopup() { clearInterval(wpTimer); document.getElementById("paddock-welcome-popup-bg")?.classList.remove("open"); }
   function goWelcomeToPaddock() { closeWelcomePaddockPopup(); openAppView("cardapio"); openBottomTab("paddock"); }
 
-  /* Ponto 3: Gatilho Cross-Sell */
   function getCrossSellItems() {
     const ativos = activeMenu().filter(i => !i.pausado && !cart[i.id]);
     const picks = [];
@@ -1278,7 +1378,6 @@
   function calcCartFinancials() { const sub = getSubtotal(), pdDisc = getPaddockDiscount(sub), disc = Math.min(sub, Number((getClusterDiscount(sub) + getRawCouponDiscount(sub) + pdDisc).toFixed(2))), sel = document.getElementById("freight-select").value || ""; let freightVal = 0, freightText = "Grátis", isUnset = false; if (orderMode === "delivery") { if (!sel) { isUnset = true; freightText = "A calcular"; } else { freightVal = parseFloat(sel.split("|")[0]) || 0; freightText = fmt(freightVal); } } const finalVal = Math.max(0, sub - disc) + freightVal; return { sub, disc, pdDisc, freightVal, freightText, isUnset, finalVal, totalText: isUnset ? `${fmt(Math.max(0,sub-disc))} + Frete` : fmt(finalVal) }; }
   function buildTotalsHtml(fin) { return (fin.pdDisc > 0 ? `<div style="display:flex;justify-content:space-between;color:#4ade80;font-size:12px;"><span>🏆 Paddock (${esc(activePaddockCard?.tag||"")})</span><span>-${fmt(fin.pdDisc)}</span></div>` : "") + `<div class="totals-row grand"><span>Total</span><span>${fin.totalText}</span></div>`; }
 
-  /* Ponto 5: Renderização refinada dos itens da sacola */
   function renderCart() {
     const entries = Object.entries(cart);
     document.getElementById("cart-items-list").innerHTML = entries.length ? entries.map(([id,q]) => {
@@ -1291,7 +1390,6 @@
     document.getElementById("totals-box").innerHTML = buildTotalsHtml(calcCartFinancials());
   }
 
-  /* Ponto 3: Gatilho Cross-Sell antes do pagamento */
   function triggerFinishFlow() {
     if (!checkStoreOpen()) { toast(getNextOpenMessage(),true); return; }
     if (!Object.keys(cart).length) { toast("SUA SACOLA ESTÁ VAZIA", true); return; }
@@ -1321,7 +1419,6 @@
     return { ok:false };
   }
 
-  /* Ponto 4: Pop-up Pós-Pedido com resumo claro */
   function openOrderDonePopup(orderId, payMethod, orderObj) {
     const idEl = document.getElementById("done-pop-id"), badgeEl = document.getElementById("done-pop-badge"), upsellEl = document.getElementById("done-guest-upsell"), sumEl = document.getElementById("done-pop-summary");
     if (idEl) idEl.textContent = "PEDIDO #" + String(orderId || "G-000000");
@@ -1371,7 +1468,6 @@
     openOrderDonePopup(orderId, payMethod, newOrder);
   }
 
-  /* ACOMPANHAMENTO EM TEMPO REAL (CLIENTE) */
   function normalizeOrderStatus(st) { const s = String(st || "PENDENTE").toUpperCase(); if (s.includes("CANCEL")) return "CANCELADO"; if (s.includes("ENTREG") || s.includes("CONCLU")) return "ENTREGUE"; if (s.includes("ROTA") || s.includes("PRONTO") || s.includes("SAIU")) return "ROTA"; if (s.includes("CHAPA") || s.includes("PREPAR") || s === "PAGO") return "CHAPA"; return "PENDENTE"; }
   function isOrderActiveNow(p) { const st = normalizeOrderStatus(p?.status); return st !== "ENTREGUE" && st !== "CANCELADO"; }
   function switchMyOrdersTab(tab) { myOrdersSubTab = tab === "hist" ? "hist" : "agora"; try { localStorage.setItem(TRACK_TAB_KEY, myOrdersSubTab); } catch (e) {} renderMyOrders(); scrollToTopAllViews(); }
@@ -1404,7 +1500,7 @@
     } finally { isFetchingMyOrders = false; }
   }
 
-  /* Ponto 1: Persistência e reconciliação no ADM */
+  /* ADM (PEDIDO ADM preservado) */
   function hydrateAdmOrdersCache() {
     hydrateDeletedIds();
     const map = new Map();
@@ -1458,7 +1554,6 @@
   async function salvarMensagensAdm() { SITE_CFG.macrodroidWebhookUrl = (document.getElementById("adm-macro-url")?.value||"").trim() || DEFAULT_MACRO_URL; SITE_CFG.admMsgs = { CHAPA: document.getElementById("msg-tpl-chapa").value, PIX: document.getElementById("msg-tpl-pix").value, ROTA: document.getElementById("msg-tpl-rota").value, PRONTO: document.getElementById("msg-tpl-pronto").value, ENTREGUE: document.getElementById("msg-tpl-entregue").value }; saveSiteCfgCache(); const r = await admApiPost({ action:"updateConfig", key:"siteCustomConfig", value:JSON.stringify(SITE_CFG) }); if (r?.ok) toast("SALVO!"); }
   function handleAdmSearchInput(el) { if (!el) return; const raw = el.value.trim(); if (/^\+?55[\s\d()-]{8,}$/.test(raw)) el.value = formatWhatsGardo(raw,true); renderAdmLiveOrders(); }
 
-  /* Ponto 1: Fonte da verdade mesclada e persistente no ADM */
   async function refreshAdmLive(showToast, forceNow) {
     if (!ADMIN_PIN) return;
     if (isFetchingAdmLive && !forceNow) return;
