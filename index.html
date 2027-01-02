@@ -645,8 +645,8 @@
         <input type="hidden" id="cust-lat"><input type="hidden" id="cust-lng"><input type="hidden" id="freight-select" value="">
         <div class="freight-auto-card info" id="freight-auto-card"><div class="freight-auto-top"><span class="freight-auto-title" id="freight-auto-title">🔎 CALCULE SEU FRETE</span><span class="freight-auto-val hide" id="freight-auto-val"></span></div><span class="freight-auto-sub" id="freight-auto-sub">Digite seu CEP ou endereço acima para calcular a taxa de entrega pela distância.</span></div>
         <div class="field"><label for="cust-cep">CEP</label><input type="tel" id="cust-cep" maxlength="9" placeholder="00000-000" oninput="onManualAddrEdit()"></div>
-        <div class="field"><label for="cust-rua">RUA / AVENIDA *</label><input type="text" id="cust-rua" class="upper-input" placeholder="NOME DA RUA" oninput="onManualAddrEdit()"></div>
-        <div class="field"><label for="cust-bairro">BAIRRO / SETOR *</label><input type="text" id="cust-bairro" class="upper-input" placeholder="SETOR / BAIRRO" oninput="onManualAddrEdit()"></div>
+        <div class="field"><label for="cust-rua">RUA / AVENIDA *</label><input type="text" id="cust-rua" class="upper-input" placeholder="NOME DA RUA" oninput="clearFieldErr('cust-rua','err-rua'); onManualAddrEdit()"><span id="err-rua" class="field-err-msg"></span></div>
+        <div class="field"><label for="cust-bairro">BAIRRO / SETOR *</label><input type="text" id="cust-bairro" class="upper-input" placeholder="SETOR / BAIRRO" oninput="clearFieldErr('cust-bairro','err-bairro'); onManualAddrEdit()"><span id="err-bairro" class="field-err-msg"></span></div>
         <div class="two-col"><div class="field"><label for="cust-num">NÚMERO</label><input type="text" id="cust-num" class="upper-input" placeholder="OPCIONAL / S/N" oninput="saveState()"></div><div class="field"><label for="cust-comp">COMPLEMENTO</label><input type="text" id="cust-comp" class="upper-input" placeholder="QD, LT, APTO" oninput="saveState()"></div></div>
         <div class="field"><label for="cust-ref">REFERÊNCIA</label><input type="text" id="cust-ref" placeholder="Portão, portaria..." oninput="saveState()"></div>
       </div>
@@ -1194,6 +1194,20 @@
     document.getElementById("pd-help-body").innerHTML = "<strong>1. Ganhe no 1º pedido:</strong> informe o código de indicação de um amigo/piloto no campo abaixo e toque em <strong>APLICAR</strong> para vincular o benefício à sua compra.<br><br><strong>2. Compartilhe o seu:</strong> cadastre-se no <strong>Paddock</strong> para gerar seu próprio código e acumular pontos ou descontos após o pagamento confirmado do indicado.";
     document.getElementById("paddock-help-modal")?.classList.add("open");
   }
+  function openValidationAlertModal(fieldLabel, message, inputId, errId) {
+    if (errId) setFieldErr(inputId, errId, message);
+    else if (inputId) document.getElementById(inputId)?.classList.add("err-border");
+    if (document.getElementById("pd-help-top-title")) document.getElementById("pd-help-top-title").textContent = "⚠️ CAMPO OBRIGATÓRIO";
+    if (document.getElementById("pd-help-top-sub")) document.getElementById("pd-help-top-sub").textContent = "Verifique sua Sacola";
+    document.getElementById("pd-help-title").textContent = fieldLabel;
+    document.getElementById("pd-help-body").innerHTML = esc(message);
+    document.getElementById("paddock-help-modal")?.classList.add("open");
+    const inp = inputId ? document.getElementById(inputId) : null;
+    if (inp) {
+      inp.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => { try { inp.focus(); } catch (e) {} }, 160);
+    }
+  }
   function closePaddockHelp() { document.getElementById("paddock-help-modal")?.classList.remove("open"); }
   function getClientRefCode(nome) { return "GARDO-" + (String(nome || "VIP").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,7) || "VIP"); }
   function copiarCodigoIndicacaoCliente(code) { navigator.clipboard?.writeText(code).then(() => toast(`CÓDIGO ${code} COPIADO!`)); }
@@ -1473,9 +1487,46 @@
     document.getElementById("totals-box").innerHTML = buildTotalsHtml(calcCartFinancials());
   }
 
+  function validateCheckoutRequiredFields() {
+    clearFieldErr("cust-phone", "err-phone");
+    clearFieldErr("cust-name", "err-name");
+    clearFieldErr("cust-rua", "err-rua");
+    clearFieldErr("cust-bairro", "err-bairro");
+
+    const phoneEl = document.getElementById("cust-phone");
+    const phoneDigits = cleanWhatsDigits(phoneEl?.value || "", true);
+    if (!phoneDigits || phoneDigits.length < 10) {
+      openValidationAlertModal("WHATSAPP *", "Por favor, preencha o campo obrigatório: WHATSAPP com pelo menos 10 dígitos (DDD + número).", "cust-phone", "err-phone");
+      return false;
+    }
+
+    const nameEl = document.getElementById("cust-name");
+    if (!(nameEl?.value || "").trim()) {
+      openValidationAlertModal("NOME *", "Por favor, preencha o campo obrigatório: NOME.", "cust-name", "err-name");
+      return false;
+    }
+
+    if (orderMode === "delivery") {
+      const ruaEl = document.getElementById("cust-rua");
+      if (!(ruaEl?.value || "").trim()) {
+        openValidationAlertModal("RUA / AVENIDA *", "Por favor, preencha o campo obrigatório: RUA / AVENIDA.", "cust-rua", "err-rua");
+        return false;
+      }
+
+      const bairroEl = document.getElementById("cust-bairro");
+      if (!(bairroEl?.value || "").trim()) {
+        openValidationAlertModal("BAIRRO / SETOR *", "Por favor, preencha o campo obrigatório: BAIRRO / SETOR.", "cust-bairro", "err-bairro");
+        return false;
+      }
+    }
+
+    return true;
+  }
+
   function triggerFinishFlow() {
     if (!checkStoreOpen()) { toast(getNextOpenMessage(),true); return; }
     if (!Object.keys(cart).length) { toast("SUA SACOLA ESTÁ VAZIA", true); return; }
+    if (!validateCheckoutRequiredFields()) return;
     if (SITE_CFG.crossSellOn !== false && !csShownForOrder && getCrossSellItems().length) { csShownForOrder = true; openCrossSellPopup(); return; }
     openPaymentPopup();
   }
@@ -1493,6 +1544,8 @@
     } else {
       document.getElementById("pay-pop-slot").innerHTML = `${pdNote}<div class="pay-box" style="border-color:var(--gold);"><strong style="font-size:12.5px;color:#fbbf24;">💵 PAGAMENTO EM DINHEIRO</strong><span style="font-size:11.5px;color:var(--muted);">Pagamento realizado diretamente na retirada.</span></div>`;
     }
+    const btnConfirm = document.getElementById("btn-confirm-final-order");
+    if (btnConfirm) btnConfirm.style.display = "inline-flex";
     document.getElementById("payment-popup-bg").classList.add("open");
   }
   function closePaymentPopup() { document.getElementById("payment-popup-bg").classList.remove("open"); }
@@ -1542,6 +1595,7 @@
   function closeOrderDonePopup() { document.getElementById("order-done-popup-bg")?.classList.remove("open"); }
 
   async function finalizeAndDispatchOrder() {
+    if (!validateCheckoutRequiredFields()) { closePaymentPopup(); return; }
     const orderId = "G-" + String(Date.now()).slice(-6);
     const cliNome = (document.getElementById("cust-name")?.value || "CLIENTE").trim().toUpperCase();
     const cliFone = (document.getElementById("cust-phone")?.value || "").trim();
