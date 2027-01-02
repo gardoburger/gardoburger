@@ -65,6 +65,12 @@
       outline: none !important; border-color: var(--orange) !important; box-shadow: 0 0 0 2px var(--orange-ring) !important;
     }
 
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="month"]::-webkit-calendar-picker-indicator {
+      filter: brightness(0) saturate(100%) invert(36%) sepia(93%) saturate(3862%) hue-rotate(11deg) brightness(103%) contrast(106%);
+      opacity: 1 !important; cursor: pointer; width: 18px; height: 18px;
+    }
+
     .live-bar {
       position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 9999;
       width: min(94%, 580px); padding: 10px 14px; border-radius: 11px;
@@ -896,7 +902,7 @@
   const escJs = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;").replace(/\r?\n/g, " ");
 
   function togglePassEye(id, btn) { const inp = document.getElementById(id); if (!inp) return; const p = inp.type === "password"; inp.type = p ? "text" : "password"; if (btn) btn.textContent = p ? "🙈" : "👁️"; }
-  function toast(msg, isErr) { const b = document.getElementById("live-bar"); if (!b) return; b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 3400 : 2200); }
+  function toast(msg, isErr) { const b = document.getElementById("live-bar"); if (!b) return; b.textContent = (isErr ? "❌ " : "✅ ") + msg; b.className = "live-bar show " + (isErr ? "err" : "ok"); clearTimeout(toastTimer); toastTimer = setTimeout(() => b.classList.remove("show"), isErr ? 4500 : 2200); }
 
   function setSyncStatus(mode, label) {
     const pill = document.getElementById("sync-pill"), lbl = document.getElementById("sync-label");
@@ -1106,10 +1112,26 @@
   function removerImgSlot(slot) { const r = document.getElementById("raw-" + slot), u = document.getElementById("url-" + slot); if (r) r.value = ""; if (u) u.value = ""; IMG_SLOTS_STATE[slot] = { cleanUrl:"", target:"site", site:{x:50,y:50,z:100}, mob:{x:50,y:50,z:100} }; syncSlotInputsFromState(slot); }
 
   async function apiPost(payload) {
+    const reqPayload = Object.assign({ pin: ADMIN_PIN }, payload);
     try {
-      const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ pin: ADMIN_PIN }, payload)) });
-      return JSON.parse(await res.text());
-    } catch (e) { return { ok: false, error: "Falha de conexão." }; }
+      const res = await fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(reqPayload) });
+      const rawText = await res.text();
+      if (!res.ok) {
+        console.error("apiPost HTTP erro:", res.status, reqPayload.action, rawText);
+        return { ok: false, status: res.status, error: `HTTP ${res.status}` };
+      }
+      try {
+        const parsed = JSON.parse(rawText);
+        if (!parsed?.ok) console.error("apiPost API erro:", reqPayload.action, parsed);
+        return parsed;
+      } catch (parseErr) {
+        console.error("apiPost JSON inválido:", reqPayload.action, rawText);
+        return { ok: false, status: res.status, error: "Resposta inválida do servidor" };
+      }
+    } catch (e) {
+      console.error("apiPost falha de rede:", reqPayload.action, e);
+      return { ok: false, error: e?.message || "Falha de conexão." };
+    }
   }
 
   function applyPublicData(data) {
@@ -1346,7 +1368,8 @@
   async function removerCategoriaMenu(idx) { if (!menuCatsArr[idx] || !confirm("Remover categoria?")) return; menuCatsArr.splice(idx, 1); renderMenuCatsAdmin(); syncCategorySelects(); renderDesCatFilterChips(); await salvarTudoDesigner(true); toast("CATEGORIA REMOVIDA!"); }
 
   function renderDestaques() {
-    const destBase = Array.isArray(PUBLIC_DATA.destaques) ? PUBLIC_DATA.destaques.slice(0, 2) : [];
+    if (!Array.isArray(PUBLIC_DATA.destaques)) PUBLIC_DATA.destaques = [];
+    const destBase = PUBLIC_DATA.destaques.slice(0, 2);
     const dests = [0, 1].map(i => destBase[i] || { id: "destaque-" + (i+1), ativo: false, tipoAcao: "anuncio", tag: "", titulo: "", desc: "", btnTexto: "", valorAcao: "", img: "" });
     document.getElementById("destaques-list").innerHTML = dests.map((d, idx) => {
       const slot = "dest-" + idx, m = parseImgMeta(d.img || ""); IMG_SLOTS_STATE[slot] = { cleanUrl: m.cleanUrl, target: "site", site: m.site, mob: m.mob };
@@ -1354,12 +1377,57 @@
     }).join("");
   }
   async function salvarDestaque(id, idx) {
-    const slot = "dest-" + idx, st = IMG_SLOTS_STATE[slot], finalImg = st ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : document.getElementById("url-" + slot).value.trim();
-    const payload = { action: "updateDestaque", id, ativo: document.getElementById("d-ativo-" + idx).value === "true", tag: document.getElementById("d-tag-" + idx).value.trim().toUpperCase(), titulo: document.getElementById("d-tit-" + idx).value.trim().toUpperCase(), btnTexto: document.getElementById("d-btn-" + idx).value.trim().toUpperCase(), desc: document.getElementById("d-desc-" + idx).value.trim().toUpperCase(), tipoAcao: document.getElementById("d-tipo-" + idx).value, valorAcao: document.getElementById("d-val-" + idx).value.trim(), img: finalImg, seloIlustrativa: false };
-    const r = await apiPost(payload); if (!r?.ok) { toast("ERRO AO SALVAR", true); return; }
-    PUBLIC_DATA.destaques[idx] = Object.assign({}, PUBLIC_DATA.destaques[idx]||{}, payload); renderDestaques(); broadcastEcossistema(); toast("DESTAQUE SALVO!");
+    if (!Array.isArray(PUBLIC_DATA.destaques)) PUBLIC_DATA.destaques = [];
+    const slot = "dest-" + idx;
+    const st = IMG_SLOTS_STATE[slot];
+    const rawImg = document.getElementById("raw-" + slot)?.value || "";
+    const hidImg = document.getElementById("url-" + slot)?.value || "";
+    const finalImg = st && st.cleanUrl ? buildImgUrlDual(st.cleanUrl, st.site, st.mob) : (extractImgBB(rawImg) || hidImg.trim());
+    const destId = String(id || PUBLIC_DATA.destaques[idx]?.id || ("destaque-" + (idx + 1))).trim();
+    const payload = {
+      action: "updateDestaque",
+      id: destId,
+      ativo: document.getElementById("d-ativo-" + idx).value === "true",
+      tag: document.getElementById("d-tag-" + idx).value.trim().toUpperCase(),
+      titulo: document.getElementById("d-tit-" + idx).value.trim().toUpperCase(),
+      btnTexto: document.getElementById("d-btn-" + idx).value.trim().toUpperCase(),
+      desc: document.getElementById("d-desc-" + idx).value.trim().toUpperCase(),
+      tipoAcao: document.getElementById("d-tipo-" + idx).value,
+      valorAcao: document.getElementById("d-val-" + idx).value.trim(),
+      img: finalImg,
+      seloIlustrativa: false
+    };
+    const r = await apiPost(payload);
+    if (!r?.ok) {
+      const motivo = r?.error || r?.message || (r?.status ? `HTTP ${r.status}` : "Falha no servidor");
+      console.error("salvarDestaque falhou:", destId, payload, r);
+      toast(`ERRO AO SALVAR: ${motivo}`, true);
+      return;
+    }
+    PUBLIC_DATA.destaques[idx] = Object.assign({}, PUBLIC_DATA.destaques[idx] || {}, payload, { id: destId });
+    renderDestaques();
+    broadcastEcossistema();
+    setSyncStatus("ok");
+    toast("DESTAQUE SALVO!");
   }
-  async function excluirDestaque(id, idx) { if (!confirm("Ocultar destaque?")) return; const p = { action: "updateDestaque", id, ativo: false, titulo: "", desc: "", tag: "", btnTexto: "", valorAcao: "", img: "" }; await apiPost(p); PUBLIC_DATA.destaques[idx] = Object.assign({}, PUBLIC_DATA.destaques[idx]||{id}, p); renderDestaques(); broadcastEcossistema(); toast("DESTAQUE OCULTO!"); }
+  async function excluirDestaque(id, idx) {
+    if (!confirm("Ocultar destaque?")) return;
+    if (!Array.isArray(PUBLIC_DATA.destaques)) PUBLIC_DATA.destaques = [];
+    const destId = String(id || PUBLIC_DATA.destaques[idx]?.id || ("destaque-" + (idx + 1))).trim();
+    const p = { action: "updateDestaque", id: destId, ativo: false, titulo: "", desc: "", tag: "", btnTexto: "", valorAcao: "", img: "" };
+    const r = await apiPost(p);
+    if (!r?.ok) {
+      const motivo = r?.error || r?.message || (r?.status ? `HTTP ${r.status}` : "Falha no servidor");
+      console.error("excluirDestaque falhou:", destId, r);
+      toast(`ERRO AO SALVAR: ${motivo}`, true);
+      return;
+    }
+    PUBLIC_DATA.destaques[idx] = Object.assign({}, PUBLIC_DATA.destaques[idx] || { id: destId }, p);
+    renderDestaques();
+    broadcastEcossistema();
+    setSyncStatus("ok");
+    toast("DESTAQUE OCULTO!");
+  }
 
   function limparFormBlock() { ["cb-id","cb-badge","cb-title","cb-body","cb-btn-txt","cb-btn-val","cb-img"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; }); setColorProValue("cbBorder", "#FF4F00", false); }
   function renderCustomBlocksList() {
@@ -1457,7 +1525,13 @@
     SITE_CFG = buildSiteCfgFromDom(); INST_DATA = buildInstFromDom();
     const r = await apiPost({ action: "updateConfigBatch", items: { siteCustomConfig: JSON.stringify(SITE_CFG), gardoInstitucional: JSON.stringify(INST_DATA) } });
     if (btn && !silent) { btn.disabled = false; btn.textContent = "💾 PUBLICAR NO SITE"; }
-    if (!r?.ok) { setSyncStatus("err"); toast("ERRO AO PUBLICAR", true); return false; }
+    if (!r?.ok) {
+      const motivo = r?.error || r?.message || (r?.status ? `HTTP ${r.status}` : "Falha no servidor");
+      console.error("salvarTudoDesigner falhou:", r);
+      setSyncStatus("err");
+      if (!silent) toast(`ERRO AO PUBLICAR: ${motivo}`, true);
+      return false;
+    }
     PUBLIC_DATA.config = PUBLIC_DATA.config || {};
     PUBLIC_DATA.config.siteCustomConfig = JSON.stringify(SITE_CFG);
     PUBLIC_DATA.config.gardoInstitucional = JSON.stringify(INST_DATA);
