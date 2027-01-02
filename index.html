@@ -252,7 +252,7 @@
     .my-orders-top-bar.single-col { grid-template-columns: minmax(0, 1fr); }
 
     .sub-pill-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
-    .btn-pagbank { width: 100%; background: linear-gradient(135deg, #22c55e, #15803d); color: #052e16; border: 1.5px solid #86efac; padding: 11px 12px; border-radius: 11px; font-size: 12.5px; text-transform: uppercase; }
+    .btn-pagbank { width: 100%; background: linear-gradient(135deg, #22c55e, #15803d); color: #052e16; border: 1.5px solid #86efac; padding: 9px 12px; border-radius: 11px; font-size: 12px; text-transform: uppercase; }
 
     .field-info-btn { background: transparent; border: 1px solid rgba(255,79,0,0.45); color: var(--gold); min-width: 22px; width: 22px; min-height: 22px; height: 22px; padding: 0; border-radius: 999px; font-size: 11px; line-height: 1; flex-shrink: 0; }
 
@@ -390,12 +390,15 @@
     .item-modal-bg.open, .adm-login-bg.open, .dyn-popup-bg.open { display: flex; pointer-events: auto; }
     .item-modal-card, .adm-login-box, .dyn-popup-card { position: relative; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; max-width: 450px; width: 100%; max-height: 92dvh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
     .dyn-popup-card.popup-refined { max-width: 430px; max-height: min(93dvh, 780px); border-radius: 18px; background: linear-gradient(175deg, #16161c 0%, #0b0b0f 100%); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.94); }
+    .dyn-popup-card.done-popup-card { max-width: 420px; max-height: 96dvh; border-radius: 16px; }
     .dyn-modal-topbar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 13px; background: #0d0d12; border-bottom: 1.5px solid rgba(255, 79, 0, 0.45); z-index: 30; }
+    .done-popup-card .dyn-modal-topbar { padding: 7px 12px; }
     .dyn-modal-title-stack { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; text-align: left; }
     .dyn-modal-title { font-family: var(--font-title); font-size: 11.5px; color: var(--gold); text-transform: uppercase; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
     .dyn-modal-subtitle { font-size: 10.5px; font-weight: 800; color: #fff; letter-spacing: 0.4px; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
     .popup-refined .dyn-modal-topbar { padding: 10px 14px; background: rgba(12, 12, 16, 0.98); }
     .dyn-modal-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 9px; text-align: left; scroll-padding-top: 20px; }
+    .done-popup-scroll { padding: 9px 11px 10px; gap: 6px; }
     .dyn-popup-card.pay-dyn { overflow: hidden; }
     .pay-dyn-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 13px 10px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
     .pay-dyn-footer { flex-shrink: 0; padding: 9px 13px 11px; border-top: 1px solid var(--border); background: #0d0d11; display: flex; flex-direction: column; gap: 6px; }
@@ -407,10 +410,15 @@
     .cs-item-name { font-size: 12.5px; font-weight: 900; color: #fff; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .cs-item-price { font-size: 13px; font-weight: 900; color: var(--gold); white-space: nowrap; }
     .cs-add-btn { flex: 0 0 auto; min-width: 106px; height: 36px; min-height: 36px; padding: 0 12px; border-radius: 9px; font-size: 11px; white-space: nowrap; }
-    .done-hero-id { font-family: var(--font-title); font-size: clamp(16px, 4.6vw, 21px); color: #fff; letter-spacing: 0.8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; scroll-margin-top: 22px; }
-    .done-summary-box { background: #09090d; border: 1px solid rgba(255,255,255,0.1); border-left: 3.5px solid var(--green); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; text-align: left; font-size: 12px; color: var(--muted); }
-    .done-upsell-card { display: flex; flex-direction: column; gap: 8px; background: linear-gradient(155deg, rgba(255,79,0,0.12) 0%, #09090d 75%); border: 1px solid rgba(255,79,0,0.45); border-radius: 13px; padding: 10px 12px; text-align: center; }
-    .done-btn-nowrap { white-space: nowrap; font-size: 12px; padding: 0 12px; }
+    .done-hero-id { font-family: var(--font-title); font-size: clamp(14.5px, 4.1vw, 18.5px); color: #fff; letter-spacing: 0.6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; scroll-margin-top: 16px; }
+    .done-summary-box { background: #09090d; border: 1px solid rgba(255,255,255,0.1); border-left: 3.5px solid var(--green); border-radius: 10px; padding: 7px 10px; display: flex; flex-direction: column; gap: 2.5px; text-align: left; font-size: clamp(11px, 2.9vw, 11.8px); line-height: 1.28; color: var(--muted); }
+    .done-pagbank-note { font-size: clamp(10.5px, 2.8vw, 11.2px); line-height: 1.28; color: var(--gold); background: #140e07; border: 1px solid rgba(245,166,35,0.45); border-radius: 9px; padding: 6px 9px; }
+    .done-upsell-card { display: flex; flex-direction: column; gap: 5px; background: linear-gradient(155deg, rgba(255,79,0,0.12) 0%, #09090d 75%); border: 1px solid rgba(255,79,0,0.45); border-radius: 11px; padding: 7px 10px; text-align: center; }
+    .done-upsell-title { font-size: clamp(11px, 3vw, 11.8px); color: var(--gold); }
+    .done-upsell-sub { font-size: clamp(10px, 2.7vw, 10.8px); color: var(--muted); line-height: 1.24; }
+    .done-btn-nowrap { white-space: nowrap; font-size: 11.5px; padding: 0 10px; }
+    .done-btn-compact { min-height: 38px; height: 38px; padding: 0 10px; font-size: 11.5px; }
+    .done-btn-sm { min-height: 34px; height: 34px; padding: 0 8px; font-size: 11px; }
     .wp-pill-badge { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0 auto; background: rgba(255,79,0,0.16); border: 1.5px solid var(--orange); color: #ff9d6e; padding: 4px 12px; border-radius: 999px; font-size: 10.5px; font-weight: 900; text-transform: uppercase; white-space: nowrap; }
     .extra-msg-row { background: #07070a; border: 1px solid var(--border); border-radius: 10px; padding: 9px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .cardapio-footer { max-width: 1040px; margin: 12px auto 0; padding: 10px 12px 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
@@ -420,7 +428,7 @@
     .pass-wrap { position: relative; width: 100%; display: flex; align-items: center; }
     .pass-wrap .input { padding-right: 44px; }
     .pass-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 34px; min-width: 34px; height: 32px; min-height: 32px; background: transparent; border: none; color: var(--muted); font-size: 16px; padding: 0; }
-    .confirm-badge { display: inline-block; margin: 0 auto; background: rgba(255,79,0,0.18); border: 1.5px solid var(--orange); color: #ff8c52; padding: 3px 10px; border-radius: 999px; font-size: 10px; font-weight: 900; }
+    .confirm-badge { display: inline-block; margin: 0 auto; background: rgba(255,79,0,0.18); border: 1.5px solid var(--orange); color: #ff8c52; padding: 2.5px 9px; border-radius: 999px; font-size: 9.5px; font-weight: 900; }
     .confirm-badge.done { background: rgba(34,197,94,0.18); border-color: var(--green); color: #4ade80; }
     .cmd-grid-3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 720px) { .cmd-grid-3 { grid-template-columns: 1fr; } }
@@ -504,25 +512,25 @@
 
   <!-- 2. POP-UP PÓS-PEDIDO -->
   <div class="dyn-popup-bg" id="order-done-popup-bg" onclick="if(event.target===this) closeOrderDonePopup()">
-    <div class="dyn-popup-card popup-refined" style="border-color:var(--orange);">
+    <div class="dyn-popup-card popup-refined done-popup-card" style="border-color:var(--orange);">
       <div class="dyn-modal-topbar">
         <div class="dyn-modal-title-stack"><span class="dyn-modal-title">✅ PEDIDO CONFIRMADO</span><span class="dyn-modal-subtitle" id="done-top-order-id">PEDIDO #G-000000</span></div>
         <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeOrderDonePopup()">✕</button>
       </div>
-      <div class="dyn-modal-scroll" style="text-align:center; gap:9px;">
+      <div class="dyn-modal-scroll done-popup-scroll" style="text-align:center;">
         <span class="confirm-badge" id="done-pop-badge">⏳ PEDIDO RECEBIDO • AGUARDANDO PAGAMENTO</span>
         <h3 class="done-hero-id" id="done-pop-id">PEDIDO #G-000000</h3>
         <div class="done-summary-box" id="done-pop-summary"></div>
-        <a id="done-pop-pagbank-btn" class="btn-pagbank done-btn-nowrap" style="display:none; min-height:44px;" href="#" target="_blank" rel="noopener">💳 PAGAR AGORA NO PAGBANK</a>
-        <div id="done-pop-pagbank-note" style="display:none; font-size:11.5px; color:var(--gold); background:#140e07; border:1px solid rgba(245,166,35,0.45); border-radius:10px; padding:8px 10px;"></div>
-        <button type="button" id="done-pop-track-btn" class="btn-orange done-btn-nowrap" style="min-height:42px;" onclick="closeOrderDonePopup(); openBottomTab('pedidos');">🧾 ACOMPANHAR MEU PEDIDO AO VIVO</button>
-        <button type="button" class="btn-whatsapp done-btn-nowrap" style="min-height:42px;" onclick="openWhatsAppFromDonePopup()">💬 ENVIAR COMANDA NO WHATSAPP</button>
+        <a id="done-pop-pagbank-btn" class="btn-pagbank done-btn-nowrap done-btn-compact" style="display:none;" href="#" target="_blank" rel="noopener">💳 PAGAR AGORA NO PAGBANK</a>
+        <div id="done-pop-pagbank-note" class="done-pagbank-note" style="display:none;"></div>
+        <button type="button" id="done-pop-track-btn" class="btn-orange done-btn-nowrap done-btn-compact" onclick="closeOrderDonePopup(); openBottomTab('pedidos');">🧾 ACOMPANHAR MEU PEDIDO AO VIVO</button>
+        <button type="button" class="btn-whatsapp done-btn-nowrap done-btn-compact" onclick="openWhatsAppFromDonePopup()">💬 ENVIAR COMANDA NO WHATSAPP</button>
         <div id="done-guest-upsell" class="done-upsell-card" style="display:none;">
-          <strong style="font-size:12px; color:var(--gold);">🏆 GANHE ATÉ 12% OFF NO PADDOCK</strong>
-          <span style="font-size:11px; color:var(--muted); line-height:1.32;">Cadastre-se para acumular pontos, resgatar brindes na chapa e repetir pedidos em 1 clique.</span>
+          <strong class="done-upsell-title">🏆 GANHE ATÉ 12% OFF NO PADDOCK</strong>
+          <span class="done-upsell-sub">Cadastre-se para acumular pontos, resgatar brindes na chapa e repetir pedidos em 1 clique.</span>
           <div class="two-col">
-            <button type="button" class="btn-orange done-btn-nowrap" style="min-height:36px;" onclick="closeOrderDonePopup(); openAppView('cardapio'); openBottomTab('paddock');">🏁 CADASTRAR</button>
-            <button type="button" class="btn-sec done-btn-nowrap" style="min-height:36px;" onclick="closeOrderDonePopup(); openAppView('empresa');">🏛️ CONHEÇA</button>
+            <button type="button" class="btn-orange done-btn-nowrap done-btn-sm" onclick="closeOrderDonePopup(); openAppView('cardapio'); openBottomTab('paddock');">🏁 CADASTRAR</button>
+            <button type="button" class="btn-sec done-btn-nowrap done-btn-sm" onclick="closeOrderDonePopup(); openAppView('empresa');">🏛️ CONHEÇA</button>
           </div>
         </div>
       </div>
@@ -1033,7 +1041,7 @@
 
   function normalizeExternalHttpsUrl(raw) {
     const s = String(raw || "").trim();
-    if (!s || /^javascript:/i.test(s) || /^data:/i.test(s) || s.startsWith("./") || s.startsWith("../") || (s.startsWith("/") && !s.startsWith("//"))) return "";
+    if (!s || /^javascript:/i.test(s) || /^data:/i.test(s) || s.startsWith("./") || s.startsWith("../") || s.startsWith("#") || (s.startsWith("/") && !s.startsWith("//"))) return "";
     if (/^000201/i.test(s) || /br\.gov\.bcb\.pix/i.test(s)) return "";
     const withProto = /^https?:\/\//i.test(s) ? s : ("https://" + s.replace(/^\/+/, ""));
     try {
@@ -1062,19 +1070,40 @@
 
   async function requestPagBankCheckoutLink(orderObj) {
     const directUrl = getPagBankCheckoutUrl(orderObj);
-    if (directUrl) return { ok: true, payUrl: directUrl };
+    if (directUrl) return { ok: true, payUrl: directUrl, checkoutId: "" };
+
+    const btnConfirm = document.getElementById("btn-confirm-final-order");
+    const prevTxt = btnConfirm ? btnConfirm.textContent : "";
+    if (btnConfirm) {
+      btnConfirm.disabled = true;
+      btnConfirm.textContent = "⏳ GERANDO LINK PAGBANK...";
+    }
+
     try {
       const r = await fetchJsonFast(API_URL + "?t=" + Date.now(), {
         action: "criarCheckoutPagBank",
-        ref: orderObj?.id || ("GARDO-" + Date.now()),
+        ref: orderObj?.id || ("G-" + Date.now()),
+        pedidoId: orderObj?.id || "",
         valor: Number(orderObj?.total || 0),
+        subtotal: Number(orderObj?.subtotal || 0),
+        frete: Number(orderObj?.frete || 0),
+        desconto: Number(orderObj?.desconto || 0),
+        itens: Array.isArray(orderObj?.itens) ? orderObj.itens : [],
         descricao: "Pedido GARDO BURGER " + (orderObj?.id || "")
-      }, 12000);
-      const safeUrl = normalizeExternalHttpsUrl(r?.payUrl || "");
-      if (r && r.ok && safeUrl) return { ok: true, payUrl: safeUrl };
+      }, 15000);
+      const rawUrl = (r && (r.pay_url || r.payUrl)) || "";
+      const safeUrl = normalizeExternalHttpsUrl(rawUrl);
+      if (r && r.ok === true && typeof rawUrl === "string" && safeUrl.startsWith("https://")) {
+        return { ok: true, payUrl: safeUrl, checkoutId: String(r.checkout_id || r.checkoutId || "") };
+      }
       return { ok: false, error: (r && r.error) || "Link do PagBank não configurado no painel." };
     } catch (e) {
       return { ok: false, error: "Não foi possível gerar o link do PagBank agora." };
+    } finally {
+      if (btnConfirm) {
+        btnConfirm.disabled = false;
+        btnConfirm.textContent = prevTxt || "✅ FINALIZAR PEDIDO";
+      }
     }
   }
 
@@ -1579,7 +1608,8 @@
     }
     if (pbNote) {
       if (isCard && !pbUrl) {
-        pbNote.textContent = "⚠️ Link PagBank indisponível no momento. Use o botão WhatsApp abaixo para receber o link de pagamento.";
+        const reason = orderObj?.pagbankError ? ` (${String(orderObj.pagbankError)})` : "";
+        pbNote.textContent = `⚠️ Link PagBank indisponível no momento${reason}. Use o botão WhatsApp abaixo para receber o link de pagamento.`;
         pbNote.style.display = "block";
       } else {
         pbNote.textContent = "";
@@ -1610,11 +1640,20 @@
     const resumoItens = rawItems.map(i => `${i.qty}x ${i.name}`).join(" | ");
     const fin = calcCartFinancials();
     let pagbankUrl = "";
+    let pagbankError = "";
     if (isCardPayment(payMethod)) {
-      const pbRes = await requestPagBankCheckoutLink({ id:orderId, total:fin.finalVal });
-      pagbankUrl = pbRes.ok ? pbRes.payUrl : "";
+      const pbRes = await requestPagBankCheckoutLink({
+        id: orderId,
+        total: fin.finalVal,
+        subtotal: fin.sub,
+        frete: fin.freightVal,
+        desconto: fin.disc,
+        itens: rawItems
+      });
+      if (pbRes.ok) pagbankUrl = pbRes.payUrl;
+      else pagbankError = pbRes.error || "";
     }
-    const newOrder = { id:orderId, cliente:cliNome, whatsapp:cliFone, cep, bairro, regiao:(document.getElementById("freight-select")?.value || "").split("|")[1] || (orderMode === "retirada" ? "Retirada" : "Entrega"), enderecoCompleto:rua ? `${rua} - ${bairro}` : bairro, servico, pagamento:payMethod, pagbankUrl, indicacao:refCode, itens:rawItems, resumo:resumoItens + (refCode ? ` [REF:${refCode}]` : ""), paddockResumo:pdLines.join(" | "), subtotal:fin.sub, desconto:fin.disc, frete:fin.freightVal, total:fin.finalVal, status:"PENDENTE", etapa:"PENDENTE", data:isoToday(), hora:new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), ts:Date.now() };
+    const newOrder = { id:orderId, cliente:cliNome, whatsapp:cliFone, cep, bairro, regiao:(document.getElementById("freight-select")?.value || "").split("|")[1] || (orderMode === "retirada" ? "Retirada" : "Entrega"), enderecoCompleto:rua ? `${rua} - ${bairro}` : bairro, servico, pagamento:payMethod, pagbankUrl, pagbankError, indicacao:refCode, itens:rawItems, resumo:resumoItens + (refCode ? ` [REF:${refCode}]` : ""), paddockResumo:pdLines.join(" | "), subtotal:fin.sub, desconto:fin.disc, frete:fin.freightVal, total:fin.finalVal, status:"PENDENTE", etapa:"PENDENTE", data:isoToday(), hora:new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), ts:Date.now() };
     const ids = readMyOrderIds(); ids.unshift(orderId); saveMyOrderIds(ids);
     writeMyOrdersCache([newOrder].concat(readMyOrdersCache().filter(x => x && x.id !== orderId)));
     admOrdersCache = sortOrdersNewestFirst([newOrder].concat(admOrdersCache.filter(x => x && x.id !== orderId)));
@@ -1729,7 +1768,7 @@
         writeMyOrdersCache(readMyOrdersCache().map(x => x.id === p.id ? Object.assign({}, x, { pagbankUrl: safeUrl }) : x));
         window.open(safeUrl, "_blank", "noopener");
       } else {
-        openOrderDonePopup(p.id, p.pagamento, p);
+        openOrderDonePopup(p.id, p.pagamento, Object.assign({}, p, { pagbankError: pbRes.error || "" }));
       }
       return;
     }
