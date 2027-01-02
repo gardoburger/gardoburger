@@ -83,7 +83,6 @@
     .frozen-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .emp-cmd-btn, .btn-back-priv { background: var(--orange); color: #fff; border: 1.5px solid #ff8c52; padding: 0 11px; border-radius: 9px; font-size: 11px; text-transform: uppercase; gap: 5px; flex-shrink: 0; min-height: 34px; height: 34px; white-space: nowrap; }
 
-    /* Página Gardo (#app-empresa) — Layout & Radar fiéis ao vídeo */
     #app-empresa .frozen-header { background: rgba(10, 10, 14, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 79, 0, 0.42); padding: 7px 10px; }
     #app-empresa .frozen-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     #app-empresa .scroll-body { padding: 0 10px calc(74px + env(safe-area-inset-bottom, 0px)); }
@@ -346,7 +345,9 @@
     .item-modal-bg, .adm-login-bg, .dyn-popup-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.94); z-index: 9990; display: none; pointer-events: none; align-items: center; justify-content: center; padding: 10px 12px; }
     .item-modal-bg.open, .adm-login-bg.open, .dyn-popup-bg.open { display: flex; pointer-events: auto; }
     .item-modal-card, .adm-login-box, .dyn-popup-card { position: relative; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; max-width: 450px; width: 100%; max-height: 92dvh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
-    .dyn-popup-card.popup-refined { max-width: 430px; max-height: min(93dvh, 780px); border-radius: 18px; background: linear-gradient(175deg, #16161c 0%, #0b0b0f 100%); }
+    .dyn-popup-card.popup-refined { max-width: 430px; max-height: min(93dvh, 780px); border-radius: 18px; background: linear-gradient(175deg, #16161c 0%, #0b0b0f 100%); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.94); }
+    .popup-refined .dyn-modal-topbar { padding: 10px 14px; background: rgba(12, 12, 16, 0.98); border-bottom: 1px solid rgba(255, 79, 0, 0.28); }
+    .popup-refined .dyn-modal-scroll { padding: 11px 13px 13px; gap: 9px; }
     .dyn-modal-topbar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #0d0d12; border-bottom: 1px solid var(--border); z-index: 25; }
     .dyn-modal-title { font-family: var(--font-title); font-size: 12.5px; color: var(--gold); text-transform: uppercase; flex: 1; text-align: center; }
     .dyn-modal-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 9px; text-align: left; }
@@ -395,7 +396,7 @@
 
   <!-- 1. POP-UP CROSS-SELL -->
   <div class="dyn-popup-bg" id="crosssell-popup-bg" onclick="if(event.target===this) proceedAfterCrossSell()">
-    <div class="dyn-popup-card popup-refined" onpointerdown="pauseCrossSellTimer()">
+    <div class="dyn-popup-card popup-refined" style="border-color:var(--orange);" onpointerdown="pauseCrossSellTimer()">
       <div class="cs-timer-bar"><div class="cs-timer-fill" id="cs-timer-fill"></div></div>
       <div class="dyn-modal-topbar">
         <span class="dyn-modal-title">🔥 TURBINE • <span id="cs-sec-lbl">10s</span></span>
@@ -425,7 +426,7 @@
 
   <!-- 3. POP-UP DE ABERTURA (CLUBE PADDOCK) -->
   <div class="dyn-popup-bg" id="paddock-welcome-popup-bg" onclick="if(event.target===this) closeWelcomePaddockPopup()">
-    <div class="dyn-popup-card popup-refined" onpointerdown="pauseWelcomeTimer()">
+    <div class="dyn-popup-card popup-refined" style="border-color:var(--orange);" onpointerdown="pauseWelcomeTimer()">
       <div class="cs-timer-bar"><div class="cs-timer-fill" id="wp-timer-fill"></div></div>
       <div class="dyn-modal-topbar">
         <span class="dyn-modal-title">🏆 PADDOCK • <span id="wp-sec-lbl">10s</span></span>
@@ -458,7 +459,7 @@
 
   <!-- 2. POP-UP PÓS-PEDIDO -->
   <div class="dyn-popup-bg" id="order-done-popup-bg" onclick="if(event.target===this) closeOrderDonePopup()">
-    <div class="dyn-popup-card popup-refined">
+    <div class="dyn-popup-card popup-refined" style="border-color:var(--orange);">
       <div class="dyn-modal-topbar">
         <span class="dyn-modal-title">✅ PEDIDO CONFIRMADO</span>
         <button type="button" class="item-modal-x" aria-label="Fechar" onclick="closeOrderDonePopup()">✕</button>
