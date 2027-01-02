@@ -83,6 +83,7 @@
     .frozen-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .emp-cmd-btn, .btn-back-priv { background: var(--orange); color: #fff; border: 1.5px solid #ff8c52; padding: 0 11px; border-radius: 9px; font-size: 11px; text-transform: uppercase; gap: 5px; flex-shrink: 0; min-height: 34px; height: 34px; white-space: nowrap; }
 
+    /* Página Gardo (#app-empresa) */
     #app-empresa .frozen-header { background: rgba(10, 10, 14, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 79, 0, 0.42); padding: 7px 10px; }
     #app-empresa .frozen-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     #app-empresa .scroll-body { padding: 0 10px calc(74px + env(safe-area-inset-bottom, 0px)); }
@@ -111,6 +112,11 @@
     #app-empresa .emp-stars span:nth-child(4) { animation-delay: 0.42s; }
     #app-empresa .emp-stars span:nth-child(5) { animation-delay: 0.56s; }
     #app-empresa .emp-rev-stars { color: var(--gold); text-shadow: 0 0 10px rgba(245, 166, 35, 0.32); }
+    #app-empresa .emp-map-stage iframe { width: 100%; height: 215px; border: 0; display: block; filter: invert(92%) hue-rotate(180deg) contrast(95%); }
+    #app-empresa .emp-chef-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    #app-empresa .emp-priv-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 12px; padding: 11px 12px; color: #fff; }
+    #app-empresa .emp-priv-left { display: flex; align-items: center; gap: 10px; flex: 1 1 220px; text-align: left; }
+    #app-empresa .emp-priv-btn { flex-shrink: 0; white-space: nowrap; }
     @media (prefers-reduced-motion: reduce) { #app-empresa *, #app-empresa *::before, #app-empresa *::after { animation: none !important; transition: none !important; } }
 
     .scroll-body { flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 10px calc(16px + env(safe-area-inset-bottom, 0px)); background: #000; }
@@ -162,14 +168,22 @@
     .adm-cup-badge.off { background: rgba(239,68,68,0.12); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
     .adm-sync-meta { font-size: 10.5px; color: var(--muted); text-align: center; font-weight: 700; padding: 2px 0; }
 
+    /* Acompanhamento: pulsação sutil, ENTREGUE verde e barra dinâmica */
+    @keyframes trkPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 79, 0, 0.45); } 50% { box-shadow: 0 0 0 6px rgba(255, 79, 0, 0); } }
     .trk-stage-card { background: linear-gradient(160deg, #14141a 0%, #0c0c10 100%); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 13px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
     .trk-stage-card.is-done { border-left-color: var(--green); }
+    .trk-stage-card.is-done .trk-step { border-color: rgba(34, 197, 94, 0.65); color: #4ade80; background: rgba(34, 197, 94, 0.12); animation: none; }
     .trk-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
     @media (max-width: 520px) { .trk-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .trk-step { background: #08080c; border: 1px solid #24242e; border-radius: 9px; padding: 7px 5px; font-size: 9.5px; font-weight: 900; text-transform: uppercase; color: var(--muted); text-align: center; }
     .trk-step.done { border-color: rgba(34, 197, 94, 0.55); color: #4ade80; background: rgba(34, 197, 94, 0.08); }
-    .trk-step.active { border-color: var(--orange); color: #fff; background: rgba(255, 79, 0, 0.16); box-shadow: 0 0 12px rgba(255, 79, 0, 0.22); }
+    .trk-step.active { border-color: var(--orange); color: #fff; background: rgba(255, 79, 0, 0.16); animation: trkPulse 1.8s ease-in-out infinite; }
     .trk-meta { font-size: 11.5px; color: var(--muted); line-height: 1.38; }
+    .trk-progress-wrap { background: #08080c; border: 1px solid #24242e; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .trk-progress-head { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 900; text-transform: uppercase; color: var(--muted); }
+    .trk-progress-track { width: 100%; height: 7px; background: #1c1c24; border-radius: 999px; overflow: hidden; }
+    .trk-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--orange), var(--gold)); transition: width 0.35s ease; }
+    .trk-stage-card.is-done .trk-progress-fill { background: linear-gradient(90deg, #16a34a, #4ade80); }
 
     .pos-tl { top: 4px; left: 4px; } .pos-bc { bottom: 4px; left: 50%; transform: translateX(-50%); }
     .gardo-selo-ilustrativa { position: absolute; background: rgba(10,10,12,0.9); color: #fff; border: 1px solid rgba(255,79,0,0.72); font-size: 6.5px; font-weight: 900; text-transform: uppercase; padding: 2px 4px; border-radius: 4px; z-index: 6; pointer-events: none; line-height: 1; white-space: nowrap; }
@@ -305,12 +319,13 @@
     .addr-suggest-list.show { display: flex; }
     .addr-suggest-item { background: transparent; border: none; border-bottom: 1px solid #22222a; color: #f4f4f5; padding: 9px 11px; text-align: left; justify-content: flex-start; font-size: 12.5px; font-weight: 700; min-height: 38px; border-radius: 0; }
 
-    .cart-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meta price" "ctrl remove"; align-items: center; gap: 7px 10px; padding: 8px 0; border-bottom: 1px solid #1e1e26; font-weight: 900; }
-    .cart-item:last-child { border-bottom: none; padding-bottom: 0; }
+    /* Sacola: refinamento premium */
+    .cart-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meta price" "ctrl remove"; align-items: center; gap: 7px 10px; padding: 10px 11px; margin-bottom: 8px; background: linear-gradient(160deg, #14141a 0%, #0b0b0f 100%); border: 1px solid rgba(255,79,0,0.25); border-radius: 12px; font-weight: 900; }
+    .cart-item:last-child { margin-bottom: 0; }
     .cart-item-meta { grid-area: meta; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
-    .cart-item-name { font-size: 13px; color: #fff; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cart-item-name { font-size: 13px; color: #fff; text-transform: uppercase; letter-spacing: 0.2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .cart-item-unit { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .cart-item-price { grid-area: price; font-size: 13.5px; color: var(--orange); white-space: nowrap; }
+    .cart-item-price { grid-area: price; font-size: 14px; color: var(--gold); white-space: nowrap; }
     .cart-item-ctrl { grid-area: ctrl; display: inline-flex; align-items: center; gap: 6px; background: #07070a; border: 1px solid var(--orange); border-radius: 8px; padding: 2px 6px; width: fit-content; }
     .cart-item-rm { grid-area: remove; justify-self: end; background: rgba(239,68,68,0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); border-radius: 8px; min-height: 30px; height: 30px; padding: 0 9px; font-size: 11px; }
 
@@ -341,7 +356,7 @@
     .loyalty-progress { width: 100%; height: 6px; background: #26262c; border-radius: 999px; overflow: hidden; }
     .loyalty-progress-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold)); }
 
-    /* Pop-ups com X fixo no topo + Refinamento das 3 pop-ups */
+    /* Pop-ups com X fixo no topo */
     .item-modal-bg, .adm-login-bg, .dyn-popup-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.94); z-index: 9990; display: none; pointer-events: none; align-items: center; justify-content: center; padding: 10px 12px; }
     .item-modal-bg.open, .adm-login-bg.open, .dyn-popup-bg.open { display: flex; pointer-events: auto; }
     .item-modal-card, .adm-login-box, .dyn-popup-card { position: relative; background: var(--surface); border: 1.5px solid var(--orange); border-radius: 15px; max-width: 450px; width: 100%; max-height: 92dvh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 42px rgba(0,0,0,0.92); }
@@ -368,6 +383,8 @@
     .done-btn-nowrap { white-space: nowrap; font-size: 12px; padding: 0 12px; }
     .wp-pill-badge { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0 auto; background: rgba(255,79,0,0.16); border: 1.5px solid var(--orange); color: #ff9d6e; padding: 4px 12px; border-radius: 999px; font-size: 10.5px; font-weight: 900; text-transform: uppercase; white-space: nowrap; }
     .extra-msg-row { background: #07070a; border: 1px solid var(--border); border-radius: 10px; padding: 9px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    #extra-msg-modal .dyn-modal-topbar { background: linear-gradient(135deg, #17120e 0%, #0d0d12 100%); border-bottom: 1.5px solid rgba(255, 79, 0, 0.55); padding: 11px 14px; }
+    #extra-msg-modal .dyn-modal-title { letter-spacing: 0.8px; color: #fff; }
     .cardapio-footer { max-width: 1040px; margin: 12px auto 0; padding: 10px 12px 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
     .footer-bottom-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
     .btn-footer-gardo { background: var(--surface); color: #fff; border: 1.5px solid var(--orange); padding: 5px 12px; border-radius: 9px; min-height: 34px; font-size: 11px; }
@@ -1149,7 +1166,21 @@
   function updateFreightAutoCardUI() { const fin = calcCartFinancials(), valEl = document.getElementById("freight-auto-val"), tit = document.getElementById("freight-auto-title"); if (!valEl || !tit) return; if (fin.isUnset) { valEl.classList.add("hide"); tit.textContent = "🔎 CALCULE SEU FRETE"; return; } valEl.classList.remove("hide"); valEl.textContent = fin.freightText; tit.textContent = "📍 TAXA CALCULADA"; }
   function renderPayOptions() { const p1 = document.getElementById("pay-method"); if (!p1) return; const opts = [["Pix","Pix"],["Cartão de Crédito","Cartão de Crédito"],["Cartão de Débito","Cartão de Débito"]]; if (orderMode === "retirada") opts.push(["Dinheiro","Dinheiro"]); p1.innerHTML = opts.map(([v,l]) => `<option value="${v}">${l}</option>`).join(""); }
 
-  function openWelcomePaddockPopup(forceTest) { if (!forceTest && (SITE_CFG.welcomeOn === false || isClientLoggedIn())) return; try { if (!forceTest && localStorage.getItem(WP_SEEN_KEY) === isoToday()) return; localStorage.setItem(WP_SEEN_KEY, isoToday()); } catch (e) {} wpPaused = false; wpRemainingMs = 10000; document.getElementById("paddock-welcome-popup-bg")?.classList.add("open"); clearInterval(wpTimer); wpTimer = setInterval(() => { if (wpPaused) return; wpRemainingMs -= 100; document.getElementById("wp-timer-fill").style.width = Math.max(0,(wpRemainingMs/10000)*100) + "%"; document.getElementById("wp-sec-lbl").textContent = Math.ceil(wpRemainingMs/1000) + "s"; if (wpRemainingMs <= 0) closeWelcomePaddockPopup(); }, 100); }
+  function openWelcomePaddockPopup(forceTest) {
+    if (!forceTest && SITE_CFG.welcomeOn === false) return;
+    wpPaused = false;
+    wpRemainingMs = Math.max(4, Number(SITE_CFG.welcomeSec || 10)) * 1000;
+    document.getElementById("paddock-welcome-popup-bg")?.classList.add("open");
+    clearInterval(wpTimer);
+    wpTimer = setInterval(() => {
+      if (wpPaused) return;
+      wpRemainingMs -= 100;
+      const total = Math.max(4000, Number(SITE_CFG.welcomeSec || 10) * 1000);
+      document.getElementById("wp-timer-fill").style.width = Math.max(0,(wpRemainingMs/total)*100) + "%";
+      document.getElementById("wp-sec-lbl").textContent = Math.ceil(wpRemainingMs/1000) + "s";
+      if (wpRemainingMs <= 0) closeWelcomePaddockPopup();
+    }, 100);
+  }
   function pauseWelcomeTimer() { wpPaused = true; }
   function closeWelcomePaddockPopup() { clearInterval(wpTimer); document.getElementById("paddock-welcome-popup-bg")?.classList.remove("open"); }
   function goWelcomeToPaddock() { closeWelcomePaddockPopup(); openAppView("cardapio"); openBottomTab("paddock"); }
@@ -1365,7 +1396,14 @@
     document.getElementById("ped-sub-agora")?.classList.toggle("active", myOrdersSubTab === "agora");
     document.getElementById("ped-sub-hist")?.classList.toggle("active", myOrdersSubTab === "hist");
     if (!list.length) { box.innerHTML = `<div class="app-card" style="text-align:center; color:var(--muted);">${myOrdersSubTab === "agora" ? "Nenhum pedido em andamento no momento." : "Nenhum pedido no histórico."}</div>`; return; }
-    box.innerHTML = list.map(p => { const normSt = normalizeOrderStatus(p.status), waMsg = encodeURIComponent(`Olá GARDO BURGER! Gostaria de atualizar sobre meu pedido *${p.id}*.`); return `<div class="trk-stage-card ${normSt === "ENTREGUE" ? "is-done" : ""}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><strong style="font-size:13.5px; color:#fff;">#${esc(p.id)} • ${esc(p.servico || "Entrega")}</strong><span class="adm-cup-badge ${normSt === "CANCELADO" ? "off" : "on"}">${esc(p.status || "PENDENTE")}</span></div>${renderStageStepperHtml(p.status)}<div class="trk-meta">${p.resumo ? `<div>🍔 ${esc(p.resumo)}</div>` : ""}${p.paddockResumo ? `<div style="color:var(--gold);">🏆 ${esc(p.paddockResumo)}</div>` : ""}<div>📅 ${fmtDataBr(p.data)} ${esc(p.hora || "")} • <strong style="color:#4ade80;">${fmt(p.total || 0)}</strong></div></div><a class="btn-sec" href="https://wa.me/${WHATSAPP_NUM}?text=${waMsg}" target="_blank" rel="noopener">💬 FALAR SOBRE ESTE PEDIDO</a></div>`; }).join("");
+    box.innerHTML = list.map(p => {
+      const normSt = normalizeOrderStatus(p.status);
+      const isDone = normSt === "ENTREGUE";
+      const curIdx = normSt === "CANCELADO" ? 0 : Math.max(0, STAGE_ORDER.indexOf(normSt));
+      const pct = isDone ? 100 : Math.round(((curIdx + 1) / STAGE_ORDER.length) * 100);
+      const waMsg = encodeURIComponent(`Olá GARDO BURGER! Gostaria de atualizar sobre meu pedido *${p.id}*.`);
+      return `<div class="trk-stage-card ${isDone ? "is-done" : ""}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><strong style="font-size:13.5px; color:#fff;">#${esc(p.id)} • ${esc(p.servico || "Entrega")}</strong><span class="adm-cup-badge ${normSt === "CANCELADO" ? "off" : "on"}">${esc(p.status || "PENDENTE")}</span></div>${renderStageStepperHtml(p.status)}<div class="trk-meta">${p.resumo ? `<div>🍔 ${esc(p.resumo)}</div>` : ""}${p.paddockResumo ? `<div style="color:var(--gold);">🏆 ${esc(p.paddockResumo)}</div>` : ""}<div>📅 ${fmtDataBr(p.data)} ${esc(p.hora || "")} • <strong style="color:#4ade80;">${fmt(p.total || 0)}</strong></div></div><div class="trk-progress-wrap" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div class="trk-progress-head"><span>${isDone ? "✓ Pedido entregue" : `Estágio: ${STAGE_LABELS[normSt] || normSt}`}</span><span style="color:${isDone ? "#4ade80" : "var(--gold)"};">${pct}%</span></div><div class="trk-progress-track"><div class="trk-progress-fill" style="width:${pct}%;"></div></div></div><a class="btn-sec" href="https://wa.me/${WHATSAPP_NUM}?text=${waMsg}" target="_blank" rel="noopener">💬 FALAR SOBRE ESTE PEDIDO</a></div>`;
+    }).join("");
   }
   async function atualizarPedidosOnline() {
     if (isFetchingMyOrders) return; isFetchingMyOrders = true;
